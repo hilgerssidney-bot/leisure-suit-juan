@@ -57,13 +57,33 @@ function renderInventory(){
 function add(s){if(!items.includes(s))items.push(s);renderInventory()}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
 ['WALK','LOOK','TALK','USE','OPEN','PICK UP'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
-function characterScale(footY){return Math.max(.62,Math.min(1.08,.62+(footY-350)/150*.46))}
+function characterScale(footY){
+ if(scene===1)return 1.15;
+ return Math.max(.62,Math.min(1.08,.62+(footY-350)/150*.46));
+}
 function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
-if(sprite.complete){const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y),dw=110*scale,dh=180*scale,dx=x-dw/2,dy=y-dh;ctx.save();if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);ctx.restore();}
+if(sprite.complete){
+ const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y);
+ const dh=(scene===1?fh:180)*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
+ ctx.save();
+ if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
+ else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
+ ctx.restore();
+}
+/* The bar front is a foreground occluder. Re-draw its pixels over Juan so
+   he stands behind the counter rather than floating in front of it. */
+if(scene===1&&bg[1].complete){
+ ctx.save();
+ ctx.beginPath();
+ ctx.moveTo(350,290);ctx.lineTo(960,290);ctx.lineTo(960,445);ctx.lineTo(350,445);ctx.closePath();
+ ctx.clip();
+ ctx.drawImage(bg[1],0,0,960,540);
+ ctx.restore();
+}
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
 requestAnimationFrame(draw)
 }
