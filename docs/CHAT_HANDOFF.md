@@ -163,3 +163,10 @@ User requested explicit open/closed status for cupboards, doors and windows. Upd
 - Context menus now expose OPEN and CLOSE for these fixtures.
 
 Commits: `09bca5ceabd31b67ffd73f7bb1b388cd8d22aa7d` (state/actions) and `f14b5af3bf02fa7c221934e4a44875d6b2fd2296` (context menu). These are logical state changes and response text; current prototype background artwork does not yet have separate animated/open-state art for each fixture. Browser QA and deployment still need confirmation.
+
+
+## Open/closed fixture visual production decision — 2026-12-16
+
+User confirmed the split: implement and maintain logical OPEN/CLOSE/LOOK state now; create the matching visible open/closed artwork during the high-quality scene regeneration. This avoids spending time painting temporary states into the prototype background. Added permanent rulebook section 31: state logic remains independent from art; regeneration must provide separate state-specific transparent PNG/layer assets and wire them to the flags; do not describe an object as visually open until the visual state is implemented and tested. Scene reset and eventual save/load must initialize/restore fixture state deliberately.
+
+The logical implementation is committed in `scene-lab.html` (commits `09bca5ceabd31b67ffd73f7bb1b388cd8d22aa7d` and `f14b5af3bf02fa7c221934e4a44875d6b2fd2296`). Deployment/browser QA remains unconfirmed. Next practical Scene 1 work remains the visible-object/hotspot inventory and blockout verification; do not start HQ background regeneration until the blockout is approved and navigation is tested.
