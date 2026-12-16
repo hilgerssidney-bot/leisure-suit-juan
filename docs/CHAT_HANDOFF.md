@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 20:20 UTC
+Last updated: 2026-12-16 20:45 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -175,3 +175,14 @@ The logical implementation is committed in `scene-lab.html` (commits `09bca5ceab
 ## Bedroom hotspot audit — 2026-12-16
 
 Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom hotspots, their present interaction coverage, and the next implementation sequence. Key confirmed bug: Window and Balcony shutters use exactly identical rectangles; the smallest-area hit test resolves ties to the earlier Window entry, making Balcony shutters unreachable as a separate target. Other intentional overlaps (bed/pillows/bedspread; bedside table/drawer/lamp) need pixel-accurate boundary review. `data/scenes/scenes.js` still lists only four bedroom objects while Scene Lab uses a separate inline hotspot array. Do not guess new coordinates without inspecting the actual 960×540 plate. Next: obtain/inspect the bedroom plate, map exact object contours, consolidate hotspot metadata into one source of truth, then sync the Scene Engine and test. No gameplay geometry changed in this audit pass.
+
+
+## Scene 1 screenshot calibration update
+
+- User supplied a full Scene Lab screenshot of Juan's Bedroom. It clearly shows the entire 960×540 scene plate.
+- Recalibrated legacy bedroom hotspot rectangles to the visible scene objects in commit `8bbf9525fa7635312282b11818a920d56ac8275e`.
+- Added multi-region hotspot hit testing. The balcony shutters now have separate left/right panel regions while the window opening is its own target, resolving the former identical-bound overlap.
+- Applied one shared hotspot resolver to hover, click and context-menu selection.
+- Corrected the audit inventory count: there are 16 authored bedroom hotspots, not 17.
+- Updated audit document: `docs/SCENE1_HOTSPOT_AUDIT.md`.
+- Not yet browser-tested or visually approved. Treat this as a first screenshot-calibrated pass. Next: verify all targets in Scene Lab on desktop/Android, refine any overlap issues, then synchronize Scene Engine object metadata so one authored object definition drives hit-testing and interactions.
