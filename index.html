@@ -20,7 +20,7 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 </main>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c.getContext('2d'),status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
+const c=document.querySelector('#screen'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
 let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const hotspots=[
