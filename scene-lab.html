@@ -311,7 +311,7 @@ function loop(){updateHud();draw()}
 actor.onload=()=>{if(!idleImage.complete||!idleImage.naturalWidth){idleCtx.clearRect(0,0,idle.width,idle.height);idleCtx.drawImage(actor,0,0,idle.width,idle.height);}};
 idleImage.onload=drawFrontIdle;
 idleImage.onerror=()=>{if(actor.complete&&actor.naturalWidth)idleCtx.drawImage(actor,0,0,idle.width,idle.height);say('Idle sprite could not load; using the walk-cycle fallback pose.')};
-[...bg,keyImg,actor,idleImage].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
+[...bg,keyImg,actor].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
