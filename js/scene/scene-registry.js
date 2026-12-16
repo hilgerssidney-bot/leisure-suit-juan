@@ -14,7 +14,7 @@
     register(scene){
       const errors=SceneRegistry.validate(scene);
       if(errors.length)throw new Error('Invalid scene '+(scene&&scene.id||'(unknown)')+': '+errors.join('; '));
-      this.scenes.set(scene.id,structuredClone(scene));
+      this.scenes.set(scene.id,JSON.parse(JSON.stringify(scene)));
       return this.scenes.get(scene.id);
     }
     get(id){return this.scenes.get(id)||null;}
