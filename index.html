@@ -20,7 +20,11 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 </main>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c.getContext('2d'),hoverName=document.querySelector('#hover-name');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
+const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
+if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
+ctx.imageSmoothingEnabled=false;
+window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
+window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
 let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const SAVE_KEY='lsj-save-v1';
@@ -102,6 +106,8 @@ if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hi
 if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
 });
 function loop(){draw()}
-Promise.all([new Promise(r=>bg[0].onload=r),new Promise(r=>bg[1].onload=r),new Promise(r=>sprite.onload=r),new Promise(r=>keyImg.onload=r)]).then(loop);
+[...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
+/* Start the renderer immediately. Never wait for every image before showing the interface. */
+requestAnimationFrame(loop);
 })();
 </script></body></html>
