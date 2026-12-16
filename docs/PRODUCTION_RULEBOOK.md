@@ -191,3 +191,9 @@ When the user gives feedback that establishes a reusable production requirement,
 - The Scene Lab currently exposes only the two existing prototype scenes. The other proposed locations are not yet built and must not be presented as available tests.
 - The first version provides initial-state testing only. Additional persistent-state presets (later visits, changed character presence and changed object interactions) remain planned and must be implemented before those variants can be tested.
 - Status: Implemented in the repository; deployment and hands-on desktop/Android browser testing still required. Do not mark Tested or Approved until verified.
+
+
+## 16. Scene Lab JavaScript startup repair
+- The Scene Lab inline script must contain real JavaScript line breaks, not literal escaped `\\n` text between statements.
+- Deployment is only complete when GitHub Pages deployment succeeds; uploaded artifacts alone do not prove the live page is updated.
+- Verify both the scene background and character portrait load in a browser before marking the Scene Lab tested.
