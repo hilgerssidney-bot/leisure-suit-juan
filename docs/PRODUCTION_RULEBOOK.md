@@ -121,3 +121,19 @@ When the user gives feedback that establishes a reusable production requirement,
 - Compare Juan and every NPC at equivalent floor depth during scene QA. Check head height, body height, foot placement and apparent contact with the floor.
 - Do not compensate for an incorrectly sized character by changing only the floor position or cropping the sprite. Fix the source sprite dimensions, scale mapping or scene perspective as appropriate.
 - Re-test occlusion and interaction approach positions after any scale adjustment.
+
+
+## 12. Conversation design, story clues and small talk
+
+- Conversations are a core adventure mechanic, not merely a list of factual question-and-answer prompts.
+- Juan must have authored responses and a distinct voice. Dialogue should feel like a back-and-forth exchange between characters, with humour and personality consistent with the game's tone.
+- Use character-specific dialogue trees or stateful conversation graphs. Choices may lead to follow-up replies, new choices, branches, or a natural exit.
+- Characters fall into two broad narrative roles:
+  - Atmosphere characters: offer small talk, opinions, jokes, local colour and personality. They may provide no story progress, and that is intentional.
+  - Story characters: can reveal clues, introduce mysteries, give useful information, direct Juan to another person or place, or unlock new leads.
+- Do not make every character a clue dispenser. The contrast between ordinary social conversations and meaningful story conversations makes the world feel populated and believable.
+- Clues should be delivered through natural dialogue and character reactions, not blunt exposition dumps. Some information may require the right topic, a prior discovery, an inventory item, a story flag or an earlier conversation.
+- Track relevant conversation state and clue discoveries so repeated conversations can acknowledge what Juan already knows and expose newly available branches when appropriate.
+- Important clues must be recorded in game state and integrated into the puzzle/story progression. Avoid making essential progress depend on guessing one obscure dialogue option without fair contextual hints.
+- Conversation UI must distinguish Juan's spoken choices from NPC responses, retain the active speaker portrait, and allow the player to leave the conversation.
+- QA must test each character's intended role, all dialogue branches, repeat visits, clue flags, prerequisite conditions, and whether required story progression remains fair and achievable.
