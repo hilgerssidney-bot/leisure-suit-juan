@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 21:20 UTC
+Last updated: 2026-12-16 21:35 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -43,6 +43,17 @@ At the end of every work session:
 - Portrait asset commit: `411a189f29c48087d7d2890441f6aad72111b0c6`.
 - Speaker panel integration commit: `d7bf5a5d1b18649b1f01415361293fd04cb53485`.
 - Not yet visually checked by the user in the live game. Next check: hard-refresh the game and confirm Juan's face is clearly framed in the lower-left panel and the speaker name remains visible.
+
+## Front-facing idle sprite work (16 Dec 2026)
+
+- User approved the hands-in-pockets, full-body standing pose as the direction for Juan's idle.
+- A new high-resolution 1024×1536 RGBA sprite concept was generated. Alpha-channel inspection confirms real transparency; a checkerboard composite was visually inspected and shows a clean full-body cutout with both shoes visible.
+- This replaces the earlier 82×189 crop as the intended idle artwork. The face and sunglasses are more detailed, but user still needs to confirm that the likeness matches closely enough.
+- The new PNG is currently only in the working conversation runtime, not yet committed to GitHub. Do not claim it is integrated or deployed.
+- Scene Lab currently references `assets/juan-idle-front.png`, the old low-resolution crop. The source change to use that path was committed in `a540737f63bca99eaf916622cef7bc9cde34bf3c`, followed by fallback-handler correction `3952c976a4ff6709fae964c325a2862149256703`.
+- Deployment for `3952c976a4ff6709fae964c325a2862149256703` was queued at last check (workflow run 113, ID `49904248993`). Verify its final status before describing it as live.
+- Next: replace the old `assets/juan-idle-front.png` with the newly inspected high-resolution transparent sprite, commit it, verify deployment, then check in Scene Lab that idle shows full body in front of the bed and walking still uses the exact approved six-frame GIF. Do not modify the walk GIF.
+- Keep the idle sprite as a separate transparent PNG. No background, furniture, or scene pixels may be baked into it.
 
 ## Current Scene Lab / walking animation status
 
