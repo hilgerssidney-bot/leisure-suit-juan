@@ -188,7 +188,7 @@ if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,866,398,54,36);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%6}}else walking=false;
 if(actor.complete&&actor.naturalWidth>0){
- const scale=characterScale(y)*0.42,dw=actor.naturalWidth*scale,dh=actor.naturalHeight*scale;
+ const scale=characterScale(y)*0.52,dw=actor.naturalWidth*scale,dh=actor.naturalHeight*scale;
  const left=((x-dw/2)/960*100)+'%',top=((y-dh)/540*100)+'%',width=(dw/960*100)+'%',height=(dh/540*100)+'%';
  idle.style.left=left;idle.style.top=top;idle.style.width=width;idle.style.height=height;idle.style.transform=facing==='left'?'scaleX(-1)':'none';
  actor.style.left=left;actor.style.top=top;actor.style.width=width;actor.style.height=height;actor.style.transform=facing==='left'?'scaleX(-1)':'none';
