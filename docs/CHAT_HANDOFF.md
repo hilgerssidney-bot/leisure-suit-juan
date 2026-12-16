@@ -152,3 +152,14 @@ These are source changes, not yet browser-verified. Next: verify GitHub Pages de
 ## Bedroom dresser-bed passage follow-up — 2026-12-16
 
 User reported that Juan still could not pass between the bed and dresser. Re-inspection found the previous geometry adjustment had not actually changed the relevant walk-plane vertices: the earlier scripted replacement did not match the source text. Corrected this explicitly in commit `3737ea67e46efc72fc4d4d2dec264a1d467a0ae4` by lowering the walk-plane boundary (expanding walkable floor upward) across x=590–660, creating enough vertical clearance for the actor to travel through the 70px gap between dresser and bed while retaining the obstacle footprints. This is now a real source change, but still requires deployment and browser testing. Do not mark the route fixed until verified in Scene Lab.
+
+
+## Stateful open/close interactions — 2026-12-16
+
+User requested explicit open/closed status for cupboards, doors and windows. Updated `scene-lab.html`:
+- Added separate state flags for dresser cupboard, window, balcony shutters, bedroom door and bar door, alongside the existing bedside drawer state. Resetting a scene returns these fixtures to closed.
+- LOOK responses now report each fixture's current open/closed state.
+- OPEN and CLOSE now toggle state, report already-open/already-closed conditions, and support bedside cabinet/drawer, dresser, window, balcony shutters, bedroom door and bar door.
+- Context menus now expose OPEN and CLOSE for these fixtures.
+
+Commits: `09bca5ceabd31b67ffd73f7bb1b388cd8d22aa7d` (state/actions) and `f14b5af3bf02fa7c221934e4a44875d6b2fd2296` (context menu). These are logical state changes and response text; current prototype background artwork does not yet have separate animated/open-state art for each fixture. Browser QA and deployment still need confirmation.
