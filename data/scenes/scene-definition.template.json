@@ -1,0 +1,36 @@
+{
+  "id": "unique-scene-id",
+  "name": "Scene display name",
+  "size": { "width": 960, "height": 540 },
+  "background": { "src": "assets/scenes/scene-name.png", "format": "png" },
+  "walkable": [
+    { "id": "main-floor", "points": [{ "x": 0, "y": 350 }, { "x": 960, "y": 350 }, { "x": 960, "y": 530 }, { "x": 0, "y": 530 }] }
+  ],
+  "obstacles": [
+    { "id": "furniture-footprint", "points": [{ "x": 100, "y": 390 }, { "x": 220, "y": 390 }, { "x": 220, "y": 470 }, { "x": 100, "y": 470 }] }
+  ],
+  "depth": {
+    "scaleByFootY": [{ "y": 350, "scale": 0.62 }, { "y": 530, "scale": 1.08 }],
+    "layers": ["background", "behind-characters", "characters", "foreground"]
+  },
+  "entryPoints": [{ "id": "default", "x": 480, "y": 500, "facing": "up" }],
+  "exits": [],
+  "objects": [
+    {
+      "id": "object-id",
+      "name": "Readable hover label",
+      "type": "interactive",
+      "anchor": { "x": 300, "y": 420 },
+      "interactionPoints": [{ "x": 270, "y": 430 }, { "x": 330, "y": 430 }],
+      "asset": "assets/objects/object.png",
+      "layer": "behind-characters",
+      "states": {
+        "closed": { "asset": "assets/objects/object-closed.png", "next": "open" },
+        "open": { "asset": "assets/objects/object-open.png", "next": "closed" }
+      },
+      "verbs": ["LOOK", "USE", "OPEN", "CLOSE", "PICK UP"]
+    }
+  ],
+  "characters": [],
+  "audio": { "ambience": null, "music": null }
+}

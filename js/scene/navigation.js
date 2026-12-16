@@ -1,0 +1,48 @@
+/* Grid A* navigation over scene-authored walkable polygons and obstacle polygons. */
+(function(root){
+  'use strict';
+  const {pointInPolygon}=root.LSJSceneRegistry;
+  class SceneNavigator {
+    constructor({cellSize=12,actorRadius=10,maxExpanded=12000}={}){this.cellSize=cellSize;this.actorRadius=actorRadius;this.maxExpanded=maxExpanded;}
+    isWalkable(scene,p){
+      const r=this.actorRadius;
+      const samples=[[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]];
+      return samples.every(([dx,dy])=>{
+        const q={x:p.x+dx,y:p.y+dy};
+        return scene.walkable.some(poly=>pointInPolygon(q,poly.points))&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
+      });
+    }
+    findPath(scene,start,destination){
+      if(!scene||!this.isWalkable(scene,start))return [];
+      const cell=this.cellSize,w=Math.ceil(scene.size.width/cell),h=Math.ceil(scene.size.height/cell);
+      const toCell=p=>({x:Math.max(0,Math.min(w-1,Math.floor(p.x/cell))),y:Math.max(0,Math.min(h-1,Math.floor(p.y/cell)))});
+      const center=n=>({x:n.x*cell+cell/2,y:n.y*cell+cell/2});
+      const a=toCell(start),raw=toCell(destination),valid=(n)=>this.isWalkable(scene,center(n));
+      let goal=raw;
+      if(!valid(goal)){
+        let nearest=null,dist=Infinity;
+        for(let radius=1;radius<16&&!nearest;radius++)for(let y=Math.max(0,raw.y-radius);y<=Math.min(h-1,raw.y+radius);y++)for(let x=Math.max(0,raw.x-radius);x<=Math.min(w-1,raw.x+radius);x++){
+          if(Math.max(Math.abs(x-raw.x),Math.abs(y-raw.y))!==radius)continue;
+          const n={x,y};if(!valid(n))continue;const d=(x-raw.x)**2+(y-raw.y)**2;if(d<dist){dist=d;nearest=n;}
+        }
+        if(!nearest)return [];goal=nearest;
+      }
+      const key=n=>n.y*w+n.x,startKey=key(a),goalKey=key(goal);
+      if(!valid(a))return [];
+      const open=[{...a,g:0,f:0,parent:null}],nodes=new Map([[startKey,open[0]]]),scores=new Map([[startKey,0]]),closed=new Set();
+      let expanded=0;
+      while(open.length&&expanded++<this.maxExpanded){
+        open.sort((u,v)=>u.f-v.f);const n=open.shift(),k=key(n);if(closed.has(k))continue;closed.add(k);
+        if(k===goalKey){const out=[];let cur=n;while(cur.parent!==null){out.push(center(cur));cur=nodes.get(cur.parent);}out.reverse();if(out.length)out[out.length-1]={x:destination.x,y:destination.y};return out;}
+        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+          if(!dx&&!dy)continue;const q={x:n.x+dx,y:n.y+dy};if(q.x<0||q.y<0||q.x>=w||q.y>=h||!valid(q))continue;
+          if(dx&&dy&&(!valid({x:n.x+dx,y:n.y})||!valid({x:n.x,y:n.y+dy})))continue;
+          const qk=key(q),g=n.g+(dx&&dy?Math.SQRT2:1);if(closed.has(qk)||g>=(scores.get(qk)??Infinity))continue;
+          const hCost=Math.hypot(goal.x-q.x,goal.y-q.y),node={...q,g,f:g+hCost,parent:k};scores.set(qk,g);nodes.set(qk,node);open.push(node);
+        }
+      }
+      return [];
+    }
+  }
+  root.LSJNavigation={SceneNavigator};
+})(window);
