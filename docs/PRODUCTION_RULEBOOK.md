@@ -286,3 +286,13 @@ When the user gives feedback that establishes a reusable production requirement,
 - The trousers action is optional and must not be forced on the player. It should have a clear way to restore Juan's normal appearance, and must not trap the player in an altered state.
 - Any such gag must remain consistent with the established irreverent adult-comedy tone and be represented through approved illustrated PNG character poses and reactions, not explicit imagery.
 - QA must check both sunglasses states, the recurring sock gag, the optional trousers state, the non-explicit framing, character continuity and the restore action.
+
+
+
+## 23. Juan's signature outfit
+
+- Juan's default outfit is inspired by Don Johnson's iconic Miami Vice look: a relaxed pastel blazer worn open over a light T-shirt, pale tailored trousers and casual loafers.
+- The overall silhouette is broad-shouldered, relaxed and unmistakably late-1980s/early-1990s coastal style. Keep it stylish and slightly overconfident, not a literal copy of a television costume.
+- Choose a cohesive pastel palette for the production model sheet; keep the blazer, T-shirt, trousers and shoes consistent across all animation frames, portraits and scene depths.
+- The trousers must support the previously defined optional, non-explicit lowered-trousers gag while preserving the sock running gag and avoiding visible intimate anatomy.
+- Any costume changes or removable accessories must be represented consistently in the character model sheet and corresponding PNG animation frames.
