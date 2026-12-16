@@ -21,35 +21,34 @@ h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text
 #view.item-mode canvas{cursor:copy}
 #view.walk-mode canvas{cursor:crosshair}
 #inventory:empty:after{content:"No items yet";color:#a995b5;font:italic 12px Georgia,serif;padding:7px}
-.verb-button{min-width:76px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.verb-mark{font-size:14px;color:#e3c27b}
+.verb-button{min-width:0;width:100%;height:100%;padding:0;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0;cursor:pointer}.verb-button:hover,.verb-button.active{background:#e8c87922!important;border:2px solid #f3d37a!important;box-shadow:0 0 12px #f4d27c88!important;filter:none}
+.verb-mark{display:none}
 button.active .verb-mark{color:#382536}
 .item-btn{display:inline-flex;align-items:center;gap:8px;min-width:112px}
-.item-btn img{width:26px;height:20px;object-fit:contain;image-rendering:pixelated}
+.item-btn img{width:75%;height:70%;object-fit:contain;image-rendering:pixelated}.empty-slot{width:19%;height:100%;background:#160d1dcc;border:1px solid #b18b55;display:block}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 #hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
-#controls{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.35fr);gap:8px;padding:9px 0 0;background:transparent}
+#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
 .panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
 .label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
-#verbs,#inventory{position:relative;display:flex;flex-wrap:wrap;gap:4px}
+#verbs{position:absolute;left:12.3%;top:25%;width:51%;height:68%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:3px}#inventory{position:absolute;left:67.2%;top:40%;width:30%;height:48%;display:flex;align-items:center;gap:5px}
 button{appearance:none;position:relative;background:linear-gradient(180deg,#665075 0,#3b294a 48%,#25192f 100%);color:#f5e8ca;border:1px solid #b18b55;border-radius:2px;padding:7px 10px;margin:0;font:11px Georgia,serif;letter-spacing:.5px;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #100a17,0 2px 3px #0008;cursor:pointer;transition:filter .12s,transform .12s}
 button:hover{filter:brightness(1.25);border-color:#f0d48b}
 button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}
 button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg,#f5df9e,#b88a49);border-color:#fff0b8;text-shadow:none;box-shadow:inset 0 1px #fff9,0 0 0 1px #684a2a,0 0 8px #e8c87988}
-#inventory{min-height:31px;align-items:flex-start}
-.item-btn{min-width:94px;text-align:left;background:linear-gradient(180deg,#51405b,#2a1e35);padding:8px 10px 8px 27px}
-.item-btn:before{content:"◆";position:absolute;left:9px;color:#d6b36d}
+#inventory{min-height:0;align-items:center}
+.item-btn{min-width:0;width:19%;height:100%;padding:0;background:#160d1dcc;border:1px solid #b18b55;text-align:center;justify-content:center;font-size:10px}
+.item-btn:before{content:none}
 #status{position:relative;margin-top:8px;padding:12px 16px 13px;min-height:58px;background:linear-gradient(180deg,#1d1427,#120d1b);border:1px solid #87643e;box-shadow:inset 0 1px 0 #fff1,0 3px 8px #0008;color:#f0dfbd;font:13px/1.5 Georgia,serif}
 #status:before{content:"JUAN";position:absolute;right:12px;bottom:5px;color:#d4b16a33;font:bold 10px Georgia,serif;letter-spacing:2px}
-#save,#load{margin-top:8px;font-size:10px;letter-spacing:1.5px;padding:6px 13px}
-@media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{grid-template-columns:1fr;gap:6px}.panel{min-height:0;padding:9px}button{padding:7px 8px;font-size:10px}#status{font-size:12px}}
+#save-load{position:absolute;right:1%;top:2%;display:flex;gap:4px}#save,#load{font-size:9px;padding:4px 6px;opacity:.88}
+@media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{margin-top:5px}#verbs{gap:1px}#save-load{display:none}button{padding:5px 3px;font-size:9px}#status{font-size:12px}.item-btn{font-size:8px}}
 </style></head><body><main id="game">
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
-<div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
-<section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div><div style="margin-top:8px"><button id="save">SAVE</button><button id="load">LOAD</button></div></section></div>
+<div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load"><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
 <div id="status-wrap"><div id="speaker">JUAN</div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
@@ -86,13 +85,13 @@ function say(s){status.textContent=s;const sp=document.querySelector('#speaker')
 function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
- if(!items.length){inventory.textContent='Empty. A tragic state of affairs.';return}
+ if(!items.length){inventory.innerHTML='<span class="empty-slot" aria-label="Empty inventory"></span><span class="empty-slot"></span><span class="empty-slot"></span><span class="empty-slot"></span>';return}
  items.forEach(item=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.onclick=()=>{selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')};inventory.append(b)});
 }
 function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
 const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
 function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verb===v));updateHud();say(v+' selected. Choose something in the scene.')}
-['WALK','LOOK','TALK','USE','OPEN','CLOSE','PICK UP','GIVE','PUSH','PULL'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+['WALK','LOOK','TALK','USE','OPEN','CLOSE','PICK UP','GIVE','PUSH','PULL'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.setAttribute('aria-label',v);b.title=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
  const def=sceneRegistry.get(sceneIds[scene]);
  const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
