@@ -15,7 +15,7 @@ h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text
 #scene-ribbon{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:linear-gradient(90deg,#2c1c38,#4b3551 50%,#2c1c38);border:1px solid #87643e;border-bottom:0;color:#e8c879;font:10px Georgia,serif;letter-spacing:2px}
 #scene-name{color:#f5e8ca;font-size:11px;letter-spacing:1.5px}
 #status-wrap{display:grid;grid-template-columns:112px 1fr;margin-top:8px;border:1px solid #87643e;background:#120d1b;box-shadow:0 3px 8px #0008}
-#speaker{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;overflow:hidden;border-right:1px solid #735438;color:#e8c879;font:bold 9px Georgia,serif;letter-spacing:1.5px;background:linear-gradient(180deg,#30203c,#1b1225);min-height:96px}#speaker-portrait{display:block;width:100%;height:72px;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #000b)}#speaker-name{display:block;padding:2px 0 5px}
+#speaker{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;overflow:hidden;border-right:1px solid #735438;color:#e8c879;font:bold 9px Georgia,serif;letter-spacing:1.5px;background:linear-gradient(180deg,#30203c,#1b1225);min-height:96px}#speaker-portrait{display:block;width:100%;height:72px;object-fit:cover;object-position:center center;image-rendering:auto;filter:drop-shadow(0 2px 3px #000b)}#speaker-name{display:block;padding:2px 0 5px}
 #status{margin:0;border:0;box-shadow:inset 0 1px 0 #fff1;min-height:60px}
 #view.hotspot canvas{cursor:pointer}
 #view.item-mode canvas{cursor:copy}
@@ -69,7 +69,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-walk.png';portraitBarman.src='assets/el-pirata.png';
+const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
@@ -119,7 +119,7 @@ function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setIte
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
-function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 0%';portrait.style.objectFit=who==='BARMAN'?'cover':'contain'}
+function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'center center';portrait.style.objectFit='cover'}
 function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
