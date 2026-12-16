@@ -56,7 +56,7 @@ function renderInventory(){
 }
 function add(s){if(!items.includes(s))items.push(s);renderInventory()}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
-['WALK','LOOK','TALK','USE','OPEN','PICK UP'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+['WALK','LOOK','TALK','USE','OPEN','CLOSE','PICK UP','GIVE','PUSH','PULL'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
  const def=sceneRegistry.get(sceneIds[scene]);
  const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
@@ -122,7 +122,16 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look);return}
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='USE'||verb==='OPEN'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='CLOSE'){
+  if(hit.name==='Bedside table'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
+  else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
+  else say('Juan cannot see anything here that needs closing.');
+  return;
+ }
+ if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
+ if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PULL'){if(hit.name==='Bedside table'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
  const pair=item+'|'+hit.name;
