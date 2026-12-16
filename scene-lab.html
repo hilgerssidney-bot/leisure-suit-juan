@@ -192,7 +192,7 @@ const idleReady=idle.complete&&idle.naturalWidth>0;
 if(idleReady&&!walking){
  const scale=characterScale(y)*0.90,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
  ctx.save();
- ctx.filter='brightness(0.94) sepia(0.22) saturate(0.88)';
+ ctx.filter='brightness(0.94) sepia(0.30) saturate(1.08) hue-rotate(-7deg)';
  if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(idle,-dw/2,-dh,dw,dh);}
  else{ctx.drawImage(idle,x-dw/2,y-dh,dw,dh);}
  ctx.restore();
