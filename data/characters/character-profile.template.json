@@ -1,0 +1,15 @@
+{
+  "id": "character-id",
+  "displayName": "Character name",
+  "storyRole": "Their function in the story, without granting control over game logic.",
+  "personality": ["Distinctive trait", "Distinctive trait"],
+  "background": "What the character has experienced and what they plausibly know.",
+  "motivations": ["What they want", "What they avoid"],
+  "knowledge": ["Facts this character is allowed to know"],
+  "speechStyle": "Vocabulary, rhythm, humour, language mix and conversational habits.",
+  "boundaries": ["Topics or actions the character will not engage with"],
+  "offlineResponses": {
+    "default": "A safe authored fallback used when AI dialogue is unavailable or disabled."
+  },
+  "memory": []
+}
