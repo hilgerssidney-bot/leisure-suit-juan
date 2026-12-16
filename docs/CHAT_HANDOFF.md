@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 20:45 UTC
+Last updated: 2026-12-16 21:00 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -186,3 +186,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Corrected the audit inventory count: there are 16 authored bedroom hotspots, not 17.
 - Updated audit document: `docs/SCENE1_HOTSPOT_AUDIT.md`.
 - Not yet browser-tested or visually approved. Treat this as a first screenshot-calibrated pass. Next: verify all targets in Scene Lab on desktop/Android, refine any overlap issues, then synchronize Scene Engine object metadata so one authored object definition drives hit-testing and interactions.
+
+
+## Juan-to-room scale correction (16 December 2026)
+
+- User reviewed the full bedroom screenshot and correctly identified Juan as severely undersized relative to the bedroom door and furniture.
+- Updated the Scene Lab global character render multiplier from 0.52 to 0.90 in commit `7b982fa5000850b89b20fa45216b4e12f222c586`. Depth curves remain unchanged, so the character still scales with foot position.
+- This is a substantial first correction (about 73% larger than the prior render), not yet visually approved. Do not treat 0.90 as final until the user checks Juan against the door, chair, dresser and bed at back/middle/foreground positions.
+- No changes were made to the approved walking GIF or the background artwork.
+- Next: verify the new proportions in the live Scene Lab once deployment succeeds. If the character becomes too large at the front or too small at the back, tune the bedroom depth curve separately rather than reverting to an arbitrary global multiplier.
