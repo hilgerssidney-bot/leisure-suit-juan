@@ -224,3 +224,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - User requests a noticeably redder/warm cream suit tone; current idle canvas filter is `brightness(0.94) sepia(0.52) saturate(1.45) hue-rotate(-18deg)`.
 - Preserve the direct canvas drawing approach and left-facing mirrored positioning fix. Do not change the walking GIF.
 - Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its Pages deployment failed because rerunning the failed job produced duplicate `github-pages` artifacts. Trigger a fresh push deployment rather than rerunning that same job. Visual confirmation of the latest red tint is still pending.
+
+
+## Walking GIF publication — 2026-12-16
+
+- User selected the side-view Juan walk cycle and requested shorter steps, flatter foot contact, and a slightly faster cadence.
+- Published asset: `assets/juan-walk-shorter-faster.gif`. It is six frames at 130 ms/frame (about 7.7 fps), with a reduced stride. The original source GIF remains in the repository unchanged.
+- Scene Lab actor image source now points to the new asset. Commit: `e52ca543048ed221a545b0627705a6ef3e89718b`.
+- GitHub Pages deployment run `49926388786` completed successfully. User visual QA of the live Scene Lab version is still pending. Do not mark the animation approved until the user checks it.
+- Test URL: `https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html`.
