@@ -110,3 +110,15 @@ Findings from the current source:
 Next step: visually review the current bedroom plate in Scene Lab and prepare a composition/blockout with measured walkable floor boundary, obstacle footprints, actor approach points and a complete object/hotspot inventory. Do not generate or replace the background, props or character art until the composition/blockout is approved. Preserve the confirmed walking GIF implementation.
 
 Deployment note: the latest Pages run for commit `2bb219121a701e13962bfd3d90c478b29e14babe` failed at the Deploy step after the site upload step succeeded. Do not describe that commit as deployed until a later run succeeds. The latest known source branch head at audit time is `2bb219121a701e13962bfd3d90c478b29e14babe`.
+
+
+## Bedroom blockout approval — 2026-12-16
+
+The user reviewed the first visual blockout overlay based on the full Scene Lab bedroom screenshot and approved its overall layout. The user explicitly confirmed that Juan must also be able to walk through the passage between the bed and the dresser. Treat this as an approved navigation requirement, not proof that the current estimated polygons are accurate.
+
+Next implementation pass:
+- Refine the walkable polygon and obstacle footprints against the actual 960×540 bedroom background, preserving a continuous traversable passage between the dresser and bed.
+- Keep collision footprints behind the visible furniture boundaries; do not block the front-floor approach area.
+- Recheck actor-foot positions and depth scaling throughout the passage so Juan remains grounded and both feet stay visible.
+- Keep the blockout geometry provisional until the user checks it in Scene Lab. No final art replacement is approved by this blockout decision.
+- The screenshot-based overlay was a visual planning aid only; no gameplay geometry or scene code has yet been changed.
