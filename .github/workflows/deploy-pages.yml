@@ -1,4 +1,4 @@
-name: Deploy Leisure Suit Juan
+name: Deploy static site to GitHub Pages
 on:
   push:
     branches: [main]
@@ -19,10 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure GitHub Pages
+      - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

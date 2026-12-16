@@ -21,33 +21,36 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 <script>
 (()=>{
 const c=document.querySelector('#screen'),ctx=c.getContext('2d'),status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
-const bg=[new Image(),new Image()],sprite=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';
-let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,score=0,flags={drawer:false,roomkey:false,bar:false};
+const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
+let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const hotspots=[
-[{name:'Bedside table',x:60,y:300,w:190,h:180,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;flags.roomkey=true;add('Brass key');say('Inside the drawer: a small brass key. Someone has labelled it “NOT THE MINIBAR”.');score+=10}else say('The drawer is empty. Juan considers checking for loose change.')}},{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=450;targetX=x;targetY=y;say('A short walk later, Juan arrives at El Pirata. The sea air is doing wonders for his hair.')}else say('The door is locked. There may be a key somewhere in this room.')}},{name:'Window',x:260,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},{name:'Dresser',x:590,y:210,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'}],
+[{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')}},{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=450;targetX=x;targetY=y;say('A short walk later, Juan arrives at El Pirata. The sea air is doing wonders for his hair.')}else say('The door is locked. There may be a key somewhere in this room.')}},{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'}],
 [{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. First time here? The house rule is: no wet sandals on the bar.”')}},{name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')}},{name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},{name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'}]
 ];
 function say(s){status.textContent=s}
 function add(s){if(!items.includes(s))items.push(s);inventory.textContent=items.join(' · ')}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
-['WALK','LOOK','TALK','USE','OPEN'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+['WALK','LOOK','TALK','USE','OPEN','PICK UP'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
 function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
-if(sprite.complete){let fw=sprite.width/4,fh=sprite.height;ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,x-55,y-180,110,180);}
-if(walking){let dx=targetX-x,dy=targetY-y,d=Math.hypot(dx,dy);if(d<4){walking=false;x=targetX;y=targetY}else{x+=dx/d*3.2;y+=dy/d*3.2;frame=(frame+.16)%4}}
+if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
+if(sprite.complete){let fw=sprite.width/4,fh=sprite.height;ctx.save();if(facing==='left'){ctx.translate(x+55,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-110,y-180,110,180)}else{ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,x-55,y-180,110,180)}ctx.restore();}
+if(walking){let dx=targetX-x,dy=targetY-y,d=Math.hypot(dx,dy);if(d<4){walking=false;x=targetX;y=targetY}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';x+=dx/d*3.2;y+=dy/d*3.2;frame=(frame+.16)%4}}
 requestAnimationFrame(draw)
 }
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
+const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
 const hit=hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h);
 if(verb==='WALK'){targetX=mx;targetY=my;walking=true;return}
+if(verb==='PICK UP'){if(keyHit){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}else if(hit&&hit.name==='Bedside table'&&!flags.drawer){say('The drawer is shut. Juan should open it first.')}else if(hit&&hit.name==='Bedside table'&&flags.keyTaken){say('Nothing left to pick up. Juan checks anyway.')}else say('Juan: “I’m not carrying home the furniture.”');return}
 if(!hit){say('Nothing of interest there. Try another spot.');return}
 if(verb==='LOOK'){say(hit.look);return}
 if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
 if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
 });
 function loop(){draw()}
-Promise.all([new Promise(r=>bg[0].onload=r),new Promise(r=>bg[1].onload=r),new Promise(r=>sprite.onload=r)]).then(loop);
+Promise.all([new Promise(r=>bg[0].onload=r),new Promise(r=>bg[1].onload=r),new Promise(r=>sprite.onload=r),new Promise(r=>keyImg.onload=r)]).then(loop);
 })();
 </script></body></html>
