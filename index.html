@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Leisure Suit Juan: The Costa Blanca Affair</title>
+<style>
+:root{--purple:#24133d;--gold:#e5bd63;--cream:#fff1cf}*{box-sizing:border-box}body{margin:0;background:#100b1b;color:var(--cream);font-family:Georgia,serif;display:flex;justify-content:center;min-height:100vh;padding:12px}
+#game{width:min(100%,960px);border:3px solid var(--gold);background:var(--purple);box-shadow:0 0 35px #000}
+header{padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #8e6d3e;gap:8px;flex-wrap:wrap}h1{font-size:clamp(16px,3vw,23px);margin:0;color:var(--gold);letter-spacing:.04em}.sub{font:11px Arial,sans-serif;color:#cdbbdf}
+#screen{position:relative;background:#68b8d2;overflow:hidden}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation}
+#hud{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;padding:9px;background:#1a102c;border-top:2px solid var(--gold)}
+.panel{border:1px solid #80613d;padding:8px;min-height:84px}.panel h2{font: bold 11px Arial,sans-serif;color:var(--gold);letter-spacing:.12em;margin:0 0 7px}.verbs{display:flex;flex-wrap:wrap;gap:5px}.verbs button,.item{background:#39244f;border:1px solid #a98955;color:#fff0d0;padding:7px 9px;font:12px Arial;cursor:pointer}.verbs button.active,.item.active{background:#76522d;border-color:#ffe19a}.inventory{display:flex;gap:5px;flex-wrap:wrap}.item{font-size:11px}.item:empty{display:none}
+#status{padding:9px 12px;min-height:48px;background:#120b20;border-top:1px solid #80613d;font:13px/1.4 Arial,sans-serif;color:#f6e8ca}
+@media(max-width:540px){#hud{grid-template-columns:1fr}.panel{min-height:60px}}
+</style></head>
+<body><main id="game">
+<header><div><h1>LEISURE SUIT JUAN</h1><div class="sub">THE COSTA BLANCA AFFAIR · A pixel-perfect holiday disaster</div></div><div class="sub">DEMO 0.1 · ACT I</div></header>
+<div id="screen"><canvas id="scene" width="640" height="360" aria-label="Costa Blanca beach scene"></canvas></div>
+<section id="hud">
+<div class="panel"><h2>INTERACTION</h2><div class="verbs" id="verbs"></div></div>
+<div class="panel"><h2>POCKETS & POSSESSIONS</h2><div class="inventory" id="inventory"><span class="sub">Nothing but confidence. And lint.</span></div></div>
+</section><div id="status" role="status">Welcome to the Costa Blanca. Click around, inspect things, and try not to embarrass yourself before lunch.</div>
+</main>
+<script>
+(()=>{
+const c=document.getElementById('scene'),x=c.getContext('2d'),status=document.getElementById('status'),verbs=document.getElementById('verbs'),inv=document.getElementById('inventory');
+let verb='WALK',items=[],selected='',juan={x:300,y:270,step:0},dialogue=false,flags={towel:false,key:false,bar:false};
+const places=[
+{name:'Beach towel',x:105,y:260,w:90,h:42,look:'A suspiciously expensive beach towel. Someone has left a brass key on it.',use:()=>{if(!flags.key){flags.key=true;add('Brass key');say('You pocket the brass key. It is probably important, or at least pointy.');}else say('Just a towel now. The key has moved on to a better life.');}},
+{name:'Beach bar',x:470,y:125,w:105,h:125,look:'EL PIRATA. Cold drinks, warm opinions, questionable plumbing.',use:()=>{if(!flags.bar){flags.bar=true;say('The barman eyes you. “First, señor, you need a proper beach look. Try that towel.”');}else say('The barman is polishing the same glass with deep suspicion.');}},
+{name:'Palm tree',x:35,y:70,w:105,h:175,look:'A palm tree. It has seen things. It will tell nobody.',use:()=>say('You shake the tree. A coconut falls nearby. You decide to leave nature alone.')},
+{name:'Sun lounger',x:270,y:220,w:120,h:55,look:'A sun lounger with a reserved sign. The name is smudged.',use:()=>say('You try to sit. The lounger emits a noise like an offended duck.')},
+{name:'Sea',x:0,y:0,w:640,h:145,look:'Mediterranean blue. A few distant boats. Absolutely no deadlines.',use:()=>say('You consider swimming. Your hair has other plans.')}
+];
+function add(s){if(!items.includes(s))items.push(s);renderInv()}
+function say(s){status.textContent=s}
+function renderInv(){inv.innerHTML='';if(!items.length){inv.innerHTML='<span class="sub">Nothing but confidence. And lint.</span>';return}items.forEach(a=>{let b=document.createElement('button');b.className='item'+(selected===a?' active':'');b.textContent=a;b.onclick=()=>{selected=selected===a?'':a;renderInv();say(selected?'Selected '+a+'. Choose USE, then click a target.':'Item deselected.')};inv.append(b)})}
+['WALK','LOOK','TALK','USE','OPEN'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.className=v===verb?'active':'';b.onclick=()=>{verb=v;document.querySelectorAll('.verbs button').forEach(q=>q.classList.toggle('active',q.textContent===v));say(v==='WALK'?'Where to, Juan?':v+' selected. Now click something in the scene.');};verbs.append(b)});
+function rect(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
+function draw(){
+x.clearRect(0,0,640,360);
+// sky, sea and beach
+rect(0,0,640,100,'#77c8df');rect(0,100,640,75,'#278eae');rect(0,175,640,185,'#edc77e');
+for(let i=0;i<8;i++){x.fillStyle='rgba(255,255,255,.35)';x.fillRect((i*97+22)%640,120+(i%3)*15,30,2)}
+// horizon and sun
+x.fillStyle='#ffe8a0';x.beginPath();x.arc(555,48,25,0,7);x.fill();
+// distant boats
+rect(390,104,35,3,'#f8e9d0');rect(405,91,2,13,'#fff');rect(405,92,12,8,'#fff');
+// palm
+rect(76,112,13,132,'#91603a');x.fillStyle='#28734f';for(let i=0;i<6;i++){x.save();x.translate(82,116);x.rotate(i*Math.PI/3);x.beginPath();x.ellipse(32,0,34,9,0,0,7);x.fill();x.restore()}
+// beach bar
+rect(465,135,112,112,'#f2dfb6');rect(455,128,132,18,'#b44b40');rect(478,160,84,87,'#e9c88d');rect(490,176,60,27,'#356c70');rect(489,214,65,6,'#74452f');x.fillStyle='#fff0c8';x.font='bold 12px Georgia';x.fillText('EL PIRATA',480,122);
+// towel and lounger
+rect(95,265,105,35,'#d94f5a');for(let i=0;i<5;i++)rect(100+i*20,265,8,35,'#f6dfbd');
+rect(275,230,112,12,'#d9d4c3');rect(285,242,8,28,'#725b4c');rect(372,242,8,28,'#725b4c');rect(282,220,105,9,'#f6f0df');
+// labels
+x.font='11px Arial';x.fillStyle='#573d2c';x.fillText('TOWEL',120,317);x.fillText('RESERVED',300,285);
+// Juan shadow and animated full body
+let bob=Math.sin(juan.step)*2, px=juan.x, py=juan.y+bob;
+x.fillStyle='rgba(70,50,30,.25)';x.beginPath();x.ellipse(px,py+5,18,5,0,0,7);x.fill();
+// legs animate from hips, full limbs move
+let swing=Math.sin(juan.step)*5;
+rect(px-10,py-29,8,28,'#c99559');rect(px+2,py-29,8,28,'#c99559');
+x.strokeStyle='#d2a46d';x.lineWidth=7;x.lineCap='square';x.beginPath();x.moveTo(px-6,py-28);x.lineTo(px-8+swing,py-8);x.moveTo(px+6,py-28);x.lineTo(px+8-swing,py-8);x.stroke();
+rect(px-12+swing,py-5,13,5,'#49362e');rect(px+2-swing,py-5,13,5,'#49362e');
+// torso and open shirt
+rect(px-14,py-64,28,37,'#f4e8cf');rect(px-14,py-64,6,36,'#fff5df');rect(px+8,py-64,6,36,'#fff5df');
+x.strokeStyle='#d9b46b';x.lineWidth=2;x.beginPath();x.moveTo(px,py-59);x.lineTo(px+2,py-34);x.stroke();
+// arms swing
+x.strokeStyle='#c99559';x.lineWidth=7;x.beginPath();x.moveTo(px-13,py-59);x.lineTo(px-18-swing,py-37);x.moveTo(px+13,py-59);x.lineTo(px+18+swing,py-37);x.stroke();
+// neck and head
+rect(px-5,py-72,10,10,'#c99559');x.fillStyle='#c99559';x.beginPath();x.arc(px,py-83,13,0,7);x.fill();
+// swept brown hair
+rect(px-12,py-94,23,7,'#593824');rect(px-13,py-89,7,7,'#593824');rect(px+7,py-91,9,4,'#593824');
+// beard
+rect(px-8,py-79,16,7,'#593824');rect(px-5,py-73,10,3,'#593824');
+// turquoise sunglasses
+rect(px-12,py-86,10,5,'#28c5c6');rect(px+2,py-86,10,5,'#28c5c6');rect(px-2,py-85,4,2,'#593824');
+x.fillStyle='#fff0c9';x.font='bold 10px Arial';x.fillText('JUAN',px-14,py+17);
+requestAnimationFrame(draw);
+}
+c.addEventListener('click',e=>{let r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*640/r.width,my=(e.clientY-r.top)*360/r.height;let target=places.find(p=>mx>=p.x&&mx<=p.x+p.w&&my>=p.y&&my<=p.y+p.h);
+if(verb==='WALK'){juan.x=Math.max(22,Math.min(618,mx));juan.y=Math.max(190,Math.min(330,my));juan.step+=Math.PI; say('Juan strolls over. The sandals are doing most of the work.');return}
+if(!target){say('Nothing interesting there. Yet.');return}
+if(verb==='LOOK'){say(target.look);return}
+if(verb==='TALK'){say(target.name==='Beach bar'?'Barman: “Hola, guapo. You look like a man with a plan. Is it a good plan?”':'You attempt conversation. '+target.name+' remains politely silent.');return}
+if(verb==='OPEN'){say(target.name==='Beach bar'?'The door is open. The barman is not impressed.':'There is nothing here that obviously opens.');return}
+if(verb==='USE'){if(selected==='Brass key'&&target.name==='Beach bar'){say('The key fits a tiny locker behind the bar. Inside: a handwritten note. “Ask for Carmen at the marina.” QUEST UPDATED!');add('Note: Ask for Carmen');}else target.use();}
+});
+draw();
+})();
+</script></body></html>
