@@ -122,3 +122,15 @@ Next implementation pass:
 - Recheck actor-foot positions and depth scaling throughout the passage so Juan remains grounded and both feet stay visible.
 - Keep the blockout geometry provisional until the user checks it in Scene Lab. No final art replacement is approved by this blockout decision.
 - The screenshot-based overlay was a visual planning aid only; no gameplay geometry or scene code has yet been changed.
+
+
+## Bedroom geometry refinement — 2026-12-16
+
+A first geometry refinement has been committed in `data/scenes/scenes.js`:
+- Replaced the full-width rectangular bedroom walk plane with a polygon following the visible floor boundary more closely.
+- Split the former broad left obstacle into separate plant-pot and chair footprints.
+- Split the dresser and bed collision footprints and left a deliberate 70 logical-pixel horizontal gap between their authored bounds, so the navigator can attempt the requested passage instead of treating them as one merged obstacle.
+- Kept the right nightstand as a separate obstacle.
+- Geometry commit: `bd297839305ffe9955d27954f0a84fc93d7e769f`.
+
+Important: this is still a provisional source-level geometry pass. It has not yet been run through browser interaction testing or visually verified in Scene Lab. The user must test the actual walk route, especially through the dresser-bed gap, and inspect foot grounding at near/middle depth. Do not mark the bedroom blockout as gameplay-tested or final.
