@@ -197,3 +197,17 @@ When the user gives feedback that establishes a reusable production requirement,
 - The Scene Lab inline script must contain real JavaScript line breaks, not literal escaped `\\n` text between statements.
 - Deployment is only complete when GitHub Pages deployment succeeds; uploaded artifacts alone do not prove the live page is updated.
 - Verify both the scene background and character portrait load in a browser before marking the Scene Lab tested.
+
+
+## 17. Scene depth layers and foreground/background separation
+
+- Every production scene must be designed as a layered composition, not as one flattened illustration.
+- Background layer: fixed architecture, walls, windows, distant views, sky, and other elements that do not need to move in front of Juan. Keep this as a high-resolution PNG plate.
+- Midground layer: furniture, large props, doors, objects and characters that occupy the scene's playable depth. Where an object or character needs independent state, animation, interaction or movement, keep it as a separate transparent PNG asset rather than baking it into the background.
+- Walk plane: define the floor surface and depth range independently from the painted background. Juan's foot position determines his depth and scale.
+- Foreground layer: separate transparent PNG elements that must visually pass in front of Juan when he walks behind them, such as the near edge of a bed, a chair, a plant or a counter. Use accurate silhouettes and depth masks; never approximate occlusion with a large opaque rectangle or a redraw of the background.
+- Establish and document the render order for every scene: background, far/midground elements, characters and movable props at their depth, then foreground occluders. The exact order may vary by scene, but it must be intentional and testable.
+- Static decorative details may remain baked into the background only when they never need independent interaction, animation, state changes or depth occlusion.
+- Do not bake Juan, other independently interactive characters, inventory objects, changeable props or foreground occluders into the background plate.
+- Scene briefs and asset lists must identify which elements belong to each layer before final artwork is commissioned. All layer assets must share the same camera, perspective, lighting, resolution and pixel/raster style so they align without scaling guesses.
+- QA must check Juan walking both in front of and behind every relevant depth object, confirm correct foot anchoring and scale, and verify that no foreground layer hides him when it should not or leaves him visibly floating in front when it should occlude him.
