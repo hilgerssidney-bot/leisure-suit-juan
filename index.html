@@ -58,8 +58,15 @@ function add(s){if(!items.includes(s))items.push(s);renderInventory()}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
 ['WALK','LOOK','TALK','USE','OPEN','PICK UP'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
- if(scene===1)return 1.15;
- return Math.max(.62,Math.min(1.08,.62+(footY-350)/150*.46));
+ const def=sceneRegistry.get(sceneIds[scene]);
+ const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
+ if(!points.length)return .85;
+ if(footY<=points[0].y)return points[0].scale;
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i];
+  if(footY<=b.y){const t=(footY-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}
+ }
+ return points[points.length-1].scale;
 }
 function draw(){
 ctx.clearRect(0,0,960,540);
@@ -68,7 +75,7 @@ if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyIm
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){
  const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y);
- const dh=(scene===1?fh:180)*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
+ const dh=fh*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
  ctx.save();
  if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
  else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);

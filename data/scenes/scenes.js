@@ -19,7 +19,7 @@
         {id:"window",name:"Window",anchor:{x:240,y:220},interactionPoints:[{x:280,y:390},{x:330,y:410}],layer:"background",verbs:["LOOK","OPEN","CLOSE"]},
         {id:"dresser",name:"Dresser",anchor:{x:485,y:360},interactionPoints:[{x:320,y:430},{x:650,y:430}],layer:"characters",verbs:["LOOK","OPEN","CLOSE","USE"]}
       ],
-      depth:{scaleByFootY:[{y:352,scale:.62},{y:540,scale:1.08}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:352,scale:.68},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
     },
     {
       id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
@@ -36,7 +36,7 @@
         {id:"menu-board",name:"Menu board",anchor:{x:890,y:245},interactionPoints:[{x:810,y:485},{x:820,y:430}],layer:"background",verbs:["LOOK","USE"]},
         {id:"counter",name:"Counter",anchor:{x:580,y:440},interactionPoints:[{x:300,y:495},{x:810,y:495}],layer:"foreground",verbs:["LOOK","USE","PUSH"]}
       ],
-      depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:1.08}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:.90}],layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
