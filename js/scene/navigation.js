@@ -19,7 +19,7 @@
       const center=n=>({x:n.x*cell+cell/2,y:n.y*cell+cell/2});
       const a=toCell(start),raw=toCell(destination),valid=(n)=>this.isWalkable(scene,center(n));
       let goal=raw;
-      const destinationIsWalkable=valid(raw);
+      const destinationIsWalkable=this.isWalkable(scene,destination);
       if(!destinationIsWalkable){
         let nearest=null,dist=Infinity;
         for(let radius=1;radius<16&&!nearest;radius++)for(let y=Math.max(0,raw.y-radius);y<=Math.min(h-1,raw.y+radius);y++)for(let x=Math.max(0,raw.x-radius);x<=Math.min(w-1,raw.x+radius);x++){
@@ -38,6 +38,11 @@
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
           if(!dx&&!dy)continue;const q={x:n.x+dx,y:n.y+dy};if(q.x<0||q.y<0||q.x>=w||q.y>=h||!valid(q))continue;
           if(dx&&dy&&(!valid({x:n.x+dx,y:n.y})||!valid({x:n.x,y:n.y+dy})))continue;
+          // Check the whole transition, not only its endpoint cells, so the actor's
+          // collision radius cannot clip a furniture corner between grid centres.
+          const from=center(n),to=center(q),steps=Math.max(2,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/(cell/3)));
+          let clear=true;for(let i=1;i<steps;i++){const t=i/steps;if(!this.isWalkable(scene,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t})){clear=false;break;}}
+          if(!clear)continue;
           const qk=key(q),g=n.g+(dx&&dy?Math.SQRT2:1);if(closed.has(qk)||g>=(scores.get(qk)??Infinity))continue;
           const hCost=Math.hypot(goal.x-q.x,goal.y-q.y),node={...q,g,f:g+hCost,parent:k};scores.set(qk,g);nodes.set(qk,node);open.push(node);
         }
