@@ -1,0 +1,80 @@
+# Leisure Suit Juan: Production Rulebook
+
+This is the project-wide source of truth for visual, interaction, scene-production and QA decisions. Apply these rules to every new scene and every new inventory item. Update this document when a new rule is agreed; do not rely on chat history alone.
+
+## 1. Visual direction and assets
+
+- Target a polished late-1990s adventure-game look: richly painted environments, detailed pixel-art/raster sprites, purple velvet and antique-gold interface styling.
+- The art must feel cohesive. Backgrounds, character sprites, props, foreground layers and inventory icons must share compatible rendering, lighting, palette and detail level.
+- Game artwork is PNG. Do not use SVG, vector-drawn characters, CSS-drawn game objects or geometric placeholder art.
+- Keep interface text and interactive controls as real UI elements where needed for accessibility and reliable input; use illustrated PNG artwork for the visual frame and decorative surfaces.
+- Do not bake changeable game state into static interface art. In particular, inventory items must never be painted permanently into the empty inventory background.
+- Every inventory item receives its own purpose-made transparent PNG icon, recognisable at a glance and composed to fit the actual slot aspect ratio. Avoid text-only substitutes or tiny generic icons.
+- Preserve clear contrast and visual legibility at normal desktop and Android browser sizes.
+
+## 2. Scene composition and walk plane
+
+- Every scene must reserve a clearly visible, sufficiently large walkable floor plane.
+- Juan must be able to stand with both feet visible. Do not crop his feet at the bottom of the scene or place the walk plane behind furniture.
+- Compose props, furniture and characters with believable perspective and enough foreground clearance for full-body movement.
+- Objects may occlude Juan only when he deliberately walks behind the corresponding foreground object. Use accurately cut transparent PNG foreground layers, never broad rectangular background redraws.
+- Every scene definition must include walkable polygons, obstacle/collision polygons, entry points, object anchors, interaction/approach points and depth/layer information.
+- Hotspots must be aligned to the visible object, not guessed from broad bounding boxes. Split composite objects into useful sub-hotspots where appropriate, without allowing one object to steal another object's visible area.
+
+## 3. Hotspots and interaction
+
+- Almost every recognisable scene object should be inspectable: pictures, bed, pillows, carpet, lamps, plants, chairs, tables, posters, mirrors, floor areas and decorative objects, as well as puzzle objects and doors.
+- Not every hotspot needs to be usable or part of a puzzle. Some objects exist for atmosphere, humour and misdirection.
+- Hover feedback/name and click interaction must resolve to the same hotspot using the same hit-testing function and priority rules.
+- When hotspots overlap, choose the most specific visible target, but author their geometry so adjacent objects do not overlap unnecessarily.
+- Every hotspot needs a useful LOOK response. Add TALK, USE, OPEN, CLOSE, PICK UP, PUSH, PULL or GIVE only where appropriate.
+- A specific sub-hotspot must retain the parent object's relevant interaction. For example, the bedside drawer itself must open/close; a smaller drawer hotspot must not intercept clicks and become inert.
+- Any change to hotspot geometry or priority requires regression tests for nearby objects, especially doors, plants and furniture.
+
+## 4. Interface and inventory
+
+- Action-button hitboxes must line up precisely with the illustrated button artwork. The selected-action highlight must sit inside the correct gold button frame.
+- The order of action controls in code must match their visual order in the artwork. Test every action, not just the first one.
+- Decorative art must not intercept pointer events intended for controls. Keep the hit targets explicit and test mouse and touch input.
+- Inventory slots must align precisely with their illustrated gold frames. Do not place dark overlays, borders or placeholder boxes over the artwork.
+- Inventory is horizontally scrollable when item count exceeds visible slots; support mouse wheel/trackpad where practical and touch swipe on Android.
+- Inventory icons are separate, purpose-made PNG assets, sized and positioned to fit the slot. The item label must not obscure the icon.
+- Empty slots remain visually empty. No placeholder words such as “No items yet” over the slot art.
+- The interface background is decorative only. Never include a key or other collectible in the static inventory frame.
+
+## 5. Scene-by-scene production and approval
+
+For every scene, use this sequence:
+1. Scene brief and object/character list.
+2. Blockout and walk-plane approval.
+3. Background plate and separate prop/character/foreground PNG assets.
+4. Hotspot authoring and interaction responses.
+5. Navigation, collision, perspective scale and depth integration.
+6. Visual and interaction testing.
+7. User approval before moving to the next scene.
+
+Do not build all scenes first and defer testing. Fix each scene while its geometry and artwork are fresh. Shared engine changes require regression tests on all previously approved scenes.
+
+## 6. Required QA checklist
+
+Before calling a scene ready:
+- Walk Juan to all intended approach points; confirm both feet remain visible.
+- Check every hotspot by hovering and clicking. The displayed name and clicked object must agree.
+- Test overlaps: doors versus plants, drawers versus tables, and small props versus large parent objects.
+- Test every supported verb on every applicable object.
+- Test inventory pickup, selection, deselection, use-on-target, removal/consumption if applicable, and scrolling past the visible slots.
+- Confirm refreshing does not create phantom inventory items or duplicate pickups. Persisted state and fresh-game state must be deliberately distinguished.
+- Test desktop mouse and Android touch targets.
+- Confirm no static art contains a collectible that is supposed to be acquired in-game.
+- Run JavaScript syntax checks and navigation regression tests; do not describe automated checks as visual browser playtesting.
+
+## 7. Current prototype caveats
+
+- The current bedroom and El Pirata scenes are prototypes, not final production scenes.
+- Existing hotspot rectangles, walkable polygons, sprite proportions and foreground masks require visual calibration against the actual artwork.
+- The current inventory key icon is the first dedicated item-icon asset and establishes the standard for future inventory art.
+- The preferred higher-resolution art direction is richer late-90s raster artwork. Confirm the final logical scene resolution before production backgrounds are commissioned; do not silently upscale prototype art and call it native high resolution.
+
+## Change control
+
+When the user gives feedback that establishes a reusable production requirement, add it here in the same development pass. Keep this file current and consult it before authoring each new scene.
