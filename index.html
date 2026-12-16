@@ -36,13 +36,12 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:cro
 #verbs{position:absolute;left:12.55%;top:3.4%;width:51.3%;height:84.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:1.05%;row-gap:4.5%;align-items:stretch;justify-items:stretch;pointer-events:none}
 #verbs .verb-button{position:relative;display:block;box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;transform:none!important;pointer-events:auto;touch-action:manipulation;border-radius:0!important;outline-offset:-3px}
 #verbs .verb-button:focus-visible{outline:2px solid #fff0a8}
-#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:67.3%;top:8%;width:29.3%;height:62%;display:block;pointer-events:auto;z-index:100;isolation:isolate;touch-action:manipulation}
-#inventory .item-btn,#inventory .empty-slot{position:absolute;top:0;width:22%;height:100%;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
-#inventory .item-btn:nth-child(1),#inventory .empty-slot:nth-child(1){left:0}
-#inventory .item-btn:nth-child(2),#inventory .empty-slot:nth-child(2){left:26%}
-#inventory .item-btn:nth-child(3),#inventory .empty-slot:nth-child(3){left:52%}
-#inventory .item-btn:nth-child(4),#inventory .empty-slot:nth-child(4){left:78%}
-#inventory .empty-slot{background:transparent;border:0;display:block;pointer-events:none;z-index:100}
+#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:67.3%;top:8%;width:29.3%;height:62%;display:flex;align-items:center;gap:4%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b}
+#inventory .item-btn{position:relative;flex:0 0 22%;width:22%;height:100%;min-width:0;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
+#inventory::-webkit-scrollbar{height:5px}
+#inventory::-webkit-scrollbar-track{background:#21132b}
+#inventory::-webkit-scrollbar-thumb{background:#b58a4d;border-radius:4px}
+#inventory .empty-slot{display:none}
 button{appearance:none;position:relative;background:linear-gradient(180deg,#665075 0,#3b294a 48%,#25192f 100%);color:#f5e8ca;border:1px solid #b18b55;border-radius:2px;padding:7px 10px;margin:0;font:11px Georgia,serif;letter-spacing:.5px;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #100a17,0 2px 3px #0008;cursor:pointer;transition:filter .12s,transform .12s}
 button:hover{filter:brightness(1.25);border-color:#f0d48b}
 button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}#verbs .verb-button:active{transform:none!important}
@@ -76,7 +75,7 @@ const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
 {name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
-{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
+{name:'Bedroom door',x:0,y:40,w:55,h:350,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
 {name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},
 {name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'},
 {name:'Bed',x:620,y:285,w:250,h:145,look:'A large bed, neatly made. Juan considers testing the mattress, then remembers he has a quest.'},
@@ -89,7 +88,7 @@ const hotspots=[
 {name:'Bedside drawer',x:850,y:375,w:95,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.'},
 {name:'Bedroom chair',x:495,y:285,w:95,h:130,look:'A wooden chair. It has the posture of a strict schoolteacher.'},
 {name:'Balcony shutters',x:150,y:55,w:335,h:300,look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
-{name:'Potted plant',x:15,y:300,w:105,h:160,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
+{name:'Potted plant',x:35,y:340,w:105,h:125,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
 {name:'Terracotta floor',x:100,y:430,w:730,h:105,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
 ],
 [
@@ -124,7 +123,7 @@ function say(s){status.textContent=s;const sp=document.querySelector('#speaker')
 function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
- if(!items.length){inventory.innerHTML='<span class="empty-slot" aria-label="Empty inventory"></span><span class="empty-slot"></span><span class="empty-slot"></span><span class="empty-slot"></span>';return}
+ if(!items.length){inventory.innerHTML='';return}
  items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
 }
 function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
@@ -239,7 +238,7 @@ c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
-const hit=hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h);
+const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
 if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
