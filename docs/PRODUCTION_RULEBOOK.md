@@ -100,3 +100,14 @@ When the user gives feedback that establishes a reusable production requirement,
 - Each recurring character should receive a dedicated portrait PNG asset matching the game's visual direction. Do not use a whole scene background crop as a final portrait; temporary crops are prototype-only.
 - Portraits must be framed consistently, remain legible at desktop and mobile sizes, and never distort aspect ratio.
 - QA must check portrait changes on LOOK, TALK, each dialogue choice, dismissal/end conversation and return to player actions.
+
+
+## 10. Notable characters and scene population
+
+- Every notable, individually recognisable person shown in a scene must be an individually targetable character hotspot, including background patrons and supporting characters, not only the main quest character.
+- Every such character must have a distinct LOOK response that acknowledges that specific person.
+- Every such character should be TALKable when it is plausible for Juan to approach or address them. If they are busy, unwilling or have nothing useful to say, the response should still be character-specific; do not make them silently non-interactive.
+- TALK responses must be authored for the individual character and must not reuse the main character's generic response.
+- Character hotspots must be placed over the visible person, remain separately selectable when people stand near one another, and route through the same interaction and portrait system as other characters.
+- A person may be intentionally non-talkable only when the scene fiction clearly supports it (for example, a distant person behind glass or an unreachable figure). They should still be lookable if visibly notable.
+- Scene briefs and QA checklists must enumerate all notable people in the artwork and verify LOOK and TALK behaviour for each one.
