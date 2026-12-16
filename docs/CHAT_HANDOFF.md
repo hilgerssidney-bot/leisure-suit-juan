@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 20:15 UTC
+Last updated: 2026-12-16 20:20 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -35,6 +35,14 @@ At the end of every work session:
 - Supporting character sheets: **Juan: Retro Avonturengame Karakterblad.png** (Library file ID `libfile_90994e7e1b24819186d8a676eccc4a97`) and **Juan: Geschilderd Miami-vice personageblad.png** (Library file ID `libfile_3a0f2887a45c8191bc344191900abf0d`).
 - These sheets are design references, not ready-to-use production sprite sheets. Follow later explicit approvals in the rulebook if a sheet conflicts with them. Do not regenerate these sheets or crop their tiny animation samples as final assets.
 - The female NPC examples are visual design references only; final cast, placement and story roles remain scene-brief decisions.
+
+## Juan speaker portrait integration
+
+- The approved painted Juan head-and-shoulders portrait has been cropped from the primary Library character sheet and committed as `assets/juan-speaker-portrait.png` (225×145 PNG).
+- `index.html` now loads this asset for Juan in the lower-left speaker panel. The panel uses a cover crop and non-pixelated rendering. The barman portrait remains unchanged.
+- Portrait asset commit: `411a189f29c48087d7d2890441f6aad72111b0c6`.
+- Speaker panel integration commit: `d7bf5a5d1b18649b1f01415361293fd04cb53485`.
+- Not yet visually checked by the user in the live game. Next check: hard-refresh the game and confirm Juan's face is clearly framed in the lower-left panel and the speaker name remains visible.
 
 ## Current Scene Lab / walking animation status
 
