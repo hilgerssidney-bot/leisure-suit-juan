@@ -26,7 +26,7 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
-let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')}},{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=450;targetX=x;targetY=y;say('A short walk later, Juan arrives at El Pirata. The sea air is doing wonders for his hair.')}else say('The door is locked. There may be a key somewhere in this room.')}},{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'}],
@@ -35,7 +35,7 @@ const hotspots=[
 /* Solid scenery: collision boxes describe the floor footprint, not the visible silhouette. */
 const solids=[
  [{x:0,y:0,w:88,h:350},{x:92,y:260,w:105,h:115},{x:238,y:245,w:100,h:135},{x:326,y:145,w:150,h:180},{x:486,y:150,w:380,h:265},{x:850,y:215,w:110,h:205}],
- [{x:0,y:350,w:245,h:190},{x:245,y:250,w:165,h:205},{x:395,y:300,w:565,h:240}]
+ [{x:180,y:455,w:620,h:75},{x:245,y:250,w:165,h:75}]
 ];
 const CELL=12,GRID_W=80,GRID_H=45;
 function blocked(gx,gy,sc=scene){
@@ -88,22 +88,53 @@ if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y),dw=110*scale,dh=180*scale,dx=x-dw/2,dy=y-dh;ctx.save();if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);ctx.restore();}
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length)walking=false}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';return hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h)?.name||''}
+function approachPoints(hit,isKey){
+ if(isKey||hit.name==='Bedside table')return [{x:820,y:430},{x:820,y:470},{x:830,y:380}];
+ if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
+ if(hit.name==='Window')return [{x:350,y:400},{x:350,y:430},{x:320,y:400}];
+ if(hit.name==='Dresser')return [{x:470,y:450},{x:470,y:490},{x:730,y:450}];
+ if(hit.name==='Barman')return [{x:600,y:440},{x:450,y:440},{x:760,y:440}];
+ if(hit.name==='Bar door')return [{x:180,y:440},{x:180,y:490},{x:180,y:380}];
+ if(hit.name==='Menu board')return [{x:780,y:360},{x:780,y:410},{x:760,y:360}];
+ if(hit.name==='Counter')return [{x:500,y:440},{x:150,y:440},{x:820,y:440}];
+ const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2;
+ return [{x:hit.x-24,y:cy},{x:hit.x+hit.w+24,y:cy},{x:cx,y:hit.y-24},{x:cx,y:hit.y+hit.h+24}];
+}
+function performAction(hit,isKey){
+ if(verb==='PICK UP'){
+  if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
+  else if(hit&&hit.name==='Bedside table'&&!flags.drawer)say('The drawer is shut. Juan should open it first.');
+  else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
+  else say('Juan: “I’m not carrying home the furniture.”');
+  return;
+ }
+ if(!hit)return;
+ if(verb==='LOOK'){say(hit.look);return}
+ if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
+}
+function beginInteraction(hit,isKey){
+ const spots=approachPoints(hit,isKey);let best=null;
+ for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
+ if(!best){say('Juan cannot find a clear way to get close enough.');return}
+ pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
+ path=best.route;walking=path.length>0;
+ if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
+ else say('Juan walks over to '+(isKey?'the brass key':hit.name)+'…');
+}
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
 c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
 const hit=hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h);
-if(verb==='WALK'){path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
-if(verb==='PICK UP'){if(keyHit){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}else if(hit&&hit.name==='Bedside table'&&!flags.drawer){say('The drawer is shut. Juan should open it first.')}else if(hit&&hit.name==='Bedside table'&&flags.keyTaken){say('Nothing left to pick up. Juan checks anyway.')}else say('Juan: “I’m not carrying home the furniture.”');return}
-if(!hit){say('Nothing of interest there. Try another spot.');return}
-if(verb==='LOOK'){say(hit.look);return}
-if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
-if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
+if(verb==='WALK'){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
+beginInteraction(hit,keyHit);
 });
 function loop(){draw()}
 [...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
