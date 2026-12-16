@@ -22,11 +22,52 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 (()=>{
 const c=document.querySelector('#screen'),ctx=c.getContext('2d'),hoverName=document.querySelector('#hover-name');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
-let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const hotspots=[
 [{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')}},{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=450;targetX=x;targetY=y;say('A short walk later, Juan arrives at El Pirata. The sea air is doing wonders for his hair.')}else say('The door is locked. There may be a key somewhere in this room.')}},{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'}],
 [{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. First time here? The house rule is: no wet sandals on the bar.”')}},{name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')}},{name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},{name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'}]
 ];
+/* Solid scenery: collision boxes describe the floor footprint, not the visible silhouette. */
+const solids=[
+ [{x:0,y:0,w:88,h:350},{x:92,y:260,w:105,h:115},{x:238,y:245,w:100,h:135},{x:326,y:145,w:150,h:180},{x:486,y:150,w:380,h:265},{x:850,y:215,w:110,h:205}],
+ [{x:0,y:350,w:245,h:190},{x:245,y:250,w:165,h:205},{x:395,y:300,w:565,h:240}]
+];
+const CELL=12,GRID_W=80,GRID_H=45;
+function blocked(gx,gy,sc=scene){
+ const px=gx*CELL+CELL/2,py=gy*CELL+CELL/2,rad=13;
+ if(px<rad+8||px>960-rad-8||py<350||py>530)return true;
+ return solids[sc].some(o=>px+rad>o.x&&px-rad<o.x+o.w&&py+rad>o.y&&py-rad<o.y+o.h);
+}
+function makePath(tx,ty){
+ const toCell=(v,max)=>Math.max(0,Math.min(max-1,Math.floor(v/CELL)));
+ const sx=toCell(x,GRID_W),sy=toCell(y,GRID_H);
+ let gx=toCell(tx,GRID_W),gy=toCell(ty,GRID_H);
+ if(blocked(gx,gy)){
+  let best=null,bd=1e9;
+  for(let r=1;r<14&&!best;r++)for(let yy=Math.max(0,gy-r);yy<=Math.min(GRID_H-1,gy+r);yy++)for(let xx=Math.max(0,gx-r);xx<=Math.min(GRID_W-1,gx+r);xx++){
+   if(Math.max(Math.abs(xx-gx),Math.abs(yy-gy))!==r||blocked(xx,yy))continue;
+   const d=(xx-gx)**2+(yy-gy)**2;if(d<bd){bd=d;best=[xx,yy]}
+  }
+  if(best){gx=best[0];gy=best[1]}else return [];
+ }
+ const key=(a,b)=>b*GRID_W+a,start=key(sx,sy),goal=key(gx,gy);
+ const open=[{x:sx,y:sy,g:0,f:0,parent:-1}],bestG=new Map([[start,0]]),closed=new Set(),nodes=new Map([[start,open[0]]]);
+ while(open.length){
+  open.sort((a,b)=>a.f-b.f);const n=open.shift(),k=key(n.x,n.y);
+  if(closed.has(k))continue;closed.add(k);
+  if(k===goal){let out=[],cur=n;while(cur&&cur.parent!==-1){out.push({x:cur.x*CELL+CELL/2,y:cur.y*CELL+CELL/2});cur=nodes.get(cur.parent)}return out.reverse()}
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   if(!dx&&!dy)continue;const nx=n.x+dx,ny=n.y+dy;
+   if(nx<0||nx>=GRID_W||ny<0||ny>=GRID_H||blocked(nx,ny))continue;
+   if(dx&&dy&&(blocked(n.x+dx,n.y)||blocked(n.x,n.y+dy)))continue;
+   const nk=key(nx,ny),ng=n.g+(dx&&dy?1.414:1);
+   if(closed.has(nk)||ng>=(bestG.get(nk)??Infinity))continue;
+   const h=Math.hypot(gx-nx,gy-ny),node={x:nx,y:ny,g:ng,f:ng+h,parent:k};
+   bestG.set(nk,ng);nodes.set(nk,node);open.push(node);
+  }
+ }
+ return [];
+}
 function say(s){status.textContent=s}
 function add(s){if(!items.includes(s))items.push(s);inventory.textContent=items.join(' · ')}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
@@ -36,7 +77,7 @@ ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 if(sprite.complete){let fw=sprite.width/4,fh=sprite.height;ctx.save();if(facing==='left'){ctx.translate(x+55,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-110,y-180,110,180)}else{ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,x-55,y-180,110,180)}ctx.restore();}
-if(walking){let dx=targetX-x,dy=targetY-y,d=Math.hypot(dx,dy);if(d<4){walking=false;x=targetX;y=targetY}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';x+=dx/d*3.2;y+=dy/d*3.2;frame=(frame+.16)%4}}
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length)walking=false}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';return hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h)?.name||''}
@@ -46,7 +87,7 @@ c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
 const hit=hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h);
-if(verb==='WALK'){targetX=mx;targetY=my;walking=true;return}
+if(verb==='WALK'){path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(verb==='PICK UP'){if(keyHit){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}else if(hit&&hit.name==='Bedside table'&&!flags.drawer){say('The drawer is shut. Juan should open it first.')}else if(hit&&hit.name==='Bedside table'&&flags.keyTaken){say('Nothing left to pick up. Juan checks anyway.')}else say('Juan: “I’m not carrying home the furniture.”');return}
 if(!hit){say('Nothing of interest there. Try another spot.');return}
 if(verb==='LOOK'){say(hit.look);return}
