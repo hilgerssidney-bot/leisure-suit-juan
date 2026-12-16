@@ -28,7 +28,7 @@ button.active .verb-mark{color:#382536}
 .item-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}.item-btn img{display:block;width:88%;height:78%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #000b)}.item-btn span{display:block;max-width:100%;font-size:clamp(7px,1vw,10px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty-slot{width:22%;height:100%;background:transparent;border:0;display:block;pointer-events:none}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
-#hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
+#context-menu{position:absolute;z-index:20;min-width:170px;max-width:min(240px,80%);padding:5px;background:linear-gradient(145deg,#49304f,#1a1025);border:2px solid #d8b46b;box-shadow:0 6px 18px #000c,inset 0 0 0 1px #fff2}#context-menu[hidden]{display:none}#context-menu .menu-heading{padding:5px 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;border-bottom:1px solid #80613d}#context-menu button{display:block;width:100%;margin:2px 0;text-align:left;background:linear-gradient(180deg,#493653,#261a32);border:1px solid transparent;padding:8px 10px;font:12px Georgia,serif}#context-menu button:hover,#context-menu button:focus{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)}#hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
 #controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=2') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
 .panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
@@ -55,7 +55,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 @media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{margin-top:5px}#verbs{gap:1px}#save-load{display:none}button{padding:5px 3px;font-size:9px}#status{font-size:12px}.item-btn{font-size:8px}}
 </style></head><body><main id="game">
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
-<div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
+<div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
 <div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load"><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
 <div id="status-wrap"><div id="speaker">JUAN</div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
 </main>
@@ -92,7 +92,7 @@ const hotspots=[
 {name:'Terracotta floor',x:100,y:430,w:730,h:105,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
 ],
 [
-{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. First time here? The house rule is: no wet sandals on the bar.”')}},
+{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()}},
 {name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')} },
 {name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},
 {name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'},
@@ -120,6 +120,29 @@ function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 function say(s){status.textContent=s;const sp=document.querySelector('#speaker');if(sp)sp.textContent=s.startsWith('BARMAN:')?'BARMAN':'JUAN'}
+const contextMenu=document.querySelector('#context-menu');
+function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
+function showContextMenu(hit,isKey,clientX,clientY){
+ const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Barman'?['LOOK','TALK']:hit.name==='Bedroom door'||hit.name==='Bar door'?['LOOK','USE','OPEN','CLOSE','PUSH','PULL']:hit.name==='Bedside drawer'||hit.name==='Bedside table'?['LOOK','USE','OPEN','CLOSE','PULL']:['LOOK','TALK','USE','PICK UP'];
+ contextMenu.replaceChildren();
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
+ options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
+ const vr=view.getBoundingClientRect();contextMenu.style.left=Math.max(4,Math.min(vr.width-contextMenu.offsetWidth-6,clientX-vr.left))+'px';contextMenu.style.top=Math.max(4,Math.min(vr.height-contextMenu.offsetHeight-6,clientY-vr.top))+'px';contextMenu.hidden=false;
+}
+function openDialogueMenu(){
+ contextMenu.replaceChildren();
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='BARMAN · WHAT DO YOU ASK?';contextMenu.append(heading);
+ const choices=[
+ ['Ask about the beach','BARMAN: “The beach is lovely. The parking, less so. Go early unless you enjoy circling like a seagull.”'],
+ ['Ask about the hotel','BARMAN: “There are several hotels along the coast. If you want recommendations, ask someone who has actually slept in them.”'],
+ ['Ask about the local women','BARMAN: “Costa Blanca has all sorts. Best advice? Be polite, buy your own drinks, and listen more than you talk.”'],
+ ['Ask about the bar','BARMAN: “El Pirata has been here for years. The furniture is older than some of the stories told over it.”']
+ ];
+ choices.forEach(([label,response])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{closeContextMenu();say(response)});contextMenu.append(b)});
+ const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',closeContextMenu);contextMenu.append(leave);
+ contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
+
 function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
@@ -235,6 +258,14 @@ function beginInteraction(hit,isKey){
 }
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
 c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
+c.addEventListener('contextmenu',e=>{
+ e.preventDefault();
+ const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
+ const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+ const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+ if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
+});
+document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;

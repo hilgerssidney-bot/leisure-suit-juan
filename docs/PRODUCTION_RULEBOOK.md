@@ -78,3 +78,15 @@ Before calling a scene ready:
 ## Change control
 
 When the user gives feedback that establishes a reusable production requirement, add it here in the same development pass. Keep this file current and consult it before authoring each new scene.
+
+
+## 8. Context menus and dialogue choices
+
+- The ten-verb panel remains the primary classic interaction system; contextual menus are an additional shortcut, not a replacement.
+- Desktop right-click and Android long-press (native contextmenu gesture) open a contextual action menu for the object under the pointer.
+- Context menus show only a sensible subset of actions for the selected object. Every menu action must route through the same central verb/action and hotspot interaction pipeline as the main verb panel.
+- Context menus must be positioned within the scene viewport, remain usable on touch screens and close when the player taps outside or selects an action.
+- TALK on a character opens a dialogue-choice menu instead of immediately delivering one fixed line. Dialogue choices are explicit, selectable branches with authored responses; leaving the conversation is always available.
+- Dialogue menus and contextual menus are separate interaction states. Opening one must not accidentally trigger a scene click underneath it.
+- New menu choices, character dialogue branches and contextual action rules must be data-driven where practical, rather than duplicated in canvas event handlers.
+- QA must cover desktop right-click, Android long-press, menu placement near scene edges, outside-tap dismissal, each menu choice and normal left-click verb behaviour.
