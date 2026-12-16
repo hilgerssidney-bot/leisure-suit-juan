@@ -338,3 +338,16 @@ When the user gives feedback that establishes a reusable production requirement,
 - Preserve the approved broad-shouldered silhouette, white suit, light-blue shirt, sunglasses variant, hairstyle and salt-and-pepper beard. The current generated frames are an integration/prototype pass and are not yet user-approved as final animation art.
 - Scale the tall frame cells to the existing scene perspective so Juan's on-screen height matches the approved in-scene character scale. Keep the bottom/feet anchored to the floor.
 - QA must check all eight frame changes during movement, alpha edges, frame-cell alignment, foot anchoring, visual scale in both test scenes, and browser/Android performance. Do not mark the cycle Tested or Approved until the user has checked it in Scene Lab.
+
+
+## 28. Juan's character sheets as production references
+
+- The following existing Library character sheets are part of the project source material and must be consulted before creating or modifying Juan artwork:
+  - Primary extended sheet: **Spelpersonageblad Leisure Suit Juan.png** (Library file ID: `libfile_2420f7dbeaf081918eed4abc6142e989`). This contains Juan's overall design, facial reference, outfit, expression/accessory examples, animation concepts and example adult female NPC designs.
+  - Supporting sheet: **Juan: Retro Avonturengame Karakterblad.png** (Library file ID: `libfile_90994e7e1b24819186d8a676eccc4a97`).
+  - Supporting sheet: **Juan: Geschilderd Miami-vice personageblad.png** (Library file ID: `libfile_3a0f2887a45c8191bc344191900abf0d`).
+- Treat the extended Leisure Suit Juan sheet as the primary consolidated visual guide. The other two sheets are supporting references; where they differ, follow the latest explicit approvals in this rulebook, especially the approved white suit/light-blue shirt, facial likeness and neutral side-profile reference.
+- These sheets are design references, not production-ready sprite sheets. Do not crop their miniature animation examples and use them as final game animation assets. Create or integrate individual, consistently sized transparent PNG frames through the production asset pipeline.
+- The example female NPC designs on the extended sheet are style and character-design references for adult women. They do not automatically define the final cast, scene placement, outfits or story roles; those are decided in the relevant scene brief.
+- Preserve the existing sheets as source references. Do not regenerate or replace them unless the user explicitly requests a new character design direction.
+- Before creating Juan sprites, portraits, expressions, costume variants or NPC designs, check these sheets alongside the approved facial photo and side-profile reference, and retain consistency in proportions, facial identity, costume, palette and painted rendering style.
