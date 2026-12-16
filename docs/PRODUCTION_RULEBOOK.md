@@ -166,3 +166,17 @@ When the user gives feedback that establishes a reusable production requirement,
   14. Nightclub
   15. Private Apartment
 - Scene status must be tracked separately from rulebook requirements: Planned, In Development, Implemented, Tested, Approved. A rule being documented does not mean the feature or scene is implemented.
+
+
+## 14. Revisitable scenes and persistent scene states
+
+- Scenes are persistent locations, not one-time screens. Juan must be able to leave and revisit locations when the adventure allows it.
+- A revisited location may differ from its first visit because of story progress, character arrivals/departures, discovered objects, completed puzzles, time or other authored world-state changes.
+- Scene content must be state-aware. Hotspots, object usability, character presence, dialogue, animations, ambient details and available interactions may change between visits.
+- Example design principle: an object or piece of furniture may be decorative or unavailable on the first visit, then become usable after a character arrives or a story event changes the room. Do not expose every interaction from the beginning merely because the object exists in the artwork.
+- Store relevant changes in persistent world/story state, not only temporary scene-local variables. Leaving and re-entering a location must restore the correct state.
+- Scene definitions should separate the stable location layout/artwork from state-dependent content and interaction rules. Use explicit conditions and effects for state changes.
+- State transitions must be deliberate and testable. Avoid accidental changes caused merely by entering or refreshing a scene unless that behaviour is explicitly intended.
+- The scene-test mode must support controlled test fixtures or state presets, so the user can inspect first-visit and later-visit variants without playing through or learning the story. Presets must not reveal plot explanations, clue chains or future events.
+- QA must test first visit, leave and return, changes triggered elsewhere, repeated visits, save/load persistence, and reset-to-scene-test-state behaviour.
+- The scene inventory should list each physical location once. State variants belong under that location rather than being presented as separate scenes.
