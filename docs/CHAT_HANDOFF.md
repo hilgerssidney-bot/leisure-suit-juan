@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 21:00 UTC
+Last updated: 2026-12-16 21:20 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -195,3 +195,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - This is a substantial first correction (about 73% larger than the prior render), not yet visually approved. Do not treat 0.90 as final until the user checks Juan against the door, chair, dresser and bed at back/middle/foreground positions.
 - No changes were made to the approved walking GIF or the background artwork.
 - Next: verify the new proportions in the live Scene Lab once deployment succeeds. If the character becomes too large at the front or too small at the back, tune the bedroom depth curve separately rather than reverting to an arbitrary global multiplier.
+
+
+## Juan front-facing idle sprite integration
+
+- Extracted the front-facing hands-in-pockets idle pose from the user's primary character stylesheet, not newly generated art.
+- Added a dedicated idle sprite image asset at `assets/juan-idle-front.png` (82×189 PNG with transparency).
+- Scene Lab now loads this idle asset into a fixed 360×460 canvas, bottom-aligning the pose. When Juan is not moving, this front-facing pose is displayed; while moving, the existing approved six-frame GIF remains active.
+- Existing walk GIF asset and gait frames are unchanged.
+- Integration commit pending deployment and visual QA. Check idle sprite load, transparency, foot baseline, and transition between idle and walk in the live Scene Lab before marking approved.
