@@ -93,3 +93,20 @@ After coding:
 3. Verify deployment of the exact commit when a deployable change is made.
 4. Update this handoff with the result and next step.
 5. Give the user the updated stable test link and ask only for the specific visual approval needed.
+
+
+## Scene 1 bedroom audit — 2026-12-16
+
+The first source-level audit for bedroom optimisation has been completed. No scene art or gameplay code was changed in this pass.
+
+Findings from the current source:
+- The current background is `assets/bedroom.png`, a 960×540 prototype plate.
+- The legacy inline hotspot list in `scene-lab.html` contains 16 bedroom targets: bedside table, bedroom door, window, dresser, bed, pillows, bedspread, carpet, landscape painting, wall picture, bedside lamp, bedside drawer, chair, balcony shutters, potted plant and terracotta floor.
+- The newer `data/scenes/scenes.js` bedroom definition currently declares only four scene objects (bedside table, bedroom door, window and dresser). Its object inventory is not yet aligned with the live hotspot list.
+- The current walkable polygon is a single full-width rectangle from y=352 to y=540. The current obstacles are broad rectangles for left plant/chair, dresser/mirror, bed and right nightstand. Their edges and actor-foot clearances have not yet been visually measured against the actual background.
+- The data-driven bedroom entry point is x=470, y=440. Current depth curve runs from y=352 / scale 0.68 to y=540 / scale 0.98.
+- Several objects have overlapping legacy hotspot rectangles (notably bed/pillows/bedspread, bedside table/drawer, window/balcony shutters). These need a deliberate visible-target and priority pass rather than simply adding more broad rectangles.
+
+Next step: visually review the current bedroom plate in Scene Lab and prepare a composition/blockout with measured walkable floor boundary, obstacle footprints, actor approach points and a complete object/hotspot inventory. Do not generate or replace the background, props or character art until the composition/blockout is approved. Preserve the confirmed walking GIF implementation.
+
+Deployment note: the latest Pages run for commit `2bb219121a701e13962bfd3d90c478b29e14babe` failed at the Deploy step after the site upload step succeeded. Do not describe that commit as deployed until a later run succeeds. The latest known source branch head at audit time is `2bb219121a701e13962bfd3d90c478b29e14babe`.
