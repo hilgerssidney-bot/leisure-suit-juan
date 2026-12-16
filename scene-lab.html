@@ -61,7 +61,8 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 #lab-status{margin-left:auto;color:#d5c3a4;font:10px Georgia,serif;letter-spacing:1px}
 .lab-note{margin:0 0 8px;color:#cbb6d3;font:11px/1.45 Georgia,serif}
 @media(max-width:520px){#lab-status{width:100%;margin-left:0}}
-</style></style></head><body><main id="game">\n<div id="lab-tools"><label for="lab-scene">SCENE</label><select id="lab-scene"><option value="0">Juan’s Bedroom · Villena</option><option value="1">El Pirata · Costa Blanca</option></select><button id="lab-reset" type="button">RESET SCENE</button><span id="lab-status">SCENE LAB · TEST BUILD</span></div><p class="lab-note">Development test mode. Jump directly between available locations, inspect interactions, and reset the current scene. Story progress and normal save slots are kept separate.</p>
+</style></style></head><body><main id="game">
+<div id="lab-tools"><label for="lab-scene">SCENE</label><select id="lab-scene"><option value="0">Juan’s Bedroom · Villena</option><option value="1">El Pirata · Costa Blanca</option></select><button id="lab-reset" type="button">RESET SCENE</button><span id="lab-status">SCENE LAB · TEST BUILD</span></div><p class="lab-note">Development test mode. Jump directly between available locations, inspect interactions, and reset the current scene. Story progress and normal save slots are kept separate.</p>
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">SCENE LAB&nbsp; · &nbsp;DEVELOPMENT TEST BUILD</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
 <div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load" hidden><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
@@ -78,7 +79,9 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='/leisure-suit-juan/assets/bedroom.png';bg[1].src='/leisure-suit-juan/assets/el-pirata.png';sprite.src='/leisure-suit-juan/assets/juan-walk.png';keyImg.src='/leisure-suit-juan/assets/brass-key.png';portraitJuan.src='/leisure-suit-juan/assets/juan-walk.png';portraitBarman.src='/leisure-suit-juan/assets/el-pirata.png';
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};\nconst labSceneSelect=document.querySelector('#lab-scene');\nfunction resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+const labSceneSelect=document.querySelector('#lab-scene');
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
@@ -126,7 +129,9 @@ function makePath(tx,ty){
 function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.')}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
 document.querySelector('#save').addEventListener('click',saveGame);
-document.querySelector('#load').addEventListener('click',loadGame);\ndocument.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));\nlabSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
+document.querySelector('#load').addEventListener('click',loadGame);
+document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
+labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
 function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 0%';portrait.style.objectFit=who==='BARMAN'?'cover':'contain'}
 function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
 const contextMenu=document.querySelector('#context-menu');
