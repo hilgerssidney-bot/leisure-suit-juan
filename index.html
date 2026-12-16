@@ -12,6 +12,15 @@ h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text
 #hud{display:flex;gap:8px;color:#d9c6a2;font:10px Georgia,serif;letter-spacing:1.5px;text-align:right}
 .hud-cell{padding:5px 9px;border:1px solid #735438;background:#130d1d}
 .hud-value{display:block;color:#f1d58e;font-size:13px;margin-top:3px}
+#scene-ribbon{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:linear-gradient(90deg,#2c1c38,#4b3551 50%,#2c1c38);border:1px solid #87643e;border-bottom:0;color:#e8c879;font:10px Georgia,serif;letter-spacing:2px}
+#scene-name{color:#f5e8ca;font-size:11px;letter-spacing:1.5px}
+#status-wrap{display:grid;grid-template-columns:92px 1fr;margin-top:8px;border:1px solid #87643e;background:#120d1b;box-shadow:0 3px 8px #0008}
+#speaker{display:flex;align-items:center;justify-content:center;border-right:1px solid #735438;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2px;background:linear-gradient(180deg,#30203c,#1b1225)}
+#status{margin:0;border:0;box-shadow:inset 0 1px 0 #fff1;min-height:60px}
+#view.hotspot canvas{cursor:pointer}
+#view.item-mode canvas{cursor:copy}
+#view.walk-mode canvas{cursor:crosshair}
+#inventory:empty:after{content:"No items yet";color:#a995b5;font:italic 12px Georgia,serif;padding:7px}
 .verb-button{min-width:76px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .verb-mark{font-size:14px;color:#e3c27b}
 button.active .verb-mark{color:#382536}
@@ -38,17 +47,17 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 @media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{grid-template-columns:1fr;gap:6px}.panel{min-height:0;padding:9px}button{padding:7px 8px;font-size:10px}#status{font-size:12px}}
 </style></head><body><main id="game">
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
-<div id="view"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
+<div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
 <div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
 <section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div><div style="margin-top:8px"><button id="save">SAVE</button><button id="load">LOAD</button></div></section></div>
-<div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div>
+<div id="status-wrap"><div id="speaker">JUAN</div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action');
+const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
 if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
@@ -73,8 +82,8 @@ function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setIte
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
-function say(s){status.textContent=s}
-function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb}
+function say(s){status.textContent=s;const sp=document.querySelector('#speaker');if(sp)sp.textContent=s.startsWith('BARMAN:')?'BARMAN':'JUAN'}
+function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.textContent='Empty. A tragic state of affairs.';return}
@@ -197,7 +206,7 @@ if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);wa
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
 });
-function loop(){draw()}
+function loop(){updateHud();draw()}
 [...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();requestAnimationFrame(loop);
