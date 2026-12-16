@@ -305,3 +305,14 @@ When the user gives feedback that establishes a reusable production requirement,
 - The white suit replaces the previously proposed pastel blazer colour. Do not use a turquoise or salmon jacket as the default.
 - Keep the shirt light blue and the suit white across the standard character model, animation frames and portraits. Shoes remain understated and coordinated with the outfit.
 - Preserve the broad-shouldered silhouette and relaxed Miami Vice styling. The sunglasses remain removable, and the optional non-explicit trousers gag and sock running gag remain as previously specified.
+
+
+
+## 25. Juan's facial likeness reference
+
+- The user's supplied portrait on 16 December 2026 is the authoritative facial reference for Juan.
+- Preserve the photographed facial identity and distinguishing features in the illustrated character model: hairline and swept-back hairstyle, eye shape and colour, nose, facial proportions, moustache and beard shape.
+- Preserve the beard and moustache exactly as shown in the reference, including the visible grey hairs. Do not clean-shave, darken uniformly, exaggerate or redesign the facial hair.
+- The approved illustrated style may simplify brushwork and shading, but must not change the underlying likeness. Juan must remain recognisable across front, three-quarter, profile, rear views where applicable, expressions, portraits and animation frames.
+- The character model sheet generated from the reference is a design guide only. Final production requires separately authored, consistent transparent PNG sprite frames and portraits.
+- QA must compare the illustrated face against the supplied reference and check identity consistency across all expressions and animation directions.
