@@ -85,7 +85,7 @@ const hotspots=[
 {name:'Landscape painting',x:490,y:115,w:80,h:95,look:'A small framed landscape. A coastal scene, perhaps a hint of things to come.'},
 {name:'Wall picture',x:735,y:70,w:95,h:110,look:'A framed view of the Mediterranean. Not a bad place to spend an afternoon.'},
 {name:'Bedside lamp',x:885,y:310,w:65,h:65,look:'A brass lamp with a warm shade. Its switch looks temptingly ordinary.'},
-{name:'Bedside drawer',x:850,y:375,w:95,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.'},
+{name:'Bedside drawer',x:850,y:375,w:95,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is already open. The brass key is inside.')}},
 {name:'Bedroom chair',x:495,y:285,w:95,h:130,look:'A wooden chair. It has the posture of a strict schoolteacher.'},
 {name:'Balcony shutters',x:150,y:55,w:335,h:300,look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
 {name:'Potted plant',x:35,y:340,w:105,h:125,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
@@ -202,14 +202,14 @@ function performAction(hit,isKey){
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(verb==='USE'||verb==='OPEN'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
-  if(hit.name==='Bedside table'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
+  if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
   else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
   else say('Juan cannot see anything here that needs closing.');
   return;
  }
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){if(hit.name==='Bedside table'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='PULL'){if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
  const pair=item+'|'+hit.name;
