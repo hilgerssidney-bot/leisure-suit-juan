@@ -316,3 +316,14 @@ When the user gives feedback that establishes a reusable production requirement,
 - The approved illustrated style may simplify brushwork and shading, but must not change the underlying likeness. Juan must remain recognisable across front, three-quarter, profile, rear views where applicable, expressions, portraits and animation frames.
 - The character model sheet generated from the reference is a design guide only. Final production requires separately authored, consistent transparent PNG sprite frames and portraits.
 - QA must compare the illustrated face against the supplied reference and check identity consistency across all expressions and animation directions.
+
+
+
+## 26. Approved neutral side-profile character reference
+
+- On 16 December 2026, the user approved the neutral right-facing side-profile pose as Juan's body-proportion reference.
+- Preserve this approved broad-shouldered, solid chest and relaxed full-body silhouette in subsequent animation frames and side-facing poses.
+- The pose is the anatomical anchor for the right-facing walk cycle: both feet grounded, full shoes visible, relaxed arms, consistent head/body proportions and the approved white suit with light-blue open-collar shirt.
+- Preserve the user's facial likeness and salt-and-pepper facial hair as specified in section 25. Sunglasses are optional and must be represented as a deliberate variant, not an accidental change between frames.
+- The generated pose is an approved design reference, not yet a production-ready transparent PNG sprite. It must be redrawn/exported into the production asset pipeline with genuine alpha transparency and consistent frame canvas/foot anchor.
+- QA must compare each new side-facing frame against this reference for silhouette, shoulder/chest width, head size, costume details, facial hair and foot placement.
