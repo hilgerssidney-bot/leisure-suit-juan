@@ -327,3 +327,14 @@ When the user gives feedback that establishes a reusable production requirement,
 - Preserve the user's facial likeness and salt-and-pepper facial hair as specified in section 25. Sunglasses are optional and must be represented as a deliberate variant, not an accidental change between frames.
 - The generated pose is an approved design reference, not yet a production-ready transparent PNG sprite. It must be redrawn/exported into the production asset pipeline with genuine alpha transparency and consistent frame canvas/foot anchor.
 - QA must compare each new side-facing frame against this reference for silhouette, shoulder/chest width, head size, costume details, facial hair and foot placement.
+
+
+
+## 27. Juan right-facing walk-cycle integration
+
+- The user approved the neutral side-profile body reference and the right-facing eight-pose walk-cycle direction.
+- The eight-frame right-facing cycle is stored as a single horizontal PNG sprite sheet at `assets/juan-walk-right.png`, with eight equal 360×724 frame cells and alpha transparency.
+- The Scene Lab and game renderer must use eight frame cells for this animation, not the legacy four-cell sheet.
+- Preserve the approved broad-shouldered silhouette, white suit, light-blue shirt, sunglasses variant, hairstyle and salt-and-pepper beard. The current generated frames are an integration/prototype pass and are not yet user-approved as final animation art.
+- Scale the tall frame cells to the existing scene perspective so Juan's on-screen height matches the approved in-scene character scale. Keep the bottom/feet anchored to the floor.
+- QA must check all eight frame changes during movement, alpha edges, frame-cell alignment, foot anchoring, visual scale in both test scenes, and browser/Android performance. Do not mark the cycle Tested or Approved until the user has checked it in Scene Lab.
