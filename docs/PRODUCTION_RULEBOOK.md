@@ -240,3 +240,17 @@ When the user gives feedback that establishes a reusable production requirement,
 - Do not use generic placeholder icons, emoji, text-only inventory entries, cropped scene fragments or enlarged low-resolution icons as final inventory artwork.
 - Scene QA must enumerate all visible inspectable objects and sub-objects, verify each hotspot's alignment and LOOK response, and check inventory icon and detail-art quality at their actual display sizes.
 - The bedroom production asset list must include a hotspot/inspectable-object checklist and separate inventory-icon/detail-art entries for every item that can be collected.
+
+
+## 20. Stateful open/close interactions and object states
+
+- Every object that can physically open or close (including doors, wardrobes, cupboards, drawers, cabinets, chests, windows and containers) must have an explicit, persistent state model rather than a one-off text response.
+- At minimum, define the relevant states for each object, such as closed, open, locked, unlocked, jammed or partially open, where those states make sense for that object.
+- OPEN and CLOSE actions must change the object's actual visible state and update its available hotspots, contents, collision/navigation and interaction responses. A successful action cannot be represented only by dialogue text.
+- Each visually distinct state must have the appropriate PNG artwork. Use separate transparent PNG layers or state-specific object artwork aligned to the same scene coordinates; do not fake an open state by merely changing a label or drawing a generic overlay.
+- Opening an object may reveal new inspectable sub-objects, contents, inventory pickups or interaction hotspots. These must become available only in the appropriate state. Closing it must hide or make inaccessible the revealed contents as appropriate.
+- State changes must persist when Juan leaves and revisits the scene, and must be saved and restored with the game's world state. Scene Lab must provide neutral test presets to inspect relevant object states without exposing story context.
+- Locked objects must distinguish locked from closed. USE/key/item interactions may change a locked object to unlocked, after which OPEN can change it to open. Do not silently conflate unlocking and opening unless the object design explicitly calls for a single action.
+- Object state transitions must be reversible where physically appropriate. Validate impossible or redundant actions with object-specific responses (for example, closing an already closed wardrobe).
+- Every state-dependent object must define its hotspot geometry, action availability, LOOK response, visual asset, contents visibility, walk/collision effects and persistence behaviour for each relevant state.
+- QA must test every valid transition and invalid/redundant action, visible artwork changes, newly revealed hotspots, pickup availability, collision/navigation changes, leaving and revisiting, save/load, and Scene Lab reset.
