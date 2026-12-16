@@ -134,3 +134,16 @@ A first geometry refinement has been committed in `data/scenes/scenes.js`:
 - Geometry commit: `bd297839305ffe9955d27954f0a84fc93d7e769f`.
 
 Important: this is still a provisional source-level geometry pass. It has not yet been run through browser interaction testing or visually verified in Scene Lab. The user must test the actual walk route, especially through the dresser-bed gap, and inspect foot grounding at near/middle depth. Do not mark the bedroom blockout as gameplay-tested or final.
+
+
+## Bedroom obstacle navigation correction — 2026-12-16
+
+User reported that Juan's routes were failing at the bed and he remained pressed against it instead of navigating around obstacles. Source inspection identified two contributing issues:
+- The walkable floor boundary beside and below the bed left almost no clearance between the bed collision footprint (bottom y=420) and the walk plane (roughly y=432–440), so a 12px-radius actor could not reliably pass below the bed.
+- A* validated grid-cell destinations and diagonal corner rules, but did not sample the full movement segment between cell centres. This could allow the actor to clip an obstacle corner during interpolation.
+
+Changes committed:
+- 295604de517b69b54b37fbff243264ad3cb440cd: navigation now samples intermediate points along each candidate grid transition using the actor clearance test, preventing paths that cut across obstacle corners. Destination validity is checked at the actual requested coordinate before snapping to a nearby reachable cell.
+- a466c17f0a961d63068c5289c2e55ff7c726e76e: lowered the bedroom walk-plane boundary below the bed to open a usable passage for Juan's collision radius.
+
+These are source changes, not yet browser-verified. Next: verify GitHub Pages deployment for the latest commit, then test Juan walking from the bedroom start around the bed, through the dresser-bed passage, and to the bedside drawer/door. Keep the approved six-frame GIF untouched. Do not mark routes visually approved until the user checks them in Scene Lab.
