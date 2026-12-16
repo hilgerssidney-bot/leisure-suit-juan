@@ -90,3 +90,13 @@ When the user gives feedback that establishes a reusable production requirement,
 - Dialogue menus and contextual menus are separate interaction states. Opening one must not accidentally trigger a scene click underneath it.
 - New menu choices, character dialogue branches and contextual action rules must be data-driven where practical, rather than duplicated in canvas event handlers.
 - QA must cover desktop right-click, Android long-press, menu placement near scene edges, outside-tap dismissal, each menu choice and normal left-click verb behaviour.
+
+
+## 9. Character portrait and speaker panel
+
+- The lower-left speaker panel displays a character portrait, not just a speaker label.
+- When LOOK or TALK targets a character, the portrait and name switch to that character. When Juan speaks or the interaction returns to the player, restore Juan's portrait.
+- Dialogue responses must retain the portrait of the character speaking; speaker identity must not be inferred only from generic status text once dialogue becomes multi-character.
+- Each recurring character should receive a dedicated portrait PNG asset matching the game's visual direction. Do not use a whole scene background crop as a final portrait; temporary crops are prototype-only.
+- Portraits must be framed consistently, remain legible at desktop and mobile sizes, and never distort aspect ratio.
+- QA must check portrait changes on LOOK, TALK, each dialogue choice, dismissal/end conversation and return to player actions.
