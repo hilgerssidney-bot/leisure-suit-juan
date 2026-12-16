@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 21:35 UTC
+Last updated: 2026-12-16 21:43 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -44,16 +44,18 @@ At the end of every work session:
 - Speaker panel integration commit: `d7bf5a5d1b18649b1f01415361293fd04cb53485`.
 - Not yet visually checked by the user in the live game. Next check: hard-refresh the game and confirm Juan's face is clearly framed in the lower-left panel and the speaker name remains visible.
 
-## Front-facing idle sprite work (16 Dec 2026)
+## Front-facing idle sprite integration (16 Dec 2026)
 
-- User approved the hands-in-pockets, full-body standing pose as the direction for Juan's idle.
-- A new high-resolution 1024×1536 RGBA sprite concept was generated. Alpha-channel inspection confirms real transparency; a checkerboard composite was visually inspected and shows a clean full-body cutout with both shoes visible.
-- This replaces the earlier 82×189 crop as the intended idle artwork. The face and sunglasses are more detailed, but user still needs to confirm that the likeness matches closely enough.
-- The new PNG is currently only in the working conversation runtime, not yet committed to GitHub. Do not claim it is integrated or deployed.
-- Scene Lab currently references `assets/juan-idle-front.png`, the old low-resolution crop. The source change to use that path was committed in `a540737f63bca99eaf916622cef7bc9cde34bf3c`, followed by fallback-handler correction `3952c976a4ff6709fae964c325a2862149256703`.
-- Deployment for `3952c976a4ff6709fae964c325a2862149256703` was queued at last check (workflow run 113, ID `49904248993`). Verify its final status before describing it as live.
-- Next: replace the old `assets/juan-idle-front.png` with the newly inspected high-resolution transparent sprite, commit it, verify deployment, then check in Scene Lab that idle shows full body in front of the bed and walking still uses the exact approved six-frame GIF. Do not modify the walk GIF.
-- Keep the idle sprite as a separate transparent PNG. No background, furniture, or scene pixels may be baked into it.
+- The user approved the hands-in-pockets, full-body standing pose as the direction for Juan's idle. The exact facial likeness still requires the user's visual confirmation.
+- The production asset is now `assets/juan-idle-front.png`: a valid transparent 360×540 RGBA PNG. Its PNG signature, dimensions and alpha channel were checked before upload.
+- Asset blob SHA: `7c73887501e767a3831ae34f0294d476144e67a6`.
+- Asset upload commit: `79e593fc6447a73666d81fbba291c27e9884353e`.
+- Scene Lab uses this asset through `idleImage.src='/leisure-suit-juan/assets/juan-idle-front.png'`. `drawFrontIdle` is called when the image loads.
+- Layering correction is in commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f`: the foreground canvas is at z-index 1 and the idle/walking actor layers are at z-index 2, so the bed foreground no longer covers Juan.
+- GitHub Actions run `49911845598` for asset commit `79e593fc6447a73666d81fbba291c27e9884353e` completed successfully; the Pages deploy step succeeded.
+- The existing approved six-frame GIF `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` remains unchanged and is still used while Juan walks.
+- Not yet visually approved by the user in the live Scene Lab. Next: hard-refresh Scene Lab and check that Juan is fully visible in front of the bed, both shoes are visible, idle-to-walk transition works, and the face is close enough. Do not claim visual QA is complete before the user checks it.
+- Keep idle as a separate transparent PNG. Do not bake in background, furniture or UI. Do not redraw or replace the approved walking GIF.
 
 ## Current Scene Lab / walking animation status
 
@@ -208,19 +210,9 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Next: verify the new proportions in the live Scene Lab once deployment succeeds. If the character becomes too large at the front or too small at the back, tune the bedroom depth curve separately rather than reverting to an arbitrary global multiplier.
 
 
-## Juan front-facing idle sprite integration
+## Earlier front-facing idle attempt and black-screen rollback (historical)
 
-- Extracted the front-facing hands-in-pockets idle pose from the user's primary character stylesheet, not newly generated art.
-- Added a dedicated idle sprite image asset at `assets/juan-idle-front.png` (82×189 PNG with transparency).
-- Scene Lab now loads this idle asset into a fixed 360×460 canvas, bottom-aligning the pose. When Juan is not moving, this front-facing pose is displayed; while moving, the existing approved six-frame GIF remains active.
-- Existing walk GIF asset and gait frames are unchanged.
-- Integration commit pending deployment and visual QA. Check idle sprite load, transparency, foot baseline, and transition between idle and walk in the live Scene Lab before marking approved.
-
-
-## Black-screen rollback (16 December 2026)
-
-- The idle-front sprite integration commit `55ca070f3afcff2f9147304a51c29de71be6ab78` triggered GitHub Actions run `49902001976`, which failed at the Deploy step. The site may have remained on an inconsistent/older published state.
-- Restored `scene-lab.html` to the last known source version before idle-front integration in commit `f29842bf84fef146a5e5214b5f64876de7f53841`.
-- This rollback restores the previous GIF-based idle snapshot implementation and the existing six-frame walk GIF. The front-facing idle image is not wired in.
-- Rollback deployment has not yet appeared in Actions. Do not tell user the black screen is fixed until a successful deployment is confirmed and the Scene Lab is checked.
-- The failed run's job summary shows checkout/configuration/upload succeeded; the Deploy step itself failed. Root cause is not yet established. Inspect deployment logs if the issue recurs.
+- The first attempt used an 82×189 crop from the character sheet and was rolled back after a failed Pages Deploy step. At that point the front-facing idle was temporarily unwired.
+- That rollback was superseded on 16 December 2026 by the full-body transparent sprite and layering integration documented in the current section above.
+- The latest asset commit `79e593fc6447a73666d81fbba291c27e9884353e` and Scene Lab layering commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f` are both in the current main history; the asset commit's Pages deployment succeeded.
+- Keep this section as historical context only. For current status, use “Front-facing idle sprite integration” above.
