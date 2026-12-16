@@ -4,7 +4,8 @@ This is the project-wide source of truth for visual, interaction, scene-producti
 
 ## 1. Visual direction and assets
 
-- Target a polished late-1990s adventure-game look: richly painted environments, detailed pixel-art/raster sprites, purple velvet and antique-gold interface styling.
+- Fixed approved visual standard: polished, hand-painted late-1990s point-and-click adventure artwork in the spirit of Leisure Suit Larry 7: Love for Sail. Environments are richly illustrated and stylised, with expressive outlines, deliberate brushwork, saturated but controlled colour, warm cinematic lighting and believable perspective. This is illustrated game art, NOT photorealism.
+- Character sprites and props must be stylised to match the painted backgrounds; avoid mixing photorealistic assets with illustrated assets. Retain the purple velvet and antique-gold interface styling.
 - The art must feel cohesive. Backgrounds, character sprites, props, foreground layers and inventory icons must share compatible rendering, lighting, palette and detail level.
 - Game artwork is PNG. Do not use SVG, vector-drawn characters, CSS-drawn game objects or geometric placeholder art.
 - Keep interface text and interactive controls as real UI elements where needed for accessibility and reliable input; use illustrated PNG artwork for the visual frame and decorative surfaces.
@@ -211,3 +212,15 @@ When the user gives feedback that establishes a reusable production requirement,
 - Do not bake Juan, other independently interactive characters, inventory objects, changeable props or foreground occluders into the background plate.
 - Scene briefs and asset lists must identify which elements belong to each layer before final artwork is commissioned. All layer assets must share the same camera, perspective, lighting, resolution and pixel/raster style so they align without scaling guesses.
 - QA must check Juan walking both in front of and behind every relevant depth object, confirm correct foot anchoring and scale, and verify that no foreground layer hides him when it should not or leaves him visibly floating in front when it should occlude him.
+
+
+## 18. Approved fixed visual art direction
+
+- The user has approved the hand-painted, illustrated late-1990s adventure-game direction represented by the new Juan's Bedroom concept render on 16 December 2026.
+- This is the fixed project-wide art standard for all scenes, characters, props, portraits and inventory artwork: richly detailed hand-painted game backgrounds, confident illustrated contours, stylised/cel-shaded forms, warm cinematic lighting, saturated but controlled colour, readable silhouettes and believable perspective, inspired by the visual language of Leisure Suit Larry 7: Love for Sail.
+- Do not use photorealistic or photographic-looking renders as final game art. Photographic references may inform composition or material details only; the resulting asset must be visibly illustrated game art.
+- Do not copy the concept render's embedded UI or embedded character into production scene plates. Production background plates must be clean scene artwork without Juan, UI, captions or interface elements.
+- Character sprites, NPCs, portraits, props, foreground layers and inventory icons must be authored in the same illustrated style and lighting language as the backgrounds.
+- Maintain the approved high-detail, higher-resolution late-90s aesthetic rather than reverting to chunky low-resolution VGA pixel art. Final logical resolution and export dimensions must be explicitly set for the game pipeline; do not assume a generated image's dimensions establish the engine's logical resolution.
+- The bedroom concept is a style/composition reference, not yet an approved production asset or playable scene. Its scene layers, walk plane, hotspots, character scale, occlusion and interactions still require separate implementation and user testing.
+- Apply this art direction to every subsequent scene. Any deliberate deviation requires the user's approval and a rulebook update.
