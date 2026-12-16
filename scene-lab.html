@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Leisure Suit Juan · Scene Lab</title>
+<style>
+:root{--gold:#d8b46b;--gold-hi:#f5dfa2;--gold-dark:#76532d;--ink:#180f25;--plum:#30203d;--panel:#24182f;--cream:#f3e4c4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:clamp(6px,2vw,22px);color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#55415e 0,#21172b 42%,#0d0912 100%)}
+#game{width:min(100%,1120px);padding:7px;background:linear-gradient(135deg,#f1d99a 0,#805c32 13%,#d5b16a 25%,#4a2d24 48%,#c9a15b 76%,#6b472b 100%);border:1px solid #f7e3a8;box-shadow:0 18px 55px #000b,0 0 0 3px #241628,0 0 0 5px #a17b48}
+#game>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 11px;background:linear-gradient(180deg,#49334f,#21152e 55%,#180f24);border:1px solid #b18b50;border-bottom:3px solid #9a7541;box-shadow:inset 0 1px #fff3}
+h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text-shadow:0 2px 0 #4a2c25,0 3px 8px #000;font-weight:normal}
+.tag{margin-top:4px;color:#cbb6d3;font:10px/1.3 Georgia,serif;letter-spacing:2px}
+#hud{display:flex;gap:8px;color:#d9c6a2;font:10px Georgia,serif;letter-spacing:1.5px;text-align:right}
+.hud-cell{padding:5px 9px;border:1px solid #735438;background:#130d1d}
+.hud-value{display:block;color:#f1d58e;font-size:13px;margin-top:3px}
+#scene-ribbon{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:linear-gradient(90deg,#2c1c38,#4b3551 50%,#2c1c38);border:1px solid #87643e;border-bottom:0;color:#e8c879;font:10px Georgia,serif;letter-spacing:2px}
+#scene-name{color:#f5e8ca;font-size:11px;letter-spacing:1.5px}
+#status-wrap{display:grid;grid-template-columns:112px 1fr;margin-top:8px;border:1px solid #87643e;background:#120d1b;box-shadow:0 3px 8px #0008}
+#speaker{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;overflow:hidden;border-right:1px solid #735438;color:#e8c879;font:bold 9px Georgia,serif;letter-spacing:1.5px;background:linear-gradient(180deg,#30203c,#1b1225);min-height:96px}#speaker-portrait{display:block;width:100%;height:72px;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 2px 3px #000b)}#speaker-name{display:block;padding:2px 0 5px}
+#status{margin:0;border:0;box-shadow:inset 0 1px 0 #fff1;min-height:60px}
+#view.hotspot canvas{cursor:pointer}
+#view.item-mode canvas{cursor:copy}
+#view.walk-mode canvas{cursor:crosshair}
+#inventory:empty:after{content:none;display:none}
+.verb-button{min-width:0;width:100%;height:100%;padding:0;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0;cursor:pointer}.verb-button:hover,.verb-button.active{background:#e8c87918!important;border:1px solid #f3d37a!important;box-shadow:inset 0 0 0 1px #f3d37a66!important;filter:none}
+.verb-mark{display:none}
+button.active .verb-mark{color:#382536}
+.item-btn{display:inline-flex;align-items:center;gap:8px;min-width:112px}
+.item-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}.item-btn img{display:block;width:88%;height:78%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #000b)}.item-btn span{display:block;max-width:100%;font-size:clamp(7px,1vw,10px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty-slot{width:22%;height:100%;background:transparent;border:0;display:block;pointer-events:none}
+#view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
+#context-menu{position:absolute;z-index:20;min-width:170px;max-width:min(240px,80%);padding:5px;background:linear-gradient(145deg,#49304f,#1a1025);border:2px solid #d8b46b;box-shadow:0 6px 18px #000c,inset 0 0 0 1px #fff2}#context-menu[hidden]{display:none}#context-menu .menu-heading{padding:5px 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;border-bottom:1px solid #80613d}#context-menu button{display:block;width:100%;margin:2px 0;text-align:left;background:linear-gradient(180deg,#493653,#261a32);border:1px solid transparent;padding:8px 10px;font:12px Georgia,serif}#context-menu button:hover,#context-menu button:focus{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)}#hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
+#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=2') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
+.panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
+.panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
+.label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
+#verbs{position:absolute;left:12.55%;top:3.4%;width:51.3%;height:84.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:1.05%;row-gap:4.5%;align-items:stretch;justify-items:stretch;pointer-events:none}
+#verbs .verb-button{position:relative;display:block;box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;transform:none!important;pointer-events:auto;touch-action:manipulation;border-radius:0!important;outline-offset:-3px}
+#verbs .verb-button:focus-visible{outline:2px solid #fff0a8}
+#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:67.3%;top:8%;width:29.3%;height:62%;display:flex;align-items:center;gap:4%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b}
+#inventory .item-btn{position:relative;flex:0 0 22%;width:22%;height:100%;min-width:0;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
+#inventory::-webkit-scrollbar{height:5px}
+#inventory::-webkit-scrollbar-track{background:#21132b}
+#inventory::-webkit-scrollbar-thumb{background:#b58a4d;border-radius:4px}
+#inventory .empty-slot{display:none}
+button{appearance:none;position:relative;background:linear-gradient(180deg,#665075 0,#3b294a 48%,#25192f 100%);color:#f5e8ca;border:1px solid #b18b55;border-radius:2px;padding:7px 10px;margin:0;font:11px Georgia,serif;letter-spacing:.5px;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #100a17,0 2px 3px #0008;cursor:pointer;transition:filter .12s,transform .12s}
+button:hover{filter:brightness(1.25);border-color:#f0d48b}
+button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}#verbs .verb-button:active{transform:none!important}
+button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg,#f5df9e,#b88a49);border-color:#fff0b8;text-shadow:none;box-shadow:inset 0 1px #fff9,0 0 0 1px #684a2a,0 0 8px #e8c87988}
+#inventory{min-height:0;align-items:center}
+.item-btn{min-width:0;width:22%;height:100%;padding:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;text-align:center;justify-content:center;font-size:10px}
+.item-btn:before{content:none}
+#status{position:relative;margin-top:8px;padding:12px 16px 13px;min-height:58px;background:linear-gradient(180deg,#1d1427,#120d1b);border:1px solid #87643e;box-shadow:inset 0 1px 0 #fff1,0 3px 8px #0008;color:#f0dfbd;font:13px/1.5 Georgia,serif}
+#status:before{content:"JUAN";position:absolute;right:12px;bottom:5px;color:#d4b16a33;font:bold 10px Georgia,serif;letter-spacing:2px}
+#save-load{position:absolute;right:1%;top:2%;display:flex;gap:4px}#save,#load{font-size:9px;padding:4px 6px;opacity:.88}
+@media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{margin-top:5px}#verbs{gap:1px}#save-load{display:none}button{padding:5px 3px;font-size:9px}#status{font-size:12px}.item-btn{font-size:8px}}
+<style>
+#lab-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;background:linear-gradient(180deg,#34243e,#1b1225);border:1px solid #a17b48;box-shadow:inset 0 1px #fff2,0 3px 8px #0008}
+#lab-tools label{font:10px Georgia,serif;letter-spacing:1.4px;color:#e8c879}
+#lab-tools select,#lab-tools button{min-height:32px}
+#lab-tools select{background:#21152d;color:#f3e4c4;border:1px solid #a17b48;padding:6px 9px;font:12px Georgia,serif;min-width:170px}
+#lab-status{margin-left:auto;color:#d5c3a4;font:10px Georgia,serif;letter-spacing:1px}
+.lab-note{margin:0 0 8px;color:#cbb6d3;font:11px/1.45 Georgia,serif}
+@media(max-width:520px){#lab-status{width:100%;margin-left:0}}
+</style></style></head><body><main id="game">\n<div id="lab-tools"><label for="lab-scene">SCENE</label><select id="lab-scene"><option value="0">Juan’s Bedroom · Villena</option><option value="1">El Pirata · Costa Blanca</option></select><button id="lab-reset" type="button">RESET SCENE</button><span id="lab-status">SCENE LAB · TEST BUILD</span></div><p class="lab-note">Development test mode. Jump directly between available locations, inspect interactions, and reset the current scene. Story progress and normal save slots are kept separate.</p>
+<header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">SCENE LAB&nbsp; · &nbsp;DEVELOPMENT TEST BUILD</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
+<div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
+<div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load" hidden><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
+<div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
+</main>
+<script src="js/scene/scene-registry.js"></script>
+<script src="js/scene/navigation.js"></script>
+<script src="data/scenes/scenes.js"></script>
+<script>
+(()=>{
+const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
+if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
+ctx.imageSmoothingEnabled=false;
+window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
+window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
+const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-walk.png';portraitBarman.src='assets/el-pirata.png';
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};\nconst labSceneSelect=document.querySelector('#lab-scene');\nfunction resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+const SAVE_KEY='lsj-save-v1';
+const hotspots=[
+[
+{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
+{name:'Bedroom door',x:0,y:40,w:55,h:350,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
+{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},
+{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'},
+{name:'Bed',x:620,y:285,w:250,h:145,look:'A large bed, neatly made. Juan considers testing the mattress, then remembers he has a quest.'},
+{name:'Bed pillows',x:675,y:295,w:170,h:65,look:'Two plump pillows. They look considerably more rested than Juan.'},
+{name:'Bedspread',x:650,y:345,w:210,h:75,look:'A blue bedspread with a suspiciously inviting texture.'},
+{name:'Bedroom carpet',x:285,y:385,w:410,h:115,look:'A patterned rug. It has seen many guests and kept all their secrets.'},
+{name:'Landscape painting',x:490,y:115,w:80,h:95,look:'A small framed landscape. A coastal scene, perhaps a hint of things to come.'},
+{name:'Wall picture',x:735,y:70,w:95,h:110,look:'A framed view of the Mediterranean. Not a bad place to spend an afternoon.'},
+{name:'Bedside lamp',x:885,y:310,w:65,h:65,look:'A brass lamp with a warm shade. Its switch looks temptingly ordinary.'},
+{name:'Bedside drawer',x:850,y:375,w:95,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is already open. The brass key is inside.')}},
+{name:'Bedroom chair',x:495,y:285,w:95,h:130,look:'A wooden chair. It has the posture of a strict schoolteacher.'},
+{name:'Balcony shutters',x:150,y:55,w:335,h:300,look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
+{name:'Potted plant',x:35,y:340,w:105,h:125,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
+{name:'Terracotta floor',x:100,y:430,w:730,h:105,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
+],
+[
+{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()}},
+{name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')} },
+{name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},
+{name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'},
+{name:'Bar stools',x:260,y:365,w:120,h:100,look:'A row of stools. One has a slight wobble.'},
+{name:'Wall mirror',x:390,y:80,w:130,h:110,look:'A slightly cloudy mirror. Juan would approve of the lighting.'},
+{name:'Framed photograph',x:550,y:80,w:115,h:105,look:'A photograph of the beach before the promenade got busy.'},
+{name:'Tapas poster',x:690,y:90,w:95,h:140,look:'A colourful poster advertising the house special. The price is written in suspiciously small print.'},
+{name:'Cafe table',x:35,y:365,w:130,h:110,look:'A small round table with a ring left by somebody’s glass.'},
+{name:'Cafe chairs',x:100,y:390,w:150,h:95,look:'A couple of empty chairs. They look more comfortable than the stools.'},
+{name:'Floor tiles',x:250,y:445,w:650,h:90,look:'The terrace tiles are warm from the afternoon sun.'},
+{name:'Terrace plants',x:0,y:270,w:95,h:170,look:'A large potted plant. It provides shade and a little privacy.'}
+]
+];
+/* Scene-authored polygons replace the earlier guessed rectangle collision boxes. */
+const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
+LSJSceneData.forEach(def=>sceneRegistry.register(def));
+const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+const sceneIds=['bedroom','el-pirata'];
+function makePath(tx,ty){
+ const def=sceneRegistry.get(sceneIds[scene]);
+ return navigator.findPath(def,{x,y},{x:tx,y:ty});
+}
+function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.')}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
+document.querySelector('#save').addEventListener('click',saveGame);
+document.querySelector('#load').addEventListener('click',loadGame);\ndocument.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));\nlabSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
+function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 0%';portrait.style.objectFit=who==='BARMAN'?'cover':'contain'}
+function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
+const contextMenu=document.querySelector('#context-menu');
+function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
+function showContextMenu(hit,isKey,clientX,clientY){
+ const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Barman'?['LOOK','TALK']:hit.name==='Bedroom door'||hit.name==='Bar door'?['LOOK','USE','OPEN','CLOSE','PUSH','PULL']:hit.name==='Bedside drawer'||hit.name==='Bedside table'?['LOOK','USE','OPEN','CLOSE','PULL']:['LOOK','TALK','USE','PICK UP'];
+ contextMenu.replaceChildren();
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
+ options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
+ const vr=view.getBoundingClientRect();contextMenu.style.left=Math.max(4,Math.min(vr.width-contextMenu.offsetWidth-6,clientX-vr.left))+'px';contextMenu.style.top=Math.max(4,Math.min(vr.height-contextMenu.offsetHeight-6,clientY-vr.top))+'px';contextMenu.hidden=false;
+}
+function openDialogueMenu(){setSpeaker('BARMAN');
+ contextMenu.replaceChildren();
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='BARMAN · WHAT DO YOU ASK?';contextMenu.append(heading);
+ const choices=[
+ ['Ask about the beach','BARMAN: “The beach is lovely. The parking, less so. Go early unless you enjoy circling like a seagull.”'],
+ ['Ask about the hotel','BARMAN: “There are several hotels along the coast. If you want recommendations, ask someone who has actually slept in them.”'],
+ ['Ask about the local women','BARMAN: “Costa Blanca has all sorts. Best advice? Be polite, buy your own drinks, and listen more than you talk.”'],
+ ['Ask about the bar','BARMAN: “El Pirata has been here for years. The furniture is older than some of the stories told over it.”']
+ ];
+ choices.forEach(([label,response])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{closeContextMenu();say(response)});contextMenu.append(b)});
+ const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',closeContextMenu);contextMenu.append(leave);
+ contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
+
+function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
+function renderInventory(){
+ inventory.replaceChildren();
+ if(!items.length){inventory.innerHTML='';return}
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key-inventory.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+}
+function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
+const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
+function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verb===v));updateHud();say(v+' selected. Choose something in the scene.')}
+['LOOK','PICK UP','USE','OPEN','CLOSE','TALK','PUSH','PULL','GIVE','WALK'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.setAttribute('aria-label',v);b.title=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+function characterScale(footY){
+ const def=sceneRegistry.get(sceneIds[scene]);
+ const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
+ if(!points.length)return .85;
+ if(footY<=points[0].y)return points[0].scale;
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i];
+  if(footY<=b.y){const t=(footY-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}
+ }
+ return points[points.length-1].scale;
+}
+function draw(){
+ctx.clearRect(0,0,960,540);
+if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
+if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
+/* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
+if(sprite.complete){
+ const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y);
+ const dh=fh*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
+ ctx.save();
+ if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
+ else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
+ ctx.restore();
+}
+/* Temporary, tightly bounded counter-fascia occlusion.
+   Do not repaint the whole bar: that hid Juan behind posts and unrelated props.
+   This polygon follows only the solid front panel below the counter lip. */
+if(scene===1&&bg[1].complete){
+ ctx.save();
+ ctx.beginPath();
+ ctx.moveTo(355,365);
+ ctx.lineTo(960,365);
+ ctx.lineTo(960,455);
+ ctx.lineTo(355,455);
+ ctx.closePath();
+ ctx.clip();
+ ctx.drawImage(bg[1],0,0,960,540);
+ ctx.restore();
+}
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
+requestAnimationFrame(draw)
+}
+function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function approachPoints(hit,isKey){
+ if(isKey||hit.name==='Bedside table')return [{x:820,y:430},{x:820,y:470},{x:830,y:380}];
+ if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
+ if(hit.name==='Window')return [{x:350,y:400},{x:350,y:430},{x:320,y:400}];
+ if(hit.name==='Dresser')return [{x:470,y:450},{x:470,y:490},{x:730,y:450}];
+ if(hit.name==='Barman')return [{x:600,y:440},{x:450,y:440},{x:760,y:440}];
+ if(hit.name==='Bar door')return [{x:180,y:440},{x:180,y:490},{x:180,y:380}];
+ if(hit.name==='Menu board')return [{x:780,y:360},{x:780,y:410},{x:760,y:360}];
+ if(hit.name==='Counter')return [{x:500,y:440},{x:150,y:440},{x:820,y:440}];
+ const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2;
+ return [{x:hit.x-24,y:cy},{x:hit.x+hit.w+24,y:cy},{x:cx,y:hit.y-24},{x:cx,y:hit.y+hit.h+24}];
+}
+function performAction(hit,isKey){
+ if(hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else setSpeaker('JUAN');
+ if(selectedItem){
+  if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
+  useInventoryItem(selectedItem,hit);return;
+ }
+ if(verb==='PICK UP'){
+  if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;updateHud();say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
+  else if(hit&&hit.name==='Bedside table'&&!flags.drawer)say('The drawer is shut. Juan should open it first.');
+  else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
+  else say('Juan: “I’m not carrying home the furniture.”');
+  return;
+ }
+ if(!hit)return;
+ if(verb==='LOOK'){say(hit.look);return}
+ if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='USE'||verb==='OPEN'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='CLOSE'){
+  if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
+  else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
+  else say('Juan cannot see anything here that needs closing.');
+  return;
+ }
+ if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
+ if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PULL'){if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+}
+function useInventoryItem(item,hit){
+ const pair=item+'|'+hit.name;
+ const combinations={
+  'Brass key|Bedroom door':()=>{
+   if(scene!==0){say('The brass key does not fit anything here.');return}
+   flags.roomkey=true;selectedItem=null;renderInventory();
+   scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+   say('The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket.');
+  }
+ };
+ if(combinations[pair]){combinations[pair]();return}
+ say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
+}
+function beginInteraction(hit,isKey){
+ const spots=approachPoints(hit,isKey);let best=null;
+ for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
+ if(!best){say('Juan cannot find a clear way to get close enough.');return}
+ pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
+ path=best.route;walking=path.length>0;
+ if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
+ else say('Juan walks over to '+(isKey?'the brass key':hit.name)+'…');
+}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
+c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
+c.addEventListener('contextmenu',e=>{
+ e.preventDefault();
+ const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
+ const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+ const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+ if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
+});
+document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
+c.addEventListener('click',e=>{
+const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
+const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
+beginInteraction(hit,keyHit);
+});
+function loop(){updateHud();draw()}
+[...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
+/* Start the renderer immediately. Never wait for every image before showing the interface. */
+renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
+})();
+</script></body></html>
