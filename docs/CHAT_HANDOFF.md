@@ -216,3 +216,11 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - That rollback was superseded on 16 December 2026 by the full-body transparent sprite and layering integration documented in the current section above.
 - The latest asset commit `79e593fc6447a73666d81fbba291c27e9884353e` and Scene Lab layering commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f` are both in the current main history; the asset commit's Pages deployment succeeded.
 - Keep this section as historical context only. For current status, use “Front-facing idle sprite integration” above.
+
+
+## Idle sprite follow-up (16 Dec 2026)
+- User confirms idle is now visible in Scene Lab.
+- Idle should not be enlarged beyond the walking GIF. Keep idle scale at `characterScale(y)*0.90`.
+- User requests a noticeably redder/warm cream suit tone; current idle canvas filter is `brightness(0.94) sepia(0.52) saturate(1.45) hue-rotate(-18deg)`.
+- Preserve the direct canvas drawing approach and left-facing mirrored positioning fix. Do not change the walking GIF.
+- Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its Pages deployment failed because rerunning the failed job produced duplicate `github-pages` artifacts. Trigger a fresh push deployment rather than rerunning that same job. Visual confirmation of the latest red tint is still pending.
