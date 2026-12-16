@@ -111,3 +111,13 @@ When the user gives feedback that establishes a reusable production requirement,
 - Character hotspots must be placed over the visible person, remain separately selectable when people stand near one another, and route through the same interaction and portrait system as other characters.
 - A person may be intentionally non-talkable only when the scene fiction clearly supports it (for example, a distant person behind glass or an unreachable figure). They should still be lookable if visibly notable.
 - Scene briefs and QA checklists must enumerate all notable people in the artwork and verify LOOK and TALK behaviour for each one.
+
+
+## 11. Character scale and perspective matching
+
+- Juan's on-screen size must match the apparent scale of other people and scene objects at the same depth. He must not read as noticeably smaller or larger than nearby characters without a clear perspective reason.
+- Character sprite scale must be calibrated against visible environmental references (bar stools, counter height, tables, doors and other people), not chosen in isolation.
+- Each scene must define a consistent perspective scale model for the walk plane, with documented reference positions and expected character heights at near, middle and far depths.
+- Compare Juan and every NPC at equivalent floor depth during scene QA. Check head height, body height, foot placement and apparent contact with the floor.
+- Do not compensate for an incorrectly sized character by changing only the floor position or cropping the sprite. Fix the source sprite dimensions, scale mapping or scene perspective as appropriate.
+- Re-test occlusion and interaction approach positions after any scale adjustment.
