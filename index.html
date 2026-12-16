@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;background:#10091c;color:#f8e9c5;font-family:Georgia,serif;display:flex;justify-content:center;padding:10px}
 #game{width:min(100%,960px);background:#201136;border:4px solid #d9b45f;box-shadow:0 0 30px #000}
 header{padding:10px 14px;border-bottom:3px solid #9a7541;color:#e8c66f}h1{font-size:clamp(18px,4vw,27px);margin:0}.tag{font:12px Arial;color:#d4c3df;margin-top:3px}
-#view{position:relative;background:#160e20}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
+#view{position:relative;background:#160e20}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}#hover-name{position:absolute;display:none;pointer-events:none;background:#120b20ee;border:1px solid #d9b45f;color:#fff0c9;padding:5px 8px;font:12px Arial;z-index:2;white-space:nowrap;box-shadow:0 2px 6px #000}
 #controls{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:10px;background:#160d25}
 .panel{border:2px solid #8e6d49;padding:8px;min-height:75px}.label{font:bold 12px Arial;letter-spacing:2px;color:#e8c66f;margin-bottom:8px}
 button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11px;font:13px Arial;margin:2px;cursor:pointer}button.active{background:#76522d}
@@ -13,14 +13,14 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 @media(max-width:560px){#controls{grid-template-columns:1fr}}
 </style></head><body><main id="game">
 <header><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR · TWO-SCENE VGA DEMO · ACT I</div></header>
-<div id="view"><canvas id="screen" width="960" height="540"></canvas></div>
+<div id="view"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
 <div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
 <section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div></section></div>
 <div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div>
 </main>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
+const c=document.querySelector('#screen'),ctx=c.getContext('2d'),hoverName=document.querySelector('#hover-name');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
 let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const hotspots=[
@@ -39,6 +39,9 @@ if(sprite.complete){let fw=sprite.width/4,fh=sprite.height;ctx.save();if(facing=
 if(walking){let dx=targetX-x,dy=targetY-y,d=Math.hypot(dx,dy);if(d<4){walking=false;x=targetX;y=targetY}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';x+=dx/d*3.2;y+=dy/d*3.2;frame=(frame+.16)%4}}
 requestAnimationFrame(draw)
 }
+function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';return hotspots[scene].find(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h)?.name||''}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
+c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
