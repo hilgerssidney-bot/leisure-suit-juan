@@ -204,3 +204,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Scene Lab now loads this idle asset into a fixed 360×460 canvas, bottom-aligning the pose. When Juan is not moving, this front-facing pose is displayed; while moving, the existing approved six-frame GIF remains active.
 - Existing walk GIF asset and gait frames are unchanged.
 - Integration commit pending deployment and visual QA. Check idle sprite load, transparency, foot baseline, and transition between idle and walk in the live Scene Lab before marking approved.
+
+
+## Black-screen rollback (16 December 2026)
+
+- The idle-front sprite integration commit `55ca070f3afcff2f9147304a51c29de71be6ab78` triggered GitHub Actions run `49902001976`, which failed at the Deploy step. The site may have remained on an inconsistent/older published state.
+- Restored `scene-lab.html` to the last known source version before idle-front integration in commit `f29842bf84fef146a5e5214b5f64876de7f53841`.
+- This rollback restores the previous GIF-based idle snapshot implementation and the existing six-frame walk GIF. The front-facing idle image is not wired in.
+- Rollback deployment has not yet appeared in Actions. Do not tell user the black screen is fixed until a successful deployment is confirmed and the Scene Lab is checked.
+- The failed run's job summary shows checkout/configuration/upload succeeded; the Deploy step itself failed. Root cause is not yet established. Inspect deployment logs if the issue recurs.
