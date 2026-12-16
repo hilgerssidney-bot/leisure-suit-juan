@@ -1,0 +1,40 @@
+{
+  "id": "example-scene",
+  "canvas": { "width": 640, "height": 360, "palette": "shared-vga-256" },
+  "assets": {
+    "background": "assets/scenes/example/background.png",
+    "foreground": ["assets/scenes/example/foreground/counter-front.png"],
+    "objects": "assets/scenes/example/objects/"
+  },
+  "perspective": {
+    "footAnchor": true,
+    "scaleByFootY": [
+      { "y": 120, "scale": 0.62 },
+      { "y": 300, "scale": 1.08 }
+    ]
+  },
+  "navigation": {
+    "walkablePolygons": [],
+    "obstaclePolygons": []
+  },
+  "objects": [
+    {
+      "id": "example-drawer",
+      "name": "Drawer",
+      "sprite": "assets/scenes/example/objects/drawer.png",
+      "anchor": { "x": 0, "y": 0 },
+      "hotspot": [],
+      "approachPoints": [],
+      "collisionPolygon": [],
+      "verbs": ["LOOK", "OPEN", "CLOSE", "PULL"],
+      "initialState": "closed",
+      "states": {
+        "closed": { "frame": "closed.png" },
+        "opening": { "frames": ["opening-01.png", "opening-02.png"], "next": "open" },
+        "open": { "frame": "open.png" },
+        "closing": { "frames": ["closing-01.png", "closing-02.png"], "next": "closed" }
+      },
+      "saveState": true
+    }
+  ]
+}
