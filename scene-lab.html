@@ -89,22 +89,22 @@ function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[]
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
-{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
-{name:'Bedroom door',x:0,y:40,w:55,h:350,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
-{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},
-{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'},
-{name:'Bed',x:620,y:285,w:250,h:145,look:'A large bed, neatly made. Juan considers testing the mattress, then remembers he has a quest.'},
-{name:'Bed pillows',x:675,y:295,w:170,h:65,look:'Two plump pillows. They look considerably more rested than Juan.'},
-{name:'Bedspread',x:650,y:345,w:210,h:75,look:'A blue bedspread with a suspiciously inviting texture.'},
-{name:'Bedroom carpet',x:285,y:385,w:410,h:115,look:'A patterned rug. It has seen many guests and kept all their secrets.'},
-{name:'Landscape painting',x:490,y:115,w:80,h:95,look:'A small framed landscape. A coastal scene, perhaps a hint of things to come.'},
-{name:'Wall picture',x:735,y:70,w:95,h:110,look:'A framed view of the Mediterranean. Not a bad place to spend an afternoon.'},
-{name:'Bedside lamp',x:885,y:310,w:65,h:65,look:'A brass lamp with a warm shade. Its switch looks temptingly ordinary.'},
-{name:'Bedside drawer',x:850,y:375,w:95,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is already open. The brass key is inside.')}},
-{name:'Bedroom chair',x:495,y:285,w:95,h:130,look:'A wooden chair. It has the posture of a strict schoolteacher.'},
-{name:'Balcony shutters',x:150,y:55,w:335,h:300,look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
-{name:'Potted plant',x:35,y:340,w:105,h:125,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
-{name:'Terracotta floor',x:100,y:430,w:730,h:105,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
+{name:'Bedside table',x:870,y:315,w:90,h:195,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
+{name:'Bedroom door',x:0,y:25,w:105,h:475,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
+{name:'Window',x:225,y:95,w:170,h:170,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},
+{name:'Dresser',x:535,y:175,w:155,h:225,look:'A polished dresser. The mirror suggests Juan is ready for anything.'},
+{name:'Bed',x:680,y:205,w:280,h:285,look:'A large bed, neatly made. Juan considers testing the mattress, then remembers he has a quest.'},
+{name:'Bed pillows',x:700,y:265,w:220,h:95,look:'Two plump pillows. They look considerably more rested than Juan.'},
+{name:'Bedspread',x:680,y:315,w:270,h:160,look:'A blue bedspread with a suspiciously inviting texture.'},
+{name:'Bedroom carpet',x:245,y:410,w:510,h:130,look:'A patterned rug. It has seen many guests and kept all their secrets.'},
+{name:'Landscape painting',x:560,y:95,w:105,h:145,look:'A small framed landscape. A coastal scene, perhaps a hint of things to come.'},
+{name:'Wall picture',x:760,y:65,w:125,h:165,look:'A framed view of the Mediterranean. Not a bad place to spend an afternoon.'},
+{name:'Bedside lamp',x:880,y:285,w:70,h:85,look:'A brass lamp with a warm shade. Its switch looks temptingly ordinary.'},
+{name:'Bedside drawer',x:875,y:385,w:80,h:70,look:'The drawer has a tiny brass handle. It might be worth opening.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is already open. The brass key is inside.')}},
+{name:'Bedroom chair',x:375,y:235,w:145,h:190,look:'A wooden chair. It has the posture of a strict schoolteacher.'},
+{name:'Balcony shutters',x:165,y:55,w:300,h:225,regions:[{x:165,y:55,w:65,h:225},{x:390,y:70,w:75,h:210}] },look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
+{name:'Potted plant',x:125,y:255,w:155,h:205,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
+{name:'Terracotta floor',x:0,y:455,w:960,h:85,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
 ],
 [
 {name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()}},
@@ -200,7 +200,8 @@ if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
 }
 requestAnimationFrame(draw)
 }
-function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
+function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(isKey||hit.name==='Bedside table')return [{x:820,y:430},{x:820,y:470},{x:830,y:380}];
  if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
