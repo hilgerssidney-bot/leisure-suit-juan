@@ -191,12 +191,12 @@ const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
 if(idleReady&&!walking){
  const scale=characterScale(y)*0.90,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
- const split=260,upperHeight=300,lowerHeight=dh-upperHeight;
+ const split=260,upperHeight=dh*(300/540),lowerHeight=dh-upperHeight;
  ctx.save();
  ctx.filter='brightness(0.94) sepia(0.44) saturate(1.28) hue-rotate(-12deg)';
  if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);}
  const left=facing==='left'?-dw/2:x-dw/2,top=y-dh;
- ctx.drawImage(idle,0,0,idle.naturalWidth,split,left,top,dw,upperHeight*scale/scale);
+ ctx.drawImage(idle,0,0,idle.naturalWidth,split,left,top,dw,upperHeight);
  ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,left,top+upperHeight,dw,lowerHeight);
  ctx.restore();
 }
