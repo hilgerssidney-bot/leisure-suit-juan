@@ -190,14 +190,18 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
 if(idleReady&&!walking){
- const scale=characterScale(y)*0.90,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
+ const scale=characterScale(y)*1.08,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
  const split=260,upperHeight=dh*(300/540),lowerHeight=dh-upperHeight;
  ctx.save();
  ctx.filter='brightness(0.94) sepia(0.44) saturate(1.28) hue-rotate(-12deg)';
- if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);}
- const left=facing==='left'?-dw/2:x-dw/2,top=y-dh;
- ctx.drawImage(idle,0,0,idle.naturalWidth,split,left,top,dw,upperHeight);
- ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,left,top+upperHeight,dw,lowerHeight);
+ if(facing==='left'){
+  ctx.translate(x,y);ctx.scale(-1,1);
+  ctx.drawImage(idle,0,0,idle.naturalWidth,split,-dw/2,-dh,dw,upperHeight);
+  ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,-dw/2,-dh+upperHeight,dw,lowerHeight);
+ }else{
+  ctx.drawImage(idle,0,0,idle.naturalWidth,split,x-dw/2,y-dh,dw,upperHeight);
+  ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,x-dw/2,y-dh+upperHeight,dw,lowerHeight);
+ }
  ctx.restore();
 }
 if(actorReady){
