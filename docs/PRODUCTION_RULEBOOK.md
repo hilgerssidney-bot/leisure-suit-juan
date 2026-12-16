@@ -351,3 +351,11 @@ When the user gives feedback that establishes a reusable production requirement,
 - The example female NPC designs on the extended sheet are style and character-design references for adult women. They do not automatically define the final cast, scene placement, outfits or story roles; those are decided in the relevant scene brief.
 - Preserve the existing sheets as source references. Do not regenerate or replace them unless the user explicitly requests a new character design direction.
 - Before creating Juan sprites, portraits, expressions, costume variants or NPC designs, check these sheets alongside the approved facial photo and side-profile reference, and retain consistency in proportions, facial identity, costume, palette and painted rendering style.
+
+
+## 29. Juan's in-game speaker portrait
+
+- The lower-left speaker panel must use the dedicated painted Juan head-and-shoulders portrait derived from the approved **Spelpersonageblad Leisure Suit Juan.png** character sheet.
+- The production asset is `assets/juan-speaker-portrait.png` (225×145 PNG). Use it for Juan's speaker identity; do not use the walking sprite sheet or a full-body animation frame as the portrait.
+- Display the portrait with a clean crop/fill in the speaker panel, preserving facial proportions and avoiding pixelated scaling. Keep the speaker name visible beneath it.
+- Character portraits for other speakers remain separate assets and must not be substituted with arbitrary crops of a full scene background as final artwork.
