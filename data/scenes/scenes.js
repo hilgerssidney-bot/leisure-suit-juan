@@ -5,12 +5,20 @@
   root.LSJSceneData=[
     {
       id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/bedroom.png"},
-      walkable:[poly("tiled-floor",[{x:0,y:352},{x:960,y:352},{x:960,y:540},{x:0,y:540}])],
+      walkable:[
+        poly("tiled-floor",[
+          {x:0,y:340},{x:105,y:342},{x:175,y:355},{x:270,y:360},
+          {x:350,y:352},{x:430,y:355},{x:500,y:365},{x:560,y:382},
+          {x:610,y:414},{x:660,y:432},{x:760,y:438},{x:850,y:438},
+          {x:960,y:440},{x:960,y:540},{x:0,y:540}
+        ])
+      ],
       obstacles:[
-        poly("left-plant-and-chair",[{x:90,y:350},{x:180,y:350},{x:180,y:430},{x:90,y:430}]),
-        poly("dresser-and-mirror",[{x:350,y:245},{x:620,y:245},{x:620,y:375},{x:350,y:375}]),
-        poly("bed-footprint",[{x:620,y:285},{x:880,y:285},{x:880,y:420},{x:620,y:420}]),
-        poly("right-nightstand",[{x:875,y:325},{x:960,y:325},{x:960,y:420},{x:875,y:420}])
+        poly("left-plant-pot",[{x:105,y:365},{x:205,y:365},{x:205,y:430},{x:105,y:430}]),
+        poly("bedroom-chair",[{x:365,y:300},{x:505,y:300},{x:505,y:390},{x:365,y:390}]),
+        poly("dresser-and-mirror",[{x:390,y:245},{x:570,y:245},{x:570,y:375},{x:390,y:375}]),
+        poly("bed-footprint",[{x:640,y:300},{x:900,y:300},{x:900,y:420},{x:640,y:420}]),
+        poly("right-nightstand",[{x:900,y:335},{x:960,y:335},{x:960,y:435},{x:900,y:435}])
       ],
       entryPoints:[{id:"start",x:470,y:440,facing:"left"}],
       objects:[
