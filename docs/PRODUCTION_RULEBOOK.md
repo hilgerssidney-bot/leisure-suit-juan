@@ -359,3 +359,11 @@ When the user gives feedback that establishes a reusable production requirement,
 - The production asset is `assets/juan-speaker-portrait.png` (225×145 PNG). Use it for Juan's speaker identity; do not use the walking sprite sheet or a full-body animation frame as the portrait.
 - Display the portrait with a clean crop/fill in the speaker panel, preserving facial proportions and avoiding pixelated scaling. Keep the speaker name visible beneath it.
 - Character portraits for other speakers remain separate assets and must not be substituted with arbitrary crops of a full scene background as final artwork.
+
+
+## 30. Bedroom walk-through passage
+
+- The user approved the first bedroom blockout layout on 16 December 2026.
+- Juan must be able to walk through the passage between the bedroom dresser and the bed. The walkable polygon and collision footprints must preserve a continuous route through this gap, rather than treating the dresser and bed as one merged obstacle.
+- Keep the front-floor approach area open and ensure Juan's feet remain grounded and fully visible while moving through the passage.
+- The current screenshot-based geometry is only a planning estimate. Calibrate the actual polygons against the 960×540 background and verify the route in Scene Lab before marking it tested.
