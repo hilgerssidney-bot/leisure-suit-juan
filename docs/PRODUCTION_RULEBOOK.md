@@ -274,3 +274,15 @@ When the user gives feedback that establishes a reusable production requirement,
 - Scene Lab must expose the current scene's relevant animation states for direct testing without requiring story progression or revealing plot details.
 - Animation QA must check loop continuity, frame order, facing direction, foot anchoring, ground contact, character scale at different depths, interaction alignment, transparent edges and desktop/Android playback performance.
 - The frame counts above are initial production targets, not a reason to pad an animation with redundant frames. Motion must look deliberate and smooth at actual in-game display size.
+
+
+
+## 22. Juan's character design and recurring visual gag
+
+- Juan's approved character design includes broad shoulders and a recognisable, consistent build across all sprite frames, poses, portraits and scene depths.
+- His turquoise/blue sunglasses are removable. He may wear them or take them off when the scene or action calls for it; both appearances must clearly depict the same character.
+- A sock tucked inside the front of his trousers is a recurring visual gag, used as comic padding. Treat it as a deliberate character detail rather than an accidental sprite or costume inconsistency.
+- The player may have an optional action to lower Juan's trousers as part of the adult comedy. The depiction must remain fully non-explicit: no nudity or visible intimate anatomy. The joke is carried by Juan's pose, the sock gag where appropriate, and the other character's authored belittling or teasing remark.
+- The trousers action is optional and must not be forced on the player. It should have a clear way to restore Juan's normal appearance, and must not trap the player in an altered state.
+- Any such gag must remain consistent with the established irreverent adult-comedy tone and be represented through approved illustrated PNG character poses and reactions, not explicit imagery.
+- QA must check both sunglasses states, the recurring sock gag, the optional trousers state, the non-explicit framing, character continuity and the restore action.
