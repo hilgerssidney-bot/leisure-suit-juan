@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 20:04 UTC
+Last updated: 2026-12-16 20:15 UTC
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Branch: main
 Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
@@ -24,37 +24,52 @@ At the end of every work session:
 - Be explicit about what is actually committed, deployed and verified. A successful build alone does not prove visual correctness in the browser.
 - The user expects continuity between chats. This file is the handover mechanism; update it as part of the work, not as an optional extra.
 
-## Project rules
+## Project rules and character references
 
 - `docs/PRODUCTION_RULEBOOK.md` is the authoritative production rulebook. Read it before asset, scene, character, animation or interaction work.
 - Approved art direction: polished hand-painted late-1990s point-and-click adventure art, not photorealism.
 - Juan: broad shoulders, user's facial likeness, white suit and light-blue shirt, full feet visible, no cropped shoes.
 - Scene Lab must remain spoiler-free, allow direct scene selection and reset, and use test-only state.
 - User approves scenes and animation visually before they are marked tested/approved.
+- The primary consolidated character reference is the Library file **Spelpersonageblad Leisure Suit Juan.png** (Library file ID `libfile_2420f7dbeaf081918eed4abc6142e989`). It contains the overall Juan design, expressions, costume/accessory guidance, animation concepts and sample adult female NPC designs.
+- Supporting character sheets: **Juan: Retro Avonturengame Karakterblad.png** (Library file ID `libfile_90994e7e1b24819186d8a676eccc4a97`) and **Juan: Geschilderd Miami-vice personageblad.png** (Library file ID `libfile_3a0f2887a45c8191bc344191900abf0d`).
+- These sheets are design references, not ready-to-use production sprite sheets. Follow later explicit approvals in the rulebook if a sheet conflicts with them. Do not regenerate these sheets or crop their tiny animation samples as final assets.
+- The female NPC examples are visual design references only; final cast, placement and story roles remain scene-brief decisions.
 
 ## Current Scene Lab / walking animation status
 
 - Scene Lab page: `scene-lab.html`.
 - Current prototype scenes: Juan’s Bedroom and El Pirata.
-- Exact approved six-frame walking GIF from the user's existing assets:
-  - Library source file: `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`
-  - It is the uncropped 360×460, six-frame GIF, 180ms per frame, infinite loop.
-  - The corrected fifth frame has the contralateral pose: left leg forward, right leg back, right arm forward, left arm back.
-  - Use this existing GIF. Do not redraw it or substitute another walk cycle.
-- A six-frame horizontal PNG strip also exists in the Library, but it was not present in the GitHub repository when checked on 2026-12-16. Do not reference that PNG path unless it is actually committed and verified.
-- The previous canvas-based GIF implementation showed only one pose sliding. It was replaced with a native animated GIF image overlay so the browser plays the actual GIF frames.
-- Latest Scene Lab integration commit: `ca9692245f96db550f82f3766ccd7bb3e8140960`.
-- Latest deployment run: https://github.com/hilgerssidney-bot/leisure-suit-juan/actions/runs/49892171918
-- Deployment status at handoff: completed successfully for commit `ca9692245f96db550f82f3766ccd7bb3e8140960`.
-- Important: deployment success confirms publication, NOT that the user has visually verified the animation. Scene Lab still needs a hard refresh and visual check by the user.
-- Next action: ask the user to refresh the Scene Lab and check whether Juan is visible and whether all six frames animate while walking. If missing or wrong, inspect browser layout/asset loading and fix; do not assume.
+- The user has now confirmed that walking is fixed. Preserve the current working walk implementation; do not reopen or replace it without a new reported problem.
+- The corrected existing six-frame GIF remains a known source asset: Library file `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`, 360×460, six frames, 180ms each, infinite loop. The corrected fifth frame has the contralateral pose: left leg forward, right leg back, right arm forward, left arm back. Do not redraw or substitute it.
+- A separate six-frame horizontal PNG strip exists in the Library but was not in the GitHub repository when checked. Do not reference it unless it is committed and verified.
+- Scene Lab idle currently freezes a snapshot of the first GIF frame when not walking. This is a temporary idle pose, not a finished multi-frame idle animation.
+
+## Current scale calibration status
+
+- The scene definitions contain separate depth scale curves:
+  - Bedroom: foot Y 352 / scale 0.68 to foot Y 540 / scale 0.98.
+  - El Pirata: foot Y 418 / scale 0.72 to foot Y 540 / scale 0.90.
+- The Scene Lab applies an overall rendering multiplier of 0.52 to the depth scale. This replaced 0.42 in commit `ae3b460e3744c2d5f9459fedafa350398271715e` to increase Juan's apparent size by about 24%.
+- Deployment run `49893850862` completed successfully for that commit.
+- The user has not yet visually approved the new size against the bedroom door, bar stools, counter and barman. Treat 0.52 as a first calibration pass, not final approved scale.
+- Next visual task: have the user inspect both scenes at far, middle and near depth, then adjust the per-scene scale curves against environmental references rather than making arbitrary global changes.
+
+## Scene production status
+
+- The bedroom concept is a style/composition reference, not a final production asset or playable approved scene.
+- The current bedroom and El Pirata backgrounds are prototypes. Final production backgrounds, separated props/foreground layers, detailed hotspots and full scene QA remain outstanding.
+- Follow the scene-by-scene sequence in the rulebook: brief, blockout/walk-plane approval, background and separate assets, hotspots, navigation/perspective/depth, testing, user approval.
+- Do not begin the next scene before the current scene is tested and approved.
 
 ## Recent technical history
 
-- Commit `729d499e6d5710f973478edc9da96cd98a5a34f7`: added the original GIF asset and attempted canvas rendering. This displayed a single pose sliding.
-- Commit `205c102a9c7e65a24c8bfcf63c28fd21f30babaa`: changed the renderer to use a PNG strip, but that strip was not actually committed, so Juan disappeared.
-- Commit `ca9692245f96db550f82f3766ccd7bb3e8140960`: changed Scene Lab to use the original GIF as a native animated image overlay. Deployment succeeded.
-- Do not repeat the two failed approaches: GIF drawn into canvas, or reference to a missing PNG strip.
+- `729d499e6d5710f973478edc9da96cd98a5a34f7`: canvas GIF attempt showed one pose sliding.
+- `205c102a9c7e65a24c8bfcf63c28fd21f30babaa`: PNG-strip attempt referenced a strip that was not committed; Juan disappeared.
+- `ca9692245f96db550f82f3766ccd7bb3e8140960`: native animated GIF overlay.
+- `56cf5fd59fa654f2aa816af3625966b67f7902d5`: fixed duplicate `const view` declaration causing a black screen.
+- `5232e581ba7d33380aebd5631f905afda8de0121`: freezes Juan's idle pose while preserving the walking GIF.
+- `ae3b460e3744c2d5f9459fedafa350398271715e`: first overall character scale calibration pass, multiplier 0.52. Deployment succeeded.
 
 ## Working protocol for all future chats
 
@@ -67,6 +82,6 @@ Before coding:
 After coding:
 1. Run relevant syntax/build checks.
 2. Commit changes.
-3. Verify deployment of the exact commit.
+3. Verify deployment of the exact commit when a deployable change is made.
 4. Update this handoff with the result and next step.
 5. Give the user the updated stable test link and ask only for the specific visual approval needed.
