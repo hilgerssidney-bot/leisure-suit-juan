@@ -5,7 +5,7 @@ Scope: Juan's Bedroom, current prototype hotspot data in `scene-lab.html`, compa
 
 ## Current bedroom hotspot inventory
 
-The legacy Scene Lab currently defines these 17 targets:
+The legacy Scene Lab currently defines these 16 targets:
 
 | # | Hotspot | Current interaction state | Audit note |
 |---:|---|---|---|
@@ -25,7 +25,7 @@ The legacy Scene Lab currently defines these 17 targets:
 | 14 | Balcony shutters | LOOK, OPEN, CLOSE | Currently unreachable as a distinct target because its rectangle exactly matches Window and the hit test resolves equal-area ties to the earlier Window entry. |
 | 15 | Potted plant | LOOK | Decorative target. |
 | 16 | Terracotta floor | LOOK | Large environmental target; avoid it stealing furniture clicks. |
-| 17 | (No other bedroom target currently authored.) | | Do not invent extra props without inspecting the actual background plate. |
+
 
 ## Confirmed technical findings
 
@@ -64,3 +64,14 @@ The legacy Scene Lab currently defines these 17 targets:
 - Hotspot geometry correction: pending.
 - Scene Engine synchronization: pending.
 - Browser/touch interaction QA: pending.
+
+
+## Screenshot-based hotspot pass (16 December 2026)
+
+The user supplied a full Scene Lab screenshot showing the complete 960×540 bedroom plate. The legacy rectangle bounds have now been recalibrated against the visible furniture and architecture in that screenshot (commit 8bbf9525fa7635312282b11818a920d56ac8275e).
+
+- Bedroom door, window opening, dresser, bed, pillows, bedspread, carpet, paintings, lamp, drawer, chair, plant and floor bounds have been moved to the visible objects.
+- Balcony shutters now use two separate hit regions (left and right shutter panels) under one logical hotspot. The glass/opening remains its own Window hotspot, removing the former identical-rectangle collision.
+- The hotspot hit test now supports multiple regions for one object, and the same resolver is used by hover, click and context-menu hit testing.
+- This is a first screenshot-calibrated pass, not user-approved pixel-perfect geometry. It still needs browser QA on desktop and Android, especially overlaps around the bedside lamp/table/drawer and bed sub-targets.
+- Scene Engine metadata in data/scenes/scenes.js remains incomplete and is still not the source of truth for Scene Lab hit-testing.
