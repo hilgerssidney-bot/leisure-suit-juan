@@ -7,14 +7,14 @@
       id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/bedroom.png"},
       walkable:[poly("tiled-floor",[{x:0,y:352},{x:960,y:352},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
-        poly("bed-left-plant-and-chair",[{x:0,y:350},{x:165,y:350},{x:165,y:480},{x:0,y:480}]),
+        poly("left-plant-and-chair",[{x:90,y:350},{x:180,y:350},{x:180,y:430},{x:90,y:430}]),
         poly("dresser-and-mirror",[{x:350,y:245},{x:620,y:245},{x:620,y:375},{x:350,y:375}]),
-        poly("bed-footprint",[{x:620,y:315},{x:880,y:315},{x:880,y:520},{x:620,y:520}]),
-        poly("right-nightstand",[{x:865,y:350},{x:960,y:350},{x:960,y:480},{x:865,y:480}])
+        poly("bed-footprint",[{x:620,y:285},{x:880,y:285},{x:880,y:420},{x:620,y:420}]),
+        poly("right-nightstand",[{x:875,y:325},{x:960,y:325},{x:960,y:420},{x:875,y:420}])
       ],
       entryPoints:[{id:"start",x:470,y:440,facing:"left"}],
       objects:[
-        {id:"bedside-table",name:"Bedside table",anchor:{x:900,y:420},interactionPoints:[{x:820,y:430},{x:820,y:490}],layer:"characters",verbs:["LOOK","USE","OPEN","PICK UP"]},
+        {id:"bedside-table",name:"Bedside table",anchor:{x:900,y:420},interactionPoints:[{x:820,y:460},{x:820,y:495}],layer:"characters",verbs:["LOOK","USE","OPEN","PICK UP"]},
         {id:"bedroom-door",name:"Bedroom door",anchor:{x:40,y:350},interactionPoints:[{x:115,y:425},{x:115,y:490}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
         {id:"window",name:"Window",anchor:{x:240,y:220},interactionPoints:[{x:280,y:390},{x:330,y:410}],layer:"background",verbs:["LOOK","OPEN","CLOSE"]},
         {id:"dresser",name:"Dresser",anchor:{x:485,y:360},interactionPoints:[{x:320,y:430},{x:650,y:430}],layer:"characters",verbs:["LOOK","OPEN","CLOSE","USE"]}
@@ -25,9 +25,9 @@
       id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
       walkable:[poly("front-terrace-and-floor",[{x:0,y:418},{x:960,y:418},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
-        poly("left-cafe-table-and-chairs",[{x:55,y:405},{x:245,y:405},{x:245,y:505},{x:55,y:505}]),
-        poly("bar-counter-and-stools",[{x:365,y:350},{x:790,y:350},{x:790,y:470},{x:365,y:470}]),
-        poly("right-menu-stand",[{x:845,y:390},{x:955,y:390},{x:955,y:510},{x:845,y:510}])
+        poly("left-cafe-table-and-chairs",[{x:35,y:400},{x:255,y:400},{x:255,y:475},{x:35,y:475}]),
+        poly("bar-counter",[{x:365,y:335},{x:790,y:335},{x:790,y:425},{x:365,y:425}]),
+        poly("right-wall-fixture",[{x:900,y:330},{x:960,y:330},{x:960,y:410},{x:900,y:410}])
       ],
       entryPoints:[{id:"from-bedroom",x:120,y:510,facing:"right"}],
       objects:[
