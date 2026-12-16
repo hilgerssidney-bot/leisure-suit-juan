@@ -81,12 +81,17 @@ if(sprite.complete){
  else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
  ctx.restore();
 }
-/* The bar front is a foreground occluder. Re-draw its pixels over Juan so
-   he stands behind the counter rather than floating in front of it. */
+/* Temporary, tightly bounded counter-fascia occlusion.
+   Do not repaint the whole bar: that hid Juan behind posts and unrelated props.
+   This polygon follows only the solid front panel below the counter lip. */
 if(scene===1&&bg[1].complete){
  ctx.save();
  ctx.beginPath();
- ctx.moveTo(350,290);ctx.lineTo(960,290);ctx.lineTo(960,445);ctx.lineTo(350,445);ctx.closePath();
+ ctx.moveTo(355,365);
+ ctx.lineTo(960,365);
+ ctx.lineTo(960,455);
+ ctx.lineTo(355,455);
+ ctx.closePath();
  ctx.clip();
  ctx.drawImage(bg[1],0,0,960,540);
  ctx.restore();
