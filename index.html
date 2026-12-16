@@ -9,6 +9,14 @@ body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:f
 #game>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 11px;background:linear-gradient(180deg,#49334f,#21152e 55%,#180f24);border:1px solid #b18b50;border-bottom:3px solid #9a7541;box-shadow:inset 0 1px #fff3}
 h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text-shadow:0 2px 0 #4a2c25,0 3px 8px #000;font-weight:normal}
 .tag{margin-top:4px;color:#cbb6d3;font:10px/1.3 Georgia,serif;letter-spacing:2px}
+#hud{display:flex;gap:8px;color:#d9c6a2;font:10px Georgia,serif;letter-spacing:1.5px;text-align:right}
+.hud-cell{padding:5px 9px;border:1px solid #735438;background:#130d1d}
+.hud-value{display:block;color:#f1d58e;font-size:13px;margin-top:3px}
+.verb-button{min-width:76px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.verb-mark{font-size:14px;color:#e3c27b}
+button.active .verb-mark{color:#382536}
+.item-btn{display:inline-flex;align-items:center;gap:8px;min-width:112px}
+.item-btn img{width:26px;height:20px;object-fit:contain;image-rendering:pixelated}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 #hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
@@ -29,7 +37,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 #save,#load{margin-top:8px;font-size:10px;letter-spacing:1.5px;padding:6px 13px}
 @media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{grid-template-columns:1fr;gap:6px}.panel{min-height:0;padding:9px}button{padding:7px 8px;font-size:10px}#status{font-size:12px}}
 </style></head><body><main id="game">
-<header><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></header>
+<header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="view"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
 <div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
 <section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div><div style="margin-top:8px"><button id="save">SAVE</button><button id="load">LOAD</button></div></section></div>
@@ -40,7 +48,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
+const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action');
 if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
@@ -66,14 +74,16 @@ function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 function say(s){status.textContent=s}
+function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb}
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.textContent='Empty. A tragic state of affairs.';return}
- items.forEach(item=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.textContent=item;b.onclick=()=>{selectedItem=selectedItem===item?null:item;renderInventory();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')};inventory.append(b)});
+ items.forEach(item=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.onclick=()=>{selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')};inventory.append(b)});
 }
-function add(s){if(!items.includes(s))items.push(s);renderInventory()}
-function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
-['WALK','LOOK','TALK','USE','OPEN','CLOSE','PICK UP','GIVE','PUSH','PULL'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
+const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
+function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verb===v));updateHud();say(v+' selected. Choose something in the scene.')}
+['WALK','LOOK','TALK','USE','OPEN','CLOSE','PICK UP','GIVE','PUSH','PULL'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
  const def=sceneRegistry.get(sceneIds[scene]);
  const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
@@ -135,7 +145,7 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
+  if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;updateHud();say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
   else if(hit&&hit.name==='Bedside table'&&!flags.drawer)say('The drawer is shut. Juan should open it first.');
   else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
   else say('Juan: “I’m not carrying home the furniture.”');
@@ -190,6 +200,6 @@ beginInteraction(hit,keyHit);
 function loop(){draw()}
 [...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
-renderInventory();requestAnimationFrame(loop);
+renderInventory();updateHud();requestAnimationFrame(loop);
 })();
 </script></body></html>
