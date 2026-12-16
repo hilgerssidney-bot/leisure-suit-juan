@@ -367,3 +367,12 @@ When the user gives feedback that establishes a reusable production requirement,
 - Juan must be able to walk through the passage between the bedroom dresser and the bed. The walkable polygon and collision footprints must preserve a continuous route through this gap, rather than treating the dresser and bed as one merged obstacle.
 - Keep the front-floor approach area open and ensure Juan's feet remain grounded and fully visible while moving through the passage.
 - The current screenshot-based geometry is only a planning estimate. Calibrate the actual polygons against the 960×540 background and verify the route in Scene Lab before marking it tested.
+
+
+## 31. Stateful open/closed scene objects
+
+- Cupboards, drawers, doors, windows and shutters that support OPEN/CLOSE must have explicit game-state flags. LOOK must report the current state; OPEN and CLOSE must update it and respond correctly when the object is already in the requested state.
+- Keep interaction logic and object state independent from the background artwork. Do not postpone the logic until the art regeneration.
+- During high-quality scene regeneration, create matching, stylistically consistent open and closed visual states for each stateful fixture. Prefer separate transparent PNG object/foreground layers or state-specific scene assets so the state change is visibly rendered without repainting the entire background.
+- Do not claim a fixture visually opens merely because its logical flag changes. The visual state must be wired to the corresponding asset and checked in-game.
+- Scene reset and save/load behaviour must deliberately initialize or restore each fixture state. Test both transitions and repeated OPEN/CLOSE actions.
