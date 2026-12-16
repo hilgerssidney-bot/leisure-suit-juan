@@ -15,14 +15,14 @@ button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11p
 <header><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR · TWO-SCENE VGA DEMO · ACT I</div></header>
 <div id="view"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
 <div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
-<section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div></section></div>
+<section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div><div style="margin-top:8px"><button id="save">SAVE</button><button id="load">LOAD</button></div></section></div>
 <div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div>
 </main>
 <script>
 (()=>{
 const c=document.querySelector('#screen'),ctx=c.getContext('2d'),hoverName=document.querySelector('#hover-name');ctx.imageSmoothingEnabled=false;const status=document.querySelector('#status'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory');
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';
-let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};\nconst SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [{name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')}},{name:'Bedroom door',x:0,y:40,w:100,h:450,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=450;targetX=x;targetY=y;say('A short walk later, Juan arrives at El Pirata. The sea air is doing wonders for his hair.')}else say('The door is locked. There may be a key somewhere in this room.')}},{name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},{name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'}],
 [{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. First time here? The house rule is: no wet sandals on the bar.”')}},{name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')}},{name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},{name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'}]
@@ -68,15 +68,21 @@ function makePath(tx,ty){
  }
  return [];
 }
+function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.')}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;inventory.textContent=items.join(' · ')||'Empty. A tragic state of affairs.';say('Saved game loaded.')}catch(e){say('No saved game found.')}}
+document.querySelector('#save').addEventListener('click',saveGame);
+document.querySelector('#load').addEventListener('click',loadGame);
 function say(s){status.textContent=s}
 function add(s){if(!items.includes(s))items.push(s);inventory.textContent=items.join(' · ')}
 function setVerb(v){verb=v;[...verbs.children].forEach(b=>b.classList.toggle('active',b.textContent===v));say(v+' selected. Choose something in the scene.')}
 ['WALK','LOOK','TALK','USE','OPEN','PICK UP'].forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+function characterScale(footY){return Math.max(.62,Math.min(1.08,.62+(footY-350)/150*.46))}
 function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
-if(sprite.complete){let fw=sprite.width/4,fh=sprite.height;ctx.save();if(facing==='left'){ctx.translate(x+55,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-110,y-180,110,180)}else{ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,x-55,y-180,110,180)}ctx.restore();}
+/* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
+if(sprite.complete){const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y),dw=110*scale,dh=180*scale,dx=x-dw/2,dy=y-dh;ctx.save();if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);ctx.restore();}
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length)walking=false}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%4}}else walking=false;
 requestAnimationFrame(draw)
 }
