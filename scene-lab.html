@@ -83,9 +83,9 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='/leisure-suit-juan/assets/bedroom.png';bg[1].src='/leisure-suit-juan/assets/el-pirata.png';keyImg.src='/leisure-suit-juan/assets/brass-key.png';portraitJuan.src='/leisure-suit-juan/assets/juan-walk.png';portraitBarman.src='/leisure-suit-juan/assets/el-pirata.png';
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,windowOpen:false,shuttersOpen:false,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,windowOpen:false,shuttersOpen:false,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
@@ -227,13 +227,37 @@ function performAction(hit,isKey){
   return;
  }
  if(!hit)return;
- if(verb==='LOOK'){say(hit.look);return}
+ if(verb==='LOOK'){
+  const stateText={
+   'Bedside table':flags.drawer?'The bedside cabinet is open.':'The bedside cabinet is closed.',
+   'Bedside drawer':flags.drawer?'The drawer is open.':'The drawer is closed.',
+   'Dresser':flags.dresserOpen?'The dresser cupboard is open.':'The dresser cupboard is closed.',
+   'Window':flags.windowOpen?'The window is open.':'The window is closed.',
+   'Balcony shutters':flags.shuttersOpen?'The balcony shutters are open.':'The balcony shutters are closed.',
+   'Bedroom door':flags.bedroomDoorOpen?'The bedroom door is open.':'The bedroom door is closed.',
+   'Bar door':flags.barDoorOpen?'The bar door is open.':'The bar door is closed.'
+  };
+  say(hit.look+(stateText[hit.name]?' '+stateText[hit.name]:''));return
+ }
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
+ if(verb==='OPEN'){
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
+  if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
+  if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
+  if(flags[stateKey]){say(hit.name+' is already open.');return}
+  flags[stateKey]=true;
+  if(hit.name==='Bedside table'||hit.name==='Bedside drawer')say('Juan opens the bedside drawer. Inside lies a small brass key.');
+  else say('Juan opens the '+hit.name.toLowerCase()+'.');
+  return
+ }
  if(verb==='CLOSE'){
-  if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
-  else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
-  else say('Juan cannot see anything here that needs closing.');
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
+  if(!stateKey){say('Juan cannot find anything here that closes.');return}
+  if(!flags[stateKey]){say(hit.name+' is already closed.');return}
+  flags[stateKey]=false;
+  if(hit.name==='Bedside table'||hit.name==='Bedside drawer')say('Juan closes the bedside drawer with a quiet click.');
+  else say('Juan closes the '+hit.name.toLowerCase()+'.');
   return;
  }
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
