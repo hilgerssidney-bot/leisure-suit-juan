@@ -2,17 +2,34 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Leisure Suit Juan: The Costa Blanca Affair</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10091c;color:#f8e9c5;font-family:Georgia,serif;display:flex;justify-content:center;padding:10px}
-#game{width:min(100%,960px);background:#201136;border:4px solid #d9b45f;box-shadow:0 0 30px #000}
-header{padding:10px 14px;border-bottom:3px solid #9a7541;color:#e8c66f}h1{font-size:clamp(18px,4vw,27px);margin:0}.tag{font:12px Arial;color:#d4c3df;margin-top:3px}
-#view{position:relative;background:#160e20}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}#hover-name{position:absolute;display:none;pointer-events:none;background:#120b20ee;border:1px solid #d9b45f;color:#fff0c9;padding:5px 8px;font:12px Arial;z-index:2;white-space:nowrap;box-shadow:0 2px 6px #000}
-#controls{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:10px;background:#160d25}
-.panel{border:2px solid #8e6d49;padding:8px;min-height:75px}.label{font:bold 12px Arial;letter-spacing:2px;color:#e8c66f;margin-bottom:8px}
-button{background:#39224e;color:#f9edce;border:2px solid #a98955;padding:8px 11px;font:13px Arial;margin:2px;cursor:pointer}button.active{background:#76522d}
-#inventory{font:13px Arial;min-height:22px}.item-btn{margin:2px;background:#302044;border:1px solid #9a7541}.item-btn.selected{background:#9a7541;color:#160d25;outline:2px solid #f1d58a}#status{padding:12px;background:#0e0818;border-top:2px solid #8e6d49;font:14px/1.45 Arial;min-height:56px}
-@media(max-width:560px){#controls{grid-template-columns:1fr}}
+:root{--gold:#d8b46b;--gold-hi:#f5dfa2;--gold-dark:#76532d;--ink:#180f25;--plum:#30203d;--panel:#24182f;--cream:#f3e4c4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:clamp(6px,2vw,22px);color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#55415e 0,#21172b 42%,#0d0912 100%)}
+#game{width:min(100%,1120px);padding:7px;background:linear-gradient(135deg,#f1d99a 0,#805c32 13%,#d5b16a 25%,#4a2d24 48%,#c9a15b 76%,#6b472b 100%);border:1px solid #f7e3a8;box-shadow:0 18px 55px #000b,0 0 0 3px #241628,0 0 0 5px #a17b48}
+#game>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 11px;background:linear-gradient(180deg,#49334f,#21152e 55%,#180f24);border:1px solid #b18b50;border-bottom:3px solid #9a7541;box-shadow:inset 0 1px #fff3}
+h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text-shadow:0 2px 0 #4a2c25,0 3px 8px #000;font-weight:normal}
+.tag{margin-top:4px;color:#cbb6d3;font:10px/1.3 Georgia,serif;letter-spacing:2px}
+#view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
+#hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
+#controls{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.35fr);gap:8px;padding:9px 0 0;background:transparent}
+.panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
+.panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
+.label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
+#verbs,#inventory{position:relative;display:flex;flex-wrap:wrap;gap:4px}
+button{appearance:none;position:relative;background:linear-gradient(180deg,#665075 0,#3b294a 48%,#25192f 100%);color:#f5e8ca;border:1px solid #b18b55;border-radius:2px;padding:7px 10px;margin:0;font:11px Georgia,serif;letter-spacing:.5px;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #100a17,0 2px 3px #0008;cursor:pointer;transition:filter .12s,transform .12s}
+button:hover{filter:brightness(1.25);border-color:#f0d48b}
+button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}
+button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg,#f5df9e,#b88a49);border-color:#fff0b8;text-shadow:none;box-shadow:inset 0 1px #fff9,0 0 0 1px #684a2a,0 0 8px #e8c87988}
+#inventory{min-height:31px;align-items:flex-start}
+.item-btn{min-width:94px;text-align:left;background:linear-gradient(180deg,#51405b,#2a1e35);padding:8px 10px 8px 27px}
+.item-btn:before{content:"◆";position:absolute;left:9px;color:#d6b36d}
+#status{position:relative;margin-top:8px;padding:12px 16px 13px;min-height:58px;background:linear-gradient(180deg,#1d1427,#120d1b);border:1px solid #87643e;box-shadow:inset 0 1px 0 #fff1,0 3px 8px #0008;color:#f0dfbd;font:13px/1.5 Georgia,serif}
+#status:before{content:"JUAN";position:absolute;right:12px;bottom:5px;color:#d4b16a33;font:bold 10px Georgia,serif;letter-spacing:2px}
+#save,#load{margin-top:8px;font-size:10px;letter-spacing:1.5px;padding:6px 13px}
+@media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{grid-template-columns:1fr;gap:6px}.panel{min-height:0;padding:9px}button{padding:7px 8px;font-size:10px}#status{font-size:12px}}
 </style></head><body><main id="game">
-<header><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR · TWO-SCENE VGA DEMO · ACT I</div></header>
+<header><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></header>
 <div id="view"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div></div>
 <div id="controls"><section class="panel"><div class="label">ACTIONS</div><div id="verbs"></div></section>
 <section class="panel"><div class="label">POCKETS & POSSESSIONS</div><div id="inventory">Empty. A tragic state of affairs.</div><div style="margin-top:8px"><button id="save">SAVE</button><button id="load">LOAD</button></div></section></div>
