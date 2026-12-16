@@ -254,3 +254,23 @@ When the user gives feedback that establishes a reusable production requirement,
 - Object state transitions must be reversible where physically appropriate. Validate impossible or redundant actions with object-specific responses (for example, closing an already closed wardrobe).
 - Every state-dependent object must define its hotspot geometry, action availability, LOOK response, visual asset, contents visibility, walk/collision effects and persistence behaviour for each relevant state.
 - QA must test every valid transition and invalid/redundant action, visible artwork changes, newly revealed hotspots, pickup availability, collision/navigation changes, leaving and revisiting, save/load, and Scene Lab reset.
+
+
+
+## 21. Juan's 2D frame-by-frame animation standard
+
+- Juan is a fully illustrated 2D character animated frame by frame. Do not use a 3D-rendered character pipeline for the player character.
+- Character animation must match the approved hand-painted, illustrated late-1990s art direction. Sprite artwork must not look like pixel-art placeholders, vector shapes or photorealistic cut-outs.
+- Character frames are delivered as PNG artwork with transparency. Keep frame dimensions, character proportions, lighting, costume details and visual style consistent across each animation set.
+- Preserve a consistent foot anchor and ground contact across frames so Juan does not slide, bob unintentionally or float when animated. Both feet must remain visible whenever the scene framing permits.
+- Required core animation sets:
+  - Idle: approximately 8–12 frames, with subtle breathing, weight shifts and occasional natural head or gaze movement.
+  - Walking: approximately 8–12 frames for each required travel direction, with a readable, fluid loop and clear foot contact.
+  - Talking: approximately 6–8 frames, with expressive mouth changes and restrained hand/body gestures suitable for dialogue.
+  - Reactions: approximately 4–8 frames per authored reaction, including suitable expressions such as surprise, amusement, discomfort, frustration and satisfaction when needed by the scene.
+- Add action-specific animations as the game requires, including sitting, bending, picking up an object and using/interacting with scene objects. Do not substitute a generic standing pose for a visibly different physical action.
+- Animation must respect scene perspective: scale, foot position, body proportions and facing direction must remain coherent with Juan's position on the walk plane.
+- Character animation is independent of the background and interface. Do not bake Juan into scene background plates.
+- Scene Lab must expose the current scene's relevant animation states for direct testing without requiring story progression or revealing plot details.
+- Animation QA must check loop continuity, frame order, facing direction, foot anchoring, ground contact, character scale at different depths, interaction alignment, transparent edges and desktop/Android playback performance.
+- The frame counts above are initial production targets, not a reason to pad an animation with redundant frames. Motion must look deliberate and smooth at actual in-game display size.
