@@ -78,7 +78,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='/leisure-suit-juan/assets/bedroom.png';bg[1].src='/leisure-suit-juan/assets/el-pirata.png';sprite.src='/leisure-suit-juan/assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif?v=1';keyImg.src='/leisure-suit-juan/assets/brass-key.png';portraitJuan.src='/leisure-suit-juan/assets/juan-walk.png';portraitBarman.src='/leisure-suit-juan/assets/el-pirata.png';
+const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='/leisure-suit-juan/assets/bedroom.png';bg[1].src='/leisure-suit-juan/assets/el-pirata.png';sprite.src='/leisure-suit-juan/assets/miami_walk_all_frames_in_a_row.png?v=2';keyImg.src='/leisure-suit-juan/assets/brass-key.png';portraitJuan.src='/leisure-suit-juan/assets/juan-walk.png';portraitBarman.src='/leisure-suit-juan/assets/el-pirata.png';
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const labSceneSelect=document.querySelector('#lab-scene');
 function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
@@ -184,12 +184,13 @@ if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete&&sprite.naturalWidth>0){
- const fh=sprite.height,scale=characterScale(y)*0.42;
- const dh=fh*scale,dw=sprite.width*scale,dx=x-dw/2,dy=y-dh;
+ const fw=sprite.width/6,fh=sprite.height,scale=characterScale(y)*0.42;
+ const dh=fh*scale,dw=fw*scale,dx=x-dw/2,dy=y-dh;
+ const sx=Math.min(5,Math.floor(frame))*fw;
  ctx.save();
- /* The six-frame GIF animates itself. Draw the complete canvas so neither shoe is cropped. */
- if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,-dw/2,dy,dw,dh)}
- else ctx.drawImage(sprite,dx,dy,dw,dh);
+ /* Six authored poses in one horizontal strip. Crop one complete frame, including both shoes. */
+ if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,sx,0,fw,fh,-dw/2,dy,dw,dh)}
+ else ctx.drawImage(sprite,sx,0,fw,fh,dx,dy,dw,dh);
  ctx.restore();
 }
 /* Temporary, tightly bounded counter-fascia occlusion.
@@ -207,7 +208,7 @@ if(scene===1&&bg[1].complete){
  ctx.drawImage(bg[1],0,0,960,540);
  ctx.restore();
 }
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%8}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%6}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
