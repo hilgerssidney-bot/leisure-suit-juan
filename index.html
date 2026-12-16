@@ -171,7 +171,7 @@ if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){
- const fw=sprite.width/8,fh=sprite.height,scale=characterScale(y);
+ const fw=sprite.width/8,fh=sprite.height,scale=characterScale(y)*0.42;
  const dh=fh*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
  ctx.save();
  if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
@@ -193,7 +193,7 @@ if(scene===1&&bg[1].complete){
  ctx.drawImage(bg[1],0,0,960,540);
  ctx.restore();
 }
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.16)%8}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%8}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
