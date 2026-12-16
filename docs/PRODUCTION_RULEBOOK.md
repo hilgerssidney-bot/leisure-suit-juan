@@ -296,3 +296,12 @@ When the user gives feedback that establishes a reusable production requirement,
 - Choose a cohesive pastel palette for the production model sheet; keep the blazer, T-shirt, trousers and shoes consistent across all animation frames, portraits and scene depths.
 - The trousers must support the previously defined optional, non-explicit lowered-trousers gag while preserving the sock running gag and avoiding visible intimate anatomy.
 - Any costume changes or removable accessories must be represented consistently in the character model sheet and corresponding PNG animation frames.
+
+
+
+## 24. Final colour choice for Juan's signature outfit
+
+- Juan's signature Miami Vice-inspired outfit is a white suit with a light-blue shirt.
+- The white suit replaces the previously proposed pastel blazer colour. Do not use a turquoise or salmon jacket as the default.
+- Keep the shirt light blue and the suit white across the standard character model, animation frames and portraits. Shoes remain understated and coordinated with the outfit.
+- Preserve the broad-shouldered silhouette and relaxed Miami Vice styling. The sunglasses remain removable, and the optional non-explicit trousers gag and sock running gag remain as previously specified.
