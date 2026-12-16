@@ -180,3 +180,14 @@ When the user gives feedback that establishes a reusable production requirement,
 - The scene-test mode must support controlled test fixtures or state presets, so the user can inspect first-visit and later-visit variants without playing through or learning the story. Presets must not reveal plot explanations, clue chains or future events.
 - QA must test first visit, leave and return, changes triggered elsewhere, repeated visits, save/load persistence, and reset-to-scene-test-state behaviour.
 - The scene inventory should list each physical location once. State variants belong under that location rather than being presented as separate scenes.
+
+
+## 15. Scene Lab implementation status
+
+- A dedicated hosted test page has been added at `scene-lab.html`; use the stable URL `https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html`.
+- The first implementation reuses the current game renderer and interaction code, with a direct selector for the two currently implemented prototype locations: Juan's Bedroom and El Pirata.
+- The RESET SCENE control restores the selected location to its initial test state, clears test inventory and score, and resets Juan's position. Switching locations also resets the test state.
+- Normal SAVE/LOAD controls are hidden in the Scene Lab so scene testing does not use the normal adventure save slots.
+- The Scene Lab currently exposes only the two existing prototype scenes. The other proposed locations are not yet built and must not be presented as available tests.
+- The first version provides initial-state testing only. Additional persistent-state presets (later visits, changed character presence and changed object interactions) remain planned and must be implemented before those variants can be tested.
+- Status: Implemented in the repository; deployment and hands-on desktop/Android browser testing still required. Do not mark Tested or Approved until verified.
