@@ -190,8 +190,9 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
 if(idleReady&&!walking){
- const scale=characterScale(y)*0.90,dh=idle.naturalHeight*scale,dw=idle.naturalWidth*scale;
+ const scale=characterScale(y)*0.90,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
  ctx.save();
+ ctx.filter='brightness(0.96) sepia(0.08) saturate(0.92)';
  if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(idle,-dw/2,-dh,dw,dh);}
  else{ctx.drawImage(idle,x-dw/2,y-dh,dw,dh);}
  ctx.restore();
