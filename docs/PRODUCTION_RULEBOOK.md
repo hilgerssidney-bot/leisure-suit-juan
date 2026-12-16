@@ -11,6 +11,8 @@ This is the project-wide source of truth for visual, interaction, scene-producti
 - Keep interface text and interactive controls as real UI elements where needed for accessibility and reliable input; use illustrated PNG artwork for the visual frame and decorative surfaces.
 - Do not bake changeable game state into static interface art. In particular, inventory items must never be painted permanently into the empty inventory background.
 - Every inventory item receives its own purpose-made transparent PNG icon, recognisable at a glance and composed to fit the actual slot aspect ratio. Avoid text-only substitutes or tiny generic icons.
+- Inventory artwork must be a carefully illustrated, high-detail close-up of the actual item, not a generic symbol, emoji, text label or tiny crop from the scene. The object should be large, clearly readable at inventory-slot size, shown from a useful angle, consistently lit, and stylistically matched to the approved hand-painted game art.
+- If an item needs a larger inspection view, create a separate detailed PNG inspection illustration for that item. The inventory icon and inspection illustration are distinct assets; do not enlarge a low-resolution slot icon and present it as a detailed close-up.
 - Preserve clear contrast and visual legibility at normal desktop and Android browser sizes.
 
 ## 2. Scene composition and walk plane
@@ -29,6 +31,8 @@ This is the project-wide source of truth for visual, interaction, scene-producti
 - Hover feedback/name and click interaction must resolve to the same hotspot using the same hit-testing function and priority rules.
 - When hotspots overlap, choose the most specific visible target, but author their geometry so adjacent objects do not overlap unnecessarily.
 - Every hotspot needs a useful LOOK response. Add TALK, USE, OPEN, CLOSE, PICK UP, PUSH, PULL or GIVE only where appropriate.
+- Hotspots must be authored for all visible, recognisable scene objects and details that a player would reasonably try to inspect, including small decorative details, pictures, desk items, wardrobe contents, bedside objects and environmental features. Group only genuinely inseparable details; do not omit an object merely because it is not part of a puzzle.
+- Where an object contains distinct sub-objects (for example, a desk with drawers, books, a mug and a computer), give each meaningful sub-object its own accurately aligned hotspot and response when practical.
 - A specific sub-hotspot must retain the parent object's relevant interaction. For example, the bedside drawer itself must open/close; a smaller drawer hotspot must not intercept clicks and become inert.
 - Any change to hotspot geometry or priority requires regression tests for nearby objects, especially doors, plants and furniture.
 
@@ -224,3 +228,15 @@ When the user gives feedback that establishes a reusable production requirement,
 - Maintain the approved high-detail, higher-resolution late-90s aesthetic rather than reverting to chunky low-resolution VGA pixel art. Final logical resolution and export dimensions must be explicitly set for the game pipeline; do not assume a generated image's dimensions establish the engine's logical resolution.
 - The bedroom concept is a style/composition reference, not yet an approved production asset or playable scene. Its scene layers, walk plane, hotspots, character scale, occlusion and interactions still require separate implementation and user testing.
 - Apply this art direction to every subsequent scene. Any deliberate deviation requires the user's approval and a rulebook update.
+
+
+## 19. Scene artefacts, detailed hotspots and inventory inspection artwork
+
+- Scene artefacts and props must be treated as authored game objects, not incidental decoration. The scene brief must list visible interactive and inspectable objects, including small details and sub-objects.
+- Every recognisable object that a player might reasonably inspect must receive a correctly positioned hotspot and an individual LOOK response. Where appropriate, hotspots also support object-specific actions and state changes. Non-puzzle objects may still provide humour, atmosphere or character.
+- Composite furniture and surfaces must be broken into meaningful sub-hotspots where practical (for example, desk, drawers, computer, mug, books, wardrobe contents, bedside table, lamp and clock). Hotspot geometry must follow the visible object and must not steal clicks from adjacent objects.
+- Each collectible or inventory item requires its own bespoke, transparent PNG inventory illustration. It must depict the actual object in clear detail, occupy the slot effectively and match the fixed hand-painted visual style.
+- For items whose appearance or detail matters, provide an additional larger inspection/detail PNG. This is a separate asset from the compact inventory icon and must be designed to remain legible when displayed in an inspection panel.
+- Do not use generic placeholder icons, emoji, text-only inventory entries, cropped scene fragments or enlarged low-resolution icons as final inventory artwork.
+- Scene QA must enumerate all visible inspectable objects and sub-objects, verify each hotspot's alignment and LOOK response, and check inventory icon and detail-art quality at their actual display sizes.
+- The bedroom production asset list must include a hotspot/inspectable-object checklist and separate inventory-icon/detail-art entries for every item that can be collected.
