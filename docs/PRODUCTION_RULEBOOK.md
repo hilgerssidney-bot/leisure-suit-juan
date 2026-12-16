@@ -137,3 +137,32 @@ When the user gives feedback that establishes a reusable production requirement,
 - Important clues must be recorded in game state and integrated into the puzzle/story progression. Avoid making essential progress depend on guessing one obscure dialogue option without fair contextual hints.
 - Conversation UI must distinguish Juan's spoken choices from NPC responses, retain the active speaker portrait, and allow the player to leave the conversation.
 - QA must test each character's intended role, all dialogue branches, repeat visits, clue flags, prerequisite conditions, and whether required story progression remains fair and achievable.
+
+
+## 13. Scene test builds and spoiler protection
+
+- Scene production and adventure playtesting are separate activities. The user must be able to test a scene without playing through the story or learning the plot.
+- Provide a dedicated scene-test mode/page on the hosted GitHub Pages site. It must load a chosen scene directly, without requiring story progression or revealing the order in which scenes appear in the finished adventure.
+- The scene-test mode should provide a neutral scene selector, a reset-to-scene-start control, and a clear indication of which scene is being tested. It must not expose story summaries, future scene connections, puzzle solutions, clue dependencies or endings.
+- Each scene test must present the complete current scene for hands-on inspection: artwork, walk plane, Juan's scale and animation, hotspots, LOOK/TALK/other applicable actions, character portraits, dialogue presentation, sound and desktop/touch behaviour.
+- Use test-only state and fixtures where required. Test mode must not contaminate the player's eventual save game or reveal hidden story state.
+- Give the user a stable hosted URL for the current scene test. The user can refresh that URL to receive the latest approved test build.
+- Work scene by scene. The user must test and approve each scene before production moves to the next scene. Fix issues in the current scene before proceeding.
+- Maintain a spoiler-free production scene inventory consisting of environment names only. Do not include plot roles, narrative connections, character secrets, clue chains, puzzle solutions or ending details in material shown to the user.
+- The current proposed environment inventory is provisional and may change during production:
+  1. Juan's Bedroom
+  2. El Pirata
+  3. Villena Plaza
+  4. Old Town Streets
+  5. Café Terrace
+  6. Hotel Lobby
+  7. Hotel Room
+  8. Hotel Pool
+  9. Beach Promenade
+  10. Sandy Beach
+  11. Beach Club
+  12. Marina
+  13. Seaside Restaurant
+  14. Nightclub
+  15. Private Apartment
+- Scene status must be tracked separately from rulebook requirements: Planned, In Development, Implemented, Tested, Approved. A rule being documented does not mean the feature or scene is implemented.
