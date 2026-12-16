@@ -29,7 +29,7 @@ button.active .verb-mark{color:#382536}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 #context-menu{position:absolute;z-index:20;min-width:170px;max-width:min(240px,80%);padding:5px;background:linear-gradient(145deg,#49304f,#1a1025);border:2px solid #d8b46b;box-shadow:0 6px 18px #000c,inset 0 0 0 1px #fff2}#context-menu[hidden]{display:none}#context-menu .menu-heading{padding:5px 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;border-bottom:1px solid #80613d}#context-menu button{display:block;width:100%;margin:2px 0;text-align:left;background:linear-gradient(180deg,#493653,#261a32);border:1px solid transparent;padding:8px 10px;font:12px Georgia,serif}#context-menu button:hover,#context-menu button:focus{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)}#hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:2;white-space:nowrap;box-shadow:0 3px 9px #000b}
-#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=2') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
+#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('/leisure-suit-juan/assets/interface-panel.png?v=2') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
 .panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
 .label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
@@ -67,9 +67,9 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load" hidden><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
 <div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
 </main>
-<script src="js/scene/scene-registry.js"></script>
-<script src="js/scene/navigation.js"></script>
-<script src="data/scenes/scenes.js"></script>
+<script src="/leisure-suit-juan/js/scene/scene-registry.js"></script>
+<script src="/leisure-suit-juan/js/scene/navigation.js"></script>
+<script src="/leisure-suit-juan/data/scenes/scenes.js"></script>
 <script>
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
@@ -77,7 +77,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-walk.png';portraitBarman.src='assets/el-pirata.png';
+const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='/leisure-suit-juan/assets/bedroom.png';bg[1].src='/leisure-suit-juan/assets/el-pirata.png';sprite.src='/leisure-suit-juan/assets/juan-walk.png';keyImg.src='/leisure-suit-juan/assets/brass-key.png';portraitJuan.src='/leisure-suit-juan/assets/juan-walk.png';portraitBarman.src='/leisure-suit-juan/assets/el-pirata.png';
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};\nconst labSceneSelect=document.querySelector('#lab-scene');\nfunction resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
@@ -156,7 +156,7 @@ function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
- items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key-inventory.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;if(item==='Brass key'){const im=document.createElement('img');im.src='/leisure-suit-juan/assets/brass-key-inventory.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
 }
 function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
 const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
@@ -175,10 +175,10 @@ function characterScale(footY){
 }
 function draw(){
 ctx.clearRect(0,0,960,540);
-if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
-if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
+if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
+if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
-if(sprite.complete){
+if(sprite.complete&&sprite.naturalWidth>0){
  const fw=sprite.width/4,fh=sprite.height,scale=characterScale(y);
  const dh=fh*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
  ctx.save();
@@ -285,7 +285,7 @@ if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
-[...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
+[...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{if(img===bg[scene])say('Scene artwork loaded. Ready to test.');};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
