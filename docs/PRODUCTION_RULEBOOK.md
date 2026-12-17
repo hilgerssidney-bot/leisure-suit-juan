@@ -147,7 +147,7 @@ When the user gives feedback that establishes a reusable production requirement,
 ## 13. Scene test builds and spoiler protection
 
 - Scene production and adventure playtesting are separate activities. The user must be able to test a scene without playing through the story or learning the plot.
-- Provide a dedicated scene-test mode/page on the hosted GitHub Pages site. It must load a chosen scene directly, without requiring story progression or revealing the order in which scenes appear in the finished adventure.
+- Provide a dedicated scene-test mode/page on the Vercel-hosted Scene Lab. It must load a chosen scene directly, without requiring story progression or revealing the order in which scenes appear in the finished adventure.
 - The scene-test mode should provide a neutral scene selector, a reset-to-scene-start control, and a clear indication of which scene is being tested. It must not expose story summaries, future scene connections, puzzle solutions, clue dependencies or endings.
 - Each scene test must present the complete current scene for hands-on inspection: artwork, walk plane, Juan's scale and animation, hotspots, LOOK/TALK/other applicable actions, character portraits, dialogue presentation, sound and desktop/touch behaviour.
 - Use test-only state and fixtures where required. Test mode must not contaminate the player's eventual save game or reveal hidden story state.
@@ -189,7 +189,7 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 15. Scene Lab implementation status
 
-- A dedicated hosted test page has been added at `scene-lab.html`; use the stable URL `https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html`.
+- A dedicated hosted test page has been added at `scene-lab.html`; use the stable URL `https://lsj-upload-test-lsj-76b7.vercel.app/scene-lab.html`.
 - The first implementation reuses the current game renderer and interaction code, with a direct selector for the two currently implemented prototype locations: Juan's Bedroom and El Pirata.
 - The RESET SCENE control restores the selected location to its initial test state, clears test inventory and score, and resets Juan's position. Switching locations also resets the test state.
 - Normal SAVE/LOAD controls are hidden in the Scene Lab so scene testing does not use the normal adventure save slots.
@@ -200,7 +200,7 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 16. Scene Lab JavaScript startup repair
 - The Scene Lab inline script must contain real JavaScript line breaks, not literal escaped `\\n` text between statements.
-- Deployment is only complete when GitHub Pages deployment succeeds; uploaded artifacts alone do not prove the live page is updated.
+- Deployment is only complete when the existing Vercel project reports READY and the exact live page/asset is verified at its Vercel URL; a successful build alone does not prove visual correctness.
 - Verify both the scene background and character portrait load in a browser before marking the Scene Lab tested.
 
 
@@ -380,21 +380,20 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 32. Asset publishing and source of truth
 
-- The GitHub `main` branch and its Cloudflare Workers Builds deployment are the source of truth for production game assets.
-- New or revised game artwork must be committed under its canonical `assets/` path. A commit to `main` is the normal publishing operation; do not require a separate manual KV upload for each revision.
-- The Worker must serve repository static assets first. Legacy Workers KV overrides may be used only as a fallback when the corresponding repository asset is absent; they must never shadow a newer committed asset.
-- Keep the Asset Manager only as a legacy recovery tool. Do not make it the normal publishing workflow.
-- Verify the deployed asset URL after the Workers Build completes. A successful commit alone does not prove deployment or visual correctness.
+- Vercel is the only approved hosting, preview and production deployment platform for Leisure Suit Juan.
+- Keep production assets in their canonical project paths and deploy the complete project through the existing Vercel project. Do not use a separate asset host, manual storage override or alternate hosting service.
+- The exact approved six-frame white-suit walking GIF belongs at `assets/juan-walk.gif` and must be preserved byte-for-byte.
+- Verify the deployed asset URL and file integrity where available, then test it in Scene Lab. A successful build alone does not prove that the correct asset is live or visually correct.
+- Use the existing Vercel project and follow `docs/VERCEL_UPLOAD_PROTOCOL.md`. Preview first; production deployment requires explicit user approval.
 
 ## 33. Approved six-frame white-suit walking animation
 
-- The current approved walking-cycle direction for Juan is a six-frame, looping, frame-by-frame animation. This is an approved project-specific implementation and takes precedence over the general 8–12-frame target in section 21 for this current cycle; do not add redundant frames merely to meet the general target.
-- Preserve the exact user-approved frame order and timing. The recovered original is a 508×504 GIF with six frames, 180 ms per frame and an infinite loop. Preserve the original bytes; do not crop, redraw, re-encode, resize or substitute it when integrating.
-- Frame 5 must be the clear contralateral pose to frame 1: left leg forward, right leg back, right arm forward and left arm back. The gait must alternate naturally and read as a real walk, not a sliding pose.
-- Keep the entire character inside every frame cell. Both shoes and their soles must remain visible; no frame may crop the feet. Maintain consistent character proportions, white suit, light-blue shirt, facial likeness and foot anchor throughout the loop.
-- The animation must remain separate from scene backgrounds and interface art. Integrate the approved source at its canonical asset path and keep the renderer's frame timing/order faithful to the source.
-- A working navigation path or a character moving across the floor is not proof that the correct animation asset has loaded. QA must separately confirm asset loading, all six poses, loop continuity, full shoes, direction, foot grounding and playback in Scene Lab on Android and desktop.
-- Do not mark the new white-suit cycle as integrated or live until the exact asset is committed, the Cloudflare Workers Build completes, and the user has visually checked it in Scene Lab.
+- The approved walking-cycle direction is a six-frame, looping, frame-by-frame animation. This approved implementation takes precedence over the general 8–12-frame target in section 21 for this current cycle; do not add redundant frames.
+- Preserve the exact user-approved frame order and timing. The original is a 508×504 GIF with six frames, 180 ms per frame and an infinite loop. Preserve the original bytes; do not crop, redraw, re-encode, resize or substitute it.
+- Frame 5 must be the clear contralateral pose to frame 1: left leg forward, right leg back, right arm forward and left arm back. Keep the entire character inside every frame cell, including both shoes and soles.
+- Integrate the approved source at `assets/juan-walk.gif` and keep renderer timing/order faithful to the source.
+- Do not mark the cycle integrated or live until the exact asset is deployed through Vercel and the user has visually checked it in Scene Lab.
+
 
 ## 34. Adult women as NPC characters
 
