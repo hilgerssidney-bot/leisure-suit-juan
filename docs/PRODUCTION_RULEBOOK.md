@@ -385,3 +385,21 @@ When the user gives feedback that establishes a reusable production requirement,
 - The Worker must serve repository static assets first. Legacy Workers KV overrides may be used only as a fallback when the corresponding repository asset is absent; they must never shadow a newer committed asset.
 - Keep the Asset Manager only as a legacy recovery tool. Do not make it the normal publishing workflow.
 - Verify the deployed asset URL after the Workers Build completes. A successful commit alone does not prove deployment or visual correctness.
+
+## 33. Approved six-frame white-suit walking animation
+
+- The current approved walking-cycle direction for Juan is a six-frame, looping, frame-by-frame animation. This is an approved project-specific implementation and takes precedence over the general 8–12-frame target in section 21 for this current cycle; do not add redundant frames merely to meet the general target.
+- Preserve the exact user-approved frame order and timing. The recovered original is a 508×504 GIF with six frames, 180 ms per frame and an infinite loop. Preserve the original bytes; do not crop, redraw, re-encode, resize or substitute it when integrating.
+- Frame 5 must be the clear contralateral pose to frame 1: left leg forward, right leg back, right arm forward and left arm back. The gait must alternate naturally and read as a real walk, not a sliding pose.
+- Keep the entire character inside every frame cell. Both shoes and their soles must remain visible; no frame may crop the feet. Maintain consistent character proportions, white suit, light-blue shirt, facial likeness and foot anchor throughout the loop.
+- The animation must remain separate from scene backgrounds and interface art. Integrate the approved source at its canonical asset path and keep the renderer's frame timing/order faithful to the source.
+- A working navigation path or a character moving across the floor is not proof that the correct animation asset has loaded. QA must separately confirm asset loading, all six poses, loop continuity, full shoes, direction, foot grounding and playback in Scene Lab on Android and desktop.
+- Do not mark the new white-suit cycle as integrated or live until the exact asset is committed, the Cloudflare Workers Build completes, and the user has visually checked it in Scene Lab.
+
+## 34. Adult women as NPC characters
+
+- The game may include mature adult women as notable NPCs, including attractive, glamorous or stylishly/sexy outfits appropriate to the scene and character.
+- Every character depicted in a flirtatious, romantic or sexualised context must be unambiguously an adult. Mature women should read as adult women, not as teenagers or ambiguous-age characters.
+- Keep the established illustrated late-1990s adventure-game style. Sexy costuming may use fashion, silhouette, fit and tasteful body contour; it must remain non-explicit. Do not depict nudity, exposed intimate anatomy or explicit sexual activity.
+- Character age, personality, outfit, scene placement and story role must be specified in the relevant scene brief. Do not assume that the sample women on the character sheet are already cast or assigned to a scene.
+- Give every notable NPC an individual character design, hotspot, portrait where recurring, and character-specific LOOK/TALK responses in accordance with sections 3, 9 and 10.
