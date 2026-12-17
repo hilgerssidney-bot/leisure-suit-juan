@@ -253,3 +253,11 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Corrected `scene-lab.html` to use the already-approved six-frame walking asset `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` (known repo blob SHA `90e3909c1c433744bc6e71e285ca7e187a0e7b59`), cache-busted with `?v=90e3909c`. Do not replace or redraw this approved animation.
 - Fix commit: `8e1ddf8c09d4c5e5fcd7967c97274e2d858981f1`.
 - Awaiting Cloudflare auto-deployment and user's visual verification. Keep GitHub Pages as fallback. Do not mark the walking animation fixed until the user confirms it appears and plays in Cloudflare Scene Lab.
+
+
+## Floor-constrained walking adjustment — 2026-12-17
+
+- User reported Juan must stay on the floor. Screenshot showed a WALK click outside the authored floor area failing with “Juan cannot find a clear route there.”
+- Updated `js/scene/navigation.js`: when a click lands outside the walkable polygon, nearest-walkable-cell search now scans the full scene grid rather than stopping at 15 cells (180 px). This allows off-floor/background clicks to resolve to the nearest valid floor position while keeping all route nodes subject to actor-clearance and obstacle checks.
+- Commit: `d0d0c571a7c5546d811ab213a5a5e6d20d7b42c2`.
+- Awaiting auto-deploy and user verification. Specifically test clicks on the floor, near the bedroom door, and on background above the floor; Juan should approach the nearest reachable floor point and never walk through walls/furniture. Do not mark the floor calibration complete until visually checked.
