@@ -299,3 +299,14 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Conclusion: the Git Database API route (Base64 blob → tree → commit → ref update) works for a small PNG. This is a technical proof of the upload path, not yet a test of a real production asset or a live deployment.
 - Next: use the same route with the exact approved white-suit walking GIF/PNG once its current bytes are available in the active runtime. Preserve the file byte-for-byte; do not redraw, crop, or substitute another animation. Then verify the committed blob size/type and live Worker asset response before claiming it is published.
 - Latest main inspected before this handoff update: `a03c620527ba8ae04d34fd728f4644e30faf5b6d`. Latest main deployment was not checked in this test.
+
+
+## Approved white-suit GIF recovered; binary bridge still blocked — 2026-12-17
+
+- Recovered the exact user-supplied original `24628.gif` from the Library (file ID `file_00000000a62081f4b0114ca306262cd9`, Library ID `libfile_83f4eeda68b08191838e2725da24a2b1`). Materialized working copy: `/mnt/data/files/24628.gif`.
+- Verified original bytes: 257,277 bytes; SHA-256 `337e9c89fd68a11fe6d882537777149be8ce4f67b6567ddb18c36b6ed41483db`; GIF89a; 508×504; six frames; 180 ms/frame; loop=0 (infinite).
+- This is the exact asset intended for `assets/juan-walk.gif`. Preserve byte-for-byte; do not redraw, crop, re-encode or substitute.
+- The small 69-byte PNG test proved that GitHub Git Database API blob→tree→commit→ref update works. It did not prove that the full asset can be passed through the available connector.
+- Current limitation: the GitHub `create_blob` connector accepts a Base64 string only; the available file-materialization connector writes to the working container but does not expose a file-handle argument to GitHub. No direct file-byte bridge is available in the current tool set, and sending the 343 KB Base64 payload through model text is not a viable transfer path.
+- Therefore the real GIF is NOT committed to GitHub and NOT live. The small test PNG remains isolated on `test/binary-png-upload-20261217`; `main` was not changed by the asset attempt.
+- Next: establish a real binary bridge (for example a direct upload endpoint/tool that accepts the Library file or container file as binary/multipart) or use the existing Cloudflare Asset Manager upload path. Then upload the recovered original to `assets/juan-walk.gif`, verify the Git blob size and SHA-256, deploy, and visually check both scenes. Do not ask the user to re-upload the GIF; it is safely in the Library.
