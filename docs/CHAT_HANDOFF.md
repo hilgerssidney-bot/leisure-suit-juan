@@ -244,3 +244,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Updated `scene-lab.html` asset/script URLs to relative paths so both GitHub Pages at `/leisure-suit-juan/` and Cloudflare Worker at domain root can resolve them.
 - Relevant commits: Wrangler config `6dd03a16ed3d46ea63726d66df118553d28b367a`; ignore file `b7f0700edd90204cd61418af7f11e236a946e580`; relative path fix `15f0dc9a1f8dd533104d09df5e755d5347723c33`.
 - Not yet deployed or browser-tested on Cloudflare. User should keep Build command blank, Deploy command `npx wrangler deploy`, Preview command blank, and deploy. Do not disable/delete GitHub Pages until the Cloudflare version is verified.
+
+
+## Cloudflare Scene Lab walking GIF correction — 2026-12-17
+
+- User verified the Cloudflare main game loads, including bedroom background and main UI.
+- User then verified Scene Lab and reported no walking GIF. Screenshot showed the actor asset request for `assets/juan-walk-shorter-faster.gif?v=95af7697` failing to load.
+- Corrected `scene-lab.html` to use the already-approved six-frame walking asset `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` (known repo blob SHA `90e3909c1c433744bc6e71e285ca7e187a0e7b59`), cache-busted with `?v=90e3909c`. Do not replace or redraw this approved animation.
+- Fix commit: `8e1ddf8c09d4c5e5fcd7967c97274e2d858981f1`.
+- Awaiting Cloudflare auto-deployment and user's visual verification. Keep GitHub Pages as fallback. Do not mark the walking animation fixed until the user confirms it appears and plays in Cloudflare Scene Lab.
