@@ -1,9 +1,9 @@
 # Leisure Suit Juan — Chat Handoff
 
 Last updated: 2026-12-16 21:43 UTC
-Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
+Hosting/deployment: Vercel only.
 Branch: main
-Stable Scene Lab: https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html
+Stable Scene Lab: Vercel production alias + `/scene-lab.html` (verify live before sharing).
 
 ## How to resume in a new chat
 
@@ -52,7 +52,7 @@ At the end of every work session:
 - Asset upload commit: `79e593fc6447a73666d81fbba291c27e9884353e`.
 - Scene Lab uses this asset through `idleImage.src='/leisure-suit-juan/assets/juan-idle-front.png'`. `drawFrontIdle` is called when the image loads.
 - Layering correction is in commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f`: the foreground canvas is at z-index 1 and the idle/walking actor layers are at z-index 2, so the bed foreground no longer covers Juan.
-- GitHub Actions run `49911845598` for asset commit `79e593fc6447a73666d81fbba291c27e9884353e` completed successfully; the Pages deploy step succeeded.
+- The idle asset was included in a successful hosted build; verify its current state on Vercel before treating it as live.
 - The existing approved six-frame GIF `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` remains unchanged and is still used while Juan walks.
 - Not yet visually approved by the user in the live Scene Lab. Next: hard-refresh Scene Lab and check that Juan is fully visible in front of the bed, both shoes are visible, idle-to-walk transition works, and the face is close enough. Do not claim visual QA is complete before the user checks it.
 - Keep idle as a separate transparent PNG. Do not bake in background, furniture or UI. Do not redraw or replace the approved walking GIF.
@@ -63,7 +63,7 @@ At the end of every work session:
 - Current prototype scenes: Juan’s Bedroom and El Pirata.
 - The user has now confirmed that walking is fixed. Preserve the current working walk implementation; do not reopen or replace it without a new reported problem.
 - The corrected existing six-frame GIF remains a known source asset: Library file `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`, 360×460, six frames, 180ms each, infinite loop. The corrected fifth frame has the contralateral pose: left leg forward, right leg back, right arm forward, left arm back. Do not redraw or substitute it.
-- A separate six-frame horizontal PNG strip exists in the Library but was not in the GitHub repository when checked. Do not reference it unless it is committed and verified.
+- A separate six-frame horizontal PNG strip exists in the Library but is not part of the production asset set. Do not reference it unless it is committed and verified.
 - Scene Lab idle currently freezes a snapshot of the first GIF frame when not walking. This is a temporary idle pose, not a finished multi-frame idle animation.
 
 ## Current scale calibration status
@@ -96,7 +96,7 @@ At the end of every work session:
 
 Before coding:
 1. Read this handoff and the production rulebook.
-2. Inspect current GitHub branch and latest commit.
+2. Inspect the current project source and latest Vercel deployment.
 3. Inspect the latest deployment and relevant source/assets.
 4. State only the next concrete action if needed; then execute.
 
@@ -159,7 +159,7 @@ Changes committed:
 - 295604de517b69b54b37fbff243264ad3cb440cd: navigation now samples intermediate points along each candidate grid transition using the actor clearance test, preventing paths that cut across obstacle corners. Destination validity is checked at the actual requested coordinate before snapping to a nearby reachable cell.
 - a466c17f0a961d63068c5289c2e55ff7c726e76e: lowered the bedroom walk-plane boundary below the bed to open a usable passage for Juan's collision radius.
 
-These are source changes, not yet browser-verified. Next: verify GitHub Pages deployment for the latest commit, then test Juan walking from the bedroom start around the bed, through the dresser-bed passage, and to the bedside drawer/door. Keep the approved six-frame GIF untouched. Do not mark routes visually approved until the user checks them in Scene Lab.
+These are source changes, not yet browser-verified. Next: verify the latest Vercel deployment, then test Juan walking from the bedroom start around the bed, through the dresser-bed passage, and to the bedside drawer/door. Keep the approved six-frame GIF untouched. Do not mark routes visually approved until the user checks them in Scene Lab.
 
 
 ## Bedroom dresser-bed passage follow-up — 2026-12-16
@@ -214,7 +214,7 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 
 - The first attempt used an 82×189 crop from the character sheet and was rolled back after a failed Pages Deploy step. At that point the front-facing idle was temporarily unwired.
 - That rollback was superseded on 16 December 2026 by the full-body transparent sprite and layering integration documented in the current section above.
-- The latest asset commit `79e593fc6447a73666d81fbba291c27e9884353e` and Scene Lab layering commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f` are both in the current main history; the asset commit's Pages deployment succeeded.
+- The idle asset and Scene Lab layering changes are in the project source; verify the current Vercel deployment before treating them as live.
 - Keep this section as historical context only. For current status, use “Front-facing idle sprite integration” above.
 
 
@@ -223,7 +223,7 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Idle should not be enlarged beyond the walking GIF. Keep idle scale at `characterScale(y)*0.90`.
 - User requests a noticeably redder/warm cream suit tone; current idle canvas filter is `brightness(0.94) sepia(0.52) saturate(1.45) hue-rotate(-18deg)`.
 - Preserve the direct canvas drawing approach and left-facing mirrored positioning fix. Do not change the walking GIF.
-- Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its Pages deployment failed because rerunning the failed job produced duplicate `github-pages` artifacts. Trigger a fresh push deployment rather than rerunning that same job. Visual confirmation of the latest red tint is still pending.
+- Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its earlier hosting deployment failed. Rebuild and verify through Vercel; do not rely on an older deployment. Visual confirmation of the latest red tint is still pending.
 
 
 ## Walking GIF publication — 2026-12-16
@@ -231,104 +231,38 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - User selected the side-view Juan walk cycle and requested shorter steps, flatter foot contact, and a slightly faster cadence.
 - Published asset: `assets/juan-walk-shorter-faster.gif`. It is six frames at 130 ms/frame (about 7.7 fps), with a reduced stride. The original source GIF remains in the repository unchanged.
 - Scene Lab actor image source now points to the new asset. Commit: `e52ca543048ed221a545b0627705a6ef3e89718b`.
-- GitHub Pages deployment run `49926388786` completed successfully. User visual QA of the live Scene Lab version is still pending. Do not mark the animation approved until the user checks it.
-- Test URL: `https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html`.
+- The previous hosted deployment completed successfully. User visual QA of the live Scene Lab version is still pending. Do not mark the animation approved until the user checks it.
+- Test URL: current Vercel production alias at `/scene-lab.html`; verify before sharing.
 
 
-## Cloudflare Workers static hosting setup — 2026-12-17
+## Vercel-only hosting and publishing workflow (authoritative, 17 Dec 2026)
 
-- The user chose Cloudflare as the live host while retaining GitHub as source control. Existing GitHub Pages remains in place until Cloudflare is verified.
-- Cloudflare dashboard presented the Workers Builds configuration screen (Deploy command defaulted to `npx wrangler deploy`), not the classic Pages build-output screen.
-- Added `wrangler.jsonc` with Worker name `leisure-suit-juan`, compatibility date `2026-12-17`, and static assets directory `./`.
-- Added `.assetsignore` to exclude `.github/`, `docs/`, Wrangler config, ignore file and Markdown docs from public assets.
-- Updated `scene-lab.html` asset/script URLs to relative paths so both GitHub Pages at `/leisure-suit-juan/` and Cloudflare Worker at domain root can resolve them.
-- Relevant commits: Wrangler config `6dd03a16ed3d46ea63726d66df118553d28b367a`; ignore file `b7f0700edd90204cd61418af7f11e236a946e580`; relative path fix `15f0dc9a1f8dd533104d09df5e755d5347723c33`.
-- Not yet deployed or browser-tested on Cloudflare. User should keep Build command blank, Deploy command `npx wrangler deploy`, Preview command blank, and deploy. Do not disable/delete GitHub Pages until the Cloudflare version is verified.
+- Vercel is the sole approved platform for previews, hosting and production deployments. Do not configure, deploy to, reference, or fall back to another hosting provider.
+- Existing Vercel project: `lsj-upload-test`.
+- Project ID: `prj_PpOXr2OiXaJFcRgrgg3X81JMh4Gu`.
+- Team ID: `team_RGJpfzwiZaVVwvLLowjVwpkW`.
+- Production alias: `https://lsj-upload-test-lsj-76b7.vercel.app`.
+- Scene Lab path: `/scene-lab.html`. Confirm the live alias and deployed content before sharing the URL.
+- Use only the existing linked Vercel project. Do not create a replacement project or relink it to another project.
+- Before any publish or source change, read this handoff, `docs/PRODUCTION_RULEBOOK.md` and `docs/VERCEL_UPLOAD_PROTOCOL.md`. Inspect the current source, exact asset and latest Vercel deployment.
+- Preview first and inspect the deployed preview. Production deployment requires explicit user approval.
+- A deployment is complete only when Vercel reports READY and the exact changed page/asset is verified at the deployed URL. Build success alone is not visual approval.
+- After every completed change, update this handoff with the actual Vercel deployment ID/URL, checks performed, outstanding issues and next action. Never claim an upload, deployment or visual check that has not happened.
 
+## Approved white-suit GIF: current integration status (17 Dec 2026)
 
-## Cloudflare Scene Lab walking GIF correction — 2026-12-17
+- The exact user-approved original is `24628.gif`, intended canonical path `assets/juan-walk.gif`.
+- Verified original: 257,277 bytes; SHA-256 `337e9c89fd68a11fe6d882537777149be8ce4f67b6567ddb18c36b6ed41483db`; GIF89a; 508×504; six frames; 180 ms/frame; infinite loop.
+- Preserve the original bytes exactly. Do not redraw, crop, resize, re-encode or substitute another animation.
+- The current project source refers to `assets/juan-walk.gif?v=asset-manager`; the original file was not yet present at that canonical source path at the last verified inspection.
+- The original GIF is available in the user's Library/runtime. Do not ask the user to upload it again.
+- Do not claim the GIF is committed, deployed or live until it is present at the canonical path, the Vercel deployment is READY, and the deployed asset is verified.
+- After deployment, verify the Scene Lab on desktop and Android: both scenes load, scene switching works, the exact six poses play in order, sunglasses remain visible, frame 5 is contralateral, and both shoes remain fully visible.
+- Current next action: use the Vercel-only upload protocol to integrate the exact original GIF into the existing project, preview it, verify the asset, then request production approval if production publishing is needed.
 
-- User verified the Cloudflare main game loads, including bedroom background and main UI.
-- User then verified Scene Lab and reported no walking GIF. Screenshot showed the actor asset request for `assets/juan-walk-shorter-faster.gif?v=95af7697` failing to load.
-- Corrected `scene-lab.html` to use the already-approved six-frame walking asset `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` (known repo blob SHA `90e3909c1c433744bc6e71e285ca7e187a0e7b59`), cache-busted with `?v=90e3909c`. Do not replace or redraw this approved animation.
-- Fix commit: `8e1ddf8c09d4c5e5fcd7967c97274e2d858981f1`.
-- Awaiting Cloudflare auto-deployment and user's visual verification. Keep GitHub Pages as fallback. Do not mark the walking animation fixed until the user confirms it appears and plays in Cloudflare Scene Lab.
+## Latest working state (17 Dec 2026)
 
-
-## Floor-constrained walking adjustment — 2026-12-17
-
-- User reported Juan must stay on the floor. Screenshot showed a WALK click outside the authored floor area failing with “Juan cannot find a clear route there.”
-- Updated `js/scene/navigation.js`: when a click lands outside the walkable polygon, nearest-walkable-cell search now scans the full scene grid rather than stopping at 15 cells (180 px). This allows off-floor/background clicks to resolve to the nearest valid floor position while keeping all route nodes subject to actor-clearance and obstacle checks.
-- Commit: `d0d0c571a7c5546d811ab213a5a5e6d20d7b42c2`.
-- Awaiting auto-deploy and user verification. Specifically test clicks on the floor, near the bedroom door, and on background above the floor; Juan should approach the nearest reachable floor point and never walk through walls/furniture. Do not mark the floor calibration complete until visually checked.
-
-
-## Cloudflare Asset Manager foundation — 2026-12-17
-
-- User rejected R2 because Cloudflare asked for a credit card. Chosen route: Workers KV, which is included in Workers Free limits, no R2 billing setup required. Current documented free limits: 1 GB storage per namespace, 25 MiB max value, 100,000 reads/day, 1,000 writes/day. Source: Cloudflare KV limits/pricing docs.
-- Added `worker.js`: Worker handles `/__admin`, authenticated upload/list/delete APIs, and serves stored asset overrides from KV before falling back to static files. Allowed names: `juan-idle-front.png`, `juan-walk.gif`, `juan-walk.png`. Requires secret `ASSET_ADMIN_PASSWORD` and KV binding `ASSET_STORE`; static assets binding `ASSETS`.
-- Added `admin.html`: browser upload/preview interface at `/__admin`.
-- Updated `wrangler.jsonc` to use `worker.js` with static assets binding `ASSETS` and `run_worker_first:true`. KV binding intentionally not yet in config because namespace ID must be created by user in Cloudflare dashboard; do not deploy until the KV namespace binding and secret are configured.
-- Updated Scene Lab walking asset reference to `assets/juan-walk.gif?v=asset-manager` so it will use the KV override after binding is active.
-- Commits: worker `bd7aebf8cfa0783e945e124d7458f893782f5dc0`; admin UI `840dca8d40639575bd7ee5aa60280bbffe7f6be4`; Wrangler worker config `ff49f9f7a7efef90e3ff9f702cb0ad21edfefc13`; Scene Lab asset path `d68844b436a98b04d425417af2d993a88424c908`.
-- Next manual Cloudflare setup: create Workers KV namespace named `juan-assets`; add binding to Worker named `ASSET_STORE` pointing to that namespace; add secret environment variable `ASSET_ADMIN_PASSWORD` with a strong unique password. Then add namespace ID to wrangler.jsonc `kv_namespaces` for future GitHub-triggered deploys. Only after binding and secret are configured, test `/__admin` and upload the new idle PNG and approved six-frame GIF. The actual user-provided GIF and new idle still need uploading through Asset Manager; they are not yet live.
-- Existing Cloudflare game remains fallback until the new Worker deployment is confirmed.
-
-
-## Current continuation status — 2026-12-17 (supersedes older deployment notes above)
-
-- Current main commit inspected: `595d0aa16299983fcaf1ed388f1d91762a7b245e`.
-- Cloudflare Workers Builds is the active GitHub-to-Cloudflare deployment route. Repository `main` is the source of truth; commits trigger Worker builds. Do not revive the deleted GitHub Actions KV-sync workflow or ask the user to create API tokens or perform manual asset uploads.
-- Current Worker configuration includes static assets binding `ASSETS` and KV binding `ASSET_STORE`; the namespace ID is `3b34edeaab464c29ae74f6d8d2738a8c`. The user has already configured the KV binding and `ASSET_ADMIN_PASSWORD` secret. The Asset Manager was previously confirmed to show storage ready, but it is not the preferred publishing workflow.
-- The current Scene Lab contains two scene choices: Juan’s Bedroom and El Pirata. It loads the background plates from `assets/bedroom.png` and `assets/el-pirata.png`.
-- Current Scene Lab walking sprite reference is `assets/juan-walk.gif?v=asset-manager`, but `assets/juan-walk.gif` is NOT present in the repository. Do not substitute `juan-walk-shorter-faster.gif` or the older reddish-suit `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`.
-- The exact user-supplied approved six-frame white-suit GIF is available in the conversation runtime as `/mnt/data/24628.gif` (257,277 bytes). It must be integrated under the repository path `assets/juan-walk.gif` without redraw, crop, or frame changes.
-- Current blocker: the binary is present in the container but has not yet been transferred into GitHub. Do not claim it is committed or live. Continue using the GitHub binary-asset route if a reliable file-byte bridge is available; do not ask the user to re-upload it.
-- Live visual QA remains incomplete. The acceptance check is that both Bedroom and El Pirata render on the Cloudflare live site and scene switching works; then confirm the exact six-frame white-suit GIF loads and plays with the full shoes visible. A successful GitHub commit or Worker deployment alone is not visual approval.
-- Latest verification in this session: repository files were read from `main`; the combined GitHub commit status for `595d0aa` returned no status checks. Attempts to probe the live Worker from the container were blocked by DNS resolution failure, which is not evidence that the site is down.
-
-
-## GitHub binary asset upload test — 2026-12-17
-
-- Tested a direct binary upload path using the Git Database API, without GitHub's UTF-8-only Contents API.
-- Created a separate test branch: `test/binary-png-upload-20261217`.
-- Uploaded a valid 1×1 PNG test fixture (69 bytes) as a Base64-encoded Git blob, added it to a tree at `tmp/upload-test.png`, created a commit, and advanced the test branch successfully.
-- Test commit: `52c4192b751685e633f043c9e4090b8ac13739f7`.
-- The Git tree response independently confirms the path, blob SHA `0b27f9bfd86fbab901ce13eea898e02d7f316a53`, and size 69 bytes. The GitHub text-fetch wrapper refuses binary content as UTF-8, so it cannot be used to preview/verify the bytes; this is a limitation of that read wrapper, not the upload.
-- Main was not modified by the test. The test branch is isolated and can be removed after the upload method has been accepted.
-- Conclusion: the Git Database API route (Base64 blob → tree → commit → ref update) works for a small PNG. This is a technical proof of the upload path, not yet a test of a real production asset or a live deployment.
-- Next: use the same route with the exact approved white-suit walking GIF/PNG once its current bytes are available in the active runtime. Preserve the file byte-for-byte; do not redraw, crop, or substitute another animation. Then verify the committed blob size/type and live Worker asset response before claiming it is published.
-- Latest main inspected before this handoff update: `a03c620527ba8ae04d34fd728f4644e30faf5b6d`. Latest main deployment was not checked in this test.
-
-
-## Approved white-suit GIF recovered; binary bridge still blocked — 2026-12-17
-
-- Recovered the exact user-supplied original `24628.gif` from the Library (file ID `file_00000000a62081f4b0114ca306262cd9`, Library ID `libfile_83f4eeda68b08191838e2725da24a2b1`). Materialized working copy: `/mnt/data/files/24628.gif`.
-- Verified original bytes: 257,277 bytes; SHA-256 `337e9c89fd68a11fe6d882537777149be8ce4f67b6567ddb18c36b6ed41483db`; GIF89a; 508×504; six frames; 180 ms/frame; loop=0 (infinite).
-- This is the exact asset intended for `assets/juan-walk.gif`. Preserve byte-for-byte; do not redraw, crop, re-encode or substitute.
-- The small 69-byte PNG test proved that GitHub Git Database API blob→tree→commit→ref update works. It did not prove that the full asset can be passed through the available connector.
-- Current limitation: the GitHub `create_blob` connector accepts a Base64 string only; the available file-materialization connector writes to the working container but does not expose a file-handle argument to GitHub. No direct file-byte bridge is available in the current tool set, and sending the 343 KB Base64 payload through model text is not a viable transfer path.
-- Therefore the real GIF is NOT committed to GitHub and NOT live. The small test PNG remains isolated on `test/binary-png-upload-20261217`; `main` was not changed by the asset attempt.
-- Next: establish a real binary bridge (for example a direct upload endpoint/tool that accepts the Library file or container file as binary/multipart) or use the existing Cloudflare Asset Manager upload path. Then upload the recovered original to `assets/juan-walk.gif`, verify the Git blob size and SHA-256, deploy, and visually check both scenes. Do not ask the user to re-upload the GIF; it is safely in the Library.
-
-
-## GitHub-first asset publishing workflow — 2026-12-17
-
-- User confirmed the repeated manual Cloudflare upload requirement is not workable. Permanent direction: GitHub `main` is the source of truth; Cloudflare Workers Builds publishes commits. Game assets belong in their canonical repository `assets/` paths.
-- Updated `worker.js` in commit `50999ee1ea049a157e42f33cd7cf87df56c58a81`: requests now check Cloudflare static assets first and use legacy KV overrides only when the repository asset returns 404. This means a committed asset will take precedence over an older KV upload, so future revisions can publish through the normal GitHub commit/deploy flow.
-- Updated `docs/PRODUCTION_RULEBOOK.md` in commit `3dfd6163dadb0b9072dfd26346d11f6e5a3f9443` with the permanent asset-publishing rule.
-- Current branch head before these updates: `f2156dc0a95ea39fe84751e723055ddb6066c43c`. New code/docs commits are on `main`; deployment has not yet been verified in this pass.
-- Important remaining blocker: the exact approved six-frame GIF is still safely stored in the Library/runtime, but the available GitHub connector accepts Base64 text rather than a local file handle. The 257,277-byte GIF has not yet been added to the repository. Do not claim it is published, and do not ask the user to upload it again. The static-first change fixes precedence and the future workflow, but does not itself transfer the missing GIF.
-- Next action: establish a supported binary-file handoff into the GitHub asset commit, add the exact original bytes as `assets/juan-walk.gif`, then verify the Workers Build and live URL. Afterward resume Scene Lab visual QA. No user password is needed for normal asset revisions.
-
-## Continuation update — 2026-12-17 (current source checked)
-
-- Re-read the current GitHub `main` branch and both project documents before updating this handoff. Branch head at inspection: `03459b97f5286884cadacfa9989b759889925186` (commit message: “Record GitHub-first asset workflow and remaining GIF blocker”).
-- Current Scene Lab source is `scene-lab.html`; its actor image reference is `assets/juan-walk.gif?v=asset-manager`. The repository handoff records that the exact approved white-suit GIF is not yet committed at that path. Do not claim that the new six-frame white-suit animation is live until the file is present in `main`, the Workers Build has completed, and the user has seen it play.
-- Distinguish two separate results: the user has confirmed that Juan's walking/navigation behaviour is now working; this does not by itself prove that the intended new white-suit GIF is loaded. Preserve the working navigation and floor-constrained movement. Do not regress it while resolving the animation asset.
-- The user reiterated that Juan must remain correctly scaled against the background and surrounding objects as he moves through the scene. The current Scene Lab uses per-scene depth curves and render multipliers; these are calibration values, not blanket permission to resize the character. Check far, middle and near depth against doors, furniture, bar stools, counter and other characters. Keep the feet grounded and both shoes fully visible.
-- The user confirmed the six-frame walk-cycle direction and corrected the alternating pose: frame 5 must be contralateral to frame 1, with left leg forward, right leg back, right arm forward and left arm back. Preserve the approved frame order and full uncropped feet. Do not regenerate or alter the approved GIF to solve an integration problem.
-- The user wants mature adult women available as NPC designs, including stylish/sexy outfits. Apply the new durable adult-NPC rule in section 34 of the production rulebook: all such characters must be clearly adults and the presentation remains non-explicit.
-- A fresh ZIP of GitHub `main` was created in a separate remote workspace during this session (2.8 MB; SHA-256 `ce265c152332995fd24f411f1dbc67d9807d5615324130ea7a14bc275ca74971`). It was not uploaded to Dropbox because that workspace file could not be passed to the Dropbox file-upload connector. Do not describe it as present in Dropbox.
-- No game code or assets were changed in this documentation pass. No deployment was triggered or verified.
-- Next action: continue from current `main`; preserve the confirmed walking/navigation fix, establish a supported binary transfer for the exact approved six-frame white-suit GIF, commit it as `assets/juan-walk.gif`, then verify the Cloudflare Workers Build and ask the user to check the animation and depth scaling in Scene Lab. Do not ask the user to re-upload the existing GIF.
+- The user confirmed that walking/navigation is fixed. Preserve the current working walk implementation unless the user reports a new problem.
+- The Scene Lab has Juan's Bedroom and El Pirata.
+- The current scale calibration and bedroom passage geometry remain subject to visual inspection in Scene Lab. Do not mark them finally approved without the user's visual check.
+- Keep the project spoiler-free and work scene by scene. Do not begin the next scene before the current scene is tested and approved.
