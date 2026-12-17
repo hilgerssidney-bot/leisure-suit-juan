@@ -8,6 +8,17 @@ function safeName(value) {
   const name = (value || "").split("/").pop();
   return ALLOWED.has(name) ? name : null;
 }
+function safeAssetPath(pathname) {
+  const raw = (pathname || "").startsWith("/assets/") ? pathname.slice(8) : "";
+  if (!raw || raw.startsWith("/") || raw.split("/").some(part => !part || part === "." || part === "..")) return null;
+  const lower = raw.toLowerCase();
+  if (![".png", ".gif", ".jpg", ".jpeg", ".webp"].some(ext => lower.endsWith(ext))) return null;
+  return raw;
+}
+function imageType(name) {
+  const ext = name.split(".").pop().toLowerCase();
+  return ({png:"image/png",gif:"image/gif",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp"})[ext] || "application/octet-stream";
+}
 async function authorized(request, env) {
   const expected = env.ASSET_ADMIN_PASSWORD;
   if (!expected) return false;
@@ -58,12 +69,12 @@ export default {
       return json({error:"Not found"},404);
     }
     if (url.pathname.startsWith("/assets/") && env.ASSET_STORE) {
-      const name = safeName(url.pathname.slice("/assets/".length));
+      const name = safeAssetPath(url.pathname);
       if (name) {
         const object = await env.ASSET_STORE.get("asset:"+name, {type:"arrayBuffer"});
         if (object) {
           const meta = await env.ASSET_STORE.getWithMetadata("asset:"+name, {type:"text"});
-          return new Response(object,{headers:{"content-type":meta.metadata?.contentType || "application/octet-stream","cache-control":"public, max-age=60","x-content-type-options":"nosniff"}});
+          return new Response(object,{headers:{"content-type":meta.metadata?.contentType || imageType(name),"cache-control":"public, max-age=60","x-content-type-options":"nosniff"}});
         }
       }
     }
