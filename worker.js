@@ -68,6 +68,11 @@ export default {
       }
       return json({error:"Not found"},404);
     }
+    // GitHub/Workers Builds static assets are the source of truth.
+    // Only fall back to legacy KV overrides when the repository has no such asset.
+    const staticResponse = await env.ASSETS.fetch(request);
+    if (staticResponse.status !== 404) return staticResponse;
+
     if (url.pathname.startsWith("/assets/") && env.ASSET_STORE) {
       const name = safeAssetPath(url.pathname);
       if (name) {
@@ -78,6 +83,6 @@ export default {
         }
       }
     }
-    return env.ASSETS.fetch(request);
+    return staticResponse;
   }
 };
