@@ -273,3 +273,16 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Commits: worker `bd7aebf8cfa0783e945e124d7458f893782f5dc0`; admin UI `840dca8d40639575bd7ee5aa60280bbffe7f6be4`; Wrangler worker config `ff49f9f7a7efef90e3ff9f702cb0ad21edfefc13`; Scene Lab asset path `d68844b436a98b04d425417af2d993a88424c908`.
 - Next manual Cloudflare setup: create Workers KV namespace named `juan-assets`; add binding to Worker named `ASSET_STORE` pointing to that namespace; add secret environment variable `ASSET_ADMIN_PASSWORD` with a strong unique password. Then add namespace ID to wrangler.jsonc `kv_namespaces` for future GitHub-triggered deploys. Only after binding and secret are configured, test `/__admin` and upload the new idle PNG and approved six-frame GIF. The actual user-provided GIF and new idle still need uploading through Asset Manager; they are not yet live.
 - Existing Cloudflare game remains fallback until the new Worker deployment is confirmed.
+
+
+## Current continuation status — 2026-12-17 (supersedes older deployment notes above)
+
+- Current main commit inspected: `595d0aa16299983fcaf1ed388f1d91762a7b245e`.
+- Cloudflare Workers Builds is the active GitHub-to-Cloudflare deployment route. Repository `main` is the source of truth; commits trigger Worker builds. Do not revive the deleted GitHub Actions KV-sync workflow or ask the user to create API tokens or perform manual asset uploads.
+- Current Worker configuration includes static assets binding `ASSETS` and KV binding `ASSET_STORE`; the namespace ID is `3b34edeaab464c29ae74f6d8d2738a8c`. The user has already configured the KV binding and `ASSET_ADMIN_PASSWORD` secret. The Asset Manager was previously confirmed to show storage ready, but it is not the preferred publishing workflow.
+- The current Scene Lab contains two scene choices: Juan’s Bedroom and El Pirata. It loads the background plates from `assets/bedroom.png` and `assets/el-pirata.png`.
+- Current Scene Lab walking sprite reference is `assets/juan-walk.gif?v=asset-manager`, but `assets/juan-walk.gif` is NOT present in the repository. Do not substitute `juan-walk-shorter-faster.gif` or the older reddish-suit `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`.
+- The exact user-supplied approved six-frame white-suit GIF is available in the conversation runtime as `/mnt/data/24628.gif` (257,277 bytes). It must be integrated under the repository path `assets/juan-walk.gif` without redraw, crop, or frame changes.
+- Current blocker: the binary is present in the container but has not yet been transferred into GitHub. Do not claim it is committed or live. Continue using the GitHub binary-asset route if a reliable file-byte bridge is available; do not ask the user to re-upload it.
+- Live visual QA remains incomplete. The acceptance check is that both Bedroom and El Pirata render on the Cloudflare live site and scene switching works; then confirm the exact six-frame white-suit GIF loads and plays with the full shoes visible. A successful GitHub commit or Worker deployment alone is not visual approval.
+- Latest verification in this session: repository files were read from `main`; the combined GitHub commit status for `595d0aa` returned no status checks. Attempts to probe the live Worker from the container were blocked by DNS resolution failure, which is not evidence that the site is down.
