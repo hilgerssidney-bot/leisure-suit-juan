@@ -376,3 +376,12 @@ When the user gives feedback that establishes a reusable production requirement,
 - During high-quality scene regeneration, create matching, stylistically consistent open and closed visual states for each stateful fixture. Prefer separate transparent PNG object/foreground layers or state-specific scene assets so the state change is visibly rendered without repainting the entire background.
 - Do not claim a fixture visually opens merely because its logical flag changes. The visual state must be wired to the corresponding asset and checked in-game.
 - Scene reset and save/load behaviour must deliberately initialize or restore each fixture state. Test both transitions and repeated OPEN/CLOSE actions.
+
+
+## 32. Asset publishing and source of truth
+
+- The GitHub `main` branch and its Cloudflare Workers Builds deployment are the source of truth for production game assets.
+- New or revised game artwork must be committed under its canonical `assets/` path. A commit to `main` is the normal publishing operation; do not require a separate manual KV upload for each revision.
+- The Worker must serve repository static assets first. Legacy Workers KV overrides may be used only as a fallback when the corresponding repository asset is absent; they must never shadow a newer committed asset.
+- Keep the Asset Manager only as a legacy recovery tool. Do not make it the normal publishing workflow.
+- Verify the deployed asset URL after the Workers Build completes. A successful commit alone does not prove deployment or visual correctness.
