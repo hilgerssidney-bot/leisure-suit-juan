@@ -286,3 +286,16 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Current blocker: the binary is present in the container but has not yet been transferred into GitHub. Do not claim it is committed or live. Continue using the GitHub binary-asset route if a reliable file-byte bridge is available; do not ask the user to re-upload it.
 - Live visual QA remains incomplete. The acceptance check is that both Bedroom and El Pirata render on the Cloudflare live site and scene switching works; then confirm the exact six-frame white-suit GIF loads and plays with the full shoes visible. A successful GitHub commit or Worker deployment alone is not visual approval.
 - Latest verification in this session: repository files were read from `main`; the combined GitHub commit status for `595d0aa` returned no status checks. Attempts to probe the live Worker from the container were blocked by DNS resolution failure, which is not evidence that the site is down.
+
+
+## GitHub binary asset upload test — 2026-12-17
+
+- Tested a direct binary upload path using the Git Database API, without GitHub's UTF-8-only Contents API.
+- Created a separate test branch: `test/binary-png-upload-20261217`.
+- Uploaded a valid 1×1 PNG test fixture (69 bytes) as a Base64-encoded Git blob, added it to a tree at `tmp/upload-test.png`, created a commit, and advanced the test branch successfully.
+- Test commit: `52c4192b751685e633f043c9e4090b8ac13739f7`.
+- The Git tree response independently confirms the path, blob SHA `0b27f9bfd86fbab901ce13eea898e02d7f316a53`, and size 69 bytes. The GitHub text-fetch wrapper refuses binary content as UTF-8, so it cannot be used to preview/verify the bytes; this is a limitation of that read wrapper, not the upload.
+- Main was not modified by the test. The test branch is isolated and can be removed after the upload method has been accepted.
+- Conclusion: the Git Database API route (Base64 blob → tree → commit → ref update) works for a small PNG. This is a technical proof of the upload path, not yet a test of a real production asset or a live deployment.
+- Next: use the same route with the exact approved white-suit walking GIF/PNG once its current bytes are available in the active runtime. Preserve the file byte-for-byte; do not redraw, crop, or substitute another animation. Then verify the committed blob size/type and live Worker asset response before claiming it is published.
+- Latest main inspected before this handoff update: `a03c620527ba8ae04d34fd728f4644e30faf5b6d`. Latest main deployment was not checked in this test.
