@@ -261,3 +261,15 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Updated `js/scene/navigation.js`: when a click lands outside the walkable polygon, nearest-walkable-cell search now scans the full scene grid rather than stopping at 15 cells (180 px). This allows off-floor/background clicks to resolve to the nearest valid floor position while keeping all route nodes subject to actor-clearance and obstacle checks.
 - Commit: `d0d0c571a7c5546d811ab213a5a5e6d20d7b42c2`.
 - Awaiting auto-deploy and user verification. Specifically test clicks on the floor, near the bedroom door, and on background above the floor; Juan should approach the nearest reachable floor point and never walk through walls/furniture. Do not mark the floor calibration complete until visually checked.
+
+
+## Cloudflare Asset Manager foundation — 2026-12-17
+
+- User rejected R2 because Cloudflare asked for a credit card. Chosen route: Workers KV, which is included in Workers Free limits, no R2 billing setup required. Current documented free limits: 1 GB storage per namespace, 25 MiB max value, 100,000 reads/day, 1,000 writes/day. Source: Cloudflare KV limits/pricing docs.
+- Added `worker.js`: Worker handles `/__admin`, authenticated upload/list/delete APIs, and serves stored asset overrides from KV before falling back to static files. Allowed names: `juan-idle-front.png`, `juan-walk.gif`, `juan-walk.png`. Requires secret `ASSET_ADMIN_PASSWORD` and KV binding `ASSET_STORE`; static assets binding `ASSETS`.
+- Added `admin.html`: browser upload/preview interface at `/__admin`.
+- Updated `wrangler.jsonc` to use `worker.js` with static assets binding `ASSETS` and `run_worker_first:true`. KV binding intentionally not yet in config because namespace ID must be created by user in Cloudflare dashboard; do not deploy until the KV namespace binding and secret are configured.
+- Updated Scene Lab walking asset reference to `assets/juan-walk.gif?v=asset-manager` so it will use the KV override after binding is active.
+- Commits: worker `bd7aebf8cfa0783e945e124d7458f893782f5dc0`; admin UI `840dca8d40639575bd7ee5aa60280bbffe7f6be4`; Wrangler worker config `ff49f9f7a7efef90e3ff9f702cb0ad21edfefc13`; Scene Lab asset path `d68844b436a98b04d425417af2d993a88424c908`.
+- Next manual Cloudflare setup: create Workers KV namespace named `juan-assets`; add binding to Worker named `ASSET_STORE` pointing to that namespace; add secret environment variable `ASSET_ADMIN_PASSWORD` with a strong unique password. Then add namespace ID to wrangler.jsonc `kv_namespaces` for future GitHub-triggered deploys. Only after binding and secret are configured, test `/__admin` and upload the new idle PNG and approved six-frame GIF. The actual user-provided GIF and new idle still need uploading through Asset Manager; they are not yet live.
+- Existing Cloudflare game remains fallback until the new Worker deployment is confirmed.
