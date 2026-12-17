@@ -233,3 +233,14 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Scene Lab actor image source now points to the new asset. Commit: `e52ca543048ed221a545b0627705a6ef3e89718b`.
 - GitHub Pages deployment run `49926388786` completed successfully. User visual QA of the live Scene Lab version is still pending. Do not mark the animation approved until the user checks it.
 - Test URL: `https://hilgerssidney-bot.github.io/leisure-suit-juan/scene-lab.html`.
+
+
+## Cloudflare Workers static hosting setup — 2026-12-17
+
+- The user chose Cloudflare as the live host while retaining GitHub as source control. Existing GitHub Pages remains in place until Cloudflare is verified.
+- Cloudflare dashboard presented the Workers Builds configuration screen (Deploy command defaulted to `npx wrangler deploy`), not the classic Pages build-output screen.
+- Added `wrangler.jsonc` with Worker name `leisure-suit-juan`, compatibility date `2026-12-17`, and static assets directory `./`.
+- Added `.assetsignore` to exclude `.github/`, `docs/`, Wrangler config, ignore file and Markdown docs from public assets.
+- Updated `scene-lab.html` asset/script URLs to relative paths so both GitHub Pages at `/leisure-suit-juan/` and Cloudflare Worker at domain root can resolve them.
+- Relevant commits: Wrangler config `6dd03a16ed3d46ea63726d66df118553d28b367a`; ignore file `b7f0700edd90204cd61418af7f11e236a946e580`; relative path fix `15f0dc9a1f8dd533104d09df5e755d5347723c33`.
+- Not yet deployed or browser-tested on Cloudflare. User should keep Build command blank, Deploy command `npx wrangler deploy`, Preview command blank, and deploy. Do not disable/delete GitHub Pages until the Cloudflare version is verified.
