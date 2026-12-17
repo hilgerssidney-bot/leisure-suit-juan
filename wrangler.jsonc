@@ -1,7 +1,16 @@
 {
   "name": "leisure-suit-juan",
+  "main": "worker.js",
   "compatibility_date": "2026-12-17",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ASSET_STORE",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ]
 }
