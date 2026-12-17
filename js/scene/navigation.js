@@ -22,7 +22,7 @@
       const destinationIsWalkable=this.isWalkable(scene,destination);
       if(!destinationIsWalkable){
         let nearest=null,dist=Infinity;
-        for(let radius=1;radius<16&&!nearest;radius++)for(let y=Math.max(0,raw.y-radius);y<=Math.min(h-1,raw.y+radius);y++)for(let x=Math.max(0,raw.x-radius);x<=Math.min(w-1,raw.x+radius);x++){
+        for(let radius=1;radius<Math.max(w,h)&&!nearest;radius++)for(let y=Math.max(0,raw.y-radius);y<=Math.min(h-1,raw.y+radius);y++)for(let x=Math.max(0,raw.x-radius);x<=Math.min(w-1,raw.x+radius);x++){
           if(Math.max(Math.abs(x-raw.x),Math.abs(y-raw.y))!==radius)continue;
           const n={x,y};if(!valid(n))continue;const d=(x-raw.x)**2+(y-raw.y)**2;if(d<dist){dist=d;nearest=n;}
         }
@@ -34,7 +34,7 @@
       let expanded=0;
       while(open.length&&expanded++<this.maxExpanded){
         open.sort((u,v)=>u.f-v.f);const n=open.shift(),k=key(n);if(closed.has(k))continue;closed.add(k);
-        if(k===goalKey){const out=[];let cur=n;while(cur.parent!==null){out.push(center(cur));cur=nodes.get(cur.parent);}out.reverse();if(out.length&&destinationIsWalkable)out[out.length-1]={x:destination.x,y:destination.y};return out;}
+        if(k===goalKey){const out=[];let cur=n;while(cur.parent!==null){out.push(center(cur));cur=nodes.get(cur.parent);}out.reverse();if(out.length&&destinationIsWalkable){const last=out[out.length-1];if(this.isWalkable(scene,destination)){out[out.length-1]={x:destination.x,y:destination.y};}else{out[out.length-1]=last;}}return out;}
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
           if(!dx&&!dy)continue;const q={x:n.x+dx,y:n.y+dy};if(q.x<0||q.y<0||q.x>=w||q.y>=h||!valid(q))continue;
           if(dx&&dy&&(!valid({x:n.x+dx,y:n.y})||!valid({x:n.x,y:n.y+dy})))continue;
