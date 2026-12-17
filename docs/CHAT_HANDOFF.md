@@ -310,3 +310,13 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Current limitation: the GitHub `create_blob` connector accepts a Base64 string only; the available file-materialization connector writes to the working container but does not expose a file-handle argument to GitHub. No direct file-byte bridge is available in the current tool set, and sending the 343 KB Base64 payload through model text is not a viable transfer path.
 - Therefore the real GIF is NOT committed to GitHub and NOT live. The small test PNG remains isolated on `test/binary-png-upload-20261217`; `main` was not changed by the asset attempt.
 - Next: establish a real binary bridge (for example a direct upload endpoint/tool that accepts the Library file or container file as binary/multipart) or use the existing Cloudflare Asset Manager upload path. Then upload the recovered original to `assets/juan-walk.gif`, verify the Git blob size and SHA-256, deploy, and visually check both scenes. Do not ask the user to re-upload the GIF; it is safely in the Library.
+
+
+## GitHub-first asset publishing workflow — 2026-12-17
+
+- User confirmed the repeated manual Cloudflare upload requirement is not workable. Permanent direction: GitHub `main` is the source of truth; Cloudflare Workers Builds publishes commits. Game assets belong in their canonical repository `assets/` paths.
+- Updated `worker.js` in commit `50999ee1ea049a157e42f33cd7cf87df56c58a81`: requests now check Cloudflare static assets first and use legacy KV overrides only when the repository asset returns 404. This means a committed asset will take precedence over an older KV upload, so future revisions can publish through the normal GitHub commit/deploy flow.
+- Updated `docs/PRODUCTION_RULEBOOK.md` in commit `3dfd6163dadb0b9072dfd26346d11f6e5a3f9443` with the permanent asset-publishing rule.
+- Current branch head before these updates: `f2156dc0a95ea39fe84751e723055ddb6066c43c`. New code/docs commits are on `main`; deployment has not yet been verified in this pass.
+- Important remaining blocker: the exact approved six-frame GIF is still safely stored in the Library/runtime, but the available GitHub connector accepts Base64 text rather than a local file handle. The 257,277-byte GIF has not yet been added to the repository. Do not claim it is published, and do not ask the user to upload it again. The static-first change fixes precedence and the future workflow, but does not itself transfer the missing GIF.
+- Next action: establish a supported binary-file handoff into the GitHub asset commit, add the exact original bytes as `assets/juan-walk.gif`, then verify the Workers Build and live URL. Afterward resume Scene Lab visual QA. No user password is needed for normal asset revisions.
