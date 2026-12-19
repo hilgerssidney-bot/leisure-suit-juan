@@ -18,13 +18,16 @@ Each scene definition owns:
 ## Scene registry
 `js/scene/scene-registry.js` validates definitions and provides point-in-polygon walkability queries. Scene definitions are data, not executable scene-specific functions.
 
-## Current integration status
-These are reusable engine modules and a scene data template. The current two-scene demo still uses its legacy inline scene/hotspot data and provisional collision boxes. Do not treat the new navigator as live gameplay until it is wired into the renderer and tested against hand-authored collision polygons for both scenes.
+## Current integration status — Scene 1 bedroom
+
+- `scene-lab.html` registers `data/scenes/scenes.js` with `SceneRegistry` and routes movement through `SceneNavigator`/A*.
+- The bedroom definition now uses the new 960×540 base-art coordinate system, a walkable floor/rug polygon, authored furniture obstacles, an entry point, depth scaling and object approach points.
+- Scene Lab hotspots are calibrated to the new base composition. They remain a first pass and need browser verification.
+- `scene-lab.html` contains optional hooks for a bump/lighting map, foreground occlusion layer and transparent full-scene state overlays. The corresponding PNGs are not yet confirmed in Production. Logical state flags alone are not visual state changes.
+- El Pirata retains its earlier scene geometry and has not been recalibrated in this pass.
 
 ## Required next integration steps
-1. Convert bedroom and El Pirata into validated scene JSON using measured floor polygons.
-2. Load scene definitions through SceneRegistry.
-3. Replace inline `solids`, hard-coded approach-point branches and `makePath` with SceneNavigator.
-4. Sort character and object layers by foot Y, then apply foreground masks/layers.
-5. Test every route and interaction point at multiple actor positions, including blocked targets and narrow passages.
-6. Only then approve the two scenes as the reference implementation for future locations.
+1. Prepare and apply the missing bedroom bump/lighting map, occlusion mask and state overlay PNGs to Production.
+2. Test every bedroom route, narrow passage, obstacle edge and interaction approach point at multiple actor positions.
+3. Verify object hit regions, OPEN/CLOSE visual transitions, actor foreground occlusion, foot anchoring and perspective scaling in the browser.
+4. Recalibrate polygons/hotspots based on actual runtime QA, then approve Scene 1 as the reference implementation.
