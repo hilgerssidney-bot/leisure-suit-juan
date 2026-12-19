@@ -351,3 +351,15 @@ At the start of every new project chat, read this section and the current rulebo
 - Added it under `previews.kv_namespaces` in `wrangler.jsonc`; production `ASSET_STORE` remains bound to its original namespace.
 - Commit: `7943ccadecfbe6438907817960db14da66ff57f5`. The updated config was read back from GitHub and verified.
 - Next: confirm Cloudflare preview build succeeds, configure/verify preview-only `ASSET_ADMIN_PASSWORD`, then test login and the full upload/replace/fallback flow. No production deployment or production KV writes.
+
+
+## Dropbox ZIP import and Cloudflare preview update — 19 Dec 2026
+
+- Cloudflare PR bot reports the Worker preview deployed for commit `11c13bc6bff6c2ac58b7621e1a18b125a86d99bb`.
+- Preview: `https://aae9d164-leisure-suit-juan.hilgerssidney.workers.dev`; Upload Manager: `/__updates`.
+- This is a branch preview only. Authenticated browser/API, KV persistence, asset override and fallback behaviour remain unverified. A direct runtime probe from the current execution environment was blocked by DNS resolution failure. Do not describe end-to-end testing as passed.
+- Added `docs/DROPBOX_INTEGRATION.md` in commit `821d7dae1218974f0ea8321993ac8303311cc395`. It records the agreed fixed folder `/Leisure Suit Juan/Deliverables/`, read-only Dropbox scopes, server-side OAuth/refresh-token handling, reuse of the existing ZIP parser and batch apply route, and security/acceptance criteria.
+- Dropbox OAuth has not yet been implemented. No Dropbox app credentials have been configured. Do not ask for or accept the app secret in chat. The app key can be shared/configured as a non-secret; app secret and token-encryption key must be Cloudflare Worker secrets.
+- The permanent Dropbox redirect URI should only be registered after the callback route is implemented and deployed to the stable Worker URL. Do not register the current per-deployment preview hostname as permanent.
+- Next: implement Worker-side Dropbox OAuth and scoped ZIP list/download endpoints, wire the UI to feed downloaded ZIP bytes into the existing inspection routine, then run automated checks and preview browser tests. Local ZIP and individual-file workflows must remain unchanged.
+- Production remains untouched and requires explicit approval.
