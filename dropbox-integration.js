@@ -9,18 +9,37 @@ function responseJson(data, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
   });
 }
-function configurationStatus(env) {
-  const missing = ["DROPBOX_APP_KEY", "DROPBOX_APP_SECRET", "DROPBOX_TOKEN_ENCRYPTION_KEY"]
+async function resolveEncryptionKey(env) {
+  const binding = env.DROPBOX_ENCRYPTION_KEY_STORE;
+  if (binding && typeof binding.get === "function") {
+    const value = await binding.get();
+    if (typeof value === "string" && value.trim()) return { value, source: "secrets-store" };
+    throw new Error("Dropbox encryption key is unavailable from Secrets Store.");
+  }
+  const value = env.DROPBOX_TOKEN_ENCRYPTION_KEY;
+  if (typeof value === "string" && value.trim()) return { value, source: "worker-secret" };
+  return { value: null, source: "missing" };
+}
+async function configurationStatus(env) {
+  const missing = ["DROPBOX_APP_KEY", "DROPBOX_APP_SECRET"]
     .filter(name => typeof env[name] !== "string" || !env[name].trim());
   let encryptionKeyValid = false;
   let encryptionKeyDecodedBytes = null;
-  if (!missing.includes("DROPBOX_TOKEN_ENCRYPTION_KEY")) {
-    try {
-      encryptionKeyDecodedBytes = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY).byteLength;
+  let encryptionKeySource = "missing";
+  try {
+    const resolved = await resolveEncryptionKey(env);
+    encryptionKeySource = resolved.source;
+    if (resolved.value) {
+      encryptionKeyDecodedBytes = base64ToBytes(resolved.value).byteLength;
       encryptionKeyValid = encryptionKeyDecodedBytes === 32;
-    } catch { encryptionKeyValid = false; }
+    } else {
+      missing.push("DROPBOX_ENCRYPTION_KEY_STORE");
+    }
+  } catch {
+    encryptionKeySource = "secrets-store-error";
+    missing.push("DROPBOX_ENCRYPTION_KEY_STORE");
   }
-  return { configured: missing.length === 0 && encryptionKeyValid, missing, encryptionKeyValid, encryptionKeyDecodedBytes };
+  return { configured: missing.length === 0 && encryptionKeyValid, missing, encryptionKeyValid, encryptionKeyDecodedBytes, encryptionKeySource };
 }
 function base64ToBytes(value) {
   const normalized = value.trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
@@ -34,7 +53,8 @@ function bytesToBase64(value) {
   return btoa(raw);
 }
 async function cryptoKey(env) {
-  const raw = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY);
+  const resolved = await resolveEncryptionKey(env);
+  const raw = base64ToBytes(resolved.value);
   if (raw.byteLength !== 32) throw new Error("DROPBOX_TOKEN_ENCRYPTION_KEY must decode to exactly 32 bytes.");
   return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
@@ -76,7 +96,7 @@ async function dropboxApi(token, endpoint, body) {
 }
 export async function handleDropbox(request, env, url) {
   if (!env.ASSET_STORE) return responseJson({ error: "Asset storage is not connected." }, 503);
-  const config = configurationStatus(env);
+  const config = await configurationStatus(env);
   if (url.pathname === "/__updates/api/dropbox/connect" && request.method === "POST") {
     if (!config.configured) return responseJson({
       error: config.missing.length
