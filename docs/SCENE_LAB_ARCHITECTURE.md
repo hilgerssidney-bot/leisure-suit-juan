@@ -80,6 +80,6 @@ The first shared-schema slice is committed:
 - Canonical bounds and regions are adapted to the renderer's rectangle shape; canonical LOOK text, verbs and approach points are consumed by hit testing, hover labels, context menus and interaction routing.
 - Existing action outcomes are retained through small ID-based adapters; Bóbi/Nigel actor hit testing and dialogue remain separate character interactions.
 - Scene Lab no longer reads or writes `localStorage` or `sessionStorage`; its reset/test state is in-memory only. Legacy save/load controls are inert and hidden.
-- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. CI result is pending at this checkpoint.
+- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. GitHub Actions validation succeeded in run #2 (`50546757861`), including the scene schema and Scene Lab consumer tests.
 - Commits: `bbb3d39eb3800d12a2ba1bbd7bc2b06a2cef4273`, `d5cec0f996b9a4a91ce9403e0110f9b4bbb94100`, `72d902258b4068bf885ab550255296075ab9cbcb`, `c6fbf9ec613a0bf6615e50160907bd01aa474177`, `6dd8dc841181e60b9e804ab716e942b6e2be227f`, `f3d02cfe9ccd9ca807cec86237101cd6b9fb291a`.
 - Not yet verified: browser behaviour, live deployment, and regression parity. Game Runtime still requires migration.
