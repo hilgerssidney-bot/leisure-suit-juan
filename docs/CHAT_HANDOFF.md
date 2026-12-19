@@ -419,3 +419,11 @@ At the start of every new project chat, read this section and the current rulebo
 - Walking continues to use `assets/juan-walk.gif?v=asset-manager`; the six separate PNG frames are retained in Preview as source/alternate assets and are not currently animated individually.
 - Source inspection confirms the renderer references the canonical paths. Browser visual QA, actual Preview KV fetch verification and idle/walk appearance approval remain pending.
 - Next: open the **Preview game deployment** (not Production), hard-refresh Scene Lab, check asset loading, Juan's size/feet and idle-to-walk transition in both scenes. Do not copy/apply to Production until Preview is visually approved.
+
+
+## Scene Lab scale and walk rendering correction — 19 Dec 2026
+
+- User tested the Preview Scene Lab and supplied screenshots showing Juan's idle pose was oversized and the walking animation did not appear to run.
+- Re-inspection found a concrete renderer defect: the draw loop updated the walking state and GIF frame timing, but never drew the loaded walk GIF onto the scene canvas.
+- Updated `scene-lab.html` in commit `e862a612cf25863f8485f9cb471695ebb28578a6`: draw the animated GIF element while walking, retain the idle PNG when stationary, and use the prior renderer's shared height formula (`460 * characterScale(y) * 0.81`) for both states to avoid the larger scale introduced in the previous change.
+- This is a source-level correction only. Preview visual confirmation, GIF fetch/playback and the resulting scale remain to be tested after a hard refresh. Production remains untouched.
