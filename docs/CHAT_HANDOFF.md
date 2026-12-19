@@ -322,3 +322,12 @@ At the start of every new project chat, read this section and the current rulebo
 - Important: Vercel preview returns HTTP 404 for `/__updates/api/list`. It serves the static page but does not execute the Cloudflare Worker API. The Upload Manager is therefore **not yet operational**.
 - Required next gate: deploy a separate Cloudflare Worker preview with an isolated KV namespace and admin secret, then test login, ZIP upload, individual upload, replacement of an existing asset, omitted-file preservation, rollback behaviour and asset delivery. Never test writes against the production KV namespace.
 - No production deployment has occurred. PR #3 must not be merged or treated as complete until end-to-end Worker preview tests pass. Production deployment requires explicit approval.
+
+## NPC asset production standard — 2026-12-19
+
+- Added `docs/NPC_ASSET_PRODUCTION_STANDARD.md` as the mandatory procedure triggered by explicit NPC design approval.
+- The standard requires individual transparent pose/frame PNGs, directional walk cycles, idle/talk frames, facial portraits, applicable interaction animations and complete outfit/state variants, plus a per-NPC manifest and QA.
+- Current Juan asset-class references recorded for calibration: `assets/juan-idle-front.png` 360×540; `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` 360×460, six frames; `assets/juan-speaker-portrait.png` 225×145. Verify current files and renderer before locking dimensions for a new asset class.
+- All female NPCs wear nylons in every outfit and appearance state.
+- Design approval, asset production complete, game-ready and in-game visual approval remain separate statuses.
+
