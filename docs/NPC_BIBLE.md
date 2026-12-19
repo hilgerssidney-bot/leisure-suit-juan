@@ -12,9 +12,52 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 | ID | Name | Role | First scene/location | Status |
 |---|---|---|---|---|
-| NPC-001 | Nigel | To be documented | To be documented | Concept |
-| NPC-002 | Bóbi | To be documented | To be documented | Concept |
+| NPC-001 | Nigel | Terugkerende sidekick, commentator, humor en hints | To be documented | Design approved |
+| NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | To be documented | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
+
+### NPC-001 — Nigel
+
+**Core identity**
+- Name: Nigel
+- Species: Coton de Tuléar.
+- Role in the story: Recurring sidekick; commentary, humour and hints.
+- First appearance / scene: To be documented.
+- Status: Design approved. Full asset production awaits the user's explicit GO.
+
+**Character**
+- Personality: Lazy, somewhat fussy/effete, easily irritated.
+- Behaviour: Can speak; finds practically everything irritating.
+- Relationship: Bóbi's best friend.
+
+**Visual production**
+- Character design reference: User-confirmed joint NPC Style Sheet — Nigel & Bóbi.
+- Reference includes portrait, idle, six-frame walk, talk, emotion examples and duo poses.
+- Design approval does not authorize full asset production. Wait for explicit GO.
+
+---
+
+### NPC-002 — Bóbi
+
+**Core identity**
+- Name: Bóbi
+- Species: Miniature Pinscher.
+- Role in the story: Energy, slapstick, impulsive ideas and getting adventures moving.
+- First appearance / scene: To be documented.
+- Status: Design approved. Full asset production awaits the user's explicit GO.
+
+**Character**
+- Personality: Very active, bouncy, playful and goofy.
+- Distinctive feature: Long, slender legs.
+- Behaviour: Loves doing silly things and is always up for action.
+- Relationship: Nigel's best friend.
+
+**Visual production**
+- Character design reference: User-confirmed joint NPC Style Sheet — Nigel & Bóbi.
+- Reference includes portrait, idle, six-frame walk, talk, emotion examples and duo poses.
+- Design approval does not authorize full asset production. Wait for explicit GO.
+
+---
 
 ### NPC-003 — Clara
 
@@ -131,3 +174,4 @@ Copy this section for each new NPC.
 - 2026-12-19: Created the initial NPC register and record template.
 - 2026-12-19: Added Nigel, Bóbi and Clara as confirmed cast members.
 - 2026-12-19: Recorded Clara's user-approved character design and established story/puzzle notes. Full asset production remains gated by explicit GO.
+- 2026-12-19: User approved the existing Nigel & Bóbi joint character sheet. Both designs are now Design approved; full asset production remains gated by explicit GO.
