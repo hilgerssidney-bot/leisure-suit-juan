@@ -72,3 +72,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Rebuilt central Upload Manager and Dropbox Worker routes against current `main` on `production-first-integration` and opened PR #7.
 - No Production deployment or production secret/KV changes made.
 - Automated validation and Cloudflare Production configuration verification remain pending.
+
+## 2026-12-19 — Bóbi speaker portrait prepared and delivered
+
+- User confirmed Bóbi needs his own portrait in the lower-left speaker panel whenever LOOK AT or TALK TO is used, remaining visible through the interaction/dialogue.
+- Generated a standalone close-up portrait and exported a 225×145 PNG with RGBA alpha. Verified exact dimensions, RGBA mode and alpha range (0–255).
+- Packaged only the intended binary asset at `assets/characters/bobi/bobi-speaker-portrait.png` in `Bobi-speaker-portrait-v1.zip`.
+- Dropbox upload completed at `/Leisure Suit Juan/Deliverables/Bobi-speaker-portrait-v1.zip` (26,957 bytes).
+- No GitHub source code or runtime assets were changed. User Upload Manager import is pending; Scene Lab speaker routing and Bóbi LOOK/TALK hotspot/dialogue implementation remain next.
