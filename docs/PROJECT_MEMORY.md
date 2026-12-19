@@ -50,3 +50,11 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 - Update this memory and the handoff whenever durable facts or project status change.
 - Never claim a file was updated or committed until GitHub confirms the write.
 - If a session ends unexpectedly, the last committed checkpoint remains the recovery point. Do not invent missing work.
+
+## Confirmed responsibility split — 2026-12-19
+
+- The assistant prepares binary asset packages and places them in the project's Dropbox deliverables folder.
+- The user imports/applies binary assets through the central Upload Manager.
+- The assistant changes source code and gameplay logic directly in GitHub.
+- Upload Manager is not a code deployment or source-editing path. This division applies across all project chats.
+
