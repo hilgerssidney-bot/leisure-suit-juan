@@ -4,30 +4,26 @@
   const poly=(id,points)=>({id,points});
   root.LSJSceneData=[
     {
-      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/bedroom.png"},
-      walkable:[
-        poly("tiled-floor",[
-          {x:0,y:340},{x:105,y:342},{x:175,y:355},{x:270,y:360},
-          {x:350,y:352},{x:430,y:355},{x:500,y:365},{x:560,y:382},
-          {x:590,y:390},{x:620,y:396},{x:660,y:405},{x:760,y:420},{x:850,y:425},
-          {x:960,y:430},{x:960,y:540},{x:0,y:540}
-        ])
-      ],
+      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/SC01_Juans_Bedroom_Base_v01_960x540.png"},maps:{bump:"assets/SC01_Juans_Bedroom_Bump_v01.png",walkable:"assets/SC01_Juans_Bedroom_Walkable_v01.png",occlusion:"assets/SC01_Juans_Bedroom_Occlusion_v01.png"},
+      walkable:[poly("bedroom-floor-and-rug",[
+        {x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},
+        {x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}
+      ])],
       obstacles:[
-        poly("left-plant-pot",[{x:105,y:365},{x:205,y:365},{x:205,y:430},{x:105,y:430}]),
-        poly("bedroom-chair",[{x:365,y:300},{x:505,y:300},{x:505,y:390},{x:365,y:390}]),
-        poly("dresser-and-mirror",[{x:390,y:245},{x:570,y:245},{x:570,y:375},{x:390,y:375}]),
-        poly("bed-footprint",[{x:640,y:300},{x:900,y:300},{x:900,y:420},{x:640,y:420}]),
-        poly("right-nightstand",[{x:900,y:335},{x:960,y:335},{x:960,y:435},{x:900,y:435}])
+        poly("bed-and-bedside-cabinet",[{x:0,y:180},{x:420,y:180},{x:420,y:450},{x:0,y:450}]),
+        poly("dresser",[{x:465,y:205},{x:700,y:205},{x:700,y:365},{x:465,y:365}]),
+        poly("wardrobe",[{x:650,y:20},{x:830,y:20},{x:830,y:365},{x:650,y:365}]),
+        poly("bedroom-door",[{x:845,y:35},{x:960,y:35},{x:960,y:370},{x:845,y:370}]),
+        poly("chair",[{x:805,y:335},{x:960,y:335},{x:960,y:540},{x:805,y:540}])
       ],
-      entryPoints:[{id:"start",x:470,y:440,facing:"left"}],
+      entryPoints:[{id:"start",x:500,y:500,facing:"up"}],
       objects:[
         {id:"bedside-table",name:"Bedside table",anchor:{x:900,y:420},interactionPoints:[{x:820,y:460},{x:820,y:495}],layer:"characters",verbs:["LOOK","USE","OPEN","PICK UP"]},
         {id:"bedroom-door",name:"Bedroom door",anchor:{x:40,y:350},interactionPoints:[{x:115,y:425},{x:115,y:490}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
         {id:"window",name:"Window",anchor:{x:240,y:220},interactionPoints:[{x:280,y:390},{x:330,y:410}],layer:"background",verbs:["LOOK","OPEN","CLOSE"]},
         {id:"dresser",name:"Dresser",anchor:{x:485,y:360},interactionPoints:[{x:320,y:430},{x:650,y:430}],layer:"characters",verbs:["LOOK","OPEN","CLOSE","USE"]}
       ],
-      depth:{scaleByFootY:[{y:352,scale:.68},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},states:{drawer:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Drawer_Open_v01.png"},dresser:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Dresser_Open_v01.png"},wardrobe:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Wardrobe_Open_v01.png"},window:{initial:"open",closedAsset:"assets/SC01_Juans_Bedroom_Window_Closed_v01.png"},shutters:{initial:"open",closedAsset:"assets/SC01_Juans_Bedroom_Shutters_Closed_v01.png"},door:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Door_Open_v01.png"}}
     },
     {
       id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
