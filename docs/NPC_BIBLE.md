@@ -14,7 +14,36 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 |---|---|---|---|---|
 | NPC-001 | Nigel | To be documented | To be documented | Concept |
 | NPC-002 | Bóbi | To be documented | To be documented | Concept |
-| NPC-003 | Clara | To be documented | To be documented | Concept |
+| NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
+
+### NPC-003 — Clara
+
+**Core identity**
+- Name: Clara
+- Role in the story: Story, puzzle and romantic character.
+- First appearance / scene: To be documented.
+- Age: 45 (adult).
+- Status: Design approved. Full asset production awaits the user's explicit GO.
+
+**Character**
+- Appearance and silhouette: Blonde adult woman, glasses, mature and stylish appearance.
+- Clothing and distinctive details: The approved character sheet defines five outfit/state presentations. Clara wears nylons with every outfit/state.
+- Personality before the special drink: Calm, modest, intelligent and somewhat reserved.
+- Personality after the special drink: More outgoing, flirtatious, playful, confident and uninhibited.
+- Background and motivations: To be documented.
+- Relationships with Juan and other NPCs: Romantic interaction potential; details to be documented.
+- Character boundaries and continuity notes: Preserve the approved Clara design and recognizable base sprite across outfit/state changes.
+
+**Gameplay and interactions**
+- Puzzle dependency: A special drink made with suspicious ingredients activates Clara's second state and is part of a story puzzle.
+- Other interaction details: To be documented.
+
+**Visual production**
+- Character design reference: User-confirmed Clara NPC Character Sheet (19 December 2026).
+- Reference includes outfit/state concepts, walk, idle, talk, interaction examples, facial expressions, sprite-sheet example and front/back views.
+- Design approval does not authorize full asset production. Wait for explicit GO.
+
+---
 
 ## ID and status conventions
 
@@ -100,4 +129,5 @@ Copy this section for each new NPC.
 ## Change log
 
 - 2026-12-19: Created the initial NPC register and record template.
-- 2026-12-19: Added Nigel, Bóbi and Clara as confirmed cast members at Concept status; detailed roles and scene placements remain to be documented.
+- 2026-12-19: Added Nigel, Bóbi and Clara as confirmed cast members.
+- 2026-12-19: Recorded Clara's user-approved character design and established story/puzzle notes. Full asset production remains gated by explicit GO.
