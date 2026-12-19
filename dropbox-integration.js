@@ -65,13 +65,13 @@ async function dropboxApi(token, endpoint, body) {
 }
 export async function handleDropbox(request, env, url) {
   if (!env.ASSET_STORE) return responseJson({ error: "Asset storage is not connected." }, 503);
-  if (url.pathname === "/__updates/api/dropbox/connect" && request.method === "GET") {
+  if (url.pathname === "/__updates/api/dropbox/connect" && request.method === "POST") {
     if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd. De Worker mist DROPBOX_APP_KEY, DROPBOX_APP_SECRET of DROPBOX_TOKEN_ENCRYPTION_KEY." }, 503);
     const state = bytesToBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/=+$/g, "");
     await env.ASSET_STORE.put("dropbox:oauth-state:" + state, "pending", { expirationTtl: STATE_TTL_SECONDS });
     const auth = new URL("https://www.dropbox.com/oauth2/authorize");
     auth.search = new URLSearchParams({ client_id: env.DROPBOX_APP_KEY, response_type: "code", token_access_type: "offline", redirect_uri: redirectUri(url), state }).toString();
-    return Response.redirect(auth.toString(), 302);
+    return responseJson({ authorizationUrl: auth.toString() });
   }
   if (url.pathname === "/__updates/api/dropbox/callback" && request.method === "GET") {
     if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd." }, 503);
@@ -108,7 +108,7 @@ export async function handleDropbox(request, env, url) {
       const token = await accessToken(env);
       if (!token) return responseJson({ error: "Dropbox is nog niet verbonden." }, 409);
       const metadata = await dropboxApi(token, "files/get_metadata", { path: id });
-      if (!isZip(metadata)) return responseJson({ error: "Alleen ZIP-bestanden uit de vaste Deliverables-map zijn toegestaan." }, 400);
+      if (!isZip(metadata) || !String(metadata.path_lower || "").startsWith(SOURCE_FOLDER.toLowerCase())) return responseJson({ error: "Alleen ZIP-bestanden uit de vaste Deliverables-map zijn toegestaan." }, 400);
       const result = await fetch("https://content.dropboxapi.com/2/files/download", { method: "POST", headers: { authorization: "Bearer " + token, "Dropbox-API-Arg": JSON.stringify({ path: id }) } });
       if (!result.ok) return responseJson({ error: "Dropbox-download mislukt (" + result.status + ")." }, 502);
       const bytes = await result.arrayBuffer();
