@@ -120,6 +120,20 @@ test("Dropbox status reports configuration and connection state without exposing
  assert.equal(result.configured,false);assert.equal(result.connected,false);
  assert.equal(result.folder,"/Leisure Suit Juan/Deliverables/");
 });
+test("Dropbox encryption key resolves from Cloudflare Secrets Store",async()=>{
+ const env=makeEnv();
+ env.DROPBOX_APP_KEY="app-key";
+ env.DROPBOX_APP_SECRET="app-secret";
+ env.DROPBOX_TOKEN_ENCRYPTION_KEY="YWJj";
+ env.DROPBOX_ENCRYPTION_KEY_STORE={async get(){return Buffer.alloc(32,7).toString("base64");}};
+ const response=await worker.fetch(request("/__updates/api/dropbox/status"),env);
+ const result=await response.json();
+ assert.equal(result.configured,true);
+ assert.equal(result.encryptionKeyValid,true);
+ assert.equal(result.encryptionKeyDecodedBytes,32);
+ assert.equal(result.encryptionKeySource,"secrets-store");
+});
+
 test("Dropbox routes are wired into the authenticated Upload Manager",()=>{
  assert.match(workerSource,/handleDropbox/);
  assert.match(htmlSource,/dropbox-connect/);
