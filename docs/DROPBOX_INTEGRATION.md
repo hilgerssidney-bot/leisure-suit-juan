@@ -93,7 +93,7 @@ Dropbox app must have Full Dropbox access and only `files.metadata.read` plus `f
 `https://<stable-worker-host>/__updates/api/dropbox/callback`.
 Do not use a temporary branch-preview host as the permanent redirect URI.
 
-The app key and secret have not been configured, so OAuth, Dropbox folder listing and actual ZIP download are not yet end-to-end tested. Do not claim Dropbox is connected until those tests pass. No production deployment has been made.
+The Preview app key and secret are configured well enough for the authorization-code exchange to complete: Dropbox redirected back to the Upload Manager after consent. The following `files/list_folder` call returned HTTP 401, so API authorization and ZIP listing remain unverified. Do not claim Dropbox import is complete until listing and download tests pass. No production deployment has been made.
 
 
 ## Preview configuration refresh — 19 Dec 2026
@@ -115,3 +115,10 @@ The repeated Preview Worker-secret mismatch is being bypassed without hardcoding
 - Preview-only Wrangler configuration still needs the actual account Secrets Store ID and secret name. Add the binding under `previews.secrets_store_secrets`; do not add it to the production top-level configuration.
 - Required next steps: create/choose the account Secrets Store, create the 32-byte key secret with Workers scope, provide its store ID, add the Preview-only binding, run tests/Worker preview, then verify the diagnostic reports 32 bytes from `secrets-store`.
 - The user shared the key in chat. Treat it as exposed and rotate it after this Preview migration is working. Do not copy it into GitHub, KV, logs or documentation.
+
+## Dropbox Preview 401 follow-up — 19 Dec 2026
+
+- The fixed source folder `/Leisure Suit Juan/Deliverables` was independently confirmed to exist in the user's connected Dropbox account. The separate Worker app token still must be authorized for it.
+- After the user registered the exact temporary Preview callback URI, OAuth returned to the Upload Manager successfully. The next `files/list_folder` call returned 401.
+- The Worker now explicitly requests only `files.metadata.read files.content.read` and safely surfaces Dropbox's sanitized `error_summary` / error tag and request ID for debugging. It never includes bearer tokens or secrets in the response.
+- Verify the Dropbox app uses Full Dropbox content access plus the two read scopes above. Retry only after the newest Preview has deployed; a 401 should not be retried repeatedly with an unchanged authorization.
