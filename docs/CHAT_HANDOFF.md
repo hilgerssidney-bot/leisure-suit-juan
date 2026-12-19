@@ -273,3 +273,12 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - The document defines stable sequential IDs (`NPC-001`, etc.), a reusable NPC record, production statuses, dialogue/gameplay/visual/implementation fields, and the relevant NPC safety and offline-play rules.
 - No NPCs have been invented or entered. The register is intentionally empty until characters are actually conceived and accepted.
 - Next action: add the first NPC only when the user supplies or approves the character concept; capture the character in the relevant scene brief as well.
+
+## ZIP asset update workflow — status checked 19 Dec 2026
+
+- Keep incremental ZIP asset updates distinct from full game/source deployment. A ZIP should replace only selected image files under `assets/`; files omitted from the ZIP remain untouched. It does not publish HTML/JS/Worker code.
+- Intended manager flow: open Update Manager, select ZIP, inspect the manifest, explicitly apply, then refresh/list the live asset overrides. Preserve paths such as `assets/juan-walk.gif` in the archive. Draft limits: PNG/GIF/JPG/JPEG/WebP, 25 MiB/file, 100 MiB expanded/package, 100 files; unsafe paths, duplicates and invalid image signatures are rejected.
+- Draft implementation is PR #2: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/2, branch `feature/zip-update-packages-current`, head `f334b3b6484b77dbc262a74a2b5a708f87a3e3f8`. It adds `update-manager.html`, `/__updates` and isolated `/__updates/api/*` routes, storing overrides in existing Cloudflare KV `ASSET_STORE`; KV overrides take precedence for matching static `/assets/*` paths. Existing `/__admin`, Character Lab and Scene Lab are intended to remain intact.
+- Status: PR remains draft/open. Vercel PR preview reported READY, but Cloudflare Workers build for `f334b3b` reported FAILED / Not deployed. No working production ZIP endpoint is available. Do not merge, deploy or claim it works.
+- Blocking inconsistency: the production rulebook says Vercel is the exclusive hosting/deployment platform, but PR #2 implements the manager/API on a Cloudflare Worker and KV. Resolve and document this architecture decision before proceeding; do not silently change the approved hosting/storage arrangement.
+- Next action: reconcile the ZIP manager architecture with the Vercel-only production rule, then repair/build/test the selected implementation end-to-end before any production approval.
