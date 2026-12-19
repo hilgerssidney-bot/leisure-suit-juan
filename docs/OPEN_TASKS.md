@@ -3,6 +3,9 @@
 Last reconciled: 2026-12-19
 
 ## Active
+- [ ] Verify the Scene Lab fix deployed from commit `d4259773d52094a78f757d10af0857d9c2db00a7`: canonical six-frame GIF path, cache-busting query strings and visible asset-load errors. User reports the old sunglasses Juan and sliding/no animation; do not mark fixed without visual confirmation.
+- [ ] Repair visible OPEN/CLOSE rendering for dresser drawers, wardrobe and bedroom door. Verify each supplied R2 overlay is fetched and aligned to the 960×540 scene; clicks changing flags/status alone do not count as a working visual state.
+- [ ] Rebuild the open-window composition so the opening is genuinely transparent and the Villena castle/outside view remains visible. A transparent overlay placed over a background that already contains closed glass/shutters is not sufficient.
 - [x] User confirms `SC01_Scene1_Images_assets_v02.zip` has been uploaded through Upload Manager to `assets/`; Scene Lab code now points to the exact v02 paths. Remaining: independently verify asset delivery and browser-test the scene. The ZIP does not contain a bedside-drawer overlay, shutter-state overlay or foreground occlusion mask.
 - [ ] Browser-test Scene 1 A* routes, narrow passages, object approach points, hotspot selection and character foot anchoring against the new 960×540 bedroom base. Static collision-radius checks passed for the current route anchors; this is not browser QA.
 - [ ] Verify whether the Dropbox OAuth redirect URI shown in the setup screen has been added to the Dropbox App Console.
@@ -18,6 +21,7 @@ Last reconciled: 2026-12-19
 - Move completed items to a dated completed section rather than silently deleting their history.
 
 ## Completed
+- 2026-12-19: Scene Lab now references the repository's canonical `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` instead of the alternate `assets/juan-walk.gif`; cache-busting was added to Scene Lab asset requests and failed scene-layer loads are surfaced in the status panel. Commits: `f60b5a0`, `d425977`. Deployment and visual correctness still require verification.
 - 2026-12-19: User confirmed that uploading works.
 
 ## Juan idle and walk asset integration — active
