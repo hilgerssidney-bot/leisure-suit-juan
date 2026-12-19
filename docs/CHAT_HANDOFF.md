@@ -331,3 +331,17 @@ At the start of every new project chat, read this section and the current rulebo
 - All female NPCs wear nylons in every outfit and appearance state.
 - Design approval, asset production complete, game-ready and in-game visual approval remain separate statuses.
 
+
+
+## New Juan no-sunglasses reference set inspected — 19 Dec 2026
+
+- User confirmed the supplied ZIP is the new visual reference for Juan's front idle pose and side-view walk cycle only. The rest of Juan's pose/animation library still needs to be produced.
+- ZIP contents inspected visually and technically:
+  - `juan-idle-front.png`: 295×816 RGBA; visible alpha bounds (8,8)–(287,808).
+  - `juan-walk-01.png` through `juan-walk-06.png`: six separate RGBA frames, widths 187–228 px and heights 498–502 px; visible alpha bottom bounds y=490–494.
+  - `juan-walk.gif`: 224×502, six frames, 180 ms/frame, infinite loop.
+- The walk PNGs have inconsistent canvas sizes. Normalize to one common transparent canvas before treating them as a production-ready frame set; preserve pixels and foot alignment, do not stretch.
+- The idle PNG's 295×816 canvas does not directly match the current Scene Lab idle renderer, which draws to a 460-unit height and uses a source split at y=260 based on the former 540px reference. Do not replace the live idle asset or alter the renderer until the mapping/crop is tested.
+- Current repository runtime assets were not replaced or published. The ZIP is a new visual reference set, not an approved runtime asset update.
+- The new set is limited to front idle and side walk. Remaining Juan poses, directions, idle animation, talk frames, portraits and interaction assets remain to be made.
+- The full calibration details are recorded in `docs/NPC_ASSET_PRODUCTION_STANDARD.md`.
