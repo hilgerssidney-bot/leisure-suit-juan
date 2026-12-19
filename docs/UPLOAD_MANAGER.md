@@ -73,3 +73,15 @@ This document describes the implementation on the `feature/central-upload-manage
 - Latest validation runs: push `50464437895` and pull request `50464441244`, both successful. Each passed all 10 Node tests and Wrangler dry-run bundling.
 - Latest static Vercel preview: `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app/update-manager.html`, deployment `dpl_37BrdJyVkJyXBNB156BuSVAK6mcQ`, READY.
 - The API remains unavailable on this Vercel preview (HTTP 404). End-to-end Worker preview is still a separate required gate.
+
+## Agreed division of responsibilities — 19 Dec 2026
+
+The Upload Manager is exclusively the binary-asset/file transfer path in the agreed project workflow.
+
+1. The assistant prepares the asset-only ZIP and places it in the project's Dropbox deliverables folder.
+2. The user selects/imports that ZIP through the central Upload Manager and reviews/confirms the displayed changes.
+3. The assistant makes all HTML, JavaScript, gameplay and other source-code changes directly in GitHub.
+4. The assistant tests the code and integration separately. Uploading assets does not imply that code has been changed or that visual QA is complete.
+
+Never route source code through Upload Manager. Never ask the user to upload code. Never state that an asset package is in Dropbox or applied until verified.
+
