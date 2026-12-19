@@ -145,3 +145,13 @@ User decision: **Scene Lab is leidend.** Scene Lab is the primary scene editor a
 - Migration begins with SC01 Juan's Bedroom. Keep El Pirata working as a compatibility regression scene.
 - Do not delete the existing hardcoded definitions until replacement data is consumed by both environments and regression-tested.
 
+## Shared scene schema milestone — 2026-12-19
+
+- Added canonical `hotspots` arrays to `data/scenes/scenes.js` for both Bedroom (13 authored hotspots) and El Pirata (12 authored hotspots), carrying stable IDs, bounds, LOOK responses, supported verbs and optional approach/state/action metadata.
+- Preserved the existing `objects`, geometry, actor, depth and state data so current consumers are not broken.
+- Expanded `js/scene/scene-registry.js` validation for unique hotspot IDs, positive bounds/regions, LOOK responses, supported verbs, approach-point coordinates and open/closed state definitions.
+- Added `tests/scene-schema.test.mjs` with registration, scene hotspot coverage and invalid-schema checks.
+- Commits: `33eda20b50e5d7098ec47147ed0d47573af50f53`, `7a3ea66e5b461940795a7dc64bebf4e2f54ece04`, `44d9be15afdb52be06115cce2c0c86a87ed46198`.
+- Files were fetched back from GitHub and the new content/SHAs verified. Local test execution was attempted but the execution environment could not resolve GitHub's raw host; automated tests are therefore authored but not yet run.
+- Important: Scene Lab and Game Runtime still use their legacy hotspot arrays. The canonical definitions are now authored in shared data but are not yet consumed by either UI. No deployment was performed.
+
