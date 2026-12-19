@@ -94,3 +94,8 @@ Dropbox app must have Full Dropbox access and only `files.metadata.read` plus `f
 Do not use a temporary branch-preview host as the permanent redirect URI.
 
 The app key and secret have not been configured, so OAuth, Dropbox folder listing and actual ZIP download are not yet end-to-end tested. Do not claim Dropbox is connected until those tests pass. No production deployment has been made.
+
+
+## Preview configuration refresh — 19 Dec 2026
+
+After changing any Cloudflare Preview Worker variable or secret, trigger a fresh branch Preview deployment before retesting OAuth. The diagnostic deployment reports whether each required binding is present and whether the encryption key decodes to exactly 32 bytes. This refresh is Preview-only; do not merge or deploy to Production as part of this check.
