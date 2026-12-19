@@ -84,6 +84,10 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/SC01_Juans_Bedroom_Base_v01_960x540.png';bg[1].src='assets/el-pirata.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
+const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/SC01_Juans_Bedroom_Bump_v01.png';
+const bedroomStateLayers={drawerOpen:new Image(),dresserOpen:new Image(),wardrobeOpen:new Image(),windowClosed:new Image(),shuttersClosed:new Image(),bedroomDoorOpen:new Image()};
+const bedroomStatePaths={drawerOpen:'assets/SC01_Juans_Bedroom_Drawer_Open_v01.png',dresserOpen:'assets/SC01_Juans_Bedroom_Dresser_Open_v01.png',wardrobeOpen:'assets/SC01_Juans_Bedroom_Wardrobe_Open_v01.png',windowClosed:'assets/SC01_Juans_Bedroom_Window_Closed_v01.png',shuttersClosed:'assets/SC01_Juans_Bedroom_Shutters_Closed_v01.png',bedroomDoorOpen:'assets/SC01_Juans_Bedroom_Door_Open_v01.png'};
+Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=src});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:false,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
 const labSceneSelect=document.querySelector('#lab-scene');
 function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,windowOpen:false,shuttersOpen:false,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
@@ -93,7 +97,7 @@ const hotspots=[
 {name:'Bed',x:0,y:175,w:420,h:285,look:'A broad wooden bed with crisp white pillows and a deep blue cover. The mattress looks far too inviting.'},
 {name:'Bedside table',x:0,y:270,w:125,h:195,look:'A compact bedside cabinet. Its drawers have old brass pulls.'},
 {name:'Bedside drawer',x:8,y:365,w:105,h:75,approach:[{x:185,y:455},{x:190,y:500}],look:'A brass-handled bedside drawer. Something small could easily be tucked inside.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key.')}else say('The drawer is already open. The brass key is still inside.')}},
-{name:'Window',x:185,y:18,w:285,h:245,approach:[{x:330,y:405},{x:400,y:405}],look:'The blue shutters frame the unmistakable castle of Villena. Sunlight pours into the room.'},
+{name:'Window',x:237,y:32,w:178,h:215,approach:[{x:330,y:405},{x:400,y:405}],look:'The blue shutters frame the unmistakable castle of Villena. Sunlight pours into the room.'},
 {name:'Balcony shutters',x:185,y:18,w:285,h:245,regions:[{x:185,y:18,w:52,h:230},{x:415,y:18,w:55,h:230}],approach:[{x:330,y:405},{x:400,y:405}],look:'Blue wooden shutters stand open against the bright morning sky.'},
 {name:'Dresser',x:465,y:205,w:235,h:160,approach:[{x:420,y:430},{x:520,y:430},{x:735,y:430}],look:'A broad wooden dresser with brass handles and a large mirror.'},
 {name:'Dresser drawers',x:485,y:255,w:100,h:100,approach:[{x:420,y:430},{x:520,y:430}],look:'Three small drawers, each with a brass pull.'},
@@ -183,7 +187,18 @@ function characterScale(footY){
 function draw(now){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
-if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,38,382,54,36);
+if(scene===0){
+  const activeLayers=[];
+  if(flags.drawer)activeLayers.push('drawerOpen');
+  if(flags.dresserOpen)activeLayers.push('dresserOpen');
+  if(flags.wardrobeOpen)activeLayers.push('wardrobeOpen');
+  if(!flags.windowOpen)activeLayers.push('windowClosed');
+  if(!flags.shuttersOpen)activeLayers.push('shuttersClosed');
+  if(flags.bedroomDoorOpen)activeLayers.push('bedroomDoorOpen');
+  activeLayers.forEach(key=>{const layer=bedroomStateLayers[key];if(layer&&layer.complete&&layer.naturalWidth>0)ctx.drawImage(layer,0,0,960,540)});
+  if(bedroomBumpMap.complete&&bedroomBumpMap.naturalWidth>0){ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';ctx.drawImage(bedroomBumpMap,0,0,960,540);ctx.restore();}
+ }
+ if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,38,382,54,36);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;if(lastWalkFrameAt===0)lastWalkFrameAt=now;if(now-lastWalkFrameAt>=180){const elapsedFrames=Math.floor((now-lastWalkFrameAt)/180);frame=(frame+elapsedFrames)%walkFrames.length;lastWalkFrameAt+=elapsedFrames*180}}}else walking=false;
 const walkFrame=walkFrames[Math.floor(frame)%walkFrames.length];
 const actorReady=walkFrame.complete&&walkFrame.naturalWidth>0;
@@ -327,7 +342,7 @@ beginInteraction(hit,keyHit);
 });
 function loop(now){updateHud();draw(now);}
 idle.onerror=()=>{say('Idle sprite could not load: '+idle.src.split('/').pop())};
-[...bg,keyImg,idle,...walkFrames].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
