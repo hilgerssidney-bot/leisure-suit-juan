@@ -560,3 +560,26 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - User has uploaded/applied Nigel bedroom assets. Nigel and Bóbi coexist in Juan's Bedroom.
 - Do not modify El Pirata; user explicitly deferred that scene until tomorrow.
 - `docs/OPEN_TASKS.md` marks the bedroom scene complete. Future scene placements remain opt-in and should follow the reusable actor rule.
+
+## Scene Lab authority migration — architecture checkpoint, 19 Dec 2026
+
+User's explicit architecture decision: **Scene Lab is leidend.** Scene Lab is the authoritative scene editor and scene-definition source. The game runtime must consume the same scene data, not maintain a second manually-authored version.
+
+### Current-main inventory
+- Both `scene-lab.html` and `index.html` load `js/scene/scene-registry.js`, `js/scene/navigation.js` and `data/scenes/scenes.js`.
+- The registry validates and stores scene definitions; navigation provides polygon-based A* paths.
+- `data/scenes/scenes.js` currently contains two scene records, geometry, some actors, entry points, four bedroom object records, limited state asset paths and depth configuration.
+- Scene Lab still owns a separate hardcoded array of bedroom/bar hotspots and interaction functions. It consumes shared scene data for navigation, depth and actor configurations, but not for all scene content.
+- Game `index.html` independently owns its own hardcoded hotspot array and separate interaction/rendering logic. It uses the shared scene data only for a subset of navigation/depth behaviour.
+- Thus the architecture decision is not yet implemented. No source code or deployment changed in this checkpoint.
+
+### Migration contract
+1. Extend the canonical scene schema to cover all scene-authored visual and interaction content: backgrounds/layers, object/hotspot geometry and priority, verbs/responses, visual state definitions/overlays, animations, walkable/obstacle geometry, depth, actor placements and approach points.
+2. Scene Lab edits/previews/tests this canonical definition. Remove its duplicate hotspot/scene-content definitions only after data parity is achieved.
+3. Game Runtime consumes the same canonical definitions. General game systems and player progression remain runtime-owned, but may not duplicate scene-authored content.
+4. Keep player Game State separate from scene definitions. Scene Lab test state must be isolated from player saves.
+5. Migrate SC01 Juan's Bedroom first. Keep El Pirata as a regression/compatibility scene.
+6. Validate schema and interaction parity, then run automated checks and browser QA. Do not mark the scene production-ready until user visual approval.
+
+Next implementation step: define and validate the expanded scene schema, then migrate Bedroom hotspots/states/interactions into it and switch Scene Lab to consume it before switching Game Runtime. Preserve existing source until parity is proven.
+
