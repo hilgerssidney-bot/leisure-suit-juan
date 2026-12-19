@@ -61,6 +61,48 @@ The user supplied and confirmed a new Juan reference set without sunglasses. Thi
 - Use the new set to calibrate future Juan/NPC visual scale and style, but confirm each asset class against its consuming renderer before locking production canvas dimensions.
 - This reference package covers only front idle and side walking. Do not infer that any other Juan pose, direction or animation has been approved or supplied.
 
+### 2.1 Reproducible Juan calibration profile
+
+This profile is the repeatable baseline for Juan and future NPCs. It records source-reference measurements separately from normalized production canvases. The supplied source files are visual masters; normalized outputs are derived files and must never overwrite them.
+
+**Juan reference source measurements (ZIP inspected 19 Dec 2026):**
+
+| Source | Source canvas | Non-transparent bounds (x1,y1)–(x2,y2), exclusive end |
+|---|---:|---:|
+| Front idle | 295 × 816 | (8, 8)–(287, 808) |
+| Walk 01 | 224 × 502 | (8, 8)–(216, 494) |
+| Walk 02 | 199 × 501 | (8, 8)–(191, 493) |
+| Walk 03 | 223 × 498 | (8, 8)–(215, 490) |
+| Walk 04 | 196 × 498 | (8, 8)–(188, 490) |
+| Walk 05 | 228 × 499 | (8, 8)–(220, 491) |
+| Walk 06 | 187 × 498 | (8, 8)–(179, 490) |
+
+**Normalized canvas profile v1:**
+
+| Asset class | Canvas | Alignment |
+|---|---:|---|
+| Front idle master output | 320 × 832 px | Preserve source pixels at 1:1; horizontal centre; place alpha bottom at y=823 (8 px bottom margin) |
+| Side walk frames | 256 × 512 px | Preserve source pixels at 1:1; horizontal centre by alpha bounds; align alpha bottom at y=503 (8 px bottom margin) |
+
+Why these values: the walk canvas accommodates the widest supplied frame (208 px visible) with at least 24 px side clearance, plus the full 486 px visible height and 8 px lower margin. The idle canvas accommodates the 279 × 800 px visible front pose at native resolution with balanced side padding and 8 px lower margin. These are source-resolution canvases, not on-screen pixel sizes.
+
+**Deterministic normalization procedure:**
+1. Read each source PNG as RGBA. Never use the GIF as the source for individual production frames when separate PNGs exist.
+2. Compute the alpha bounding box using pixels with alpha greater than zero. Record source dimensions and bounds in the manifest.
+3. Create a transparent RGBA canvas using the registered dimensions above.
+4. Copy source pixels at 1:1 scale. Do not resize, resample, sharpen, recolour, erase or regenerate any pixels.
+5. For walk frames, place the alpha bounding-box centre on the canvas horizontal centre and place the alpha bounding-box bottom at y=503. This is a first-pass mechanical registration; inspect actual planted-foot contact in the animation before approval. If a frame's planted foot does not coincide with the common ground line, correct its translation using a documented per-frame offset, never scaling.
+6. For the idle master, centre the alpha bounding box horizontally and place its bottom at y=823.
+7. Save as PNG RGBA. Re-open every output and verify exact canvas dimensions, alpha channel, non-empty bounds, no clipping and unchanged source pixel content within the translated source rectangle.
+8. Build the preview GIF only from the normalized approved PNGs, in order 01–06, 180 ms/frame, infinite loop. Keep the six PNGs as the authoritative source frames.
+9. Generate a contact sheet for human review, clearly labelled as a preview only. Never use the contact sheet as a game sprite.
+
+**Registration QA:** compare all six walk frames as an overlay/contact sheet at native scale. Check planted shoe contact, body height, head position, left/right clearance and loop seam. The alpha-bottom alignment is only a deterministic starting rule because the lowest opaque pixel may belong to a lifted shoe. Human review of the actual support foot is mandatory before calling the walk cycle approved.
+
+**Renderer calibration:** use the normalized idle master as a full image, not the legacy two-part crop. The current Scene Lab code splits the old idle source at y=260 and draws it in two sections; that logic is not valid for this 295 × 816 source. Any future renderer change must be tested separately and must preserve the existing working walk implementation. Do not replace runtime assets as part of this calibration document update.
+
+**Reuse for every NPC:** assign the same process, but do not blindly copy Juan's exact canvas dimensions to every character. First record that NPC's approved reference measurements, then choose a fixed asset-class canvas large enough for the approved silhouette and required movement clearance. Once registered, every frame in that NPC animation uses the exact same canvas and alignment rules. Record any deliberate exception and reason in that NPC's manifest. Keep on-screen scale controlled by the scene depth curve, not by resizing source frames to imitate perspective.
+
 ## 3. Canvas, scale and image requirements
 
 For every individual pose or frame:
