@@ -381,3 +381,12 @@ At the start of every new project chat, read this section and the current rulebo
 - The sports sock gag is part of Juan's intended design: in the optional underwear presentation, a recognizable piece of athletic sports sock should visibly protrude from the front waistband. The current review rendering is not sufficiently recognizable; refine this detail in final production rendering.
 - Do not infer that the other outfit states, extra poses, animation frames or interaction assets are production-approved merely because they appear as concepts on the sheet.
 - No production sprites, animation packages or runtime assets were created or changed by this approval.
+
+
+## Cross-chat continuity system (19 Dec 2026)
+
+- The durable cross-chat project index is `docs/PROJECT_MEMORY.md`. Read it at the start of every project chat, followed by this handoff and the relevant rulebook/bible/source files.
+- Append substantive session outcomes to `docs/SESSION_LOG.md`; keep `docs/OPEN_TASKS.md` current. Record important facts and decisions during the session rather than relying on a final chat summary.
+- Update the memory, relevant project document and handoff whenever status or decisions change. Commit the checkpoint to GitHub so an unexpected chat end does not erase the last saved state.
+- Never claim a change was saved unless GitHub confirms the commit. At session start, recheck current repository and deployment state; dated memory/log entries are checkpoints, not substitutes for live verification.
+- This protocol applies to every future Leisure Suit Juan project chat and all six project work areas.
