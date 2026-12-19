@@ -479,3 +479,46 @@ At the start of every new project chat, read this section and the current rulebo
 - Code commits: `641180c3a62705f79c7321f9a261c4ad070896eb` (initial roaming and portrait wiring), `afab4b49397b6968866b46c7bd2680c75ce3c106` (asset-load guards, facing and interaction resume), `6bec745ac48bb0e1b26084c2a47ce923bcda1eeb` (restrict Bóbi context menu to LOOK/TALK).
 - GitHub Actions for the latest code commit `6bec745a` (Worker run `50538799263`, Pages run `50538799244`) were both cancelled shortly after starting, likely because subsequent commits superseded the runs. Deployment and automated validation are therefore not confirmed. No browser QA or visual approval has been completed.
 - Next: verify current commit's Actions and deployment, wait for the user to apply the portrait, then validate the live speaker panel. Produce and import the separate transparent Bóbi idle and six walk PNG assets before enabling visible roaming. Test route validity, obstacle avoidance, idle/walk transitions and Juan interaction coexistence in browser.
+
+
+## Shared operating procedure for every project chat — 19 Dec 2026
+
+This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe Vercel-only deployment, Preview-first development, or obsolete Upload Manager status.
+
+### Source of truth and start-of-chat checklist
+1. GitHub repository: `hilgerssidney-bot/leisure-suit-juan`, canonical branch: `main`.
+2. Read `docs/PROJECT_MEMORY.md` and `docs/CHAT_HANDOFF.md`, then `docs/PRODUCTION_RULEBOOK.md` and the relevant scene/character/NPC/gameplay/upload documentation.
+3. Inspect the current `main` source before changing anything. Do not rely on old chat summaries or stale deployment snapshots.
+4. Preserve working code and approved assets. Make the smallest necessary change; never replace or regenerate approved work without a reason and approval.
+5. Distinguish committed, deployed, user-tested and visually approved. They are four different states.
+
+### Editing and committing source code
+- All HTML, CSS, JavaScript, JSON, Worker code, scene definitions, dialogue, configuration and documentation changes are made directly in GitHub on `main` using the connected GitHub repository tools.
+- Never send source code through Dropbox or the Upload Manager. The Upload Manager is not a code editor or Git commit path.
+- Before editing, fetch the current file from `main` and retain its current SHA. Make a targeted edit, then commit with a descriptive message. Never overwrite a file from an old local copy.
+- After editing, fetch the committed file again and verify the resulting content/commit. Run the relevant tests or validation workflow where available. Report the exact commit and actual test result.
+- Do not claim that a change is live until the corresponding deployment is verified. Do not claim visual correctness until the user checks it in the browser.
+
+### Asset creation, packaging and upload
+- Binary game assets (PNG, GIF, audio, video, fonts and other supported files) are delivered through the central Upload Manager, not committed as source-code changes.
+- Prepare a dedicated asset-only package. Validate file names, formats, dimensions, transparency/alpha where relevant, completeness, canonical destination paths and compatibility with the consuming source.
+- Preserve project-relative paths, normally `assets/...`, in the ZIP. Exclude source code, HTML, JavaScript, configuration, documentation and unrelated files.
+- Place the ZIP in Dropbox folder `/Leisure Suit Juan/Deliverables/`. State the exact ZIP filename and intended contents. Never claim it is there unless the Dropbox operation confirms it.
+- Production Upload Manager: https://leisure-suit-juan.hilgerssidney.workers.dev/__updates
+- User authenticates, selects the ZIP (or individual files), reviews the file/path preview and explicitly confirms applying it. Report the result separately from packaging or Dropbox upload.
+- Runtime asset overrides are stored in the Cloudflare KV binding `ASSET_STORE`; an Upload Manager import does not create a Git commit. Verify the asset is served and the game uses the expected path.
+- Never include secrets or credentials in asset packages, GitHub files, chat messages or logs.
+
+### Production deployment
+- Cloudflare Worker is deployed from `main` using `.github/workflows/deploy-worker.yml`.
+- The workflow is manually triggered. First run/keep `deploy_production=false` for dry-run validation. A real Production deploy requires explicit user approval for that deployment and `deploy_production=true`.
+- Never change the workflow to deploy automatically on every push unless the user explicitly approves that policy.
+- GitHub Actions secrets are `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never request their values in chat or expose them.
+- Production Worker host: https://leisure-suit-juan.hilgerssidney.workers.dev
+- Successful workflow status must be checked in GitHub Actions, including the actual Worker deploy step and published URL. A GitHub Pages run or Wrangler dry-run alone is not a Worker deployment.
+- After deployment, smoke-test the relevant production routes and user-facing flow. Avoid unnecessary redeploys when a runtime feature already works.
+
+### Cross-chat handoff
+- These rules apply in all six project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
+- At the end of substantial work, update `docs/CHAT_HANDOFF.md`, `docs/PROJECT_MEMORY.md` and `docs/OPEN_TASKS.md` as appropriate, plus the relevant bible. Record commit IDs, tests, deployment evidence, user-confirmed behaviour and remaining work.
+- Keep this operating procedure in sync. If a chat cannot access GitHub or Dropbox tools, it must say so and must not invent a commit, upload or deployment.
