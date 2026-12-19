@@ -414,3 +414,11 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Wrangler Preview config still needs the actual Cloudflare Secrets Store `store_id` and secret name. Once supplied, add only `previews.secrets_store_secrets` binding `DROPBOX_ENCRYPTION_KEY_STORE`; do not add a production binding or change production secrets/KV.
 - Next: user creates/selects an account Secrets Store and a secret with Workers scope using the already shared 32-byte key, then supplies only the store ID and secret name (never the secret value). Add Preview-only binding, wait for the exact branch Preview deployment, and verify status reports `encryptionKeyDecodedBytes: 32` and `encryptionKeySource: secrets-store`.
 - The key was shared in chat and must be treated as exposed. Rotate it after the migration is verified. No production changes, Dropbox OAuth, or end-to-end import tests have been made.
+
+## Secrets Store Preview binding added — 19 Dec 2026
+- User supplied the Cloudflare dashboard edit URL. The URL path identifies Store ID `5d2628a3449c4fc5a16f9c27179e5849` and secret ID `6339f247615244188fbb4e5c46e6511a`; only the Store ID is needed in Wrangler configuration.
+- Confirmed the secret name `LSJ_DROPBOX_TOKEN_ENCRYPTION_KEY` and Workers scope from the user's screenshots.
+- Updated `wrangler.jsonc` on `fix/dropbox-preview-config-diagnostics` with `previews.secrets_store_secrets`, binding `DROPBOX_ENCRYPTION_KEY_STORE` to that Store ID and secret name. No top-level production binding was added.
+- Config commit: `0af01cd78b2f9e422b615e1e256f38565e6fdead`.
+- Cloudflare docs confirm Wrangler binding fields (`binding`, `store_id`, `secret_name`), async `.get()`, and Preview resource binding configuration. See https://developers.cloudflare.com/secrets-store/integrations/workers/ and https://developers.cloudflare.com/workers/previews/resources/.
+- GitHub Actions push-run lookup for this commit returned no runs. No Cloudflare deployment has been verified yet. Next: wait for/trigger branch Preview deployment, then check Dropbox status diagnostic for `encryptionKeySource: secrets-store` and `encryptionKeyDecodedBytes: 32`. Do not test OAuth until both are confirmed. Production remains unchanged.
