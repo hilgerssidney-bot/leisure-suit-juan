@@ -74,3 +74,10 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 - Current integration work is on `production-first-integration`, PR #7, based on the latest `main` rather than stale Dropbox feature branches.
 - Central Upload Manager and Dropbox routes are staged; existing `/__admin` functionality and production KV namespace binding are retained.
 - No production deployment has occurred. Production Dropbox credentials and exact stable Worker hostname are not verified.
+
+## Bóbi portrait delivery — 19 Dec 2026
+
+- User requires a dedicated lower-left speaker portrait for Bóbi during LOOK AT and TALK TO interactions.
+- A 225×145 transparent RGBA PNG has been prepared at canonical path `assets/characters/bobi/bobi-speaker-portrait.png`.
+- Asset-only package `Bobi-speaker-portrait-v1.zip` was uploaded successfully to Dropbox Deliverables at `/Leisure Suit Juan/Deliverables/Bobi-speaker-portrait-v1.zip`.
+- Upload Manager import/apply by the user is still required. Scene Lab code currently supports only Juan and Barman speakers; Bóbi's NPC hotspot, portrait switch and authored dialogue are not yet implemented.
