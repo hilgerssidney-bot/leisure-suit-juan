@@ -68,8 +68,10 @@ async function decryptToken(value, env) {
   const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ToBytes(record.iv) }, key, base64ToBytes(record.data));
   return new TextDecoder().decode(plain);
 }
+const DROPBOX_CALLBACK_PATH = "/__updates/api/dropbox/callback";
 function redirectUri(url) {
-  return url.origin + "/__updates/api/dropbox/callback";
+  // Always send Dropbox to the Worker callback, never the Upload Manager page.
+  return new URL(DROPBOX_CALLBACK_PATH, url.origin).toString();
 }
 function isZip(entry) {
   return entry && entry[".tag"] === "file" && /\.zip$/i.test(entry.name) && Number(entry.size) <= MAX_ZIP_BYTES;
