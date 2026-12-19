@@ -124,3 +124,24 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - These rules apply in all six project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
 - At the end of substantial work, update `docs/CHAT_HANDOFF.md`, `docs/PROJECT_MEMORY.md` and `docs/OPEN_TASKS.md` as appropriate, plus the relevant bible. Record commit IDs, tests, deployment evidence, user-confirmed behaviour and remaining work.
 - Keep this operating procedure in sync. If a chat cannot access GitHub or Dropbox tools, it must say so and must not invent a commit, upload or deployment.
+
+## Architecture decision: Scene Lab is authoritative — 2026-12-19
+
+User decision: **Scene Lab is leidend.** Scene Lab is the primary scene editor and authoritative source for scene definitions; Game Runtime must consume the same scene data and must not keep a competing hand-maintained scene definition.
+
+### Current-main inventory (checked 2026-12-19)
+- `data/scenes/scenes.js` defines two scenes and is loaded by both `scene-lab.html` and `index.html`.
+- `js/scene/scene-registry.js` validates/registers scene definitions; `js/scene/navigation.js` provides shared polygon-based navigation.
+- Scene data currently includes background paths, walkable/obstacle polygons, some actor configurations, entry points, a limited set of objects/approach points, depth scale/layers and some bedroom visual-state asset paths.
+- `scene-lab.html` still declares its own full `hotspots` arrays and scene-specific interaction behaviour. Its renderer reads some shared scene data for navigation, depth and actor configuration.
+- `index.html` still declares a separate hardcoded `hotspots` array and independent rendering/interaction/gameplay logic. It uses the shared registry/navigation for only part of scene behaviour.
+- Therefore Scene Lab is not yet authoritative in implementation. The shared scene data is a partial foundation, not a complete editor/runtime contract.
+- No code or deployment changes were made as part of this inventory checkpoint.
+
+### Required target architecture
+- Authoritative scene definitions: canonical data edited/tested through Scene Lab and consumed unchanged by Game Runtime.
+- Scene-authored content: backgrounds/layers, object and hotspot geometry, hit-test priority, verbs/responses, visual states/overlays, animations, walkable/obstacle geometry, depth, actor placement and approach points.
+- Game State: separate player progress/inventory/puzzle state supplied to the scene runtime. Scene Lab uses isolated test state and never contaminates player saves.
+- Migration begins with SC01 Juan's Bedroom. Keep El Pirata working as a compatibility regression scene.
+- Do not delete the existing hardcoded definitions until replacement data is consumed by both environments and regression-tested.
+
