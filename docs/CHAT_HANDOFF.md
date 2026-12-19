@@ -365,3 +365,10 @@ At the start of every new project chat, read this section and the current rulebo
 - The NPC production standard was updated to make this staged workflow and the explicit GO gate authoritative.
 - Current Juan input package contains only front idle and six side-walk poses. The first review sheet must therefore show only those supplied poses; remaining poses are not to be invented at this stage.
 - No new style sheet or normalized production assets have been generated in this documentation update; no runtime assets or game code were changed.
+
+## Style-sheet input clarification — 19 Dec 2026
+
+- The user supplies a written character description; do not assume they will provide image references.
+- Use the written description as the authoritative input for the first medium-resolution style sheet. Ask only for essential clarification when needed to make a coherent proposal.
+- The user reviews the sheet and gives feedback; revise and repeat. Full production starts only after explicit GO.
+- Optional images, if supplied, are supplementary references and not a prerequisite.
