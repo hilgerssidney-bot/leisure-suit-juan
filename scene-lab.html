@@ -110,7 +110,6 @@ const SAVE_KEY='lsj-scene-lab-test-state-v1';
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
-const sceneIds=['bedroom','el-pirata'];
 function createSceneLabHotspots(def){
  return def.hotspots.map(source=>{
   const b=source.bounds;
@@ -139,7 +138,7 @@ function makePath(tx,ty){
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
 function saveGame(){say('Scene Lab test state is temporary and cannot be saved to player slots.')}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
+function loadGame(){say('Scene Lab test state is isolated. Player save slots are not available here.')}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
@@ -149,7 +148,7 @@ function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
- const options=isKey?['LOOK','USE','PICK UP']:(hit.verbs||['LOOK']).filter(action=>['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE'].includes(action));
+ const options=isKey?['LOOK','USE','PICK UP']:(hit.name==='Bóbi'||hit.name==='Nigel'?['LOOK','TALK']:(hit.verbs||['LOOK']).filter(action=>['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE'].includes(action)));
  contextMenu.replaceChildren();
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
