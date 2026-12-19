@@ -54,7 +54,7 @@ export default {
         const files=[],seen=new Set(); let total=0;
         for (const [name,value] of form.entries()) {
           if (!(value instanceof File)) return json({error:"Invalid package entry."},400);
-          const path=String(name).replaceAll("\\\\","/");
+          const path=String(name).replaceAll("\\","/");
           if (!path.startsWith("assets/") || !/^assets\\/[A-Za-z0-9._/-]+$/.test(path) || path.split("/").some(p=>!p||p==="."||p==="..")) return json({error:"Unsupported asset path: "+name},400);
           const ext=path.split(".").pop().toLowerCase(),type=types[ext];
           if (!type) return json({error:"Unsupported image type: "+path},415);
