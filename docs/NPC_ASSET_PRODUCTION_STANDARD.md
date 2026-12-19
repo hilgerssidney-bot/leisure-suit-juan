@@ -43,6 +43,24 @@ These are **asset-class references**, not a claim that every pose uses one unive
 
 Do not infer production sprite dimensions from the dimensions of a presentation sheet. A 1536 × 1024 character sheet is a review layout, not a game sprite.
 
+### New Juan master reference set (19 December 2026)
+
+The user supplied and confirmed a new Juan reference set without sunglasses. This set is the current visual reference for Juan's **front idle pose and side-view walk cycle only**. It does not contain the remaining poses, directions, idle animation, talk frames, portraits or interaction assets; those still need to be produced.
+
+| Reference file | Canvas | Technical observations |
+|---|---:|---|
+| `juan-idle-front.png` | 295 × 816 px | RGBA; non-empty alpha bounds (8, 8)–(287, 808); front-facing full-body idle reference |
+| `juan-walk-01.png` … `juan-walk-06.png` | Variable width 187–228 × 498–502 px | Six individual RGBA PNG frames; alpha bounds start at x=8, y=8; bottom bounds y=490–494 |
+| `juan-walk.gif` | 224 × 502 px | Six frames, 180 ms/frame, infinite loop; palette GIF with transparency |
+
+**Calibration and integration rules:**
+- Use these supplied images as the visual identity, outfit, proportion and pose references for future Juan production. Juan is shown without sunglasses in this new reference set.
+- The six walk PNGs have inconsistent canvas widths and small height differences. Before treating them as a production-ready animation set, normalize them onto one common transparent canvas while preserving the original pixels, foot contact baseline and frame alignment. Do not stretch individual frames.
+- The idle image is 295 × 816 px and is not directly compatible with the current Scene Lab idle renderer, which uses a 460-unit target height and splits the source at y=260 using the former 540px reference proportions. Do not replace the live idle asset or change the renderer until a correct mapping/crop and scale have been verified.
+- The current repository runtime assets remain separate from this newly supplied reference package. This review does not replace, overwrite or publish any existing game asset.
+- Use the new set to calibrate future Juan/NPC visual scale and style, but confirm each asset class against its consuming renderer before locking production canvas dimensions.
+- This reference package covers only front idle and side walking. Do not infer that any other Juan pose, direction or animation has been approved or supplied.
+
 ## 3. Canvas, scale and image requirements
 
 For every individual pose or frame:
