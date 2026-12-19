@@ -60,3 +60,12 @@ Documents: PDF.
 ## Verification status
 
 This document describes the implementation on the `feature/central-upload-manager` branch. It is not yet a production availability claim. Automated tests and a Worker build must pass, the Worker must be deployed to a preview environment, and browser upload/replace/fallback behaviour must be checked before production approval.
+
+
+## Preview verification note — 19 Dec 2026
+
+- GitHub Actions push and pull-request validation both passed, including Node tests and `wrangler deploy --dry-run`.
+- Vercel preview `https://lsj-upload-test-buezd0t2s-lsj-76b7.vercel.app/update-manager.html` returned HTTP 200.
+- The same Vercel preview returns HTTP 404 for `/__updates/api/list`, because the Vercel static deployment does not execute the Cloudflare Worker API. This verifies the UI file only, not the manager workflow.
+- Safe end-to-end preview requires a separately deployed Worker preview and an isolated KV namespace. Do not run upload tests against the production KV namespace.
+- No production deployment or end-to-end browser verification has occurred.
