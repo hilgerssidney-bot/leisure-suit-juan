@@ -97,3 +97,8 @@ Individual files may be handed off instead of a ZIP when that is the better fit,
 
 Never route source code through Upload Manager. Never ask the user to upload code. Never state that an asset package is in Dropbox or applied until verified.
 
+
+
+## Production-first status — 19 Dec 2026
+
+The Upload Manager and Dropbox Worker integration have been rebuilt against current `main` on `production-first-integration` and are proposed in PR #7. The existing production `ASSET_STORE` binding is retained. Preview-only KV and Secrets Store configuration is not copied into production configuration. Production Dropbox credentials and the stable callback hostname are not yet verified. No Production deployment has occurred. Automated checks and live binding verification remain outstanding.
