@@ -183,11 +183,11 @@ function characterScale(footY){
  }
  return points[points.length-1].scale;
 }
-function draw(){
+function draw(now){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,866,398,54,36);
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;if(!lastWalkFrameAt)lastWalkFrameAt=now;if(now-lastWalkFrameAt>=180){const elapsedFrames=Math.floor((now-lastWalkFrameAt)/180);frame=(frame+elapsedFrames)%6;lastWalkFrameAt+=elapsedFrames*180}}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;if(lastWalkFrameAt===0)lastWalkFrameAt=now;if(now-lastWalkFrameAt>=180){const elapsedFrames=Math.floor((now-lastWalkFrameAt)/180);frame=(frame+elapsedFrames)%walkFrames.length;lastWalkFrameAt+=elapsedFrames*180}}}else walking=false;
 const walkFrame=walkFrames[Math.floor(frame)%walkFrames.length];
 const actorReady=walkFrame.complete&&walkFrame.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
@@ -200,7 +200,7 @@ if(walking&&actorReady){
   ctx.translate(x,y);ctx.scale(-1,1);
   ctx.drawImage(walkFrame,-dw/2,-dh,dw,dh);
  }else{
-  ctx.drawImage(actor,x-dw/2,y-dh,dw,dh);
+  ctx.drawImage(walkFrame,x-dw/2,y-dh,dw,dh);
  }
  ctx.restore();
 }else if(idleReady){
@@ -325,7 +325,7 @@ if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);wa
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
 });
-function loop(){updateHud();draw()}
+function loop(now){updateHud();draw(now);}
 idle.onerror=()=>{say('Idle sprite could not load: '+idle.src.split('/').pop())};
 [...bg,keyImg,idle,...walkFrames].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
