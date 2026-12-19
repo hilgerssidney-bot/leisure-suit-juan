@@ -390,3 +390,12 @@ At the start of every new project chat, read this section and the current rulebo
 - Update the memory, relevant project document and handoff whenever status or decisions change. Commit the checkpoint to GitHub so an unexpected chat end does not erase the last saved state.
 - Never claim a change was saved unless GitHub confirms the commit. At session start, recheck current repository and deployment state; dated memory/log entries are checkpoints, not substitutes for live verification.
 - This protocol applies to every future Leisure Suit Juan project chat and all six project work areas.
+
+## Fixed implementation and asset-transfer workflow — 2026-12-19
+
+- **Code and gameplay logic:** the assistant edits these directly in GitHub. The user does not upload code through the Upload Manager.
+- **Binary assets:** the assistant prepares the validated asset package and places it in the project's Dropbox deliverables location. The user then imports/applies that package through the central Upload Manager.
+- The Upload Manager is for assets/files only, not source code. Preserve this division in every project chat and handoff.
+- For the current Juan animation task, prepare the new front idle and six walk-frame PNGs as an asset-only package in Dropbox. The user imports that package through Upload Manager; the assistant separately updates the Scene Lab renderer in GitHub.
+- Do not claim that a package has been prepared, placed in Dropbox, imported, or applied until that exact step is confirmed. Do not overwrite existing assets before validation and the user's explicit apply confirmation.
+
