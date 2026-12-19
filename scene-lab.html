@@ -84,13 +84,13 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/SC01_Juans_Bedroom_Base_v01_960x540.png';bg[1].src='assets/el-pirata.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
-const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/SC01_Juans_Bedroom_Bump_v01.png';
+const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/SC01_Juans_Bedroom_Bump_v01.png';const bedroomOcclusion=new Image();bedroomOcclusion.src='assets/SC01_Juans_Bedroom_Occlusion_v01.png';
 const bedroomStateLayers={drawerOpen:new Image(),dresserOpen:new Image(),wardrobeOpen:new Image(),windowClosed:new Image(),shuttersClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={drawerOpen:'assets/SC01_Juans_Bedroom_Drawer_Open_v01.png',dresserOpen:'assets/SC01_Juans_Bedroom_Dresser_Open_v01.png',wardrobeOpen:'assets/SC01_Juans_Bedroom_Wardrobe_Open_v01.png',windowClosed:'assets/SC01_Juans_Bedroom_Window_Closed_v01.png',shuttersClosed:'assets/SC01_Juans_Bedroom_Shutters_Closed_v01.png',bedroomDoorOpen:'assets/SC01_Juans_Bedroom_Door_Open_v01.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=src});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:false,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,windowOpen:false,shuttersOpen:false,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=470;y=440}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
@@ -226,7 +226,8 @@ if(walking&&actorReady){
  }
  ctx.restore();
 }
-fctx.clearRect(0,0,960,540);
+if(scene===0&&bedroomOcclusion.complete&&bedroomOcclusion.naturalWidth>0)ctx.drawImage(bedroomOcclusion,0,0,960,540);
+ fctx.clearRect(0,0,960,540);
 if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
  fctx.save();fctx.beginPath();fctx.moveTo(355,365);fctx.lineTo(960,365);fctx.lineTo(960,455);fctx.lineTo(355,455);fctx.closePath();fctx.clip();fctx.drawImage(bg[1],0,0,960,540);fctx.restore();
 }
