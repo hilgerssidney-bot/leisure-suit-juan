@@ -402,3 +402,15 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Previous deployed diagnostic commit `56017be7f5f40a778609667fb2186e89167ace26`, Preview URL `https://bea6a400-leisure-suit-juan.hilgerssidney.workers.dev`. It exposed the 12-byte runtime result.
 - New Preview deployment is intended to pick up refreshed Preview base secrets. Once deployed, check the same status/diagnostic endpoint before user retest. If it still reports 12 bytes, investigate Cloudflare's effective secret source/value rather than generating another key.
 - Dropbox import implementation remains in draft PR #5; PR #6 is open and unmerged. No production deployment or successful Dropbox OAuth connection has been verified.
+
+## Secrets Store route for Dropbox Preview — 19 Dec 2026
+
+- User approved replacing the repeated Preview Worker-secret path with Cloudflare Secrets Store. Hardcoding secrets or placing the key in GitHub is explicitly not used.
+- Current working branch: `fix/dropbox-preview-config-diagnostics` (PR #6, open/unmerged).
+- Worker code now resolves the encryption key from the account-level Secrets Store binding `DROPBOX_ENCRYPTION_KEY_STORE` via `await binding.get()`. It retains `DROPBOX_TOKEN_ENCRYPTION_KEY` only as a compatibility fallback when the new binding is absent; if the Secrets Store binding exists but fails, it fails closed.
+- Runtime diagnostic now reports `encryptionKeySource` and decoded byte count, without exposing the secret value.
+- Added a test for a 32-byte key returned by a mocked Secrets Store binding. Test execution is pending CI.
+- Code/test commits: `570efcb33a292bffff78a9538b5234fd3ab136ad` and `e0a15b54ff2c840db146898b834c6d1b95357919`. Dropbox integration docs updated in `5fb08d1fe7951a639d0e665211d82ea27f91239d`.
+- Wrangler Preview config still needs the actual Cloudflare Secrets Store `store_id` and secret name. Once supplied, add only `previews.secrets_store_secrets` binding `DROPBOX_ENCRYPTION_KEY_STORE`; do not add a production binding or change production secrets/KV.
+- Next: user creates/selects an account Secrets Store and a secret with Workers scope using the already shared 32-byte key, then supplies only the store ID and secret name (never the secret value). Add Preview-only binding, wait for the exact branch Preview deployment, and verify status reports `encryptionKeyDecodedBytes: 32` and `encryptionKeySource: secrets-store`.
+- The key was shared in chat and must be treated as exposed. Rotate it after the migration is verified. No production changes, Dropbox OAuth, or end-to-end import tests have been made.
