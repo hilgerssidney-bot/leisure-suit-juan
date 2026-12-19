@@ -12,8 +12,8 @@ An NPC Style Sheet is a design proposal and review artefact. It is not a game-re
 
 ### Staged style-sheet workflow
 
-1. **Input review:** use the user's supplied references as the basis. Inventory only the poses, views and states actually present in that input. Do not invent missing poses or silently fill gaps.
-2. **Medium-resolution style sheet:** create one review sheet containing all poses present in the supplied input. Keep the sheet suitable for visual feedback, not final game integration. The sheet is a layout for review; it is not a source from which production sprites may be cropped.
+1. **Character brief:** the user describes the character in words. Treat that description as the authoritative design input. Ask a concise clarifying question only when a missing detail materially prevents a coherent first proposal. Do not assume the user will provide image references. If the user does provide images, use them as additional references, not as a prerequisite.
+2. **Medium-resolution style sheet:** interpret the written brief and create one review sheet showing the requested character and the poses/views called for in the brief. The sheet is a visual proposal for feedback, not final game integration. Do not silently add story states, outfits, props or poses that the brief does not call for. The sheet is not a source from which production sprites may be cropped.
 3. **Feedback and revision:** the user reviews the sheet and gives feedback. Revise the sheet and return a new review version. Repeat until the user is satisfied. Each version should be identifiable so feedback can be tied to the correct sheet.
 4. **Explicit GO gate:** only the user's explicit “GO” (or an unmistakably equivalent instruction to start full production) starts the complete production procedure in this document. Approval or feedback on a style sheet alone does not trigger it.
 5. **Full production:** after GO, produce the complete applicable asset package, individual transparent source frames, animations, variants, manifest and QA as defined below.
