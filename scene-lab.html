@@ -75,7 +75,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261219-bobi-portrait-v3-unique-path';
+const ASSET_VERSION='20261219-nigel-bedroom-v1';
 const assetUrl=path=>path+'?v='+ASSET_VERSION;
 // Juan v2: use only the supplied no-sunglasses character pack. Walking is drawn
 // from the six individual transparent PNGs, not from an animated GIF.
@@ -156,7 +156,7 @@ function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
- const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Bóbi'||hit.name==='Barman'?['LOOK','TALK']:['Bedroom door','Bar door','Window','Balcony shutters','Dresser','Dresser drawers','Wardrobe','Bedside drawer','Bedside table'].includes(hit.name)?['LOOK','OPEN','CLOSE','USE']:['LOOK','TALK','USE','PICK UP'];
+ const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Bóbi'||hit.name==='Nigel'||hit.name==='Barman'?['LOOK','TALK']:['Bedroom door','Bar door','Window','Balcony shutters','Dresser','Dresser drawers','Wardrobe','Bedside drawer','Bedside table'].includes(hit.name)?['LOOK','OPEN','CLOSE','USE']:['LOOK','TALK','USE','PICK UP'];
  contextMenu.replaceChildren();
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
