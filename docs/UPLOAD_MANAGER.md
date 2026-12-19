@@ -1,0 +1,62 @@
+# Central Upload Manager
+
+## Purpose
+
+One authenticated page handles ZIP packages and individual binary files. Application code and gameplay logic continue to be changed directly in GitHub, never through this manager.
+
+## Runtime architecture
+
+- UI: `update-manager.html`, served at `/__updates`.
+- API: same-origin Cloudflare Worker routes under `/__updates/api/`.
+- Authentication: existing Worker secret `ASSET_ADMIN_PASSWORD`, sent in the `x-asset-admin-password` header. The browser keeps it in memory only.
+- Storage: existing Cloudflare KV binding `ASSET_STORE`.
+- Asset delivery: the Worker checks the KV override for an `/assets/*` request before falling back to the checked-in static asset. A successful upload therefore replaces the requested asset path without changing unrelated files or rewriting the repository.
+- This is a runtime asset override. It does not commit uploaded binaries into GitHub and does not upload source code.
+
+## User flow
+
+1. Open `/__updates` and authenticate.
+2. Select one ZIP package or one/more individual files.
+3. Inspect and validate the files.
+4. Review and, if needed, edit the destination path for each file.
+5. Explicitly confirm applying the displayed set.
+6. Review the per-file result and the stored-file listing.
+
+ZIP entries must retain their project-relative `assets/...` paths. Individual files default to `assets/<filename>`, and their destination paths can be edited before applying. Files not in the update are not touched.
+
+## Supported file types and limits
+
+Images: PNG, GIF, JPG/JPEG, WebP.
+Audio: MP3, WAV, OGG.
+Video: MP4, WebM.
+Fonts: WOFF, WOFF2, TTF, OTF.
+Documents: PDF.
+
+- 25 MiB maximum per file.
+- 100 MiB maximum expanded total per update.
+- 100 files maximum.
+- Files must be under `assets/`; HTML, JavaScript, worker code, configuration and arbitrary paths are rejected.
+- Path traversal, hidden path segments, duplicate paths, unsupported extensions, corrupt ZIP entries, mismatched signatures and cross-origin writes are rejected.
+- ZIP files support standard single-disk ZIP with Store or Deflate compression. ZIP64 and encrypted entries are not supported.
+- The browser verifies ZIP CRC32 and decompression size; the Worker repeats path, size and file-signature checks before writing.
+
+## Replacement and rollback
+
+- The storage key is based on the relative asset path, so nested asset paths are preserved.
+- The Worker snapshots existing KV values and metadata before applying a batch.
+- If a KV write fails, it attempts to restore the previous values and reports rollback failures.
+- KV does not provide a multi-key transaction. A rollback is compensating work, not a transactional guarantee.
+- KV propagation can be eventually consistent across edge locations. Refresh the game after upload; an edge may briefly serve the prior value.
+- The existing `/__admin` character-asset manager remains separate and unchanged.
+
+## Security notes
+
+- The manager is same-origin and password protected.
+- The password is not persisted to local/session storage.
+- The Worker rejects cross-origin POST requests, unsafe paths, non-allowlisted file extensions and content whose leading signature does not match the declared type.
+- Do not expose `ASSET_ADMIN_PASSWORD` in source or frontend code. Keep it configured as a Worker secret.
+- KV values are limited to the configured per-file size. Use a future object-storage backend if larger uploads or broader file categories are required.
+
+## Verification status
+
+This document describes the implementation on the `feature/central-upload-manager` branch. It is not yet a production availability claim. Automated tests and a Worker build must pass, the Worker must be deployed to a preview environment, and browser upload/replace/fallback behaviour must be checked before production approval.
