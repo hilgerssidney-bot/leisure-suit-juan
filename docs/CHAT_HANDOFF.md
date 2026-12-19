@@ -481,3 +481,13 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Synced the complete current `main` version of `scene-lab.html` into `fix/dropbox-preview-config-diagnostics` in commit `e8b3053ad9ac0c95500d119dc8ec3091c2e2906b`. This was a targeted file sync; Worker/Dropbox code and Preview-only bindings were not changed.
 - Cloudflare deployment for the new commit has not yet been confirmed. Vercel reported its separate static-preview deployment rate-limited; that is not evidence about Cloudflare Worker deployment.
 - Next: verify Cloudflare's new PR #6 Preview deployment for the exact updated commit. Then test `/scene-lab.html`, idle/walk scale and transition, plus the Upload Manager API against the isolated Preview KV. Production remains untouched.
+
+
+## Walking animation PNG-frame renderer fix — 19 Dec 2026
+
+- User confirmed the corrected Juan scale is now proportionate in Cloudflare Preview, but the walking animation still does not play.
+- Root cause in the current Preview source: Scene Lab loaded the animated GIF into an image styled `display:none` and relied on the browser's GIF playback clock. The canvas drew that image element; browsers may throttle/freeze animated images that are not rendered in the document.
+- Replaced that hidden-GIF dependency with direct canvas rendering of the six already-applied transparent frame assets: `assets/juan-walk-01.png` through `assets/juan-walk-06.png`. The existing movement-driven frame counter selects the pose, preserving the existing scale, foot anchor and facing flip.
+- Code commit on Preview PR branch: `d820b3ece5e7c684284a4b7ced2780cbd4415ce5`. No asset upload is required because the six PNGs were already confirmed applied to Preview via Upload Manager.
+- Await Cloudflare's deployment comment for this exact commit, then ask user to refresh Preview and verify the walking cycle. Do not mark animation visually verified until the user confirms.
+- Production remains untouched; PR #6 remains open and unmerged.
