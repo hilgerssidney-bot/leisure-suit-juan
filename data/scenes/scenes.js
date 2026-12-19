@@ -4,7 +4,7 @@
   const poly=(id,points)=>({id,points});
   root.LSJSceneData=[
     {
-      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/SC01_Juans_Bedroom_Base_v01_960x540.png"},maps:{bump:"assets/SC01_Juans_Bedroom_Bump_v01.png",walkable:"assets/SC01_Juans_Bedroom_Walkable_v01.png",occlusion:"assets/SC01_Juans_Bedroom_Occlusion_v01.png"},
+      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",occlusion:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png"},
       walkable:[poly("bedroom-floor-and-rug",[
         {x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},
         {x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}
@@ -23,7 +23,7 @@
         {id:"window",name:"Window",anchor:{x:240,y:220},interactionPoints:[{x:280,y:390},{x:330,y:410}],layer:"background",verbs:["LOOK","OPEN","CLOSE"]},
         {id:"dresser",name:"Dresser",anchor:{x:485,y:360},interactionPoints:[{x:320,y:430},{x:650,y:430}],layer:"characters",verbs:["LOOK","OPEN","CLOSE","USE"]}
       ],
-      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},states:{drawer:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Drawer_Open_v01.png"},dresser:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Dresser_Open_v01.png"},wardrobe:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Wardrobe_Open_v01.png"},window:{initial:"open",closedAsset:"assets/SC01_Juans_Bedroom_Window_Closed_v01.png"},shutters:{initial:"open",closedAsset:"assets/SC01_Juans_Bedroom_Shutters_Closed_v01.png"},door:{initial:"closed",openAsset:"assets/SC01_Juans_Bedroom_Door_Open_v01.png"}}
+      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},states:{drawer:{initial:"closed",openAsset:null,visual:"logical-only"},dresser:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png"},wardrobe:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png"},window:{initial:"open",openAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png",closedAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png"},door:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png"}}
     },
     {
       id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
