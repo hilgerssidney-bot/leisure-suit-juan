@@ -57,6 +57,8 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Navigation: Movement must use the existing scene navigation/pathfinding system and respect walkable geometry and obstacle polygons. Bóbi must not teleport, cross furniture or leave the walkable area.
 - Behaviour rhythm: Alternate walking with brief idle pauses; avoid a repetitive fixed circuit. Use the Bóbi walk cycle while moving and idle animation while waiting.
 - Player coexistence: Bóbi's autonomous movement must not block Juan's navigation or prevent player interaction. The behaviour must pause or yield when an interaction is initiated.
+- Dialogue UI: When the player uses LOOK AT or TALK TO on Bóbi, show a dedicated Bóbi portrait in the lower-left speaker panel, matching the game's established character-speaker presentation. Keep the portrait visible throughout the interaction/dialogue; hide the speaker panel during ordinary ambient roaming. The portrait may use expression variants (happy, alert, surprised, sheepish and goofy) when supported by the authored response, while preserving Bóbi's approved design.
+- Portrait asset: A dialogue-screen visual concept has been generated for placement and tone reference. It is not a standalone production portrait asset and has not been integrated into the game.
 - Technical status: This is an approved design/gameplay requirement, not an implemented or tested feature. The current Scene 1 geometry and NPC runtime still need implementation and browser QA.
 
 **Visual production**
