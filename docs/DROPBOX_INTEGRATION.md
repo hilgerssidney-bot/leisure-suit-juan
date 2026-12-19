@@ -1,0 +1,73 @@
+# Dropbox ZIP import integration
+
+Status: implementation planned, OAuth credentials not configured.
+
+## Goal
+
+Add Dropbox as a second input source to the central Upload Manager. The existing local ZIP and individual-file flows remain available and unchanged. Dropbox is a source for ZIP packages only; every selected package must pass through the same browser ZIP parser, preview, path validation, explicit confirmation and existing batch apply endpoint.
+
+## Fixed source folder
+
+`/Leisure Suit Juan/Deliverables/`
+
+Only ZIP files in this folder are listed. The manager must not recursively browse unrelated Dropbox folders or expose a general Dropbox file browser.
+
+## Required Dropbox app configuration
+
+Create a Dropbox API app with:
+
+- OAuth 2 authorization-code flow.
+- Offline access / refresh token.
+- Scopes: `files.metadata.read` and `files.content.read`.
+- Full Dropbox access is required to read the existing project folder path. Do not request write scopes.
+
+The app key is a public identifier and may be configured as a Worker variable. The app secret must be a Worker secret and must never be committed or placed in frontend code.
+
+## OAuth and token handling
+
+- OAuth is initiated only after Upload Manager admin authentication.
+- Use a cryptographically random, one-time OAuth state stored server-side with a short expiry.
+- Callback validates and consumes the state before exchanging the authorization code.
+- Request offline access and retain the refresh token server-side only.
+- Encrypt any refresh token stored in KV using AES-GCM with a separate Worker secret key. Never return the refresh token to the browser or log it.
+- Access tokens are short-lived and must be refreshed server-side.
+- Dropbox API calls must be made by the Worker, not directly by browser code.
+
+## Import flow
+
+1. Admin authenticates to Upload Manager.
+2. Admin selects **Dropbox verbinden** and completes Dropbox consent.
+3. Manager lists ZIP files from the fixed Deliverables folder with filename, modified time and size.
+4. Admin selects one ZIP.
+5. Worker downloads that ZIP from Dropbox, with strict size and content-type limits.
+6. Browser receives the ZIP bytes and passes them into the existing ZIP inspection routine.
+7. Existing preview shows the extracted paths and intended changes.
+8. Admin explicitly confirms.
+9. Existing `/__updates/api/batch` route applies only the previewed files.
+
+Do not create a second ZIP parser, validation path or write path for Dropbox.
+
+## Security and limits
+
+- Require existing Upload Manager admin authentication for start, list and download operations.
+- Validate OAuth state and enforce same-origin checks on state-changing requests.
+- Restrict Dropbox list and download operations to the fixed folder and ZIP extensions.
+- Never accept an arbitrary Dropbox path supplied by the browser. Resolve downloads from a server-returned, validated file identifier/path.
+- Enforce a maximum compressed ZIP download size of 100 MiB, in addition to the existing expanded-file limits.
+- Do not expose app secret, refresh token or access token to the browser.
+- Do not use the production KV namespace for preview OAuth token storage or upload tests.
+
+## Acceptance checks
+
+- OAuth state is single-use and expires.
+- Missing or invalid credentials produce a clear setup error without breaking local uploads.
+- Dropbox listing shows only ZIP files in the fixed folder.
+- Downloaded ZIP is inspected by the exact same parser as a locally selected ZIP.
+- Invalid ZIPs and unsafe paths are rejected before confirmation.
+- Cancelled preview causes no KV writes.
+- Confirmed import uses the existing batch route and reports per-file results.
+- Existing local ZIP, individual-file, legacy admin and static asset fallback tests continue to pass.
+
+## Current dependency
+
+The Dropbox app key and app secret have not yet been supplied/configured. The redirect URI must be registered against the stable deployed Worker URL after the OAuth callback route has been implemented and deployed. Do not register a temporary preview deployment URL as a permanent redirect URI.
