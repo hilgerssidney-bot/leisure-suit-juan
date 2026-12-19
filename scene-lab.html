@@ -153,7 +153,7 @@ function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
- const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Barman'?['LOOK','TALK']:['Bedroom door','Bar door','Window','Balcony shutters','Dresser','Dresser drawers','Wardrobe','Bedside drawer','Bedside table'].includes(hit.name)?['LOOK','OPEN','CLOSE','USE']:['LOOK','TALK','USE','PICK UP'];
+ const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Bóbi'||hit.name==='Barman'?['LOOK','TALK']:['Bedroom door','Bar door','Window','Balcony shutters','Dresser','Dresser drawers','Wardrobe','Bedside drawer','Bedside table'].includes(hit.name)?['LOOK','OPEN','CLOSE','USE']:['LOOK','TALK','USE','PICK UP'];
  contextMenu.replaceChildren();
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
