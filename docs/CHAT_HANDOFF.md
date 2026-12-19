@@ -491,3 +491,5 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Code commit on Preview PR branch: `d820b3ece5e7c684284a4b7ced2780cbd4415ce5`. No asset upload is required because the six PNGs were already confirmed applied to Preview via Upload Manager.
 - Await Cloudflare's deployment comment for this exact commit, then ask user to refresh Preview and verify the walking cycle. Do not mark animation visually verified until the user confirms.
 - Production remains untouched; PR #6 remains open and unmerged.
+
+- Follow-up timing correction: the PNG frame selector now advances at the source cycle's 180 ms per frame using the `requestAnimationFrame` timestamp, rather than a refresh-rate-dependent increment. Latest Preview branch code commit: `cc0670b8348e32cd4f2cddd89b79883b3e4917de`.
