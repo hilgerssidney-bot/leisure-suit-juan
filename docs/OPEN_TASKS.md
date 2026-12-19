@@ -20,11 +20,9 @@ Last reconciled: 2026-12-19
 
 ## Juan idle and walk asset integration — active
 
-- [x] Inspect and validate the user-supplied asset-only ZIP: front idle PNG, six walk-frame PNGs and six-frame GIF. Matching-named ZIP is present in Dropbox Deliverables (1,672,709 bytes).
-- [ ] User imports/applies the asset package through the central Upload Manager (not yet confirmed).
-- [ ] Assistant updates the Scene Lab code directly in GitHub to use the new idle and walk animation.
-- [ ] Run source checks and verify asset loading, transparency, frame order, scale, foot anchor and idle/walk transitions. Record browser/visual QA separately; do not mark user visual approval complete prematurely.
-
-
-
-- 2026-12-19 validation note: source archive inspected locally; transparency and dimensions verified, and the walk GIF has six frames at 180 ms each. Dropbox copy is present, but its application to project assets is not yet verified.
+- [x] Inspect and validate the user-supplied asset-only ZIP: front idle PNG, six walk-frame PNGs and six-frame GIF.
+- [x] User applied all eight `assets/juan-*` files through Upload Manager Preview; confirmed by screenshot. Production import is not confirmed and must remain separate.
+- [x] Update Scene Lab idle renderer in GitHub commit `a24e8ad9e59d596d2c22e97a78c0f1efa3e792bb` to draw the new full-body idle PNG without the legacy split crop/tint.
+- [ ] Visually test Preview after hard refresh: asset fetch, idle scale, foot anchor, idle/walk transition and both scenes.
+- [ ] If Preview is approved, apply the same eight-file package to Production and verify live Production separately.
+- [ ] Run/record automated source checks and visual QA separately; do not mark user visual approval complete prematurely.
