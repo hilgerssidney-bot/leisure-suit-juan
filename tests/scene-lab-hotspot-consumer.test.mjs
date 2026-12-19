@@ -5,27 +5,29 @@ import vm from 'node:vm';
 
 const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
 const sceneData=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
-const scriptBlocks=[...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-const inlineScript=scriptBlocks.at(-1)?.[1]||'';
+const scriptStart=html.lastIndexOf('<script>');
+const scriptEnd=html.indexOf('</script>',scriptStart);
+const inlineScript=html.slice(scriptStart+'<script>'.length,scriptEnd);
 
 test('Scene Lab inline JavaScript parses',()=>{
-  assert.ok(inlineScript.length>0,'inline Scene Lab script exists');
+  assert.ok(scriptStart>=0&&scriptEnd>scriptStart,'inline Scene Lab script exists');
   assert.doesNotThrow(()=>new vm.Script(inlineScript));
 });
 
 test('Scene Lab builds hotspots from canonical scene data',()=>{
-  assert.match(html,/const hotspots=LSJSceneData\\.map\\(createSceneLabHotspots\\)/);
-  assert.match(html,/const sceneRegistry=new LSJSceneRegistry\\.SceneRegistry\\(\\)/);
-  assert.doesNotMatch(html,/const hotspots=\\[/);
-  assert.match(html,/look:source\\.look/);
-  assert.match(html,/verbs:\\[\\.\\.\\.\\(source\\.verbs/);
-  assert.match(html,/approach:Array\\.isArray\\(source\\.approach\\)/);
-  assert.match(html,/regions:Array\\.isArray\\(source\\.regions\\)/);
-  assert.match(html,/hit\\.verbs\\|\\|\\['LOOK'\\]/);
-  assert.match(sceneData,/id:"bedroom"/);
-  assert.match(sceneData,/id:"el-pirata"/);
+  assert.ok(html.includes('const hotspots=LSJSceneData.map(createSceneLabHotspots)'));
+  assert.ok(html.includes('const sceneRegistry=new LSJSceneRegistry.SceneRegistry()'));
+  assert.ok(!html.includes('const hotspots=['));
+  assert.ok(html.includes('look:source.look'));
+  assert.ok(html.includes('verbs:[...(source.verbs'));
+  assert.ok(html.includes('approach:Array.isArray(source.approach)'));
+  assert.ok(html.includes('regions:Array.isArray(source.regions)'));
+  assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
+  assert.ok(sceneData.includes('id:"bedroom"'));
+  assert.ok(sceneData.includes('id:"el-pirata"'));
 });
 
 test('Scene Lab does not read or write player save storage',()=>{
-  assert.doesNotMatch(html,/localStorage|sessionStorage/);
+  assert.ok(!html.includes('localStorage'));
+  assert.ok(!html.includes('sessionStorage'));
 });
