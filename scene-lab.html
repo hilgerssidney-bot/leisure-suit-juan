@@ -77,16 +77,18 @@ const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=do
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
 const ASSET_VERSION='20261219-scene1-fix1';
 const assetUrl=path=>path+'?v='+ASSET_VERSION;
+// Juan v2: use only the supplied no-sunglasses character pack. Walking is drawn
+// from the six individual transparent PNGs, not from an animated GIF.
 const idle=new Image();idle.alt='Juan standing idle';idle.src=assetUrl('assets/juan-idle-front.png');
-// Use the canonical, approved six-frame cycle stored in the repository. Keep the original GIF bytes untouched.
-const actor=new Image();actor.alt='Juan walking';actor.src=assetUrl('assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif');
+const walkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Juan walk frame '+(i+1);image.src=assetUrl('assets/juan-walk-0'+(i+1)+'.png');return image;});
+const WALK_FRAME_MS=140;
 const foreground=document.createElement('canvas');foreground.id='foreground';foreground.width=960;foreground.height=540;foreground.style.cssText='position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;z-index:1;';
 const fctx=foreground.getContext('2d');c.insertAdjacentElement('afterend',foreground);const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
 if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png');bg[1].src=assetUrl('assets/el-pirata.png');keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/juan-speaker-portrait.png');portraitBarman.src=assetUrl('assets/el-pirata.png');
+const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png');bg[1].src=assetUrl('assets/el-pirata.png');keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');
 const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
@@ -141,7 +143,7 @@ document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
 labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
-function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 0%';portrait.style.objectFit=who==='BARMAN'?'cover':'contain'}
+function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 10%';portrait.style.objectFit='cover'}
 function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
@@ -202,28 +204,20 @@ if(scene===0){
  }
  if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,38,382,54,36);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;}}else walking=false;
-const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
-// Keep both poses on the same legacy in-scene height and the same foot anchor.
+const walkIndex=Math.floor(now/WALK_FRAME_MS)%walkFrames.length;
+const walkSprite=walkFrames[walkIndex];
+const walkReady=walkSprite.complete&&walkSprite.naturalWidth>0;
 const scale=characterScale(y),dh=460*scale*0.81;
-if(walking&&actorReady){
- const dw=dh*(actor.naturalWidth/actor.naturalHeight);
+const sprite=walking&&walkReady?walkSprite:idle;
+if(sprite.complete&&sprite.naturalWidth>0){
+ const dw=dh*(sprite.naturalWidth/sprite.naturalHeight);
  ctx.save();
  if(facing==='left'){
   ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(actor,-dw/2,-dh,dw,dh);
+  ctx.drawImage(sprite,-dw/2,-dh,dw,dh);
  }else{
-  ctx.drawImage(actor,x-dw/2,y-dh,dw,dh);
- }
- ctx.restore();
-}else if(idleReady){
- const dw=dh*(idle.naturalWidth/idle.naturalHeight);
- ctx.save();
- if(facing==='left'){
-  ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(idle,-dw/2,-dh,dw,dh);
- }else{
-  ctx.drawImage(idle,x-dw/2,y-dh,dw,dh);
+  ctx.drawImage(sprite,x-dw/2,y-dh,dw,dh);
  }
  ctx.restore();
 }
@@ -349,7 +343,7 @@ actor.onload=()=>{if(actor.naturalWidth<1||actor.naturalHeight<1)say('ASSET ERRO
 Object.entries(bedroomStateLayers).forEach(([key,img])=>{
  img.onerror=()=>{say('SCENE LAYER ERROR: '+key+' failed to load. Check the uploaded asset path: '+bedroomStatePaths[key])};
 });
-[...bg,keyImg,portraitJuan,portraitBarman,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
