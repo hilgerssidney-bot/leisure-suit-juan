@@ -394,8 +394,9 @@ At the start of every new project chat, read this section and the current rulebo
 ## Fixed implementation and asset-transfer workflow — 2026-12-19
 
 - **Code and gameplay logic:** the assistant edits these directly in GitHub. The user does not upload code through the Upload Manager.
-- **Binary assets:** the assistant prepares the validated asset package and places it in the project's Dropbox deliverables location. The user then imports/applies that package through the central Upload Manager.
+- **Binary assets:** the assistant creates a dedicated asset directory/package, validates filenames, formats, dimensions, transparency/alpha where relevant, completeness and canonical destination paths, then creates an asset-only ZIP preserving project-relative paths (normally `assets/...`). The assistant places that ZIP in Dropbox at `/Leisure Suit Juan/Deliverables` and tells the user its exact name and purpose. The user then imports it through the central Upload Manager, reviews the file/path preview and explicitly confirms applying it. Use individual files only when more appropriate; do not make ZIP mandatory in every case.
 - The Upload Manager is for assets/files only, not source code. Preserve this division in every project chat and handoff.
+- Standard sequence: asset directory → validation → asset-only ZIP with preserved relative paths → Dropbox Deliverables → user import and confirmation in Upload Manager. Report each stage only after it has actually been verified.
 - For the current Juan animation task, prepare the new front idle and six walk-frame PNGs as an asset-only package in Dropbox. The user imports that package through Upload Manager; the assistant separately updates the Scene Lab renderer in GitHub.
 - Do not claim that a package has been prepared, placed in Dropbox, imported, or applied until that exact step is confirmed. Do not overwrite existing assets before validation and the user's explicit apply confirmation.
 
