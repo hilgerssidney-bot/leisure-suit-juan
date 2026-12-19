@@ -417,6 +417,7 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - ZIP is an optional package format within the Upload Manager, not a separate update workflow and not mandatory when uploading individual files.
 - The implementation uses the repository's existing Cloudflare Worker runtime and existing KV binding `ASSET_STORE`: the manager is served at `/__updates`, its authenticated same-origin API is `/__updates/api/*`, and uploaded assets override matching `/assets/*` paths before static fallback.
 - The manager accepts ZIP packages and individual binary files, previews paths, requires explicit confirmation, and leaves omitted files unchanged. It is not a source-code upload path.
-- Implementation is on branch `feature/central-upload-manager`; automated tests, Worker build, preview deployment and browser verification are still required. Do not describe it as operational until all are verified.
-- The old draft PR #2 is superseded and must not be merged as-is. See `docs/UPLOAD_MANAGER.md` for technical details and limitations.
+- Implementation is on branch `feature/central-upload-manager`. GitHub Actions Node tests and Wrangler dry-run both pass. The Vercel static preview serves the manager UI, but its `/__updates/api/list` route returns 404 because it does not execute the Cloudflare Worker. A separate Worker preview and isolated KV namespace are still required for end-to-end browser verification. Do not describe the manager as operational until that test passes.
+- Never run preview upload tests against the production KV namespace. Do not deploy the Worker or manager to production without explicit user approval.
+- The old draft PR #2 is superseded and has been closed. See `docs/UPLOAD_MANAGER.md` for technical details and limitations.
 - This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
