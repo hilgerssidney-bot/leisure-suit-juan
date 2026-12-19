@@ -422,3 +422,11 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Config commit: `0af01cd78b2f9e422b615e1e256f38565e6fdead`.
 - Cloudflare docs confirm Wrangler binding fields (`binding`, `store_id`, `secret_name`), async `.get()`, and Preview resource binding configuration. See https://developers.cloudflare.com/secrets-store/integrations/workers/ and https://developers.cloudflare.com/workers/previews/resources/.
 - GitHub Actions push-run lookup for this commit returned no runs. No Cloudflare deployment has been verified yet. Next: wait for/trigger branch Preview deployment, then check Dropbox status diagnostic for `encryptionKeySource: secrets-store` and `encryptionKeyDecodedBytes: 32`. Do not test OAuth until both are confirmed. Production remains unchanged.
+
+
+## Dropbox OAuth redirect correction — 19 Dec 2026
+- User reproduced Dropbox's `Invalid redirect_uri` error on the current Preview. The authorization request was rejected with the Upload Manager page path `/__updates/`, not the expected callback path.
+- Re-read current branch source: `dropbox-integration.js` constructs the callback as `/__updates/api/dropbox/callback`? No. The actual callback path is `/__updates/api/dropbox/callback`.
+- Made the callback path an explicit constant and resolve it with `new URL(DROPBOX_CALLBACK_PATH, url.origin).toString()` to make the intended OAuth target unambiguous. Commit: `e954bd2dda75eec61309aae71157510160dd5599`.
+- Await Cloudflare Preview deployment for this commit. Then retry OAuth once and inspect the complete `redirect_uri` in any error. Do not register `/__updates/` as a Dropbox callback; the callback must end in `/__updates/api/dropbox/callback`.
+- No production configuration or deployment changed. OAuth remains unverified.
