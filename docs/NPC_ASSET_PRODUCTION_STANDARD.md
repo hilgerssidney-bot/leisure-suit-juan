@@ -1,0 +1,294 @@
+# Leisure Suit Juan — NPC Asset Production Standard
+
+**File:** `docs/NPC_ASSET_PRODUCTION_STANDARD.md`  
+**Version:** 1.0  
+**Status:** Project production rule  
+**Applies to:** Every approved NPC, recurring or one-scene  
+**Source of truth:** GitHub repository, branch `main`
+
+## 1. Purpose and approval gate
+
+An NPC Style Sheet is a design proposal and approval artefact. It is not a game-ready asset package.
+
+When the user explicitly approves an NPC's character design (for example, “Akkoord op deze NPC”), that approval automatically starts the complete production procedure in this document. Do not ask the user to enumerate the required animation frames, poses, portraits or file formats again.
+
+Approval of the design does **not** mean approval of the produced assets, implementation or in-game appearance. Keep these gates separate:
+
+1. **Design approved** — the user approves the character identity and visual direction.
+2. **Asset production complete** — all required source images and animation frames have been created and checked.
+3. **Game-ready** — assets have been integrated or are integration-ready, with technical checks completed.
+4. **In-game approved** — the user has visually approved the character in the actual game.
+
+Never promote a character to a later status without the relevant evidence and approval.
+
+## 2. Source of truth and visual matching
+
+Before producing a character:
+
+- Read this standard, `docs/PRODUCTION_RULEBOOK.md`, `docs/CHAT_HANDOFF.md` and the relevant NPC record.
+- Inspect the current Juan production assets and the actual code that renders them.
+- Use Juan as the scale, canvas, rendering and integration reference.
+- Match the approved late-1990s illustrated adventure-game direction in the Production Rulebook. Do not silently substitute a different art style.
+- Treat character reference sheets as design references only. Never crop miniature examples out of a reference sheet and pass them off as final production sprites.
+
+The current Juan production references recorded in the handoff are:
+
+| Asset class | Juan reference | Canvas |
+|---|---|---:|
+| Full-body front idle | `assets/juan-idle-front.png` | 360 × 540 px |
+| Side-view walking animation | `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` | 360 × 460 px, 6 frames |
+| Speaker portrait | `assets/juan-speaker-portrait.png` | 225 × 145 px |
+
+These are **asset-class references**, not a claim that every pose uses one universal canvas. Confirm the current file dimensions and renderer behaviour before production. If a newer user-approved Juan master supersedes one of these references, update this document and record the change in the handoff.
+
+Do not infer production sprite dimensions from the dimensions of a presentation sheet. A 1536 × 1024 character sheet is a review layout, not a game sprite.
+
+## 3. Canvas, scale and image requirements
+
+For every individual pose or frame:
+
+- Use the exact canvas dimensions defined for its asset class before rendering.
+- Keep canvas dimensions identical across frames in the same animation.
+- Use transparent PNG with a real alpha channel for individual static sprites and frames.
+- Keep the character fully inside the canvas; do not crop hair, hands, shoes or other body parts.
+- Keep the feet baseline, body scale, camera angle and proportions consistent across frames of the same view.
+- Preserve sufficient transparent padding for movement and outfit details without changing the registered canvas size.
+- Do not stretch assets non-uniformly to force a match.
+- Do not use checkerboard pixels as transparency; checkerboard is preview-only.
+- Do not bake backgrounds, labels, frame numbers, borders, shadows belonging to the scene, UI or captions into production sprites.
+- Preserve the approved palette, lighting, line treatment and material rendering.
+- Deliver lossless source PNGs. Animated preview formats may be supplied in addition to, never instead of, the individual source frames.
+
+Before rendering a new asset class, inspect Juan's current asset and its consuming code. If no approved dimension exists for that class, define and record one before generating the production batch. Do not guess.
+
+## 4. Required NPC production package
+
+Create only the assets relevant to the character's role, but the following baseline package is mandatory unless the user explicitly waives an item.
+
+### 4.1 Character identity and reference
+
+- Approved character master / style sheet.
+- Full-body front, side and back reference views.
+- Consistent hair, face, body proportions, clothing, accessories and footwear.
+- Colour and material reference.
+- Outfit/state reference for every approved appearance state.
+- Character-specific notes for silhouette, scale and scene depth.
+
+### 4.2 Static full-body poses
+
+Create separate transparent PNGs for applicable poses:
+
+- Front idle / standing.
+- Three-quarter idle.
+- Side idle facing left.
+- Side idle facing right.
+- Back idle.
+- Character-specific reaction / gesture poses.
+- Required seated, leaning or working poses.
+- Any story-critical pose.
+
+Do not deliver only a combined sheet. Every pose must exist as an individual file at its registered canvas dimensions.
+
+### 4.3 Walking animations
+
+Produce directional cycles required by the game:
+
+- Walk right.
+- Walk left.
+- Walk up / away.
+- Walk down / toward camera.
+
+Use a minimum of six frames per direction; use eight or more when needed for a clean, readable cycle. Do not fabricate directions that are not needed by the character's scene or movement system; document any omitted direction and why.
+
+For each cycle deliver:
+
+1. Every frame as a separate transparent PNG.
+2. A combined sprite strip or sheet made from those exact approved frames.
+3. A preview animation (GIF or equivalent) for review.
+4. Frame order, timing and loop notes in the manifest.
+
+Frames must maintain identical canvas dimensions, a stable foot baseline, consistent character scale and smooth alternating movement. Check the loop seam and ensure clothing, hair, accessories and facial identity remain stable.
+
+### 4.4 Idle animation
+
+Where the NPC is shown in a scene long enough to need animation, produce individual frames for a subtle idle loop, normally 4–8 frames:
+
+- Breathing / body movement.
+- Blink.
+- Small weight shift or character-specific movement.
+
+Deliver individual transparent PNG frames, a combined sheet and a preview loop. A frozen first frame is a temporary prototype fallback, not a completed idle animation.
+
+### 4.5 Talking animation
+
+Produce the required individual transparent frames, normally at least:
+
+- Mouth closed / resting.
+- Mouth open / speaking.
+- One alternate speaking or gesture pose where appropriate.
+
+Deliver separate frames and a combined preview. Facial movement must preserve the approved identity.
+
+### 4.6 Facial expression and dialogue portraits
+
+Create separate, consistently framed portrait PNGs for applicable expressions:
+
+- Neutral.
+- Friendly.
+- Happy / amused.
+- Surprised.
+- Curious.
+- Doubtful / thinking.
+- Angry.
+- Sad / concerned.
+- Character-specific expressions, including flirtatious expressions only where appropriate to the character.
+
+Recurring NPCs require a dedicated speaker portrait matching the actual in-game speaker panel. Use Juan's 225 × 145 px portrait as the current panel reference, after checking the live renderer and crop behaviour. Do not distort aspect ratio or use a scene-background crop as a final portrait.
+
+A facial expression sheet is useful for review, but it does not replace the individual portrait files.
+
+### 4.7 Interactions and special actions
+
+Create individual poses or frame sequences for interactions actually used by the story, for example:
+
+- Sitting down / standing up.
+- Drinking or eating.
+- Holding, receiving or handing over an object.
+- Pointing, waving or gesturing.
+- Laughing or reacting.
+- Leaning on a counter or table.
+- Opening or using a relevant object.
+- Story-specific actions and puzzle animations.
+
+Each sequence must include separate frame PNGs, a combined preview and timing notes where animated.
+
+### 4.8 Outfit and state variants
+
+If the character has multiple outfit or story states, each state must be produced as a coherent asset set, not just as one alternate illustration.
+
+For each required state, assess and create the applicable:
+
+- Static poses.
+- Walking frames in required directions.
+- Idle frames.
+- Talking frames.
+- Facial portraits.
+- Interaction frames.
+
+Keep the character recognisable across states. Record the story trigger and transition conditions in the NPC record; do not invent gameplay conditions during art production.
+
+## 5. Project-wide character continuity rules
+
+- Every female NPC wears nylons in every outfit and every applicable appearance state. This is a project-wide visual rule.
+- Character age and adult status must be explicit in the NPC record whenever flirtatious, romantic or sexualised presentation is involved.
+- Maintain consistent proportions, facial identity, hair, accessories and rendering across all poses and states.
+- Match the character's apparent size to Juan and the scene's perspective scale model. The scene's depth curve controls on-screen scale; do not bake arbitrary perspective scaling into source frames.
+- Keep feet and footwear visible in full-body poses unless the pose deliberately hides them.
+- Outfit transitions must be represented by approved, clearly separated states. Do not blend or improvise states between frames.
+
+## 6. Naming and folder structure
+
+Use a dedicated folder per NPC and descriptive, stable filenames. Example:
+
+```text
+assets/characters/clara/
+  reference/
+    clara-character-master.png
+    clara-turnaround.png
+  portraits/
+    clara-portrait-neutral.png
+    clara-portrait-happy.png
+    clara-portrait-surprised.png
+  idle/
+    front/clara-idle-front-01.png
+    front/clara-idle-front-02.png
+    clara-idle-front-sheet.png
+    clara-idle-preview.gif
+  walk/
+    right/clara-walk-right-01.png
+    right/clara-walk-right-02.png
+    clara-walk-right-sheet.png
+    clara-walk-right-preview.gif
+    left/
+    up/
+    down/
+  talk/
+    clara-talk-01.png
+    clara-talk-02.png
+    clara-talk-sheet.png
+  interactions/
+    [action-name]/
+  states/
+    state-01/
+    state-02/
+  manifest.json
+```
+
+Only create folders for assets actually required. Never overwrite an approved source asset with a new render without explicit instruction.
+
+## 7. Manifest and technical metadata
+
+Each NPC folder must contain a `manifest.json` listing:
+
+- NPC ID and name.
+- Design approval status and approval date.
+- Asset filename and relative path.
+- Asset category, pose, direction and outfit/state.
+- Pixel width and height.
+- Image format and alpha/transparency status.
+- Animation frame count, frame order, frame duration and loop setting where relevant.
+- Source/master reference and version.
+- Production and QA status.
+
+Do not mark an asset as transparent until its alpha channel has been checked. Do not mark an animation as complete until every frame has been inspected.
+
+## 8. QA and acceptance checklist
+
+### Per-file QA
+- [ ] Correct registered canvas dimensions.
+- [ ] Correct PNG format and real alpha channel.
+- [ ] No unintended crop or clipping.
+- [ ] Correct palette, style and rendering.
+- [ ] Correct character identity and outfit.
+- [ ] Correct foot baseline and alignment.
+- [ ] No labels, borders or checkerboard baked into the image.
+
+### Animation QA
+- [ ] All required frames exist separately.
+- [ ] Frame dimensions match.
+- [ ] Frame order and timing recorded.
+- [ ] Movement is coherent and loop seam is clean.
+- [ ] No flickering identity, clothing or accessories.
+- [ ] Combined sheet is made from the individual source frames.
+- [ ] Preview animation matches the source frames.
+
+### Game-readiness QA
+- [ ] Paths and manifest verified.
+- [ ] Assets load in the existing game architecture.
+- [ ] Character scale and foot placement checked at relevant scene depths.
+- [ ] Portrait and dialogue speaker switching checked where applicable.
+- [ ] Desktop and mobile presentation checked where relevant.
+- [ ] No regression to Juan or previously approved characters.
+- [ ] User has reviewed the in-game result before it is marked visually approved.
+
+## 9. Delivery and approval report
+
+For every approved NPC, report:
+
+- Which asset categories were produced.
+- Exact canvas dimensions for each category.
+- Frame counts and animation timing.
+- Which files passed technical checks.
+- Which items are intentionally omitted and why.
+- What is integrated, what remains integration-ready and what has been tested.
+- Any remaining visual approval required from the user.
+
+Never call a character “complete” based only on a presentation sheet or a successful image-generation response.
+
+## 10. Trigger rule
+
+The phrase **“Akkoord op deze NPC”**, or an unambiguous equivalent, triggers this complete procedure automatically.
+
+The user does not need to repeat the asset checklist. Start with the approved character master, establish/verify the exact canvas dimensions against Juan and the current renderer, then produce and QA the complete applicable asset package.
+
+A style-sheet approval is not permission to change unrelated game code, replace Juan's approved assets, publish a deployment or alter story canon. Those actions retain their own approval requirements.
