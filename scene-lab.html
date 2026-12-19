@@ -196,7 +196,7 @@ function characterScale(footY){
 }
 function bobiSceneDefinition(){return sceneRegistry.get('bedroom');}
 function chooseBobiDestination(now){
- if(scene!==0||bobi.paused||bobi.interaction)return;
+ if(scene!==0||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
  const def=bobiSceneDefinition();if(!def)return;
  let choice=null;
  for(let attempt=0;attempt<36&&!choice;attempt++){
@@ -212,7 +212,7 @@ function chooseBobiDestination(now){
  else bobi.nextAt=now+1200;
 }
 function updateBobi(now){
- if(scene!==0||bobi.paused||bobi.interaction)return;
+ if(scene!==0||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
  if(bobi.walking&&bobi.path.length){
   const p=bobi.path[0],dx=p.x-bobi.x,dy=p.y-bobi.y,d=Math.hypot(dx,dy);
   if(d<3.5){bobi.x=p.x;bobi.y=p.y;bobi.path.shift();if(!bobi.path.length){bobi.walking=false;bobi.nextAt=now+BOBI_MIN_PAUSE+Math.random()*(BOBI_MAX_PAUSE-BOBI_MIN_PAUSE);}}
@@ -220,7 +220,7 @@ function updateBobi(now){
  }else if(now>=bobi.nextAt)chooseBobiDestination(now);
 }
 function bobiHitTest(mx,my){
- if(scene!==0)return false;
+ if(scene!==0||!bobiIdle.complete||!bobiIdle.naturalWidth)return false;
  const scale=characterScale(bobi.y),h=104*scale,w=h*.78;
  return mx>=bobi.x-w*.55&&mx<=bobi.x+w*.55&&my>=bobi.y-h&&my<=bobi.y+4;
 }
@@ -263,7 +263,7 @@ if(scene===0){
  updateBobi(now);
  const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
- if(bobiSprite.complete&&bobiSprite.naturalWidth>0){const bh=104*characterScale(bobi.y),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);ctx.save();if(bobi.facing==='right'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);ctx.restore();}
+ if(bobiSprite.complete&&bobiSprite.naturalWidth>0){const bh=104*characterScale(bobi.y),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);ctx.save();if(bobi.facing==='left'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);ctx.restore();}
 }
 
  fctx.clearRect(0,0,960,540);
@@ -355,7 +355,7 @@ function useInventoryItem(item,hit){
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
- if(hit&&hit.name==='Bóbi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}
+ if(hit&&hit.name==='Bóbi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}else{bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+1400;}
  const spots=approachPoints(hit,isKey);let best=null;
  for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
  if(!best){if(hit&&hit.name==='Bóbi'){bobi.paused=false;bobi.interaction=false;}say('Juan cannot find a clear way to get close enough.');return}
