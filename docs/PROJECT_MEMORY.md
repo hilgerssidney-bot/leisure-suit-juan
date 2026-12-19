@@ -58,3 +58,11 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 - The assistant changes source code and gameplay logic directly in GitHub.
 - Upload Manager is not a code deployment or source-editing path. This division applies across all project chats.
 
+
+
+## Juan idle/walk asset source validation — 2026-12-19
+
+- Inspected the user-supplied `Juan-no-sunglasses-assets.zip`: one full-body idle PNG, six separate walk-frame PNGs and a six-frame animated GIF.
+- PNGs are RGBA with transparency. Idle canvas 295×816; walk canvases range from 187–228×498–502. GIF canvas 224×502, 6 frames at 180 ms/frame.
+- Dropbox Deliverables contains the matching-named ZIP at 1,672,709 bytes. It is the intended Upload Manager source; no binary import has yet been confirmed.
+- Scene Lab currently references the canonical idle and GIF paths, but the idle draw routine still uses a split-image renderer. Update it for the supplied full-body image after asset import, then test.
