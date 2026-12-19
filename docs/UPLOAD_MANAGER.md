@@ -92,3 +92,13 @@ This document describes the implementation on the `feature/central-upload-manage
 - This establishes that Cloudflare built and deployed the Worker preview. It does not establish successful browser login, authenticated API behaviour, upload persistence or asset delivery. Those still require isolated preview-secret configuration and browser tests.
 - A direct runtime probe could not be completed from the current execution environment because DNS resolution was unavailable. Do not mark runtime tests passed on that basis.
 - No production deployment has been made.
+
+
+## Preview authentication troubleshooting — 19 Dec 2026
+
+- The current Worker authorizes requests only when `env.ASSET_ADMIN_PASSWORD` is present and exactly matches the `x-asset-admin-password` header sent by the Upload Manager UI.
+- A visible login page with an `Unauthorized` response confirms the UI is served, but does not prove that the active preview has received the expected secret.
+- Preview secrets and preview KV bindings must be configured under the Cloudflare Preview settings, not Production.
+- After changing Preview Base settings, verify a newly created branch preview before attempting authentication again. Existing preview deployments may retain the configuration they were created with.
+- Do not ask the user to disclose the secret. Never test or change Production secrets or the Production KV namespace.
+- Current user-reported status: Cloudflare preview page loads, but login still returns `Unauthorized`. End-to-end authentication remains unverified and is a blocker for upload testing.
