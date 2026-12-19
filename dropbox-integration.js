@@ -76,13 +76,27 @@ function redirectUri(url) {
 function isZip(entry) {
   return entry && entry[".tag"] === "file" && /\.zip$/i.test(entry.name) && Number(entry.size) <= MAX_ZIP_BYTES;
 }
+async function dropboxFailure(response, operation) {
+  let detail = "";
+  try {
+    const data = await response.clone().json();
+    if (typeof data.error_summary === "string") detail = data.error_summary;
+    else if (typeof data.error?.[".tag"] === "string") detail = data.error[".tag"];
+    else if (typeof data.error_description === "string") detail = data.error_description;
+  } catch {}
+  detail = detail.replace(/[^A-Za-z0-9_./:-]/g, "").slice(0, 160);
+  const requestId = (response.headers.get("X-Dropbox-Request-Id") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100);
+  return new Error(operation + " failed (" + response.status + ")" +
+    (detail ? ": " + detail : "") +
+    (requestId ? " · request ID " + requestId : "") + ".");
+}
 async function accessToken(env) {
   const encrypted = await env.ASSET_STORE.get(TOKEN_KEY);
   if (!encrypted) return null;
   const refresh = await decryptToken(encrypted, env);
   const body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh, client_id: env.DROPBOX_APP_KEY, client_secret: env.DROPBOX_APP_SECRET });
   const result = await fetch("https://api.dropbox.com/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body });
-  if (!result.ok) throw new Error("Dropbox token refresh failed (" + result.status + ").");
+  if (!result.ok) throw await dropboxFailure(result, "Dropbox token refresh");
   const data = await result.json();
   if (!data.access_token) throw new Error("Dropbox did not return an access token.");
   return data.access_token;
@@ -93,7 +107,7 @@ async function dropboxApi(token, endpoint, body) {
     headers: { authorization: "Bearer " + token, "content-type": "application/json" },
     body: JSON.stringify(body)
   });
-  if (!result.ok) throw new Error("Dropbox API " + endpoint + " failed (" + result.status + ").");
+  if (!result.ok) throw await dropboxFailure(result, "Dropbox API " + endpoint);
   return result.json();
 }
 export async function handleDropbox(request, env, url) {
@@ -109,7 +123,7 @@ export async function handleDropbox(request, env, url) {
     const state = bytesToBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/=+$/g, "");
     await env.ASSET_STORE.put("dropbox:oauth-state:" + state, "pending", { expirationTtl: STATE_TTL_SECONDS });
     const auth = new URL("https://www.dropbox.com/oauth2/authorize");
-    auth.search = new URLSearchParams({ client_id: env.DROPBOX_APP_KEY, response_type: "code", token_access_type: "offline", redirect_uri: redirectUri(url), state }).toString();
+    auth.search = new URLSearchParams({ client_id: env.DROPBOX_APP_KEY, response_type: "code", token_access_type: "offline", scope: "files.metadata.read files.content.read", redirect_uri: redirectUri(url), state }).toString();
     return responseJson({ authorizationUrl: auth.toString() });
   }
   if (url.pathname === "/__updates/api/dropbox/callback" && request.method === "GET") {
