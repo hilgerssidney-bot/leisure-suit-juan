@@ -372,3 +372,12 @@ At the start of every new project chat, read this section and the current rulebo
 - Use the written description as the authoritative input for the first medium-resolution style sheet. Ask only for essential clarification when needed to make a coherent proposal.
 - The user reviews the sheet and gives feedback; revise and repeat. Full production starts only after explicit GO.
 - Optional images, if supplied, are supplementary references and not a prerequisite.
+
+## Juan main-character stylesheet approved — 19 Dec 2026
+
+- User approved the current Juan Main Character Sheet concept after reviewing the no-sunglasses idle/walk reference basis and the updated optional-underwear gag.
+- Status: **Design approved**. This approval applies to the stylesheet/design direction only; it is not the explicit **GO** required to start full asset production.
+- Keep the supplied no-sunglasses front idle and six side-walk poses as the source references for the approved direction.
+- The sports sock gag is part of Juan's intended design: in the optional underwear presentation, a recognizable piece of athletic sports sock should visibly protrude from the front waistband. The current review rendering is not sufficiently recognizable; refine this detail in final production rendering.
+- Do not infer that the other outfit states, extra poses, animation frames or interaction assets are production-approved merely because they appear as concepts on the sheet.
+- No production sprites, animation packages or runtime assets were created or changed by this approval.
