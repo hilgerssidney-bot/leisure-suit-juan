@@ -551,3 +551,12 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Asset package created as `Nigel-bedroom-assets-v1.zip` with canonical `assets/characters/nigel/` paths: idle frame, six walk frames, four talk frames and 225x145 speaker portrait. Assets were extracted from the approved Nigel & Bóbi stylesheet and portrait artwork. User still needs to import/apply the ZIP through Upload Manager before live actor/portrait can be verified.
 - Nigel's personality: lazy, slightly effeminate in the original NPC notes, easily irritated, Bóbi's best friend. His ambient roaming is slower with longer pauses. LOOK/TALK use his own portrait.
 - Deployment and browser QA are pending. El Pirata remains unchanged.
+
+
+## Nigel bedroom scene completed — 19 Dec 2026
+
+- User confirmed: “Ok scene completed”. Treat Nigel's placement in Juan's Bedroom as completed and user-approved.
+- Nigel is 150% of the original configured size; both rendering and hit-test bounds use the same scaled dimensions. Normal canvas click selection now resolves Nigel before the static scene hotspots. Fix committed as `ad928ba`; GitHub Pages and Cloudflare Worker deployments both succeeded.
+- User has uploaded/applied Nigel bedroom assets. Nigel and Bóbi coexist in Juan's Bedroom.
+- Do not modify El Pirata; user explicitly deferred that scene until tomorrow.
+- `docs/OPEN_TASKS.md` marks the bedroom scene complete. Future scene placements remain opt-in and should follow the reusable actor rule.
