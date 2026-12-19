@@ -1,0 +1,120 @@
+const SOURCE_FOLDER = "/Leisure Suit Juan/Deliverables/";
+const MAX_ZIP_BYTES = 100 * 1024 * 1024;
+const STATE_TTL_SECONDS = 600;
+const TOKEN_KEY = "dropbox:refresh-token:v1";
+
+function responseJson(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
+  });
+}
+function config(env) {
+  return Boolean(env.DROPBOX_APP_KEY && env.DROPBOX_APP_SECRET && env.DROPBOX_TOKEN_ENCRYPTION_KEY);
+}
+function base64ToBytes(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(normalized);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+function bytesToBase64(value) {
+  let raw = "";
+  for (const byte of new Uint8Array(value)) raw += String.fromCharCode(byte);
+  return btoa(raw);
+}
+async function cryptoKey(env) {
+  const raw = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY);
+  if (raw.byteLength !== 32) throw new Error("DROPBOX_TOKEN_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function encryptToken(token, env) {
+  const key = await cryptoKey(env), iv = crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token));
+  return JSON.stringify({ iv: bytesToBase64(iv), data: bytesToBase64(encrypted) });
+}
+async function decryptToken(value, env) {
+  const record = JSON.parse(value), key = await cryptoKey(env);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ToBytes(record.iv) }, key, base64ToBytes(record.data));
+  return new TextDecoder().decode(plain);
+}
+function redirectUri(url) {
+  return url.origin + "/__updates/api/dropbox/callback";
+}
+function isZip(entry) {
+  return entry && entry[".tag"] === "file" && /\.zip$/i.test(entry.name) && Number(entry.size) <= MAX_ZIP_BYTES;
+}
+async function accessToken(env) {
+  const encrypted = await env.ASSET_STORE.get(TOKEN_KEY);
+  if (!encrypted) return null;
+  const refresh = await decryptToken(encrypted, env);
+  const body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh, client_id: env.DROPBOX_APP_KEY, client_secret: env.DROPBOX_APP_SECRET });
+  const result = await fetch("https://api.dropbox.com/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body });
+  if (!result.ok) throw new Error("Dropbox token refresh failed (" + result.status + ").");
+  const data = await result.json();
+  if (!data.access_token) throw new Error("Dropbox did not return an access token.");
+  return data.access_token;
+}
+async function dropboxApi(token, endpoint, body) {
+  const result = await fetch("https://api.dropboxapi.com/2/" + endpoint, {
+    method: "POST",
+    headers: { authorization: "Bearer " + token, "content-type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!result.ok) throw new Error("Dropbox API " + endpoint + " failed (" + result.status + ").");
+  return result.json();
+}
+export async function handleDropbox(request, env, url) {
+  if (!env.ASSET_STORE) return responseJson({ error: "Asset storage is not connected." }, 503);
+  if (url.pathname === "/__updates/api/dropbox/connect" && request.method === "GET") {
+    if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd. De Worker mist DROPBOX_APP_KEY, DROPBOX_APP_SECRET of DROPBOX_TOKEN_ENCRYPTION_KEY." }, 503);
+    const state = bytesToBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/=+$/g, "");
+    await env.ASSET_STORE.put("dropbox:oauth-state:" + state, "pending", { expirationTtl: STATE_TTL_SECONDS });
+    const auth = new URL("https://www.dropbox.com/oauth2/authorize");
+    auth.search = new URLSearchParams({ client_id: env.DROPBOX_APP_KEY, response_type: "code", token_access_type: "offline", redirect_uri: redirectUri(url), state }).toString();
+    return Response.redirect(auth.toString(), 302);
+  }
+  if (url.pathname === "/__updates/api/dropbox/callback" && request.method === "GET") {
+    if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd." }, 503);
+    const state = url.searchParams.get("state") || "", code = url.searchParams.get("code");
+    if (!state || !code) return responseJson({ error: "Dropbox-authorisatie is niet voltooid." }, 400);
+    const stateKey = "dropbox:oauth-state:" + state;
+    const valid = await env.ASSET_STORE.get(stateKey);
+    if (!valid) return responseJson({ error: "Dropbox OAuth-state is ongeldig of verlopen. Start opnieuw." }, 400);
+    await env.ASSET_STORE.delete(stateKey);
+    const body = new URLSearchParams({ code, grant_type: "authorization_code", client_id: env.DROPBOX_APP_KEY, client_secret: env.DROPBOX_APP_SECRET, redirect_uri: redirectUri(url) });
+    const tokenResponse = await fetch("https://api.dropbox.com/oauth2/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body });
+    if (!tokenResponse.ok) return responseJson({ error: "Dropbox-tokenuitwisseling mislukt (" + tokenResponse.status + ")." }, 502);
+    const tokenData = await tokenResponse.json();
+    if (!tokenData.refresh_token) return responseJson({ error: "Dropbox gaf geen refresh token terug. Controleer offline access en app-permissions." }, 502);
+    await env.ASSET_STORE.put(TOKEN_KEY, await encryptToken(tokenData.refresh_token, env));
+    return Response.redirect(url.origin + "/__updates?dropbox=connected", 302);
+  }
+  if (url.pathname === "/__updates/api/dropbox/status" && request.method === "GET") {
+    return responseJson({ configured: config(env), connected: Boolean(await env.ASSET_STORE.get(TOKEN_KEY)), folder: SOURCE_FOLDER });
+  }
+  if (url.pathname === "/__updates/api/dropbox/list" && request.method === "GET") {
+    try {
+      const token = await accessToken(env);
+      if (!token) return responseJson({ error: "Dropbox is nog niet verbonden." }, 409);
+      const data = await dropboxApi(token, "files/list_folder", { path: SOURCE_FOLDER.replace(/\/$/, ""), recursive: false, include_deleted: false, limit: 200 });
+      const files = (data.entries || []).filter(isZip).map(f => ({ id: f.id, name: f.name, size: f.size, modified: f.server_modified || f.client_modified || null }));
+      return responseJson({ folder: SOURCE_FOLDER, files });
+    } catch (error) { return responseJson({ error: String(error.message || error) }, 502); }
+  }
+  if (url.pathname === "/__updates/api/dropbox/download" && request.method === "GET") {
+    const id = url.searchParams.get("id") || "";
+    if (!/^id:[A-Za-z0-9_-]+$/.test(id)) return responseJson({ error: "Ongeldige Dropbox-bestandsreferentie." }, 400);
+    try {
+      const token = await accessToken(env);
+      if (!token) return responseJson({ error: "Dropbox is nog niet verbonden." }, 409);
+      const metadata = await dropboxApi(token, "files/get_metadata", { path: id });
+      if (!isZip(metadata)) return responseJson({ error: "Alleen ZIP-bestanden uit de vaste Deliverables-map zijn toegestaan." }, 400);
+      const result = await fetch("https://content.dropboxapi.com/2/files/download", { method: "POST", headers: { authorization: "Bearer " + token, "Dropbox-API-Arg": JSON.stringify({ path: id }) } });
+      if (!result.ok) return responseJson({ error: "Dropbox-download mislukt (" + result.status + ")." }, 502);
+      const bytes = await result.arrayBuffer();
+      if (!bytes.byteLength || bytes.byteLength > MAX_ZIP_BYTES) return responseJson({ error: "ZIP is leeg of groter dan 100 MiB." }, 413);
+      return new Response(bytes, { headers: { "content-type": "application/zip", "content-length": String(bytes.byteLength), "cache-control": "no-store", "x-content-type-options": "nosniff", "content-disposition": 'attachment; filename="dropbox-import.zip"' } });
+    } catch (error) { return responseJson({ error: String(error.message || error) }, 502); }
+  }
+  return responseJson({ error: "Not found" }, 404);
+}
