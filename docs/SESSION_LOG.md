@@ -12,3 +12,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - User has confirmed upload works. Dropbox redirect URI setup was presented in the screenshot; completion remains unconfirmed.
 - Latest GitHub snapshot previously observed: commit `e4895be`; open PRs #5 and #6, with PR #3 also open. Recheck before relying on these statuses.
 - No claim is made here that the Dropbox callback configuration or production deployment is complete.
+
+## 2026-12-19 — Confirmed code and asset workflow
+
+- User clarified the responsibility split: the assistant prepares and places the asset ZIP in Dropbox; the user imports the binary assets through the central Upload Manager.
+- All source code and gameplay logic are edited directly by the assistant in GitHub. Code is never routed through Upload Manager and the user is not asked to upload code.
+- Recorded this workflow in the handoff, Upload Manager documentation, project memory and active task list.
+- No asset package was created or transferred in this documentation-only pass; no code or binary assets were changed.
+
