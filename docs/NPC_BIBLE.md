@@ -13,7 +13,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | ID | Name | Role | First scene/location | Status |
 |---|---|---|---|---|
 | NPC-001 | Nigel | Terugkerende sidekick, commentator, humor en hints | To be documented | Design approved |
-| NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | To be documented | Design approved |
+| NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | Scene 1 — slaapkamer (ambient roaming requirement) | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
 
 ### NPC-001 — Nigel
@@ -43,8 +43,8 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Name: Bóbi
 - Species: Miniature Pinscher.
 - Role in the story: Energy, slapstick, impulsive ideas and getting adventures moving.
-- First appearance / scene: To be documented.
-- Status: Design approved. Full asset production awaits the user's explicit GO.
+- First appearance / scene: Scene 1 — Juan's bedroom (ambient roaming requirement).
+- Status: Design approved. Animation production initiated after the user's explicit GO; individual frames and runtime integration are not yet approved.
 
 **Character**
 - Personality: Very active, bouncy, playful and goofy.
@@ -52,10 +52,17 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Behaviour: Loves doing silly things and is always up for action.
 - Relationship: Nigel's best friend.
 
+**Gameplay and interactions**
+- Scene 1 ambient behaviour: Bóbi may autonomously wander around the bedroom, choosing varied random destinations from reachable points on the scene's authored walkable paths.
+- Navigation: Movement must use the existing scene navigation/pathfinding system and respect walkable geometry and obstacle polygons. Bóbi must not teleport, cross furniture or leave the walkable area.
+- Behaviour rhythm: Alternate walking with brief idle pauses; avoid a repetitive fixed circuit. Use the Bóbi walk cycle while moving and idle animation while waiting.
+- Player coexistence: Bóbi's autonomous movement must not block Juan's navigation or prevent player interaction. The behaviour must pause or yield when an interaction is initiated.
+- Technical status: This is an approved design/gameplay requirement, not an implemented or tested feature. The current Scene 1 geometry and NPC runtime still need implementation and browser QA.
+
 **Visual production**
 - Character design reference: User-confirmed joint NPC Style Sheet — Nigel & Bóbi.
 - Reference includes portrait, idle, six-frame walk, talk, emotion examples and duo poses.
-- Design approval does not authorize full asset production. Wait for explicit GO.
+- The user explicitly said GO for Bóbi animation production. Production frames and runtime integration remain subject to technical and visual QA.
 
 ---
 
@@ -175,3 +182,4 @@ Copy this section for each new NPC.
 - 2026-12-19: Added Nigel, Bóbi and Clara as confirmed cast members.
 - 2026-12-19: Recorded Clara's user-approved character design and established story/puzzle notes. Full asset production remains gated by explicit GO.
 - 2026-12-19: User approved the existing Nigel & Bóbi joint character sheet. Both designs are now Design approved; full asset production remains gated by explicit GO.
+- 2026-12-19: Recorded the user's Scene 1 requirement for Bóbi to autonomously roam reachable bedroom walk paths, using pathfinding, idle pauses and interaction yielding. Implementation and QA remain pending.
