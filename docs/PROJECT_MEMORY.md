@@ -66,3 +66,11 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 - PNGs are RGBA with transparency. Idle canvas 295×816; walk canvases range from 187–228×498–502. GIF canvas 224×502, 6 frames at 180 ms/frame.
 - Dropbox Deliverables contains the matching-named ZIP at 1,672,709 bytes. It is the intended Upload Manager source; no binary import has yet been confirmed.
 - Scene Lab currently references the canonical idle and GIF paths, but the idle draw routine still uses a split-image renderer. Update it for the supplied full-body image after asset import, then test.
+
+
+## Production-first workflow decision — 19 Dec 2026
+
+- User approved ending Preview-based development and moving to Production-first development.
+- Current integration work is on `production-first-integration`, PR #7, based on the latest `main` rather than stale Dropbox feature branches.
+- Central Upload Manager and Dropbox routes are staged; existing `/__admin` functionality and production KV namespace binding are retained.
+- No production deployment has occurred. Production Dropbox credentials and exact stable Worker hostname are not verified.
