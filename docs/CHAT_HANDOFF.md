@@ -374,3 +374,31 @@ At the start of every new project chat, read this section and the current rulebo
 - Automated tests were extended. Actual Dropbox OAuth/list/download remain unverified until the Dropbox app is configured.
 - Required Worker configuration: variable `DROPBOX_APP_KEY`; secrets `DROPBOX_APP_SECRET` and `DROPBOX_TOKEN_ENCRYPTION_KEY` (base64 random 32-byte key). Register `https://<stable-worker-host>/__updates/api/dropbox/callback` in the Dropbox app. Use Full Dropbox access with `files.metadata.read` and `files.content.read` only.
 - No production deploy. Next: run CI on the PR, configure credentials on Preview only, complete OAuth and verify that a ZIP from Deliverables reaches the existing inspection preview.
+
+
+## Cross-chat update and deployment procedure — 19 Dec 2026
+
+This procedure applies to **all six project chats**: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay. Every chat must follow it before changing or publishing anything.
+
+### Decide which update route to use
+1. **Code, logic, UI, configuration and documentation:** inspect the current GitHub branch/source, then make the change directly in GitHub on the correct feature branch. Never send source code through Upload Manager.
+2. **Binary assets and other supported files:** use the central Upload Manager at the current verified Cloudflare Worker Preview URL plus `/__updates`. ZIP and individual-file uploads both use the same inspect → preview → explicit confirmation → apply flow. Never overwrite unrelated or omitted files.
+3. **Dropbox as an Upload Manager source:** connect Dropbox from inside the authenticated Upload Manager. It reads ZIPs only from `/Leisure Suit Juan/Deliverables/`; imported ZIPs still go through the same preview and explicit apply flow. Dropbox is not a separate direct-to-production path.
+
+### Required preflight and verification
+- Read this handoff and `docs/PRODUCTION_RULEBOOK.md`, plus task-specific documentation.
+- Inspect current GitHub source and latest branch/PR status before editing.
+- For a Worker change, verify the exact Cloudflare build/Preview deployment commit and URL from the Cloudflare GitHub bot comment. A green build or Vercel static preview does not prove Worker APIs work.
+- After changing Cloudflare Preview variables or secrets, trigger a **new branch Preview deployment**. Existing Preview deployments may retain old secret values. Do not repeatedly ask the user to edit the same setting without first confirming which Preview configuration is active.
+- Use the Upload Manager's diagnostic/status output to verify bindings. For Dropbox, require all three bindings and `encryptionKeyDecodedBytes: 32` before OAuth testing. Never ask the user to paste secrets into chat or commit them to GitHub.
+- Test authentication, Dropbox OAuth, folder listing and ZIP download separately. Then test ZIP preview/apply against the isolated Preview KV namespace only.
+- Production changes or deployment require explicit user approval.
+- At session end, update this handoff with exact commit, deployment state, tests, blockers and next action. Update the rulebook only for durable workflow decisions.
+
+### Dropbox Preview troubleshooting checkpoint — 19 Dec 2026
+- Current diagnostic PR: [#6](https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/6), branch `fix/dropbox-preview-config-diagnostics`.
+- Dropbox diagnostic UI reports all three settings present, but `DROPBOX_TOKEN_ENCRYPTION_KEY` decodes to **12 bytes**, not the required 32. User has already regenerated/replaced the key multiple times; do not ask them to repeat that.
+- Latest attempted fresh-preview commit before this handoff update: `c9f6aa9047c60db0e0a2f3e36a222e8ab8cd1514`. Cloudflare build ID `9955dfbe-fb2a-4bec-a2f2-f9c3d435a00c` was reported **Building / Not deployed yet** at last check. Do not claim deployed or ask for retest until Cloudflare confirms.
+- Previous deployed diagnostic commit `56017be7f5f40a778609667fb2186e89167ace26`, Preview URL `https://bea6a400-leisure-suit-juan.hilgerssidney.workers.dev`. It exposed the 12-byte runtime result.
+- New Preview deployment is intended to pick up refreshed Preview base secrets. Once deployed, check the same status/diagnostic endpoint before user retest. If it still reports 12 bytes, investigate Cloudflare's effective secret source/value rather than generating another key.
+- Dropbox import implementation remains in draft PR #5; PR #6 is open and unmerged. No production deployment or successful Dropbox OAuth connection has been verified.
