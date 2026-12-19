@@ -51,7 +51,9 @@ test("API rejects unauthenticated access",async()=>{
  assert.equal(response.status,401);
 });
 test("single batch replaces an asset and leaves omitted assets untouched",async()=>{
- const env=makeEnv();env.values.set("asset:keep.png",{value:new Uint8Array([1,2,3]),metadata:{bytes:3}});
+ const env=makeEnv();
+ env.values.set("asset:keep.png",{value:new Uint8Array([1,2,3]),metadata:{bytes:3}});
+ env.values.set("asset:nested/new.png",{value:new Uint8Array([4,5,6]),metadata:{bytes:3,contentType:"image/png"}});
  const form=new FormData();form.append("assets/nested/new.png",new Blob([png],{type:"image/png"}),"new.png");
  const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form}),env);
  assert.equal(response.status,200);const result=await response.json();assert.equal(result.count,1);
@@ -96,4 +98,10 @@ test("failed batch attempts to restore previous values",async()=>{
  assert.equal(response.status,500);
  assert.deepEqual([...env.values.get("asset:first.png").value],[9,8,7]);
  assert.equal(env.values.has("asset:second.png"),false);
+});
+
+test("static asset fallback is retained when no override exists",async()=>{
+ const env=makeEnv();
+ const response=await worker.fetch(request("/assets/original.png"),env);
+ assert.equal(response.status,200);assert.equal(await response.text(),"static:/assets/original.png");
 });
