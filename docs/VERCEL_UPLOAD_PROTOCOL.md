@@ -1,66 +1,69 @@
-# Vercel Upload Protocol
+# Upload Manager and Code Update Protocol
 
-This is the mandatory procedure for every Leisure Suit Juan publish or deployment task. Vercel is the exclusive hosting, preview and production platform.
+This document records the current cross-project update workflow. It supersedes the former Vercel-only publishing protocol and the former separate ZIP-only asset update procedure.
 
-## Before every change or publish
-1. Read `docs/CHAT_HANDOFF.md` and `docs/PRODUCTION_RULEBOOK.md`.
-2. Read this file in full.
-3. Inspect the existing Vercel project and latest deployment. Do not create or relink a project.
-4. Identify the exact source asset and intended canonical path. For approved artwork, verify dimensions, frame count, timing, transparency and file hash.
-5. Preserve approved source assets byte-for-byte unless the user explicitly requests an edit.
+## 1. Route every change correctly
 
-## Existing Vercel project
-- Project: `lsj-upload-test`
-- Project ID: `prj_PpOXr2OiXaJFcRgrgg3X81JMh4Gu`
-- Team ID: `team_RGJpfzwiZaVVwvLLowjVwpkW`
-- Production alias: `https://lsj-upload-test-lsj-76b7.vercel.app`
-- Scene Lab: `/scene-lab.html`
+### Code and application logic
+- Make code changes directly in the GitHub project source.
+- Do not upload source code through the Upload Manager.
+- Inspect the current repository source and relevant project documentation before changing code.
+- Run relevant checks and report precisely what was changed and verified.
 
-Use the existing project only. Never create a new Vercel project, change teams, or relink the project as a workaround.
+### Binary files and other files
+- Use the single central **Upload Manager page** for binary files and other uploaded files.
+- The Upload Manager accepts both ZIP packages and individual files.
+- This route covers assets and file types or transfer cases that previously caused upload/transfer problems.
+- Do not create parallel manual upload procedures or ask the user to repeat a transfer that can be handled through the manager.
 
-## Deployment sequence
-1. Make the smallest source change that accomplishes the requested task.
-2. Run relevant syntax/build checks.
-3. Create a Vercel preview deployment.
-4. Verify the preview build status and inspect the exact changed page/asset at its deployed URL.
-5. Give the user the preview URL and describe what was actually checked.
-6. Deploy to production only after the user explicitly approves production publishing.
-7. Verify the production deployment is READY and the exact changed page/asset is served correctly. Check file size/hash where available.
-8. Update `docs/CHAT_HANDOFF.md` with the deployment ID, URL, verification results, known issues and next action. Update the production rulebook only for durable decisions.
+## 2. Required Upload Manager experience
 
-## Approved six-frame walking GIF
-- Canonical path: `assets/juan-walk.gif`.
-- Exact original: 257,277 bytes; SHA-256 `337e9c89fd68a11fe6d882537777149be8ce4f67b6567ddb18c36b6ed41483db`.
-- GIF89a, 508×504, six frames, 180 ms per frame, infinite loop.
-- Preserve the original bytes exactly. Do not crop, redraw, resize, re-encode or substitute it.
-- Verify the six poses, frame order, sunglasses, frame 5 contralateral stance, full shoes and transparent background in Scene Lab.
+1. User opens the central Upload Manager page.
+2. User selects a ZIP package or one/more individual files.
+3. Manager inspects and validates the package/files.
+4. Manager previews the paths, filenames, file types and intended replacements/additions.
+5. User explicitly confirms the changes.
+6. Manager applies only the supplied files.
+7. Manager reports per-file results and verifies the resulting files are available to the project.
 
-## Non-negotiable safeguards
-- Vercel is the only hosting/deployment platform. Do not configure or use another host, deployment pipeline, asset host or storage override.
-- Never claim an upload or deployment succeeded without a successful tool result and independent verification of the deployed URL.
-- Never use an old deployment as proof that a new file was uploaded.
-- Never replace the complete application with a single-file deployment.
-- If the full source project or required documentation cannot be inspected, stop and identify exactly what is missing. Do not improvise or deploy a partial project.
-- Do not ask the user to re-upload an asset already present in the Library/runtime.
+### Safeguards
+- Files omitted from an upload remain unchanged.
+- Preserve canonical repository/project paths.
+- Reject unsafe paths, traversal, duplicate archive entries, unsupported formats and corrupt files.
+- Validate file signatures/integrity and relevant asset-specific properties.
+- Preserve approved assets byte-for-byte unless the user explicitly requests a transformation.
+- Do not report success until the resulting files have been independently checked.
+- ZIP is an optional packaging format, not a separate workflow and not required for individual uploads.
 
-## ZIP asset update workflow (separate from game deployment)
+## 3. Architecture and implementation status
 
-There are two distinct workflows:
-- **Game/source deployment:** deploy the complete project through the existing Vercel project, preview first, and publish to production only after the user's explicit approval.
-- **Incremental asset update:** the intended ZIP workflow replaces only selected image files under `assets/`; files omitted from the ZIP remain unchanged. It does not deploy HTML, JavaScript, Worker code or other application source.
+The workflow above is the approved user-facing agreement. It does not by itself select a hosting provider, storage backend, API architecture or deployment mechanism. Those technical choices remain open and must be based on inspection of the current source and a deliberate implementation decision. Do not silently restore the old Vercel-only rule or assume the earlier Cloudflare Worker/KV draft is approved.
 
-### Intended ZIP package behaviour
-- Open the dedicated Update Manager, choose a ZIP, inspect its contents/manifest, then explicitly apply the update.
-- Preserve repository-relative paths in the ZIP, for example `assets/juan-walk.gif`.
-- Supported image types: PNG, GIF, JPG/JPEG and WebP.
-- Limits in the current draft: 25 MiB per file, 100 MiB expanded per ZIP, 100 files.
-- Reject paths outside `assets/`, traversal/unsafe paths, duplicate entries, unsupported formats and invalid image signatures. Validate ZIP entry integrity before applying.
-- Existing assets not included in the package must remain untouched. Asset overrides must be reversible/replaceable without overwriting the checked-in source files.
+### Historical ZIP draft, not operational
+- Draft PR: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/2
+- Branch: `feature/zip-update-packages-current`
+- Head recorded in the earlier handoff: `f334b3b6484b77dbc262a74a2b5a708f87a3e3f8`
+- It proposed `update-manager.html`, `/__updates` and `/__updates/api/*`, with asset overrides in Cloudflare KV `ASSET_STORE`.
+- Its Vercel PR preview reported READY, but the Cloudflare Worker build was reported FAILED / Not deployed.
+- Treat this as historical draft work only. It is not proof of a functioning Upload Manager and must be reassessed against the new central-manager agreement before reuse.
 
-### Current implementation status — do not treat as live
-- Draft PR: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/2, branch `feature/zip-update-packages-current`, head commit `f334b3b6484b77dbc262a74a2b5a708f87a3e3f8`.
-- The draft adds `update-manager.html`, `/__updates` and isolated `/__updates/api/list` + `/__updates/api/batch` endpoints. It writes image overrides to the existing Cloudflare KV binding `ASSET_STORE`; matching `/assets/*` requests check the KV override before the static asset fallback. The existing `/__admin` interface/API and Character Lab/Scene Lab files are intended to remain intact.
-- The Vercel PR preview reported READY, but that is not proof that the ZIP API works.
-- Cloudflare Workers build for commit `f334b3b` reported FAILED / Not deployed. Therefore the Worker endpoints and ZIP upload are **not available in production** and must not be described as working.
-- **Architecture conflict to resolve before merge:** the current production rulebook says Vercel is the exclusive hosting/deployment platform, while this draft serves the Update Manager and writes asset overrides through a Cloudflare Worker/KV. Do not merge or deploy this draft until this conflict is explicitly resolved and the selected architecture is documented consistently. Do not silently switch hosting or storage architecture.
-- After the architecture is resolved: obtain a successful preview build on the selected platform, test login, ZIP inspection, apply, list/refresh, replacement of an existing asset, rejection cases, preservation of omitted assets, and verify the resulting image through the actual game/Scene Lab. Update the handoff with the exact deployment and test evidence.
+## 4. Approved asset preservation reference
+
+The approved six-frame white-suit walking GIF has a recorded reference:
+- Intended canonical path: `assets/juan-walk.gif`
+- Original size: 257,277 bytes
+- SHA-256: `337e9c89fd68a11fe6d882537777149be8ce4f67b6567ddb18c36b6ed41483db`
+- GIF89a, 508×504, six frames, 180 ms/frame, infinite loop
+- Preserve the original bytes unless the user explicitly approves a change.
+
+## 5. Verification and handoff
+
+For each completed update:
+- State whether it was a direct GitHub code change or a file update through the Upload Manager.
+- Record the exact files and paths affected.
+- Record validation and test results, including failures.
+- Verify the updated code/files through the actual project path where possible.
+- Update `docs/CHAT_HANDOFF.md` and durable rules in `docs/PRODUCTION_RULEBOOK.md` when the status or agreement changes.
+- Never describe a draft, preview build or untested endpoint as live or operational.
+
+This protocol applies across all project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
