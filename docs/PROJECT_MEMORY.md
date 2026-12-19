@@ -1,0 +1,52 @@
+# Leisure Suit Juan — Project Memory
+
+Last reconciled: 2026-12-19
+Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
+Default branch: main
+
+## Purpose
+Durable, cross-chat index of current project truth. This file is not a replacement for the detailed bibles, rulebook, source code or session log.
+
+## Source-of-truth order
+1. Current GitHub source and deployed runtime for what technically exists.
+2. Explicit user-approved decisions in the project rulebook and relevant bibles.
+3. Latest user-confirmed test/visual result for what has actually been verified.
+4. Session log for chronology and handoff context.
+5. Unverified assumptions must remain labelled as such.
+
+If sources conflict, do not silently reconcile them. Record the conflict and investigate.
+
+## Current technical workflow
+- Application code and gameplay logic are changed directly in GitHub.
+- Binary assets and files are handled through the central Upload Manager.
+- The Upload Manager implementation is documented in `docs/UPLOAD_MANAGER.md`.
+- Current Cloudflare Worker preview URL supplied by the user in a screenshot:
+  https://7f437993-leisure-suit-juan.hilgerssidney.workers.dev
+- Upload Manager route: https://7f437993-leisure-suit-juan.hilgerssidney.workers.dev/__updates
+- Dropbox OAuth callback shown in the same screenshot:
+  https://7f437993-leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/dropbox/callback
+- The user has confirmed that uploading works. Do not repeat the obsolete claim that the Upload Manager is non-operational.
+- The screenshot shows the Cloudflare Preview as “Deployed”. Do not infer production status from that preview label.
+- Dropbox redirect URI configuration was shown as a required next step in the screenshot. Its completion has not been confirmed.
+
+## Current GitHub snapshot checked 2026-12-19
+- Latest commit observed: `e4895beaa64a0238851fca71fd2ab6b953022959`, “Record approved Juan main-character stylesheet”.
+- GitHub Actions deployment workflow for that commit was reported successful, run #186. This is workflow evidence, not by itself proof of a specific Cloudflare production deployment.
+- Open PR #5: Dropbox Deliverables ZIP import to Upload Manager.
+- Open PR #6: Diagnose missing Dropbox Preview configuration.
+- PR #3: central Upload Manager implementation, still open in the observed snapshot.
+- Recheck current PR/branch/deployment state at the start of every new session. These are a dated snapshot, not permanent live facts.
+
+## Known documentation conflict
+- `docs/PRODUCTION_RULEBOOK.md` section 32 contains an older Vercel-only publishing rule.
+- Section 35 explicitly supersedes earlier conflicting hosting/deployment rules and says not to assume Vercel-only, Cloudflare Worker/KV or another architecture.
+- Follow the newer section 35 and current implementation evidence. Do not present Vercel as the Upload Manager host.
+
+## Continuity protocol
+- Every project chat must read this file and `docs/CHAT_HANDOFF.md` first, then the relevant rulebook/bible and current source.
+- Record meaningful decisions, user confirmations, code changes, test results, deployment evidence and unresolved work during the session, not only at the end.
+- Append a dated entry to `docs/SESSION_LOG.md` for each substantive session.
+- Keep `docs/OPEN_TASKS.md` current.
+- Update this memory and the handoff whenever durable facts or project status change.
+- Never claim a file was updated or committed until GitHub confirms the write.
+- If a session ends unexpectedly, the last committed checkpoint remains the recovery point. Do not invent missing work.
