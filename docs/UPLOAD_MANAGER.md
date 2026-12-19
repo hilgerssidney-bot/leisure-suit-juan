@@ -102,3 +102,13 @@ This document describes the implementation on the `feature/central-upload-manage
 - After changing Preview Base settings, verify a newly created branch preview before attempting authentication again. Existing preview deployments may retain the configuration they were created with.
 - Do not ask the user to disclose the secret. Never test or change Production secrets or the Production KV namespace.
 - Current user-reported status: Cloudflare preview page loads, but login still returns `Unauthorized`. End-to-end authentication remains unverified and is a blocker for upload testing.
+
+
+## Preview URL host diagnosis — 19 Dec 2026
+
+- Cloudflare deployment details for build `#070a8b08` show the Preview command `npx wrangler preview` and a successful build, but the Cloudflare PR bot reports deployment state `Preview URL unavailable`.
+- Cloudflare's current troubleshooting documentation identifies two causes to check: no Preview host is enabled, or the Preview command does not report URLs to Workers Builds (Wrangler 4.135.0+ is required).
+- The dashboard's Build Details show the Preview command is already `npx wrangler preview`. The next non-production check is therefore the Worker Domains tab: under Worker URL, enable the Preview toggle for `workers.dev` Preview URLs.
+- Cloudflare documents that Production and Preview `workers.dev` URLs are configured separately. Enabling the Preview toggle does not require changing Production routing.
+- Do not infer a working preview URL from a green build alone. Confirm that Cloudflare reports a Preview URL before asking the user to test the manager.
+- After a Preview URL is available, resume the separate authentication check for `ASSET_ADMIN_PASSWORD`; the login issue is not yet resolved.
