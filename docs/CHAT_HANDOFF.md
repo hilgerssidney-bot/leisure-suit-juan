@@ -309,3 +309,19 @@ This is the current agreed workflow for every project chat. It supersedes earlie
 - This agreement applies across 00 Project HQ, 01 Development, 02 Scene Lab, 03 Character Lab, 04 NPC & Dialogue Bible and 05 Story & Gameplay.
 
 At the start of every new project chat, read this section and the current rulebook. If an older document conflicts with this section, this section wins until the user explicitly changes it.
+
+
+## Central Upload Manager implementation — 19 Dec 2026
+
+- The central manager is now implemented on branch `feature/central-upload-manager`, pending automated checks and preview verification.
+- UI: `update-manager.html`, served by the Worker at `/__updates`.
+- API: authenticated same-origin routes `/__updates/api/list` and `/__updates/api/batch`.
+- Storage: existing `ASSET_STORE` KV binding. Uploaded files override matching `/assets/*` paths before static-asset fallback; unrelated assets remain unchanged.
+- The manager accepts either one ZIP package or multiple individual files, previews destination paths, validates and requires explicit confirmation before applying.
+- Supported files: PNG/GIF/JPG/JPEG/WebP, MP3/WAV/OGG, MP4/WebM, WOFF/WOFF2/TTF/OTF and PDF. Limits: 25 MiB/file, 100 MiB/update, 100 files. Only `assets/` paths are allowed. Code/config/HTML/JS uploads are rejected.
+- Worker validates paths, extensions, file signatures, size, duplicate paths and origin. ZIP parsing checks entry integrity/CRC, limits decompression, and rejects encryption/ZIP64. Existing KV values are backed up and rollback is attempted on write failure; KV multi-key writes are not transactional and propagation can be eventually consistent.
+- Existing `/__admin` routes and UI are preserved. This manager does not write uploaded binaries back into GitHub; it is a runtime override layer.
+- Automated tests are in `tests/upload-manager.test.mjs`; workflow is `.github/workflows/validate-upload-manager.yml`.
+- Technical details: `docs/UPLOAD_MANAGER.md`.
+- Not yet production-ready: await GitHub Actions tests and Worker dry-run/build, then preview deployment and real browser tests. Do not merge or claim live until those checks pass. Production deployment requires explicit approval.
+- The earlier draft PR #2 is superseded by this branch and should not be merged as-is.
