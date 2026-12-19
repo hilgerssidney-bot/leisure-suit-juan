@@ -418,3 +418,11 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - This agreement defines the user workflow, not its technical architecture. Storage backend, hosting and deployment implementation remain open until inspected and deliberately selected. Do not assume Vercel-only, Cloudflare Worker/KV or any other architecture from earlier drafts.
 - The existence of a draft implementation or preview does not mean the Upload Manager is operational. Record implementation, test and deployment status separately and accurately.
 - This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
+
+## NPC asset production standard
+
+- Every approved NPC design triggers the complete asset-production procedure in `docs/NPC_ASSET_PRODUCTION_STANDARD.md`; a character style sheet is a design approval artefact, not a finished game asset package.
+- Produce separate transparent source PNGs for required poses and every animation frame, plus combined sheets/previews and a per-NPC manifest. Verify exact canvas dimensions against Juan's current production assets and the consuming renderer before generating each asset class; never infer sprite dimensions from a presentation sheet.
+- Keep design approval, asset-production completion, game readiness and in-game visual approval as separate statuses.
+- All female NPCs wear nylons in every outfit and appearance state.
+
