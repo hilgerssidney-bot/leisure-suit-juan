@@ -102,3 +102,16 @@ Never route source code through Upload Manager. Never ask the user to upload cod
 ## Production-first status — 19 Dec 2026
 
 The Upload Manager and Dropbox Worker integration have been rebuilt against current `main` on `production-first-integration` and are proposed in PR #7. The existing production `ASSET_STORE` binding is retained. Preview-only KV and Secrets Store configuration is not copied into production configuration. Production Dropbox credentials and the stable callback hostname are not yet verified. No Production deployment has occurred. Automated checks and live binding verification remain outstanding.
+
+
+## Cross-chat asset handoff and source-code boundary — 19 Dec 2026
+
+This procedure applies in every Leisure Suit Juan project chat.
+
+- Source code (HTML, CSS, JavaScript, Worker code, scene definitions, configuration and docs) is edited and committed directly to GitHub `main`. Never upload source code through this manager.
+- Binary assets are prepared as a validated, asset-only ZIP with canonical project paths such as `assets/scenes/...`. Do not include source files, secrets or unrelated files.
+- Place the ZIP in Dropbox `/Leisure Suit Juan/Deliverables/`, then identify the exact filename and purpose to the user.
+- The user opens the Production manager at https://leisure-suit-juan.hilgerssidney.workers.dev/__updates, authenticates, imports the ZIP, reviews paths and contents, and explicitly confirms applying it.
+- Dropbox upload, Upload Manager import, KV storage and successful browser/game rendering are separate checkpoints. Verify and report each accurately.
+- Production Worker code deployment is separate from asset import. Use `.github/workflows/deploy-worker.yml`; dry-run first, and require explicit approval before a real Production deploy.
+- All project chats must read the current handoff and project memory before work and preserve this workflow.
