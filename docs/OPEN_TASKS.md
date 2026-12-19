@@ -68,3 +68,14 @@ Last reconciled: 2026-12-19
 - [x] User confirmed Scene 1 bedroom scene completed after Nigel was enlarged to 150% and click hit-testing was fixed in commit `ad928ba`.
 - [x] Production deployments for `ad928ba` succeeded.
 
+## Scene Lab authority migration — active
+
+- [x] Record user decision: Scene Lab is the authoritative scene editor and scene-definition source.
+- [x] Inspect current `main`: identify duplicated hotspot definitions in Scene Lab and Game Runtime, and the partial shared registry/navigation foundation.
+- [ ] Define and validate a complete shared scene schema for visual layers, objects/hotspots, hit-test priority, verbs/responses, visual states, animations, geometry, depth, actors and approach points.
+- [ ] Migrate SC01 Bedroom hotspot geometry and authored LOOK/interaction definitions into canonical `data/scenes/scenes.js`.
+- [ ] Refactor Scene Lab to render and hit-test the canonical scene definitions; isolate its test state from player saves.
+- [ ] Refactor Game Runtime to consume the same scene objects/hotspots/states without a second hardcoded scene definition.
+- [ ] Regression-test El Pirata and all existing gameplay transitions/inventory/puzzle state after the shared-runtime migration.
+- [ ] Run automated validation and browser QA. Scene approval remains a separate user visual sign-off.
+
