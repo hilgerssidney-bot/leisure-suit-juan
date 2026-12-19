@@ -20,6 +20,9 @@ Last reconciled: 2026-12-19
 
 ## Juan idle and walk asset integration — active
 
+- [x] Correct Scene Lab renderer so the loaded walk GIF is actually drawn while Juan is walking; restore shared idle/walk character-height formula. GitHub commit: `e862a612cf25863f8485f9cb471695ebb28578a6`.
+- [ ] Hard-refresh Preview Scene Lab and verify idle scale, walk animation playback, foot anchor and transition in both scenes. User visual confirmation remains required.
+
 - [x] Inspect and validate the user-supplied asset-only ZIP: front idle PNG, six walk-frame PNGs and six-frame GIF.
 - [x] User applied all eight `assets/juan-*` files through Upload Manager Preview; confirmed by screenshot. Production import is not confirmed and must remain separate.
 - [x] Update Scene Lab idle renderer in GitHub commit `a24e8ad9e59d596d2c22e97a78c0f1efa3e792bb` to draw the new full-body idle PNG without the legacy split crop/tint.
