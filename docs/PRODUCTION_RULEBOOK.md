@@ -402,3 +402,19 @@ When the user gives feedback that establishes a reusable production requirement,
 - Keep the established illustrated late-1990s adventure-game style. Sexy costuming may use fashion, silhouette, fit and tasteful body contour; it must remain non-explicit. Do not depict nudity, exposed intimate anatomy or explicit sexual activity.
 - Character age, personality, outfit, scene placement and story role must be specified in the relevant scene brief. Do not assume that the sample women on the character sheet are already cast or assigned to a scene.
 - Give every notable NPC an individual character design, hotspot, portrait where recurring, and character-specific LOOK/TALK responses in accordance with sections 3, 9 and 10.
+
+
+## 35. New cross-project code and file update workflow (19 Dec 2026)
+
+This section supersedes any earlier conflicting hosting, deployment, ZIP-only or manual asset-upload workflow rules, including the former Vercel-only publishing rule in section 32.
+
+- **Code and application logic:** update the project source directly in GitHub. Code changes do not go through the Upload Manager.
+- **Binary files and other uploaded files:** use one central Upload Manager page for ZIP packages and individual files. This is the single approved intake route for assets and for file types/transfer cases that previously caused upload problems.
+- The Upload Manager must inspect and validate an upload before applying it, show a clear file/change preview, and require explicit user confirmation.
+- Apply only files included in the upload. Omitted files remain unchanged.
+- Preserve canonical project paths and approved binary assets. Validate path safety, duplicate paths, file type, file integrity and asset-specific properties before applying.
+- The Upload Manager must report the result per file and verify that successfully applied files are actually available to the project.
+- ZIP is an optional package format within the Upload Manager, not a separate update workflow and not mandatory when uploading individual files.
+- This agreement defines the user workflow, not its technical architecture. Storage backend, hosting and deployment implementation remain open until inspected and deliberately selected. Do not assume Vercel-only, Cloudflare Worker/KV or any other architecture from earlier drafts.
+- The existence of a draft implementation or preview does not mean the Upload Manager is operational. Record implementation, test and deployment status separately and accurately.
+- This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
