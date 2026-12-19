@@ -1,6 +1,6 @@
 # Dropbox ZIP import integration
 
-Status: implementation planned, OAuth credentials not configured.
+Status: initial Worker/UI implementation committed on `feature/dropbox-deliverables-import`; Dropbox app credentials and live OAuth verification remain pending.
 
 ## Goal
 
@@ -71,3 +71,26 @@ Do not create a second ZIP parser, validation path or write path for Dropbox.
 ## Current dependency
 
 The Dropbox app key and app secret have not yet been supplied/configured. The redirect URI must be registered against the stable deployed Worker URL after the OAuth callback route has been implemented and deployed. Do not register a temporary preview deployment URL as a permanent redirect URI.
+
+
+## Implementation checkpoint — 19 Dec 2026
+
+Initial implementation is now present on branch `feature/dropbox-deliverables-import`:
+
+- `dropbox-integration.js` implements server-side OAuth authorization-code flow with offline access, one-time 10-minute state, encrypted refresh-token storage (AES-GCM), token refresh, fixed-folder ZIP listing and ZIP download.
+- `worker.js` routes the OAuth callback and authenticated Dropbox API operations.
+- `update-manager.html` adds Dropbox connect/list/download controls. A selected Dropbox ZIP is passed to the existing `unzip()` inspection routine and existing preview/apply flow. There is no separate extraction or write pipeline.
+- The Worker checks Dropbox metadata and restricts downloads to ZIP files whose Dropbox path is under the fixed Deliverables folder. Download size is capped at 100 MiB.
+- Automated tests were extended for missing-credential handling, status output and UI/route wiring.
+
+Required Cloudflare Worker configuration (Preview first, then Production only after approval):
+
+- Plain Worker variable: `DROPBOX_APP_KEY`
+- Worker secret: `DROPBOX_APP_SECRET`
+- Worker secret: `DROPBOX_TOKEN_ENCRYPTION_KEY`, a base64-encoded random 32-byte key (generate with `openssl rand -base64 32`).
+
+Dropbox app must have Full Dropbox access and only `files.metadata.read` plus `files.content.read` scopes. Register the exact redirect URI:
+`https://<stable-worker-host>/__updates/api/dropbox/callback`.
+Do not use a temporary branch-preview host as the permanent redirect URI.
+
+The app key and secret have not been configured, so OAuth, Dropbox folder listing and actual ZIP download are not yet end-to-end tested. Do not claim Dropbox is connected until those tests pass. No production deployment has been made.

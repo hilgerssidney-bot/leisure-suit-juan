@@ -1,3 +1,5 @@
+import { handleDropbox } from "./dropbox-integration.js";
+
 const ALLOWED = new Set(["juan-idle-front.png", "juan-walk.gif", "juan-walk.png"]);
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_BATCH_BYTES = 100 * 1024 * 1024;
@@ -141,10 +143,12 @@ export default {
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
     }
+    if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname.startsWith("/__updates/api/")) {
       if (!await authorized(request, env)) return json({error:"Unauthorized"},401);
       if (!env.ASSET_STORE) return json({error:"Asset storage is not connected. Bind the KV namespace as ASSET_STORE."},503);
       if (request.method==="POST" && !sameOriginWrite(request,url)) return json({error:"Cross-origin requests are not allowed."},403);
+      if (url.pathname.startsWith("/__updates/api/dropbox/")) return handleDropbox(request, env, url);
       if (url.pathname === "/__updates/api/list" && request.method === "GET") {
         try { return json({items:await listUpdates(env)}); }
         catch (error) { return json({error:"Could not list uploaded files: "+String(error)},503); }

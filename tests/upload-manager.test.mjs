@@ -105,3 +105,23 @@ test("static asset fallback is retained when no override exists",async()=>{
  const response=await worker.fetch(request("/assets/original.png"),env);
  assert.equal(response.status,200);assert.equal(await response.text(),"static:/assets/original.png");
 });
+
+test("Dropbox integration reports missing credentials without breaking the manager",async()=>{
+ const env=makeEnv();
+ const response=await worker.fetch(request("/__updates/api/dropbox/connect",{method:"POST"}),env);
+ assert.equal(response.status,503);
+ assert.match((await response.json()).error,/DROPBOX_APP_KEY/);
+});
+test("Dropbox status reports configuration and connection state without exposing tokens",async()=>{
+ const env=makeEnv();
+ const response=await worker.fetch(request("/__updates/api/dropbox/status"),env);
+ assert.equal(response.status,200);
+ const result=await response.json();
+ assert.equal(result.configured,false);assert.equal(result.connected,false);
+ assert.equal(result.folder,"/Leisure Suit Juan/Deliverables/");
+});
+test("Dropbox routes are wired into the authenticated Upload Manager",()=>{
+ assert.match(workerSource,/handleDropbox/);
+ assert.match(htmlSource,/dropbox-connect/);
+ assert.match(htmlSource,/dropbox-refresh/);
+});

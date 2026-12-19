@@ -363,3 +363,14 @@ At the start of every new project chat, read this section and the current rulebo
 - The permanent Dropbox redirect URI should only be registered after the callback route is implemented and deployed to the stable Worker URL. Do not register the current per-deployment preview hostname as permanent.
 - Next: implement Worker-side Dropbox OAuth and scoped ZIP list/download endpoints, wire the UI to feed downloaded ZIP bytes into the existing inspection routine, then run automated checks and preview browser tests. Local ZIP and individual-file workflows must remain unchanged.
 - Production remains untouched and requires explicit approval.
+
+
+## Dropbox Deliverables integration — 19 Dec 2026
+
+- Initial implementation branch: `feature/dropbox-deliverables-import`.
+- Adds Worker-side Dropbox OAuth and ZIP endpoints in `dropbox-integration.js`, routes in `worker.js`, and Dropbox controls in `update-manager.html`.
+- Dropbox source is restricted to ZIP files in `/Leisure Suit Juan/Deliverables/`; imported ZIPs use the existing browser ZIP parser, preview and batch apply flow.
+- Refresh token is encrypted with AES-GCM before being stored in the preview/production `ASSET_STORE`; Dropbox access token is refreshed server-side. App secret and encryption key are Worker secrets, never frontend values.
+- Automated tests were extended. Actual Dropbox OAuth/list/download remain unverified until the Dropbox app is configured.
+- Required Worker configuration: variable `DROPBOX_APP_KEY`; secrets `DROPBOX_APP_SECRET` and `DROPBOX_TOKEN_ENCRYPTION_KEY` (base64 random 32-byte key). Register `https://<stable-worker-host>/__updates/api/dropbox/callback` in the Dropbox app. Use Full Dropbox access with `files.metadata.read` and `files.content.read` only.
+- No production deploy. Next: run CI on the PR, configure credentials on Preview only, complete OAuth and verify that a ZIP from Deliverables reaches the existing inspection preview.

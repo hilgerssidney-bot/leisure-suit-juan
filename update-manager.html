@@ -38,6 +38,7 @@ a{color:var(--gold)}@media(max-width:600px){main{padding:14px 10px 32px}.panel{p
 <label for="files">ZIP of losse bestanden</label>
 <input id="files" type="file" multiple accept=".zip,application/zip,image/png,image/gif,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,video/mp4,video/webm,font/woff,font/woff2,font/ttf,font/otf,application/pdf">
 <div class="actions"><button id="inspect" disabled>Bestanden controleren</button><button id="clear" class="secondary" disabled>Leegmaken</button></div>
+<div class="notice" style="margin-top:16px"><strong>Dropbox · Deliverables</strong><p class="hint">Haal een ZIP op uit /Leisure Suit Juan/Deliverables/. De ZIP doorloopt dezelfde controle en preview als een lokaal bestand.</p><div class="actions"><button id="dropbox-connect" class="secondary">Dropbox verbinden</button><button id="dropbox-refresh" class="secondary">ZIP-bestanden ophalen</button></div><div id="dropbox-files" aria-live="polite" class="hint"></div><p id="dropbox-status" class="status" role="status"></p></div>
 <div id="manifest" aria-live="polite"></div>
 <div class="notice">Er wordt nog niets gewijzigd tijdens het controleren. Pas na jouw bevestiging worden de getoonde bestanden verwerkt. Bestanden die niet in deze update staan, blijven ongemoeid.</div>
 <div class="actions"><button id="apply" disabled>Bevestigen en toepassen</button></div>
@@ -54,6 +55,7 @@ a{color:var(--gold)}@media(max-width:600px){main{padding:14px 10px 32px}.panel{p
 (()=>{
 const $=s=>document.querySelector(s);
 const password=$("#password"),loginStatus=$("#login-status"),uploadStatus=$("#upload-status"),filesInput=$("#files");
+const dropboxFiles=$("#dropbox-files"),dropboxStatus=$("#dropbox-status");
 const inspectButton=$("#inspect"),applyButton=$("#apply"),manifest=$("#manifest"),uploaded=$("#uploaded");
 let prepared=[],connected=false;
 
@@ -242,6 +244,35 @@ applyButton.addEventListener("click",async()=>{
   say(uploadStatus,"Verwerking voltooid: "+result.count+" bestand(en).\n"+result.files.map(f=>f.path+" · "+f.bytes+" bytes").join("\n")+"\nVervers de game om de bijgewerkte bestanden te laden.");
  }catch(error){say(uploadStatus,"Niet voltooid: "+error.message)}
  finally{inspectButton.disabled=!filesInput.files.length;applyButton.disabled=!prepared.length}
+});
+$("#dropbox-connect").addEventListener("click",async()=>{
+ try{say(dropboxStatus,"Dropbox-verbinding voorbereiden…");const data=await api("dropbox/connect",{method:"POST"});window.location.assign(data.authorizationUrl)}
+ catch(error){say(dropboxStatus,error.message)}
+});
+$("#dropbox-refresh").addEventListener("click",async()=>{
+ dropboxFiles.replaceChildren();say(dropboxStatus,"Dropbox-map ophalen…");
+ try{
+  const data=await api("dropbox/list");
+  if(!data.files.length){say(dropboxStatus,"Geen ZIP-bestanden gevonden in "+data.folder);return}
+  for(const item of data.files){
+   const row=document.createElement("div");row.className="file-row";
+   const info=document.createElement("div"),name=document.createElement("div"),meta=document.createElement("div");
+   name.className="file-name";name.textContent=item.name;meta.className="file-meta";meta.textContent=(item.size/1024/1024).toFixed(2)+" MiB · "+(item.modified||"datum onbekend");
+   info.append(name,meta);const button=document.createElement("button");button.textContent="ZIP inspecteren";
+   button.addEventListener("click",async()=>{
+    button.disabled=true;say(dropboxStatus,"ZIP veilig ophalen…");
+    try{
+     const response=await fetch("/__updates/api/dropbox/download?id="+encodeURIComponent(item.id),{headers:{"x-asset-admin-password":password.value}});
+     if(!response.ok){let error={};try{error=await response.json()}catch{}throw Error(error.error||("Downloadfout "+response.status))}
+     const blob=await response.blob();if(!blob.size||blob.size>MAX_TOTAL)throw Error("ZIP is leeg of groter dan 100 MiB.");
+     const zipFile=new File([blob],item.name,{type:"application/zip"});prepared=await unzip(zipFile);filesInput.value="";renderPrepared();
+     say(dropboxStatus,"ZIP geladen en gecontroleerd. Bekijk de paden hieronder en bevestig pas daarna.");
+    }catch(error){say(dropboxStatus,error.message)}finally{button.disabled=false}
+   });
+   row.append(info,button);dropboxFiles.append(row);
+  }
+  say(dropboxStatus,data.files.length+" ZIP-bestand(en) gevonden in "+data.folder);
+ }catch(error){say(dropboxStatus,error.message)}
 });
 $("#refresh").addEventListener("click",refresh);
 })();
