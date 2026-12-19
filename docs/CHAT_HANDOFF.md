@@ -458,3 +458,12 @@ At the start of every new project chat, read this section and the current rulebo
 - Dropbox app credentials, production Worker secrets and the exact stable Production Worker hostname remain to be verified/configured. Do not invent callback hostnames or secret values.
 - Production deployment and writes to production KV require a separate explicit confirmation immediately before execution.
 - Next: pass automated tests and Wrangler dry-run, port the Scene Lab walk-frame integration without overwriting current main changes, verify Cloudflare Production bindings/secrets, then request final deployment confirmation.
+
+## Bóbi speaker portrait asset — 19 Dec 2026
+
+- User confirmed that Bóbi must have a dedicated portrait in the lower-left speaker panel whenever the player uses LOOK AT or TALK TO on him. The portrait remains visible throughout the response/dialogue; the speaker panel is not part of his ambient roaming presentation.
+- Generated and validated a standalone RGBA PNG at 225×145 with real alpha transparency. Canonical project path inside the package: `assets/characters/bobi/bobi-speaker-portrait.png`.
+- Asset-only ZIP: `Bobi-speaker-portrait-v1.zip`, uploaded to Dropbox at `/Leisure Suit Juan/Deliverables/Bobi-speaker-portrait-v1.zip` (26,957 bytes; Dropbox upload completed 19 Dec 2026).
+- User must import/apply the ZIP through Upload Manager before runtime code can load the portrait from the asset store.
+- Current `scene-lab.html` speaker switch only supports JUAN and BARMAN. Bóbi has no Scene 1 hotspot, NPC sprite, LOOK/TALK implementation or portrait wiring yet. These remain code/integration tasks; do not claim the portrait is live.
+- Next: after the user applies the portrait ZIP, update Scene Lab to register Bóbi as a Scene 1 character, switch the speaker panel to Bóbi for LOOK/TALK, author offline responses, and test the portrait path and dialogue behaviour. Roaming and walk/idle sprite integration remain separate pending work.
