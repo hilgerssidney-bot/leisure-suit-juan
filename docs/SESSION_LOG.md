@@ -91,5 +91,5 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. Corrected the initial test assertions and fetched the final test file back from GitHub.
 - Source commits: `bbb3d39`, `d5cec0f`, `72d9022`. Test/workflow commits: `c6fbf9e`, `6dd8dc8`, `f3d02cf`. Documentation commits: `16fe978`, `05dc358`, `037914a`, `7615c5b`.
 - GitHub read-back checks confirmed the canonical consumer, no legacy static hotspot array, one scene registry/sceneIds declaration and no localStorage/sessionStorage references.
-- CI was triggered, but its final result has not yet been confirmed. No local execution, browser QA, production deployment or visual approval is claimed.
+- GitHub Actions validation succeeded (run #2, `50546757861`), including the scene schema and Scene Lab consumer test command. No local execution, browser QA, production deployment or visual approval is claimed.
 - Next: verify CI, browser-test Bedroom and El Pirata, then migrate Game Runtime to the same canonical hotspot data.
