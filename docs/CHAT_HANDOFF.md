@@ -472,3 +472,12 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Cloudflare PR bot confirms commit `ffaf37e8e2606a96376b0b7461f039b998a74852` is **Deployed**. Deployment ID: `cd60a67d-389e-4846-bce0-a1d231ff3e81`; immutable Preview URL: `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev`.
 - This confirms the Wrangler pin and `.assetsignore` exclusion fixed the prior 127 MiB asset failure. The deployed preview's Dropbox status endpoint still needs a runtime check; external web reader could not access the JSON endpoint.
 - Next user-facing step: open `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev/__updates`, sign in to Upload Manager, and read the Dropbox status/diagnostic. Require Secrets Store source and exactly 32 decoded bytes before OAuth. Do not register this immutable deployment URL as permanent Dropbox redirect; first establish stable branch preview host separately. Production unchanged.
+
+
+## Cloudflare Preview renderer sync — 19 Dec 2026
+
+- The Cloudflare Worker Preview for PR #6 was last confirmed deployed at commit `84b16833e5f2871eac1f836c3a3b5531258557f0`, URL `https://7f437993-leisure-suit-juan.hilgerssidney.workers.dev`. This was a Preview deployment, not Production.
+- Compared `scene-lab.html` on this branch with current `main`. The Preview branch still had the older split/tinted idle renderer and a separate walk scale, while `main` contains the corrected shared idle/walk height and foot-anchor renderer.
+- Synced the complete current `main` version of `scene-lab.html` into `fix/dropbox-preview-config-diagnostics` in commit `e8b3053ad9ac0c95500d119dc8ec3091c2e2906b`. This was a targeted file sync; Worker/Dropbox code and Preview-only bindings were not changed.
+- Cloudflare deployment for the new commit has not yet been confirmed. Vercel reported its separate static-preview deployment rate-limited; that is not evidence about Cloudflare Worker deployment.
+- Next: verify Cloudflare's new PR #6 Preview deployment for the exact updated commit. Then test `/scene-lab.html`, idle/walk scale and transition, plus the Upload Manager API against the isolated Preview KV. Production remains untouched.
