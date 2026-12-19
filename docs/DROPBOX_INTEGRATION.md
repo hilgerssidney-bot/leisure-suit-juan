@@ -99,3 +99,8 @@ The app key and secret have not been configured, so OAuth, Dropbox folder listin
 ## Preview configuration refresh — 19 Dec 2026
 
 After changing any Cloudflare Preview Worker variable or secret, trigger a fresh branch Preview deployment before retesting OAuth. The diagnostic deployment reports whether each required binding is present and whether the encryption key decodes to exactly 32 bytes. This refresh is Preview-only; do not merge or deploy to Production as part of this check.
+
+
+## Fresh Preview rollout — 19 Dec 2026
+
+A new Cloudflare Preview deployment was requested after the Preview secret configuration was refreshed. This deployment is intended to pick up the latest Preview base secret values. Verify the runtime diagnostic reports `encryptionKeyDecodedBytes: 32` before attempting Dropbox OAuth. Never commit the encryption key itself.
