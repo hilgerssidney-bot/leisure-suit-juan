@@ -504,3 +504,17 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Use Nigel's dedicated idle/walk sprite frames and speaker portrait. His walk cycle is slow and deliberate; idle pauses are longer than Bóbi's. Use the common scene character configuration and the same navigation, foot anchoring, perspective scaling and depth sorting used by other roaming actors.
 - LOOK AT and TALK TO Nigel must use his own speaker portrait and character-specific responses. Do not substitute Juan or Bóbi's portrait.
 - Nigel and Bóbi must coexist without blocking Juan's movement or each other's interaction. QA actor overlap/depth order, click targets, walkable geometry and portrait switching.
+
+## Scene Lab authority and shared scene runtime — 19 Dec 2026
+
+**Scene Lab is the authoritative scene editor and scene-definition source. The game runtime must follow Scene Lab, never maintain a competing scene definition.**
+
+- Author scene-specific content in the canonical shared scene data consumed by Scene Lab and Game Runtime. This includes backgrounds and layers, objects, hotspot geometry and hit-test priority, interaction verbs and authored responses, visual object states and overlays, animation configuration, walkable and obstacle geometry, depth/layering, actor placement and approach points.
+- Scene Lab is the authoring, preview and test environment for that same scene data. It must not maintain a separate hardcoded copy of scene hotspots, object definitions, interaction rules or visual states.
+- Game Runtime reads the same scene definitions and renders/interacts with them. Runtime may own general game systems and player progression, but it must not duplicate or override scene-authored content.
+- Keep player Game State separate from scene definitions. Persistent puzzle progress and inventory state are supplied to the shared scene runtime as state; they are not stored in or written back to authored scene data.
+- Scene Lab uses isolated test state only. Test/reset/scene selection must not read, overwrite or contaminate player saves.
+- Scene Lab visual and interaction testing, followed by user visual approval, is a prerequisite for marking a scene production-ready.
+- Migrate existing scenes incrementally. Preserve current behaviour and approved assets; do not remove legacy definitions until both Scene Lab and Game Runtime consume and pass tests against the shared replacement.
+- First migration target is SC01 Juan's Bedroom. El Pirata remains in scope for compatibility regression, not redesign.
+
