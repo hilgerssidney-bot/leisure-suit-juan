@@ -9,12 +9,20 @@ function responseJson(data, status = 200) {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
   });
 }
-function config(env) {
-  return Boolean(env.DROPBOX_APP_KEY && env.DROPBOX_APP_SECRET && env.DROPBOX_TOKEN_ENCRYPTION_KEY);
+function configurationStatus(env) {
+  const missing = ["DROPBOX_APP_KEY", "DROPBOX_APP_SECRET", "DROPBOX_TOKEN_ENCRYPTION_KEY"]
+    .filter(name => typeof env[name] !== "string" || !env[name].trim());
+  let encryptionKeyValid = false;
+  if (!missing.includes("DROPBOX_TOKEN_ENCRYPTION_KEY")) {
+    try { encryptionKeyValid = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY).byteLength === 32; }
+    catch { encryptionKeyValid = false; }
+  }
+  return { configured: missing.length === 0 && encryptionKeyValid, missing, encryptionKeyValid };
 }
 function base64ToBytes(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-  const raw = atob(normalized);
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  const raw = atob(padded);
   return Uint8Array.from(raw, c => c.charCodeAt(0));
 }
 function bytesToBase64(value) {
@@ -24,7 +32,7 @@ function bytesToBase64(value) {
 }
 async function cryptoKey(env) {
   const raw = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY);
-  if (raw.byteLength !== 32) throw new Error("DROPBOX_TOKEN_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
+  if (raw.byteLength !== 32) throw new Error("DROPBOX_TOKEN_ENCRYPTION_KEY must decode to exactly 32 bytes.");
   return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
 async function encryptToken(token, env) {
@@ -65,8 +73,14 @@ async function dropboxApi(token, endpoint, body) {
 }
 export async function handleDropbox(request, env, url) {
   if (!env.ASSET_STORE) return responseJson({ error: "Asset storage is not connected." }, 503);
+  const config = configurationStatus(env);
   if (url.pathname === "/__updates/api/dropbox/connect" && request.method === "POST") {
-    if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd. De Worker mist DROPBOX_APP_KEY, DROPBOX_APP_SECRET of DROPBOX_TOKEN_ENCRYPTION_KEY." }, 503);
+    if (!config.configured) return responseJson({
+      error: config.missing.length
+        ? "Dropbox Preview-configuratie ontbreekt: " + config.missing.join(", ") + "."
+        : "DROPBOX_TOKEN_ENCRYPTION_KEY is aanwezig maar decodeert niet naar exact 32 bytes.",
+      configuration: config
+    }, 503);
     const state = bytesToBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/=+$/g, "");
     await env.ASSET_STORE.put("dropbox:oauth-state:" + state, "pending", { expirationTtl: STATE_TTL_SECONDS });
     const auth = new URL("https://www.dropbox.com/oauth2/authorize");
@@ -74,7 +88,7 @@ export async function handleDropbox(request, env, url) {
     return responseJson({ authorizationUrl: auth.toString() });
   }
   if (url.pathname === "/__updates/api/dropbox/callback" && request.method === "GET") {
-    if (!config(env)) return responseJson({ error: "Dropbox is nog niet geconfigureerd." }, 503);
+    if (!config.configured) return responseJson({ error: "Dropbox Preview-configuratie is onvolledig.", configuration: config }, 503);
     const state = url.searchParams.get("state") || "", code = url.searchParams.get("code");
     if (!state || !code) return responseJson({ error: "Dropbox-authorisatie is niet voltooid." }, 400);
     const stateKey = "dropbox:oauth-state:" + state;
@@ -90,7 +104,7 @@ export async function handleDropbox(request, env, url) {
     return Response.redirect(url.origin + "/__updates?dropbox=connected", 302);
   }
   if (url.pathname === "/__updates/api/dropbox/status" && request.method === "GET") {
-    return responseJson({ configured: config(env), connected: Boolean(await env.ASSET_STORE.get(TOKEN_KEY)), folder: SOURCE_FOLDER });
+    return responseJson({ ...config, connected: Boolean(await env.ASSET_STORE.get(TOKEN_KEY)), folder: SOURCE_FOLDER });
   }
   if (url.pathname === "/__updates/api/dropbox/list" && request.method === "GET") {
     try {
