@@ -1,0 +1,63 @@
+# Scene Lab and Game Runtime — shared scene architecture
+
+Status: approved architecture decision; implementation not yet complete.
+Decision date: 2026-12-19.
+Repository: `hilgerssidney-bot/leisure-suit-juan`, branch `main`.
+
+## Authority
+
+Scene Lab is the authoritative scene editor and scene-definition source. Game Runtime consumes the same canonical scene data. There must not be separate manually maintained Scene Lab and Game Runtime definitions for scene content.
+
+## Ownership boundaries
+
+### Canonical scene definition
+
+The scene definition owns authored, scene-specific content:
+
+- Scene identity, dimensions, background and visual layers.
+- Scene objects, hotspot geometry, hit-test priority and object anchors.
+- Supported interaction verbs and authored scene responses/action identifiers.
+- Visual object states and their overlay/layer assets.
+- Scene animation definitions and timing/configuration.
+- Walkable polygons, obstacle polygons, entry points and approach points.
+- Depth scale, render layers and foreground occlusion configuration.
+- Scene-specific actor placement, spawn, roaming and sprite configuration.
+
+### Game Runtime
+
+The runtime owns generic game systems and execution: input, rendering, navigation execution, animation playback, dialogue presentation, inventory system, save/load and puzzle progression. It reads scene-authored content from the canonical scene definition.
+
+### Game State
+
+Player progress is separate from authored scene data. Examples include whether a drawer is open, a key has been collected, a door is unlocked, or a puzzle is solved. Runtime supplies this state to the shared scene renderer/interactor. Scene definitions must not be mutated to store a player's progress.
+
+### Scene Lab test state
+
+Scene Lab may select scenes, reset a test scene and simulate object/puzzle states. That state is test-only and isolated from player saves. Scene Lab must not write to the production player save namespace.
+
+## Current implementation inventory (main, 2026-12-19)
+
+- `data/scenes/scenes.js` is loaded by both `scene-lab.html` and `index.html`.
+- `js/scene/scene-registry.js` validates and registers scene definitions.
+- `js/scene/navigation.js` supplies shared polygon-based A* navigation.
+- Current scene data includes two scenes, background paths, geometry, actor configurations, entry points, limited object definitions, depth information and some bedroom state asset paths.
+- `scene-lab.html` still has a separate hardcoded hotspot array and interaction logic.
+- `index.html` has its own separate hardcoded hotspot array and independent scene interaction/rendering logic.
+- The shared registry/navigation foundation is real, but it does not yet make Scene Lab authoritative.
+
+## Migration order
+
+1. Expand and validate the shared schema without breaking current consumers.
+2. Migrate all SC01 Bedroom objects, hotspot regions, verbs, responses/action identifiers, states and visual layers into canonical scene data.
+3. Refactor Scene Lab to consume that data and keep test state isolated.
+4. Refactor Game Runtime to consume the same data and keep player Game State separate.
+5. Regression-test El Pirata and existing inventory, puzzle, transition, actor and navigation behaviour.
+6. Run automated tests and browser QA. User visual approval remains required before scene approval.
+
+## Migration safeguards
+
+- SC01 Juan's Bedroom is the first migration target.
+- El Pirata is a compatibility regression scene; do not redesign it as part of this migration.
+- Preserve approved assets and current behaviour unless a specific defect requires a targeted correction.
+- Do not delete legacy hardcoded definitions until both environments consume the shared replacement and parity/regression checks pass.
+- A successful commit/build is not proof of deployment or visual approval.
