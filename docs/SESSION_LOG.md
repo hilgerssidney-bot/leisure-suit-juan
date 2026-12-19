@@ -16,7 +16,8 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Updated `scene-lab.html` to use the exact new base filename, corrected Juan's speaker portrait path, moved bedroom hotspots to the new composition, split the glass/window target from the two shutter panels, added bedside drawer/dresser drawer/wardrobe OPEN-CLOSE state handling, and calibrated approach points to the new floor plane.
 - Updated `data/scenes/scenes.js` with the new walkable floor/rug polygon, furniture collision footprints, depth scale curve, and explicit state/map asset names.
 - Added optional renderer hooks for the grayscale bump/lighting map, foreground occlusion map and six transparent full-scene state overlays. These files are referenced but are not yet present in the repository or confirmed in Production storage. Their absence means the corresponding visual state changes are not yet rendered.
-- Commits: `81a1b5586d887544ad8f1651eacdb4ac8d7f9da9`, `bd0aef769cd712ea983e849aebe59264d4a7e017`, `5458ea1e7ce1f76f6ed28add109720948eb5e0f9`, `baa94c83a28371e855839ec78dade77bd6d90c04`, `e8599535bb14419e4ccb7116ef5320d5cc615af0`.
+- Revised approach points after checking the actor-radius samples against the new obstacle polygons. Static checks now pass for the start position and all authored interaction approach points.
+- Commits: `81a1b5586d887544ad8f1651eacdb4ac8d7f9da9`, `bd0aef769cd712ea983e849aebe59264d4a7e017`, `5458ea1e7ce1f76f6ed28add109720948eb5e0f9`, `baa94c83a28371e855839ec78dade77bd6d90c04`, `e8599535bb14419e4ccb7116ef5320d5cc615af0`, `ff1423698ed7d0bc25a1ccb9246459807bd1b55`.
 - No Production deployment or in-browser visual QA was performed in this work segment. Polygon route calibration is provisional until tested.
 
 
