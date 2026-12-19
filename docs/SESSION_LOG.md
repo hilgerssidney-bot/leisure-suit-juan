@@ -2,6 +2,16 @@
 
 Append-only chronology. New entries go at the top, below this instruction.
 
+## 2026-12-19 — Juan idle/walk source package inspected
+
+- User supplied `Juan-no-sunglasses-assets.zip` as a conversation attachment, allowing direct inspection of the exact archive.
+- Confirmed contents: `juan-idle-front.png`, `juan-walk-01.png` through `juan-walk-06.png`, and `juan-walk.gif`.
+- Verified PNG alpha transparency and dimensions: idle 295×816; walk frames 187–228×498–502. Animated GIF is 224×502 with six frames at 180 ms per frame.
+- Visual contact sheet confirms the white suit, light-blue shirt, no sunglasses and complete visible feet.
+- Re-listed Dropbox Deliverables. The matching ZIP filename is present at 1,672,709 bytes. No Upload Manager import or live asset replacement has been confirmed.
+- Inspected current `scene-lab.html`: it loads the canonical idle PNG and walk GIF paths. The idle renderer still splits the image and needs adjustment for this full-body source.
+- No code or binary files changed in this pass. Next: user imports the Dropbox ZIP through Upload Manager; then update and test the renderer in GitHub.
+
 ## 2026-12-19 — Continuity system established
 - User requested a system so all project chats preserve handoffs and important information when a chat ends.
 - User approved applying the system to all future chats in the project.
