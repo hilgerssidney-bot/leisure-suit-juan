@@ -1,6 +1,17 @@
 # Leisure Suit Juan — Chat Handoff
 
 Last updated: 2026-12-19
+
+## Current Scene 1 bedroom integration — 19 Dec 2026
+
+- Current bedroom base art located in the Project Library: `SC01_Juans_Bedroom_Base_v01_960x540.png` (960×540). It is not yet present in the repository `assets/` directory or confirmed in Production Upload Manager storage.
+- `scene-lab.html` now points Scene 1 at that exact base filename, uses the dedicated Juan speaker portrait, updates the hotspot layout for the new composition, and uses the new foot-plane spawn/approach points.
+- `data/scenes/scenes.js` now contains the new bedroom walkable polygon, obstacle footprints, depth scale curve, and state/map asset contract. A* navigation continues through `SceneNavigator`.
+- Renderer hooks are present for a grayscale bump/lighting map, foreground occlusion map, and full-frame transparent open/closed state layers (drawer, dresser, wardrobe, window, shutters, bedroom door).
+- **Not yet supplied/applied:** `SC01_Juans_Bedroom_Bump_v01.png`, `SC01_Juans_Bedroom_Occlusion_v01.png`, and the six state overlay PNGs named in `scene-lab.html`. Until those are uploaded to Production, those visual layers remain absent. Logical OPEN/CLOSE flags work, but do not claim the furniture visibly changes without its overlay file.
+- The polygon routes and hotspot/approach coordinates are a first calibration from the 960×540 base image. They still require in-browser route testing and adjustment before approval.
+- Commits: `81a1b5586d887544ad8f1651eacdb4ac8d7f9da9`, `bd0aef769cd712ea983e849aebe59264d4a7e017`, `5458ea1e7ce1f76f6ed28add109720948eb5e0f9`, `baa94c83a28371e855839ec78dade77bd6d90c04`, `e8599535bb14419e4ccb7116ef5320d5cc615af0`.
+- Next: prepare/apply the missing Scene 1 layer package through the Production Upload Manager, then verify routes, hotspots, visual states, occlusion and Juan's feet in the Production Scene Lab.
 Current update workflow: code directly in GitHub; binaries/files through the central Upload Manager page.
 Branch: main
 Stable Scene Lab: Vercel production alias + `/scene-lab.html` (verify live before sharing).
