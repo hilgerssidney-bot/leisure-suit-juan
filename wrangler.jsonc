@@ -12,5 +12,13 @@
       "binding": "ASSET_STORE",
       "id": "3b34edeaab464c29ae74f6d8d2738a8c"
     }
-  ]
+  ],
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "ASSET_STORE",
+        "id": "23c945c80d93495a90e1b72443e6926c"
+      }
+    ]
+  }
 }
