@@ -45,9 +45,10 @@ Last reconciled: 2026-12-19
 - [ ] Register the exact Production OAuth callback URI.
 - [ ] Obtain final deployment confirmation, deploy to Production, and verify Upload Manager, Dropbox listing/download and asset delivery.
 
-## Reusable Bóbi scene actor — active
+## Reusable Bóbi scene actor — foundation implemented
 
-- [ ] Generalise Bóbi's current Scene 1-only actor logic into a reusable, data-driven scene actor configuration. Support the user instruction “Bóbi loopt hier rond” for the selected scene, with per-scene spawn/roaming area, obstacles, foot anchoring, perspective scale, depth sorting, navigation-safe behaviour and Bóbi-specific LOOK/TALK portrait/dialogue. Do not auto-add Bóbi to every scene. Durable rule: `docs/PRODUCTION_RULEBOOK.md`, section “Bóbi: reusable scene placement and roaming”.
+- [x] Generalise Bóbi activation to scene data. The bedroom now declares Bóbi's spawn, roaming settings, sprite paths and scale; Scene Lab checks the current scene's character configuration instead of hard-coding `scene===0` for rendering, movement and hit testing. Commits: `bc6cd6b` and `4d3c8bd`.
+- [ ] Add Bóbi to each additional scene only when the user explicitly requests it, authoring scene-specific walkable/obstacle-safe roaming geometry and spawn positions. Test each placement in the browser, including Juan crossing, collision avoidance and Bóbi LOOK/TALK portrait.
 
 ## Bóbi Scene 1 — active
 
