@@ -1,0 +1,35 @@
+name: Validate Scene Lab
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scene-lab.html"
+      - "data/scenes/scenes.js"
+      - "js/scene/scene-registry.js"
+      - "tests/scene-schema.test.mjs"
+      - "tests/scene-lab-hotspot-consumer.test.mjs"
+      - ".github/workflows/validate-scene-lab.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scene-lab.html"
+      - "data/scenes/scenes.js"
+      - "js/scene/scene-registry.js"
+      - "tests/scene-schema.test.mjs"
+      - "tests/scene-lab-hotspot-consumer.test.mjs"
+      - ".github/workflows/validate-scene-lab.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scene-lab-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate scene schema and Scene Lab consumer
+        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs
