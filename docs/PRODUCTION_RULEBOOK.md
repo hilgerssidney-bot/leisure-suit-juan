@@ -421,3 +421,18 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - Never run preview upload tests against the production KV namespace. Do not deploy the Worker or manager to production without explicit user approval.
 - The old draft PR #2 is superseded and has been closed. See `docs/UPLOAD_MANAGER.md` for technical details and limitations.
 - This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
+
+
+## 36. Cross-chat update, Upload Manager and Dropbox operating procedure (19 Dec 2026)
+
+This section is mandatory in every project chat: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
+
+- Read `docs/CHAT_HANDOFF.md` and this rulebook at the start of a new chat. Read task-specific docs before making changes.
+- Code, application logic, UI, configuration and documentation are changed directly in GitHub after inspecting the current source and branch. Never upload source code through Upload Manager.
+- Binary assets and supported file uploads use the central Upload Manager. Both ZIP packages and individual files must follow inspect, validate, preview, explicit user confirmation, apply and per-file verification. Omitted files remain unchanged.
+- Dropbox is an input source inside the authenticated Upload Manager, limited to ZIP files in `/Leisure Suit Juan/Deliverables/`. Dropbox imports must pass through the same Upload Manager preview and explicit apply step. Never bypass it or write directly to production.
+- Verify Cloudflare Worker Preview deployments against the exact commit and bot-reported URL. A Vercel static deployment or successful Worker build alone does not prove Worker API operation.
+- After changing Preview variables or secrets, create a fresh branch Preview deployment before retesting; existing Preview deployments may retain old values. Confirm the effective runtime diagnostic before asking the user to retry.
+- Never ask users to paste secrets into chat, never commit secrets, and never repeat a secret-rotation instruction without new evidence. Dropbox encryption configuration is valid only when runtime diagnostics report exactly 32 decoded bytes.
+- Preview upload tests must use the isolated Preview KV namespace. Production secrets, KV and deployment must not be changed without explicit user approval.
+- Update the central handoff at the end of significant work so every project chat inherits the current branch, commit, deployment, verification and blocker status.
