@@ -162,6 +162,6 @@ User decision: **Scene Lab is leidend.** Scene Lab is the primary scene editor a
 - Scene Lab's static hotspots now come from `LSJSceneData` in `data/scenes/scenes.js`, not a duplicate local array. Canonical bounds/regions, LOOK text, verbs and approach points feed the existing Scene Lab interaction pipeline.
 - Small action adapters preserve existing bedside drawer behaviour, bedroom/bar transitions and barman dialogue. Bóbi/Nigel character-specific hit testing and interaction handling remain in place.
 - Scene Lab has no `localStorage` or `sessionStorage` access; its test/reset state is temporary and in-memory.
-- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. CI was pending at last observation; no local/browser execution is claimed.
+- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. GitHub Actions validation succeeded (run #2, `50546757861`); no browser QA or visual approval is claimed.
 - Commits: `bbb3d39`, `d5cec0f`, `72d9022`, `c6fbf9e`, `6dd8dc8`, `f3d02cf`.
 - Remaining: verify CI, browser-test both scenes, then migrate Game Runtime. No production deployment or visual approval has occurred.
