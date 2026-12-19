@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leisure Suit Juan · Upload Manager</title>
+<style>
+:root{color-scheme:dark;--gold:#e8c879;--panel:#24172f;--line:#9c7945;--muted:#c8b9a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3b2b47,#171020 62%);color:#f5e9d0;font:15px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px 48px}h1,h2{font-family:Georgia,serif;color:var(--gold)}h1{font-size:clamp(25px,5vw,36px);margin:0}h2{font-size:20px;margin:0 0 10px}
+header{margin-bottom:20px}.eyebrow{letter-spacing:2px;color:var(--muted);font-size:11px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 8px 26px #0005}
+label{display:block;font-weight:650;margin:12px 0 6px}input,button{font:inherit;border-radius:8px;padding:11px;border:1px solid #98794d}
+input[type=password],input[type=file],input[type=text]{width:100%;background:#130d1b;color:white}button{background:linear-gradient(#76518a,#452d58);color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#21162b;border-color:#745b80}button.danger{background:#542b35;border-color:#a65d61}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hint,.muted{color:var(--muted);font-size:13px}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gold);min-height:1.5em}
+#manifest{margin-top:14px}.file-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;padding:12px 0;border-top:1px solid #594461;align-items:center}
+.file-name{font-weight:700;overflow-wrap:anywhere}.file-meta{font-size:12px;color:var(--muted)}.path-input{font-size:13px}
+.pill{display:inline-block;border:1px solid #8e744c;border-radius:999px;padding:2px 8px;font-size:11px;color:var(--gold)}
+#uploaded .file-row{grid-template-columns:minmax(0,1fr) auto}.empty{color:var(--muted);padding:12px 0}
+.notice{border-left:3px solid var(--gold);padding:8px 12px;background:#120d1b;color:#dfd0b4;font-size:13px}
+a{color:var(--gold)}@media(max-width:600px){main{padding:14px 10px 32px}.panel{padding:15px}.file-row{grid-template-columns:1fr}.actions button{flex:1 1 100%}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">LEISURE SUIT JUAN · PROJECT TOOLS</div><h1>Upload Manager</h1><p class="muted">Eén plek voor losse bestanden en ZIP-updates. Codewijzigingen blijven rechtstreeks in GitHub.</p></header>
+
+<section class="panel" id="login-panel">
+<h2>1. Beheerlogin</h2>
+<label for="password">Upload Manager-wachtwoord</label>
+<input id="password" type="password" autocomplete="current-password">
+<div class="actions"><button id="connect">Verbinden</button></div>
+<p class="hint">Het wachtwoord blijft alleen in het geheugen van dit tabblad en wordt niet in de pagina opgeslagen.</p>
+<p id="login-status" class="status" role="status"></p>
+</section>
+
+<section class="panel" id="upload-panel" hidden>
+<h2>2. Bestanden kiezen</h2>
+<p class="hint">Kies één ZIP of meerdere losse bestanden. ZIP-paden moeten met <code>assets/</code> beginnen. Losse bestanden krijgen standaard het pad <code>assets/bestandsnaam</code>, dat je hieronder kunt aanpassen.</p>
+<label for="files">ZIP of losse bestanden</label>
+<input id="files" type="file" multiple accept=".zip,application/zip,image/png,image/gif,image/jpeg,image/webp,audio/mpeg,audio/wav,audio/ogg,video/mp4,video/webm,font/woff,font/woff2,font/ttf,font/otf,application/pdf">
+<div class="actions"><button id="inspect" disabled>Bestanden controleren</button><button id="clear" class="secondary" disabled>Leegmaken</button></div>
+<div id="manifest" aria-live="polite"></div>
+<div class="notice">Er wordt nog niets gewijzigd tijdens het controleren. Pas na jouw bevestiging worden de getoonde bestanden verwerkt. Bestanden die niet in deze update staan, blijven ongemoeid.</div>
+<div class="actions"><button id="apply" disabled>Bevestigen en toepassen</button></div>
+<p id="upload-status" class="status" role="status"></p>
+</section>
+
+<section class="panel" id="inventory-panel" hidden>
+<div class="actions" style="justify-content:space-between;align-items:center;margin-top:0"><h2 style="margin:0">3. Verwerkte bestanden</h2><button id="refresh" class="secondary">Vernieuwen</button></div>
+<div id="uploaded"></div>
+</section>
+<p><a href="/">← Terug naar de game</a></p>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const password=$("#password"),loginStatus=$("#login-status"),uploadStatus=$("#upload-status"),filesInput=$("#files");
+const inspectButton=$("#inspect"),applyButton=$("#apply"),manifest=$("#manifest"),uploaded=$("#uploaded");
+let prepared=[],connected=false;
+
+const MIME={
+ png:"image/png",gif:"image/gif",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",
+ mp3:"audio/mpeg",wav:"audio/wav",ogg:"audio/ogg",mp4:"video/mp4",webm:"video/webm",
+ woff:"font/woff",woff2:"font/woff2",ttf:"font/ttf",otf:"font/otf",pdf:"application/pdf"
+};
+const MAX_FILE=25*1024*1024,MAX_TOTAL=100*1024*1024,MAX_FILES=100;
+function say(el,message){el.textContent=message}
+function escapePath(path){return path.replaceAll("\\","/")}
+function validPath(path){
+ if(typeof path!=="string"||!path.startsWith("assets/"))return false;
+ const raw=path.slice(7);
+ if(!raw||raw.startsWith("/")||raw.includes("\\")||raw.split("/").some(p=>!p||p==="."||p===".."||p.startsWith(".")))return false;
+ if(!/^[A-Za-z0-9._/-]+$/.test(raw))return false;
+ return Boolean(MIME[raw.split(".").pop().toLowerCase()]);
+}
+function typeFor(path){return MIME[path.split(".").pop().toLowerCase()]||""}
+function starts(b,arr,offset=0){return b.length>=offset+arr.length&&arr.every((v,i)=>b[offset+i]===v)}
+function ascii(b,a,z){return String.fromCharCode(...b.slice(a,z))}
+function validSignature(type,b){
+ switch(type){
+  case "image/png":return starts(b,[137,80,78,71,13,10,26,10]);
+  case "image/gif":return b.length>=6&&ascii(b,0,3)==="GIF"&&(ascii(b,3,6)==="87a"||ascii(b,3,6)==="89a");
+  case "image/jpeg":return starts(b,[255,216,255]);
+  case "image/webp":return b.length>=12&&ascii(b,0,4)==="RIFF"&&ascii(b,8,12)==="WEBP";
+  case "audio/mpeg":return ascii(b,0,3)==="ID3"||(b.length>=2&&b[0]===255&&(b[1]&224)===224);
+  case "audio/wav":return b.length>=12&&ascii(b,0,4)==="RIFF"&&ascii(b,8,12)==="WAVE";
+  case "audio/ogg":return ascii(b,0,4)==="OggS";
+  case "video/mp4":return b.length>=12&&ascii(b,4,8)==="ftyp";
+  case "video/webm":return starts(b,[26,69,223,163]);
+  case "font/woff":return ascii(b,0,4)==="wOFF";
+  case "font/woff2":return ascii(b,0,4)==="wOF2";
+  case "font/ttf":return starts(b,[0,1,0,0]);
+  case "font/otf":return ascii(b,0,4)==="OTTO";
+  case "application/pdf":return ascii(b,0,5)==="%PDF-";
+  default:return false;
+ }
+}
+function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
+function u16(v,o){if(o<0||o+2>v.byteLength)throw Error("ZIP is beschadigd.");return v.getUint16(o,true)}
+function u32(v,o){if(o<0||o+4>v.byteLength)throw Error("ZIP is beschadigd.");return v.getUint32(o,true)}
+async function inflateBounded(compressed,expected){
+ if(typeof DecompressionStream==="undefined")throw Error("Deze browser kan deflate-ZIP niet uitpakken. Maak de ZIP opnieuw met Store-compressie.");
+ const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+ const reader=stream.getReader(),chunks=[];let total=0;
+ while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>expected){await reader.cancel();throw Error("ZIP-entry is groter dan de opgegeven bestandsgrootte.");}chunks.push(value)}
+ if(total!==expected)throw Error("Uitgepakte ZIP-grootte klopt niet.");
+ const result=new Uint8Array(total);let offset=0;for(const chunk of chunks){result.set(chunk,offset);offset+=chunk.length}return result;
+}
+async function unzip(file){
+ const buffer=await file.arrayBuffer(),view=new DataView(buffer),bytes=new Uint8Array(buffer);
+ const min=Math.max(0,bytes.length-65557);let eocd=-1;
+ for(let p=bytes.length-22;p>=min;p--)if(u32(view,p)===0x06054b50&&p+22+u16(view,p+20)===bytes.length){eocd=p;break}
+ if(eocd<0)throw Error("Geen geldige ZIP-einddirectory gevonden.");
+ if(u16(view,eocd+4)!==0||u16(view,eocd+6)!==0||u16(view,eocd+8)!==u16(view,eocd+10))throw Error("Multi-disk ZIP-bestanden worden niet ondersteund.");
+ const count=u16(view,eocd+10),centralSize=u32(view,eocd+12),centralOffset=u32(view,eocd+16);
+ if(count===0xffff||centralSize===0xffffffff||centralOffset===0xffffffff)throw Error("ZIP64 wordt nog niet ondersteund.");
+ if(count>MAX_FILES||centralOffset+centralSize>eocd)throw Error("ZIP bevat te veel bestanden of een ongeldige directory.");
+ const out=[],seen=new Set();let p=centralOffset,total=0;
+ for(let i=0;i<count;i++){
+  if(u32(view,p)!==0x02014b50)throw Error("Ongeldige ZIP-directoryvermelding.");
+  const madeBy=u16(view,p+4),flags=u16(view,p+8),method=u16(view,p+10),crc=u32(view,p+16),packed=u32(view,p+20),size=u32(view,p+24);
+  const nameLen=u16(view,p+28),extraLen=u16(view,p+30),commentLen=u16(view,p+32),disk=u16(view,p+34),external=u32(view,p+38),local=u32(view,p+42);
+  if(disk!==0||(flags&0x2041)!==0)throw Error("Versleutelde of multi-disk ZIP-entry geweigerd.");
+  const hostOS=madeBy>>>8,unixMode=external>>>16;
+  if(hostOS===3&&(unixMode&0xf000)===0xa000)throw Error("Symbolische links zijn niet toegestaan in ZIP-updates.");
+  if(method!==0&&method!==8)throw Error("Niet-ondersteunde ZIP-compressie.");
+  const nameBytes=bytes.slice(p+46,p+46+nameLen);
+  if(nameBytes.length!==nameLen)throw Error("ZIP-bestandsnaam is afgekapt.");
+  const name=new TextDecoder("utf-8",{fatal:true}).decode(nameBytes);
+  p+=46+nameLen+extraLen+commentLen;
+  const path=escapePath(name),isDirectory=name.endsWith("/"),checkedPath=isDirectory?path.slice(0,-1):path;
+  if(!checkedPath.startsWith("assets/")||!checkedPath.split("/").every((part,index)=>part!==""&&(index===0||part!=="."&&part!==".."&&!part.startsWith("."))))throw Error("Onveilig pad in ZIP: "+name);
+  if(isDirectory)continue;
+  if(!validPath(path))throw Error("Bestandstype of pad niet toegestaan: "+name);
+  const folded=path.toLowerCase();if(seen.has(folded))throw Error("Dubbel bestandspad in ZIP: "+path);seen.add(folded);
+  if(!size||size>MAX_FILE)throw Error(path+" overschrijdt 25 MiB.");
+  total+=size;if(total>MAX_TOTAL)throw Error("Uitgepakte ZIP is groter dan 100 MiB.");
+  if(u32(view,local)!==0x04034b50)throw Error("Ongeldige lokale ZIP-header: "+path);
+  const localFlags=u16(view,local+6),localMethod=u16(view,local+8),localNameLen=u16(view,local+26),localExtraLen=u16(view,local+28);
+  if(localFlags!==flags||localMethod!==method)throw Error("ZIP-header komt niet overeen: "+path);
+  const localName=bytes.slice(local+30,local+30+localNameLen);
+  if(localName.length!==nameBytes.length||localName.some((v,j)=>v!==nameBytes[j]))throw Error("Bestandsnaam verschilt tussen ZIP-headers: "+path);
+  const start=local+30+localNameLen+localExtraLen,end=start+packed;
+  if(start<0||end>centralOffset||end<start)throw Error("ZIP-data valt buiten de geldige bestandsgrenzen: "+path);
+  let data;
+  if(method===0)data=bytes.slice(start,end);
+  else data=await inflateBounded(bytes.slice(start,end),size);
+  if(data.length!==size||crc32(data)!==crc)throw Error("Integriteitscontrole mislukt: "+path);
+  const type=typeFor(path);if(!validSignature(type,data.slice(0,16)))throw Error("Bestandsinhoud past niet bij extensie: "+path);
+  out.push({path,type,bytes:data,source:"ZIP"});
+ }
+ if(p!==centralOffset+centralSize)throw Error("ZIP-directorylengte komt niet overeen.");
+ if(!out.length)throw Error("Geen ondersteunde bestanden in assets/ gevonden.");
+ return out;
+}
+async function api(endpoint,options={}){
+ const response=await fetch("/__updates/api/"+endpoint,{...options,headers:{"x-asset-admin-password":password.value,...(options.headers||{})}});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw Error(data.error||("Serverfout "+response.status));
+ return data;
+}
+function renderPrepared(){
+ manifest.replaceChildren();
+ if(!prepared.length){applyButton.disabled=true;return}
+ for(const item of prepared){
+  const row=document.createElement("div");row.className="file-row";
+  const info=document.createElement("div"),title=document.createElement("div"),meta=document.createElement("div");
+  title.className="file-name";title.textContent=item.source==="ZIP"?item.path:item.file.name;
+  meta.className="file-meta";meta.textContent=(item.bytes.length/1024).toFixed(1)+" KiB · "+item.type+" · "+item.source;
+  info.append(title,meta);
+  const path=document.createElement("input");path.className="path-input";path.type="text";path.value=item.path;path.setAttribute("aria-label","Doelpad");
+  path.addEventListener("change",()=>{item.path=path.value.trim();validatePrepared()});
+  row.append(info,path);manifest.append(row);
+ }
+ const summary=document.createElement("p");summary.className="muted";
+ summary.textContent=prepared.length+" bestand(en) · "+(prepared.reduce((n,f)=>n+f.bytes.length,0)/1024/1024).toFixed(2)+" MiB totaal.";
+ manifest.append(summary);validatePrepared();
+}
+function validatePrepared(){
+ const seen=new Set();let valid=prepared.length>0&&prepared.length<=MAX_FILES,total=0;
+ for(const f of prepared){
+  const p=f.path,folded=p.toLowerCase();total+=f.bytes.length;
+  if(!validPath(p)||seen.has(folded)||f.bytes.length>MAX_FILE||!validSignature(typeFor(p),f.bytes.slice(0,16)))valid=false;
+  seen.add(folded);
+ }
+ if(total>MAX_TOTAL)valid=false;
+ applyButton.disabled=!valid;
+ if(!valid)say(uploadStatus,"Controleer de doelpaden: alleen unieke, toegestane bestanden onder assets/ zijn mogelijk.");
+ else say(uploadStatus,"Controle geslaagd. Nog niets gewijzigd. Bevestig om deze bestanden toe te passen.");
+}
+async function inspect(){
+ prepared=[];manifest.replaceChildren();applyButton.disabled=true;say(uploadStatus,"Bestanden worden gecontroleerd…");
+ const selected=[...filesInput.files];if(!selected.length)throw Error("Kies eerst een ZIP of losse bestanden.");
+ if(selected.length===1&&(/\.zip$/i.test(selected[0].name)||selected[0].type==="application/zip")){
+  prepared=await unzip(selected[0]);
+ }else{
+  if(selected.some(f=>/\.zip$/i.test(f.name)||f.type==="application/zip"))throw Error("Selecteer één ZIP óf losse bestanden, niet beide tegelijk.");
+  if(selected.length>MAX_FILES)throw Error("Maximaal 100 losse bestanden per update.");
+  let total=0;
+  for(const file of selected){
+   const path="assets/"+file.name,type=typeFor(path);
+   if(!validPath(path))throw Error("Bestandstype of bestandsnaam niet toegestaan: "+file.name);
+   if(!file.size||file.size>MAX_FILE)throw Error(file.name+" overschrijdt 25 MiB.");
+   total+=file.size;if(total>MAX_TOTAL)throw Error("Totaal overschrijdt 100 MiB.");
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   if(!validSignature(type,bytes.slice(0,16)))throw Error("Bestandsinhoud past niet bij extensie: "+file.name);
+   prepared.push({path,type,bytes,source:"Los bestand",file});
+  }
+ }
+ renderPrepared();
+}
+async function refresh(showStatus=true){
+ uploaded.replaceChildren();if(showStatus)say(uploadStatus,"Bestandenlijst ophalen…");
+ try{
+  const data=await api("list");
+  if(!data.items.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="Nog geen bestanden via de Upload Manager verwerkt.";uploaded.append(empty)}
+  for(const item of data.items){
+   const row=document.createElement("div");row.className="file-row";
+   const name=document.createElement("strong");name.textContent=item.path;
+   const meta=document.createElement("span");meta.className="file-meta";meta.textContent=(item.bytes||"Onbekend")+" bytes · "+(item.updated||"datum onbekend");
+   row.append(name,meta);uploaded.append(row);
+  }
+  if(showStatus)say(uploadStatus,"Bestandenlijst bijgewerkt.");
+ }catch(error){if(showStatus)say(uploadStatus,error.message)}
+}
+$("#connect").addEventListener("click",async()=>{
+ try{await api("list");connected=true;$("#upload-panel").hidden=false;$("#inventory-panel").hidden=false;$("#login-panel").hidden=true;say(loginStatus,"Verbonden.");await refresh()}
+ catch(error){say(loginStatus,error.message)}
+});
+filesInput.addEventListener("change",()=>{prepared=[];manifest.replaceChildren();applyButton.disabled=true;inspectButton.disabled=!filesInput.files.length;$("#clear").disabled=!filesInput.files.length;say(uploadStatus,"")});
+inspectButton.addEventListener("click",async()=>{try{await inspect()}catch(error){prepared=[];renderPrepared();say(uploadStatus,error.message)}});
+$("#clear").addEventListener("click",()=>{filesInput.value="";prepared=[];manifest.replaceChildren();inspectButton.disabled=true;applyButton.disabled=true;$("#clear").disabled=true;say(uploadStatus,"Selectie leeggemaakt.")});
+applyButton.addEventListener("click",async()=>{
+ if(!prepared.length||applyButton.disabled)return;
+ const total=prepared.reduce((n,f)=>n+f.bytes.length,0);
+ if(!confirm("Je staat op het punt "+prepared.length+" bestand(en) ("+(total/1024/1024).toFixed(2)+" MiB) toe te passen. Alleen de getoonde paden worden vervangen. Doorgaan?"))return;
+ applyButton.disabled=true;inspectButton.disabled=true;say(uploadStatus,"Bestanden veilig verwerken…");
+ try{
+  const form=new FormData();
+  for(const item of prepared)form.append(item.path,new Blob([item.bytes],{type:item.type}),item.path.split("/").pop());
+  const result=await api("batch",{method:"POST",body:form});
+  await refresh(false);
+  say(uploadStatus,"Verwerking voltooid: "+result.count+" bestand(en).\n"+result.files.map(f=>f.path+" · "+f.bytes+" bytes").join("\n")+"\nVervers de game om de bijgewerkte bestanden te laden.");
+ }catch(error){say(uploadStatus,"Niet voltooid: "+error.message)}
+ finally{inspectButton.disabled=!filesInput.files.length;applyButton.disabled=!prepared.length}
+});
+$("#refresh").addEventListener("click",refresh);
+})();
+</script></body></html>
