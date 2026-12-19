@@ -583,3 +583,17 @@ User's explicit architecture decision: **Scene Lab is leidend.** Scene Lab is th
 
 Next implementation step: define and validate the expanded scene schema, then migrate Bedroom hotspots/states/interactions into it and switch Scene Lab to consume it before switching Game Runtime. Preserve existing source until parity is proven.
 
+## Shared scene schema milestone — 19 Dec 2026
+
+Implemented the first code slice of the Scene Lab authority migration on GitHub `main`.
+
+- `data/scenes/scenes.js` now contains canonical `hotspots` for Bedroom (13) and El Pirata (12). Each record has a stable ID, display name, 960×540 bounds, authored LOOK text and supported verbs. Optional metadata covers approach points, sub-regions, state keys and action IDs.
+- Existing `objects`, geometry, actors, depth and state definitions were retained for compatibility.
+- `js/scene/scene-registry.js` now validates unique hotspot IDs, positive hotspot/region bounds, LOOK text, allowed verbs, finite approach points and state initial values/asset paths.
+- Added `tests/scene-schema.test.mjs` for registration, scene coverage and invalid schema cases.
+- Commits: data `33eda20b50e5d7098ec47147ed0d47573af50f53`; registry `7a3ea66e5b461940795a7dc64bebf4e2f54ece04`; tests `44d9be15afdb52be06115cce2c0c86a87ed46198`.
+- GitHub read-back verified all three files. A local test run could not fetch the raw source because the runtime had no DNS/network access to GitHub. Tests are written but not yet executed.
+- Not yet done: Scene Lab and Game Runtime still consume their old hardcoded hotspot arrays. No deployment or browser QA occurred.
+
+Next: connect Scene Lab's hit-testing, hover labels, context-menu verb choices, approach points and LOOK responses to canonical scene data, while retaining the current actor-specific Bóbi/Nigel interactions. Then run tests and regression-check both scenes before migrating Game Runtime.
+
