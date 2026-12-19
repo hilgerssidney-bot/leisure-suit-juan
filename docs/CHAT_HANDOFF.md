@@ -522,3 +522,14 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - These rules apply in all six project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
 - At the end of substantial work, update `docs/CHAT_HANDOFF.md`, `docs/PROJECT_MEMORY.md` and `docs/OPEN_TASKS.md` as appropriate, plus the relevant bible. Record commit IDs, tests, deployment evidence, user-confirmed behaviour and remaining work.
 - Keep this operating procedure in sync. If a chat cannot access GitHub or Dropbox tools, it must say so and must not invent a commit, upload or deployment.
+
+
+## Reusable Bóbi scene-placement rule — 19 Dec 2026
+
+- User approved a reusable natural-language workflow: saying **“Bóbi loopt hier rond”** for a selected/discussed scene means Bóbi should be added to that scene as a roaming character, using the established Bóbi design and shared sprite/portrait assets.
+- This is an explicit per-scene placement instruction, not a global instruction to put Bóbi in every scene automatically. Preserve already approved placements.
+- Every placement requires a scene-appropriate spawn point, walkable roaming area/patrol destinations, obstacle avoidance, foot anchoring, perspective scaling and dynamic depth sorting against Juan and foreground layers. Bóbi must not obstruct Juan's navigation or hotspots, and the two characters must be able to pass one another.
+- LOOK AT/TALK TO Bóbi must show the dedicated Bóbi portrait and Bóbi dialogue.
+- Durable rule recorded in docs/PRODUCTION_RULEBOOK.md, section “Bóbi: reusable scene placement and roaming”, commit 20023de.
+- **Implementation status:** Scene Lab currently has Bóbi's actor logic specifically gated to Scene 1 (scene===0). The reusable, data-driven scene actor/roaming integration has not yet been implemented for all scenes. Do not claim the natural-language workflow is technically available in every scene until that engine work is complete and tested.
+- Next technical step: generalise Bóbi from the Scene 1-only actor to a reusable scene actor configuration in the scene data/registry, then add him only to scenes explicitly requested by the user. Test roaming, collisions, depth crossing and portrait/dialogue in each target scene.
