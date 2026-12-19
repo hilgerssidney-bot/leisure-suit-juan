@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const context={window:{}};
+vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),context);
+vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),context);
+const {SceneRegistry}=context.window.LSJSceneRegistry;
+const scenes=context.window.LSJSceneData;
+
+test('canonical scene data registers and validates',()=>{
+  const registry=new SceneRegistry();
+  assert.equal(scenes.length,2);
+  for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
+});
+
+test('Bedroom hotspot definitions include current authored objects and responses',()=>{
+  const bedroom=scenes.find(scene=>scene.id==='bedroom');
+  assert.equal(bedroom.hotspots.length,13);
+  assert.ok(bedroom.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
+  assert.ok(bedroom.hotspots.some(h=>h.id==='bedside-drawer'&&h.actions.OPEN==='open-bedside-drawer'));
+});
+
+test('El Pirata hotspot definitions include current authored objects',()=>{
+  const bar=scenes.find(scene=>scene.id==='el-pirata');
+  assert.equal(bar.hotspots.length,12);
+  assert.ok(bar.hotspots.some(h=>h.id==='barman'&&h.verbs.includes('TALK')));
+});
+
+test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
+  const scene=JSON.parse(JSON.stringify(scenes[0]));
+  scene.hotspots.push({...scene.hotspots[0],name:'Duplicate'});
+  assert.match(SceneRegistry.validate(scene).join(' '),/duplicates hotspot id/);
+  scene.hotspots.pop();
+  scene.hotspots[0].bounds.width=0;
+  assert.match(SceneRegistry.validate(scene).join(' '),/needs positive bounds/);
+});
