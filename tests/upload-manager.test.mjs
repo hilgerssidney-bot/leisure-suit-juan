@@ -1,0 +1,83 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, writeFile, unlink } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const workerSource = await readFile(path.join(here,"..","worker.js"),"utf8");
+const htmlSource = await readFile(path.join(here,"..","update-manager.html"),"utf8");
+const tempWorker = path.join(here,"..",".worker-upload-tests.mjs");
+await writeFile(tempWorker,workerSource);
+const {default: worker} = await import(tempWorker+"?test="+Date.now());
+await unlink(tempWorker);
+
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=","base64");
+const PASSWORD="test-secret";
+function makeEnv({failOnPut=0}={}) {
+  const values=new Map();let writes=0;
+  const kv={
+    async get(key,options={}) {
+      const item=values.get(key);if(!item)return null;
+      return options.type==="arrayBuffer"?item.value.slice().buffer:item.value.slice();
+    },
+    async getWithMetadata(key,options={}) {
+      const item=values.get(key);if(!item)return {value:null,metadata:null};
+      return {value:options.type==="arrayBuffer"?item.value.slice().buffer:item.value.slice(),metadata:item.metadata};
+    },
+    async put(key,value,options={}) {
+      writes++;if(failOnPut&&writes===failOnPut)throw new Error("simulated KV failure");
+      const bytes=value instanceof ArrayBuffer?new Uint8Array(value):new Uint8Array(value);
+      values.set(key,{value:bytes.slice(),metadata:options.metadata||null});
+    },
+    async delete(key){values.delete(key)},
+    async list({prefix=""}={}) {
+      return {keys:[...values.entries()].filter(([k])=>k.startsWith(prefix)).map(([name,item])=>({name,metadata:item.metadata})),list_complete:true};
+    }
+  };
+  return {ASSET_STORE:kv,ASSET_ADMIN_PASSWORD:PASSWORD,ASSETS:{async fetch(request){return new Response("static:"+new URL(request.url).pathname,{status:200})}},values};
+}
+function request(path,{method="GET",body,auth=true,origin="https://game.example"}={}) {
+  const headers=new Headers();if(auth)headers.set("x-asset-admin-password",PASSWORD);if(origin)headers.set("origin",origin);
+  return new Request("https://game.example"+path,{method,headers,body});
+}
+
+test("Upload Manager route serves the manager page",async()=>{
+ const env=makeEnv();const response=await worker.fetch(request("/__updates"),env);
+ assert.equal(response.status,200);assert.match(await response.text(),/static:\/update-manager\.html/);
+});
+test("API rejects unauthenticated access",async()=>{
+ const env=makeEnv();const response=await worker.fetch(request("/__updates/api/list",{auth:false}),env);
+ assert.equal(response.status,401);
+});
+test("single batch replaces an asset and leaves omitted assets untouched",async()=>{
+ const env=makeEnv();env.values.set("asset:keep.png",{value:new Uint8Array([1,2,3]),metadata:{bytes:3}});
+ const form=new FormData();form.append("assets/nested/new.png",new Blob([png],{type:"image/png"}),"new.png");
+ const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form}),env);
+ assert.equal(response.status,200);const result=await response.json();assert.equal(result.count,1);
+ assert.ok(env.values.has("asset:keep.png"));assert.ok(env.values.has("asset:nested/new.png"));
+ const served=await worker.fetch(request("/assets/nested/new.png"),env);
+ assert.equal(served.headers.get("content-type"),"image/png");assert.deepEqual(new Uint8Array(await served.arrayBuffer()),new Uint8Array(png));
+});
+test("batch rejects unsafe paths and unsupported types",async()=>{
+ for(const field of ["assets/../escape.png","index.html","assets/run.js","assets/.hidden.png"]){
+  const env=makeEnv(),form=new FormData();form.append(field,new Blob([png]),"file");
+  const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form}),env);
+  assert.equal(response.status,400,field);
+ }
+});
+test("batch rejects mismatched file signatures",async()=>{
+ const env=makeEnv(),form=new FormData();form.append("assets/not-really.png",new Blob(["not a png"]),"not-really.png");
+ const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form}),env);
+ assert.equal(response.status,400);
+});
+test("batch rejects cross-origin writes",async()=>{
+ const env=makeEnv(),form=new FormData();form.append("assets/ok.png",new Blob([png]),"ok.png");
+ const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form,origin:"https://attacker.example"}),env);
+ assert.equal(response.status,403);
+});
+test("manager inline script parses and includes both upload modes",()=>{
+ const scripts=[...htmlSource.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ assert.equal(scripts.length,1);assert.doesNotThrow(()=>new Function(scripts[0][1]));
+ assert.match(htmlSource,/multiple/);assert.match(htmlSource,/ZIP of losse bestanden/);
+});
