@@ -81,3 +81,19 @@ test("manager inline script parses and includes both upload modes",()=>{
  assert.equal(scripts.length,1);assert.doesNotThrow(()=>new Function(scripts[0][1]));
  assert.match(htmlSource,/multiple/);assert.match(htmlSource,/ZIP of losse bestanden/);
 });
+
+test("existing Asset Manager route remains available",async()=>{
+ const env=makeEnv();const response=await worker.fetch(request("/__admin"),env);
+ assert.equal(response.status,200);assert.match(await response.text(),/static:\/admin\.html/);
+});
+test("failed batch attempts to restore previous values",async()=>{
+ const env=makeEnv({failOnPut:2});
+ env.values.set("asset:first.png",{value:new Uint8Array([9,8,7]),metadata:{bytes:3,contentType:"image/png"}});
+ const form=new FormData();
+ form.append("assets/first.png",new Blob([png]),"first.png");
+ form.append("assets/second.png",new Blob([png]),"second.png");
+ const response=await worker.fetch(request("/__updates/api/batch",{method:"POST",body:form}),env);
+ assert.equal(response.status,500);
+ assert.deepEqual([...env.values.get("asset:first.png").value],[9,8,7]);
+ assert.equal(env.values.has("asset:second.png"),false);
+});
