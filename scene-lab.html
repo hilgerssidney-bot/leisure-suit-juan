@@ -88,14 +88,19 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png');bg[1].src=assetUrl('assets/el-pirata.png');keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');
+const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image(),portraitBobi=new Image();bg[0].src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png');bg[1].src=assetUrl('assets/el-pirata.png');keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait.png');
+// Bóbi uses independent transparent sprite frames and an independent navigation actor.
+const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=assetUrl('assets/characters/bobi/bobi-idle.png');
+const bobiWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl('assets/characters/bobi/bobi-walk-0'+(i+1)+'.png');return image;});
 const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=assetUrl(src)});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
+const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
+const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.x=610;bobi.y=485;bobi.nextAt=performance.now()+900;if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
@@ -143,8 +148,8 @@ document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
 labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
-function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'50% 10%';portrait.style.objectFit='cover'}
-function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
+function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':name==='BOBI'?'BÓBI':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:who==='BOBI'?portraitBobi.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':who==='BOBI'?'50% 100%':'50% 10%';portrait.style.objectFit='cover'}
+function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('BARMAN:')?'BARMAN':'JUAN'))}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
@@ -189,6 +194,37 @@ function characterScale(footY){
  }
  return points[points.length-1].scale;
 }
+function bobiSceneDefinition(){return sceneRegistry.get('bedroom');}
+function chooseBobiDestination(now){
+ if(scene!==0||bobi.paused||bobi.interaction)return;
+ const def=bobiSceneDefinition();if(!def)return;
+ let choice=null;
+ for(let attempt=0;attempt<36&&!choice;attempt++){
+  const poly=def.walkable[Math.floor(Math.random()*def.walkable.length)];
+  const minX=Math.min(...poly.points.map(p=>p.x)),maxX=Math.max(...poly.points.map(p=>p.x));
+  const minY=Math.min(...poly.points.map(p=>p.y)),maxY=Math.max(...poly.points.map(p=>p.y));
+  const candidate={x:minX+Math.random()*(maxX-minX),y:minY+Math.random()*(maxY-minY)};
+  if(!navigator.isWalkable(def,candidate))continue;
+  const route=navigator.findPath(def,{x:bobi.x,y:bobi.y},candidate);
+  if(route.length>1&&route.reduce((n,p,i)=>n+(i?Math.hypot(p.x-route[i-1].x,p.y-route[i-1].y):Math.hypot(p.x-bobi.x,p.y-bobi.y)),0)>55)choice=route;
+ }
+ if(choice){bobi.path=choice;bobi.walking=true;bobi.facing=choice[0].x<bobi.x?'left':'right';}
+ else bobi.nextAt=now+1200;
+}
+function updateBobi(now){
+ if(scene!==0||bobi.paused||bobi.interaction)return;
+ if(bobi.walking&&bobi.path.length){
+  const p=bobi.path[0],dx=p.x-bobi.x,dy=p.y-bobi.y,d=Math.hypot(dx,dy);
+  if(d<3.5){bobi.x=p.x;bobi.y=p.y;bobi.path.shift();if(!bobi.path.length){bobi.walking=false;bobi.nextAt=now+BOBI_MIN_PAUSE+Math.random()*(BOBI_MAX_PAUSE-BOBI_MIN_PAUSE);}}
+  else{if(Math.abs(dx)>Math.abs(dy))bobi.facing=dx<0?'left':'right';const step=Math.min(BOBI_SPEED,d);bobi.x+=dx/d*step;bobi.y+=dy/d*step;}
+ }else if(now>=bobi.nextAt)chooseBobiDestination(now);
+}
+function bobiHitTest(mx,my){
+ if(scene!==0)return false;
+ const scale=characterScale(bobi.y),h=104*scale,w=h*.78;
+ return mx>=bobi.x-w*.55&&mx<=bobi.x+w*.55&&my>=bobi.y-h&&my<=bobi.y+4;
+}
+function bobiHotspot(){return {name:'Bóbi',x:bobi.x-35,y:bobi.y-105,w:70,h:110,approach:[{x:Math.max(35,bobi.x-62),y:bobi.y},{x:Math.min(780,bobi.x+62),y:bobi.y}],look:'Bóbi, Juan’s energetic miniature pinscher. His ears are up, his tail is wagging, and he looks ready for absolutely anything.',talk(){bobi.interaction=true;bobi.paused=true;bobi.walking=false;bobi.path=[];say('Bóbi: “Waf! Waf! (Blij kwispelend.)”','BOBI');}};}
 function draw(now){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
@@ -223,6 +259,12 @@ if(sprite.complete&&sprite.naturalWidth>0){
  }
  ctx.restore();
 }
+if(scene===0){
+ updateBobi(now);
+ const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
+ const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
+ if(bobiSprite.complete&&bobiSprite.naturalWidth>0){const bh=104*characterScale(bobi.y),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);ctx.save();if(bobi.facing==='right'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);ctx.restore();}
+}
 
  fctx.clearRect(0,0,960,540);
 if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
@@ -231,7 +273,7 @@ if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
-function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){if(bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit&&Array.isArray(hit.approach)&&hit.approach.length)return hit.approach;
  if(isKey||hit.name==='Bedside table'||hit.name==='Bedside drawer')return [{x:185,y:470},{x:190,y:505}];
@@ -246,6 +288,7 @@ function approachPoints(hit,isKey){
  return [{x:hit.x-24,y:cy},{x:hit.x+hit.w+24,y:cy},{x:cx,y:hit.y-24},{x:cx,y:hit.y+hit.h+24}];
 }
 function performAction(hit,isKey){
+ if(hit&&hit.name==='Bóbi'&&(verb==='LOOK'||verb==='TALK')){bobi.interaction=true;bobi.paused=true;bobi.walking=false;bobi.path=[];if(verb==='LOOK')say('Bóbi is a miniature whirlwind on four slender legs. He looks at Juan with bright eyes and an expression that promises trouble.','BOBI');else if(verb==='TALK')say('Bóbi: “Waf! Waf! (Blij kwispelend.)”','BOBI');else say('Bóbi tilts his head.','BOBI');return;}
  if(hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else setSpeaker('JUAN');
  if(selectedItem){
   if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
@@ -312,9 +355,10 @@ function useInventoryItem(item,hit){
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
+ if(hit&&hit.name==='Bóbi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}
  const spots=approachPoints(hit,isKey);let best=null;
  for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
- if(!best){say('Juan cannot find a clear way to get close enough.');return}
+ if(!best){if(hit&&hit.name==='Bóbi'){bobi.paused=false;bobi.interaction=false;}say('Juan cannot find a clear way to get close enough.');return}
  pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
  path=best.route;walking=path.length>0;
  if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
@@ -326,15 +370,15 @@ c.addEventListener('contextmenu',e=>{
  e.preventDefault();
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
  const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;
- const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+ const hit=bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
  if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;
-const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
-if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
+const hit=bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+if(verb==='WALK'&&!selectedItem){pendingInteraction=null;if(bobiHitTest(mx,my)){say('Bóbi is busy exploring. Choose LOOK or TALK to interact.');return}path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
 });
@@ -344,7 +388,7 @@ walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk
 Object.entries(bedroomStateLayers).forEach(([key,img])=>{
  img.onerror=()=>{say('SCENE LAYER ERROR: '+key+' failed to load. Check the uploaded asset path: '+bedroomStatePaths[key])};
 });
-[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,portraitBobi,bobiIdle,...bobiWalkFrames,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
