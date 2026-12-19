@@ -73,3 +73,11 @@ This document describes the implementation on the `feature/central-upload-manage
 - Latest validation runs: push `50464437895` and pull request `50464441244`, both successful. Each passed all 10 Node tests and Wrangler dry-run bundling.
 - Latest static Vercel preview: `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app/update-manager.html`, deployment `dpl_37BrdJyVkJyXBNB156BuSVAK6mcQ`, READY.
 - The API remains unavailable on this Vercel preview (HTTP 404). End-to-end Worker preview is still a separate required gate.
+
+
+## Isolated Cloudflare preview KV configured — 19 Dec 2026
+
+- Cloudflare preview namespace `lsj-upload-manager-preview` was created by the user; namespace ID: `23c945c80d93495a90e1b72443e6926c`.
+- `wrangler.jsonc` now keeps production `ASSET_STORE` bound to the existing production namespace and adds a separate `previews.kv_namespaces` binding to the preview namespace.
+- Configuration commit: `7943ccadecfbe6438907817960db14da66ff57f5`.
+- The configuration was fetched back from GitHub and verified. Cloudflare preview rebuild and end-to-end browser tests are still pending. Configure/verify a preview-specific `ASSET_ADMIN_PASSWORD` before attempting authenticated upload tests. Never test writes against production KV.
