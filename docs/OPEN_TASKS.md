@@ -72,10 +72,20 @@ Last reconciled: 2026-12-19
 
 - [x] Record user decision: Scene Lab is the authoritative scene editor and scene-definition source.
 - [x] Inspect current `main`: identify duplicated hotspot definitions in Scene Lab and Game Runtime, and the partial shared registry/navigation foundation.
-- [ ] Define and validate a complete shared scene schema for visual layers, objects/hotspots, hit-test priority, verbs/responses, visual states, animations, geometry, depth, actors and approach points.
-- [ ] Migrate SC01 Bedroom hotspot geometry and authored LOOK/interaction definitions into canonical `data/scenes/scenes.js`.
-- [ ] Refactor Scene Lab to render and hit-test the canonical scene definitions; isolate its test state from player saves.
+- [x] Define the first shared scene schema slice: stable hotspot IDs, bounds/regions, LOOK responses, verbs, approach points, state/action metadata, and registry validation. Broader animation/layer schema remains to be expanded.
+- [x] Author all 13 current Bedroom hotspot geometry/LOOK/verb definitions in canonical `data/scenes/scenes.js` (legacy Scene Lab definitions remain until consumer migration).
+- [ ] Refactor Scene Lab to render and hit-test canonical scene definitions; isolate its test state from player saves.
+- [ ] Execute `tests/scene-schema.test.mjs` in CI/local environment; tests are authored but not yet run.
 - [ ] Refactor Game Runtime to consume the same scene objects/hotspots/states without a second hardcoded scene definition.
+- [x] Author all 12 current El Pirata hotspot geometry/LOOK/verb definitions in canonical scene data.
 - [ ] Regression-test El Pirata and all existing gameplay transitions/inventory/puzzle state after the shared-runtime migration.
 - [ ] Run automated validation and browser QA. Scene approval remains a separate user visual sign-off.
+
+## Shared scene schema milestone — 19 Dec 2026
+
+- [x] Add canonical Bedroom (13) and El Pirata (12) hotspot definitions to `data/scenes/scenes.js`.
+- [x] Extend registry validation for hotspot IDs, geometry, verbs, responses, approach points and state definitions.
+- [x] Add automated test file `tests/scene-schema.test.mjs`.
+- [ ] Run the new tests in an available CI/local environment. The attempted local run was blocked by unavailable network/DNS when fetching GitHub source.
+- [ ] Switch Scene Lab consumers to canonical hotspot data; do not remove legacy definitions until behaviour parity is checked.
 
