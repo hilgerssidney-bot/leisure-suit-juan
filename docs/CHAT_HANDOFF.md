@@ -335,3 +335,11 @@ At the start of every new project chat, read this section and the current rulebo
 - Do not point the preview manager at the existing production KV namespace for test writes. An isolated preview KV namespace and a Cloudflare Worker preview deployment are required for safe end-to-end verification.
 - No production deployment has been made. PR #3 remains open for review. PR #2 has been closed as superseded.
 - Next: establish an isolated Cloudflare Worker preview (including separate KV binding and admin secret) or identify the actual existing Worker preview hostname, then test the complete upload/replace/fallback flow. Production remains blocked until this passes and the user explicitly approves it.
+
+
+### Final automated check update — 19 Dec 2026, 08:19 UTC
+- Latest push run `50464437895`: SUCCESS.
+- Latest pull-request run `50464441244`: SUCCESS.
+- Both runs passed all 10 Node tests and the Wrangler dry-run Worker bundle check.
+- Latest Vercel preview deployment: `dpl_37BrdJyVkJyXBNB156BuSVAK6mcQ`, READY, commit `517dbb5fa52d2f845202f4d23c600124cc193abc`, URL `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app`.
+- Preview limitation remains unchanged: Vercel serves the static Upload Manager page but not the Worker API. No end-to-end browser upload test and no production deployment.
