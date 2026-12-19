@@ -83,10 +83,10 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/SC01_Juans_Bedroom_Base_v01_960x540.png';bg[1].src='assets/el-pirata.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
-const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/SC01_Juans_Bedroom_Bump_v01.png';const bedroomOcclusion=new Image();bedroomOcclusion.src='assets/SC01_Juans_Bedroom_Occlusion_v01.png';
-const bedroomStateLayers={drawerOpen:new Image(),dresserOpen:new Image(),wardrobeOpen:new Image(),windowClosed:new Image(),shuttersClosed:new Image(),bedroomDoorOpen:new Image()};
-const bedroomStatePaths={drawerOpen:'assets/SC01_Juans_Bedroom_Drawer_Open_v01.png',dresserOpen:'assets/SC01_Juans_Bedroom_Dresser_Open_v01.png',wardrobeOpen:'assets/SC01_Juans_Bedroom_Wardrobe_Open_v01.png',windowClosed:'assets/SC01_Juans_Bedroom_Window_Closed_v01.png',shuttersClosed:'assets/SC01_Juans_Bedroom_Shutters_Closed_v01.png',bedroomDoorOpen:'assets/SC01_Juans_Bedroom_Door_Open_v01.png'};
+const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png';bg[1].src='assets/el-pirata.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
+const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png';const bedroomOcclusion=new Image();bedroomOcclusion.src='';
+const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
+const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=src});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:false,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
 const labSceneSelect=document.querySelector('#lab-scene');
@@ -189,11 +189,10 @@ ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
 if(scene===0){
   const activeLayers=[];
-  if(flags.drawer)activeLayers.push('drawerOpen');
+  // The supplied pack has no bedside-drawer overlay; the drawer/key remain logical gameplay state.
   if(flags.dresserOpen)activeLayers.push('dresserOpen');
   if(flags.wardrobeOpen)activeLayers.push('wardrobeOpen');
-  if(!flags.windowOpen)activeLayers.push('windowClosed');
-  if(!flags.shuttersOpen)activeLayers.push('shuttersClosed');
+  activeLayers.push(flags.windowOpen?'windowOpen':'windowClosed');
   if(flags.bedroomDoorOpen)activeLayers.push('bedroomDoorOpen');
   activeLayers.forEach(key=>{const layer=bedroomStateLayers[key];if(layer&&layer.complete&&layer.naturalWidth>0)ctx.drawImage(layer,0,0,960,540)});
   if(bedroomBumpMap.complete&&bedroomBumpMap.naturalWidth>0){ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';ctx.drawImage(bedroomBumpMap,0,0,960,540);ctx.restore();}
@@ -226,7 +225,7 @@ if(walking&&actorReady){
  }
  ctx.restore();
 }
-if(scene===0&&bedroomOcclusion.complete&&bedroomOcclusion.naturalWidth>0)ctx.drawImage(bedroomOcclusion,0,0,960,540);
+
  fctx.clearRect(0,0,960,540);
 if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
  fctx.save();fctx.beginPath();fctx.moveTo(355,365);fctx.lineTo(960,365);fctx.lineTo(960,455);fctx.lineTo(355,455);fctx.closePath();fctx.clip();fctx.drawImage(bg[1],0,0,960,540);fctx.restore();
@@ -270,7 +269,7 @@ function performAction(hit,isKey){
     'Dresser drawers':flags.dresserOpen?'The dresser drawers are open.':'The dresser drawers are closed.',
     'Wardrobe':flags.wardrobeOpen?'The wardrobe doors are open.':'The wardrobe doors are closed.',
    'Window':flags.windowOpen?'The window is open.':'The window is closed.',
-   'Balcony shutters':flags.shuttersOpen?'The balcony shutters are open.':'The balcony shutters are closed.',
+   
    'Bedroom door':flags.bedroomDoorOpen?'The bedroom door is open.':'The bedroom door is closed.',
    'Bar door':flags.barDoorOpen?'The bar door is open.':'The bar door is closed.'
   };
@@ -279,7 +278,7 @@ function performAction(hit,isKey){
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
   if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
   if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
   if(flags[stateKey]){say(hit.name+' is already open.');return}
