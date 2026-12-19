@@ -495,3 +495,12 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Use the shared Bóbi idle and six-frame walk assets and the dedicated Bóbi speaker portrait. LOOK AT and TALK TO Bóbi must display Bóbi's own portrait and authored response, never Juan's portrait under Bóbi's name.
 - Scene-specific Bóbi placement must be data-driven and reusable through the common scene/actor system. Do not create a separate hard-coded Bóbi implementation for each scene.
 - QA each placement: spawn location, roaming routes, obstacle avoidance, foot anchoring and scale at near/far depths, depth crossing with Juan, hotspot access, and Bóbi LOOK/TALK portrait and dialogue. A new scene placement is not visually approved until the user checks it in the running scene.
+
+
+## Nigel: recurring bedroom companion
+
+- Nigel is a recurring NPC and Bóbi's best friend: a small, shaggy white Coton de Tuléar with a lazy, easily irritated, unimpressed personality.
+- Nigel may be placed in a scene only when the user explicitly requests him. The user has approved Nigel for Juan's Bedroom. El Pirata is explicitly excluded for now and must remain unchanged until the user asks to add Nigel there.
+- Use Nigel's dedicated idle/walk sprite frames and speaker portrait. His walk cycle is slow and deliberate; idle pauses are longer than Bóbi's. Use the common scene character configuration and the same navigation, foot anchoring, perspective scaling and depth sorting used by other roaming actors.
+- LOOK AT and TALK TO Nigel must use his own speaker portrait and character-specific responses. Do not substitute Juan or Bóbi's portrait.
+- Nigel and Bóbi must coexist without blocking Juan's movement or each other's interaction. QA actor overlap/depth order, click targets, walkable geometry and portrait switching.
