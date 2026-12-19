@@ -100,7 +100,7 @@ let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.x=610;bobi.y=485;bobi.nextAt=performance.now()+900;if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;placeBobiForScene();if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
@@ -194,9 +194,12 @@ function characterScale(footY){
  }
  return points[points.length-1].scale;
 }
-function bobiSceneDefinition(){return sceneRegistry.get('bedroom');}
+function currentSceneDefinition(){return sceneRegistry.get(sceneIds[scene]);}
+function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
+function bobiActive(){return !!bobiSceneDefinition();}
+function placeBobiForScene(){const cfg=bobiSceneDefinition();if(!cfg)return;bobi.x=cfg.spawn.x;bobi.y=cfg.spawn.y;bobi.facing=cfg.spawn.facing||'right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+900;}
 function chooseBobiDestination(now){
- if(scene!==0||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
+ if(!bobiActive()||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
  const def=bobiSceneDefinition();if(!def)return;
  let choice=null;
  for(let attempt=0;attempt<36&&!choice;attempt++){
@@ -220,7 +223,7 @@ function updateBobi(now){
  }else if(now>=bobi.nextAt)chooseBobiDestination(now);
 }
 function bobiHitTest(mx,my){
- if(scene!==0||!bobiIdle.complete||!bobiIdle.naturalWidth)return false;
+ if(!bobiActive()||!bobiIdle.complete||!bobiIdle.naturalWidth)return false;
  const scale=characterScale(bobi.y),h=104*scale,w=h*.78;
  return mx>=bobi.x-w*.55&&mx<=bobi.x+w*.55&&my>=bobi.y-h&&my<=bobi.y+4;
 }
@@ -242,7 +245,7 @@ if(scene===0){
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;}}else walking=false;
 // Update both actors before drawing, then depth-sort by their foot Y.
  // Lower screen Y is farther away; higher screen Y is closer to the camera.
- if(scene===0) updateBobi(now);
+ if(bobiActive()) updateBobi(now);
  const actors=[];
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
@@ -256,7 +259,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
    ctx.restore();
   }});
  }
- if(scene===0){
+ if(bobiActive()){
   const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
   const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
   if(bobiSprite.complete&&bobiSprite.naturalWidth>0){
@@ -277,7 +280,7 @@ if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
-function objectAt(mx,my){if(bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit&&Array.isArray(hit.approach)&&hit.approach.length)return hit.approach;
  if(isKey||hit.name==='Bedside table'||hit.name==='Bedside drawer')return [{x:185,y:470},{x:190,y:505}];
