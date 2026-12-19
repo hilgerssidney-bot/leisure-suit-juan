@@ -127,3 +127,12 @@ The repeated Production Worker-secret mismatch is being bypassed without hardcod
 ## Stable branch Production callback
 
 Cloudflare Workers Git integration provides a stable branch Production URL that always serves the latest deployment, alongside immutable deployment-specific URLs. The Dropbox callback is already derived from the request origin, so opening the manager on the stable branch Production host keeps the OAuth redirect URI stable without a production relay. `production_urls: true` is enabled in `wrangler.jsonc`. Confirm the exact generated branch hostname from Cloudflare before registering it. Do not use deployment-specific URLs as permanent Dropbox redirect URIs. Production remains unchanged.
+
+## Preventing repeated Production app-key loss — 19 Dec 2026
+
+Root cause identified in the deployment configuration: `DROPBOX_APP_KEY` is a Cloudflare dashboard Worker variable, while `wrangler.jsonc` did not declare `keep_vars`. Wrangler deployments can overwrite dashboard-managed variables when they are absent from Wrangler configuration.
+
+- Added top-level `"keep_vars": true` to `wrangler.jsonc` so dashboard-managed Worker variables are retained by subsequent deployments.
+- This setting does not create or populate `DROPBOX_APP_KEY`; the variable must already exist in the active Cloudflare Worker environment.
+- After deployment, verify the live Dropbox status endpoint reports no missing `DROPBOX_APP_KEY`. Do not recreate OAuth credentials or refresh tokens as a response to this configuration symptom.
+- If the variable is still absent, inspect the exact Cloudflare Worker/environment and confirm the key was added there; do not assume the variable can be recovered from GitHub Actions or the repository.
