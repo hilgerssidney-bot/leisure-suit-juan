@@ -430,3 +430,13 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Made the callback path an explicit constant and resolve it with `new URL(DROPBOX_CALLBACK_PATH, url.origin).toString()` to make the intended OAuth target unambiguous. Commit: `e954bd2dda75eec61309aae71157510160dd5599`.
 - Await Cloudflare Preview deployment for this commit. Then retry OAuth once and inspect the complete `redirect_uri` in any error. Do not register `/__updates/` as a Dropbox callback; the callback must end in `/__updates/api/dropbox/callback`.
 - No production configuration or deployment changed. OAuth remains unverified.
+
+
+## Dropbox Preview authentication diagnosis — 19 Dec 2026
+- User confirmed the Preview Update Manager loads. Dropbox OAuth first rejected the callback because its temporary Preview URI was not registered; user added the exact URI and the callback then returned successfully to the manager.
+- The next API listing attempt returned HTTP 401 from `files/list_folder`. Dropbox's official error guidance says 401 means the bearer token is invalid, expired, or lacks permission; it recommends reauthorizing rather than retrying the same token. The current Worker previously discarded Dropbox's response body.
+- The connected Dropbox account's metadata lookup confirms the folder `/Leisure Suit Juan/Deliverables` exists. This confirms the configured path spelling, but does not prove that the separate Leisure Suit Juan app token has sufficient access.
+- Preview branch update: `dropbox-integration.js` now includes the exact minimal read scopes `files.metadata.read files.content.read` in the OAuth authorization request and returns only the sanitized Dropbox `error_summary` / error tag plus request ID on API or token-refresh failures. No bearer token, refresh token, app secret, or encryption key is returned.
+- Added a test asserting that the OAuth URL asks for only the two required read scopes. Commits: `a418fde35625fc4bc949ecd40f15845784390899` and `7dce70abcb2419e587b44a960c2e4c300cf3ff76`.
+- Current status: Cloudflare Preview build/deployment for the latest branch head has not yet been confirmed; GitHub Actions lookup returned no workflow runs. Wait for the PR's Cloudflare Preview status before asking the user to retry.
+- Next: use the new sanitized error summary to distinguish invalid/revoked token from insufficient permissions. In Dropbox App Console verify Full Dropbox content access and selected scopes `files.metadata.read` + `files.content.read`. Do not change Production. Do not copy secrets into chat or logs.
