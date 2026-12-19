@@ -67,3 +67,19 @@ For each completed update:
 - Never describe a draft, preview build or untested endpoint as live or operational.
 
 This protocol applies across all project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
+
+
+## 6. Dropbox connection inside Upload Manager
+
+Dropbox is an optional ZIP source within the central Upload Manager, not a separate update or publishing route.
+
+- The authenticated manager connects to Dropbox through Worker-side OAuth.
+- Only ZIP files in `/Leisure Suit Juan/Deliverables/` are listed and downloaded.
+- A Dropbox ZIP is passed to the existing browser ZIP inspector. It must show the same path/file preview and require the same explicit confirmation as a local ZIP.
+- Do not expose Dropbox app secrets, refresh tokens or encryption keys to the browser or commit them to GitHub.
+- Configure `DROPBOX_APP_KEY` as a Worker variable and `DROPBOX_APP_SECRET` plus `DROPBOX_TOKEN_ENCRYPTION_KEY` as Worker secrets in the appropriate environment.
+- Runtime diagnostics must report all bindings present and `encryptionKeyDecodedBytes: 32` before OAuth can start.
+- When Preview secrets change, trigger a fresh branch Preview deployment. Existing Preview deployments may retain their prior secret values. Verify the new deployment and runtime diagnostic before asking the user to retry.
+- Never repeat key rotation if the user has already done it; investigate the effective Preview secret and deployment configuration instead.
+- Dropbox connection, listing, download, ZIP preview and apply are separate acceptance checks. Do not describe the integration as working until each relevant step has been tested.
+- Preview testing uses the isolated Preview KV namespace. Production configuration and deployment require explicit user approval.
