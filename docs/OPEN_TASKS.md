@@ -75,7 +75,8 @@ Last reconciled: 2026-12-19
 - [x] Define the first shared scene schema slice: stable hotspot IDs, bounds/regions, LOOK responses, verbs, approach points, state/action metadata, and registry validation. Broader animation/layer schema remains to be expanded.
 - [x] Author all 13 current Bedroom hotspot geometry/LOOK/verb definitions in canonical `data/scenes/scenes.js` (legacy Scene Lab definitions remain until consumer migration).
 - [x] Refactor Scene Lab static hotspot source to canonical scene definitions; hover/hit-test, context-menu verbs, LOOK responses and authored approach points now derive from shared scene data. Test state no longer touches browser player-save storage. Commits: `bbb3d39`, `d5cec0f`, `72d9022`.
-- [ ] Run Scene Lab consumer/schema CI and browser-test Bedroom plus El Pirata.
+- [x] Run Scene Lab consumer/schema CI successfully (GitHub Actions run #2, `50546757861`).
+- [ ] Browser-test Bedroom plus El Pirata.
 - [ ] Execute `tests/scene-schema.test.mjs` in CI/local environment; tests are authored but not yet run.
 - [ ] Refactor Game Runtime to consume the same scene objects/hotspots/states without a second hardcoded scene definition.
 - [x] Author all 12 current El Pirata hotspot geometry/LOOK/verb definitions in canonical scene data.
