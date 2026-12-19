@@ -29,3 +29,12 @@ Last reconciled: 2026-12-19
 - [ ] Visually test Preview after hard refresh: asset fetch, idle scale, foot anchor, idle/walk transition and both scenes.
 - [ ] If Preview is approved, apply the same eight-file package to Production and verify live Production separately.
 - [ ] Run/record automated source checks and visual QA separately; do not mark user visual approval complete prematurely.
+
+
+## Production-first migration
+- [ ] Validate PR #7: Upload Manager and Dropbox integration on current main.
+- [ ] Port the six-frame Juan walk PNG animation change onto current main without replacing unrelated Scene Lab changes.
+- [ ] Verify Cloudflare Production Worker hostname and configured bindings without exposing secrets.
+- [ ] Configure/verify Dropbox app key, app secret and 32-byte token encryption key in Cloudflare Production.
+- [ ] Register the exact Production OAuth callback URI.
+- [ ] Obtain final deployment confirmation, deploy to Production, and verify Upload Manager, Dropbox listing/download and asset delivery.
