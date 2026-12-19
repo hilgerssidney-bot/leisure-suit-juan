@@ -81,3 +81,14 @@ This document describes the implementation on the `feature/central-upload-manage
 - `wrangler.jsonc` now keeps production `ASSET_STORE` bound to the existing production namespace and adds a separate `previews.kv_namespaces` binding to the preview namespace.
 - Configuration commit: `7943ccadecfbe6438907817960db14da66ff57f5`.
 - The configuration was fetched back from GitHub and verified. Cloudflare preview rebuild and end-to-end browser tests are still pending. Configure/verify a preview-specific `ASSET_ADMIN_PASSWORD` before attempting authenticated upload tests. Never test writes against production KV.
+
+
+## Cloudflare Worker preview deployed — 19 Dec 2026
+
+- Cloudflare PR bot reports commit `11c13bc6bff6c2ac58b7621e1a18b125a86d99bb` deployed to the isolated branch preview.
+- Preview URL: `https://aae9d164-leisure-suit-juan.hilgerssidney.workers.dev`.
+- Manager page: `https://aae9d164-leisure-suit-juan.hilgerssidney.workers.dev/__updates`.
+- Deployment report: [Cloudflare PR preview deployment](https://dash.cloudflare.com/?to=/e0ba1bb4bc71f0effc3caf767937cd00/workers/services/view/leisure-suit-juan/production/previews/feature-central-upload-manager/deployments/aae9d164-f7f4-4bb6-b345-51b7d42bba33).
+- This establishes that Cloudflare built and deployed the Worker preview. It does not establish successful browser login, authenticated API behaviour, upload persistence or asset delivery. Those still require isolated preview-secret configuration and browser tests.
+- A direct runtime probe could not be completed from the current execution environment because DNS resolution was unavailable. Do not mark runtime tests passed on that basis.
+- No production deployment has been made.
