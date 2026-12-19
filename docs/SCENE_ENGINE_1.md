@@ -22,7 +22,8 @@ Each scene definition owns:
 
 - `scene-lab.html` registers `data/scenes/scenes.js` with `SceneRegistry` and routes movement through `SceneNavigator`/A*.
 - The bedroom definition now uses the new 960×540 base-art coordinate system, a walkable floor/rug polygon, authored furniture obstacles, an entry point, depth scaling and object approach points.
-- Scene Lab hotspots are calibrated to the new base composition. They remain a first pass and need browser verification.
+- Scene Lab hotspots are calibrated to the new base composition. Window glass and shutter panels are separate targets. They remain a first pass and need browser verification.
+- Static collision-radius checks pass for the spawn and current object approach anchors. This validates the authored coordinates only, not A* route continuity in a browser.
 - `scene-lab.html` contains optional hooks for a bump/lighting map, foreground occlusion layer and transparent full-scene state overlays. The corresponding PNGs are not yet confirmed in Production. Logical state flags alone are not visual state changes.
 - El Pirata retains its earlier scene geometry and has not been recalibrated in this pass.
 
