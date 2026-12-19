@@ -17,3 +17,11 @@ Last reconciled: 2026-12-19
 
 ## Completed
 - 2026-12-19: User confirmed that uploading works.
+
+## Juan idle and walk asset integration — active
+
+- [ ] Obtain/prepare the validated asset-only ZIP containing the new Juan front idle and six walk frames, and place it in Dropbox Deliverables.
+- [ ] User imports/applies the asset package through the central Upload Manager.
+- [ ] Assistant updates the Scene Lab code directly in GitHub to use the new idle and walk animation.
+- [ ] Run source checks and verify asset loading, transparency, frame order, scale, foot anchor and idle/walk transitions. Record browser/visual QA separately; do not mark user visual approval complete prematurely.
+
