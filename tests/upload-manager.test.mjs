@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, writeFile, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { handleDropbox } from "../dropbox-integration.js";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -120,6 +121,33 @@ test("Dropbox status reports configuration and connection state without exposing
  assert.equal(result.configured,false);assert.equal(result.connected,false);
  assert.equal(result.folder,"/Leisure Suit Juan/Deliverables/");
 });
+test("Dropbox encryption key resolves from Cloudflare Secrets Store",async()=>{
+ const env=makeEnv();
+ env.DROPBOX_APP_KEY="app-key";
+ env.DROPBOX_APP_SECRET="app-secret";
+ env.DROPBOX_TOKEN_ENCRYPTION_KEY="YWJj";
+ env.DROPBOX_ENCRYPTION_KEY_STORE={async get(){return Buffer.alloc(32,7).toString("base64");}};
+ const response=await worker.fetch(request("/__updates/api/dropbox/status"),env);
+ const result=await response.json();
+ assert.equal(result.configured,true);
+ assert.equal(result.encryptionKeyValid,true);
+ assert.equal(result.encryptionKeyDecodedBytes,32);
+ assert.equal(result.encryptionKeySource,"secrets-store");
+});
+
+test("Dropbox OAuth requests only the required read-only scopes",async()=>{
+ const env=makeEnv();
+ env.DROPBOX_APP_KEY="test-app-key";
+ env.DROPBOX_APP_SECRET="test-app-secret";
+ env.DROPBOX_ENCRYPTION_KEY_STORE={async get(){return Buffer.alloc(32,7).toString("base64")}};
+ const response=await handleDropbox(request("/__updates/api/dropbox/connect",{method:"POST"}),env,new URL("https://game.example/__updates/api/dropbox/connect"));
+ assert.equal(response.status,200);
+ const result=await response.json();
+ const authorization=new URL(result.authorizationUrl);
+ assert.equal(authorization.searchParams.get("scope"),"files.metadata.read files.content.read");
+ assert.equal(authorization.searchParams.get("token_access_type"),"offline");
+});
+
 test("Dropbox routes are wired into the authenticated Upload Manager",()=>{
  assert.match(workerSource,/handleDropbox/);
  assert.match(htmlSource,/dropbox-connect/);

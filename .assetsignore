@@ -3,3 +3,4 @@ docs/
 wrangler.jsonc
 .assetsignore
 *.md
+**/node_modules

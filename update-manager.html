@@ -157,7 +157,7 @@ async function unzip(file){
 async function api(endpoint,options={}){
  const response=await fetch("/__updates/api/"+endpoint,{...options,headers:{"x-asset-admin-password":password.value,...(options.headers||{})}});
  let data={};try{data=await response.json()}catch{}
- if(!response.ok)throw Error(data.error||("Serverfout "+response.status));
+ if(!response.ok){const error=Error(data.error||("Serverfout "+response.status));error.payload=data;throw error}
  return data;
 }
 function renderPrepared(){
@@ -247,7 +247,14 @@ applyButton.addEventListener("click",async()=>{
 });
 $("#dropbox-connect").addEventListener("click",async()=>{
  try{say(dropboxStatus,"Dropbox-verbinding voorbereiden…");const data=await api("dropbox/connect",{method:"POST"});window.location.assign(data.authorizationUrl)}
- catch(error){say(dropboxStatus,error.message)}
+ catch(error){
+  const config=error.payload?.configuration;
+  if(config){
+   const missing=config.missing?.length?config.missing.join(", "):"geen ontbrekende variabelen gemeld";
+   const key=config.encryptionKeyValid?"geldig":(config.encryptionKeyDecodedBytes===null?"niet aanwezig":"ongeldig ("+config.encryptionKeyDecodedBytes+" bytes, vereist: 32)");
+   say(dropboxStatus,error.message+"\nDiagnose Preview-Worker:\nOntbreekt: "+missing+"\nEncryptiesleutel: "+key);
+  }else say(dropboxStatus,error.message);
+ }
 });
 $("#dropbox-refresh").addEventListener("click",async()=>{
  dropboxFiles.replaceChildren();say(dropboxStatus,"Dropbox-map ophalen…");

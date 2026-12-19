@@ -29,7 +29,7 @@ The app key is a public identifier and may be configured as a Worker variable. T
 - Use a cryptographically random, one-time OAuth state stored server-side with a short expiry.
 - Callback validates and consumes the state before exchanging the authorization code.
 - Request offline access and retain the refresh token server-side only.
-- Encrypt any refresh token stored in KV using AES-GCM with a separate Worker secret key. Never return the refresh token to the browser or log it.
+- Encrypt any refresh token stored in KV using AES-GCM with a separate secret key. Prefer the account-level Cloudflare Secrets Store binding `DROPBOX_ENCRYPTION_KEY_STORE`; retain the legacy `DROPBOX_TOKEN_ENCRYPTION_KEY` Worker secret only as a compatibility fallback. Never return the refresh token or encryption key to the browser or log either value.
 - Access tokens are short-lived and must be refreshed server-side.
 - Dropbox API calls must be made by the Worker, not directly by browser code.
 
@@ -93,4 +93,37 @@ Dropbox app must have Full Dropbox access and only `files.metadata.read` plus `f
 `https://<stable-worker-host>/__updates/api/dropbox/callback`.
 Do not use a temporary branch-preview host as the permanent redirect URI.
 
-The app key and secret have not been configured, so OAuth, Dropbox folder listing and actual ZIP download are not yet end-to-end tested. Do not claim Dropbox is connected until those tests pass. No production deployment has been made.
+The Preview app key and secret are configured well enough for the authorization-code exchange to complete: Dropbox redirected back to the Upload Manager after consent. The following `files/list_folder` call returned HTTP 401, so API authorization and ZIP listing remain unverified. Do not claim Dropbox import is complete until listing and download tests pass. No production deployment has been made.
+
+
+## Preview configuration refresh — 19 Dec 2026
+
+After changing any Cloudflare Preview Worker variable or secret, trigger a fresh branch Preview deployment before retesting OAuth. The diagnostic deployment reports whether each required binding is present and whether the encryption key decodes to exactly 32 bytes. This refresh is Preview-only; do not merge or deploy to Production as part of this check.
+
+
+## Fresh Preview rollout — 19 Dec 2026
+
+A new Cloudflare Preview deployment was requested after the Preview secret configuration was refreshed. This deployment is intended to pick up the latest Preview base secret values. Verify the runtime diagnostic reports `encryptionKeyDecodedBytes: 32` before attempting Dropbox OAuth. Never commit the encryption key itself.
+
+## Cloudflare Secrets Store migration — 19 Dec 2026
+
+The repeated Preview Worker-secret mismatch is being bypassed without hardcoding the key or storing it alongside the encrypted token.
+
+- Worker code now supports the account-level Secrets Store binding `DROPBOX_ENCRYPTION_KEY_STORE`, read asynchronously with `await binding.get()`.
+- The existing per-Worker secret `DROPBOX_TOKEN_ENCRYPTION_KEY` remains as a compatibility fallback when the Secrets Store binding is absent. If the binding exists but cannot return a value, the code fails closed rather than silently using the legacy value.
+- Runtime status reports only the source and decoded byte count, never the secret value.
+- Preview-only Wrangler configuration still needs the actual account Secrets Store ID and secret name. Add the binding under `previews.secrets_store_secrets`; do not add it to the production top-level configuration.
+- Required next steps: create/choose the account Secrets Store, create the 32-byte key secret with Workers scope, provide its store ID, add the Preview-only binding, run tests/Worker preview, then verify the diagnostic reports 32 bytes from `secrets-store`.
+- The user shared the key in chat. Treat it as exposed and rotate it after this Preview migration is working. Do not copy it into GitHub, KV, logs or documentation.
+
+## Dropbox Preview 401 follow-up — 19 Dec 2026
+
+- The fixed source folder `/Leisure Suit Juan/Deliverables` was independently confirmed to exist in the user's connected Dropbox account. The separate Worker app token still must be authorized for it.
+- After the user registered the exact temporary Preview callback URI, OAuth returned to the Upload Manager successfully. The next `files/list_folder` call returned 401.
+- The Worker now explicitly requests only `files.metadata.read files.content.read` and safely surfaces Dropbox's sanitized `error_summary` / error tag and request ID for debugging. It never includes bearer tokens or secrets in the response.
+- Verify the Dropbox app uses Full Dropbox content access plus the two read scopes above. Retry only after the newest Preview has deployed; a 401 should not be retried repeatedly with an unchanged authorization.
+
+
+## Stable branch Preview callback
+
+Cloudflare Workers Git integration provides a stable branch Preview URL that always serves the latest deployment, alongside immutable deployment-specific URLs. The Dropbox callback is already derived from the request origin, so opening the manager on the stable branch Preview host keeps the OAuth redirect URI stable without a production relay. `preview_urls: true` is enabled in `wrangler.jsonc`. Confirm the exact generated branch hostname from Cloudflare before registering it. Do not use deployment-specific URLs as permanent Dropbox redirect URIs. Production remains unchanged.

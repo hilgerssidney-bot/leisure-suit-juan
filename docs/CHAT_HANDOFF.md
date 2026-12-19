@@ -374,3 +374,122 @@ At the start of every new project chat, read this section and the current rulebo
 - Automated tests were extended. Actual Dropbox OAuth/list/download remain unverified until the Dropbox app is configured.
 - Required Worker configuration: variable `DROPBOX_APP_KEY`; secrets `DROPBOX_APP_SECRET` and `DROPBOX_TOKEN_ENCRYPTION_KEY` (base64 random 32-byte key). Register `https://<stable-worker-host>/__updates/api/dropbox/callback` in the Dropbox app. Use Full Dropbox access with `files.metadata.read` and `files.content.read` only.
 - No production deploy. Next: run CI on the PR, configure credentials on Preview only, complete OAuth and verify that a ZIP from Deliverables reaches the existing inspection preview.
+
+
+## Cross-chat update and deployment procedure — 19 Dec 2026
+
+This procedure applies to **all six project chats**: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay. Every chat must follow it before changing or publishing anything.
+
+### Decide which update route to use
+1. **Code, logic, UI, configuration and documentation:** inspect the current GitHub branch/source, then make the change directly in GitHub on the correct feature branch. Never send source code through Upload Manager.
+2. **Binary assets and other supported files:** use the central Upload Manager at the current verified Cloudflare Worker Preview URL plus `/__updates`. ZIP and individual-file uploads both use the same inspect → preview → explicit confirmation → apply flow. Never overwrite unrelated or omitted files.
+3. **Dropbox as an Upload Manager source:** connect Dropbox from inside the authenticated Upload Manager. It reads ZIPs only from `/Leisure Suit Juan/Deliverables/`; imported ZIPs still go through the same preview and explicit apply flow. Dropbox is not a separate direct-to-production path.
+
+### Required preflight and verification
+- Read this handoff and `docs/PRODUCTION_RULEBOOK.md`, plus task-specific documentation.
+- Inspect current GitHub source and latest branch/PR status before editing.
+- For a Worker change, verify the exact Cloudflare build/Preview deployment commit and URL from the Cloudflare GitHub bot comment. A green build or Vercel static preview does not prove Worker APIs work.
+- After changing Cloudflare Preview variables or secrets, trigger a **new branch Preview deployment**. Existing Preview deployments may retain old secret values. Do not repeatedly ask the user to edit the same setting without first confirming which Preview configuration is active.
+- Use the Upload Manager's diagnostic/status output to verify bindings. For Dropbox, require all three bindings and `encryptionKeyDecodedBytes: 32` before OAuth testing. Never ask the user to paste secrets into chat or commit them to GitHub.
+- Test authentication, Dropbox OAuth, folder listing and ZIP download separately. Then test ZIP preview/apply against the isolated Preview KV namespace only.
+- Production changes or deployment require explicit user approval.
+- At session end, update this handoff with exact commit, deployment state, tests, blockers and next action. Update the rulebook only for durable workflow decisions.
+
+### Dropbox Preview troubleshooting checkpoint — 19 Dec 2026
+- Current diagnostic PR: [#6](https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/6), branch `fix/dropbox-preview-config-diagnostics`.
+- Dropbox diagnostic UI reports all three settings present, but `DROPBOX_TOKEN_ENCRYPTION_KEY` decodes to **12 bytes**, not the required 32. User has already regenerated/replaced the key multiple times; do not ask them to repeat that.
+- Latest attempted fresh-preview commit before this handoff update: `c9f6aa9047c60db0e0a2f3e36a222e8ab8cd1514`. Cloudflare build ID `9955dfbe-fb2a-4bec-a2f2-f9c3d435a00c` was reported **Building / Not deployed yet** at last check. Do not claim deployed or ask for retest until Cloudflare confirms.
+- Previous deployed diagnostic commit `56017be7f5f40a778609667fb2186e89167ace26`, Preview URL `https://bea6a400-leisure-suit-juan.hilgerssidney.workers.dev`. It exposed the 12-byte runtime result.
+- New Preview deployment is intended to pick up refreshed Preview base secrets. Once deployed, check the same status/diagnostic endpoint before user retest. If it still reports 12 bytes, investigate Cloudflare's effective secret source/value rather than generating another key.
+- Dropbox import implementation remains in draft PR #5; PR #6 is open and unmerged. No production deployment or successful Dropbox OAuth connection has been verified.
+
+## Secrets Store route for Dropbox Preview — 19 Dec 2026
+
+- User approved replacing the repeated Preview Worker-secret path with Cloudflare Secrets Store. Hardcoding secrets or placing the key in GitHub is explicitly not used.
+- Current working branch: `fix/dropbox-preview-config-diagnostics` (PR #6, open/unmerged).
+- Worker code now resolves the encryption key from the account-level Secrets Store binding `DROPBOX_ENCRYPTION_KEY_STORE` via `await binding.get()`. It retains `DROPBOX_TOKEN_ENCRYPTION_KEY` only as a compatibility fallback when the new binding is absent; if the Secrets Store binding exists but fails, it fails closed.
+- Runtime diagnostic now reports `encryptionKeySource` and decoded byte count, without exposing the secret value.
+- Added a test for a 32-byte key returned by a mocked Secrets Store binding. Test execution is pending CI.
+- Code/test commits: `570efcb33a292bffff78a9538b5234fd3ab136ad` and `e0a15b54ff2c840db146898b834c6d1b95357919`. Dropbox integration docs updated in `5fb08d1fe7951a639d0e665211d82ea27f91239d`.
+- Wrangler Preview config still needs the actual Cloudflare Secrets Store `store_id` and secret name. Once supplied, add only `previews.secrets_store_secrets` binding `DROPBOX_ENCRYPTION_KEY_STORE`; do not add a production binding or change production secrets/KV.
+- Next: user creates/selects an account Secrets Store and a secret with Workers scope using the already shared 32-byte key, then supplies only the store ID and secret name (never the secret value). Add Preview-only binding, wait for the exact branch Preview deployment, and verify status reports `encryptionKeyDecodedBytes: 32` and `encryptionKeySource: secrets-store`.
+- The key was shared in chat and must be treated as exposed. Rotate it after the migration is verified. No production changes, Dropbox OAuth, or end-to-end import tests have been made.
+
+## Secrets Store Preview binding added — 19 Dec 2026
+- User supplied the Cloudflare dashboard edit URL. The URL path identifies Store ID `5d2628a3449c4fc5a16f9c27179e5849` and secret ID `6339f247615244188fbb4e5c46e6511a`; only the Store ID is needed in Wrangler configuration.
+- Confirmed the secret name `LSJ_DROPBOX_TOKEN_ENCRYPTION_KEY` and Workers scope from the user's screenshots.
+- Updated `wrangler.jsonc` on `fix/dropbox-preview-config-diagnostics` with `previews.secrets_store_secrets`, binding `DROPBOX_ENCRYPTION_KEY_STORE` to that Store ID and secret name. No top-level production binding was added.
+- Config commit: `0af01cd78b2f9e422b615e1e256f38565e6fdead`.
+- Cloudflare docs confirm Wrangler binding fields (`binding`, `store_id`, `secret_name`), async `.get()`, and Preview resource binding configuration. See https://developers.cloudflare.com/secrets-store/integrations/workers/ and https://developers.cloudflare.com/workers/previews/resources/.
+- GitHub Actions push-run lookup for this commit returned no runs. No Cloudflare deployment has been verified yet. Next: wait for/trigger branch Preview deployment, then check Dropbox status diagnostic for `encryptionKeySource: secrets-store` and `encryptionKeyDecodedBytes: 32`. Do not test OAuth until both are confirmed. Production remains unchanged.
+
+
+## Dropbox OAuth redirect correction — 19 Dec 2026
+- User reproduced Dropbox's `Invalid redirect_uri` error on the current Preview. The authorization request was rejected with the Upload Manager page path `/__updates/`, not the expected callback path.
+- Re-read current branch source: `dropbox-integration.js` constructs the callback as `/__updates/api/dropbox/callback`? No. The actual callback path is `/__updates/api/dropbox/callback`.
+- Made the callback path an explicit constant and resolve it with `new URL(DROPBOX_CALLBACK_PATH, url.origin).toString()` to make the intended OAuth target unambiguous. Commit: `e954bd2dda75eec61309aae71157510160dd5599`.
+- Await Cloudflare Preview deployment for this commit. Then retry OAuth once and inspect the complete `redirect_uri` in any error. Do not register `/__updates/` as a Dropbox callback; the callback must end in `/__updates/api/dropbox/callback`.
+- No production configuration or deployment changed. OAuth remains unverified.
+
+
+## Dropbox Preview authentication diagnosis — 19 Dec 2026
+- User confirmed the Preview Update Manager loads. Dropbox OAuth first rejected the callback because its temporary Preview URI was not registered; user added the exact URI and the callback then returned successfully to the manager.
+- The next API listing attempt returned HTTP 401 from `files/list_folder`. Dropbox's official error guidance says 401 means the bearer token is invalid, expired, or lacks permission; it recommends reauthorizing rather than retrying the same token. The current Worker previously discarded Dropbox's response body.
+- The connected Dropbox account's metadata lookup confirms the folder `/Leisure Suit Juan/Deliverables` exists. This confirms the configured path spelling, but does not prove that the separate Leisure Suit Juan app token has sufficient access.
+- Preview branch update: `dropbox-integration.js` now includes the exact minimal read scopes `files.metadata.read files.content.read` in the OAuth authorization request and returns only the sanitized Dropbox `error_summary` / error tag plus request ID on API or token-refresh failures. No bearer token, refresh token, app secret, or encryption key is returned.
+- Added a test asserting that the OAuth URL asks for only the two required read scopes. Commits: `a418fde35625fc4bc949ecd40f15845784390899` and `7dce70abcb2419e587b44a960c2e4c300cf3ff76`.
+- Current status: Cloudflare Preview for code/test commit `7dce70abcb2419e587b44a960c2e4c300cf3ff76` is confirmed Deployed at `https://f3f419ef-leisure-suit-juan.hilgerssidney.workers.dev`. Later commits `ef72dd9` and `d64bb20` updated only documentation. GitHub Actions lookup returned no workflow runs; Vercel status is successful.
+- Next: use the new sanitized error summary to distinguish invalid/revoked token from insufficient permissions. In Dropbox App Console verify Full Dropbox content access and selected scopes `files.metadata.read` + `files.content.read`. Do not change Production. Do not copy secrets into chat or logs.
+
+
+## Stable Preview OAuth callback — 19 Dec 2026
+
+- Reviewed current Cloudflare Workers Preview documentation. Each Git branch has a stable Preview URL that always serves the latest deployment, separate from immutable deployment URLs. This removes the need for a production callback relay or dynamic redirect forwarding.
+- OAuth code already builds the callback from the request origin plus the fixed `/__updates/api/dropbox/callback` path. When the Upload Manager is opened through the stable branch Preview alias, the OAuth callback and token exchange therefore use that same stable origin.
+- Enabled `preview_urls: true` in `wrangler.jsonc` so the branch Preview workers.dev URL is explicitly enabled. Commit: `17a9fd92dccca315e57b2a8a7dbe708d3ed17ef6`.
+- Expected branch alias format from Cloudflare docs: `https://fix-dropbox-preview-config-diagnostics-leisure-suit-juan.hilgerssidney.workers.dev`. This exact hostname still needs confirmation from the next Cloudflare PR Preview comment/dashboard before the user registers it.
+- No production code, routes, secrets, or KV bindings changed. No relay/proxy has been added. Do not register an immutable deployment URL as the permanent callback.
+- Next: verify the stable Preview URL appears after commit deployment; use `https://<stable-branch-preview-host>/__updates/api/dropbox/callback` as the one-time registered Dropbox redirect URI. Open the Upload Manager through that same stable Preview host. The callback then remains constant across subsequent commits to this branch.
+
+
+## Cloudflare Preview URL root-cause fix — 19 Dec 2026
+
+- Rechecked the live Cloudflare Workers documentation after the dashboard screenshots. The previous assumption about `preview_urls: true` was incorrect: that legacy-named Wrangler field controls **Version URLs**, not the stable branch Worker Preview URL. Removed it from `wrangler.jsonc` in commit `7039003b10cf8198a07dbcec1661224925ce53fa`.
+- Cloudflare's current Worker Previews require **Wrangler 4.135.0 or later**. The repository had no root `package.json`, so Workers Builds had no project-pinned Wrangler dependency to guarantee that minimum version. Added a private root `package.json` with devDependency `wrangler: 4.135.0` in commit `2797cbdcf7b26a131d32cd55cdfe203a46a6f526`. Preview command remains `npx wrangler preview`; no build command is needed for this plain Worker project.
+- Cloudflare's dashboard screenshot confirms a Preview workers.dev hostname pattern is present. The "Enable Access" link is Cloudflare Access configuration, not the switch that enables the Preview host. Do not configure a custom route or Zero Trust policy to solve the missing PR URL.
+- Next: wait for Cloudflare's new PR build on commit `2797cbdcf7b26a131d32cd55cdfe203a46a6f526`. Confirm the PR comment reports a stable branch Preview URL (format `<preview-name>-leisure-suit-juan.hilgerssidney.workers.dev`) rather than only an immutable deployment URL. Then verify the URL opens, check Dropbox diagnostic reports `encryptionKeySource: secrets-store` and `encryptionKeyDecodedBytes: 32`, and only then register that stable host's `/__updates/api/dropbox/callback` in Dropbox. Production remains untouched; OAuth/import is not yet verified.
+
+
+## Cloudflare asset upload fix — 19 Dec 2026
+
+- Build log for Cloudflare build `780e11ef-c0b2-44a4-8aea-2f38912faba1` showed Wrangler 4.135.0 installed correctly, then failed because `assets.directory: "./"` included `node_modules/workerd/bin/workerd` (127 MiB; Worker asset limit 25 MiB).
+- Existing root `.assetsignore` already excluded project metadata/docs. Added `**/node_modules` to that file in commit `dfb91490fef94c16fbff1353e19cb154f8fb9b0b`, following Cloudflare's documented gitignore-style static asset exclusions.
+- Next: verify Cloudflare builds this exact commit and reports Deployed. Then verify stable branch Preview URL and Dropbox status diagnostic (`encryptionKeySource: secrets-store`, `encryptionKeyDecodedBytes: 32`). Do not change Dropbox redirect or Production until those checks pass.
+
+
+## Cloudflare Preview deployed after asset exclusion — 19 Dec 2026
+
+- Cloudflare PR bot confirms commit `ffaf37e8e2606a96376b0b7461f039b998a74852` is **Deployed**. Deployment ID: `cd60a67d-389e-4846-bce0-a1d231ff3e81`; immutable Preview URL: `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev`.
+- This confirms the Wrangler pin and `.assetsignore` exclusion fixed the prior 127 MiB asset failure. The deployed preview's Dropbox status endpoint still needs a runtime check; external web reader could not access the JSON endpoint.
+- Next user-facing step: open `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev/__updates`, sign in to Upload Manager, and read the Dropbox status/diagnostic. Require Secrets Store source and exactly 32 decoded bytes before OAuth. Do not register this immutable deployment URL as permanent Dropbox redirect; first establish stable branch preview host separately. Production unchanged.
+
+
+## Cloudflare Preview renderer sync — 19 Dec 2026
+
+- The Cloudflare Worker Preview for PR #6 was last confirmed deployed at commit `84b16833e5f2871eac1f836c3a3b5531258557f0`, URL `https://7f437993-leisure-suit-juan.hilgerssidney.workers.dev`. This was a Preview deployment, not Production.
+- Compared `scene-lab.html` on this branch with current `main`. The Preview branch still had the older split/tinted idle renderer and a separate walk scale, while `main` contains the corrected shared idle/walk height and foot-anchor renderer.
+- Synced the complete current `main` version of `scene-lab.html` into `fix/dropbox-preview-config-diagnostics` in commit `e8b3053ad9ac0c95500d119dc8ec3091c2e2906b`. This was a targeted file sync; Worker/Dropbox code and Preview-only bindings were not changed.
+- Cloudflare deployment for the new commit has not yet been confirmed. Vercel reported its separate static-preview deployment rate-limited; that is not evidence about Cloudflare Worker deployment.
+- Next: verify Cloudflare's new PR #6 Preview deployment for the exact updated commit. Then test `/scene-lab.html`, idle/walk scale and transition, plus the Upload Manager API against the isolated Preview KV. Production remains untouched.
+
+
+## Walking animation PNG-frame renderer fix — 19 Dec 2026
+
+- User confirmed the corrected Juan scale is now proportionate in Cloudflare Preview, but the walking animation still does not play.
+- Root cause in the current Preview source: Scene Lab loaded the animated GIF into an image styled `display:none` and relied on the browser's GIF playback clock. The canvas drew that image element; browsers may throttle/freeze animated images that are not rendered in the document.
+- Replaced that hidden-GIF dependency with direct canvas rendering of the six already-applied transparent frame assets: `assets/juan-walk-01.png` through `assets/juan-walk-06.png`. The existing movement-driven frame counter selects the pose, preserving the existing scale, foot anchor and facing flip.
+- Code commit on Preview PR branch: `d820b3ece5e7c684284a4b7ced2780cbd4415ce5`. No asset upload is required because the six PNGs were already confirmed applied to Preview via Upload Manager.
+- Await Cloudflare's deployment comment for this exact commit, then ask user to refresh Preview and verify the walking cycle. Do not mark animation visually verified until the user confirms.
+- Production remains untouched; PR #6 remains open and unmerged.
+
+- Follow-up timing correction: the PNG frame selector now advances at the source cycle's 180 ms per frame using the `requestAnimationFrame` timestamp, rather than a refresh-rate-dependent increment. Latest Preview branch code commit: `cc0670b8348e32cd4f2cddd89b79883b3e4917de`.
