@@ -411,3 +411,11 @@ At the start of every new project chat, read this section and the current rulebo
 - The six PNGs and GIF are source assets; no binary has yet been applied to the live project through Upload Manager.
 - Current `scene-lab.html` still loads `assets/juan-idle-front.png` and `assets/juan-walk.gif?v=asset-manager`. Its idle renderer currently splits the image at y=260 and must be reviewed/adjusted for the supplied single full-body idle PNG before visual approval.
 - Next: user imports the existing ZIP through Upload Manager; then update Scene Lab renderer in GitHub and test asset loading, scale, foot anchor, frame order and transitions. Browser visual approval remains pending.
+
+## Juan idle/walk Preview integration — 19 Dec 2026
+
+- User confirmed the Upload Manager was run against **Preview**. Screenshot shows successful processing of all eight paths under `assets/`: `juan-idle-front.png`, `juan-walk-01.png` through `juan-walk-06.png` and `juan-walk.gif`. This confirms Preview KV application, not Production.
+- GitHub `main` source update `a24e8ad9e59d596d2c22e97a78c0f1efa3e792bb` changes the idle renderer to draw the new 295×816 full-body PNG as one image, anchored at Juan's feet and using the walk GIF's 502px source-height scale basis. It removes the old split-image crop and tint filter.
+- Walking continues to use `assets/juan-walk.gif?v=asset-manager`; the six separate PNG frames are retained in Preview as source/alternate assets and are not currently animated individually.
+- Source inspection confirms the renderer references the canonical paths. Browser visual QA, actual Preview KV fetch verification and idle/walk appearance approval remain pending.
+- Next: open the **Preview game deployment** (not Production), hard-refresh Scene Lab, check asset loading, Juan's size/feet and idle-to-walk transition in both scenes. Do not copy/apply to Production until Preview is visually approved.
