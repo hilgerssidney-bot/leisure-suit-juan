@@ -309,3 +309,16 @@ This is the current agreed workflow for every project chat. It supersedes earlie
 - This agreement applies across 00 Project HQ, 01 Development, 02 Scene Lab, 03 Character Lab, 04 NPC & Dialogue Bible and 05 Story & Gameplay.
 
 At the start of every new project chat, read this section and the current rulebook. If an older document conflicts with this section, this section wins until the user explicitly changes it.
+
+
+## Central Upload Manager technical status — 19 Dec 2026
+
+- Implementation PR: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/3, branch `feature/central-upload-manager`, current head `3fcaeb4e970ec0c1016d3586dfff5768aee2d290`.
+- Old draft PR #2 has been closed as superseded.
+- The manager handles ZIP packages and individual binary files through one page; it previews and validates paths before explicit apply. Code/source uploads are excluded.
+- Technical design and limits: `docs/UPLOAD_MANAGER.md`.
+- Automated checks: push run `50464437895` and pull-request run `50464441244` both passed all 10 Node tests and Wrangler dry-run bundling.
+- Vercel preview is READY at `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app/update-manager.html`; the static page returns HTTP 200.
+- Important: Vercel preview returns HTTP 404 for `/__updates/api/list`. It serves the static page but does not execute the Cloudflare Worker API. The Upload Manager is therefore **not yet operational**.
+- Required next gate: deploy a separate Cloudflare Worker preview with an isolated KV namespace and admin secret, then test login, ZIP upload, individual upload, replacement of an existing asset, omitted-file preservation, rollback behaviour and asset delivery. Never test writes against the production KV namespace.
+- No production deployment has occurred. PR #3 must not be merged or treated as complete until end-to-end Worker preview tests pass. Production deployment requires explicit approval.
