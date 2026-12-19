@@ -399,3 +399,15 @@ At the start of every new project chat, read this section and the current rulebo
 - For the current Juan animation task, prepare the new front idle and six walk-frame PNGs as an asset-only package in Dropbox. The user imports that package through Upload Manager; the assistant separately updates the Scene Lab renderer in GitHub.
 - Do not claim that a package has been prepared, placed in Dropbox, imported, or applied until that exact step is confirmed. Do not overwrite existing assets before validation and the user's explicit apply confirmation.
 
+
+
+## Juan idle and walk assets — source package inspected (19 Dec 2026)
+
+- The user supplied `Juan-no-sunglasses-assets.zip` directly in the conversation, making the exact source bytes available for inspection.
+- ZIP contents: `juan-idle-front.png`, `juan-walk-01.png` through `juan-walk-06.png`, and `juan-walk.gif`.
+- Idle PNG: 295×816 RGBA. Walk PNGs: 187–228 px wide × 498–502 px high, RGBA. GIF: 224×502, six frames, 180 ms per frame.
+- Visual contact-sheet inspection confirms a consistent Juan design: white suit, light-blue shirt, no sunglasses; full figure and shoes visible.
+- Dropbox Deliverables currently contains `/Leisure Suit Juan/Deliverables/Juan-no-sunglasses-assets.zip` (1,672,709 bytes), alongside other unrelated packages. The user-supplied ZIP has the same filename and byte size. The Dropbox file remains the intended Upload Manager source.
+- The six PNGs and GIF are source assets; no binary has yet been applied to the live project through Upload Manager.
+- Current `scene-lab.html` still loads `assets/juan-idle-front.png` and `assets/juan-walk.gif?v=asset-manager`. Its idle renderer currently splits the image at y=260 and must be reviewed/adjusted for the supplied single full-body idle PNG before visual approval.
+- Next: user imports the existing ZIP through Upload Manager; then update Scene Lab renderer in GitHub and test asset loading, scale, foot anchor, frame order and transitions. Browser visual approval remains pending.
