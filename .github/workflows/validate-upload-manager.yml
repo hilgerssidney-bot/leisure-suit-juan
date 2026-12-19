@@ -29,3 +29,6 @@ jobs:
           node-version: 22
       - name: Run Upload Manager tests
         run: node --test tests/upload-manager.test.mjs
+
+      - name: Validate Cloudflare Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/lsj-wrangler-dry-run
