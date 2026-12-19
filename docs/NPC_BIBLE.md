@@ -8,11 +8,13 @@ This is the canonical register for notable non-player characters (NPCs) in Leisu
 
 ## Register
 
-No NPCs have been formally entered yet.
+The following NPCs are confirmed members of the project cast. Their detailed records still need to be completed from established project information; unknown roles and scene placements are deliberately left unspecified.
 
 | ID | Name | Role | First scene/location | Status |
 |---|---|---|---|---|
-| — | — | — | — | No entries yet |
+| NPC-001 | Nigel | To be documented | To be documented | Concept |
+| NPC-002 | Bóbi | To be documented | To be documented | Concept |
+| NPC-003 | Clara | To be documented | To be documented | Concept |
 
 ## ID and status conventions
 
@@ -97,4 +99,5 @@ Copy this section for each new NPC.
 
 ## Change log
 
-- 2026-12-19: Created the initial NPC register and record template. No characters have been added or invented.
+- 2026-12-19: Created the initial NPC register and record template.
+- 2026-12-19: Added Nigel, Bóbi and Clara as confirmed cast members at Concept status; detailed roles and scene placements remain to be documented.
