@@ -266,3 +266,10 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - The Scene Lab has Juan's Bedroom and El Pirata.
 - The current scale calibration and bedroom passage geometry remain subject to visual inspection in Scene Lab. Do not mark them finally approved without the user's visual check.
 - Keep the project spoiler-free and work scene by scene. Do not begin the next scene before the current scene is tested and approved.
+
+## NPC Bible created (19 Dec 2026)
+
+- Created the canonical NPC register at `docs/NPC_BIBLE.md` in commit `67a76357b3550256d4d964dd3781d1e16167b99a`.
+- The document defines stable sequential IDs (`NPC-001`, etc.), a reusable NPC record, production statuses, dialogue/gameplay/visual/implementation fields, and the relevant NPC safety and offline-play rules.
+- No NPCs have been invented or entered. The register is intentionally empty until characters are actually conceived and accepted.
+- Next action: add the first NPC only when the user supplies or approves the character concept; capture the character in the relevant scene brief as well.
