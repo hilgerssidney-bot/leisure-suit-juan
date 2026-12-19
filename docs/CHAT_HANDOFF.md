@@ -533,3 +533,11 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Durable rule recorded in docs/PRODUCTION_RULEBOOK.md, section “Bóbi: reusable scene placement and roaming”, commit 20023de.
 - **Implementation status:** Scene Lab currently has Bóbi's actor logic specifically gated to Scene 1 (scene===0). The reusable, data-driven scene actor/roaming integration has not yet been implemented for all scenes. Do not claim the natural-language workflow is technically available in every scene until that engine work is complete and tested.
 - Next technical step: generalise Bóbi from the Scene 1-only actor to a reusable scene actor configuration in the scene data/registry, then add him only to scenes explicitly requested by the user. Test roaming, collisions, depth crossing and portrait/dialogue in each target scene.
+
+
+## Reusable Bóbi actor foundation — 19 Dec 2026
+
+- Scene definitions now support an optional `characters` array. The bedroom declares Bóbi's enabled state, spawn/facing, roaming parameters, canonical idle/walk/portrait paths and height scale in `data/scenes/scenes.js` (commit `bc6cd6b`).
+- Scene Lab now resolves Bóbi from the active scene definition for roaming, rendering and hit-testing rather than hard-coding the bedroom scene index (commit `4d3c8bd`). A scene without an enabled Bóbi character does not render or activate him. Existing bedroom placement remains enabled; El Pirata remains unchanged until explicitly requested.
+- This implements the reusable data-driven foundation, not automatic natural-language parsing inside the game. In project collaboration, the instruction “Bóbi loopt hier rond” means author an enabled Bóbi character config for the selected scene with appropriate spawn/roaming geometry. Do not add him to every scene by default.
+- Deployment and browser QA for commits `bc6cd6b` and `4d3c8bd` are pending. Verify both GitHub Actions workflows and then test current bedroom; test another scene only after user requests Bóbi there.
