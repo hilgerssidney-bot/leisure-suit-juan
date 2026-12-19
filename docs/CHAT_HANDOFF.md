@@ -355,3 +355,13 @@ At the start of every new project chat, read this section and the current rulebo
 - Important: this is a documented reproducible calibration profile, not a claim that normalized output binaries have been generated, committed or integrated. Original ZIP source files remain untouched; runtime assets and renderer remain unchanged.
 - The current Scene Lab idle renderer still contains a legacy two-part crop at source y=260. That crop is not compatible with the new 295×816 reference. Do not integrate the new idle asset until a separate renderer mapping is implemented and tested. Preserve the existing working walk implementation.
 - Next: generate normalized reference outputs from the original PNGs using the documented placement algorithm, inspect the walk overlay/support-foot alignment, then use the accepted profile as the template for future NPCs.
+
+## NPC style-sheet review workflow clarified — 19 Dec 2026
+
+- The user clarified the required sequence: first create one medium-resolution style sheet based only on the supplied input, with all poses present in that input on the same sheet.
+- The user reviews it and gives feedback; produce a revised sheet for the next feedback round. Repeat until the user is satisfied.
+- Only an explicit user **GO** starts the full NPC asset production procedure. Style-sheet feedback or design approval alone does not authorize full production.
+- Before GO, do not create missing/unprovided poses, full-resolution individual sprites, animation packages, variants, manifests or implementation assets. Do not crop production sprites from the review sheet.
+- The NPC production standard was updated to make this staged workflow and the explicit GO gate authoritative.
+- Current Juan input package contains only front idle and six side-walk poses. The first review sheet must therefore show only those supplied poses; remaining poses are not to be invented at this stage.
+- No new style sheet or normalized production assets have been generated in this documentation update; no runtime assets or game code were changed.
