@@ -70,6 +70,8 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
+let spriteFootBottom=0;
+sprite.addEventListener('load',()=>{try{const fw=sprite.naturalWidth/8,fh=sprite.naturalHeight,tmp=document.createElement('canvas');tmp.width=sprite.naturalWidth;tmp.height=fh;const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(sprite,0,0);const pixels=t.getImageData(0,0,tmp.width,tmp.height).data;let bottom=0;for(let yy=0;yy<fh;yy++){let found=false;for(let xx=0;xx<tmp.width;xx++){if(pixels[(yy*tmp.width+xx)*4+3]>16){found=true;break}}if(found)bottom=yy}spriteFootBottom=bottom;}catch(e){spriteFootBottom=sprite.naturalHeight-1}});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
 const SAVE_KEY='lsj-save-v1';
 const hotspots=[
@@ -172,7 +174,7 @@ if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyIm
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){
  const fw=sprite.width/8,fh=sprite.height,scale=characterScale(y)*0.42;
- const dh=fh*scale,dw=dh*(fw/fh),dx=x-dw/2,dy=y-dh;
+ const dh=fh*scale,dw=fw*scale,dx=x-dw/2,dy=y-(spriteFootBottom+1)*scale;
  ctx.save();
  if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
  else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
@@ -193,7 +195,7 @@ if(scene===1&&bg[1].complete){
  ctx.drawImage(bg[1],0,0,960,540);
  ctx.restore();
 }
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%8}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
