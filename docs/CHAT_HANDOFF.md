@@ -16,13 +16,13 @@ Last updated: 2026-12-19
   - `SC01_Window_Open_Overlay.png`
   - `SC01_Wardrobe_Open_Overlay.png`
   - `SC01_Door_Open_Overlay.png`
-- `scene-lab.html` and `data/scenes/scenes.js` were updated to use the exact v02 asset paths. Old guessed filenames and unavailable bedside-drawer/shutter/occlusion overlay hooks were removed.
+- `scene-lab.html` and `data/scenes/scenes.js` use the exact v02 asset paths. On 19 Dec the user reported that the live Scene Lab still shows the wrong sunglasses Juan, a sliding/non-animated walk, non-visible cabinet/door state changes and an opaque window. Treat all these as open defects; the scene is not approved.
 - Visual state overlays wired in Scene Lab: dresser drawers, wardrobe, window open/closed and bedroom door open. Bedside drawer remains logical-only because no overlay is in the ZIP. No separate shutter overlay or foreground occlusion mask is in the ZIP.
 - The bump/normal map is currently composited as a subtle soft-light image. It is not yet a true normal-map lighting shader.
 - Walkable, depth and hotspot-ID maps are recorded in scene data, but the current navigation/renderer still uses authored polygons and the depth scale curve. They are not yet sampled as pixel maps.
-- The user confirms upload completion. Independent live fetch verification of each R2 asset and browser QA have not yet been performed. Do not confuse GitHub source-file 404s with R2 asset availability.
+- The user confirms upload completion. Independent live fetch verification of each R2 asset and browser QA have not yet been performed. Do not confuse GitHub source-file 404s with R2 asset availability. The current renderer draws the supplied overlays, but actual visible state changes remain unverified and are reported broken by the user. The open-window composition still needs a true transparent opening/background treatment; an overlay on top of a closed-window background is insufficient.
 - Code commits: `5b948e36ebee859720795c1b46f4af6d6ce5c526` (Scene Lab paths), `da80232a2080e90d2ad49762f032cd7ef657d950` and `35f820a0e452b28a93c0a9a42d3d66065a34fe20` (scene data), `88cd12c5580a8b8afe4dc212607e4c0ea60a3f93` (remove obsolete occlusion hook), `a4a50d856162d1261ed0c995086d5102bad53d36` (scene engine docs).
-- Next: verify exact asset URLs through the Cloudflare Worker asset route, then browser-test all routes, hotspots, overlays, depth scaling and actor occlusion in Production Scene Lab. No new Production deployment is confirmed in this work segment.
+- Scene Lab source fix on 19 Dec: commits `f60b5a021cffdec2ae5f67842ac06ecf77faa4d1` and `d4259773d52094a78f757d10af0857d9c2db00a7`. It now references the repository's canonical `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` rather than the alternate `assets/juan-walk.gif`, applies cache-busting query strings to scene assets and reports failed asset/layer loads in the status panel. Worker and Pages deployments for commit `d4259773` are pending at handoff time. This code change is not proof that the right Juan is visually present or that the GIF animates at runtime. Next: verify deployment, live GIF and R2 asset delivery; then repair and browser-test object state overlays and the genuinely transparent open-window view before asking for approval.
 
 ## How to resume in a new chat
 
@@ -80,8 +80,8 @@ At the end of every work session:
 
 - Scene Lab page: `scene-lab.html`.
 - Current prototype scenes: Juan’s Bedroom and El Pirata.
-- The user has now confirmed that walking is fixed. Preserve the current working walk implementation; do not reopen or replace it without a new reported problem.
-- The corrected existing six-frame GIF remains a known source asset: Library file `miami_walk_cycle_1-2-8-5-8-2_uncropped.gif`, 360×460, six frames, 180ms each, infinite loop. The corrected fifth frame has the contralateral pose: left leg forward, right leg back, right arm forward, left arm back. Do not redraw or substitute it.
+- The user now reports that Juan still appears as the old sunglasses version and slides without visible animation. The 19 Dec source patch switches the walk image reference to the canonical repository GIF, but this remains unverified in the browser. Do not mark walking fixed until the user confirms the correct character and visible frame animation.
+- The canonical six-frame GIF exists in the GitHub repository at `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` (167,349 bytes). The 19 Dec fix points Scene Lab to this exact path. Preserve the original bytes. The rulebook records 360×460, six frames, 180ms each and infinite loop; runtime delivery and visual appearance still require verification.
 - A separate six-frame horizontal PNG strip exists in the Library but is not part of the production asset set. Do not reference it unless it is committed and verified.
 - Scene Lab idle currently freezes a snapshot of the first GIF frame when not walking. This is a temporary idle pose, not a finished multi-frame idle animation.
 
