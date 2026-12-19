@@ -200,7 +200,7 @@ function bobiActive(){return !!bobiSceneDefinition();}
 function placeBobiForScene(){const cfg=bobiSceneDefinition();if(!cfg)return;bobi.x=cfg.spawn.x;bobi.y=cfg.spawn.y;bobi.facing=cfg.spawn.facing||'right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+900;}
 function chooseBobiDestination(now){
  if(!bobiActive()||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
- const def=bobiSceneDefinition();if(!def)return;
+ const def=currentSceneDefinition();if(!def||!Array.isArray(def.walkable)||!def.walkable.length)return;
  let choice=null;
  for(let attempt=0;attempt<36&&!choice;attempt++){
   const poly=def.walkable[Math.floor(Math.random()*def.walkable.length)];
