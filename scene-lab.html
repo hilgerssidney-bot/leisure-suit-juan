@@ -84,7 +84,7 @@ ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const bg=[new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png';bg[1].src='assets/el-pirata.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
-const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png';const bedroomOcclusion=new Image();bedroomOcclusion.src='';
+const bedroomBumpMap=new Image();bedroomBumpMap.src='assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png';
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=src});
