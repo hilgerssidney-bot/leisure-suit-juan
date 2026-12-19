@@ -1,14 +1,13 @@
-/* Authored collision and walkable geometry for the two reference scenes.
-   Coordinates are logical 960x540 canvas coordinates, measured against the current PNG backgrounds. */
+/* Canonical authored scene definitions. Coordinates use the logical 960x540 canvas. */
 (function(root){
   const poly=(id,points)=>({id,points});
+  const rect=(id,name,x,y,w,h,look,verbs=["LOOK"],extra={})=>({id,name,bounds:{x,y,width:w,height:h},look,verbs,...extra});
   root.LSJSceneData=[
     {
-      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
-      walkable:[poly("bedroom-floor-and-rug",[
-        {x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},
-        {x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}
-      ])],
+      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},
+      background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},
+      maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
+      walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
       obstacles:[
         poly("bed-and-bedside-cabinet",[{x:0,y:180},{x:420,y:180},{x:420,y:450},{x:0,y:450}]),
         poly("dresser",[{x:465,y:205},{x:700,y:205},{x:700,y:365},{x:465,y:365}]),
@@ -16,7 +15,10 @@
         poly("bedroom-door",[{x:845,y:35},{x:960,y:35},{x:960,y:370},{x:845,y:370}]),
         poly("chair",[{x:805,y:335},{x:960,y:335},{x:960,y:540},{x:805,y:540}])
       ],
-      characters:[{id:"bobi",name:"Bóbi",enabled:true,spawn:{x:610,y:485,facing:"left"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},{id:"nigel",name:"Nigel",enabled:true,spawn:{x:690,y:500,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64}}],
+      characters:[
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:610,y:485,facing:"left"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
+        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:690,y:500,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64}}
+      ],
       entryPoints:[{id:"start",x:500,y:500,facing:"up"}],
       objects:[
         {id:"bedside-table",name:"Bedside table",anchor:{x:900,y:420},interactionPoints:[{x:820,y:460},{x:820,y:495}],layer:"characters",verbs:["LOOK","USE","OPEN","PICK UP"]},
@@ -24,7 +26,30 @@
         {id:"window",name:"Window",anchor:{x:240,y:220},interactionPoints:[{x:280,y:390},{x:330,y:410}],layer:"background",verbs:["LOOK","OPEN","CLOSE"]},
         {id:"dresser",name:"Dresser",anchor:{x:485,y:360},interactionPoints:[{x:320,y:430},{x:650,y:430}],layer:"characters",verbs:["LOOK","OPEN","CLOSE","USE"]}
       ],
-      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},states:{drawer:{initial:"closed",openAsset:null,visual:"logical-only"},dresser:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png"},wardrobe:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png"},window:{initial:"open",openAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png",closedAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png"},door:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png"}}
+      hotspots:[
+        rect("bed","Bed",0,175,420,285,"A broad wooden bed with crisp white pillows and a deep blue cover. The mattress looks far too inviting."),
+        rect("bedside-table-hotspot","Bedside table",0,270,125,195,"A compact bedside cabinet. Its drawers have old brass pulls.",["LOOK","OPEN","CLOSE","USE","PICK UP"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}]}),
+        rect("bedside-drawer","Bedside drawer",8,365,105,75,"A brass-handled bedside drawer. Something small could easily be tucked inside.",["LOOK","OPEN","CLOSE","USE","PICK UP","PULL"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}],actions:{OPEN:"open-bedside-drawer",PULL:"open-bedside-drawer"}}),
+        rect("window","Window",237,32,178,215,"The blue shutters frame the unmistakable castle of Villena. Sunlight pours into the room.",["LOOK","OPEN","CLOSE"],{stateKey:"window",approach:[{x:440,y:425},{x:450,y:425}]}),
+        rect("balcony-shutters","Balcony shutters",185,18,285,245,"Blue wooden shutters stand open against the bright morning sky.",["LOOK","OPEN","CLOSE"],{regions:[{x:185,y:18,width:52,height:230},{x:415,y:18,width:55,height:230}],stateKey:"shutters",approach:[{x:440,y:425},{x:450,y:425}]}),
+        rect("dresser","Dresser",465,205,235,160,"A broad wooden dresser with brass handles and a large mirror.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430},{x:735,y:430}]}),
+        rect("dresser-drawers","Dresser drawers",485,255,100,100,"Three small drawers, each with a brass pull.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430}]}),
+        rect("wardrobe","Wardrobe",650,20,180,345,"A tall double-door wardrobe. The doors conceal Juan’s holiday wardrobe and a few mysteries.",["LOOK","OPEN","CLOSE"],{stateKey:"wardrobe",approach:[{x:620,y:430},{x:750,y:430}]}),
+        rect("bedroom-door","Bedroom door",845,35,115,335,"The heavy wooden bedroom door. The handle is on the room side; the lock looks sturdy.",["LOOK","OPEN","CLOSE","USE","PUSH"],{stateKey:"bedroomDoor",approach:[{x:780,y:470},{x:780,y:510}],actions:{USE:"bedroom-door-transition"}}),
+        rect("bedroom-chair","Bedroom chair",805,335,155,205,"A woven wooden chair, currently guarding the corner.",["LOOK","USE"],{approach:[{x:760,y:470},{x:760,y:510}]}),
+        rect("bedroom-rug","Bedroom rug",270,375,470,165,"A richly patterned rug. It softens the sound of Juan’s footsteps."),
+        rect("wall-portrait","Wall portrait",115,40,75,150,"A rather confident holiday portrait. The subject seems to be enjoying the sunshine."),
+        rect("potted-plant","Potted plant",0,0,105,145,"A leafy plant spilling over its ceramic pot.")
+      ],
+      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},
+      states:{
+        drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
+        dresser:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png"},
+        wardrobe:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png"},
+        window:{initial:"open",openAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png",closedAsset:"assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png"},
+        shutters:{initial:"open",openAsset:null,visual:"logical-only"},
+        bedroomDoor:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png"}
+      }
     },
     {
       id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
@@ -40,6 +65,20 @@
         {id:"bar-door",name:"Bar door",anchor:{x:35,y:425},interactionPoints:[{x:270,y:500},{x:300,y:440}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
         {id:"menu-board",name:"Menu board",anchor:{x:890,y:245},interactionPoints:[{x:810,y:485},{x:820,y:430}],layer:"background",verbs:["LOOK","USE"]},
         {id:"counter",name:"Counter",anchor:{x:580,y:440},interactionPoints:[{x:300,y:495},{x:810,y:495}],layer:"foreground",verbs:["LOOK","USE","PUSH"]}
+      ],
+      hotspots:[
+        rect("barman","Barman",475,170,260,250,"The barman has the calm expression of a man who has heard every bad pickup line twice.",["LOOK","TALK","GIVE"],{actions:{TALK:"barman-dialogue"}}),
+        rect("bar-door","Bar door",0,80,160,440,"The beach and promenade stretch beyond the terrace.",["LOOK","OPEN","CLOSE","USE"],{actions:{USE:"bar-door-transition"}}),
+        rect("menu-board","Menu board",800,90,150,250,"TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation."),
+        rect("counter","Counter",180,330,620,160,"A polished wooden counter. It has survived decades of questionable decisions.",["LOOK","USE","PUSH"]),
+        rect("bar-stools","Bar stools",260,365,120,100,"A row of stools. One has a slight wobble."),
+        rect("wall-mirror","Wall mirror",390,80,130,110,"A slightly cloudy mirror. Juan would approve of the lighting."),
+        rect("framed-photograph","Framed photograph",550,80,115,105,"A photograph of the beach before the promenade got busy."),
+        rect("tapas-poster","Tapas poster",690,90,95,140,"A colourful poster advertising the house special. The price is written in suspiciously small print."),
+        rect("cafe-table","Cafe table",35,365,130,110,"A small round table with a ring left by somebody’s glass."),
+        rect("cafe-chairs","Cafe chairs",100,390,150,95,"A couple of empty chairs. They look more comfortable than the stools."),
+        rect("floor-tiles","Floor tiles",250,445,650,90,"The terrace tiles are warm from the afternoon sun."),
+        rect("terrace-plants","Terrace plants",0,270,95,170,"A large potted plant. It provides shade and a little privacy.")
       ],
       depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:.90}],layers:["background","behind-characters","characters","foreground"]}
     }
