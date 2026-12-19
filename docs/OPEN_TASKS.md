@@ -58,3 +58,11 @@ Last reconciled: 2026-12-19
 - [ ] Add Bóbi's Scene 1 character/hotspot and route LOOK/TALK to Bóbi's lower-left speaker portrait.
 - [ ] Add authored offline LOOK/TALK responses and verify portrait remains visible during dialogue.
 - [ ] Integrate Bóbi's clean walk/idle sprites and autonomous path-based roaming; test that Juan can navigate/interact without obstruction.
+
+
+## Nigel — Juan's Bedroom integration
+
+- [x] Add Nigel as an enabled, data-driven bedroom actor only. El Pirata remains unchanged by explicit user instruction.
+- [x] Add Nigel's idle/walk sprite paths, roaming parameters, speaker portrait selection, LOOK/TALK responses, hit testing and shared depth sorting. Commits: `40b2aab` (scene config), `0c461ce` (Scene Lab integration).
+- [ ] Verify asset ZIP is applied through Upload Manager and confirm the live bedroom renders Nigel and Bóbi together.
+- [ ] Browser QA: Nigel's roaming and slower idle rhythm, Juan/Bóbi/Nigel depth crossing, hotspot selection, LOOK/TALK portrait and dialogue. Fix any issues found before marking complete.
