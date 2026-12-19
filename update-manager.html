@@ -120,6 +120,8 @@ async function unzip(file){
   const madeBy=u16(view,p+4),flags=u16(view,p+8),method=u16(view,p+10),crc=u32(view,p+16),packed=u32(view,p+20),size=u32(view,p+24);
   const nameLen=u16(view,p+28),extraLen=u16(view,p+30),commentLen=u16(view,p+32),disk=u16(view,p+34),external=u32(view,p+38),local=u32(view,p+42);
   if(disk!==0||(flags&0x2041)!==0)throw Error("Versleutelde of multi-disk ZIP-entry geweigerd.");
+  const hostOS=madeBy>>>8,unixMode=external>>>16;
+  if(hostOS===3&&(unixMode&0xf000)===0xa000)throw Error("Symbolische links zijn niet toegestaan in ZIP-updates.");
   if(method!==0&&method!==8)throw Error("Niet-ondersteunde ZIP-compressie.");
   const nameBytes=bytes.slice(p+46,p+46+nameLen);
   if(nameBytes.length!==nameLen)throw Error("ZIP-bestandsnaam is afgekapt.");
@@ -146,6 +148,7 @@ async function unzip(file){
   const type=typeFor(path);if(!validSignature(type,data.slice(0,16)))throw Error("Bestandsinhoud past niet bij extensie: "+path);
   out.push({path,type,bytes:data,source:"ZIP"});
  }
+ if(p!==centralOffset+centralSize)throw Error("ZIP-directorylengte komt niet overeen.");
  if(!out.length)throw Error("Geen ondersteunde bestanden in assets/ gevonden.");
  return out;
 }
@@ -235,9 +238,8 @@ applyButton.addEventListener("click",async()=>{
   const form=new FormData();
   for(const item of prepared)form.append(item.path,new Blob([item.bytes],{type:item.type}),item.path.split("/").pop());
   const result=await api("batch",{method:"POST",body:form});
-  say(uploadStatus,"Verwerking voltooid: "+result.count+" bestand(en).\n"+result.files.map(f=>f.path+" · "+f.bytes+" bytes").join("\n")+"\nVervers de game om de bijgewerkte bestanden te laden.");
   await refresh(false);
-  say(uploadStatus,"Verwerking voltooid: "+result.count+" bestand(en).\\n"+result.files.map(f=>f.path+" · "+f.bytes+" bytes").join("\\n")+"\\nVervers de game om de bijgewerkte bestanden te laden.");
+  say(uploadStatus,"Verwerking voltooid: "+result.count+" bestand(en).\n"+result.files.map(f=>f.path+" · "+f.bytes+" bytes").join("\n")+"\nVervers de game om de bijgewerkte bestanden te laden.");
  }catch(error){say(uploadStatus,"Niet voltooid: "+error.message)}
  finally{inspectButton.disabled=!filesInput.files.length;applyButton.disabled=!prepared.length}
 });
