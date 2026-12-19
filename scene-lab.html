@@ -75,12 +75,12 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261219-scene1-fix1';
+const ASSET_VERSION='20261219-juan-v2-walk-fix1';
 const assetUrl=path=>path+'?v='+ASSET_VERSION;
 // Juan v2: use only the supplied no-sunglasses character pack. Walking is drawn
 // from the six individual transparent PNGs, not from an animated GIF.
 const idle=new Image();idle.alt='Juan standing idle';idle.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
-const walkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Juan walk frame '+(i+1);image.src=assetUrl('assets/juan-walk-0'+(i+1)+'.png');return image;});
+const walkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Juan walk frame '+(i+1);image.src=assetUrl('assets/characters/juan-v2/juan-walk-0'+(i+1)+'.png');return image;});
 const WALK_FRAME_MS=140;
 const foreground=document.createElement('canvas');foreground.id='foreground';foreground.width=960;foreground.height=540;foreground.style.cssText='position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;z-index:1;';
 const fctx=foreground.getContext('2d');c.insertAdjacentElement('afterend',foreground);const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
