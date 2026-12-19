@@ -19,6 +19,13 @@
         "binding": "ASSET_STORE",
         "id": "23c945c80d93495a90e1b72443e6926c"
       }
+    ],
+    "secrets_store_secrets": [
+      {
+        "binding": "DROPBOX_ENCRYPTION_KEY_STORE",
+        "store_id": "5d2628a3449c4fc5a16f9c27179e5849",
+        "secret_name": "LSJ_DROPBOX_TOKEN_ENCRYPTION_KEY"
+      }
     ]
   }
 }
