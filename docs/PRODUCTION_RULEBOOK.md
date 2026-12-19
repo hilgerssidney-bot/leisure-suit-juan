@@ -483,3 +483,15 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - These rules apply in all six project chats: Project HQ, Development, Scene Lab, Character Lab, NPC & Dialogue Bible, and Story & Gameplay.
 - At the end of substantial work, update `docs/CHAT_HANDOFF.md`, `docs/PROJECT_MEMORY.md` and `docs/OPEN_TASKS.md` as appropriate, plus the relevant bible. Record commit IDs, tests, deployment evidence, user-confirmed behaviour and remaining work.
 - Keep this operating procedure in sync. If a chat cannot access GitHub or Dropbox tools, it must say so and must not invent a commit, upload or deployment.
+
+
+## Bóbi: reusable scene placement and roaming
+
+- Bóbi is a reusable scene character that can be added to any scene by an explicit natural-language placement instruction from the user, for example: **“Bóbi loopt hier rond.”**
+- Interpret that instruction as: add Bóbi to the currently discussed/selected scene, using the established approved Bóbi character design, idle and walk assets, scale and animation style. Do not require the user to repeat the asset paths or redesign details.
+- Presence is scene-specific. Do not automatically add Bóbi to every existing or future scene; add him wherever the user asks, and preserve his placement in scenes where he has already been approved.
+- For each scene placement, author a valid spawn/idle position, walkable roaming area or authored patrol destinations, scene-specific collision/obstacle handling, foot anchoring, perspective scaling and depth sorting against Juan and all other actors/foreground layers.
+- Bóbi must move only on the scene's walkable plane, avoid furniture and other authored obstacles, remain within scene bounds, and never block Juan's navigation or make hotspots inaccessible. Juan and Bóbi must be able to pass one another; render order is determined by their foot positions, not a fixed character draw order.
+- Use the shared Bóbi idle and six-frame walk assets and the dedicated Bóbi speaker portrait. LOOK AT and TALK TO Bóbi must display Bóbi's own portrait and authored response, never Juan's portrait under Bóbi's name.
+- Scene-specific Bóbi placement must be data-driven and reusable through the common scene/actor system. Do not create a separate hard-coded Bóbi implementation for each scene.
+- QA each placement: spawn location, roaming routes, obstacle avoidance, foot anchoring and scale at near/far depths, depth crossing with Juan, hotspot access, and Bóbi LOOK/TALK portrait and dialogue. A new scene placement is not visually approved until the user checks it in the running scene.
