@@ -343,3 +343,11 @@ At the start of every new project chat, read this section and the current rulebo
 - Both runs passed all 10 Node tests and the Wrangler dry-run Worker bundle check.
 - Latest Vercel preview deployment: `dpl_37BrdJyVkJyXBNB156BuSVAK6mcQ`, READY, commit `517dbb5fa52d2f845202f4d23c600124cc193abc`, URL `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app`.
 - Preview limitation remains unchanged: Vercel serves the static Upload Manager page but not the Worker API. No end-to-end browser upload test and no production deployment.
+
+
+## Cloudflare preview namespace configuration — 19 Dec 2026
+
+- User supplied the real Cloudflare KV namespace ID for `lsj-upload-manager-preview`: `23c945c80d93495a90e1b72443e6926c`.
+- Added it under `previews.kv_namespaces` in `wrangler.jsonc`; production `ASSET_STORE` remains bound to its original namespace.
+- Commit: `7943ccadecfbe6438907817960db14da66ff57f5`. The updated config was read back from GitHub and verified.
+- Next: confirm Cloudflare preview build succeeds, configure/verify preview-only `ASSET_ADMIN_PASSWORD`, then test login and the full upload/replace/fallback flow. No production deployment or production KV writes.
