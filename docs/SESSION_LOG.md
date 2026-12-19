@@ -10,6 +10,16 @@
 
 Append-only chronology. New entries go at the top, below this instruction.
 
+## 2026-12-19 — Scene 1 bedroom base integration and interaction layout
+
+- Located the exact Library asset `SC01_Juans_Bedroom_Base_v01_960x540.png` (960×540) and inspected it. It depicts the new Villena bedroom with the castle clearly visible through the open blue-shuttered window, bed on the left, dresser and wardrobe at centre/right, room door at far right, rug and chair in the foreground.
+- Updated `scene-lab.html` to use the exact new base filename, corrected Juan's speaker portrait path, moved bedroom hotspots to the new composition, split the glass/window target from the two shutter panels, added bedside drawer/dresser drawer/wardrobe OPEN-CLOSE state handling, and calibrated approach points to the new floor plane.
+- Updated `data/scenes/scenes.js` with the new walkable floor/rug polygon, furniture collision footprints, depth scale curve, and explicit state/map asset names.
+- Added optional renderer hooks for the grayscale bump/lighting map, foreground occlusion map and six transparent full-scene state overlays. These files are referenced but are not yet present in the repository or confirmed in Production storage. Their absence means the corresponding visual state changes are not yet rendered.
+- Commits: `81a1b5586d887544ad8f1651eacdb4ac8d7f9da9`, `bd0aef769cd712ea983e849aebe59264d4a7e017`, `5458ea1e7ce1f76f6ed28add109720948eb5e0f9`, `baa94c83a28371e855839ec78dade77bd6d90c04`, `e8599535bb14419e4ccb7116ef5320d5cc615af0`.
+- No Production deployment or in-browser visual QA was performed in this work segment. Polygon route calibration is provisional until tested.
+
+
 ## 2026-12-19 — Scene Lab character scale and walk rendering correction
 
 - User supplied Preview screenshots showing Juan's idle pose too large and no visible walk animation.
