@@ -240,32 +240,36 @@ if(scene===0){
  }
  if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,38,382,54,36);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;}}else walking=false;
-const idleReady=idle.complete&&idle.naturalWidth>0;
-// Select only fully loaded PNGs. A not-yet-loaded frame must never interrupt
-// the walk cycle by forcing Juan back to his idle pose.
-const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
-const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
-const walkSprite=readyWalkFrames[walkIndex];
-const scale=characterScale(y),dh=460*scale*0.81;
-const sprite=walking&&walkSprite?walkSprite:idle;
-if(sprite.complete&&sprite.naturalWidth>0){
- const dw=dh*(sprite.naturalWidth/sprite.naturalHeight);
- ctx.save();
- if(facing==='left'){
-  ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(sprite,-dw/2,-dh,dw,dh);
- }else{
-  ctx.drawImage(sprite,x-dw/2,y-dh,dw,dh);
+// Update both actors before drawing, then depth-sort by their foot Y.
+ // Lower screen Y is farther away; higher screen Y is closer to the camera.
+ if(scene===0) updateBobi(now);
+ const actors=[];
+ const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
+ const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
+ const juanSprite=walking&&readyWalkFrames.length?readyWalkFrames[walkIndex]:idle;
+ if(juanSprite.complete&&juanSprite.naturalWidth>0){
+  actors.push({footY:y,draw(){
+   const scale=characterScale(y),dh=460*scale*0.81,dw=dh*(juanSprite.naturalWidth/juanSprite.naturalHeight);
+   ctx.save();
+   if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-dh,dw,dh);}
+   else ctx.drawImage(juanSprite,x-dw/2,y-dh,dw,dh);
+   ctx.restore();
+  }});
  }
- ctx.restore();
-}
-if(scene===0){
- updateBobi(now);
- const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
- const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
- if(bobiSprite.complete&&bobiSprite.naturalWidth>0){const bh=104*characterScale(bobi.y),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);ctx.save();if(bobi.facing==='left'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);ctx.restore();}
-}
-
+ if(scene===0){
+  const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
+  const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
+  if(bobiSprite.complete&&bobiSprite.naturalWidth>0){
+   actors.push({footY:bobi.y,draw(){
+    const bh=104*characterScale(bobi.y),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);
+    ctx.save();
+    if(bobi.facing==='left'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}
+    else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);
+    ctx.restore();
+   }});
+  }
+ }
+ actors.sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
  fctx.clearRect(0,0,960,540);
 if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
  fctx.save();fctx.beginPath();fctx.moveTo(355,365);fctx.lineTo(960,365);fctx.lineTo(960,455);fctx.lineTo(355,455);fctx.closePath();fctx.clip();fctx.drawImage(bg[1],0,0,960,540);fctx.restore();
