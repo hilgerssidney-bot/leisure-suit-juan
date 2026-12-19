@@ -4,7 +4,7 @@ Last reconciled: 2026-12-19
 
 ## Active
 - [ ] Prepare and apply the Scene 1 bedroom asset layers to Production: bump map, occlusion/foreground mask, and open/closed overlays for bedside drawer, dresser, wardrobe, window/shutters and bedroom door. Only the base PNG is currently confirmed in the Project Library; do not mark visual states complete before the corresponding files exist in Production.
-- [ ] Browser-test Scene 1 A* routes, narrow passages, object approach points, hotspot selection and character foot anchoring against the new 960×540 bedroom base.
+- [ ] Browser-test Scene 1 A* routes, narrow passages, object approach points, hotspot selection and character foot anchoring against the new 960×540 bedroom base. Static collision-radius checks passed for the current route anchors; this is not browser QA.
 - [ ] Verify whether the Dropbox OAuth redirect URI shown in the setup screen has been added to the Dropbox App Console.
 - [ ] Inspect current PR #6 Preview diagnostics and determine the exact remaining Cloudflare Preview configuration requirements. Do not expose secret values.
 - [ ] Reconcile `docs/UPLOAD_MANAGER.md` verification section with the user-confirmed working upload flow and the deployed Cloudflare Worker preview. Distinguish user-confirmed upload behaviour from independently verified technical details.
