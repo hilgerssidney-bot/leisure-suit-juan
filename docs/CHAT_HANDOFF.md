@@ -325,3 +325,13 @@ At the start of every new project chat, read this section and the current rulebo
 - Technical details: `docs/UPLOAD_MANAGER.md`.
 - Not yet production-ready: await GitHub Actions tests and Worker dry-run/build, then preview deployment and real browser tests. Do not merge or claim live until those checks pass. Production deployment requires explicit approval.
 - The earlier draft PR #2 is superseded by this branch and should not be merged as-is.
+
+
+### Verification update — 19 Dec 2026, 08:17 UTC
+- GitHub Actions run `50464263067` (push) passed: Node Upload Manager tests and Wrangler Worker dry-run bundle validation.
+- GitHub Actions run `50464270120` (pull_request) passed the same checks.
+- Vercel preview deployment `dpl_583UB1nX1duVXqhGLxubYTqAuTtB` is READY at `https://lsj-upload-test-buezd0t2s-lsj-76b7.vercel.app`; `/update-manager.html` returns HTTP 200 and serves the expected Dutch UI.
+- Important runtime mismatch: `/__updates/api/list` on that Vercel preview returns HTTP 404. The Vercel static preview does not execute the Cloudflare Worker routes. Therefore the page has only been verified as a static preview; login, ZIP/individual upload, KV write, replacement and asset delivery have NOT been browser-tested.
+- Do not point the preview manager at the existing production KV namespace for test writes. An isolated preview KV namespace and a Cloudflare Worker preview deployment are required for safe end-to-end verification.
+- No production deployment has been made. PR #3 remains open for review. PR #2 has been closed as superseded.
+- Next: establish an isolated Cloudflare Worker preview (including separate KV binding and admin secret) or identify the actual existing Worker preview hostname, then test the complete upload/replace/fallback flow. Production remains blocked until this passes and the user explicitly approves it.
