@@ -345,3 +345,13 @@ At the start of every new project chat, read this section and the current rulebo
 - Current repository runtime assets were not replaced or published. The ZIP is a new visual reference set, not an approved runtime asset update.
 - The new set is limited to front idle and side walk. Remaining Juan poses, directions, idle animation, talk frames, portraits and interaction assets remain to be made.
 - The full calibration details are recorded in `docs/NPC_ASSET_PRODUCTION_STANDARD.md`.
+
+
+## Reproducible Juan/NPC sprite calibration profile — 19 Dec 2026
+
+- Added a deterministic normalization profile to `docs/NPC_ASSET_PRODUCTION_STANDARD.md` (commit `0d6df25dde562d0f4057162b083c293e4e893264`).
+- Registered first-pass normalized canvases: Juan front idle 320×832; side walk frames 256×512. The procedure preserves source pixels at 1:1, centres alpha bounds horizontally, and registers the lower alpha edge to a fixed ground margin. Per-frame support-foot alignment still requires visual QA because the lowest opaque pixel may be a lifted shoe.
+- The profile includes source alpha bounds for all seven PNGs, exact placement rules, PNG verification, GIF assembly settings (six frames, 180 ms, infinite loop), contact-sheet review and a reusable per-NPC calibration method.
+- Important: this is a documented reproducible calibration profile, not a claim that normalized output binaries have been generated, committed or integrated. Original ZIP source files remain untouched; runtime assets and renderer remain unchanged.
+- The current Scene Lab idle renderer still contains a legacy two-part crop at source y=260. That crop is not compatible with the new 295×816 reference. Do not integrate the new idle asset until a separate renderer mapping is implemented and tested. Preserve the existing working walk implementation.
+- Next: generate normalized reference outputs from the original PNGs using the documented placement algorithm, inspect the walk overlay/support-foot alignment, then use the accepted profile as the template for future NPCs.
