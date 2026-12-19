@@ -4,17 +4,25 @@ Last updated: 2026-12-19
 
 ## Current Scene 1 bedroom integration — 19 Dec 2026
 
-- Current bedroom base art located in the Project Library: `SC01_Juans_Bedroom_Base_v01_960x540.png` (960×540). It is not yet present in the repository `assets/` directory or confirmed in Production Upload Manager storage.
-- `scene-lab.html` now points Scene 1 at that exact base filename, uses the dedicated Juan speaker portrait, updates the hotspot layout for the new composition, and uses the new foot-plane spawn/approach points.
-- `data/scenes/scenes.js` now contains the new bedroom walkable polygon, obstacle footprints, depth scale curve, and state/map asset contract. A* navigation continues through `SceneNavigator`.
-- Renderer hooks are present for a grayscale bump/lighting map, foreground occlusion map, and full-frame transparent open/closed state layers (drawer, dresser, wardrobe, window, shutters, bedroom door).
-- **Not yet supplied/applied:** `SC01_Juans_Bedroom_Bump_v01.png`, `SC01_Juans_Bedroom_Occlusion_v01.png`, and the six state overlay PNGs named in `scene-lab.html`. Until those are uploaded to Production, those visual layers remain absent. Logical OPEN/CLOSE flags work, but do not claim the furniture visibly changes without its overlay file.
-- The polygon routes and hotspot/approach coordinates are a first calibration from the 960×540 base image. Static collision-radius checks passed for the authored start and revised approach points; in-browser route testing and adjustment are still required before approval.
-- Commits: `81a1b5586d887544ad8f1651eacdb4ac8d7f9da9`, `bd0aef769cd712ea983e849aebe59264d4a7e017`, `5458ea1e7ce1f76f6ed28add109720948eb5e0f9`, `baa94c83a28371e855839ec78dade77bd6d90c04`, `e8599535bb14419e4ccb7116ef5320d5cc615af0`, `ff1423698ed7d0bc25a1ccb9246459807bd1b55d`.
-- Next: prepare/apply the missing Scene 1 layer package through the Production Upload Manager, then verify routes, hotspots, visual states, occlusion and Juan's feet in the Production Scene Lab.
-Current update workflow: code directly in GitHub; binaries/files through the central Upload Manager page.
-Branch: main
-Stable Scene Lab: Cloudflare Production Worker `https://leisure-suit-juan.hilgerssidney.workers.dev/scene-lab.html`.
+- The user confirms that `SC01_Scene1_Images_assets_v02.zip` has already been uploaded through the Upload Manager to the `assets/` asset store.
+- The ZIP manifest was inspected in Dropbox. It contains:
+  - `assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png`
+  - `SC01_Bump_Normal_Map.png`
+  - `SC01_Walkable_Mask.png`
+  - `SC01_Depth_Map.png`
+  - `SC01_Hotspot_ID_Map.png`
+  - `SC01_Dresser_Drawers_Open_Overlay.png`
+  - `SC01_Window_Closed_Overlay.png`
+  - `SC01_Window_Open_Overlay.png`
+  - `SC01_Wardrobe_Open_Overlay.png`
+  - `SC01_Door_Open_Overlay.png`
+- `scene-lab.html` and `data/scenes/scenes.js` were updated to use the exact v02 asset paths. Old guessed filenames and unavailable bedside-drawer/shutter/occlusion overlay hooks were removed.
+- Visual state overlays wired in Scene Lab: dresser drawers, wardrobe, window open/closed and bedroom door open. Bedside drawer remains logical-only because no overlay is in the ZIP. No separate shutter overlay or foreground occlusion mask is in the ZIP.
+- The bump/normal map is currently composited as a subtle soft-light image. It is not yet a true normal-map lighting shader.
+- Walkable, depth and hotspot-ID maps are recorded in scene data, but the current navigation/renderer still uses authored polygons and the depth scale curve. They are not yet sampled as pixel maps.
+- The user confirms upload completion. Independent live fetch verification of each R2 asset and browser QA have not yet been performed. Do not confuse GitHub source-file 404s with R2 asset availability.
+- Code commits: `5b948e36ebee859720795c1b46f4af6d6ce5c526` (Scene Lab paths), `da80232a2080e90d2ad49762f032cd7ef657d950` and `35f820a0e452b28a93c0a9a42d3d66065a34fe20` (scene data), `88cd12c5580a8b8afe4dc212607e4c0ea60a3f93` (remove obsolete occlusion hook), `a4a50d856162d1261ed0c995086d5102bad53d36` (scene engine docs).
+- Next: verify exact asset URLs through the Cloudflare Worker asset route, then browser-test all routes, hotspots, overlays, depth scaling and actor occlusion in Production Scene Lab. No new Production deployment is confirmed in this work segment.
 
 ## How to resume in a new chat
 
