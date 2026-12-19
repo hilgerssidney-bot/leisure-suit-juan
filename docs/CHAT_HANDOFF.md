@@ -465,3 +465,10 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Build log for Cloudflare build `780e11ef-c0b2-44a4-8aea-2f38912faba1` showed Wrangler 4.135.0 installed correctly, then failed because `assets.directory: "./"` included `node_modules/workerd/bin/workerd` (127 MiB; Worker asset limit 25 MiB).
 - Existing root `.assetsignore` already excluded project metadata/docs. Added `**/node_modules` to that file in commit `dfb91490fef94c16fbff1353e19cb154f8fb9b0b`, following Cloudflare's documented gitignore-style static asset exclusions.
 - Next: verify Cloudflare builds this exact commit and reports Deployed. Then verify stable branch Preview URL and Dropbox status diagnostic (`encryptionKeySource: secrets-store`, `encryptionKeyDecodedBytes: 32`). Do not change Dropbox redirect or Production until those checks pass.
+
+
+## Cloudflare Preview deployed after asset exclusion — 19 Dec 2026
+
+- Cloudflare PR bot confirms commit `ffaf37e8e2606a96376b0b7461f039b998a74852` is **Deployed**. Deployment ID: `cd60a67d-389e-4846-bce0-a1d231ff3e81`; immutable Preview URL: `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev`.
+- This confirms the Wrangler pin and `.assetsignore` exclusion fixed the prior 127 MiB asset failure. The deployed preview's Dropbox status endpoint still needs a runtime check; external web reader could not access the JSON endpoint.
+- Next user-facing step: open `https://cd60a67d-leisure-suit-juan.hilgerssidney.workers.dev/__updates`, sign in to Upload Manager, and read the Dropbox status/diagnostic. Require Secrets Store source and exactly 32 decoded bytes before OAuth. Do not register this immutable deployment URL as permanent Dropbox redirect; first establish stable branch preview host separately. Production unchanged.
