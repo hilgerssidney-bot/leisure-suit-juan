@@ -29,7 +29,7 @@ button.active .verb-mark{color:#382536}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}
 #context-menu{position:absolute;z-index:20;min-width:170px;max-width:min(240px,80%);padding:5px;background:linear-gradient(145deg,#49304f,#1a1025);border:2px solid #d8b46b;box-shadow:0 6px 18px #000c,inset 0 0 0 1px #fff2}#context-menu[hidden]{display:none}#context-menu .menu-heading{padding:5px 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;border-bottom:1px solid #80613d}#context-menu button{display:block;width:100%;margin:2px 0;text-align:left;background:linear-gradient(180deg,#493653,#261a32);border:1px solid transparent;padding:8px 10px;font:12px Georgia,serif}#context-menu button:hover,#context-menu button:focus{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)} #hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:4;white-space:nowrap;box-shadow:0 3px 9px #000b}
-#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=20261219-scene1-fix1') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
+#controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=20261219-juan-v3') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
 .panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
 .label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
@@ -338,8 +338,7 @@ beginInteraction(hit,keyHit);
 });
 function loop(now){updateHud();draw(now);}
 idle.onerror=()=>{say('ASSET ERROR: Juan idle sprite failed to load. '+idle.src)};
-actor.onerror=()=>{say('ASSET ERROR: approved Juan walk cycle failed to load. '+actor.src)};
-actor.onload=()=>{if(actor.naturalWidth<1||actor.naturalHeight<1)say('ASSET ERROR: Juan walk cycle has invalid dimensions.')};
+walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk frame '+(index+1)+' failed to load.');image.onload=()=>{if(image.naturalWidth<1||image.naturalHeight<1)say('ASSET ERROR: Juan walk frame '+(index+1)+' has invalid dimensions.')}});
 Object.entries(bedroomStateLayers).forEach(([key,img])=>{
  img.onerror=()=>{say('SCENE LAYER ERROR: '+key+' failed to load. Check the uploaded asset path: '+bedroomStatePaths[key])};
 });
