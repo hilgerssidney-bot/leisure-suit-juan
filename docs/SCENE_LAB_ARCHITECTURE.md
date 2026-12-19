@@ -61,3 +61,13 @@ Scene Lab may select scenes, reset a test scene and simulate object/puzzle state
 - Preserve approved assets and current behaviour unless a specific defect requires a targeted correction.
 - Do not delete legacy hardcoded definitions until both environments consume the shared replacement and parity/regression checks pass.
 - A successful commit/build is not proof of deployment or visual approval.
+
+## Implementation checkpoint — 2026-12-19
+
+The first shared-schema slice is committed:
+
+- Canonical hotspot records now exist for both scenes (Bedroom 13, El Pirata 12), with stable IDs, bounds, LOOK responses, verbs and optional state/action/approach metadata.
+- Registry validation checks hotspot uniqueness, geometry, LOOK responses, supported verbs, approach points and state shape.
+- Tests are authored in `tests/scene-schema.test.mjs`; they have not yet been executed.
+- Legacy hotspot arrays remain in both `scene-lab.html` and `index.html`. This is intentional until consumer migration and regression tests are complete.
+
