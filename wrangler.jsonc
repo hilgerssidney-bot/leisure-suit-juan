@@ -27,5 +27,6 @@
         "secret_name": "LSJ_DROPBOX_TOKEN_ENCRYPTION_KEY"
       }
     ]
-  }
+  },
+  "preview_urls": true
 }
