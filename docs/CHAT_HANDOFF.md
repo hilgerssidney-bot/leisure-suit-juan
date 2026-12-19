@@ -428,3 +428,14 @@ At the start of every new project chat, read this section and the current rulebo
 - Re-inspection found a concrete renderer defect: the draw loop updated the walking state and GIF frame timing, but never drew the loaded walk GIF onto the scene canvas.
 - Updated `scene-lab.html` in commit `e862a612cf25863f8485f9cb471695ebb28578a6`: draw the animated GIF element while walking, retain the idle PNG when stationary, and use the prior renderer's shared height formula (`460 * characterScale(y) * 0.81`) for both states to avoid the larger scale introduced in the previous change.
 - This is a source-level correction only. Preview visual confirmation, GIF fetch/playback and the resulting scale remain to be tested after a hard refresh. Production remains untouched.
+
+
+## Production-first workflow decision — 19 Dec 2026
+
+- User approved ending Preview-based development and moving to a Production-first workflow.
+- `main` remains the canonical branch. Changes are developed against current `main`; no stale feature branch is blindly merged.
+- Integration work is staged in PR #7 from `production-first-integration`; this PR is not merged and no Production deployment has been triggered.
+- Worker routes for the central Upload Manager and Dropbox have been transplanted onto current `main`, retaining the legacy `/__admin` route and existing production KV namespace ID.
+- Dropbox app credentials, production Worker secrets and the exact stable Production Worker hostname remain to be verified/configured. Do not invent callback hostnames or secret values.
+- Production deployment and writes to production KV require a separate explicit confirmation immediately before execution.
+- Next: pass automated tests and Wrangler dry-run, port the Scene Lab walk-frame integration without overwriting current main changes, verify Cloudflare Production bindings/secrets, then request final deployment confirmation.
