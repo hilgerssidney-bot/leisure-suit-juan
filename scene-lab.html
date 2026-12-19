@@ -189,10 +189,20 @@ if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidt
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%6}}else walking=false;
 const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
-if(idleReady&&!walking){
- // Approved front idle: full-body transparent PNG (295×816). Keep the feet on the actor anchor.
- // Match the walk GIF's rendered height so the idle/walk transition does not jump in scale.
- const scale=characterScale(y)*0.90,dh=502*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
+// Keep both poses on the same legacy in-scene height and the same foot anchor.
+const scale=characterScale(y),dh=460*scale*0.81;
+if(walking&&actorReady){
+ const dw=dh*(actor.naturalWidth/actor.naturalHeight);
+ ctx.save();
+ if(facing==='left'){
+  ctx.translate(x,y);ctx.scale(-1,1);
+  ctx.drawImage(actor,-dw/2,-dh,dw,dh);
+ }else{
+  ctx.drawImage(actor,x-dw/2,y-dh,dw,dh);
+ }
+ ctx.restore();
+}else if(idleReady){
+ const dw=dh*(idle.naturalWidth/idle.naturalHeight);
  ctx.save();
  if(facing==='left'){
   ctx.translate(x,y);ctx.scale(-1,1);
