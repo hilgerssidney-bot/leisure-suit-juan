@@ -122,3 +122,8 @@ The repeated Preview Worker-secret mismatch is being bypassed without hardcoding
 - After the user registered the exact temporary Preview callback URI, OAuth returned to the Upload Manager successfully. The next `files/list_folder` call returned 401.
 - The Worker now explicitly requests only `files.metadata.read files.content.read` and safely surfaces Dropbox's sanitized `error_summary` / error tag and request ID for debugging. It never includes bearer tokens or secrets in the response.
 - Verify the Dropbox app uses Full Dropbox content access plus the two read scopes above. Retry only after the newest Preview has deployed; a 401 should not be retried repeatedly with an unchanged authorization.
+
+
+## Stable branch Preview callback
+
+Cloudflare Workers Git integration provides a stable branch Preview URL that always serves the latest deployment, alongside immutable deployment-specific URLs. The Dropbox callback is already derived from the request origin, so opening the manager on the stable branch Preview host keeps the OAuth redirect URI stable without a production relay. `preview_urls: true` is enabled in `wrangler.jsonc`. Confirm the exact generated branch hostname from Cloudflare before registering it. Do not use deployment-specific URLs as permanent Dropbox redirect URIs. Production remains unchanged.
