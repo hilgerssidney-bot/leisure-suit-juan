@@ -60,9 +60,11 @@ Last reconciled: 2026-12-19
 - [ ] Integrate Bóbi's clean walk/idle sprites and autonomous path-based roaming; test that Juan can navigate/interact without obstruction.
 
 
-## Nigel — Juan's Bedroom integration
+## Nigel — Juan's Bedroom integration <badge-placeholder>
 
 - [x] Add Nigel as an enabled, data-driven bedroom actor only. El Pirata remains unchanged by explicit user instruction.
 - [x] Add Nigel's idle/walk sprite paths, roaming parameters, speaker portrait selection, LOOK/TALK responses, hit testing and shared depth sorting. Commits: `40b2aab` (scene config), `0c461ce` (Scene Lab integration).
-- [ ] Verify asset ZIP is applied through Upload Manager and confirm the live bedroom renders Nigel and Bóbi together.
-- [ ] Browser QA: Nigel's roaming and slower idle rhythm, Juan/Bóbi/Nigel depth crossing, hotspot selection, LOOK/TALK portrait and dialogue. Fix any issues found before marking complete.
+- [x] Nigel assets uploaded/applied by user; Nigel and Bóbi are present together in Juan's Bedroom.
+- [x] User confirmed Scene 1 bedroom scene completed after Nigel was enlarged to 150% and click hit-testing was fixed in commit `ad928ba`.
+- [x] Production deployments for `ad928ba` succeeded.
+
