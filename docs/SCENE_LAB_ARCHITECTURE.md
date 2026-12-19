@@ -41,9 +41,10 @@ Scene Lab may select scenes, reset a test scene and simulate object/puzzle state
 - `js/scene/scene-registry.js` validates and registers scene definitions.
 - `js/scene/navigation.js` supplies shared polygon-based A* navigation.
 - Current scene data includes two scenes, background paths, geometry, actor configurations, entry points, limited object definitions, depth information and some bedroom state asset paths.
-- `scene-lab.html` still has a separate hardcoded hotspot array and interaction logic.
+- `scene-lab.html` now adapts both scenes' canonical `hotspots` records into the existing interaction renderer; geometry, region bounds, LOOK text, verbs and authored approach points come from `data/scenes/scenes.js`.
+- Scene Lab retains only small action adapters for existing door transitions, bedside-drawer behaviour and the barman dialogue entry point. Bóbi/Nigel actor-specific hit testing and interactions remain intact.
 - `index.html` has its own separate hardcoded hotspot array and independent scene interaction/rendering logic.
-- The shared registry/navigation foundation is real, but it does not yet make Scene Lab authoritative.
+- Scene Lab's static hotspot source is now canonical. Game Runtime still has a separate hardcoded hotspot array, so the full authority migration is not complete.
 
 ## Migration order
 
@@ -71,3 +72,14 @@ The first shared-schema slice is committed:
 - Tests are authored in `tests/scene-schema.test.mjs`; they have not yet been executed.
 - Legacy hotspot arrays remain in both `scene-lab.html` and `index.html`. This is intentional until consumer migration and regression tests are complete.
 
+
+
+## Scene Lab consumer migration — 19 Dec 2026
+
+- `scene-lab.html` no longer declares a duplicate static hotspot array. It builds its two scene hotspot lists from `LSJSceneData` via `createSceneLabHotspots`.
+- Canonical bounds and regions are adapted to the renderer's rectangle shape; canonical LOOK text, verbs and approach points are consumed by hit testing, hover labels, context menus and interaction routing.
+- Existing action outcomes are retained through small ID-based adapters; Bóbi/Nigel actor hit testing and dialogue remain separate character interactions.
+- Scene Lab no longer reads or writes `localStorage` or `sessionStorage`; its reset/test state is in-memory only. Legacy save/load controls are inert and hidden.
+- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. CI result is pending at this checkpoint.
+- Commits: `bbb3d39eb3800d12a2ba1bbd7bc2b06a2cef4273`, `d5cec0f996b9a4a91ce9403e0110f9b4bbb94100`, `72d902258b4068bf885ab550255296075ab9cbcb`, `c6fbf9ec613a0bf6615e50160907bd01aa474177`, `6dd8dc841181e60b9e804ab716e942b6e2be227f`, `f3d02cfe9ccd9ca807cec86237101cd6b9fb291a`.
+- Not yet verified: browser behaviour, live deployment, and regression parity. Game Runtime still requires migration.
