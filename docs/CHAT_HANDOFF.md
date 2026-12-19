@@ -1,7 +1,7 @@
 # Leisure Suit Juan — Chat Handoff
 
-Last updated: 2026-12-16 21:43 UTC
-Hosting/deployment: Vercel only.
+Last updated: 2026-12-19
+Current update workflow: code directly in GitHub; binaries/files through the central Upload Manager page.
 Branch: main
 Stable Scene Lab: Vercel production alias + `/scene-lab.html` (verify live before sharing).
 
@@ -282,3 +282,30 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Status: PR remains draft/open. Vercel PR preview reported READY, but Cloudflare Workers build for `f334b3b` reported FAILED / Not deployed. No working production ZIP endpoint is available. Do not merge, deploy or claim it works.
 - Blocking inconsistency: the production rulebook says Vercel is the exclusive hosting/deployment platform, but PR #2 implements the manager/API on a Cloudflare Worker and KV. Resolve and document this architecture decision before proceeding; do not silently change the approved hosting/storage arrangement.
 - Next action: reconcile the ZIP manager architecture with the Vercel-only production rule, then repair/build/test the selected implementation end-to-end before any production approval.
+
+
+## NEW CROSS-PROJECT UPDATE AGREEMENT — 19 Dec 2026 (supersedes previous upload/hosting workflow rules)
+
+This is the current agreed workflow for every project chat. It supersedes earlier conflicting instructions in this handoff and older upload/deployment protocol text. Do not revive the old Vercel-only or Cloudflare-specific workflow as an assumed rule.
+
+### Two update routes
+1. **Code and application logic:** make code changes directly in the GitHub project source. Do not route source-code changes through the file Upload Manager.
+2. **Binary files and other uploaded files:** use one central **Upload Manager page**. This includes ZIP packages, individual assets, and file types or transfer cases that previously caused upload/transfer problems. Do not use ad hoc/manual upload workarounds outside this page.
+
+### Upload Manager behaviour
+- Accept both a ZIP package and individual files through the same page.
+- Before applying, inspect and validate the upload and show the user a clear preview of files and intended changes.
+- Require explicit user confirmation before applying changes.
+- Apply only the files supplied; files not included in an upload remain unchanged.
+- Report per-file success/failure and verify the resulting files are actually available to the project.
+- Preserve canonical paths and approved binary assets. Validate file type, integrity, path safety and relevant asset properties before applying.
+- A ZIP is a convenient package format, not a separate workflow or a requirement for every upload.
+
+### Status and boundaries
+- This is the newly agreed workflow, not a claim that the Upload Manager page is already implemented or operational.
+- Existing draft PR #2 remains historical implementation work and must be reassessed against this new agreement before reuse. Do not assume its Cloudflare Worker/KV design or its Vercel preview represents the approved solution.
+- The previous Vercel-only hosting rule and previous separate ZIP-only upload process are superseded. Do not treat either as current policy.
+- The technical implementation, storage backend and deployment details for the central Upload Manager are not yet established by this agreement. Inspect current source and propose/implement the smallest compatible solution; do not invent an architecture or claim it is live.
+- This agreement applies across 00 Project HQ, 01 Development, 02 Scene Lab, 03 Character Lab, 04 NPC & Dialogue Bible and 05 Story & Gameplay.
+
+At the start of every new project chat, read this section and the current rulebook. If an older document conflicts with this section, this section wins until the user explicitly changes it.
