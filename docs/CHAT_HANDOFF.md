@@ -597,3 +597,18 @@ Implemented the first code slice of the Scene Lab authority migration on GitHub 
 
 Next: connect Scene Lab's hit-testing, hover labels, context-menu verb choices, approach points and LOOK responses to canonical scene data, while retaining the current actor-specific Bóbi/Nigel interactions. Then run tests and regression-check both scenes before migrating Game Runtime.
 
+
+
+## Scene Lab canonical hotspot consumer — 19 Dec 2026
+
+Implemented the first consumer migration on `main`:
+
+- Removed the duplicate hardcoded static hotspot arrays from `scene-lab.html`; Bedroom and El Pirata hotspot lists now come from `LSJSceneData` through a compatibility adapter.
+- Canonical bounds/regions drive hit-testing and hover labels. Canonical LOOK text, supported verbs and approach points feed the existing interaction pipeline and context menu.
+- Kept the existing action outcomes through small ID-based adapters for the bedside drawer, bedroom/bar door transitions and barman dialogue. Bóbi/Nigel actor-specific hit testing and LOOK/TALK remain preserved.
+- Removed all Scene Lab `localStorage`/`sessionStorage` access. Test/reset state is temporary in-memory state, separate from player saves. Hidden legacy save/load controls now report that player saves are unavailable.
+- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml` to check inline script syntax, canonical data consumption and save-storage isolation.
+- Commits: `bbb3d39eb3800d12a2ba1bbd7bc2b06a2cef4273` (consumer migration), `d5cec0f996b9a4a91ce9403e0110f9b4bbb94100` (save isolation), `72d902258b4068bf885ab550255296075ab9cbcb` (cleanup), `c6fbf9ec613a0bf6615e50160907bd01aa474177` (test), `6dd8dc841181e60b9e804ab716e942b6e2be227f` (workflow), `f3d02cfe9ccd9ca807cec86237101cd6b9fb291a` (test assertion correction).
+- GitHub read-back verified the source and test files. The new Actions workflow was triggered by the push and was still pending at last check. No browser QA or production deployment has been performed.
+
+Next: verify the CI run, correct any failures, then browser-test Scene Lab in Bedroom and El Pirata. After that migrate Game Runtime to the canonical hotspot data and run gameplay regression tests.
