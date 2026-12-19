@@ -80,3 +80,16 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Packaged only the intended binary asset at `assets/characters/bobi/bobi-speaker-portrait.png` in `Bobi-speaker-portrait-v1.zip`.
 - Dropbox upload completed at `/Leisure Suit Juan/Deliverables/Bobi-speaker-portrait-v1.zip` (26,957 bytes).
 - No GitHub source code or runtime assets were changed. User Upload Manager import is pending; Scene Lab speaker routing and Bóbi LOOK/TALK hotspot/dialogue implementation remain next.
+
+
+## 2026-12-19 — Scene Lab canonical hotspot consumer
+
+- Re-read the current GitHub project memory, handoff, rulebook, open tasks and Scene Lab architecture before editing.
+- Refactored `scene-lab.html` to build both scene hotspot lists from canonical `LSJSceneData` instead of maintaining a duplicate static array. Canonical geometry/regions, LOOK text, verbs and approach points now feed Scene Lab hit-testing, hover labels, context menus and interaction routing.
+- Preserved Bóbi/Nigel actor-specific interaction and existing bedside drawer, door transition and barman dialogue behaviour through small adapters.
+- Removed Scene Lab browser storage access so test/reset state cannot read or write player saves.
+- Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. Corrected the initial test assertions and fetched the final test file back from GitHub.
+- Source commits: `bbb3d39`, `d5cec0f`, `72d9022`. Test/workflow commits: `c6fbf9e`, `6dd8dc8`, `f3d02cf`. Documentation commits: `16fe978`, `05dc358`, `037914a`, `7615c5b`.
+- GitHub read-back checks confirmed the canonical consumer, no legacy static hotspot array, one scene registry/sceneIds declaration and no localStorage/sessionStorage references.
+- CI was triggered, but its final result has not yet been confirmed. No local execution, browser QA, production deployment or visual approval is claimed.
+- Next: verify CI, browser-test Bedroom and El Pirata, then migrate Game Runtime to the same canonical hotspot data.
