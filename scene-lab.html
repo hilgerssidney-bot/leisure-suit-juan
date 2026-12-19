@@ -148,7 +148,7 @@ document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
 labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
-function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':name==='BOBI'?'BÓBI':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:who==='BOBI'?portraitBobi.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':who==='BOBI'?'50% 100%':'50% 10%';portrait.style.objectFit='cover'}
+function setSpeaker(name){if(!portrait||!speakerName)return;const isBobi=name==='BOBI',isBarman=name==='BARMAN';const who=isBarman?'BARMAN':isBobi?'BÓBI':'JUAN';speakerName.textContent=who;portrait.src=isBarman?portraitBarman.src:isBobi?portraitBobi.src:portraitJuan.src;portrait.style.objectPosition=isBarman?'76% 45%':isBobi?'50% 100%':'50% 10%';portrait.style.objectFit='cover'}
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('BARMAN:')?'BARMAN':'JUAN'))}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
