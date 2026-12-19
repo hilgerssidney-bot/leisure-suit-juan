@@ -54,3 +54,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Updated `scene-lab.html` in commit `a24e8ad9e59d596d2c22e97a78c0f1efa3e792bb`: render the full idle PNG as a single transparent image, preserve left-facing flip, anchor feet at `(x,y)`, and use the 502px walk source-height basis for consistent idle/walk scale. Existing walk GIF path and scene/navigation code are unchanged.
 - Source-level verification: fetched the committed file and confirmed the new renderer and canonical asset references. No browser/Preview visual QA or Production deployment has yet been confirmed.
 - Next: user visually checks Preview after hard refresh; adjust scale/anchor only from observed evidence. Production remains unchanged pending approval.
+
+
+## 19 Dec 2026 — Production-first migration
+- User approved moving away from Preview-based development.
+- Rebuilt central Upload Manager and Dropbox Worker routes against current `main` on `production-first-integration` and opened PR #7.
+- No Production deployment or production secret/KV changes made.
+- Automated validation and Cloudflare Production configuration verification remain pending.

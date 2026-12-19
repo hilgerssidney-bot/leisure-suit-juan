@@ -1,0 +1,34 @@
+name: Validate Upload Manager
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "worker.js"
+      - "update-manager.html"
+      - "tests/upload-manager.test.mjs"
+      - ".github/workflows/validate-upload-manager.yml"
+  push:
+    branches: [main, production-first-integration]
+    paths:
+      - "worker.js"
+      - "update-manager.html"
+      - "tests/upload-manager.test.mjs"
+      - ".github/workflows/validate-upload-manager.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  upload-manager-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Upload Manager tests
+        run: node --test tests/upload-manager.test.mjs
+
+      - name: Validate Cloudflare Worker bundle
+        run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/lsj-wrangler-dry-run

@@ -429,3 +429,14 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - Keep design approval, asset-production completion, game readiness and in-game visual approval as separate statuses.
 - All female NPCs wear nylons in every outfit and appearance state.
 
+
+
+## Production-first development workflow — 19 Dec 2026
+
+- The user approved ending Preview-based development. The active development target is current `main` and Cloudflare Production is the intended runtime environment.
+- Do not use Preview branches or temporary deployment URLs as the normal development path. Do not infer or invent the stable Worker hostname.
+- Rebuild integrations against current `main`; do not blindly merge stale feature branches or overwrite current game code.
+- Asset binaries continue as validated asset-only ZIPs through Dropbox Deliverables and Upload Manager. Source code and gameplay changes are made directly in GitHub.
+- Verify code with automated tests and Wrangler dry-run before a live deployment. Distinguish committed code, configured secrets, deployed Worker and runtime-verified behaviour.
+- Production secrets and KV data must not be overwritten, reset or rotated without confirmation of the exact change. Never commit or paste secret values.
+- This section supersedes earlier Preview-first workflow requirements. Production-first does not mean skipping validation or claiming an unverified runtime is live.

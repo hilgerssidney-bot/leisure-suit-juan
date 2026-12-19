@@ -75,9 +75,10 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 const idle=new Image();idle.alt='Juan standing idle';idle.src='assets/juan-idle-front.png';
-const actor=document.createElement('img');actor.id='actor';actor.alt='';actor.draggable=false;actor.src='assets/juan-walk.gif?v=asset-manager';actor.style.cssText='display:none';actor.onerror=()=>{status.textContent='WALK ANIMATION FAILED TO LOAD'};
+// Render the six transparent PNG poses directly on the canvas.
+const walkFrames=Array.from({length:6},(_,i)=>{const img=new Image();img.alt='';img.src='assets/juan-walk-'+String(i+1).padStart(2,'0')+'.png?v=asset-manager';return img;});
 const foreground=document.createElement('canvas');foreground.id='foreground';foreground.width=960;foreground.height=540;foreground.style.cssText='position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;z-index:1;';
-const fctx=foreground.getContext('2d');c.insertAdjacentElement('afterend',actor);actor.insertAdjacentElement('afterend',foreground);const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
+const fctx=foreground.getContext('2d');c.insertAdjacentElement('afterend',foreground);const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');
 if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
@@ -186,17 +187,18 @@ function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
 if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,866,398,54,36);
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;frame=(frame+.22)%6}}else walking=false;
-const actorReady=actor.complete&&actor.naturalWidth>0;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;if(!lastWalkFrameAt)lastWalkFrameAt=now;if(now-lastWalkFrameAt>=180){const elapsedFrames=Math.floor((now-lastWalkFrameAt)/180);frame=(frame+elapsedFrames)%6;lastWalkFrameAt+=elapsedFrames*180}}}else walking=false;
+const walkFrame=walkFrames[Math.floor(frame)%walkFrames.length];
+const actorReady=walkFrame.complete&&walkFrame.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
 // Keep both poses on the same legacy in-scene height and the same foot anchor.
 const scale=characterScale(y),dh=460*scale*0.81;
 if(walking&&actorReady){
- const dw=dh*(actor.naturalWidth/actor.naturalHeight);
+ const dw=dh*(walkFrame.naturalWidth/walkFrame.naturalHeight);
  ctx.save();
  if(facing==='left'){
   ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(actor,-dw/2,-dh,dw,dh);
+  ctx.drawImage(walkFrame,-dw/2,-dh,dw,dh);
  }else{
   ctx.drawImage(actor,x-dw/2,y-dh,dw,dh);
  }
@@ -325,7 +327,7 @@ beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
 idle.onerror=()=>{say('Idle sprite could not load: '+idle.src.split('/').pop())};
-[...bg,keyImg,actor,idle].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
+[...bg,keyImg,idle,...walkFrames].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load. Check connection and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
