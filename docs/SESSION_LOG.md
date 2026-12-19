@@ -2,6 +2,14 @@
 
 Append-only chronology. New entries go at the top, below this instruction.
 
+## 2026-12-19 — Scene Lab character scale and walk rendering correction
+
+- User supplied Preview screenshots showing Juan's idle pose too large and no visible walk animation.
+- Re-read current `scene-lab.html` on GitHub `main`. Found that the animation image was loaded and movement/frame state advanced, but the draw loop did not call `drawImage(actor, ...)`; therefore the walk GIF could never appear on the canvas.
+- Also found the latest idle change had increased the rendered height relative to the prior renderer formula. Restored a shared character height formula, `460 * characterScale(y) * 0.81`, for idle and walk states.
+- Committed the fix to `scene-lab.html`: `e862a612cf25863f8485f9cb471695ebb28578a6`.
+- No live browser test has yet confirmed the corrected scale or animated GIF playback. Preview hard-refresh QA remains open; Production was not changed.
+
 ## 2026-12-19 — Juan idle/walk source package inspected
 
 - User supplied `Juan-no-sunglasses-assets.zip` as a conversation attachment, allowing direct inspection of the exact archive.
