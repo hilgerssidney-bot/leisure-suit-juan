@@ -13,14 +13,17 @@ function configurationStatus(env) {
   const missing = ["DROPBOX_APP_KEY", "DROPBOX_APP_SECRET", "DROPBOX_TOKEN_ENCRYPTION_KEY"]
     .filter(name => typeof env[name] !== "string" || !env[name].trim());
   let encryptionKeyValid = false;
+  let encryptionKeyDecodedBytes = null;
   if (!missing.includes("DROPBOX_TOKEN_ENCRYPTION_KEY")) {
-    try { encryptionKeyValid = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY).byteLength === 32; }
-    catch { encryptionKeyValid = false; }
+    try {
+      encryptionKeyDecodedBytes = base64ToBytes(env.DROPBOX_TOKEN_ENCRYPTION_KEY).byteLength;
+      encryptionKeyValid = encryptionKeyDecodedBytes === 32;
+    } catch { encryptionKeyValid = false; }
   }
-  return { configured: missing.length === 0 && encryptionKeyValid, missing, encryptionKeyValid };
+  return { configured: missing.length === 0 && encryptionKeyValid, missing, encryptionKeyValid, encryptionKeyDecodedBytes };
 }
 function base64ToBytes(value) {
-  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const normalized = value.trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
   const raw = atob(padded);
   return Uint8Array.from(raw, c => c.charCodeAt(0));
