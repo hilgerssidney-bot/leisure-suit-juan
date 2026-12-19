@@ -44,3 +44,12 @@ Last reconciled: 2026-12-19
 - [ ] Configure/verify Dropbox app key, app secret and 32-byte token encryption key in Cloudflare Production.
 - [ ] Register the exact Production OAuth callback URI.
 - [ ] Obtain final deployment confirmation, deploy to Production, and verify Upload Manager, Dropbox listing/download and asset delivery.
+
+## Bóbi Scene 1 — active
+
+- [x] Generate and validate standalone 225×145 transparent Bóbi speaker portrait PNG.
+- [x] Upload asset-only ZIP `Bobi-speaker-portrait-v1.zip` to Dropbox Deliverables.
+- [ ] User imports/applies `Bobi-speaker-portrait-v1.zip` through Upload Manager.
+- [ ] Add Bóbi's Scene 1 character/hotspot and route LOOK/TALK to Bóbi's lower-left speaker portrait.
+- [ ] Add authored offline LOOK/TALK responses and verify portrait remains visible during dialogue.
+- [ ] Integrate Bóbi's clean walk/idle sprites and autonomous path-based roaming; test that Juan can navigate/interact without obstruction.
