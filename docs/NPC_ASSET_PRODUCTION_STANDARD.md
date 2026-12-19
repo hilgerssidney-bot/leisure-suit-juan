@@ -8,16 +8,25 @@
 
 ## 1. Purpose and approval gate
 
-An NPC Style Sheet is a design proposal and approval artefact. It is not a game-ready asset package.
+An NPC Style Sheet is a design proposal and review artefact. It is not a game-ready asset package and does not by itself authorize full asset production.
 
-When the user explicitly approves an NPC's character design (for example, “Akkoord op deze NPC”), that approval automatically starts the complete production procedure in this document. Do not ask the user to enumerate the required animation frames, poses, portraits or file formats again.
+### Staged style-sheet workflow
 
-Approval of the design does **not** mean approval of the produced assets, implementation or in-game appearance. Keep these gates separate:
+1. **Input review:** use the user's supplied references as the basis. Inventory only the poses, views and states actually present in that input. Do not invent missing poses or silently fill gaps.
+2. **Medium-resolution style sheet:** create one review sheet containing all poses present in the supplied input. Keep the sheet suitable for visual feedback, not final game integration. The sheet is a layout for review; it is not a source from which production sprites may be cropped.
+3. **Feedback and revision:** the user reviews the sheet and gives feedback. Revise the sheet and return a new review version. Repeat until the user is satisfied. Each version should be identifiable so feedback can be tied to the correct sheet.
+4. **Explicit GO gate:** only the user's explicit “GO” (or an unmistakably equivalent instruction to start full production) starts the complete production procedure in this document. Approval or feedback on a style sheet alone does not trigger it.
+5. **Full production:** after GO, produce the complete applicable asset package, individual transparent source frames, animations, variants, manifest and QA as defined below.
 
-1. **Design approved** — the user approves the character identity and visual direction.
-2. **Asset production complete** — all required source images and animation frames have been created and checked.
-3. **Game-ready** — assets have been integrated or are integration-ready, with technical checks completed.
-4. **In-game approved** — the user has visually approved the character in the actual game.
+Do not create the full-resolution production package, additional unprovided poses, animation frames or implementation assets during the review-sheet stage. If the user asks for a new sheet, remain in the review stage.
+
+Keep these statuses separate:
+1. **Style-sheet review** — draft sheet created and awaiting feedback.
+2. **Design approved** — the user explicitly accepts the character design.
+3. **Full production authorized** — the user gives explicit GO.
+4. **Asset production complete** — all required source images and animation frames have been created and checked.
+5. **Game-ready** — assets have been integrated or are integration-ready, with technical checks completed.
+6. **In-game approved** — the user has visually approved the character in the actual game.
 
 Never promote a character to a later status without the relevant evidence and approval.
 
