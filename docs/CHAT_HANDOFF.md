@@ -440,3 +440,13 @@ This procedure applies to **all six project chats**: Project HQ, Development, Sc
 - Added a test asserting that the OAuth URL asks for only the two required read scopes. Commits: `a418fde35625fc4bc949ecd40f15845784390899` and `7dce70abcb2419e587b44a960c2e4c300cf3ff76`.
 - Current status: Cloudflare Preview for code/test commit `7dce70abcb2419e587b44a960c2e4c300cf3ff76` is confirmed Deployed at `https://f3f419ef-leisure-suit-juan.hilgerssidney.workers.dev`. Later commits `ef72dd9` and `d64bb20` updated only documentation. GitHub Actions lookup returned no workflow runs; Vercel status is successful.
 - Next: use the new sanitized error summary to distinguish invalid/revoked token from insufficient permissions. In Dropbox App Console verify Full Dropbox content access and selected scopes `files.metadata.read` + `files.content.read`. Do not change Production. Do not copy secrets into chat or logs.
+
+
+## Stable Preview OAuth callback — 19 Dec 2026
+
+- Reviewed current Cloudflare Workers Preview documentation. Each Git branch has a stable Preview URL that always serves the latest deployment, separate from immutable deployment URLs. This removes the need for a production callback relay or dynamic redirect forwarding.
+- OAuth code already builds the callback from the request origin plus the fixed `/__updates/api/dropbox/callback` path. When the Upload Manager is opened through the stable branch Preview alias, the OAuth callback and token exchange therefore use that same stable origin.
+- Enabled `preview_urls: true` in `wrangler.jsonc` so the branch Preview workers.dev URL is explicitly enabled. Commit: `17a9fd92dccca315e57b2a8a7dbe708d3ed17ef6`.
+- Expected branch alias format from Cloudflare docs: `https://fix-dropbox-preview-config-diagnostics-leisure-suit-juan.hilgerssidney.workers.dev`. This exact hostname still needs confirmation from the next Cloudflare PR Preview comment/dashboard before the user registers it.
+- No production code, routes, secrets, or KV bindings changed. No relay/proxy has been added. Do not register an immutable deployment URL as the permanent callback.
+- Next: verify the stable Preview URL appears after commit deployment; use `https://<stable-branch-preview-host>/__updates/api/dropbox/callback` as the one-time registered Dropbox redirect URI. Open the Upload Manager through that same stable Preview host. The callback then remains constant across subsequent commits to this branch.
