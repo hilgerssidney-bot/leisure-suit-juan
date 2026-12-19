@@ -541,3 +541,13 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Scene Lab now resolves Bóbi from the active scene definition for roaming, rendering and hit-testing rather than hard-coding the bedroom scene index (commit `4d3c8bd`). A scene without an enabled Bóbi character does not render or activate him. Existing bedroom placement remains enabled; El Pirata remains unchanged until explicitly requested.
 - This implements the reusable data-driven foundation, not automatic natural-language parsing inside the game. In project collaboration, the instruction “Bóbi loopt hier rond” means author an enabled Bóbi character config for the selected scene with appropriate spawn/roaming geometry. Do not add him to every scene by default.
 - Deployment and browser QA for commits `bc6cd6b` and `4d3c8bd` are pending. Verify both GitHub Actions workflows and then test current bedroom; test another scene only after user requests Bóbi there.
+
+
+## Nigel bedroom integration — 19 Dec 2026
+
+- User approved Nigel in Juan's Bedroom together with Bóbi. User explicitly deferred El Pirata until tomorrow; do not add Nigel to El Pirata or change that scene.
+- Nigel is defined in `data/scenes/scenes.js` as an enabled bedroom-only character with spawn (690,500), slower roaming and scale height 64. Commit `40b2aab`.
+- `scene-lab.html` now loads Nigel idle/walk sprites and dedicated speaker portrait, updates his independent roaming actor, hit test, hotspot, LOOK/TALK dialogue and includes him in shared foot-Y depth sorting. Commit `0c461ce`.
+- Asset package created as `Nigel-bedroom-assets-v1.zip` with canonical `assets/characters/nigel/` paths: idle frame, six walk frames, four talk frames and 225x145 speaker portrait. Assets were extracted from the approved Nigel & Bóbi stylesheet and portrait artwork. User still needs to import/apply the ZIP through Upload Manager before live actor/portrait can be verified.
+- Nigel's personality: lazy, slightly effeminate in the original NPC notes, easily irritated, Bóbi's best friend. His ambient roaming is slower with longer pauses. LOOK/TALK use his own portrait.
+- Deployment and browser QA are pending. El Pirata remains unchanged.
