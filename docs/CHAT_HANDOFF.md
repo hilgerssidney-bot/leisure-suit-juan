@@ -467,3 +467,15 @@ At the start of every new project chat, read this section and the current rulebo
 - User must import/apply the ZIP through Upload Manager before runtime code can load the portrait from the asset store.
 - Current `scene-lab.html` speaker switch only supports JUAN and BARMAN. Bóbi has no Scene 1 hotspot, NPC sprite, LOOK/TALK implementation or portrait wiring yet. These remain code/integration tasks; do not claim the portrait is live.
 - Next: after the user applies the portrait ZIP, update Scene Lab to register Bóbi as a Scene 1 character, switch the speaker panel to Bóbi for LOOK/TALK, author offline responses, and test the portrait path and dialogue behaviour. Roaming and walk/idle sprite integration remain separate pending work.
+
+
+## Bóbi Scene 1 roaming and speaker integration — 19 Dec 2026
+
+- User confirmed that Bóbi should autonomously roam around Scene 1 bedroom via the authored walkable paths, choosing varied random reachable destinations and pausing between walks.
+- User also confirmed Bóbi needs a dedicated lower-left speaker portrait whenever LOOK AT or TALK TO Bóbi is used. Hide/replace the portrait only when another speaker/action takes over; ambient roaming does not open the dialogue panel.
+- Source change in `scene-lab.html` adds an independent Bóbi actor state, destination sampling from the bedroom walkable polygon, path calculation through the existing `LSJNavigation.SceneNavigator`, movement/idle timing, dynamic click/context-menu hit target and LOOK/TALK speaker selection.
+- Bóbi runtime asset paths expected by the code: `assets/characters/bobi/bobi-speaker-portrait.png`, `bobi-idle.png`, and `bobi-walk-01.png` through `bobi-walk-06.png`. The user is importing the speaker portrait package through Upload Manager. The body idle/walk frame assets are not yet present/verified, so the roaming actor will remain hidden/inactive until those files are available.
+- The speaker portrait is loaded from the canonical path and will appear only after the Upload Manager applies it. No binary asset has been applied by the assistant.
+- Code commits: `641180c3a62705f79c7321f9a261c4ad070896eb` (initial roaming and portrait wiring), `afab4b49397b6968866b46c7bd2680c75ce3c106` (asset-load guards, facing and interaction resume), `6bec745ac48bb0e1b26084c2a47ce923bcda1eeb` (restrict Bóbi context menu to LOOK/TALK).
+- GitHub Actions for commit `641180c3` started with Worker and app deployment runs pending (run IDs `50538783732` and `50538783808`). Later commits need their own workflow/deployment status check. No browser QA or visual approval has been completed.
+- Next: verify current commit's Actions and deployment, wait for the user to apply the portrait, then validate the live speaker panel. Produce and import the separate transparent Bóbi idle and six walk PNG assets before enabling visible roaming. Test route validity, obstacle avoidance, idle/walk transitions and Juan interaction coexistence in browser.
