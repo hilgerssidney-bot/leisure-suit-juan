@@ -53,8 +53,8 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 
 ## Confirmed responsibility split — 2026-12-19
 
-- The assistant prepares binary asset packages and places them in the project's Dropbox deliverables folder.
-- The user imports/applies binary assets through the central Upload Manager.
+- The assistant creates a dedicated asset directory/package, validates filenames, canonical paths, formats, dimensions, transparency/alpha where relevant and completeness, then creates an asset-only ZIP preserving relative paths (normally `assets/...`) and places it in `/Leisure Suit Juan/Deliverables` in Dropbox.
+- The assistant reports the exact ZIP name and purpose; the user imports it through the central Upload Manager, reviews the file/path preview and explicitly confirms applying it. Individual-file delivery is allowed when more appropriate; ZIP is the standard package route, not an absolute requirement.
 - The assistant changes source code and gameplay logic directly in GitHub.
 - Upload Manager is not a code deployment or source-editing path. This division applies across all project chats.
 
