@@ -190,28 +190,15 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 const actorReady=actor.complete&&actor.naturalWidth>0;
 const idleReady=idle.complete&&idle.naturalWidth>0;
 if(idleReady&&!walking){
- const scale=characterScale(y)*0.81,dh=460*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
- const split=260,upperHeight=dh*(300/540),lowerHeight=dh-upperHeight;
- ctx.save();
- ctx.filter='brightness(0.94) sepia(0.62) saturate(1.65) hue-rotate(-22deg)';
- if(facing==='left'){
-  ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(idle,0,0,idle.naturalWidth,split,-dw/2,-dh,dw,upperHeight);
-  ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,-dw/2,-dh+upperHeight,dw,lowerHeight);
- }else{
-  ctx.drawImage(idle,0,0,idle.naturalWidth,split,x-dw/2,y-dh,dw,upperHeight);
-  ctx.drawImage(idle,0,split,idle.naturalWidth,idle.naturalHeight-split,x-dw/2,y-dh+upperHeight,dw,lowerHeight);
- }
- ctx.restore();
-}
-if(walking&&actorReady){
- const scale=characterScale(y)*0.90,dh=actor.naturalHeight*scale,dw=actor.naturalWidth*scale;
+ // Approved front idle: full-body transparent PNG (295×816). Keep the feet on the actor anchor.
+ // Match the walk GIF's rendered height so the idle/walk transition does not jump in scale.
+ const scale=characterScale(y)*0.90,dh=502*scale,dw=dh*(idle.naturalWidth/idle.naturalHeight);
  ctx.save();
  if(facing==='left'){
   ctx.translate(x,y);ctx.scale(-1,1);
-  ctx.drawImage(actor,-dw/2,-dh,dw,dh);
+  ctx.drawImage(idle,-dw/2,-dh,dw,dh);
  }else{
-  ctx.drawImage(actor,x-dw/2,y-dh,dw,dh);
+  ctx.drawImage(idle,x-dw/2,y-dh,dw,dh);
  }
  ctx.restore();
 }
