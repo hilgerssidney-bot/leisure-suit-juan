@@ -1,3 +1,11 @@
+## 2026-12-19 — Project-wide asset directory and Dropbox ZIP handoff standard
+
+- User asked to make the complete asset delivery procedure known across all project chats.
+- Recorded the standard sequence: create a dedicated asset directory/package; validate names, paths, formats, dimensions, transparency/alpha where relevant and completeness; create an asset-only ZIP preserving project-relative paths; place it in Dropbox `/Leisure Suit Juan/Deliverables`; report the exact package and purpose; user imports through Upload Manager and explicitly confirms.
+- Reaffirmed that source code stays in GitHub and never enters the Upload Manager ZIP.
+- Individual-file handoff remains allowed when more appropriate; ZIP is the standard package route, not an absolute requirement.
+- This entry documents the workflow only. No new asset directory, ZIP or Dropbox transfer was performed in this session.
+
 # Leisure Suit Juan — Session Log
 
 Append-only chronology. New entries go at the top, below this instruction.
