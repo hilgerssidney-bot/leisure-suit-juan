@@ -30,3 +30,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Recorded this workflow in the handoff, Upload Manager documentation, project memory and active task list.
 - No asset package was created or transferred in this documentation-only pass; no code or binary assets were changed.
 
+
+## 2026-12-19 — Juan Preview asset application and idle renderer update
+
+- User clarified the Upload Manager operation was performed in Preview. Screenshot confirms “Verwerking voltooid: 8 bestanden” for all eight `assets/juan-*` paths. Treat this as user-confirmed Preview import, not Production.
+- Rechecked GitHub `main` source. Existing idle renderer split the new 295×816 full-body idle PNG using old 540px-era crop assumptions and applied a legacy tint filter.
+- Updated `scene-lab.html` in commit `a24e8ad9e59d596d2c22e97a78c0f1efa3e792bb`: render the full idle PNG as a single transparent image, preserve left-facing flip, anchor feet at `(x,y)`, and use the 502px walk source-height basis for consistent idle/walk scale. Existing walk GIF path and scene/navigation code are unchanged.
+- Source-level verification: fetched the committed file and confirmed the new renderer and canonical asset references. No browser/Preview visual QA or Production deployment has yet been confirmed.
+- Next: user visually checks Preview after hard refresh; adjust scale/anchor only from observed evidence. Production remains unchanged pending approval.
