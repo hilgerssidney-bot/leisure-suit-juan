@@ -78,6 +78,18 @@ This document describes the implementation on the `feature/central-upload-manage
 
 The Upload Manager is exclusively the binary-asset/file transfer path in the agreed project workflow.
 
+### Standard preparation and handoff before Upload Manager
+
+1. The assistant creates a dedicated directory/package containing only the intended asset deliverables.
+2. Validate filenames, canonical destination paths, supported formats, dimensions, transparency/alpha where relevant, completeness and consistency with the consuming game code.
+3. Create an asset-only ZIP, preserving project-relative paths (normally `assets/...`). Do not include HTML, JavaScript, Worker code, configuration or other source code.
+4. Place the ZIP in Dropbox at `/Leisure Suit Juan/Deliverables`.
+5. Tell the user the exact ZIP filename and what it contains/is intended to update.
+6. The user opens the relevant Upload Manager environment, imports the ZIP, reviews the listed files and destination paths, and explicitly confirms applying the update.
+7. Verify/report the per-file result separately. Dropbox placement is not the same as Upload Manager import; import is not the same as browser/runtime verification; Preview is not Production.
+
+Individual files may be handed off instead of a ZIP when that is the better fit, but the same validation, Dropbox destination, explicit user confirmation and truthful status reporting apply.
+
 1. The assistant prepares the asset-only ZIP and places it in the project's Dropbox deliverables folder.
 2. The user selects/imports that ZIP through the central Upload Manager and reviews/confirms the displayed changes.
 3. The assistant makes all HTML, JavaScript, gameplay and other source-code changes directly in GitHub.
