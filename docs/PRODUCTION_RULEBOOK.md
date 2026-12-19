@@ -415,6 +415,8 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - Preserve canonical project paths and approved binary assets. Validate path safety, duplicate paths, file type, file integrity and asset-specific properties before applying.
 - The Upload Manager must report the result per file and verify that successfully applied files are actually available to the project.
 - ZIP is an optional package format within the Upload Manager, not a separate update workflow and not mandatory when uploading individual files.
-- This agreement defines the user workflow, not its technical architecture. Storage backend, hosting and deployment implementation remain open until inspected and deliberately selected. Do not assume Vercel-only, Cloudflare Worker/KV or any other architecture from earlier drafts.
-- The existence of a draft implementation or preview does not mean the Upload Manager is operational. Record implementation, test and deployment status separately and accurately.
+- The implementation uses the repository's existing Cloudflare Worker runtime and existing KV binding `ASSET_STORE`: the manager is served at `/__updates`, its authenticated same-origin API is `/__updates/api/*`, and uploaded assets override matching `/assets/*` paths before static fallback.
+- The manager accepts ZIP packages and individual binary files, previews paths, requires explicit confirmation, and leaves omitted files unchanged. It is not a source-code upload path.
+- Implementation is on branch `feature/central-upload-manager`; automated tests, Worker build, preview deployment and browser verification are still required. Do not describe it as operational until all are verified.
+- The old draft PR #2 is superseded and must not be merged as-is. See `docs/UPLOAD_MANAGER.md` for technical details and limitations.
 - This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
