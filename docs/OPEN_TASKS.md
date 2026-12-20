@@ -106,7 +106,7 @@ Last reconciled: 2026-12-19
 
 - [x] Record user-approved direction: the world is Villena and El Morrón; every outdoor location has an electric rental scooter/patinete; Juan chooses a destination through its navigation UI; Juan mounts the scooter, rides out of the current scene, then rides into the destination scene and dismounts.
 - [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
-- [ ] Inventory the actual canonical scene/location list and classify each as indoor/outdoor with the user. Do not invent missing locations.
+- [x] Inventory current canonical scenes and record El Pirata as outdoor, with its rental scooter placed at the terrace (user-confirmed 20 Dec 2026). Bedroom environment classification remains open; do not infer missing locations.
 - [ ] Agree the first approved location list and route graph for Villena and El Morrón.
 - [ ] Extend Scene Lab canonical schema/editor for scooter objects and explicit exit destinations (Leads to location/scene + target entry point), conditions, directionality and arrival anchors. No implicit/default destinations; verify legacy Bedroom → El Pirata wiring is not treated as canon.
 - [ ] Implement and validate World Registry, scooter navigation UI, Travel Manager and Juan/scooter mount → ride-out → ride-in → brake → dismount animation flow.
