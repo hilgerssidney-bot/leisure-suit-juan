@@ -87,3 +87,12 @@ test('all five transit stages advance only after crossing their configured exit 
  assert.match(html,/const nextStage=stages\[nextPhase-1\]/);
  assert.match(html,/Transit '\+phase\+'\/5 complete/);
 });
+
+test('destination arrival always enters from left and clamps at scooter parking anchor',async()=>{
+ const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
+ assert.match(html,/function startArrivalFromLeft\(\)\{startPhase\(stages\.length\+1,-180\)/);
+ assert.match(html,/Destination approach: entering from LEFT/);
+ assert.match(html,/x=Math\.min\(target,x\+step\)/);
+ assert.match(html,/Arrival complete: Juan entered from the LEFT, stopped at the parked patinette anchor/);
+ assert.match(html,/const backgrounds=Array\.from\(\{length:stages\.length\+2\}/);
+});
