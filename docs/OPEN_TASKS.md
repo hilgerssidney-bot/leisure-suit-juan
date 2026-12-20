@@ -212,3 +212,14 @@ Last reconciled: 2026-12-19
 
 - [x] GitHub Actions Scene Lab validation run 50595206634 passed for commit a89282f.
 - [x] GitHub Pages deployment run 50595206613 completed successfully.
+
+## Living Room bookcase cupboard animation — 20 Dec 2026
+
+- [x] Create transparent 960×540 closed-cupboard overlay.
+- [x] Add canonical open/closed state and OPEN/CLOSE hotspot verbs.
+- [x] Add 220 ms eased overlay crossfade; LOOK reports current state; reset starts open.
+- [x] Package asset-only ZIP and upload/verify `SC02_Bookcase_Cabinet_Animation_v01.zip` in Dropbox Deliverables.
+- [x] Add schema and Scene Lab source regression assertions.
+- [ ] Confirm latest Scene Lab CI and Pages deployment.
+- [ ] User imports/applies the ZIP via Production Upload Manager.
+- [ ] Browser QA: verify closed overlay loads, lockbox is hidden when closed, cupboard reopens, and transitions look clean on desktop/mobile.
