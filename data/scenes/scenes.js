@@ -164,6 +164,31 @@
       exits:[],
       states:{},
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+    },
+    ,
+    {
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},
+      background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
+      walkable:[poly("outside-garden-street",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
+      obstacles:[
+        poly("garden-boundary-wall-and-gate",[{x:0,y:0},{x:960,y:0},{x:960,y:345},{x:0,y:345}]),
+        poly("right-shade-tree",[{x:900,y:0},{x:960,y:0},{x:960,y:440},{x:920,y:440}])
+      ],
+      characters:[],
+      entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"}],
+      objects:[
+        {id:"juans-garden-gate",name:"Juan's garden gate",anchor:{x:400,y:310},interactionPoints:[{x:475,y:410},{x:520,y:410}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
+        {id:"sergio",name:"Sergio",anchor:{x:675,y:430},interactionPoints:[{x:610,y:470},{x:625,y:490}],layer:"characters",verbs:["LOOK","TALK","GIVE"]},
+        {id:"rental-patinete",name:"Parked patinete",anchor:{x:790,y:465},interactionPoints:[{x:730,y:500},{x:845,y:500}],layer:"characters",verbs:["LOOK","USE"]}
+      ],
+      hotspots:[
+        rect("juans-garden-gate","Juan's garden gate",280,130,245,245,"The same garden gate Juan just came through. The view is now from the street side.",["LOOK","USE","OPEN","CLOSE"],{approach:[{x:475,y:410},{x:520,y:410}]}),
+        rect("sergio","Sergio",600,270,155,220,"Sergio, Juan's neighbour, stands outside having a smoke. He seems in no particular hurry.",["LOOK","TALK","GIVE"],{approach:[{x:610,y:470},{x:625,y:490}]}),
+        rect("rental-patinete","Parked patinete",755,375,155,145,"A parked electric patinete. It is not yet connected to the travel system.",["LOOK","USE"],{approach:[{x:730,y:500},{x:845,y:500}]})
+      ],
+      exits:[],
+      states:{},
+      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
