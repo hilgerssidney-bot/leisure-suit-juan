@@ -56,7 +56,7 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.ok(room.hotspots.some(h=>h.id==='lockbox'&&h.verbs.includes('OPEN')));
   assert.ok(!room.hotspots.some(h=>h.id==='coffee-table'||h.id==='armchair'||h.id==='sideboard'));
   assert.ok(!room.obstacles.some(o=>o.id==='coffee-table'||o.id==='armchair'||o.id==='sideboard'));
-  assert.equal(room.states.bookcaseCabinet.initial,'open');
+  assert.equal(room.states.bookcaseCabinet.initial,'closed','Living Room cupboard must start closed');
   assert.ok(room.states.bookcaseCabinet.closedAsset.endsWith('SC02_Bookcase_Cabinet_Closed_Overlay.png'));
   const cupboard=room.hotspots.find(h=>h.id==='bookcase-cabinet');
   assert.ok(cupboard.verbs.includes('OPEN')&&cupboard.verbs.includes('CLOSE'));
