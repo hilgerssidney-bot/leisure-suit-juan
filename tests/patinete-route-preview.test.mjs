@@ -2,10 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('route preview contains departure, five transit scenes and destination arrival',async()=>{
+test('route preview selects two random transit scenes from the five-scene catalog',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- for(const phase of ['Departure · current scene','Old Town','Plaza','Avenida','Campo','La Solana','Destination · arrival']) assert.ok(html.includes(phase),`missing route phase: ${phase}`);
- assert.match(html,/LSJPatineteTravel\\.TRANSIT_STAGES/);
+ assert.match(html,/Departure · current scene/);
+ assert.match(html,/2 random transit scenes \(from 5\)/);
+ assert.match(html,/selectTransitStages\(\)/);
+ assert.match(html,/random 2\/5/);
+ assert.match(html,/Destination · arrival from LEFT/);
  assert.match(html,/START COMPLETE ROUTE/);
  for(const id of ['street','plaza','avenida','campo','solana','arrival']) assert.match(html,new RegExp('id="'+id+'"'));
 });
@@ -27,8 +30,7 @@ test('existing animation preview links to the expanded route test',async()=>{
 
 test('individual transit screen tests stop at their own exit edge',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- assert.match(html,/stopAfter===1/);
- assert.match(html,/stopAfter===2/);
+ assert.match(html,/if\(stopAfter===phase\)/);
  assert.match(html,/Transit screen 1 complete/);
  assert.match(html,/Transit screen 2 complete/);
 });
@@ -41,7 +43,7 @@ test('route phase transition does not assign an undeclared phaseStarted variable
 
 test('route preview anchors visible scooter wheels to the per-phase road baseline',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- assert.match(html,/TARGET_WHEEL_Y=\\[source\\.scooter\\.position\\.y,\\.\\.\\.stages\\.map\\(\\(\\)=>510\\),source\\.scooter\\.position\\.y\\]/);
+ assert.match(html,/TARGET_WHEEL_Y=\\[source\\.scooter\\.position\\.y,510,510,source\\.scooter\\.position\\.y\\]/);
  assert.match(html,/footY=TARGET_WHEEL_Y\[phase\]\+\(724-596\)\*\(height\/724\)/);
  assert.match(html,/visible wheel baseline/);
 });
