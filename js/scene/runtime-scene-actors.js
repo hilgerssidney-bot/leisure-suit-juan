@@ -51,6 +51,21 @@
     ctx.save();if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
+  drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   const items=this.load(sceneId).map(actor=>({kind:'npc',footY:actor.y,actor}));
+   if(player&&typeof drawPlayer==='function')items.push({kind:'player',footY:player.footY});
+   if(scene.scooter&&scene.scooter.present&&scene.scooter.asset&&typeof drawProp==='function')items.push({kind:'prop',footY:scene.scooter.position.y});
+   items.sort((a,b)=>a.footY-b.footY);
+   items.forEach(item=>{
+    if(item.kind==='player'){drawPlayer();return;}
+    if(item.kind==='prop'){drawProp();return;}
+    const actor=item.actor,talking=now<actor.talkUntil&&actor.talk.length,images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?actor.walk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[],idleFrames=actor.idleFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),image=images.length?images[actor.frame%images.length]:idleFrames.length?idleFrames[actor.frame%idleFrames.length]:actor.idle;
+    if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
+    const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),width=height*image.naturalWidth/image.naturalHeight;
+    ctx.save();if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
+   });
+  }
   hitTest(sceneId,mx,my,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return null;
    const actors=this.load(sceneId).slice().reverse();
