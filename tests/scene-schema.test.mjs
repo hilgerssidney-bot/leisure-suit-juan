@@ -81,7 +81,9 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
   }
   assert.ok(garden.hotspots.some(h=>h.id==='maricarmen-gardening'&&h.verbs.includes('TALK')));
   assert.ok(garden.hotspots.some(h=>h.id==='terracotta-pot'&&h.verbs.includes('PICK UP')&&h.verbs.includes('USE')));
-  assert.equal(garden.exits.length,0);
+  assert.equal(garden.exits.length,2,'Cloudflare garden draft contains its house and road-gate exits');
+  assert.ok(garden.exits.some(exit=>exit.destinationSceneId==='living-room'));
+  assert.ok(garden.exits.some(exit=>exit.destinationSceneId==='outside-juans-garden'));
   assert.ok(garden.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
