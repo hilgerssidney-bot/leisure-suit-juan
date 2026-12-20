@@ -64,3 +64,5 @@ Each scene definition owns:
 - The SC02 maps are authored reference assets; the current runtime still uses polygons and hotspot rectangles rather than sampling walkable/depth/hotspot maps.
 - Source commits: scene data 4bdcde9; regression test a89282f. Automated validation and browser route QA remain pending until the GitHub Actions run and Production Scene Lab check complete.
 - Asset package filename clarification: the generated ZIP was SC02_LivingRoom_assets_v04.zip (7 PNGs). The earlier user-facing v05 label was a mistake. User has confirmed import; the assistant has not independently inspected Cloudflare KV contents.
+
+- Validation follow-up: GitHub Actions Scene Lab validation run 50595206634 completed successfully for test commit a89282f. GitHub Pages deployment run 50595206613 also completed successfully. This confirms schema/navigation regression tests and the Pages deployment workflow, not browser visual QA or Cloudflare asset-store contents.
