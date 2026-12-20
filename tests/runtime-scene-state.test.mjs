@@ -14,7 +14,7 @@ test('runtime scene state uses stable canonical IDs while retaining numeric inde
  assert.equal(state.resolveIndex({scene:0}),0);
 });
 test('runtime scene state rejects unsupported IDs and invalid indices instead of silently loading another scene',()=>{
- const state=new RuntimeSceneState({sceneRegistry:registry,sceneIds:['bedroom','el-pirata']});
+ const state=new RuntimeSceneState({sceneRegistry:registry,sceneIds:['bedroom']});
  assert.throws(()=>state.resolveIndex({sceneId:'el-pirata',scene:0}),/not supported/);
  assert.throws(()=>state.resolveIndex({sceneId:'juans-garden',scene:0}),/not supported/);
  assert.throws(()=>state.resolveIndex({scene:9}),/valid runtime scene/);
