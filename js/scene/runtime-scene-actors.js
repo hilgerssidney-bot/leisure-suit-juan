@@ -11,8 +11,8 @@
    if(this.scenes.has(sceneId))return this.scenes.get(sceneId);
    const scene=this.registry.get(sceneId);if(!scene)return [];
    const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite).map(def=>({
-    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,
-    idle:this.image(def.sprite.idle),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path))
+    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,
+    idle:this.image(def.sprite.idle),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path)),talk:(def.sprite.talkFrames||[]).map(path=>this.image(path))
    }));
    this.scenes.set(sceneId,actors);return actors;
   }
@@ -38,11 +38,12 @@
     if(actor.walking&&now-actor.lastFrameAt>=135){actor.frame++;actor.lastFrameAt=now;}
    }
   }
-  draw(ctx,sceneId,scaleAt=()=>1){
+  talk(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.talkUntil=now+1200;actor.frame=0;actor.lastFrameAt=now;return true;}
+  draw(ctx,sceneId,scaleAt=()=>1,now=0){
    const scene=this.registry.get(sceneId);if(!scene)return;
    const actors=this.load(sceneId).slice().sort((a,b)=>a.y-b.y);
    actors.forEach(actor=>{
-    const images=actor.walking?actor.walk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
+    const talking=now<actor.talkUntil&&actor.talk.length,images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?actor.walk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
     const image=images.length?images[actor.frame%images.length]:actor.idle;
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
