@@ -83,3 +83,10 @@ The first shared-schema slice is committed:
 - Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. GitHub Actions validation succeeded in run #2 (`50546757861`), including the scene schema and Scene Lab consumer tests.
 - Commits: `bbb3d39eb3800d12a2ba1bbd7bc2b06a2cef4273`, `d5cec0f996b9a4a91ce9403e0110f9b4bbb94100`, `72d902258b4068bf885ab550255296075ab9cbcb`, `c6fbf9ec613a0bf6615e50160907bd01aa474177`, `6dd8dc841181e60b9e804ab716e942b6e2be227f`, `f3d02cfe9ccd9ca807cec86237101cd6b9fb291a`.
 - Not yet verified: browser behaviour, live deployment, and regression parity. Game Runtime still requires migration.
+
+## Exit authoring draft persistence and export — 20 Dec 2026
+
+- Scene Lab stores exit-authoring drafts separately per scene in a dedicated browser-local key. This is not player Game State and does not mutate canonical scene definitions.
+- Drafts restore when the same browser profile reopens Scene Lab. They do not sync across devices or browser profiles.
+- The editor offers **COPY PROJECT PATCH** for one-click clipboard export and **DOWNLOAD BACKUP** as a fallback. The patch contains only the selected scene ID and its exit array.
+- A copied/downloaded patch is not itself a GitHub publish. Canonical scene data changes only after review and a separate GitHub commit. Direct in-page GitHub publishing would require a separately authenticated integration and must not expose credentials in client code.
