@@ -612,3 +612,22 @@ Implemented the first consumer migration on `main`:
 - GitHub read-back verified the source and test files. The new Actions workflow succeeded (run #2, `50546757861`); its `scene-lab-tests` job and validation step both completed successfully. No browser QA or production deployment has been performed.
 
 Next: verify the CI run, correct any failures, then browser-test Scene Lab in Bedroom and El Pirata. After that migrate Game Runtime to the canonical hotspot data and run gameplay regression tests.
+
+## World Map & Patinete Travel System — design checkpoint, 20 Dec 2026
+
+User approved the following direction:
+- The game world is Villena and El Morrón.
+- Every outdoor location has an electric rental scooter/patinete.
+- Juan walks to the scooter, opens its navigation interface, selects an available destination, and the current scene rolls out before the destination scene rolls in.
+- The map is a diegetic, illustrated destination selector. Destinations are gated by discovery/story state. This is a connected scene graph, not an open-world driving simulator or teleport menu.
+
+Architecture contract:
+- Scene Lab remains authoritative for local scooter object/hotspot/approach point, scene exits and arrival anchors.
+- World Registry owns cross-scene location identity, map placement, route edges and optional travel metadata only.
+- Travel Manager executes selection, transition and arrival. Player Game State owns current location and discovery/unlock progress. Scene Lab travel tests remain isolated from player saves.
+- Do not invent destination names, roads, route graph, distances or travel times. Only Villena and El Morrón are confirmed world scope at this point.
+- Detailed approved design is in `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
+
+No feature implementation, assets, tests, browser QA or deployment occurred in this design checkpoint.
+
+Next: inventory the actual canonical scene IDs and classify each as indoor/outdoor, then agree the initial location list and connections. Continue to honour the existing Scene Lab authority migration and its regression requirements.
