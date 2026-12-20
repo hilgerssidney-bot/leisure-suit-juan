@@ -17,8 +17,8 @@
         poly("chair",[{x:805,y:335},{x:960,y:335},{x:960,y:540},{x:805,y:540}])
       ],
       characters:[
-        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:610,y:485,facing:"left"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
-        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:690,y:500,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64}}
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:610,y:485,facing:"left"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),frameMs:135,portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
+        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:690,y:500,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),frameMs:175,portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64,multiplier:1.5}}
       ],
       entryPoints:[{id:"start",x:500,y:500,facing:"up"}],
       objects:[
@@ -153,7 +153,7 @@
         poly("right-shade-tree",[{x:900,y:0},{x:960,y:0},{x:960,y:440},{x:920,y:440}])
       ],
       characters:[
-        {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio-walk-0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+".png")},scale:{height:190}}
+        {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01.png",idleFrames:Array.from({length:3},(_,i)=>"assets/characters/sergio/sergio-idle-0"+(i+1)+".png"),idleFrameMinMs:900,idleFrameMaxMs:2600,frameMs:170,walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio-walk-0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+".png")},scale:{height:190}}
       ],
       entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"},{id:"patinete-arrival",x:800,y:500,facing:"right"}],
       objects:[
