@@ -103,7 +103,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 **Core identity**
 - Name: Sergio.
 - Age: 48.
-- Role: Juan's neighbour; flamenco venue operator (café / bar / tablao); important NPC and contact.
+- Role: Juan's neighbour; founder/operator of a new citywide electric patinete rental business; important NPC and contact.
 - Status: Existing character design approved. Use the existing Library stylesheet as the sole visual source.
 
 **Character**
@@ -112,10 +112,14 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Appearance: Short, slightly wavy black hair; thick eyebrows; broad nose; thick moustache and goatee; expressive face.
 - Signature accessory: Frequently smokes a cigar.
 - Clothing: Preserve the five outfit states shown in the approved sheet: standard red shirt and dark trousers; relaxed post-drink state; flamenco performance outfit; indoor shirt state; casual sleeveless state. Do not invent additional outfit states.
-- Lifestyle: Flamenco, music, food, drink, cigars and sociability.
+- Lifestyle: Flamenco, music, food, drink, cigars and sociability. His new business places rental patinetes at locations throughout the city.
 
 **Gameplay**
 - Important NPC for information, contacts, trade and possible puzzle assignments.
+- New business: Sergio has started a citywide electric patinete rental service. Rental patinetes are stationed at multiple locations around the city.
+- First gameplay offer: Sergio offers Juan an access card for 25 rides in exchange for one orange. This is a specific inventory trade and story beat approved by the user.
+- Intended item source: an orange can be picked up from the orange bowl in Juan's Living Room (the canonical scene already has an orange pickup hotspot). The exact inventory item ID and cross-scene persistence must be verified/implemented in code before wiring the trade.
+- Trade outcome: access card with 25 rides. Exact usage rules, whether rides decrement per journey, and card UI/state persistence remain to be designed; do not invent these mechanics.
 - First scene placement: Outside Juan's Garden, Villena, as the neighbour Juan can talk to. The scene placement is user-confirmed; dialogue content and quest dependencies remain unassigned until authored.
 - Dialogue must use the existing Sergio expressions and outfit-state continuity. No dialogue lines, inventory trades or puzzle solutions are inferred from the stylesheet.
 
@@ -267,6 +271,7 @@ Copy this section for each new NPC.
 - 2026-12-19: Recorded Clara's user-approved character design and established story/puzzle notes. Full asset production remains gated by explicit GO.
 - 2026-12-19: User approved the existing Nigel & Bóbi joint character sheet. Both designs are now Design approved; full asset production remains gated by explicit GO.
 - 2026-12-19: Recorded the user's Scene 1 requirement for Bóbi to autonomously roam reachable bedroom walk paths, using pathfinding, idle pauses and interaction yielding. Implementation and QA remain pending.
+- 2026-12-20: User established Sergio's new patinete rental business and the orange-for-25-rides access-card exchange. Added this as his first confirmed gameplay offer; implementation details remain open.
 - 2026-12-20: Added MariCarmen's visual continuity rule: sheer pantyhose are part of the glamorous night-out outfit; the garden bikini state is unchanged.
 
 - 2026-12-20: User approved MariCarmen's revised master sheet and explicitly authorized full-resolution production of the complete applicable asset package.
