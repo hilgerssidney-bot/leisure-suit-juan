@@ -1,6 +1,6 @@
 # Leisure Suit Juan — NPC Bible
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 ## Purpose
 
@@ -15,6 +15,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-001 | Nigel | Terugkerende sidekick, commentator, humor en hints | To be documented | Design approved |
 | NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | Scene 1 — slaapkamer (ambient roaming requirement) | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
+| NPC-004 | MariCarmen | Juan's friend with benefits | Garden scene; exact placement TBD | Visual draft revised; awaiting approval |
 
 ### NPC-001 — Nigel
 
@@ -97,7 +98,6 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
-
 ### NPC-004 — MariCarmen
 
 **Core identity**
@@ -106,14 +106,15 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - First appearance / scene: Garden scene; exact scene/location to be assigned.
 - Age: 45.
 - Background: Dutch.
-- Status: Character brief accepted; visual design and asset production not yet started.
+- Status: Character brief accepted; revised visual concept awaiting user approval.
 
 **Character**
 - Appearance and silhouette: Petite blonde Dutch woman, clearly adult, approximately 45.
 - Clothing and visual states:
   - Gardening state: bikini, appropriate to working in the garden.
-  - Night-out state: glamorous, dressed for an evening out.
+  - Night-out state: glamorous evening dress with sheer pantyhose (panty) and heels.
   - Preserve a recognisable face, hairstyle and petite silhouette across both states.
+  - The pantyhose requirement applies to the glamour/night-out look, not the garden bikini state.
 - Personality and temperament: Not yet specified.
 - Humour and speech style: Not yet specified.
 - Background and motivations: Not yet specified.
@@ -134,20 +135,20 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
 
-
-
-**Character sheet — first visual draft (20 December 2026)**
-- Generated a first VGA-style pixel-art character-sheet draft showing MariCarmen's garden bikini state and glamorous night-out state, portrait expressions, turnaround views and example animation poses.
-- Status: Visual draft for review only. The sheet is not a production sprite pack; individual transparent frames, consistent frame dimensions, clean silhouettes and runtime-ready exports still need to be created after the user approves the design.
-- Review focus: preserve her petite adult silhouette and blonde updo across both outfits; verify the face, outfit details, palette and sprite readability at game scale.
+**Character sheet — revised visual draft (20 December 2026)**
+- Generated a revised VGA-style pixel-art character-sheet draft after user feedback.
+- The glamour/night-out outfit now explicitly includes sheer pantyhose (panty), with heels. The garden bikini state remains unchanged.
+- This remains a concept sheet, not a production sprite pack. Individual transparent frames, consistent frame dimensions, clean silhouettes and runtime-ready exports still need to be created after the user approves the design.
+- Current review focus: confirm the glamour outfit/pantyhose treatment and overall character identity.
 
 **Visual production**
-- Character design reference: Pending approval of the generated first visual draft.
+- Character design reference: Revised visual draft; awaiting approval.
 - Portrait required: Yes, if recurring dialogue uses the speaker panel.
 - Required poses: Gardening idle/work pose, walk, talk, glamorous night-out state and facial expressions.
 - Transparent asset paths: To be assigned after design approval.
 - Visual approval notes: Do not start final sprite production until the user approves the character sheet.
 
+---
 
 ## ID and status conventions
 
@@ -237,3 +238,4 @@ Copy this section for each new NPC.
 - 2026-12-19: Recorded Clara's user-approved character design and established story/puzzle notes. Full asset production remains gated by explicit GO.
 - 2026-12-19: User approved the existing Nigel & Bóbi joint character sheet. Both designs are now Design approved; full asset production remains gated by explicit GO.
 - 2026-12-19: Recorded the user's Scene 1 requirement for Bóbi to autonomously roam reachable bedroom walk paths, using pathfinding, idle pauses and interaction yielding. Implementation and QA remain pending.
+- 2026-12-20: Added MariCarmen's visual continuity rule: sheer pantyhose are part of the glamorous night-out outfit; the garden bikini state is unchanged.
