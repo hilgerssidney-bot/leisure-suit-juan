@@ -1,3 +1,18 @@
+## Juan's Garden — approved blockout implemented as Scene Lab draft — 20 Dec 2026
+
+- User approved blockout proposal v01. Added canonical `juans-garden` scene definition to `data/scenes/scenes.js` on the 960×540 canvas.
+- Scene Bible status changed from `planned` to `draft`, so the scene is eligible for Scene Lab authoring but is not a playable exit destination.
+- First-pass geometry: foreground walk plane y=365..540; flower-bed obstacle; rear house facade and side garden walls; one house-door hotspot and one road-gate hotspot; flower-bed, MariCarmen and terracotta-pot hotspots; one editor entry point.
+- Bóbi and Nigel have separate spawn points and retain their distinct roaming tempo settings and existing sprite/portrait paths.
+- The terracotta pot hotspot has LOOK, PICK UP and USE verbs and LOOK text hints at its uneven position. No key-fob inventory reward or puzzle purpose has been implemented yet.
+- Garden background currently uses the generic Scene Lab draft placeholder. This is geometry/interaction authoring, not final scene art.
+- MariCarmen is represented as an authored scene hotspot/object only. Her gardening animation has not yet been connected to the scene renderer. Do not claim she is visible/animated in the draft until that integration is done.
+- No exits or destination links were authored. No changes to Bedroom, El Pirata or Living Room definitions.
+- Added garden regression coverage for scene registration, walkable spawns, route targets, hotspot verbs and absence of exits. CI result pending at handoff.
+- Next: verify CI, open the garden in Scene Lab, visually QA the walk plane/hotspots/actor movement, then prepare and import the garden blockout art asset.
+
+---
+
 ## Juan's Garden — blockout proposal v01 — 20 Dec 2026
 
 - Prepared a provisional 960×540 composition: rear house facade, house door toward the left, road gate toward the right, central flower bed with MariCarmen's retained flowering shrub, and a broad foreground walk plane.
