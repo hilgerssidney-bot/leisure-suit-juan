@@ -101,3 +101,14 @@ Last reconciled: 2026-12-19
 - [x] Add Scene Lab consumer test and GitHub Actions validation workflow.
 - [ ] Confirm workflow result, then browser-test both scenes. No production deployment or visual approval is implied by these commits.
 - [ ] Migrate Game Runtime to the same canonical hotspot data.
+
+## World Map & Patinete Travel System — approved design, 20 Dec 2026
+
+- [x] Record user-approved direction: the world is Villena and El Morrón; every outdoor location has an electric rental scooter/patinete; Juan chooses a destination through its navigation UI; the scene rolls out and the destination scene rolls in.
+- [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
+- [ ] Inventory the actual canonical scene/location list and classify each as indoor/outdoor with the user. Do not invent missing locations.
+- [ ] Agree the first approved location list and route graph for Villena and El Morrón.
+- [ ] Extend Scene Lab canonical schema for scooter objects, scene exits and arrival anchors.
+- [ ] Implement and validate World Registry, scooter navigation UI, Travel Manager and roll-out/roll-in transitions.
+- [ ] Add isolated Scene Lab travel testing; migrate Game Runtime; regression-test existing scenes.
+- [ ] Browser QA and user visual approval. No implementation, asset creation or deployment has occurred as part of the design decision.
