@@ -402,6 +402,6 @@ Added reusable UI module `js/scene/patinete-navigation.js` and stylesheet `asset
 - Authored `map: {x,y}` coordinates are interpreted as normalized percentages from 0 to 100 and render as selectable markers. Destinations without valid in-range map coordinates remain selectable in the adjacent destination list; no map position is guessed.
 - The UI displays current location and ride count when supplied, supports marker/list selection, confirm and cancel, and Escape-key cancellation. Confirmation passes only the selected destination ID to its host callback; the Travel Manager remains responsible for final validation and state transitions.
 - The parchment/compass treatment is intentionally illustrative interface framing, not a geographic map. No roads, route lines, distances or landmarks are fabricated.
-- Added `tests/patinete-navigation.test.mjs` for dynamic destination handling and map-coordinate fallback. The component is loaded by the game page but is not yet invoked by the playable legacy runtime; no real routes are populated.
+- Added `tests/patinete-navigation.test.mjs` for dynamic destination handling and map-coordinate fallback. Scene Lab CI run #146 (`50621189179`), job `156198998079`, passed with 47 tests and 0 failures. The component is loaded by the game page but is not yet invoked by the playable legacy runtime; no real routes are populated.
 
 Next: run the complete CI suite, then connect the mounted selector to the Travel Manager from the canonical playable runtime once actor animation and player-state integration are ready.
