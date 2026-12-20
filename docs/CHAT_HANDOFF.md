@@ -1,3 +1,16 @@
+## Juan's Garden — new planned scene — 20 Dec 2026
+
+- User confirmed a new Spanish/Mediterranean garden scene for Juan in Villena.
+- Composition requirements: a flower bed where MariCarmen gardens; retain the flowering shrub included in her gardening animation and account for it in the background artwork; one door leading into the house; one gate leading to the road.
+- User explicitly requested Nigel and Bóbi to roam around the garden. They must be independent ambient actors using scene-specific walkable geometry, pauses and pathfinding, and remain individually interactive.
+- MariCarmen is assigned to Juan's Garden as her planned first scene. Her existing gardening animation includes the shrub; user confirmed this is acceptable and that the artwork should be composed around it. Do not remove the shrub merely to force character-only frames.
+- Added `juans-garden` to `data/scenes/scene-bible.json` with status `planned`, and updated Scene Bible, NPC Bible and Open Tasks.
+- No `scenes.js` entry, art, hotspots, walkable/collision polygons, exits or runtime actor placements have been created yet. This is intentional: follow the rulebook sequence, starting with scene brief/blockout and walk-plane approval before final artwork and implementation.
+- House-door and road-gate destinations/arrival anchors are not specified; do not infer them or activate exits.
+- Next action: prepare the scene blockout proposal and walk-plane layout for user review. Existing scenes remain untouched.
+
+---
+
 ## Scene Lab exit direct manipulation
 
 - Added direct on-canvas editing for existing exit rectangles: tap/click inside to select, drag inside to move, and drag any of eight edge/corner handles to resize. Edits are clamped to the 960×540 scene, saved through existing per-scene draft persistence, and cancelled edits restore the original bounds. Selection and drawing remain distinct. Underlying gameplay hotspot clicks are suppressed when an exit is selected so editor gestures cannot accidentally activate scene objects. Automated source regression test added; live desktop/mobile browser QA still required.
