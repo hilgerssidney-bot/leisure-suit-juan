@@ -107,3 +107,10 @@ test('flow preview uses canonical world data and the dedicated scooter arrival e
  assert.match(html,/arrivalAnchor=scene\.entryPoints\.find\(point=>point\.id==='patinete-arrival'\)/);
  assert.match(html,/animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\)/);
 });
+
+
+test('complete flow preview renders Juan during both transit scenery stages',async()=>{
+ const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
+ assert.match(html,/if\(phase==='mounted'\|\|\['departure','transit','street','plaza','arrival'\]\.includes\(phase\)\)/);
+ assert.match(html,/function transit\(p\)\{[\s\S]*?animate\('transit',start,direction,p\.complete\)/);
+});
