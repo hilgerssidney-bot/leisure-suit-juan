@@ -140,3 +140,9 @@ The first shared-schema slice is committed:
 - All four tool panels start collapsed so the scene canvas and core game controls remain the visual focus. Opening a panel preserves its existing DOM IDs, editor state, event handlers, autosave behavior, and cloud-sync behavior.
 - Scene selection and reset controls remain visible in the compact top toolbar. The accordion layout is presentation-only and does not change game runtime behavior or scene data.
 - Regression coverage verifies all four wrappers and the accordion structure.
+
+## Scene toolbar placement — 20 Dec 2026
+
+- The scene selector/reset toolbar is moved out of the page header and placed immediately after the scene canvas.
+- The four collapsible authoring tools remain after that toolbar, keeping the order: scene view → scene toolbar → tool accordions.
+- This is a Scene Lab layout-only change; game controls, scene behavior, editor state, and save data are unchanged.
