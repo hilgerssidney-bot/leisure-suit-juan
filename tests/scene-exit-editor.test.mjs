@@ -39,3 +39,12 @@ test('scene registry rejects exit rectangles outside the authored scene',()=>{
   scene.exits=[{id:'bad-exit',name:'Bad exit',bounds:{x:950,y:10,width:40,height:40},destinationSceneId:'el-pirata',targetEntryPointId:'from-bedroom',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'always',unavailableFeedback:'Locked.'}];
   assert.match(SceneRegistry.validate(scene).join(' '),/bounds must stay inside the scene/);
 });
+
+
+test('Scene Lab routes uploaded asset paths through the Cloudflare Worker KV endpoint',()=>{
+  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(html,/const ASSET_BASE='https:\/\/leisure-suit-juan\\.hilgerssidney\\.workers\\.dev'/);
+  assert.match(html,/const assetUrl=path=>ASSET_BASE\+'/\+'path\.replace/);
+  assert.match(html,/SC01_Bedroom_Base\.png/);
+  assert.match(html,/SC01_Window_Closed_Overlay\.png/);
+});
