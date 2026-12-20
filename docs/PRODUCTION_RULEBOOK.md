@@ -530,3 +530,17 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Do not invent specific locations, streets, roads, route topology, distances or travel times. These must be grounded in the approved location inventory and story design.
 - See `docs/WORLD_TRAVEL_SYSTEM.md` for the detailed system contract and acceptance criteria.
 - This is a design decision, not a claim that the feature is implemented or deployed.
+
+
+## 16. Scene exits and destination authoring
+
+- Every physical exit in a scene (door, gate, staircase, window, passage or other portal) must be an individually authored exit in Scene Lab.
+- Scene Lab must let the scene author explicitly select **Leads to**: a canonical world location/scene and a specific entry point in that destination scene.
+- The author must also define the exit type/travel mode, directionality, availability conditions, locked/unavailable response, departure/arrival placement and transition behaviour as applicable.
+- Never infer a destination from scene order, proximity, a legacy code adapter, a matching entry-point name or a generic door interaction. No default destination is permitted.
+- A reverse connection is not automatic. Author the return exit and its destination independently.
+- Indoor doors/passages connect to their authored physical destination. Scooter navigation is a separate outdoor travel system and must not be substituted for an indoor door connection.
+- An exit with no approved destination remains unassigned/disabled and is visibly flagged as incomplete in Scene Lab.
+- Scene Lab is the authoring source; the World Registry validates/indexes these links and must not invent or silently change them.
+- Scene QA must verify each exit's destination, target entry point, arrival facing/position, unlock conditions, unavailable feedback and return route where one is intended.
+- The prototype Bedroom-to-El Pirata door transition is not approved world canon. Do not preserve or reintroduce that destination unless the user explicitly approves it.
