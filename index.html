@@ -169,7 +169,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
-function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”')}}}return runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0]||null}
+function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”')}}}const keyPickup=playerScenePickup('bedroom','brass-key');if(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:'A small brass key tucked inside the bedside drawer.',verbs:['LOOK','PICK UP'],approach:[{x:185,y:470},{x:190,y:505}]};return runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0]||null}
 function approachPoints(hit,isKey){
  if(hit?.interactionPoints?.length)return hit.interactionPoints;
  if(hit?.approach?.length)return hit.approach;
@@ -239,14 +239,14 @@ c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
  e.preventDefault();
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
- const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+ const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
  const hit=hitAt(mx,my);
  if(hit||keyHit)showContextMenu(hit?{...hit,verbs:hit.verbs||['LOOK','TALK']}:{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
-const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
 if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
