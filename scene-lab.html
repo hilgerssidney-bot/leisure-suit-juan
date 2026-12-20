@@ -97,7 +97,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261220-worker-kv-assets-v1';
+const ASSET_VERSION='20261220-sc02-living-room-v1';
 // Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
 // Cloudflare Worker KV asset store. Route every game asset through that Worker.
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
@@ -152,6 +152,8 @@ function createSceneLabHotspots(def){
   if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){scene=1;exitEditor.setScene(sceneIds[scene]);x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan steps out and heads for El Pirata.')}else say('The bedroom door is locked. Juan needs a key.')};
   if(source.id==='bar-door')hit.use=()=>{scene=0;exitEditor.setScene(sceneIds[scene]);flags.windowOpen=true;x=850;y=440;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan heads back to his room. The window is open, with Villena’s castle visible beyond it.')};
   if(source.id==='barman')hit.talk=()=>{say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()};
+  if(source.id==='bathroom-door')hit.use=()=>say('The bathroom is behind this door. Its interior will be authored as a separate scene.');
+  if(source.id==='garden-doors')hit.use=()=>say('The garden is just outside. Its scene and arrival point are not connected yet.');
   return hit;
  });
 }
