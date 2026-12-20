@@ -43,7 +43,7 @@ The catalog does not invent or approve new locations, exits, destinations, story
 - User approved the proposed composition and walk-plane.
 - Created a 960×540 painted blockout background with the house door on the left, central flower bed and retained flowering shrub, terracotta pot/find location, right-side road gate and clear foreground walking area.
 - Asset package prepared: `SC03_Juans_Garden_Blockout_assets_v01.zip`; contains only `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png` (no JSON or README).
-- The image is not yet imported into the Cloudflare asset store. Keep the existing draft placeholder reference until the user confirms Upload Manager import; then switch the canonical background path and browser-test visual alignment.
+- User confirmed the ZIP has been imported through Production Upload Manager. Canonical Garden background now points to `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png`; browser visual QA remains pending.
 - This is blockout artwork, not final approved scene art. Scene Lab now loads MariCarmen's ten gardening frames at the flower bed; LOOK pauses briefly and TALK holds her on the current frame until the conversation is ended. Browser QA, final art, playable-runtime integration and final prop/state overlays remain outstanding. Bóbi is the only roaming pet; Nigel is not configured in this scene.
 
 ## Juan's Garden — blockout proposal v01 — 20 Dec 2026
