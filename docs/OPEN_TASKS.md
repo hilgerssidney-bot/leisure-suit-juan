@@ -406,3 +406,12 @@ Last reconciled: 2026-12-19
 - [ ] Verify the new CI run and inspect any failures before calling this slice complete.
 - [ ] Continue migration of gameplay actions/state into canonical scene data in small tested slices; do not remove legacy handlers until their behavior is represented and tested.
 - [ ] Keep playable scope limited to Bedroom and El Pirata until additional scenes and transitions are explicitly integrated and approved.
+
+
+### Runtime hotspot migration expanded — 20 Dec 2026
+
+- [x] Expand explicit canonical mappings to ten Bedroom and all twelve El Pirata runtime targets with canonical equivalents.
+- [x] Preserve legacy-only Bedroom decorative targets that have no matching canonical hotspot.
+- [x] Expand mapping regression coverage.
+- [ ] Verify CI after expanded mapping and test changes.
+- [ ] Continue only after browser QA of hit areas and approach positions; canonical Bedroom geometry differs materially from the old runtime rectangles.
