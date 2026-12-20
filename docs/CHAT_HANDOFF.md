@@ -1480,3 +1480,12 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Regression test updated in `tests/patinete-runtime-bridge.test.mjs` for navigation closure, separate dismount callback and credit timing.
 - Commits: bridge `2a07921d21fc6b22e0ab6b1f4f62448c1b61da81`; tests `942b6d292e1cfccda3c93bb2636f437c57b2bae0`; travel docs `d78d52754dcf714f8bc031af380b90c1686b829c`.
 - CI/deployment runs were queued at handoff; validation is not yet confirmed. This remains infrastructure only, not playable runtime travel.
+
+
+## Patinete ride-cycle animation adapter — 20 Dec 2026
+
+- Added `js/scene/patinete-ride-animation.js` and loaded it from `index.html`. The adapter loads the eight canonical PNG paths `assets/patinette/juan-patinete-ride-01.png` through `-08.png`, advances a looping frame cycle at 100 ms per frame, and draws a frame preserving source aspect ratio with the actor's feet anchored to a supplied floor coordinate.
+- Added `tests/patinete-ride-animation.test.mjs` covering canonical path order, elapsed-time looping/reset, aspect-ratio/foot anchoring, unloaded frames and invalid input.
+- Local Node test run: 5/5 passing after correcting one timing expectation. GitHub Actions did not report a workflow run for the final commit at handoff; CI status remains unverified.
+- Important boundary: this is a standalone animation adapter, not yet connected to the legacy canvas `draw()` loop or to the patinete runtime bridge. It does not activate USE PATINETE, create route edges, add a ride-card state, or perform scene transitions. No production Worker deployment was triggered.
+- Next: verify all eight PNGs are delivered from Cloudflare at their canonical paths; then add a controlled runtime state hook that can switch between walk and ride rendering without altering existing walk behaviour. Keep travel gameplay disabled until route/card/arrival prerequisites are authored.
