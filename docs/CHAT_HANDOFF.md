@@ -739,3 +739,10 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Scene Lab CI passed on run `50593066061`. Pages deployment run `50593066065` was in progress at last check. User import through Production Upload Manager is still required. Browser QA and visual approval are pending.
 - Important technical limits: the bump/normal map is composited as an image, not sampled by a normal-lighting shader; walkable/depth/hotspot-ID PNG maps are not consumed by current runtime systems; the authored polygon geometry and hotspot rectangles currently drive behaviour.
 - Next: confirm Pages deployment, import v02 ZIP in Production Upload Manager, then browser-test Juan/Bóbi/Nigel movement and the bathroom/garden door hotspots. Do not assign either door a destination until its destination scene and entry point are explicitly authored.
+
+
+## Living Room gameplay additions — 20 Dec 2026
+
+- Canonical hotspots added for the bowl of oranges and the small metal lockbox inside the bookcase cupboard. The orange supports PICK UP; the lockbox supports LOOK, OPEN and USE.
+- Scene Lab PICK UP adds a single `Orange` inventory item (5 temporary test points). The lockbox remains locked and provides the father-related narrative clue. No unlock solution or contents are implemented yet.
+- Changes are committed in `data/scenes/scenes.js` (`e2f2045`) and `scene-lab.html` (`cdfd0df`). CI/browser QA status must be checked separately.
