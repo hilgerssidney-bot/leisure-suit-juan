@@ -271,3 +271,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Confirmed Scene Lab CI run #169 (`50625778250`) passed all 64 tests. GitHub Pages deployment run #778 (`50625778234`) succeeded; no Cloudflare production deployment was performed.
 - Audited declared Bedroom state overlay paths in GitHub. Dresser, wardrobe, window open/closed, and bedroom door open overlay assets are absent at the declared paths. The current playable canvas renderer does not draw canonical object-state overlays.
 - Kept scope honest: canonical drawer state, persistence and compatibility are implemented and unit-tested; visual browser QA is still outstanding. Next work is asset import/confirmation plus a tested overlay rendering path, not another speculative state migration.
+
+
+### Reuse Scene Lab Bedroom overlays in playable runtime — 20 Dec 2026
+
+- Implemented `runtime-scene-state-layers.js`, mapping canonical Bedroom object states to the same layer keys used by Scene Lab.
+- Playable runtime now loads the existing dresser, wardrobe, window open/closed and bedroom-door overlays from the Cloudflare Worker asset store and draws active layers after the Bedroom background.
+- Wired OPEN/CLOSE to canonical state for these objects, added Wardrobe to playable hotspots, and preserved the locked-door gate and existing USE transition. Drawer remains logical-only.
+- Added resolver tests, expanded hotspot mapping coverage and updated CI path filters/test command. CI/browser verification remains pending.
+- Clarification: GitHub repository 404s for binary artwork paths do not establish that assets are absent from the Worker asset store used by Scene Lab.
