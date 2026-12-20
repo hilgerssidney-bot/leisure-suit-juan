@@ -1578,3 +1578,14 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Flow: start → explicit mount-art placeholder pause → real CITY RIDES destination selector → animated departure → Villena Old Town → Villena Plaza → animated arrival at the temporary scooter anchor → explicit reverse-dismount-art placeholder pause → completion/credit commit.
 - Mount/dismount artwork is not authored, so the preview pauses for manual confirmation rather than inventing animation. It is an isolated harness, not a playable runtime integration. No production deployment or save/inventory changes.
 - Linked from `patinete-route-preview.html`. GitHub Pages deployment workflow queued at run #1039 for initial page commit; later link/docs commits may trigger a subsequent run. Browser QA still required.
+
+
+## Handoff — parked patinete Scene Lab rendering (20 Dec 2026)
+
+- User approved a best-effort parked scooter concept after noting the scooter-only crop could not be recovered completely from Juan's ride frames.
+- Concept asset: `assets/patinette/juan-patinette-parked.png` (RGBA, standalone transparent PNG), uploaded by user through Production Upload Manager. This is a concept visual, not yet confirmed pixel-identical to the canonical ride scooter.
+- Existing Outside Juan's Garden scene data already declares `scooter:{id:'rental-patinete',present:true,position:{x:790,y:465},approach:{x:730,y:500}}`, plus the `rental-patinete` object and hotspot. No scene-data coordinates were changed.
+- `scene-lab.html` now loads the parked asset and draws it in the actor depth-sort using the scene scale curve and scooter position. Cache token: `20261220-parked-patinette-render-v1`.
+- Commits: `415248bc4fa8fa8b64a356e6b38ccfaf0adf692c` renderer; `e828a66327552324dff495f5adc17ce548fefc11` regression test.
+- Pages workflow run `50665590048` was queued at handoff; check its result before browser testing. No visual browser QA is claimed yet. No Cloudflare Worker deployment, playable runtime integration, or `USE PATINETTE` activation was performed.
+- Next: after Pages deployment completes, reload Scene Lab (hard refresh), select Outside Juan's Garden, inspect parked scooter size, wheel baseline, and depth overlap with Juan/Sergio. Ask user for screenshot feedback before further changes.
