@@ -1327,3 +1327,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added `tests/scene-world-index.test.mjs` and included source/test in Scene Lab CI.
 - No world metadata or route records were added to `data/scenes/scenes.js`; no new destination becomes selectable. This is an indexing foundation, not live Scene Lab cloud-draft integration or playable patinete travel.
 - CI pending at handoff. No deployment requested or performed.
+
+
+## Scene Lab travel authoring controls — 20 Dec 2026
+
+- Integrated `js/scene/scene-travel-editor.js` into Scene Lab. Per-scene fields: world-location ID/name, environment, map X/Y, scooter present/access, scooter ID, scene position and approach point. Validates outdoor + physically present scooter for departure access.
+- Travel metadata browser autosaves separately and supports copy/export patch `lsj-scene-travel-patch-v1`. It does NOT sync to Cloudflare yet and does not change canonical GitHub scene definitions or player saves.
+- Exit Editor now exposes `requiresDiscovery` and `requiresFlags` in addition to the existing destination, entry point, mode and direction fields.
+- Added `tests/scene-travel-editor.test.mjs` and CI coverage. CI pending after latest push.
+- No existing scene was assigned world metadata or scooter presence; no route or destination was activated. Next: extend Cloudflare scene draft API to round-trip all metadata safely, preserving current exit drafts, then build review/import to canonical scene data.
