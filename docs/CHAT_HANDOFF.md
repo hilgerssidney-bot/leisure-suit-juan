@@ -1336,3 +1336,20 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Exit Editor now exposes `requiresDiscovery` and `requiresFlags` in addition to the existing destination, entry point, mode and direction fields.
 - Added `tests/scene-travel-editor.test.mjs` and CI coverage. CI pending after latest push.
 - No existing scene was assigned world metadata or scooter presence; no route or destination was activated. Next: extend Cloudflare scene draft API to round-trip all metadata safely, preserving current exit drafts, then build review/import to canonical scene data.
+
+
+## Cloudflare all-scene exit and scaling drafts published — 20 Dec 2026
+
+- User uploaded `leisure-suit-juan-cloud-scene-drafts.json`, exported from Cloudflare ASSET_STORE at `2026-12-20T13:10:58.283Z`.
+- The export contained five scene records:
+  - Bedroom: one exit to Living Room; scale 1.0 actor / 1.0 NPC.
+  - El Pirata: no cloud exit or scale draft; remains draft and unchanged.
+  - Living Room: exits to Garden and Bedroom; no cloud scale draft, so canonical actor multiplier 0.90 was retained.
+  - Garden: exits to Living Room and Outside; scale 1.0 actor / 1.1 NPC.
+  - Outside Juan's Garden: return gate to Garden; scale 0.95 actor / 1.8 NPC.
+- Bedroom's latest cloud draft superseded the earlier manually authored version: bounds y=111 and directionality one-way (earlier canonical patch had y=108 and two-way-explicit).
+- All four scenes' destinations and target entry points were checked against the current Scene Bible and canonical entry points. All are valid; no reciprocal exits were invented.
+- Empty `availability` values were preserved as exported, not converted to assumptions.
+- Canonical source commit: `1f542d91fb6059d27940582c905703dc9f982200`.
+- Regression coverage updated to assert all four exit lists, valid connections and imported scale values. Test commit: `1b8dc19348add834af38976986602663514eb590`.
+- Follow-up: verify CI, deploy the current intended production target, and browser-test exit bounds/scene navigation. The data merge itself does not make these transitions playable in the legacy runtime.
