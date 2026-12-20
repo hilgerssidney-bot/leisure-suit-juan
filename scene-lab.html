@@ -157,7 +157,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
+const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl(LSJPlayerVisuals.idle);portraitBobi.src=assetUrl(bobiAuthored?.sprite.portrait||'');portraitNigel.src=assetUrl(nigelAuthored?.sprite.portrait||'');
 // Bóbi uses independent transparent sprite frames and an independent navigation actor.
 const bobiAuthored=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='bobi'))?.characters.find(ch=>ch.id==='bobi');
 const nigelAuthored=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='nigel'))?.characters.find(ch=>ch.id==='nigel');
