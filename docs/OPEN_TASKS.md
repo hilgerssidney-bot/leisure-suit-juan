@@ -106,10 +106,16 @@ Last reconciled: 2026-12-19
 
 - [x] Record user-approved direction: the world is Villena and El Morrón; selected outdoor locations may have an electric rental scooter/patinete; Juan can also walk through authored physical exits between scenes. Scooter journeys use the mount, ride-out, ride-in, brake and dismount sequence.
 - [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
-- [x] Inventory current canonical scenes and record El Pirata as outdoor, with its rental scooter placed at the terrace (user-confirmed 20 Dec 2026). Bedroom environment classification remains open; do not infer missing locations.
+- [x] Inventory current canonical scenes and record El Pirata as outdoor, with its rental scooter placed at the terrace (user-confirmed 20 Dec 2026). Bedroom is user-confirmed indoor; its exit destination remains unassigned.
 - [ ] Agree the first approved location list and route graph for Villena and El Morrón, including walking links and optional scooter links.
 - [x] Record user clarification: scooters are optional per outdoor scene; indoor scenes connect to another indoor or outdoor scene; outdoor scenes may connect by walking exits at the left/right scene edge. Every exit and destination entry point is explicitly authored; no reverse links are inferred.
 - [ ] Extend Scene Lab canonical schema/editor for scooter objects and explicit exit destinations (Leads to location/scene + target entry point), conditions, directionality and arrival anchors. No implicit/default destinations; verify legacy Bedroom → El Pirata wiring is not treated as canon.
 - [ ] Implement and validate World Registry, scooter navigation UI, Travel Manager and Juan/scooter mount → ride-out → ride-in → brake → dismount animation flow.
 - [ ] Add isolated Scene Lab travel testing; migrate Game Runtime; regression-test existing scenes.
 - [ ] Browser QA and user visual approval. No implementation, asset creation or deployment has occurred as part of the design decision.
+
+
+## Scene inventory confirmation — Bedroom, 20 Dec 2026
+
+- [x] User confirmed canonical scene `bedroom` (Villena bedroom) is an indoor location; no scooter belongs there by default.
+- [ ] Author the Bedroom's physical exit destination and target entry point in Scene Lab after the destination is explicitly chosen. Do not assume El Pirata; the legacy transition is not approved world canon.
