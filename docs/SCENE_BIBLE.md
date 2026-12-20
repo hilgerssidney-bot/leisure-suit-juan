@@ -144,3 +144,29 @@ Approval gate: review and approve the composition and walk-plane before authorin
 ## El Pirata removal — 20 Dec 2026
 - User reconfirmed that El Pirata must be removed completely, not retained as a Scene Lab draft.
 - Removed from canonical scene definitions and Scene Lab's dynamic scene list. Historical references elsewhere in dated handoffs remain historical only.
+
+
+## User-confirmed world location inventory — 20 Dec 2026
+
+The user supplied the following intended location list for the game world. Preserve the names and indoor/outdoor grouping as given; this is a planning inventory, not automatic scene creation or route approval.
+
+### Indoor locations
+1. Juan's Bedroom — existing canonical scene: `bedroom`.
+2. Juan's Living Room — existing canonical scene: `living-room`.
+3. Supermercado Olandi — planned; no canonical scene definition yet.
+4. Ferri — planned; no canonical scene definition yet. Preserve this spelling; do not expand or reinterpret the name without confirmation.
+5. Bar Luis, Avenida de la Constitución — planned; no canonical scene definition yet.
+6. Baraca, Plaza de Santiago — planned; no canonical scene definition yet.
+
+### Outdoor locations
+1. Juan's Garden — existing canonical scene: `juans-garden`.
+2. Castillo de la Atalaya — planned; no canonical scene definition yet.
+3. Plaza de Santiago — planned; no canonical scene definition yet.
+4. Teatro Chapí — planned; no canonical scene definition yet.
+5. Cabezo Redondo — planned; no canonical scene definition yet.
+
+### Scope and implementation boundary
+- The existing canonical scene `outside-juans-garden` remains part of the current scene set as the street-side arrival/departure location for Sergio; it was not listed as a new location in the user's inventory above and must not be silently removed.
+- Current canonical Scene Bible/Scene Registry remains the four existing scenes only: Bedroom, Living Room, Garden and Outside Juan's Garden.
+- The eight named additions (Supermercado Olandi, Ferri, Bar Luis, Baraca, Castillo de la Atalaya, Plaza de Santiago, Teatro Chapí and Cabezo Redondo) are planning entries only. Do not create scene IDs, backgrounds, hotspots, exits, scooter placements, map coordinates or travel routes until each is separately designed/approved.
+- El Pirata remains fully removed by explicit user decision and is not restored by this inventory.
