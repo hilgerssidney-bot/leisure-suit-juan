@@ -179,3 +179,11 @@ User-approved design:
 - Detailed design: `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 - Design only: no code, world registry, UI, scooter/travel animation assets, tests, browser QA or deployment implemented.
 - Next dependency: establish the actual location inventory and indoor/outdoor classification, then agree the first route graph.
+
+
+## Scene inventory confirmation — El Pirata, 2026-12-20
+
+- User explicitly classifies canonical scene `el-pirata` (El Pirata bar) as an **outdoor** location for the world/travel system.
+- The electric rental scooter (*patinete eléctrico*) is to be placed **at the terrace**.
+- This is an approved scene-inventory decision only. Scene Lab scooter object/hotspot/navigation implementation has not started.
+- The other current canonical scene, `bedroom`, remains unclassified pending user confirmation. Do not infer the intended Bedroom exit destination or treat the legacy Bedroom → El Pirata adapter as approved world connectivity.
