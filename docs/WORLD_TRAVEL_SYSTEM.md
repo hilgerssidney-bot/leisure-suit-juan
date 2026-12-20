@@ -12,14 +12,15 @@ The game world is the connected area of **Villena and El Morrón**. Juan can tra
 There is no free-roaming open-world simulation and no magical point-to-point teleport. The scooter is a diegetic travel interface:
 
 1. A scooter is present only at outdoor scenes where the author explicitly places one. Not every outdoor location has a scooter.
-2. Juan walks to it and interacts with it.
-3. He activates its navigation interface (phone/display presentation is a visual implementation detail to be authored).
-4. The player chooses an available destination.
-5. Juan rides the scooter out of the current scene and fully exits the frame.
-6. Only after Juan has left the frame does the scene transition/load occur.
-7. Juan rides into the destination scene from its authored entry edge/trajectory.
-8. He brakes, dismounts the scooter and settles into his normal standing/idle pose at the authored arrival point.
-9. Normal scene input is restored only after the dismount animation completes.
+2. The player chooses **USE PATINETE** at an authored scooter. Travel is unavailable unless Juan owns Sergio's valid ride card with at least one credit.
+3. Juan walks to the scooter and plays the mount animation, ending in his riding pose.
+4. Only after Juan is mounted, a separate navigation window opens, presented as the scooter's own mounted navigation system.
+5. The player chooses one available outdoor destination. The list is filtered by discovery/story unlock state and remaining ride credits. Closing/cancelling the navigation window before confirming a destination returns Juan to the scene without consuming a credit.
+6. Once a destination is confirmed, the navigation window closes and Juan rides the scooter out of the current scene, fully exiting the frame.
+7. Only after Juan has left the frame does the destination scene transition/load occur.
+8. Juan rides into the destination scene from its authored entry edge/trajectory.
+9. He brakes and plays the reverse of the mount movement to dismount, then settles into his normal standing/idle pose at the authored arrival point.
+10. Normal scene input is restored only after the dismount animation completes.
 
 The destination selector is an illustrated, game-styled map, not a generic modern map application. It can show the wider Villena–El Morrón area while making available destinations legible and selectable.
 
@@ -42,19 +43,23 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 - Juan must be able to reach the scooter through the scene's walkable navigation and approach points.
 - Interior scenes do not automatically receive a scooter. Indoor-to-indoor and indoor-to-outdoor transitions are authored physical exits. Outdoor scenes may also connect by walking exits, including exits at the left or right edge of the scene.
 
-### 3.2 Choose a destination
-- Open a full-screen or large overlay map, styled as an illustrated local tourist map.
-- Show Juan's current location distinctly.
-- Show available destinations as selectable markers; discovered but locked destinations may be shown in a muted/locked state only if the story design wants that information visible.
-- Unseen destinations are not exposed by default.
+### 3.2 Mount, then choose a destination
+- Selecting USE PATINETE first plays Juan's walk-to-scooter and mount animation.
+- When Juan is standing on the scooter in his riding pose, open a separate navigation window belonging visually to the scooter. This is the destination-selection interface, not a pre-mount menu.
+- Show Juan's current location distinctly and available outdoor destinations as selectable markers.
+- Only discovered/unlocked destinations are selectable. Indoor locations are not patinete destinations.
+- If Juan has no valid Sergio ride card or the card has zero credits, the navigation flow cannot be used; provide authored unavailable feedback.
+- With two or more credits remaining, show all otherwise valid, unlocked outdoor destinations.
+- With exactly one credit remaining, show only the designated Sergio card-issuing/return location. All other destinations must be unavailable and unselectable.
 - Each destination may have a short authored label/description. Do not invent destination copy in the technical layer.
-- Confirming a destination begins travel. Back/cancel returns to the current scene without changing location or game progress.
+- Confirming a destination closes the navigation window and begins the ride-out sequence. Back/cancel before confirmation closes the window and returns to the scene without consuming a credit.
 
 ### 3.3 Travel transition
 - Close the navigation overlay.
-- Juan mounts the scooter and rides completely out of the source scene.
-- Only after Juan has exited the frame may the destination scene load/be revealed.
-- Juan rides into the destination through its authored entry edge and trajectory, brakes, dismounts and settles at the authored arrival point.
+- Juan is already mounted when a destination is confirmed; close the navigation window and play the ride-out animation.
+- Only after Juan has exited the source frame may the destination scene load/be revealed.
+- Juan rides into the destination through its authored entry edge and trajectory, brakes, then dismounts using the reverse of the mount animation and settles at the authored arrival point.
+- One ride credit is charged per completed journey. The exact commit point, interrupted-transition handling and save persistence must be specified during implementation; a cancelled destination selection does not consume a credit.
 - Restore normal scene input only after the dismount completes.
 
 The travel animation is the transition. Do not independently slide/roll the scene as the primary travel effect. The destination's authored entry edge, ride-in trajectory, braking point, dismount position, final standing position and facing must match the selected route. Exact frame timing, easing, sprite sheet layout and sound remain presentation tuning values to be authored.
@@ -210,18 +215,20 @@ A travel feature is not complete until:
 
 - Sergio has started a new electric patinete rental business.
 - Rental patinetes are stationed at multiple locations throughout the city. This establishes a story reason for distributed scooter access points, but does not mean every outdoor scene automatically receives one; each placement remains explicitly authored.
+- Patinete travel is possible **only while Juan has Sergio's valid ride card**; having access to a scooter alone is not enough.
 - Sergio offers Juan an access card for **25 rides** in exchange for **one orange**.
 - The orange is intended to come from the orange pickup in Juan's Living Room. Confirm the canonical inventory item ID and persistence before implementing the trade.
-- The 25-ride card contains 24 freely selectable journeys plus one reserved final return journey.
-- When exactly one ride remains, the destination selector must only allow travel back to the designated return location where Sergio is stationed. No other destination may be selected with that final ride.
+- Each journey costs **one credit**. The 25-credit card provides 24 freely selectable journeys plus one reserved final return journey.
+- When exactly one credit remains, the navigation system must allow only the designated return location where Sergio is stationed. No other destination may be selected with that final credit.
+- Completing that return journey consumes the final credit; the card then has zero credits and cannot start another journey.
 - The final return location is the specific place where Sergio stands and issued the card; author its canonical scene/location ID and arrival anchor explicitly. Do not infer it from Sergio's NPC ID or from a scene name.
 - After the return journey is completed, the card has zero rides remaining and cannot initiate another journey.
-- The exact runtime representation, ride decrement timing, cancellation/refund behavior and save persistence remain to be designed.
+- The exact runtime representation, credit commit timing for a completed ride, interrupted-transition handling and save persistence remain to be designed. Cancelling destination selection before confirmation does not consume a credit.
 - This is story canon, not evidence that scooter rental, card inventory, travel UI or the World Registry is implemented.
 
 ## 9. Current status
 
-- User approved the world scope Villena and El Morrón, scooter travel at selected outdoor locations, and a visible mount/ride-out/ride-in/brake/dismount sequence for scooter journeys. Walking scene-to-scene exits are also valid.
+- User approved the world scope Villena and El Morrón, scooter travel at explicitly authored outdoor locations, and the complete mount → mounted navigation window → ride-out → ride-in → reverse-mount dismount sequence. A valid Sergio ride card is mandatory; one credit is charged per journey and the final credit is reserved for returning to Sergio. Walking scene-to-scene exits are also valid.
 - This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, ride/mount/dismount animation assets, source code or deployment have been implemented.
 - Next dependency: establish the canonical location inventory and which scenes are outdoor/indoor before authoring routes or map markers.
 
