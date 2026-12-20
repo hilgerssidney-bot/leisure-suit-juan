@@ -84,6 +84,52 @@
       ],
       exits:[],
       depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:.90}],layers:["background","behind-characters","characters","foreground"]}
+    },
+
+    {
+      id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},
+      background:{src:"assets/scenes/scene-02-living-room/SC02_LivingRoom_Base.png"},
+      maps:{bump:"assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png",walkable:"assets/scenes/scene-02-living-room/SC02_Walkable_Mask.png",depth:"assets/scenes/scene-02-living-room/SC02_Depth_Map.png",hotspotIds:"assets/scenes/scene-02-living-room/SC02_Hotspot_ID_Map.png"},
+      walkable:[poly("living-room-floor",[{x:0,y:405},{x:180,y:400},{x:300,y:390},{x:390,y:385},{x:560,y:380},{x:690,y:378},{x:745,y:382},{x:820,y:395},{x:960,y:395},{x:960,y:540},{x:0,y:540}])],
+      obstacles:[
+        poly("tv-cabinet",[{x:0,y:365},{x:205,y:365},{x:205,y:465},{x:0,y:465}]),
+        poly("coffee-table",[{x:205,y:390},{x:405,y:390},{x:405,y:485},{x:205,y:485}]),
+        poly("sofa",[{x:420,y:205},{x:665,y:205},{x:665,y:390},{x:420,y:390}]),
+        poly("armchair",[{x:350,y:310},{x:510,y:310},{x:510,y:435},{x:350,y:435}]),
+        poly("sideboard",[{x:390,y:330},{x:650,y:330},{x:650,y:420},{x:390,y:420}]),
+        poly("dining-table",[{x:820,y:280},{x:960,y:280},{x:960,y:540},{x:820,y:540}]),
+        poly("bookcase",[{x:390,y:125},{x:650,y:125},{x:650,y:335},{x:390,y:335}])
+      ],
+      characters:[
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:260,y:505,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
+        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:710,y:505,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64}}
+      ],
+      entryPoints:[{id:"start",x:500,y:505,facing:"up"}],
+      objects:[
+        {id:"bathroom-door",name:"Bathroom door",anchor:{x:260,y:300},interactionPoints:[{x:280,y:410},{x:330,y:410}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"garden-doors",name:"Garden doors",anchor:{x:845,y:300},interactionPoints:[{x:780,y:420},{x:820,y:420}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"sofa",name:"Sofa",anchor:{x:520,y:370},interactionPoints:[{x:410,y:440},{x:570,y:440}],layer:"characters",verbs:["LOOK","USE"]},
+        {id:"coffee-table",name:"Coffee table",anchor:{x:300,y:465},interactionPoints:[{x:180,y:500},{x:430,y:500}],layer:"characters",verbs:["LOOK","USE"]},
+        {id:"television",name:"Television",anchor:{x:105,y:350},interactionPoints:[{x:210,y:455}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"bookcase",name:"Bookcase",anchor:{x:520,y:320},interactionPoints:[{x:380,y:440},{x:670,y:440}],layer:"background",verbs:["LOOK"]}
+      ],
+      hotspots:[
+        rect("bathroom-door","Bathroom door",185,75,150,325,"The door leads to Juan's bathroom. The little shower sign leaves no doubt.",["LOOK","USE"]),
+        rect("garden-doors","Garden doors",735,55,225,350,"The open French doors lead straight out to Juan's sunny garden.",["LOOK","USE"]),
+        rect("sofa","Sofa",340,205,325,180,"A deep red sofa. The throw blanket has slipped halfway onto the floor."),
+        rect("television","Television",25,215,165,150,"An old CRT television. It looks ready for a night of questionable programming.",["LOOK","USE"]),
+        rect("tv-cabinet","TV cabinet",0,365,205,100,"A sturdy wooden cabinet full of tapes and old electronics.",["LOOK","OPEN","CLOSE"]),
+        rect("bookcase","Bookcase",390,125,260,210,"A crowded bookcase with novels, travel guides and a few suspiciously glossy magazines."),
+        rect("coffee-table","Coffee table",205,390,200,95,"The coffee table is cluttered with a magazine, a drink and an ashtray.",["LOOK","USE"]),
+        rect("armchair","Armchair",350,310,160,125,"A matching red armchair, angled toward the television."),
+        rect("sideboard","Sideboard",390,330,260,90,"A wooden sideboard with drawers and assorted ornaments.",["LOOK","OPEN","CLOSE"]),
+        rect("castle-picture","Castle picture",870,60,90,165,"A framed view of Villena's castle, proudly watching over the room."),
+        rect("rug","Living-room rug",95,390,665,145,"A richly patterned rug anchors the seating area."),
+        rect("potted-plant","Potted plants",0,150,185,215,"Several leafy plants soften the corners of the room."),
+        rect("dining-table","Dining table",800,280,160,250,"A small dining table with a lace cloth and a bowl of oranges.")
+      ],
+      exits:[],
+      depth:{scaleByFootY:[{y:380,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
