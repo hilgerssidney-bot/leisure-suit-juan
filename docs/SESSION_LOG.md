@@ -307,3 +307,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - El Pirata scooter access remains disabled pending explicit physical scooter object placement and coordinates, despite the approved terrace intent.
 - Added a regression test for the location inventory and scooter metadata. Commit `352d73bf47f79c234d12a39bacd91ba41bbd1c3d`.
 - Cloudflare Cloud Save was not used because no authenticated browser/password session is available here; canonical GitHub source was updated directly.
+
+
+### El Pirata removed — 20 Dec 2026
+
+- User confirmed complete removal of El Pirata from game and Scene Lab.
+- Removed canonical scene data, Scene Bible registration, Scene Lab and legacy runtime bar interactions, runtime hotspot mapping, adapter/schema tests, and `assets/el-pirata.png`.
+- Legacy playable runtime now registers only Bedroom; its door no longer transitions to the removed location. Other canonical scenes remain in Scene Lab and their authored exits are preserved.
+- Automated validation and deployed browser QA pending.
