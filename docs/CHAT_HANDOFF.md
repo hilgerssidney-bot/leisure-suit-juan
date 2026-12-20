@@ -1638,4 +1638,4 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 
 - User clarified that the flow should proceed without any boarding/dismount animation. Do not author or wait for reversible boarding frames for this interaction.
 - `patinete-flow-preview.html` now brakes at `(875,500)`, then changes directly from the riding animation to the existing idle/walking Juan sprite positioned beside the parked patinette (`x = scooterPosition.x - 55`). The parked scooter remains visible. The bridge dismount phase completes immediately after this state change.
-- The 3-second mounted pause and CITY RIDES selector are unchanged. Regression test updated to assert arrival stop, direct walking-state switch and no reverse-boarding UI/hooks. Preview-only change; no production runtime or Cloudflare Worker deployment.
+- The mounted pause is now 2 seconds before the CITY RIDES selector opens. Regression test updated to assert arrival stop, direct walking-state switch and no reverse-boarding UI/hooks. Preview-only change; no production runtime or Cloudflare Worker deployment.
