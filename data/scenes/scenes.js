@@ -120,7 +120,7 @@
       ],
       characters:[
         {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:350,y:475,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:48,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
-        {id:"maricarmen",name:"MariCarmen",enabled:true,spawn:{x:430,y:390,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/maricarmen/gardening/frames/garden-water-01.png"},scale:{height:246}},
+        {id:"maricarmen",name:"MariCarmen",enabled:true,spawn:{x:430,y:390,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/maricarmen/gardening/frames/garden-water-01.png",idleFrames:Array.from({length:10},(_,i)=>"assets/characters/maricarmen/gardening/frames/garden-water-"+String(i+1).padStart(2,"0")+".png"),frameMs:180},scale:{height:246}},
       ],
       entryPoints:[{id:"start",x:480,y:500,facing:"up"}],
       objects:[
