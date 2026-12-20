@@ -187,7 +187,7 @@ const sergioDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='ser
 const sergioIdleFrames=(sergioDef?.sprite.idleFrames||[sergioDef?.sprite.idle].filter(Boolean)).map((src,i)=>{const image=new Image();image.alt='Sergio idle pose '+(i+1);image.src=assetUrl(src);return image;});
 const sergioWalkFrames=loadActorFrames(sergioDef?.sprite.walkFrames,'Sergio walk');
 const sergioTalkFrames=loadActorFrames(sergioDef?.sprite.talkFrames,'Sergio talk');
-const SERGIO_FRAME_MS=sergioDef?.sprite.frameMs||170,SERGIO_IDLE_MIN=sergioDef?.sprite.idleFrameMinMs||900,SERGIO_IDLE_MAX=sergioDef?.sprite.idleFrameMaxMs||2600;
+const SERGIO_FRAME_MS=sergioDef?.sprite.frameMs||170,SERGIO_IDLE_MIN=sergioDef?.sprite.idleFrameMinMs||900,SERGIO_IDLE_MAX=sergioDef?.sprite.idleFrameMaxMs||2600,SERGIO_HEIGHT=sergioDef?.scale?.height||190,SERGIO_SCALE_MULTIPLIER=sergioDef?.scale?.multiplier||1;
 const labSceneSelect=document.querySelector('#lab-scene');
 const maricarmenWalkTest=document.querySelector('#maricarmen-walk-test');
 maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
@@ -507,7 +507,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
   if(bobiSprite.complete&&bobiSprite.naturalWidth>0){
    actors.push({footY:bobi.y,draw(){
-    const bh=104*characterScale(bobi.y)*sceneScale('npc'),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);
+    const bh=(bobiAuthored?.scale?.height||104)*(bobiAuthored?.scale?.multiplier||1)*characterScale(bobi.y)*sceneScale('npc'),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);
     ctx.save();
     if(bobi.facing==='left'){ctx.translate(bobi.x,bobi.y);ctx.scale(-1,1);ctx.drawImage(bobiSprite,-bw/2,-bh,bw,bh);}
     else ctx.drawImage(bobiSprite,bobi.x-bw/2,bobi.y-bh,bw,bh);
@@ -520,7 +520,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   const ready=frames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
   const actorFrame=ready.length?ready[sergio.frame%ready.length]:null;
   if(actorFrame)actors.push({footY:sergio.y,draw(){
-   const sh=190*characterScale(sergio.y)*sceneScale('npc'),sw=sh*(actorFrame.naturalWidth/actorFrame.naturalHeight);
+   const sh=SERGIO_HEIGHT*SERGIO_SCALE_MULTIPLIER*characterScale(sergio.y)*sceneScale('npc'),sw=sh*(actorFrame.naturalWidth/actorFrame.naturalHeight);
    ctx.save();const flipSergio=sergio.mode==='talk'?false:sergio.facing==='left';if(flipSergio){ctx.translate(sergio.x,sergio.y);ctx.scale(-1,1);ctx.drawImage(actorFrame,-sw/2,-sh,sw,sh);}else ctx.drawImage(actorFrame,sergio.x-sw/2,sergio.y-sh,sw,sh);ctx.restore();
   }});
  }
@@ -531,7 +531,7 @@ sceneVisuals.drawForeground(fctx,sceneIds[scene]);
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
-function objectAt(mx,my){if(sergioActive()){const sh=190*characterScale(sergio.y)*sceneScale('npc'),sw=sh*.8;if(mx>=sergio.x-sw*.6&&mx<=sergio.x+sw*.6&&my>=sergio.y-sh&&my<=sergio.y+8)return 'Sergio';}const mariDef=(currentSceneDefinition()?.characters||[]).find(ch=>ch.id==='maricarmen');if(mariDef){const mariX=mariDef.spawn.x,mariY=mariDef.spawn.y,mariHeight=mariDef.scale?.height||MARICARMEN_RENDER_HEIGHT;if(mx>=mariX-75&&mx<=mariX+75&&my>=mariY-mariHeight&&my<=mariY)return 'MariCarmen';}if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){if(sergioActive()){const sh=SERGIO_HEIGHT*SERGIO_SCALE_MULTIPLIER*characterScale(sergio.y)*sceneScale('npc'),sw=sh*.8;if(mx>=sergio.x-sw*.6&&mx<=sergio.x+sw*.6&&my>=sergio.y-sh&&my<=sergio.y+8)return 'Sergio';}const mariDef=(currentSceneDefinition()?.characters||[]).find(ch=>ch.id==='maricarmen');if(mariDef){const mariX=mariDef.spawn.x,mariY=mariDef.spawn.y,mariHeight=mariDef.scale?.height||MARICARMEN_RENDER_HEIGHT;if(mx>=mariX-75&&mx<=mariX+75&&my>=mariY-mariHeight&&my<=mariY)return 'MariCarmen';}if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit&&Array.isArray(hit.approach)&&hit.approach.length)return hit.approach;
  if(isKey||hit.name==='Bedside table'||hit.name==='Bedside drawer')return [{x:185,y:470},{x:190,y:505}];
