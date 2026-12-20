@@ -44,7 +44,7 @@
       return {
         ...legacy,
         ...(bounds?{x:bounds.x,y:bounds.y,w:bounds.width,h:bounds.height}:{}),
-        ...(canonical?{canonicalId:canonical.id,look:canonical.look,approach:Array.isArray(canonical.approach)?canonical.approach.map(p=>({x:p.x,y:p.y})):legacy.approach}:{}),
+        ...(canonical?{canonicalId:canonical.id,look:canonical.look,actions:{...(canonical.actions||{})},stateKey:canonical.stateKey,approach:Array.isArray(canonical.approach)?canonical.approach.map(p=>({x:p.x,y:p.y})):legacy.approach}:{}),
         source:canonical?"scene-registry":"legacy-runtime"
       };
     });
