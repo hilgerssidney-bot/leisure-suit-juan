@@ -74,8 +74,8 @@
       if(!password){this.cloudStatus('Enter your Upload Manager password first.');return}
       this.cloudPassword=password;
       try{const response=await this.cloudRequest('GET');if(!response.ok)throw new Error(response.error||'Cloud connection failed.');this.cloudReady=true;
-        if(response.exists&&response.draft&&Array.isArray(response.draft.exits)){this.drafts[this.scene.id]=cloneExits(response.draft.exits);this.scene.exits=cloneExits(response.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Connected · '+this.scene.name+' cloud draft restored.');}
-        else{this.queueCloudSave();this.cloudStatus('Connected · this scene will be backed up to cloud.');}
+        if(response.exists&&response.draft&&Array.isArray(response.draft.exits)&&!Object.prototype.hasOwnProperty.call(this.drafts,this.scene.id)){this.drafts[this.scene.id]=cloneExits(response.draft.exits);this.scene.exits=cloneExits(response.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Connected · '+this.scene.name+' cloud draft restored.');}
+        else{this.$('exit-cloud-password').value='';this.queueCloudSave();this.cloudStatus('Connected · local draft kept and backed up to cloud.');}
       }catch(error){this.cloudReady=false;this.cloudPassword='';this.cloudStatus('Cloud connection failed · '+error.message);}
     }
     cloudStatus(message){this.$('exit-cloud-status').textContent=message;}
@@ -93,7 +93,7 @@
       this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
       this.render();if(this.cloudReady){this.cloudStatus('Cloud connected · '+this.scene.name);this.restoreCloudScene();}
     }
-    async restoreCloudScene(){const sceneId=this.scene.id;try{const result=await this.cloudRequest('GET');if(!result.ok)throw new Error(result.error);if(this.scene.id!==sceneId)return;if(result.exists&&result.draft&&Array.isArray(result.draft.exits)){this.scene.exits=cloneExits(result.draft.exits);this.drafts[sceneId]=cloneExits(result.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Cloud draft restored · '+sceneId);}else this.queueCloudSave();}catch(error){this.cloudStatus('Cloud restore failed · '+error.message);}}
+    async restoreCloudScene(){const sceneId=this.scene.id;try{const result=await this.cloudRequest('GET');if(!result.ok)throw new Error(result.error);if(this.scene.id!==sceneId)return;if(result.exists&&result.draft&&Array.isArray(result.draft.exits)){if(Object.prototype.hasOwnProperty.call(this.drafts,sceneId)){this.queueCloudSave();this.cloudStatus('Local draft kept · '+sceneId+' (cloud copy will be updated).');}else{this.scene.exits=cloneExits(result.draft.exits);this.drafts[sceneId]=cloneExits(result.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Cloud draft restored · '+sceneId);}}else this.queueCloudSave();}catch(error){this.cloudStatus('Cloud restore failed · '+error.message);}}
     point(e){
       const r=this.canvas.getBoundingClientRect();
       return {x:clamp((e.clientX-r.left)*960/r.width,0,959),y:clamp((e.clientY-r.top)*540/r.height,0,539)};
