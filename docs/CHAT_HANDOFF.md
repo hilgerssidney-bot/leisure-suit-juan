@@ -746,3 +746,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Canonical hotspots added for the bowl of oranges and the small metal lockbox inside the bookcase cupboard. The orange supports PICK UP; the lockbox supports LOOK, OPEN and USE.
 - Scene Lab PICK UP adds a single `Orange` inventory item (5 temporary test points). The lockbox remains locked and provides the father-related narrative clue. No unlock solution or contents are implemented yet.
 - Changes are committed in `data/scenes/scenes.js` (`e2f2045`) and `scene-lab.html` (`cdfd0df`). CI/browser QA status must be checked separately.
+
+
+## New NPC: MariCarmen — 20 Dec 2026
+
+- User introduced MariCarmen as a new NPC. Record as NPC-004 in `docs/NPC_BIBLE.md`.
+- Dutch woman, age 45, petite, blonde. Juan's friend with benefits.
+- Two visual states: bikini while working in the garden; glamorous outfit for a night out. Preserve recognisable identity between states; keep presentation non-explicit.
+- Personality, dialogue, exact garden scene placement, puzzle/gameplay role and detailed outfit design remain unspecified. Do not invent these details.
+- Character brief recorded in NPC Bible and continuity rules in Production Rulebook. Visual character sheet and sprite production have not yet started and require user approval.
