@@ -63,7 +63,7 @@ test('complete flow preview walks Juan to the parked scooter and skips mounting 
 
 test('flow preview holds the mounted pose for two seconds before opening navigation',async()=>{
  const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
- assert.match(html,/setTimeout\(\(\)=>\{mountTimer=0;add\('3 seconden voorbij\. Navigatiesysteem opent\.'\);complete\(\);\},3000\)/);
+ assert.match(html,/setTimeout\(\(\)=>\{mountTimer=0;add\('2 seconden voorbij\. Navigatiesysteem opent\.'\);complete\(\);\},2000\)/);
  assert.match(html,/phase='mounted';x=scooterPosition\.x;ride\.reset\(\);draw\(\)/);
  assert.match(html,/height=walkHeight\*\(724\/596\)/);
  assert.match(html,/const dh=walkHeight/);
@@ -74,8 +74,8 @@ test('flow preview holds the mounted pose for two seconds before opening navigat
 test('complete flow arrival stops at the scooter anchor and switches directly to walking Juan',async()=>{
  const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
  assert.match(html,/function animate\(next,start,direction,done,endX=null\)/);
- assert.match(html,/function arrival\(p\)\{add\('Arrival ride-in: Juan stops at the original parked-scooter position\.'\);animate\('arrival',-160,1,p\.complete,scooterPosition\.x\);\}/);
- assert.match(html,/function dismount\(p\)\{phase='dismounted';x=scooterPosition\.x-55;draw\(\);add\('Juan stapt direct over naar zijn wandelpose\. De patinette blijft geparkeerd op de aankomstplek\.'\);p\.complete\(\);\}/);
+ assert.match(html,/function arrival\(p\)\{add\('Arrival ride-in: Juan stops at the authored scooter approach anchor\.'\);animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\);\}/);
+ assert.match(html,/function dismount\(p\)\{phase='dismounted';x=arrivalAnchor\.x-55;draw\(\);add\('Juan stapt direct over naar zijn wandelpose\. De patinette blijft geparkeerd op de aankomstplek\.'\);p\.complete\(\);\}/);
  assert.match(html,/phase==='idle'\|\|phase==='approach'\|\|phase==='dismounted'/);
  assert.match(html,/dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'/);
  assert.doesNotMatch(html,/playReverse|REVERSE BOARDING|COMPLETE DISMOUNT/);
@@ -87,7 +87,7 @@ test('all five transit stages advance only after crossing their configured exit 
  for(const id of ['villena-street','villena-plaza','avenida-constitucion','campo','estadio-la-solana']) assert.ok(travel.includes("id:'"+id+"'"),`missing transit stage ${id}`);
  assert.match(html,/x\+=sign\*pxPerMs\*dt;\s*const exited=sign<0\?x< -180:x>W\+180;/);
  assert.match(html,/const nextStage=stages\[nextPhase-1\]/);
- assert.match(html,/Transit '\+phase\+'\/5 complete/);
+ assert.match(html,/Transit '\+phase\+'\/2 complete/);
 });
 
 test('destination arrival always enters from left and clamps at scooter parking anchor',async()=>{
@@ -97,4 +97,12 @@ test('destination arrival always enters from left and clamps at scooter parking 
  assert.match(html,/x=Math\.min\(target,x\+step\)/);
  assert.match(html,/Arrival complete: Juan entered from the LEFT, stopped at the parked patinette anchor/);
  assert.match(html,/const backgrounds=Array\.from\(\{length:stages\.length\+2\}/);
+});
+
+test('flow preview uses canonical world data and the dedicated scooter arrival entry point',async()=>{
+ const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
+ assert.match(html,/LSJSceneWorldIndex\.buildWorldRegistry\(sceneRegistry\)/);
+ assert.match(html,/connection\.entryPointId==='patinete-arrival'/);
+ assert.match(html,/arrivalAnchor=scene\.entryPoints\.find\(point=>point\.id==='patinete-arrival'\)/);
+ assert.match(html,/p\.complete\(\),arrivalAnchor\.x/);
 });
