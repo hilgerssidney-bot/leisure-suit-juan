@@ -12,7 +12,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,5);
+  assert.equal(scenes.length,4);
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
@@ -21,12 +21,6 @@ test('Bedroom hotspot definitions include current authored objects and responses
   assert.equal(bedroom.hotspots.length,13);
   assert.ok(bedroom.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
   assert.ok(bedroom.hotspots.some(h=>h.id==='bedside-drawer'&&h.actions.OPEN==='open-bedside-drawer'));
-});
-
-test('El Pirata hotspot definitions include current authored objects',()=>{
-  const bar=scenes.find(scene=>scene.id==='el-pirata');
-  assert.equal(bar.hotspots.length,12);
-  assert.ok(bar.hotspots.some(h=>h.id==='barman'&&h.verbs.includes('TALK')));
 });
 
 test("Juan's Living Room includes its scene maps, two roaming NPCs, and both door hotspots",()=>{
@@ -88,7 +82,7 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
 });
 
 test('canonical world-location metadata classifies all scenes and registers only the authored garden scooter',()=>{
-  const expected={bedroom:['villena-bedroom','indoor'], 'el-pirata':['el-pirata','outdoor'], 'living-room':['juans-living-room','indoor'], 'juans-garden':['juans-garden','outdoor'], 'outside-juans-garden':['outside-juans-garden','outdoor']};
+  const expected={bedroom:['villena-bedroom','indoor'], 'living-room':['juans-living-room','indoor'], 'juans-garden':['juans-garden','outdoor'], 'outside-juans-garden':['outside-juans-garden','outdoor']};
   for(const [sceneId,[locationId,environment]] of Object.entries(expected)){
     const scene=scenes.find(item=>item.id===sceneId);
     assert.equal(scene.worldLocation.id,locationId);
@@ -102,7 +96,7 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.equal(outside.scooter.position.y,465);
   assert.equal(outside.scooter.approach.x,730);
   assert.equal(outside.scooter.approach.y,500);
-  for(const id of ['bedroom','el-pirata','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
+  for(const id of ['bedroom','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
