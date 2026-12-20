@@ -23,7 +23,7 @@ test('canonical hotspot geometry replaces mapped legacy geometry without losing 
  assert.equal(result[1].source,'legacy-runtime');
 });
 test('all mapped Bedroom and El Pirata runtime targets resolve explicitly',()=>{
- for(const [sceneId,names] of [['bedroom',['Bedside table','Bedroom door','Window','Dresser']],['el-pirata',['Barman','Bar door','Menu board','Counter']]]){
+ for(const [sceneId,names] of [['bedroom',['Bedside table','Bedroom door','Window','Dresser','Bed','Bedside drawer','Bedroom chair','Bedroom carpet','Balcony shutters','Potted plant']],['el-pirata',['Barman','Bar door','Menu board','Counter','Bar stools','Wall mirror','Framed photograph','Tapas poster','Cafe table','Cafe chairs','Floor tiles','Terrace plants']]]){
   const scene=scenes.find(s=>s.id===sceneId);
   const legacy=names.map(name=>({name,x:1,y:2,w:3,h:4,look:'legacy'}));
   const result=adapter.buildRuntimeHotspots(sceneId,scene,legacy);
