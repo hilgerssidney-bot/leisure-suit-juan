@@ -90,3 +90,12 @@ The first shared-schema slice is committed:
 - Drafts restore when the same browser profile reopens Scene Lab. They do not sync across devices or browser profiles.
 - The editor offers **COPY PROJECT PATCH** for one-click clipboard export and **DOWNLOAD BACKUP** as a fallback. The patch contains only the selected scene ID and its exit array.
 - A copied/downloaded patch is not itself a GitHub publish. Canonical scene data changes only after review and a separate GitHub commit. Direct in-page GitHub publishing would require a separately authenticated integration and must not expose credentials in client code.
+
+
+## Read-only export of all Cloudflare scene drafts — 20 Dec 2026
+
+- Scene Lab's Character Scale panel includes **EXPORT ALL CLOUD DRAFTS**.
+- The export reads both exit drafts (`/__updates/api/scenes/<sceneId>`) and scale drafts (`/__updates/api/scales/<sceneId>`) from Cloudflare for every scene in `LSJSceneData`, including draft scenes such as El Pirata.
+- The export is read-only. It downloads one JSON file with per-scene exits, actor/NPC scaling multipliers and source timestamps. Missing cloud drafts are represented as `null`; they are not replaced with canonical values.
+- The Upload Manager password is entered in the existing scale panel and is used only for the browser requests. It is not embedded in source or included in the export.
+- Export is a backup/transfer step, not a publish. Review and merge into `data/scenes/scenes.js` is still required before GitHub publication.
