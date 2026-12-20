@@ -48,7 +48,7 @@ test('runtime consumes canonical hotspots for every registered scene',()=>{
    assert.equal(hotspot.canonicalId,source.id);
    assert.deepEqual([hotspot.x,hotspot.y,hotspot.w,hotspot.h],[source.bounds.x,source.bounds.y,source.bounds.width,source.bounds.height]);
    assert.equal(hotspot.look,source.look);
-   assert.deepEqual(hotspot.verbs,source.verbs);
+   assert.equal(JSON.stringify(hotspot.verbs),JSON.stringify(source.verbs));
   });
  }
 });
