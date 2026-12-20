@@ -214,3 +214,14 @@ User-approved design:
 - Environment classification: Bedroom = indoor; Living Room = indoor; Garden = outdoor. The user's phrase “3 binnenlocaties in Villena” is recorded as three locations within Villena / Juan's home, not as a claim that the garden is physically indoors.
 - Only Bedroom currently exists as a canonical scene. Living Room and Garden are planned scene additions; no scene IDs, exits, entry anchors, assets or routes have been implemented or approved yet.
 - Do not relocate these home scenes to El Morrón. The wider world scope remains Villena and El Morrón.
+
+## Living Room revised artwork integration — 2026-12-20
+
+- User confirmed revised SC02 assets were imported through Production Upload Manager.
+- New background composition: full red two-seat sofa; no separate coffee table or armchair; open bookcase cupboard with father's lockbox; orange bowl on dining table; left wooden door back to Bedroom; open garden doors.
+- Canonical scene data was updated to match: removed coffee-table, armchair and sideboard scene records; revised collision polygons, hotspots, object anchors, Juan entry and Bóbi/Nigel spawns; added the behind-sofa corridor and Bedroom-door approach.
+- Cabinet initial state is open. The overlay asset is not a complete closed/open alternate-state pair; no working close animation is claimed.
+- Scene doors are still local hotspots only. No Bedroom or Garden exit destination/arrival anchor was inferred.
+- Commits: 4bdcde9982e46e7eee33afcf010c0fc99de2a4d8 (scene data) and a89282f2688f293136885cf95aad18ba8273a757 (tests).
+- Asset ZIP was actually named SC02_LivingRoom_assets_v04.zip; earlier response's v05 filename was incorrect. Seven PNGs were packaged.
+- Pending: GitHub Actions validation, Production Scene Lab hard-refresh, route/actor browser QA and any geometry tuning based on observed results.
