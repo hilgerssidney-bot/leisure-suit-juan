@@ -3,6 +3,7 @@
 Last reconciled: 2026-12-20
 
 ## Active
+- [x] Add an isolated patinette animation preview page linked from Scene Lab. It reads the canonical Outside Juan's Garden scooter position/depth scale and the eight canonical ride frames; it does not activate runtime travel or touch player saves. Browser asset/render QA remains pending.
 - [x] Add direct on-scene selection, dragging to move, and edge/corner handles to resize existing Scene Lab exits. Persist edits to the per-scene browser/cloud draft. Automated source regression test added; live mouse/touch QA remains pending.
 - [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and other active scenes retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
 - [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
