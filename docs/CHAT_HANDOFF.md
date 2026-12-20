@@ -1,3 +1,8 @@
+### Verification update — Juan's Garden draft
+
+- Scene Lab validation run `50598837770` (workflow run 78) passed after updating a stale Worker-response assertion in `tests/scene-exit-editor.test.mjs`.
+- The deployment workflow for the current main head was still in progress at the time of this note. Do not claim the Production Scene Lab has the new draft until deployment completes and the scene is confirmed in the browser.
+
 ## Juan's Garden — blockout artwork v01 prepared — 20 Dec 2026
 
 - User approved the blockout composition and walk-plane.
