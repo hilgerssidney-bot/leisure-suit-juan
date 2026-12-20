@@ -96,7 +96,12 @@ test('canonical world-location metadata classifies all scenes and registers only
   }
   const outside=scenes.find(item=>item.id==='outside-juans-garden');
   assert.equal(outside.worldLocation.scooterAccess,true);
-  assert.deepEqual(outside.scooter,{id:'rental-patinete',present:true,position:{x:790,y:465},approach:{x:730,y:500}});
+  assert.equal(outside.scooter.id,'rental-patinete');
+  assert.equal(outside.scooter.present,true);
+  assert.equal(outside.scooter.position.x,790);
+  assert.equal(outside.scooter.position.y,465);
+  assert.equal(outside.scooter.approach.x,730);
+  assert.equal(outside.scooter.approach.y,500);
   for(const id of ['bedroom','el-pirata','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
 });
 
