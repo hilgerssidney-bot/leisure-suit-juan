@@ -282,3 +282,17 @@ The user clarified that Juan's home locations are in **Villena**, not El Morrón
 | Garden | Outdoor | Planned; not yet implemented |
 
 “Three locations in Villena” describes the location grouping. The garden remains an outdoor environment despite belonging to the home. Do not classify all three as indoor. Do not invent scene IDs, scene connections, exits, entry anchors, scooter placement or map positions. Scene Lab authoring and explicit route decisions remain future work.
+
+
+## Sergio presence and Interaction Manager event
+
+The approved Sergio NPC lifecycle is:
+
+- Waiting: cycle his three idle poses with varied pauses.
+- Conversation: play the four-frame talk sequence, then return to waiting behavior.
+- Card handover: after the card is successfully added to Juan's inventory/state, fire Interaction Manager event `SERGIO_WALKOFF` immediately.
+- Walk-off: play the six walk frames while moving Sergio right until fully beyond the scene boundary; set his presence state to absent.
+- Away: keep Sergio absent while rides/credits remain.
+- Return: only after the final ride/credit is consumed and Juan returns to the designated card-issuing location.
+
+This behavior is approved but not implemented. The current production runtime remains the legacy Bedroom/El Pirata loop and does not yet expose an Interaction Manager or ride-credit travel runtime. Implement against those systems when available; do not substitute timers or scene-only toggles.
