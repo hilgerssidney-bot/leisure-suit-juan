@@ -1,5 +1,15 @@
 # Leisure Suit Juan — Chat Handoff
 
+## Scene Lab exit draft persistence — 20 Dec 2026
+
+- User reported that a previously drawn exit was not saved. Current source inspection confirmed exits existed only in browser memory and the export download; canonical `data/scenes/scenes.js` still had empty exit arrays.
+- Added per-scene authoring-draft autosave in `js/scene/exit-editor.js` using the dedicated browser key `lsj-scene-exit-drafts-v1`. Each edit/create/delete saves only the current scene's exit array; switching scenes restores that scene's own draft; reloading the same browser restores drafts. This storage is authoring data, separate from Scene Lab test state and player saves.
+- Added unique exit-ID allocation after deletions and fixed selection tracking when an exit ID is edited. Export now emits a versioned project patch and delays Blob URL revocation.
+- Important limitation: this is browser-local persistence, not cloud sync and not a GitHub commit. Browser storage clearing or changing devices can still lose drafts. `EXPORT PROJECT DATA` downloads a JSON patch; canonical scene data remains unchanged until reviewed and committed.
+- Code commits: `be91105f4f04a9fd1efc482e1bf3f891028f9ddc` and tests `5b50f742c4cbe1d270375e9f793f79895cf624c8`. Automated validation and Pages deployment must be verified before describing the feature as live.
+- Next: verify GitHub Actions validation and Pages deployment, then user-test autosave by drawing an exit, switching Bedroom/El Pirata, refreshing, and checking each scene independently. A later cloud-save/GitHub commit integration remains a separate task requiring a secure authenticated backend.
+
+
 Last updated: 2026-12-19
 
 ## Current Scene 1 bedroom integration — 19 Dec 2026
