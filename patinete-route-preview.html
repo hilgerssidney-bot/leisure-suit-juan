@@ -54,7 +54,7 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 'use strict';
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const VERSION='20261220-patinette-route-test-v2-five-transit-scenes';
+const VERSION='20261220-patinette-route-test-v3-transition-fix';
 const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
@@ -108,9 +108,19 @@ function tick(now){
  const pxPerMs=.34*speed;
  if(phase===0){x-=pxPerMs*dt;if(x< -180)startPhase(1,W+160);}
  else if(phase>0&&phase<=stages.length){
-  const stage=stages[phase-1],sign=stage.direction==='left'?-1:1,exited=sign<0?x< -180:x>W+180;
+  const stage=stages[phase-1],sign=stage.direction==='left'?-1:1;
   x+=sign*pxPerMs*dt;
-  if(exited){if(stopAfter===phase){playing=false;last=0;addLog(stage.id+' complete: Juan exited '+stage.exitEdge+'.');}else startPhase(phase+1,stage.entryEdge==='right'?W+160:-180);}
+  const exited=sign<0?x< -180:x>W+180;
+  if(exited){
+   addLog('Transit '+phase+'/5 complete: '+stage.id+' · exit '+stage.exitEdge+'.');
+   if(stopAfter===phase){playing=false;last=0;}
+   else{
+    const nextPhase=phase+1;
+    const nextStage=stages[nextPhase-1];
+    if(nextStage)startPhase(nextPhase,nextStage.entryEdge==='right'?W+160:-180);
+    else startPhase(stages.length+1,-180);
+   }
+  }
  }
  else{
   const target=source.scooter.position.x;
