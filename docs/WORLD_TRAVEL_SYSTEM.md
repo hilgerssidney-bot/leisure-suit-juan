@@ -1,0 +1,196 @@
+# World Map & Patinete Travel System
+
+Status: approved design direction; implementation not started.
+Decision date: 2026-12-20.
+Project: Leisure Suit Juan.
+Canonical branch: `main`.
+
+## 1. Player-facing concept
+
+The game world is the connected area of **Villena and El Morrón**. Juan travels between outdoor locations using an electric rental kick scooter (Spanish: *patinete eléctrico*).
+
+There is no free-roaming open-world simulation and no magical point-to-point teleport. The scooter is a diegetic travel interface:
+
+1. At every outdoor scene, a rentable electric scooter is present as a scene-authored object.
+2. Juan walks to it and interacts with it.
+3. He activates its navigation interface (phone/display presentation is a visual implementation detail to be authored).
+4. The player chooses an available destination.
+5. The current scene rolls/slides out into a short travel transition.
+6. A route/travel interstitial may establish the journey.
+7. The destination scene rolls/slides in and Juan arrives at its authored arrival point.
+
+The destination selector is an illustrated, game-styled map, not a generic modern map application. It can show the wider Villena–El Morrón area while making available destinations legible and selectable.
+
+## 2. Design principles
+
+- **One coherent world:** all authored locations belong to the Villena–El Morrón game world.
+- **Physical transport:** scooter access is part of the scene and interaction fiction.
+- **No teleport presentation:** travel is visible through a transition and optional route interstitial.
+- **Progress-aware destinations:** only discovered/unlocked destinations are selectable.
+- **Scene Lab leads:** Scene Lab authors the scooter placement, interaction hotspot, exit/arrival anchors and scene-specific presentation. The world registry owns only cross-scene connectivity and travel metadata.
+- **No invented canon:** the only confirmed geographic scope at this decision is Villena and El Morrón. Specific venues, streets, roads, destination names, route topology, distances and travel times must be authored/approved before being treated as game canon.
+- **Keep the world manageable:** discrete point-and-click scenes connected by a world graph, not a continuous open-world map.
+
+## 3. Player flow
+
+### 3.1 Find and use a scooter
+- Every outdoor scene has one scooter instance, authored in that scene's canonical definition.
+- The scooter has a stable object/hotspot ID and normal scene interaction support.
+- LOOK describes the scooter; USE/INTERACT opens the navigation flow.
+- Juan must be able to reach the scooter through the scene's walkable navigation and approach points.
+- Interior scenes do not automatically receive a scooter. Indoor-to-outdoor transitions remain authored scene exits.
+
+### 3.2 Choose a destination
+- Open a full-screen or large overlay map, styled as an illustrated local tourist map.
+- Show Juan's current location distinctly.
+- Show available destinations as selectable markers; discovered but locked destinations may be shown in a muted/locked state only if the story design wants that information visible.
+- Unseen destinations are not exposed by default.
+- Each destination may have a short authored label/description. Do not invent destination copy in the technical layer.
+- Confirming a destination begins travel. Back/cancel returns to the current scene without changing location or game progress.
+
+### 3.3 Travel transition
+- Close the navigation overlay.
+- Roll/slide the current scene out of frame.
+- Optionally show a short stylised route line, road/countryside vignette or scooter travel animation. Keep this brief and skippable if it interrupts pacing.
+- Roll/slide the destination scene in.
+- Spawn Juan at the destination's authored arrival point, with the correct facing and safe walkable position.
+- Restore normal scene input only after the arrival transition completes.
+
+The transition direction, duration, route vignette assets and sound are presentation tuning values, not yet fixed.
+
+## 4. System ownership
+
+### Scene Lab / canonical scene data
+Scene Lab is authoritative for all scene-local content:
+- Scooter presence, visual asset, placement, scale, depth/layer and hotspot geometry.
+- Scooter LOOK and interaction text/action identifier.
+- Scooter approach point(s) and navigation reachability.
+- Scene exit portals and transition triggers.
+- Arrival anchors/entry points, facing and safe spawn placement.
+- Outdoor/indoor classification for the scene.
+- Any scene-local travel presentation elements.
+
+Scene Lab must preview/test scooter interaction, approach navigation, map launch, exit/arrival anchors and transition framing. Test state remains isolated from player saves.
+
+### World Registry
+A separate world-level data module owns cross-scene data:
+- Stable location ID and display name.
+- Reference to the canonical scene ID.
+- Map position/region placement in the illustrated map coordinate space.
+- Whether the location is outdoors and has a scooter access point.
+- Connected destination IDs / route edges.
+- Optional authored route presentation metadata.
+- Discovery/unlock condition identifiers.
+- Optional travel duration/cost only when explicitly designed and authored.
+
+It must not duplicate scene backgrounds, hotspots, local objects, walkable geometry or scene interaction definitions.
+
+### Travel Manager / runtime
+The generic runtime system owns:
+- Opening/closing the navigation UI.
+- Filtering destinations from current location, discovery state and unlock conditions.
+- Validating the selected route edge.
+- Coordinating transition, destination scene loading and arrival placement.
+- Preventing input during transitions and handling cancel/failure safely.
+- Updating the current location in player Game State.
+
+### Player Game State
+Persistent player state owns:
+- Current world location.
+- Discovered/unlocked destination flags.
+- Story/puzzle flags that gate routes.
+- Any future scooter availability, charge, fare or travel resource only if those mechanics are explicitly approved.
+
+Scene definitions and the World Registry remain authored data and are never mutated to store an individual player's progress. Scene Lab uses temporary test state only.
+
+## 5. Suggested data contract
+
+Illustrative shape only; this is not yet a committed runtime schema:
+
+```js
+{
+  id: "stable-location-id",
+  name: "Authored destination name",
+  sceneId: "canonical-scene-id",
+  map: { x: 0, y: 0, regionId: "authored-region-id" },
+  outdoor: true,
+  scooterAccess: true,
+  destinations: [
+    {
+      to: "another-stable-location-id",
+      unlockWhen: ["story.flag.identifier"],
+      travelPresentation: "authored-route-id"
+    }
+  ]
+}
+```
+
+Scene-local scene data would separately declare a scooter object and arrival anchors, for example:
+
+```js
+{
+  id: "patinete",
+  type: "travel-point",
+  verbs: ["LOOK", "USE"],
+  approach: [{ x: 0, y: 0 }],
+  action: "open-world-navigation"
+}
+```
+
+The example IDs and coordinates are placeholders, not approved locations or production values. Final field names must be reconciled with the current scene registry before implementation.
+
+## 6. Initial scope and exclusions
+
+### Included in the first playable slice
+- One world map covering the confirmed Villena and El Morrón scope.
+- World location/connection registry.
+- Scooter interaction in each outdoor scene that exists in the authored world.
+- Destination selection with current-location and unlock/discovery filtering.
+- Scene roll-out / destination roll-in transition.
+- Authored arrival anchors.
+- Scene Lab test controls for travel testing without altering player saves.
+- Automated validation of world graph integrity and scene references.
+
+### Not included unless separately approved
+- Continuous open-world scooter driving or steering.
+- Traffic, pedestrians, collision simulation or physics.
+- Battery, charging, rental payment, fines or scooter damage.
+- Real-world GPS, live routing or map APIs.
+- Realistic travel times/distances before the canonical locations and routes are established.
+- Fast travel without the scooter fiction.
+- Invented landmarks, roads, businesses or story locations.
+
+## 7. Validation and acceptance criteria
+
+A travel feature is not complete until:
+1. Every outdoor scene has exactly the intended scooter placement; no scooter is added to indoor scenes by assumption.
+2. Juan can pathfind to and interact with the scooter.
+3. The map opens from the scooter and can be cancelled safely.
+4. Only destinations valid from the current location and unlocked in player state can be selected.
+5. World graph edges reference existing location IDs and scene IDs.
+6. Every destination has a valid canonical scene and arrival anchor.
+7. Travel transitions cannot leave input stuck or duplicate scene instances.
+8. Juan arrives at a reachable, correctly faced position.
+9. Current location and discovery progress persist in player Game State, not scene definitions.
+10. Scene Lab travel tests do not read/write production player saves.
+11. Existing Bedroom and El Pirata interactions, inventory, dialogue, puzzles and scene transitions pass regression checks.
+12. Browser QA and user visual approval are recorded separately from automated tests and commits.
+
+## 8. Implementation sequence
+
+1. Inventory all current scene IDs and classify each as indoor/outdoor with the user; do not infer missing locations.
+2. Define the first approved location list and the connection graph for Villena and El Morrón.
+3. Extend the canonical scene schema for scooter objects, scene exits and arrival anchors, then validate it in Scene Lab.
+4. Create the World Registry and graph validation tests.
+5. Implement the navigation map UI and Travel Manager against the registry.
+6. Implement scene roll-out/roll-in and arrival handling.
+7. Add scooter/map/travel test controls to Scene Lab, isolated from player saves.
+8. Migrate Game Runtime to the same canonical scene data and world registry.
+9. Regression-test existing scenes and gameplay; browser-test; obtain user visual approval.
+10. Deploy only with the separately required explicit Production approval.
+
+## 9. Current status
+
+- User approved the concept: electric rental scooter/patinette at every outdoor location, destination chosen through scooter navigation, scene rolls out/in during travel, world scope is Villena and El Morrón.
+- This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, source code, assets or deployment have been implemented.
+- Next dependency: establish the canonical location inventory and which scenes are outdoor/indoor before authoring routes or map markers.
