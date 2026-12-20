@@ -549,6 +549,6 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 ## MariCarmen — character continuity
 
 - MariCarmen is a confirmed adult NPC: Dutch, 45, petite and blonde, Juan's friend with benefits.
-- Preserve two approved brief-level outfit states: a bikini while working in the garden, and a glamorous night-out look. Keep the same recognisable face, hairstyle and silhouette between states.
-- Keep all depictions non-explicit. Do not infer exclusivity, jealousy or deeper romantic commitment from the friends-with-benefits relationship.
-- Visual design and final sprite production require the user's approval of the character sheet before assets are produced.
+- Preserve the approved garden bikini and glamorous night-out outfit states, including the sheer pantyhose and heels in the glamour look. The approved MariCarmen wardrobe is the explicit design reference for her bikini state; do not add pantyhose to that state.
+- Keep the same recognisable face, blonde updo, petite silhouette and proportions between states. Keep all depictions non-explicit. Do not infer exclusivity, jealousy or deeper romantic commitment from the friends-with-benefits relationship.
+- The user approved master sheet v02 and authorized full-resolution asset production on 20 December 2026. Produce the complete applicable transparent sprite, animation, facial-expression and portrait package under `docs/NPC_ASSET_PRODUCTION_STANDARD.md`. Design approval, production completion, game readiness and in-game approval remain separate statuses.
