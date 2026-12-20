@@ -763,3 +763,14 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Sheet depicts adult Dutch blonde woman, 45, petite, with garden bikini and glamorous night-out states; portrait expressions, turnaround, and example idle/talk/walk poses.
 - This is a visual concept sheet only, not production-ready sprite assets. Await user review/approval before extracting or generating final transparent frames. Then create consistent frame sizes, test silhouette readability at scene scale, and build runtime asset package.
 - `docs/NPC_BIBLE.md` updated to record this draft and its approval gate.
+
+## Living Room revised artwork and scene geometry — 20 Dec 2026
+
+- User confirmed the revised Living Room asset package was uploaded/imported. Package actually generated as SC02_LivingRoom_assets_v04.zip with seven PNG files; an earlier assistant message called it v05 by mistake. Do not repeat v05.
+- Current canonical scene data has been aligned to the new artwork: full red sofa; no coffee table, separate armchair or sideboard; open bookcase cupboard with father's lockbox; orange bowl; visible left wooden door back to Bedroom; garden French doors.
+- Removed obsolete coffee-table/armchair/sideboard hotspots and collision polygons. Moved Juan entry and Bóbi/Nigel spawns to the open right-hand floor area. Added a narrow authored corridor behind the sofa and a Bedroom-door approach.
+- Bedroom door and garden doors remain local hotspots only; no exit destinations/arrival anchors have been bound.
+- Cabinet is recorded as initially open. The supplied cabinet overlay is not a complete closed/open replacement pair; do not claim a working close animation.
+- Commits: 4bdcde9 (scene data), a89282f (schema regression assertions).
+- CI status and browser navigation/visual QA are pending. Do not claim production code deployment or visual approval.
+- Next: check Scene Lab validation run; then hard-refresh Production Scene Lab, inspect the imported background and walk Juan from the entry around the sofa toward the Bedroom door and garden doors. Adjust geometry only from observed QA.
