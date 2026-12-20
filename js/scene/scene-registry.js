@@ -52,6 +52,7 @@
         if(x.id)exitIds.add(x.id);
         if(!validRect(x.bounds))e.push(at+' needs positive bounds {x,y,width,height}');
         else if(s.size&&(x.bounds.x<0||x.bounds.y<0||x.bounds.x+x.bounds.width>s.size.width||x.bounds.y+x.bounds.height>s.size.height))e.push(at+' bounds must stay inside the scene');
+        else if(s.size&&(x.bounds.x<0||x.bounds.y<0||x.bounds.x+x.bounds.width>s.size.width||x.bounds.y+x.bounds.height>s.size.height))e.push(at+' bounds must stay inside the scene');
         if(!x.destinationSceneId||typeof x.destinationSceneId!=='string')e.push(at+' needs an explicit destinationSceneId');
         if(!x.targetEntryPointId||typeof x.targetEntryPointId!=='string')e.push(at+' needs an explicit targetEntryPointId');
         if(!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(x.exitType))e.push(at+' has unsupported or missing exitType');
