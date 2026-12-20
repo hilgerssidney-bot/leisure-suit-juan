@@ -13,10 +13,10 @@ test('patinette preview remains isolated and uses canonical scene and ride asset
  assert.match(html,/Face left/);
 });
 
-test('patinette preview uses baseline-normalized frames with the canonical foot anchor', async()=>{
+test('patinette preview uses original full-height frames with the canonical foot anchor', async()=>{
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/20261220-patinette-preview-v5/);
- assert.match(html,/685\/724/);
+ assert.match(html,/20261220-patinette-preview-v6-original/);
+ assert.doesNotMatch(html,/685\/724/);
  assert.match(html,/animation\.draw\(ctx,\{centerX,footY,height\}\)/);
  assert.doesNotMatch(html,/visibleBounds=\[/);
  assert.doesNotMatch(html,/sourceX=0,sourceY=19/);
