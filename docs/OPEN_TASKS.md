@@ -283,3 +283,16 @@ Last reconciled: 2026-12-19
 - [ ] Author scene definition, hotspots, house-door and road-gate exits, approach points, depth scale and collision geometry after blockout approval. Destination scenes/entry points remain unspecified.
 - [ ] Add MariCarmen, Nigel and Bóbi scene-specific actor spawns/behaviour; test pathfinding, interactions and actor coexistence.
 - [ ] Run visual/navigation/hotspot/touch QA and obtain user scene approval.
+
+
+## Sergio's patinete rental offer — 20 Dec 2026
+
+- [x] Story decision: Sergio has started a citywide electric patinete rental business; scooters are stationed at multiple city locations.
+- [x] Story decision: Sergio offers Juan an access card for 25 rides in exchange for one orange.
+- [ ] Verify the Living Room orange pickup's canonical item ID and inventory persistence across scenes.
+- [ ] Author Sergio's LOOK/TALK dialogue and the GIVE orange trade response.
+- [ ] Define access-card item/state, ride counter semantics, save persistence and what happens when the 25 rides are used.
+- [ ] Implement and test the trade as a deterministic offline game action; do not let AI dialogue directly grant the card.
+- [ ] Author each rental patinete placement explicitly in its scene; do not auto-place one in every outdoor scene.
+- [ ] Integrate rental-card availability with the World Registry/Travel Manager after those systems exist.
+
