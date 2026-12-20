@@ -64,3 +64,22 @@ test('Exit Editor switches its authored exit list with gameplay scene transition
   assert.match(html,/if\(source\.id==='bar-door'\)hit\.use=\(\)=>\{scene=0;exitEditor\.setScene\(sceneIds\[scene\]\)/);
   assert.match(html,/scene=1;exitEditor\.setScene\(sceneIds\[scene\]\);x=120;y=510/);
 });
+
+
+test('Exit Editor autosaves drafts independently per scene and restores them on revisit',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/lsj-scene-exit-drafts-v1/);
+  assert.match(source,/this\.drafts=readDrafts\(\)/);
+  assert.match(source,/this\.drafts\[this\.scene\.id\]=cloneExits\(this\.scene\.exits\)/);
+  assert.match(source,/hasOwnProperty\.call\(this\.drafts,this\.scene\.id\)/);
+  assert.match(source,/this\.persist\(\);this\.render\(\)/);
+  assert.match(source,/this\.persist\(\);this\.renderStatus\(\);this\.paint\(\)/);
+  assert.match(source,/EXPORT PROJECT DATA/);
+  assert.match(source,/format:'lsj-scene-exit-patch-v1'/);
+});
+
+test('Exit Editor allocates a free exit ID after deletions and tracks edited IDs',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/while\(this\.scene\.exits\.some\(exit=>exit\.id===id\)\)/);
+  assert.match(source,/if\(previousId!==x\.id\)this\.selectedId=x\.id/);
+});
