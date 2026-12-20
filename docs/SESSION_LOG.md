@@ -322,3 +322,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - User provided the intended indoor locations: Juan's Bedroom; Juan's Living Room; Supermercado Olandi; Ferri; Bar Luis, Avenida de la Constitución; Baraca, Plaza de Santiago.
 - User provided the intended outdoor locations: Juan's Garden; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
 - Recorded the list as planning canon in the Scene Bible, project memory, handoff and open tasks. Existing canonical scene definitions remain unchanged: Bedroom, Living Room, Garden and Outside Juan's Garden. The eight additions remain planned only; no scene IDs, geometry, assets, exits, map coordinates, scooter placements or routes were created. El Pirata remains removed.
+
+
+## 2026-12-20 — User selected scooter locations
+
+- User clarified that outdoor list items 2, 3 and 5 are scooter locations: Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo.
+- Juan's Garden and Teatro Chapí are not selected as scooter locations. Existing Outside Juan's Garden keeps its already-authored patinete.
+- Recorded the decision in the Scene Bible, project memory, handoff and open tasks. No scene definitions, scooter objects/coordinates, map points, route edges or runtime code were changed.
