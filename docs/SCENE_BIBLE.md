@@ -32,6 +32,15 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | `bedroom` | Juan’s Bedroom · Villena | active | Villena | indoor |
 | `el-pirata` | El Pirata · Costa Blanca | active | Costa Blanca | outdoor |
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
+| `juans-garden` | Juan’s Garden · Villena | planned | Villena | outdoor |
 
 ## Important boundary
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
+
+
+## Juan's Garden — planned scene
+- Environment: Spanish/Mediterranean garden in Villena.
+- Required composition: a flower bed where MariCarmen gardens; retain the flowering shrub from her existing gardening animation as a scene prop/composition reference; one door to the house; one gate to the road.
+- Ambient characters: MariCarmen performs her gardening activity; Nigel and Bóbi roam independently around the garden.
+- Exit destinations and entry anchors are not assigned yet.
+- Scene remains `planned`: no canonical scene geometry, hotspots, walkable polygons, asset paths or playable exits are authored yet. It must not be selectable or used as an exit destination until the scene brief/blockout is approved and a matching scene definition exists.
