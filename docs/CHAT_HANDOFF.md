@@ -1537,3 +1537,13 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Added ordered `transitStages` to patinette travel plans and sequential `onTransitScene` callbacks to PatineteRuntimeBridge. Host must animate Juan across each transit screen and complete each stage only after he exits the proper edge.
 - Existing runtime is still not wired to invoke the bridge in the playable game. No destination locations, routes, or walkable scenes were added. No Cloudflare Worker production deployment.
 - Automated regression tests were updated but have not yet been run in GitHub Actions. Browser QA awaits asset import and a route-preview/host-renderer implementation.
+
+## Expanded Villena patinette route preview — 20 Dec 2026
+
+- Added `patinete-route-preview.html` and linked it from `patinete-preview.html`.
+- Four-phase isolated test: source departure left → transit 1 Villena Old Town right-to-left → transit 2 Villena Plaza left-to-right → destination arrival from left to the existing Outside Juan's Garden scooter anchor.
+- Uses canonical transit stage metadata from `js/scene/patinete-travel.js`, original 8 ride frames, canonical source-scene depth scaling and approved default scale 140%.
+- Controls: full route, pause, reset, individual transit 1/2 and arrival tests, scale and speed.
+- Regression test `tests/patinete-route-preview.test.mjs` added to Scene Lab CI.
+- Transit plates are 960×540, indexed 256-color PNGs. Asset-only ZIP `LSJ_Villena_Patinette_Transit_Scenery_v01.zip` still requires Upload Manager import to `assets/scenes/patinette-transit/` before visual browser QA.
+- This remains a test harness. No production Worker deployment, no player-save change, no activation of playable scooter travel. The arrival test stops at the current same-location scooter anchor; dismount and destination-specific anchors remain future runtime work.
