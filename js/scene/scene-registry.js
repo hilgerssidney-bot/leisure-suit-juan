@@ -59,7 +59,7 @@
         if(!Array.isArray(h.verbs)||!h.verbs.includes('LOOK'))e.push(at+' must include LOOK in verbs');
         (h.verbs||[]).forEach(v=>{if(!allowedVerbs.has(v))e.push(at+' has unsupported verb '+v)});
         Object.entries(h.actions||{}).forEach(([verb,actionId])=>{if(!(h.verbs||[]).includes(verb))e.push(at+' action '+verb+' must be an allowed hotspot verb');if(typeof actionId!=='string'||!actionId.trim())e.push(at+' action '+verb+' needs a non-empty action ID')});
-        if(h.stateKey&&!(s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey)))e.push(at+' references unknown stateKey '+h.stateKey);
+        if(h.stateKey&&!(s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey))&&!(h.stateKey.endsWith('Open')&&s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+h.stateKey);
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
       });
