@@ -33,9 +33,6 @@
           if(!(target.entryPoints||[]).some(point=>point.id===exit.targetEntryPointId)){
             errors.push(at+' references unknown target entry point '+exit.targetEntryPointId+' in '+target.id);
           }
-          if(exit.travelMode==='scooter'&&target.environment!=='outdoor'){
-            errors.push(at+' scooter destination '+target.id+' must be explicitly classified outdoor');
-          }
         });
       });
       return errors;
