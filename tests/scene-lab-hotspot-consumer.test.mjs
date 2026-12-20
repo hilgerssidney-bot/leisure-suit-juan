@@ -63,6 +63,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
   assert.ok(sceneData.includes('id:"el-pirata"'));
+  assert.ok(html.includes("const flipSergio=sergio.mode==='talk'?false:sergio.facing==='left'"));
+  assert.ok(sceneData.includes('interactionPoints:[{x:540,y:470},{x:560,y:490}]'));
 });
 
 test('Scene Lab does not read or write player save storage',()=>{
