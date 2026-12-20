@@ -375,3 +375,20 @@ The destination catalogue is **not a fixed list**. New authored scenes and locat
 - Destination filtering is a reusable registry operation: it filters by authored connections, discovery, story flags, remaining ride credits and the reserved final return-location ID.
 - The module is loaded by the game page and has dedicated automated tests in Scene Lab CI. Run 50620476048 (run #140) completed successfully.
 - No production location catalogue, map coordinates, route graph or new destination has been authored by this implementation. Existing scene data remains untouched. The World Registry is a system foundation, not a playable travel feature.
+
+
+## Travel Manager foundation — 20 Dec 2026
+
+Added js/scene/travel-manager.js as a scene-agnostic state machine over the dynamic World Registry and Scene Registry.
+
+- Lifecycle phases: idle → approaching-scooter → selecting-destination → confirmed → departing → in-transit → dismounting → idle.
+- Destination selection is queried dynamically from World Registry after Juan is mounted. No fixed destination list is embedded in the manager.
+- Requires an outdoor source with explicitly authored scooter access and a valid ride card with a positive integer credit balance.
+- Respects discovery/story flags and the reserved final return ride. Destination confirmation resolves the explicit target entry point and creates the shared left-edge departure/arrival plan.
+- Cancel is available before confirmation and does not charge a credit. A credit is deducted exactly once when the caller reports that arrival and dismount are complete.
+- Invalid phase transitions, inaccessible source locations, invalid cards, unavailable destinations and missing target entry points are rejected.
+- Added tests/travel-manager.test.mjs, loaded the module from index.html and included the tests in Scene Lab CI. Run #141 (50620710784) passed.
+
+Integration boundary: this is a tested orchestration foundation, not a playable travel feature. It does not render the illustrated navigation window, animate Juan/scooter, load/switch scenes, integrate Sergio's card into inventory or persist player state. The current playable code in index.html still uses a legacy Bedroom/El Pirata two-scene adapter. No world-location records, destination list or route edges have been populated.
+
+Next: create the reusable illustrated mounted navigation selector, then wire it into a canonical runtime with actor animation and save-state integration. Scene Lab owns authored scooter placement, approach point and arrival anchors; no route is inferred.
