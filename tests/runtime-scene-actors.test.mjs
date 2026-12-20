@@ -31,3 +31,25 @@ test('talking actors use the talk frames declared by the scene',()=>{
  const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
  actors.draw(ctx,'room',()=>1,600);assert.equal(calls[0][0].src,'/talk.png');
 });
+
+test('runtime actor idle and talk animation timing comes from canonical sprite definitions',()=>{
+ scene.characters[0].sprite.idleFrames=['idle-1.png','idle-2.png'];
+ scene.characters[0].sprite.idleFrameMinMs=900;scene.characters[0].sprite.idleFrameMaxMs=900;
+ scene.characters[0].sprite.talkFrames=['talk-1.png','talk-2.png'];scene.characters[0].sprite.frameMs=170;
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage,random:()=>0});
+ actors.update('room',1000,navigator);
+ assert.equal(actors.load('room')[0].frame,0);
+ actors.update('room',1900,navigator);
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
+ actors.draw(ctx,'room',()=>1,1900);assert.equal(calls[0][0].src,'/idle-2.png');
+ actors.talk('room','dog',2000);actors.update('room',2170,navigator);calls.length=0;actors.draw(ctx,'room',()=>1,2170);
+ assert.equal(calls[0][0].src,'/talk-2.png');
+ actors.update('room',4000,navigator);assert.equal(actors.load('room')[0].walking,true);
+});
+test('runtime actor scale multiplier is read from canonical character scale',()=>{
+ scene.characters[0].roaming.enabled=false;scene.characters[0].scale.multiplier=1.5;
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
+ actors.draw(ctx,'room',()=>1);
+ assert.equal(calls[0][3],30);
+});
