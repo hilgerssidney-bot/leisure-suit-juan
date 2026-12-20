@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const window={};vm.runInNewContext(fs.readFileSync(new URL('../js/scene/runtime-scene-actors.js',import.meta.url),'utf8'),{window});
+class FakeImage{constructor(){this.complete=true;this.naturalWidth=100;this.naturalHeight=100;}}
+const scene={id:'room',size:{width:960,height:540},depth:{npcScaleMultiplier:1},characters:[{id:'dog',enabled:true,spawn:{x:50,y:50,facing:'left'},roaming:{enabled:true,minPauseMs:100,maxPauseMs:100,minTravel:10,speed:2},sprite:{idle:'idle.png',walkFrames:['walk.png']},scale:{height:20}}]};
+const registry={get:id=>id==='room'?scene:null};
+const navigator={isWalkable:()=>true,findPath:(s,a,b)=>[b]};
+test('runtime actors load canonical spawns and sprite definitions',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage,random:()=>.9});
+ assert.equal(actors.load('room')[0].x,50);assert.equal(actors.load('room')[0].idle.src,'/idle.png');
+});
+test('runtime actors move using canonical roaming settings and draw',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage,random:()=>.9});
+ actors.update('room',1000,navigator);assert.equal(actors.load('room')[0].walking,true);
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
+ actors.update('room',1010,navigator);actors.draw(ctx,'room',()=>1);assert.equal(calls.length,1);
+ assert.equal(actors.hitTest('room',50,40,()=>1).id,'dog');
+});
+test('non-roaming actors remain at their canonical spawn',()=>{
+ scene.characters[0].roaming.enabled=false;
+ const actors=new window.LSJRuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
+ actors.update('room',99999,navigator);assert.equal(actors.load('room')[0].x,50);
+});
