@@ -598,3 +598,10 @@ Last reconciled: 2026-12-20
 - [x] Add regression coverage for callback order, navigation closure and post-dismount credit commit.
 - [ ] Verify the new bridge regression tests in GitHub Actions. Latest observed runs were queued; do not mark validation passed until a completed green run is available.
 - [ ] Wire the tested bridge into the playable runtime with real actor animation, scene transition and player Game State adapters. Keep patinete travel disabled until the ride-card state and explicitly authored source/destination route data are connected.
+
+
+## Patinete ride animation adapter
+- [x] Add a standalone eight-frame ride-cycle adapter using the canonical `assets/patinette/juan-patinete-ride-01.png` through `-08.png` paths; load it in the game entry point.
+- [x] Add unit coverage for frame loading/order, looping timing, floor anchoring, unloaded images and invalid input. Local Node run: 5/5 passing.
+- [ ] Verify all eight PNG requests resolve from the production Cloudflare asset store and visually inspect the riding frames in browser.
+- [ ] Connect the adapter to a guarded runtime animation state, preserving current walking animation and interactions. Do not enable full patinete travel until authored routes, Sergio card state and arrival/departure anchors are complete.
