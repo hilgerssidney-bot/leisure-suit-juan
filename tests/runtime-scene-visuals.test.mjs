@@ -29,3 +29,12 @@ test('runtime draws enabled NPC idle sprites at canonical scene spawn points',()
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/sergio.png');
  assert.equal(calls[0][1],675- (190*.5*1.8)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
 });
+
+test('runtime draws a parked scooter from canonical scene prop data',()=>{
+ const scene={...makeScene(),scooter:{present:true,asset:'patinete.png',position:{x:875,y:500}}};
+ const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
+ const calls=[],ctx={drawImage:(...args)=>calls.push(args)};
+ visuals.drawProps(ctx,'room',()=>1);
+ assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/patinete.png');
+ assert.equal(calls[0][1],765);assert.equal(calls[0][2],280);
+});
