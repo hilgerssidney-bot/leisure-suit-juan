@@ -583,3 +583,10 @@ Last reconciled: 2026-12-20
 - [ ] Design the eight planned locations individually before adding them to the canonical Scene Bible/Scene Registry: Supermercado Olandi; Ferri; Bar Luis, Avenida de la Constitución; Baraca, Plaza de Santiago; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
 - [ ] For each new location, confirm scene concept/art direction and gameplay purpose before authoring scene geometry, hotspots, entry points or exits.
 - [ ] Only after scene authoring, separately approve world-map placement, scooter presence and directed route connections. Do not infer these from outdoor classification.
+
+
+## User-confirmed scooter locations — 20 Dec 2026
+- [x] Record Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo as planned outdoor scooter locations.
+- [x] Record that Juan's Garden and Teatro Chapí are not scooter locations under this selection; preserve the existing scooter at Outside Juan's Garden.
+- [ ] When authoring each selected scene, add a separate scooter object/hotspot and explicitly design its scene position and player approach point; do not guess coordinates now.
+- [ ] Only after scene definitions and entry anchors exist, author and validate directed scooter route edges and map positions.
