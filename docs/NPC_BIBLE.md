@@ -97,6 +97,51 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
+
+### NPC-004 — MariCarmen
+
+**Core identity**
+- Name: MariCarmen.
+- Role in the story: Recurring adult NPC; Juan's friend with benefits.
+- First appearance / scene: Garden scene; exact scene/location to be assigned.
+- Age: 45.
+- Background: Dutch.
+- Status: Character brief accepted; visual design and asset production not yet started.
+
+**Character**
+- Appearance and silhouette: Petite blonde Dutch woman, clearly adult, approximately 45.
+- Clothing and visual states:
+  - Gardening state: bikini, appropriate to working in the garden.
+  - Night-out state: glamorous, dressed for an evening out.
+  - Preserve a recognisable face, hairstyle and petite silhouette across both states.
+- Personality and temperament: Not yet specified.
+- Humour and speech style: Not yet specified.
+- Background and motivations: Not yet specified.
+- Relationships: Friends with benefits with Juan. Treat this as an established adult consensual relationship; do not assume exclusivity, jealousy, or further romantic commitment unless later authored.
+- Character boundaries and continuity notes: Keep depictions non-explicit. Both outfit states belong to the same adult character and should be recognisably consistent.
+
+**Dialogue**
+- First greeting: To be authored.
+- LOOK response: To be authored.
+- TALK opening: To be authored.
+- Conversation branches and player choices: To be authored.
+- Reactions to relevant inventory items: To be authored.
+- Reactions to story/puzzle states: To be authored.
+
+**Gameplay and interactions**
+- Hotspot and interaction target: To be defined with the garden scene.
+- Available actions: LOOK and TALK at minimum; other actions to be designed.
+- State changes or puzzle dependencies: To be defined.
+- Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
+
+**Visual production**
+- Character design reference: Pending.
+- Portrait required: Yes, if recurring dialogue uses the speaker panel.
+- Required poses: Gardening idle/work pose, walk, talk, glamorous night-out state and facial expressions.
+- Transparent asset paths: To be assigned after design approval.
+- Visual approval notes: Do not start final sprite production until the user approves the character sheet.
+
+
 ## ID and status conventions
 
 - Assign IDs sequentially: `NPC-001`, `NPC-002`, and so on. Never recycle an ID.
