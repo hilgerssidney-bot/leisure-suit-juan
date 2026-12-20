@@ -727,3 +727,10 @@ Last reconciled: 2026-12-20
 - [x] Expanded isolated route preview with five transit stages and individual test buttons.
 - [ ] Browser QA: check all five assets load, then verify Juan's visible wheels against each road/paving baseline. All currently use provisional `Y=510`.
 - [ ] Keep transit scenery separate from playable scene catalog. No runtime activation or Worker deployment.
+
+
+## Five-stage route transition correction — 20 Dec 2026
+
+- User reported the expanded route preview stalled after the second transit stage.
+- Hardened the stage loop to advance the sprite position first, then evaluate the exit boundary, and explicitly resolve the next stage/arrival phase. Added per-stage completion logging and cache-busted preview asset version.
+- Added regression coverage for all five catalog stage IDs and boundary transition sequencing. Await GitHub Actions and user browser retest; do not claim visual QA yet.
