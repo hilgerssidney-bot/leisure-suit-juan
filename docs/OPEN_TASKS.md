@@ -304,13 +304,13 @@ Last reconciled: 2026-12-19
 
 
 
-## Outside Juan's Garden scene correction — 20 Dec 2026
+## Outside Juan's Garden — production approval and remaining integration — 20 Dec 2026
 
 - [x] User clarified location is outside the garden gate, on the street side, not inside the garden.
 - [x] Reuse the exact existing garden gate design from the opposite viewing side; no alternate gate design.
 - [x] No rental signage, kiosk, booth or promotional display.
 - [x] Sergio stands casually by the wall smoking his cigar; business is discovered through player questions.
-- [ ] Produce a clean background-only scene and verify the gate against the canonical garden artwork.
+- [x] User approved the scene for production; scene-level visual/content approval recorded.
 - [ ] Keep Sergio, Juan and the parked patinete as separate transparent/gameplay layers.
 - [ ] Author dialogue branches so questions reveal the rental business and later the 25-ride orange exchange.
 
@@ -334,3 +334,5 @@ Last reconciled: 2026-12-19
 - Departure must be an explicit Interaction Manager event named `SERGIO_WALKOFF`. It plays the six walk frames, moves Sergio to the right until fully off-screen, then marks him absent.
 - Sergio remains absent while Juan has rides/credits remaining. Reappearance is triggered only when the final ride/credit has been consumed and Juan returns to the designated card-issuing location.
 - This is approved behavior/design. Runtime Interaction Manager, ride-credit state, and event execution are not yet implemented. Do not fake this with a dialogue timeout or scene-local visual toggle.
+
+- [ ] Add `outside-juans-garden` to the approved outdoor destination pool in world-map planning; author explicit gate and patinete route edges plus departure/arrival anchors before enabling travel.
