@@ -160,10 +160,11 @@ LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
  const scaleEditor=document.createElement('section');scaleEditor.id='character-scale-editor';scaleEditor.innerHTML=
   '<div class="scale-head"><strong>CHARACTER SCALE</strong><span id="scale-scene-name"></span></div>'+
-  '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="150" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
-  '<div class="scale-row"><label for="npc-scale">NPCs</label><input id="npc-scale" type="range" min="50" max="150" step="5" value="100"><output id="npc-scale-value">100%</output></div>'+
-  '<div class="scale-actions"><button type="button" id="scale-copy">COPY SCALE PATCH</button></div>'+
-  '<p class="scale-note">Adjust the player and all scene NPCs independently. Changes apply immediately in this scene. Copy the patch to make the values permanent in canonical scene data.</p>';
+  '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="180" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
+  '<div class="scale-row"><label for="npc-scale">NPCs</label><input id="npc-scale" type="range" min="50" max="180" step="5" value="100"><output id="npc-scale-value">100%</output></div>'+
+  '<div class="scale-actions"><button type="button" id="scale-copy">SHOW SAVE PATCH</button></div>'+
+  '<textarea id="scale-patch-output" readonly aria-label="Scene scale save patch" hidden style="display:none;width:100%;min-height:112px;margin-top:8px;padding:8px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e;font:12px/1.45 monospace;white-space:pre;resize:vertical"></textarea>'+
+  '<p class="scale-note">Adjust Juan and NPCs independently up to 180%. To save permanently, copy the patch below and apply its depth values to this scene in data/scenes/scenes.js.</p>';
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
@@ -171,7 +172,7 @@ const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJScen
  function updateSceneScale(kind,value){const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth[kind==='npc'?'npcScaleMultiplier':'actorScaleMultiplier']=value/100;renderScaleEditor();}
  juanScaleInput.addEventListener('input',()=>updateSceneScale('juan',Number(juanScaleInput.value)));
  npcScaleInput.addEventListener('input',()=>updateSceneScale('npc',Number(npcScaleInput.value)));
- scaleEditor.querySelector('#scale-copy').addEventListener('click',async()=>{const def=currentSceneDefinition(),patch={sceneId:def.id,depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}};try{await navigator.clipboard.writeText(JSON.stringify(patch,null,2));say('Scale patch copied. Add its depth values to this scene in data/scenes/scenes.js.');}catch{say('Clipboard unavailable. Allow clipboard access in the browser, then try again.');}});
+ scaleEditor.querySelector('#scale-copy').addEventListener('click',async()=>{const def=currentSceneDefinition(),patch={sceneId:def.id,depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}},output=scaleEditor.querySelector('#scale-patch-output');output.value=JSON.stringify(patch,null,2);output.hidden=false;output.style.display='block';output.focus();output.select();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(output.value);say('Scale patch copied. It still needs to be applied to data/scenes/scenes.js to save permanently.');}else{say('Scale patch is shown and selected below. Copy it manually, then apply it to data/scenes/scenes.js.');}}catch{say('Clipboard unavailable. The patch is shown and selected below. Copy it manually, then apply it to data/scenes/scenes.js.');}});
 
 function createSceneLabHotspots(def){
  return def.hotspots.map(source=>{
