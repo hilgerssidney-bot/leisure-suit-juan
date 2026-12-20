@@ -89,6 +89,11 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('const MARICARMEN_FRAME_MS=maricarmenSprite.frameMs||180'));
   assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
   assert.ok(html.includes("loadActorFrames(sergioDef?.sprite.walkFrames,'Sergio walk')"));
+  assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
+  assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
+  assert.ok(html.includes("bobiAuthored?.roaming?.minTravel||55"));
+  assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
+  assert.ok(!html.includes('assets/characters/'),'Scene Lab must not maintain hardcoded NPC or player art paths');
   assert.ok(html.includes('maricarmenSprite.gardeningPauseFrame??5'));
   assert.ok(html.includes('maricarmenSprite.gardeningPauseMs||5000'));
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
