@@ -985,3 +985,10 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Canonical Garden background now uses `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png`.
 - Scene Bible updated to reflect imported status. Automated schema assertion updated to require the exact asset path.
 - Browser verification of the deployed Scene Lab image request and visual alignment remains outstanding.
+
+
+## MariCarmen facial expression integration (20 December 2026)
+- Added three expression portrait asset paths for Scene Lab: `assets/characters/maricarmen/portraits/maricarmen-look.png`, `maricarmen-talk.png`, and `maricarmen-return.png`.
+- Scene Lab now selects the LOOK portrait on LOOK, TALK portrait during the conversation, and return portrait is prepared for the gardening state; Juan's speaker portrait returns when the interaction ends.
+- Code commit: `a6d00f9eddef21e525f807cf0e221df42bad341e`.
+- Facial PNGs are packaged in `MariCarmen_NPC-004_Facial_Expressions_ASSETS_NO_JSON.zip`; the package still needs importing through Production Upload Manager before browser QA. Do not mark the feature live or tested until import and mobile/desktop checks pass.
