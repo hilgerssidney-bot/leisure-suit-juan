@@ -225,3 +225,5 @@ User-approved design:
 - Commits: 4bdcde9982e46e7eee33afcf010c0fc99de2a4d8 (scene data) and a89282f2688f293136885cf95aad18ba8273a757 (tests).
 - Asset ZIP was actually named SC02_LivingRoom_assets_v04.zip; earlier response's v05 filename was incorrect. Seven PNGs were packaged.
 - Pending: GitHub Actions validation, Production Scene Lab hard-refresh, route/actor browser QA and any geometry tuning based on observed results.
+
+- Verification update: Scene Lab validation run 50595206634 passed; GitHub Pages deployment run 50595206613 passed. Automated assertions cover spawn walkability and routes behind the sofa/toward garden. Browser visual QA and independent Cloudflare asset-store inspection remain unverified.
