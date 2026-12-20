@@ -520,3 +520,11 @@ Last reconciled: 2026-12-19
 - [x] Add an isolated, read-only Scene Lab connection tester for authored exit destinations and arrival anchors; existing game runtime remains untouched.
 - [x] Add automated tests for canonical exit/entry-point resolution and runtime isolation.
 - [ ] Verify tester UI and all six authored connections in Production Scene Lab after deployment.
+
+
+## Initial canonical travel metadata — 20 Dec 2026
+- [x] Add stable world-location IDs and indoor/outdoor classification for all five current scenes.
+- [x] Register the existing Outside Juan's Garden patinete using its already-authored position and approach point.
+- [x] Keep unknown map coordinates and unapproved route edges empty; do not infer Sergio's return location.
+- [ ] Add El Pirata's approved terrace scooter as an explicit physical scene object with reviewed position/approach before enabling scooter departure there.
+- [ ] Build and browser-test the Scene Lab draft-to-canonical review/import workflow; Cloud Save browser round-trip remains unverified.
