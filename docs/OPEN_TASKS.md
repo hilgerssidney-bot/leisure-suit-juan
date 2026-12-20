@@ -502,6 +502,6 @@ Last reconciled: 2026-12-19
 - [x] Add server validation for location identity/environment/map bounds and scooter identity/placement/approach/access constraints.
 - [x] Add Scene Lab cloud connect, restore and save controls for travel metadata.
 - [x] Add regression coverage for merge behavior and cloud editor wiring.
-- [ ] Verify the new GitHub Actions Scene Lab CI run.
+- [x] Verify GitHub Actions Scene Lab CI run #190 (`50630384159`): 76 tests passed, 0 failed.
 - [ ] Deploy the updated Worker to Cloudflare only through the authorized production workflow, then browser-test combined exit + travel draft round trips.
 - [ ] Build the review/import workflow into canonical scene data; do not auto-publish drafts.
