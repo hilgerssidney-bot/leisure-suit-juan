@@ -83,7 +83,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
-  assert.ok(sceneData.includes('id:"el-pirata"'));
+  assert.ok(!sceneData.includes('id:"el-pirata"'),'El Pirata must not be registered in Scene Lab');
   assert.ok(html.includes("const flipSergio=sergio.mode==='talk'?false:sergio.facing==='left'"));
   assert.ok(sceneData.includes('interactionPoints:[{x:540,y:470},{x:560,y:490}]'));
 });
