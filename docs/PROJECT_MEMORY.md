@@ -187,3 +187,12 @@ User-approved design:
 - The electric rental scooter (*patinete eléctrico*) is to be placed **at the terrace**.
 - This is an approved scene-inventory decision only. Scene Lab scooter object/hotspot/navigation implementation has not started.
 - The other current canonical scene, `bedroom`, remains unclassified pending user confirmation. Do not infer the intended Bedroom exit destination or treat the legacy Bedroom → El Pirata adapter as approved world connectivity.
+
+
+## Scene inventory confirmation — Bedroom, 2026-12-20
+
+- User confirmed canonical scene `bedroom` (Villena bedroom) is an **indoor** location.
+- No scooter is assigned to the Bedroom. Its physical exit must lead to an explicitly authored indoor or outdoor destination and target entry point.
+- The Bedroom's actual destination remains unassigned. The legacy Bedroom → El Pirata transition is not approved world canon.
+- Current confirmed inventory: `bedroom` = indoor; `el-pirata` = outdoor, scooter at terrace.
+- Scooter presence is optional per outdoor scene; walking exits can connect scenes at left/right edges. Every exit destination and target entry point is authored explicitly; reverse links are not inferred.
