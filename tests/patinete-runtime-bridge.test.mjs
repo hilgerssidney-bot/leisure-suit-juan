@@ -36,7 +36,7 @@ test('bridge sequences injected approach, mount, selection, ride-out, scene tran
  assert.equal(bridge.travel.snapshot().phase,'approaching-scooter');
  events[0][1]();
  assert.equal(bridge.travel.snapshot().phase,'selecting-destination');
- assert.deepEqual(navigation.opened.destinations.map(x=>x.id),['destination','return']);
+ assert.equal(navigation.opened.destinations.map(x=>x.id).join(','),'destination,return');
  bridge.confirm('destination');
  assert.equal(bridge.travel.snapshot().phase,'departing');
  events.find(x=>x[0]==='departure')[1].complete();
