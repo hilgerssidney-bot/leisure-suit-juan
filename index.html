@@ -171,7 +171,7 @@ runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
-function objectAt(mx,my){const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor)return actor.name;const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);const hit=actor||runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);const hit=actor||runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit?.interactionPoints?.length)return hit.interactionPoints;
  if(hit?.approach?.length)return hit.approach;
