@@ -39,6 +39,7 @@
       this.expect('selecting-destination');
       try{
         const state=this.travel.confirmDestination(destinationLocationId);
+        this.navigation.close();
         this.travel.beginDeparture();
         const destination=this.travel.world.get(destinationLocationId);
         this.hooks.onDeparture({plan:this.travel.session.plan,destination,complete:()=>this.departed()});
@@ -55,7 +56,12 @@
       this.expect('in-transit');
       this.travel.arrived();
       const destination=this.travel.world.get(this.travel.session.destinationLocationId);
-      this.hooks.onArrival({destination,plan:this.travel.session.plan,complete:()=>this.dismounted()});
+      this.hooks.onArrival({destination,plan:this.travel.session.plan,complete:()=>this.beginDismount()});
+    }
+    beginDismount(){
+      this.expect('dismounting');
+      const destination=this.travel.world.get(this.travel.session.destinationLocationId);
+      this.hooks.onDismount({destination,plan:this.travel.session.plan,complete:()=>this.dismounted()});
     }
     dismounted(){
       this.expect('dismounting');
