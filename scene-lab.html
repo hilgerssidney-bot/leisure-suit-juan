@@ -160,9 +160,9 @@ window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERRO
 const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
 // Bóbi uses independent transparent sprite frames and an independent navigation actor.
 const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=assetUrl('assets/characters/bobi/bobi-idle.png');
-const bobiWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl('assets/characters/bobi/bobi-walk-0'+(i+1)+'.png');return image;});
+const bobiWalkFrames=(LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='bobi'))?.characters.find(ch=>ch.id==='bobi')?.sprite.walkFrames||[]).map((src,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl(src);return image;});
  const nigelIdle=new Image();nigelIdle.alt='Nigel idle';nigelIdle.src=assetUrl('assets/characters/nigel/nigel-idle-01.png');
- const nigelWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Nigel walk frame '+(i+1);image.src=assetUrl('assets/characters/nigel/nigel-walk-0'+(i+1)+'.png');return image;});
+ const nigelWalkFrames=(LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='nigel'))?.characters.find(ch=>ch.id==='nigel')?.sprite.walkFrames||[]).map((src,i)=>{const image=new Image();image.alt='Nigel walk frame '+(i+1);image.src=assetUrl(src);return image;});
 const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');const livingRoomBumpMap=new Image();livingRoomBumpMap.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png');const bookcaseCabinetClosed=new Image();bookcaseCabinetClosed.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png');let bookcaseCabinetAlpha=0,lastCabinetFrame=0;
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
@@ -179,7 +179,8 @@ let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image
 const MARICARMEN_FRAME_MS=180,MARICARMEN_RENDER_HEIGHT=246,MARICARMEN_X=430,MARICARMEN_FOOT_Y=390;
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const sergio={x:675,y:470,facing:'left',mode:'idle',frame:0,lastFrameAt:performance.now(),idleUntil:performance.now()+1200,visible:true};
-const sergioIdleFrames=Array.from({length:3},(_,i)=>{const image=new Image();image.alt='Sergio idle pose '+(i+1);image.src=assetUrl('assets/characters/sergio/sergio-idle-0'+(i+1)+'.png');return image;});
+const sergioDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='sergio'))?.characters.find(ch=>ch.id==='sergio');
+const sergioIdleFrames=(sergioDef?.sprite.idleFrames||[sergioDef?.sprite.idle].filter(Boolean)).map((src,i)=>{const image=new Image();image.alt='Sergio idle pose '+(i+1);image.src=assetUrl(src);return image;});
 const sergioWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Sergio walk frame '+(i+1);image.src=assetUrl('assets/characters/sergio/sergio-walk-0'+(i+1)+'.png');return image;});
 const sergioTalkFrames=Array.from({length:4},(_,i)=>{const image=new Image();image.alt='Sergio talk frame '+(i+1);image.src=assetUrl('assets/characters/sergio/sergio-talk-0'+(i+1)+'.png');return image;});
 const SERGIO_FRAME_MS=170,SERGIO_IDLE_MIN=900,SERGIO_IDLE_MAX=2600;
