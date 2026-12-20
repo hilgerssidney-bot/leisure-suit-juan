@@ -223,7 +223,8 @@ function approachPoints(hit,isKey){
  return [{x:hit.x-24,y:cy},{x:hit.x+hit.w+24,y:cy},{x:cx,y:hit.y-24},{x:cx,y:hit.y+hit.h+24}];
 }
 function performAction(hit,isKey){
- if(hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else setSpeaker('JUAN');
+ const actionId=hit?.actions?.[verb]||null;
+ if(actionId==='barman-dialogue'||hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else setSpeaker('JUAN');
  if(selectedItem){
   if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
   useInventoryItem(selectedItem,hit);return;
@@ -237,8 +238,8 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look);return}
- if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='TALK'){if(actionId==='barman-dialogue'&&hit.talk)hit.talk();else if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='USE'||verb==='OPEN'){if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
   if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
   else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
@@ -247,7 +248,7 @@ function performAction(hit,isKey){
  }
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='PULL'){if(actionId==='open-bedside-drawer'||hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
  const pair=item+'|'+hit.name;
