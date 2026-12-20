@@ -59,7 +59,7 @@
       }
     },
     {
-      id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},worldLocation:{id:"juans-living-room",name:"Juan’s Living Room",environment:"indoor",scooterAccess:false},
+      id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},foregroundOcclusion:[{points:[{x:355,y:365},{x:960,y:365},{x:960,y:455},{x:355,y:455}]}],worldLocation:{id:"juans-living-room",name:"Juan’s Living Room",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-02-living-room/SC02_LivingRoom_Base.png"},
       maps:{bump:"assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png",walkable:"assets/scenes/scene-02-living-room/SC02_Walkable_Mask.png",depth:"assets/scenes/scene-02-living-room/SC02_Depth_Map.png",hotspotIds:"assets/scenes/scene-02-living-room/SC02_Hotspot_ID_Map.png"},
       walkable:[poly("living-room-floor",[{x:0,y:330},{x:175,y:330},{x:300,y:330},{x:390,y:330},{x:610,y:330},{x:690,y:330},{x:815,y:345},{x:960,y:345},{x:960,y:540},{x:0,y:540}])],
