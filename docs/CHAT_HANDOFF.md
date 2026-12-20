@@ -1624,3 +1624,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Matched the visible riding-Juan height to the existing walking sprite height: walking render height is `460 * 0.98 * 0.81 * scale`; ride canvas height compensates for its transparent lower padding using `724 / 596`, keeping the visible wheel baseline anchored. Both use the same scale control.
 - This is still isolated preview behavior, not a change to the playable game runtime. Visual browser QA is pending.
 - Regression assertions added to `tests/patinete-route-preview.test.mjs`.
+
+
+## Patinette arrival braking and dismount handoff — 20 Dec 2026
+
+- User observed Juan rode off-screen at the destination instead of stopping and dismounting.
+- Updated `patinete-flow-preview.html` so `animate()` accepts an optional explicit endpoint; arrival now ends at `scooterPosition.x` (`875`), matching the original parking anchor `(875,500)`. The ride-in completes there and only then invokes the bridge dismount phase.
+- Dismount remains a clearly labeled manual placeholder until the approved boarding sequence art exists. The bridge's reverse-animation callback path is present; no fake ride frames are used.
+- Added a regression test. No production runtime, saves, inventory, assets or Cloudflare Worker were changed. Browser visual QA is still needed after Pages publication.
