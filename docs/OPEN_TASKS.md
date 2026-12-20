@@ -650,3 +650,11 @@ Last reconciled: 2026-12-20
 - GitHub commits: renderer `415248b`; regression assertion `e828a66`.
 - Current image is a concept asset based on the approved model's visual cues, not yet user-approved as an exact match to the canonical ride scooter. User asked to proceed with a best-effort design. Visual comparison in the browser is still required.
 - Next: wait for GitHub Pages deployment, reload Scene Lab with cache refresh, select Outside Juan's Garden, inspect size/ground contact/occlusion, then adjust only from user screenshot feedback. No Cloudflare Worker deployment or runtime `USE PATINETTE` integration is included in this change.
+
+
+## Scooter access adjustment — 20 Dec 2026
+
+- Moved the temporary parked patinete in Outside Juan's Garden left from `(790,465)` to `(755,465)` to improve access and reduce crowding against the right-side tree.
+- Moved Juan's approach point from `(730,500)` to `(700,500)`. Updated the object anchor, interaction points, hotspot bounds, and hotspot approach points consistently.
+- Sergio remains at `(675,470)`; no NPC placement change.
+- Fixed gameplay rule: exactly one patinette exists in the world. It is parked only at Juan's current location while not riding; during travel it is absent from both scenes, then appears parked at the destination on arrival. No pre-placed duplicate at scooter destinations.
