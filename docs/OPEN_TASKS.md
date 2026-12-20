@@ -25,7 +25,9 @@ Last reconciled: 2026-12-19
 - [ ] User imports `SC03_Juans_Garden_Blockout_assets_v01.zip` through Production Upload Manager.
 - [ ] After import confirmation, update canonical garden background asset path and verify asset delivery in browser.
 - [ ] Browser QA: Juan routes to house door, road gate, flower bed and flowerpot; Bóbi roams independently without crossing obstacles or blocking interactions. Confirm Nigel is absent from the garden.
-- [ ] Integrate MariCarmen's gardening animation as a scene actor and verify placement/scale against the retained flowering shrub.
+- [x] Wire MariCarmen's ten-frame gardening animation into the Garden Scene Lab actor layer; pause on LOOK/TALK and resume on LOOK timeout or End conversation.
+- [ ] Browser QA: verify the uploaded ten gardening frames load, the animation aligns with the retained shrub, LOOK pauses/resumes, TALK remains paused until End conversation, and scene reset clears the interaction state.
+- [ ] Integrate the same actor/interaction lifecycle into the playable game runtime when the Garden scene is promoted beyond draft.
 - [ ] Review final scene art, hotspots and interaction states with user before marking scene complete.
 
 
