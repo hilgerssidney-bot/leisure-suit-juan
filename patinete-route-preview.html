@@ -76,7 +76,7 @@ function reportAssets(){
 }
 function phaseName(){return ['Departure · current scene','Villena Old Town · moving left','Villena Plaza · moving right','Destination · arrival'][phase];}
 function startPhase(next,entryX){
- phase=next;x=entryX;phaseStarted=true;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
+ phase=next;x=entryX;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
 }
 function depthScale(y){
  const points=source.depth?.scaleByFootY||[];
