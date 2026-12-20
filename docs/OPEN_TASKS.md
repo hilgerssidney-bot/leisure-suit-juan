@@ -249,3 +249,17 @@ Last reconciled: 2026-12-19
 - [x] Upload ZIP to Dropbox Deliverables and verify completion.
 - [ ] Separate MariCarmen character layer from flower-bush scene prop for reusable production sprites.
 - [ ] QA frame alignment, alpha edges and scene composition; import and test in-game.
+
+
+## Juan's Garden — planned scene brief — 20 Dec 2026
+
+- [x] Record the new Spanish/Mediterranean garden location in the Scene Bible as `planned`.
+- [x] Confirm core composition: flower bed with MariCarmen gardening; retain the flowering shrub from her gardening animation as part of the planned artwork; one door to the house; one gate to the road.
+- [x] Record Nigel and Bóbi as independent ambient roaming characters in this scene.
+- [ ] Prepare scene blockout: camera/composition, walkable floor plane, obstacle/collision zones, and actor roaming areas.
+- [ ] User approves blockout and walk plane before final background artwork.
+- [ ] Design final 960×540 scene artwork and separate any required foreground/prop layers in the approved painted late-1990s adventure style.
+- [ ] Separate MariCarmen's reusable character animation from the flower-bush prop only if/when needed for runtime; the combined animation remains a valid composition reference.
+- [ ] Author scene definition, hotspots, house-door and road-gate exits, approach points, depth scale and collision geometry after blockout approval. Destination scenes/entry points remain unspecified.
+- [ ] Add MariCarmen, Nigel and Bóbi scene-specific actor spawns/behaviour; test pathfinding, interactions and actor coexistence.
+- [ ] Run visual/navigation/hotspot/touch QA and obtain user scene approval.
