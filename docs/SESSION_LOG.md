@@ -93,3 +93,15 @@ Append-only chronology. New entries go at the top, below this instruction.
 - GitHub read-back checks confirmed the canonical consumer, no legacy static hotspot array, one scene registry/sceneIds declaration and no localStorage/sessionStorage references.
 - GitHub Actions validation succeeded (run #2, `50546757861`), including the scene schema and Scene Lab consumer test command. No local execution, browser QA, production deployment or visual approval is claimed.
 - Next: verify CI, browser-test Bedroom and El Pirata, then migrate Game Runtime to the same canonical hotspot data.
+
+
+## 2026-12-20 — World Map & Patinete Travel System design
+
+- User chose electric rental scooters/patinetes as the physical travel mechanism: one is present at every outdoor location; Juan selects a destination through scooter navigation; the current scene rolls out and the destination scene rolls in.
+- User confirmed the world scope as Villena and El Morrón.
+- Read current GitHub project memory, handoff, production rulebook, open tasks, Scene Lab architecture and canonical scene data before recording the design.
+- Defined the player flow, ownership boundaries, World Registry contract, Scene Lab authoring responsibilities, Travel Manager, player Game State separation, initial scope, exclusions, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`.
+- Created design document on `main`: commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
+- Updated project memory, handoff, open tasks and rulebook to record the approved durable design.
+- Design only. No source feature, map art, scooter asset, runtime UI, tests, browser QA or deployment has been implemented.
+- Next: inventory actual canonical scene IDs and determine indoor/outdoor classification before defining map markers and route edges.
