@@ -864,3 +864,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Worker cloud drafts are allowed for draft/active scenes. Exit destinations must be active. Planned and archived IDs cannot be used for cloud authoring.
 - Important limitation: changing a scene to `active` in the catalog is currently a GitHub catalog edit, not yet a one-click Publish action inside Scene Lab. Automated publish workflow remains open.
 - Commits: Worker status handling `862a7cb`, placeholder art `4f902ac`, Worker authoring guard `3087b65`, Scene Lab filter `07343c9`, tests `756ddee`.
+
+
+## MariCarmen production — Part 02 gardening action — 20 Dec 2026
+
+- Created 10 fixed-cell RGBA PNG frames (307×512) from a two-row watering/gardening sequence, 180 ms loop preview, contact sheet and manifest.
+- The current frames include both MariCarmen and the flower bush in each cell. Treat as a combined scene-action animation reference; split the character and scene prop into independent layers before production runtime integration.
+- ZIP uploaded and verified: /Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Production_Part02_Gardening.zip (2,294,156 bytes).
+- Not imported or tested in-game. Preserve this status; further QA needed for alpha edges, frame registration and separation of reusable scene props.
