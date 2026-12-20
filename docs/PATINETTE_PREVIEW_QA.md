@@ -65,3 +65,16 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Updated preview to offset the animation anchor by `(724 - 596) * renderedHeight / 724`, aligning the visible wheel baseline to the scene scooter ground anchor without cropping or scaling the artwork differently.
 - Preview cache version: `20261220-patinette-preview-v7-wheel-anchor`.
 - Added a source regression test. Browser visual QA remains pending.
+
+## Expanded Villena route test — 20 Dec 2026
+
+- Added `patinete-route-preview.html`, a separate isolated route test linked from the existing ride-animation preview.
+- Test sequence: current Outside Juan's Garden departure (Juan rides left and exits) → Villena Old Town transit plate (enters right, rides left and exits) → Villena Plaza transit plate (enters left, rides right and exits) → temporary same-scene arrival at the existing Outside Juan's Garden scooter anchor (enters left, rides right and stops).
+- Uses the canonical eight-frame ride animation, the existing source scene background/scooter position, the canonical `LSJPatineteTravel.TRANSIT_STAGES` definitions, and the user-approved 140% default scale. Depth scaling is taken from the canonical source scene.
+- Added controls for full-route playback, pause/reset, individual transit-screen tests, arrival-only test and speed/scale review.
+- Transit assets are 960×540 indexed PNGs (256-color palette), stored at:
+  - `assets/scenes/patinette-transit/LSJ_Patinette_Transit_01_Villena_Street.png`
+  - `assets/scenes/patinette-transit/LSJ_Patinette_Transit_02_Villena_Plaza.png`
+- The transit scenery ZIP has been prepared, but must be imported through Upload Manager before browser visual QA. No production Worker deployment and no playable-runtime travel activation.
+- Added `tests/patinete-route-preview.test.mjs` to Scene Lab CI.
+- Arrival currently stops at the existing scooter anchor. A proper dismount sequence, destination-specific arrival anchors, and runtime bridge integration remain separate work.
