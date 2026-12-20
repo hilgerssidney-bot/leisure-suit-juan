@@ -314,14 +314,22 @@ A fresh read of `data/scenes/scenes.js` on `main` confirms five canonical scene 
 | `el-pirata` | El Pirata bar | Outdoor (user-confirmed) | Scooter placement approved at terrace | Placement/navigation integration still pending |
 | `living-room` | Juan's Living Room · Villena | Indoor | No scooter | Canonical scene; indoor physical exits remain to be authored |
 | `juans-garden` | Juan's Garden · Villena | Outdoor (user-confirmed) | No scooter placement approved | Canonical scene; garden gate/house connections remain to be authored |
-| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present in the draft scene definition | Draft scene; not yet an active playable destination; gate connection and travel anchors remain unapproved |
+| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present; production scene approved by user on 2026-12-20 | Approved for production and included in the outdoor destination pool; explicit route connection, gate linkage and travel arrival/departure anchors remain to be authored |
 
 Rules from this audit:
 - The only explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in the draft Outside Juan's Garden scene. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
-- The Outside Juan's Garden patinete is a draft scene object/interaction target, not proof that the scooter travel runtime is implemented.
+- User approved Outside Juan's Garden for production on 2026-12-20; include it in the approved outdoor destination pool. Its parked patinete remains a scene object/interaction target and is not proof that the scooter travel runtime is implemented.
 - Indoor scenes are never patinete destinations. Outdoor classification alone does not guarantee that a location is a valid destination or has a scooter.
-- Do not publish map markers or route edges from this inventory alone. First approve the playable location list, scene activation status, explicit connections and destination entry anchors.
+- Outside Juan's Garden is now approved for production and inclusion in the outdoor destination pool. Do not publish its route edge or finalize map placement until its explicit connections and destination entry/departure anchors are authored.
 - The canonical scene data currently has no authored exit connections for these five scene definitions; do not infer connections from legacy transitions, door labels or visual proximity.
 
 Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47aface41649e82a8ac4c`. This is a source inventory, not a route approval or implementation claim.
 
+
+
+## Outside Juan's Garden production approval — user confirmation, 2026-12-20
+
+- The user explicitly approved canonical scene `outside-juans-garden` for production; the scene is considered visually/content-ready at the scene level.
+- Include Outside Juan's Garden in the approved outdoor destination pool for world-map planning.
+- This approval does not create a route edge, activate the patinete runtime, or approve an inferred reverse connection. The garden gate connection, scooter departure/arrival trajectories and exact target entry anchors still require explicit authoring.
+- Preserve the existing scene ID and scene content. Do not downgrade it to draft or rebuild it as part of this approval.
