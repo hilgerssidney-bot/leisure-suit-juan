@@ -16,6 +16,8 @@
 <script src="js/scene/scene-registry.js"></script><script src="data/scenes/scenes.js"></script><script src="js/scene/patinete-travel.js"></script><script src="js/scene/patinete-ride-animation.js"></script><script src="js/scene/world-registry.js"></script><script src="js/scene/scene-world-index.js"></script><script src="js/scene/travel-manager.js"></script><script src="js/scene/patinete-navigation.js"></script><script src="js/scene/patinete-runtime-bridge.js"></script>
 <script>
 (()=>{'use strict';
+window.addEventListener('error',event=>{const box=document.querySelector('#status');if(box)box.textContent='SCRIPT ERROR: '+(event.message||'Unknown error')+' · line '+(event.lineno||'?');});
+window.addEventListener('unhandledrejection',event=>{const box=document.querySelector('#status');if(box)box.textContent='FLOW ERROR: '+(event.reason?.message||String(event.reason));});
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log'),step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
 const BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v1',url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
