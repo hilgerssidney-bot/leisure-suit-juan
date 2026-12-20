@@ -87,6 +87,19 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
   assert.ok(garden.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
+test('canonical world-location metadata classifies all scenes and registers only the authored garden scooter',()=>{
+  const expected={bedroom:['villena-bedroom','indoor'], 'el-pirata':['el-pirata','outdoor'], 'living-room':['juans-living-room','indoor'], 'juans-garden':['juans-garden','outdoor'], 'outside-juans-garden':['outside-juans-garden','outdoor']};
+  for(const [sceneId,[locationId,environment]] of Object.entries(expected)){
+    const scene=scenes.find(item=>item.id===sceneId);
+    assert.equal(scene.worldLocation.id,locationId);
+    assert.equal(scene.worldLocation.environment,environment);
+  }
+  const outside=scenes.find(item=>item.id==='outside-juans-garden');
+  assert.equal(outside.worldLocation.scooterAccess,true);
+  assert.deepEqual(outside.scooter,{id:'rental-patinete',present:true,position:{x:790,y:465},approach:{x:730,y:500}});
+  for(const id of ['bedroom','el-pirata','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
+});
+
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
   const scene=JSON.parse(JSON.stringify(scenes[0]));
   scene.hotspots.push({...scene.hotspots[0],name:'Duplicate'});
