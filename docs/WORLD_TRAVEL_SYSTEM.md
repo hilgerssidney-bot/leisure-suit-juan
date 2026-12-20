@@ -352,3 +352,13 @@ Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47af
 - `createTravelPlan` binds source/destination scene IDs to a locally authored arrival point and rejects missing scenes/anchors or arrival coordinates outside the destination frame.
 - Added `tests/patinete-travel.test.mjs` and included it in the Scene Lab validation workflow.
 - This is a tested architecture foundation only. The current game runtime still has no patinete mount/navigation/ride transition or Travel Manager consumer; no scooter journey is playable yet. Do not mark the travel feature complete or deploy as a finished feature.
+
+
+## Cross-scene connection validation — implementation foundation, 2026-12-20
+
+- Extended `SceneRegistry` with `validateConnections()`. It checks every authored exit against the registered scene collection: the destination scene must exist and the named target entry point must exist in that destination.
+- The validator reports unresolved references and does not create, repair or infer connections or reciprocal exits.
+- Added `tests/scene-connection-validation.test.mjs` covering valid references, missing destination scenes, missing target entry points and the no-inferred-reverse-exit rule.
+- Added the test to Scene Lab CI and its push path filters.
+- Existing canonical scenes still have empty `exits` arrays. This adds validation only; it does not author a world graph, classify new scenes, activate routes or make patinete travel playable.
+- Next dependency remains explicit authoring/approval of location connections and destination entry points before a route registry or selectable travel destinations can be populated.
