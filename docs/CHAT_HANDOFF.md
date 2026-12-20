@@ -1,9 +1,10 @@
-## Scene Lab scale editor improvements — 20 Dec 2026
+## Scene Lab scale editor cloud save — 20 Dec 2026
 
-- Juan and NPC scale sliders now support 50–180% in 5% increments.
-- The save-patch control now reveals a selected, read-only JSON textarea as a clipboard-independent fallback. It still attempts the Clipboard API in secure contexts.
-- Scale changes are live in the current Scene Lab session. Permanent project changes still require applying the generated depth multipliers to the selected scene in data/scenes/scenes.js.
-- Regression assertions cover both slider limits and the visible patch fallback.
+- Juan and NPC scale sliders support 50–180% in 5% increments.
+- Replaced clipboard-based patch export with explicit LOAD CLOUD SCALE and SAVE TO CLOUD controls. The user enters the Upload Manager password; it is retained only in the current page session.
+- Scale drafts are stored per scene in Cloudflare KV under a separate namespace from uploaded binary assets and exit drafts. Loading applies the saved multipliers to the live Scene Lab scene definition.
+- Added authenticated Worker GET/PUT handling, strict 0.5–1.8 multiplier validation, scene-catalog checks, CORS handling and regression tests.
+- Important boundary: this saves a Scene Lab cloud draft, not canonical GitHub data and not player save slots. A future reviewed GitHub commit is still required to make the values part of the canonical scene definition.
 
 ## Sergio conversation spacing and facing — 20 Dec 2026
 
