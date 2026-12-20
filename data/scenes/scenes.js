@@ -5,7 +5,6 @@
   root.LSJSceneData=[
     {
       id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},
-      exits:[],
       background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},
       maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
       walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
@@ -43,18 +42,12 @@
         rect("potted-plant","Potted plant",0,0,105,145,"A leafy plant spilling over its ceramic pot.")
       ],
       exits:[{
-        id:"exit-01",
-        name:"New exit",
-        bounds:{x:842,y:108,width:103,height:251},
-        destinationSceneId:"living-room",
-        targetEntryPointId:"start",
-        exitType:"door",
-        travelMode:"walk",
-        directionality:"two-way-explicit",
-        availability:"Always",
+        id:"exit-01",name:"New exit",bounds:{x:842,y:111,width:103,height:251},
+        destinationSceneId:"living-room",targetEntryPointId:"start",exitType:"door",
+        travelMode:"walk",directionality:"one-way",availability:"Always",
         unavailableFeedback:"No go amigo"
       }],
-      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},
+      depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]},
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
         dresser:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png"},
@@ -137,7 +130,10 @@
         rect("dining-table","Dining table",820,250,140,290,"A small dining table with a lace cloth and a bowl of oranges."),
         rect("orange-bowl","Bowl of oranges",915,270,45,65,"A bowl of ripe Valencian oranges. One looks particularly tempting.",["LOOK","PICK UP"],{approach:[{x:780,y:475},{x:795,y:450}]})
       ],
-      exits:[],
+      exits:[
+        {id:"exit-01",name:"Tuin",bounds:{x:682,y:110,width:130,height:207},destinationSceneId:"juans-garden",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"},
+        {id:"exit-02",name:"Bedroom",bounds:{x:200,y:97,width:75,height:237},destinationSceneId:"bedroom",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"}
+      ],
       states:{
         bookcaseCabinet:{initial:"closed",closedAsset:"assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png",animation:{type:"crossfade",durationMs:220},visual:"base-art-is-open"}
       },
@@ -172,9 +168,12 @@
         rect("maricarmen-gardening","MariCarmen",365,235,150,145,"MariCarmen is busy tending the flowers. The watering can is making short work of the thirsty blooms.",["LOOK","TALK"],{approach:[{x:480,y:405},{x:530,y:405}]}),
         rect("terracotta-pot","Terracotta flowerpot",555,325,95,75,"A terracotta pot sits slightly unevenly beside the flower bed. Something about it catches Juan's eye.",["LOOK","PICK UP","USE"],{approach:[{x:575,y:420},{x:625,y:420}]})
       ],
-      exits:[],
+      exits:[
+        {id:"exit-01",name:"Huiskamer",bounds:{x:99,y:115,width:95,height:211},destinationSceneId:"living-room",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"},
+        {id:"exit-02",name:"Oprit",bounds:{x:802,y:141,width:110,height:185},destinationSceneId:"outside-juans-garden",targetEntryPointId:"from-juans-garden",exitType:"gate",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"}
+      ],
       states:{},
-      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
       id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},
@@ -198,9 +197,11 @@
         rect("sergio","Sergio",600,270,155,220,"Sergio, Juan's neighbour, stands outside having a smoke. He seems in no particular hurry.",["LOOK","TALK","GIVE"],{approach:[{x:540,y:470},{x:560,y:490}]}),
         rect("rental-patinete","Parked patinete",755,375,155,145,"A parked electric patinete. It is not yet connected to the travel system.",["LOOK","USE"],{approach:[{x:730,y:500},{x:845,y:500}]})
       ],
-      exits:[],
+      exits:[
+        {id:"exit-01",name:"Poort",bounds:{x:339,y:185,width:130,height:181},destinationSceneId:"juans-garden",targetEntryPointId:"start",exitType:"gate",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"}
+      ],
       states:{},
-      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],npcScaleMultiplier:1.8,layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:.95,npcScaleMultiplier:1.8,layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
