@@ -45,7 +45,9 @@ test('Scene Lab routes uploaded asset paths through the Cloudflare Worker KV end
   const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
   assert.ok(html.includes("const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev'"));
   assert.ok(html.includes("const assetUrl=path=>ASSET_BASE+'/'"));
-  assert.match(html,/SC01_Bedroom_Base\.png/);
+  assert.ok(html.includes('const bg=LSJSceneData.map(def=>'));
+  const sceneData=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+  assert.match(sceneData,/SC01_Bedroom_Base\.png/);
   assert.match(html,/SC01_Window_Closed_Overlay\.png/);
 });
 
