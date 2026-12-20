@@ -7,6 +7,12 @@ for(const file of ['gameplay-state.js','runtime-gameplay-state-adapter.js'])vm.r
 const {GameplayState}=context.window.LSJGameplayState;
 const {RuntimeGameplayStateAdapter}=context.window.LSJRuntimeGameplayStateAdapter;
 const make=()=>new RuntimeGameplayStateAdapter({gameplayState:new GameplayState({initial:{inventory:[],flags:{},objectStates:{}}})});
+test('runtime adapter exposes live state-backed records for legacy flag consumers',()=>{
+ const adapter=make(),flags=adapter.record('flags');
+ flags.drawer=true;assert.equal(adapter.state.get('flags.drawer'),true);
+ assert.deepEqual(Object.keys(flags),['drawer']);
+ delete flags.drawer;assert.equal(adapter.state.get('flags.drawer'),undefined);
+});
 test('runtime adapter captures inventory, flags and canonical object states in shared player state',()=>{
  const adapter=make(),snapshot=adapter.capture({inventory:['Brass key'],flags:{keyTaken:true},objectStates:{bedroom:{drawer:'open'}}});
  assert.deepEqual(snapshot.data.inventory,['Brass key']);
