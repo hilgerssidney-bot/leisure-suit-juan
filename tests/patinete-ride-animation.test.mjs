@@ -26,7 +26,7 @@ test('ride cycle advances by elapsed time, loops, and preserves fractional frame
   const animation=new RideAnimation({imageFactory:()=>imageFactory().create(),frameDurationMs:100});
   assert.equal(animation.update(250),2);
   assert.equal(animation.update(650),1);
-  assert.equal(animation.update(50),2);
+  assert.equal(animation.update(50),1);
   assert.equal(animation.reset(),0);
 });
 
