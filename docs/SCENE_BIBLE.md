@@ -30,7 +30,6 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | ID | Name | Status | Region | Environment |
 |---|---|---|---|---|
 | `bedroom` | Juan’s Bedroom · Villena | active | Villena | indoor |
-| `el-pirata` | El Pirata · Costa Blanca | draft | Costa Blanca | outdoor |
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
 | `juans-garden` | Juan’s Garden · Villena | active | Villena | outdoor |
 | `outside-juans-garden` | Outside Juan’s Garden · Villena | active | Villena | outdoor |
@@ -140,3 +139,8 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - El Pirata has been removed from the current game and Scene Lab by explicit user decision.
 - It is not an active scene, draft scene, destination, or runtime location. Historical notes mentioning it describe prior project state only.
 - Current canonical scene set: Bedroom, Living Room, Juan's Garden, Outside Juan's Garden.
+
+
+## El Pirata removal — 20 Dec 2026
+- User reconfirmed that El Pirata must be removed completely, not retained as a Scene Lab draft.
+- Removed from canonical scene definitions and Scene Lab's dynamic scene list. Historical references elsewhere in dated handoffs remain historical only.
