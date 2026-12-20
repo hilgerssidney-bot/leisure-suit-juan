@@ -109,6 +109,9 @@ test('canonical hotspot action IDs must map to declared verbs and non-empty IDs'
 test('canonical hotspot state keys must reference declared scene states',()=>{
   const bedroom=scenes.find(scene=>scene.id==='bedroom');
   assert.equal(bedroom.hotspots.find(h=>h.id==='bedside-drawer').stateKey,'drawer');
+  const livingRoom=scenes.find(scene=>scene.id==='living-room');
+  assert.equal(livingRoom.hotspots.find(h=>h.id==='bookcase-cabinet').stateKey,'bookcaseCabinetOpen');
+  assert.equal(SceneRegistry.validate(livingRoom).length,0,'Existing Open-suffix state key convention remains valid');
   const invalid=JSON.parse(JSON.stringify(bedroom));
   invalid.hotspots.find(h=>h.id==='bedside-drawer').stateKey='missing-state';
   assert.match(SceneRegistry.validate(invalid).join(' '),/references unknown stateKey missing-state/);
