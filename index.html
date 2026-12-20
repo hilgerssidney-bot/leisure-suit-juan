@@ -74,6 +74,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script><script src="js/scene/runtime-scene-state-layers.js"></script>
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="js/scene/runtime-scene-visuals.js"></script>
+<script src="js/scene/runtime-scene-actors.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
@@ -99,6 +100,7 @@ const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistr
 const runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
+const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
@@ -147,7 +149,8 @@ ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState);
 runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale);
-runtimeSceneVisuals.drawCharacters(ctx,sceneIds[scene],characterScale);
+runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
+runtimeSceneActors.draw(ctx,sceneIds[scene],characterScale);
 if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Actor rendering is opt-in: walking retains the exact legacy draw path. */
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
@@ -182,8 +185,9 @@ if(scene===1&&bg[1].complete){
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
-function objectAt(mx,my){const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor)return actor.name;const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);const hit=actor||runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
+ if(hit?.interactionPoints?.length)return hit.interactionPoints;
  if(hit?.approach?.length)return hit.approach;
  if(isKey||hit.name==='Bedside table')return [{x:820,y:430},{x:820,y:470},{x:830,y:380}];
  if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
@@ -211,8 +215,8 @@ function performAction(hit,isKey){
   return;
  }
  if(!hit)return;
- if(verb==='LOOK'){say(hit.look);return}
- if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='LOOK'){say(hit.look||'Juan takes a closer look at '+hit.name+'.');return}
+ if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite)say(hit.name+': “Good to see you, Juan.”');else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(verb==='USE'||verb==='OPEN'){if(scene===0&&hit.stateKey==='bedroomDoor'&&verb==='OPEN'&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(scene===0&&['dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key))say(hit.name+' is already open.');else{setSceneObjectOpen('bedroom',key,true);say('Juan opens the '+hit.name.toLowerCase()+'.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
   if(scene===0&&hit.stateKey&&['drawer','dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key)){setSceneObjectOpen('bedroom',key,false);say('Juan closes the '+hit.name.toLowerCase()+'.')}else say('The '+hit.name.toLowerCase()+' is already closed.')}
@@ -253,7 +257,7 @@ c.addEventListener('contextmenu',e=>{
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
  const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
  const hit=runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
- if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
+ if(hit||keyHit)showContextMenu(hit?{...hit,verbs:hit.verbs||['LOOK','TALK']}:{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
