@@ -84,13 +84,13 @@ window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERRO
 const bg=[new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image();bg[0].src='assets/bedroom.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';
 const spriteFootBottoms=Array(8).fill(0);
 sprite.addEventListener('load',()=>{try{const fw=sprite.naturalWidth/8,fh=sprite.naturalHeight,tmp=document.createElement('canvas');tmp.width=sprite.naturalWidth;tmp.height=fh;const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(sprite,0,0);const pixels=t.getImageData(0,0,tmp.width,tmp.height).data;for(let f=0;f<8;f++){let bottom=0;for(let yy=0;yy<fh;yy++){let found=false;for(let xx=Math.floor(f*fw);xx<Math.ceil((f+1)*fw);xx++){if(pixels[(yy*tmp.width+xx)*4+3]>16){found=true;break}}if(found)bottom=yy}spriteFootBottoms[f]=bottom;}}catch(e){spriteFootBottoms.fill(sprite.naturalHeight-1)}});
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
+const runtimeGameplayState=new LSJRuntimeGameplayStateAdapter.RuntimeGameplayStateAdapter({gameplayState:new LSJGameplayState.GameplayState({initial:{inventory:[],flags:{drawer:false,roomkey:false,bar:false,keyTaken:false},objectStates:{}}})});
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags=runtimeGameplayState.record('flags');
 const patineteRideAnimation=new LSJPatineteRideAnimation.RideAnimation();
 const patineteActorRenderer=new LSJPatineteActorRenderer.PatineteActorRenderer({rideAnimation:patineteRideAnimation});
 let actorRenderMode='walking',lastRenderTimestamp=null;
 window.LSJGameActor=Object.freeze({setRenderMode(mode){if(!['walking','riding'].includes(mode))throw new Error('Unsupported actor render mode: '+mode);actorRenderMode=mode;patineteRideAnimation.reset();},getRenderMode(){return actorRenderMode;}});
 const SAVE_KEY='lsj-save-v1';
-const runtimeGameplayState=new LSJRuntimeGameplayStateAdapter.RuntimeGameplayStateAdapter({gameplayState:new LSJGameplayState.GameplayState({initial:{inventory:[],flags:{drawer:false,roomkey:false,bar:false,keyTaken:false},objectStates:{}}})});
 const hotspots=[
 [
 {name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
@@ -132,7 +132,7 @@ function makePath(tx,ty){
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
 function saveGame(){const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;flags={...flags,...restored.flags};x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 function setSpeaker(){if(!portrait||!speakerName)return;speakerName.textContent='JUAN';portrait.src=portraitJuan.src;portrait.style.objectPosition='center center';portrait.style.objectFit='cover'}
@@ -152,7 +152,7 @@ function renderInventory(){
  if(!items.length){inventory.innerHTML='';return}
  items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;if(item==='Brass key'){const im=document.createElement('img');im.src='assets/brass-key-inventory.png';im.alt='';b.append(im)}const label=document.createElement('span');label.textContent=item;b.append(label);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
 }
-function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
+function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
 const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
 function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verb===v));updateHud();say(v+' selected. Choose something in the scene.')}
 ['LOOK','PICK UP','USE','OPEN','CLOSE','TALK','PUSH','PULL','GIVE','WALK'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.setAttribute('aria-label',v);b.title=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
