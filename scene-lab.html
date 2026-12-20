@@ -106,7 +106,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261220-maricarmen-door-change-v1';
+const ASSET_VERSION='20261220-maricarmen-glamour-filename-fix-v2';
 // Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
 // Cloudflare Worker KV asset store. Route every game asset through that Worker.
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
@@ -137,7 +137,7 @@ const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:fals
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0,walkPreview:null,walkX:430,walkFrame:0,walkLastFrameAt:0,glamour:false};
 const maricarmenFrames=Array.from({length:10},(_,i)=>{const image=new Image();image.alt='MariCarmen gardening frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/gardening/frames/garden-water-'+String(i+1).padStart(2,'0')+'.png');return image;});
-const maricarmenGlamourWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenGlamourWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen glamour walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/'+direction+'/walk-'+String(i+1).padStart(2,'0')+'.png');return image;});}
+const maricarmenGlamourWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenGlamourWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen glamour walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/'+direction+'/maricarmen-glamour-walk-'+direction+'-'+String(i+1).padStart(2,'0')+'.png');return image;});}
 const maricarmenBikiniWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenBikiniWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen bikini walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/bikini/'+direction+'/walk-'+String(i+1).padStart(2,'0')+'.png');return image;});}
 const maricarmenPortraits={look:new Image(),talk:new Image(),return:new Image()};Object.entries(maricarmenPortraits).forEach(([state,image])=>{image.alt='MariCarmen '+state+' expression';image.src=assetUrl('assets/characters/maricarmen/portraits/maricarmen-'+state+'.png');});
 let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load',()=>{if(activeSpeaker==='MARICARMEN')setSpeaker('MARICARMEN')}));
