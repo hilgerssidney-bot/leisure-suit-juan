@@ -71,8 +71,8 @@
         poly("dining-table-and-chairs",[{x:820,y:250},{x:960,y:250},{x:960,y:540},{x:820,y:540}])
       ],
       characters:[
-        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:660,y:485,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),frameMs:135,portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
-        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:760,y:475,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),frameMs:175,portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64,multiplier:1.5}}
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:660,y:485,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:55,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),frameMs:135,portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},interaction:{verbs:["LOOK","TALK"],talk:"Bóbi: “Waf! Waf! (Blij kwispelend.)”"},scale:{height:104}},
+        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:760,y:475,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:40,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),frameMs:175,portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},interaction:{verbs:["LOOK","TALK"],talk:"Nigel: “What now? I was having a perfectly good rest.”"},scale:{height:64,multiplier:1.5}}
       ],
       entryPoints:[{id:"start",x:690,y:500,facing:"up"}],
       objects:[
@@ -119,7 +119,7 @@
         poly("right-garden-wall",[{x:890,y:115},{x:960,y:115},{x:960,y:360},{x:890,y:360}])
       ],
       characters:[
-        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:350,y:475,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:48,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),frameMs:135,portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:350,y:475,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:48,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),frameMs:135,portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},interaction:{verbs:["LOOK","TALK"],talk:"Bóbi: “Waf! Waf! (Blij kwispelend.)”"},scale:{height:104}},
         {id:"maricarmen",name:"MariCarmen",enabled:true,spawn:{x:430,y:390,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/maricarmen/gardening/frames/garden-water-01.png",idleFrames:Array.from({length:10},(_,i)=>"assets/characters/maricarmen/gardening/frames/garden-water-"+String(i+1).padStart(2,"0")+".png"),frameMs:180},interaction:{verbs:["LOOK","TALK"],talk:"MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”"},scale:{height:246}},
       ],
       entryPoints:[{id:"start",x:480,y:500,facing:"up"}],
