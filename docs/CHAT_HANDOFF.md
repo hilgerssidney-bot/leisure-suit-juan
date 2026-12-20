@@ -1091,3 +1091,10 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Patinete is a separate future sprite/animation, not part of the background.
 - Sergio has no rental signage or kiosk. The player discovers the rental business through optional TALK dialogue and follow-up questions.
 - Gate is reconstructed from the Scene Lab screenshot, not yet pixel-identical. Garden-to-street exit remains unconnected until both sides are visually and geometrically verified.
+
+
+## MariCarmen separate glamour idle endpoint — 20 Dec 2026
+- Added a dedicated front-facing glamour idle image loader at `assets/characters/maricarmen/idle/maricarmen-glamour-idle-front.png` in Scene Lab.
+- The existing eight-frame glamour walk remains unchanged. Once the return walk completes, Scene Lab now holds the separate front-facing idle image at the arrival position; it is not inserted into or looped with the walk frames.
+- Scene Lab source commit: `fdbf44efbfc1e76d83d4ac38560762b37b556da9`.
+- The idle PNG has been prepared as a separate transparent asset ZIP for import through Production Upload Manager. It is not yet imported into Cloudflare KV or runtime-verified. After import, verify the walk-to-idle transition in Scene Lab and check foot anchoring/scale.
