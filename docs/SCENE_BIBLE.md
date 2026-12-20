@@ -76,6 +76,12 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Required scene elements: the garden gate seen from the street side; Juan's patinete as a separate interactive prop in the final asset implementation; Sergio as a separate NPC sprite, using the existing Library reference `NPC-004 Sergio - Stylesheet.png`.
 - Sergio is Juan's neighbour. His approved design is documented as NPC-005 in `docs/NPC_BIBLE.md`. Do not redesign him or bake him into the background.
 - Gameplay intent: Juan can walk to Sergio and talk; the patinete is the departure point for the previously specified travel sequence. The exact destination menu, travel routes and arrival anchors must use the existing World Travel System rules and must not be invented.
-- Initial generated background is a first visual blockout only. The scooter is currently baked into that image and must be separated into an overlay/prop before gameplay integration. Sergio is intentionally absent from the background.
+- Scene composition correction (user-confirmed): this location is OUTSIDE Juan's garden gate, on the street side. It is not inside the garden and must not read as a courtyard or rental shop.
+- Reuse the exact garden gate design, seen from its street-facing side. Keep the same ironwork pattern, proportions, stone posts and wall connection; do not invent a second gate.
+- No rental signage, kiosk, booth, branded stand or advertising. Sergio is simply standing by the wall, casually smoking his cigar, available for conversation.
+- The patinete may be parked nearby as a separate interactive prop, but it is secondary and not a business display.
+- Dialogue discovery: the player learns about Sergio's new citywide rental business through appropriate LOOK/TALK dialogue choices and questions. The 25-ride card and orange exchange are revealed later in that conversation, not presented visually as signage.
+- Initial generated background remains concept/blockout only. Scooter must be separate from background; Sergio and Juan must be separate character sprites. Exact gate matching requires using the canonical garden gate artwork as reference.
+- Status: `planned`. No canonical geometry, hotspots, walkable mask, depth map, exit links or runtime integration are approved yet.
 - Status: `planned`. No canonical geometry, hotspots, walkable mask, depth map, exit links or runtime integration are approved yet.
 
