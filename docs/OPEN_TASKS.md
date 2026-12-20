@@ -734,3 +734,11 @@ Last reconciled: 2026-12-20
 - User reported the expanded route preview stalled after the second transit stage.
 - Hardened the stage loop to advance the sprite position first, then evaluate the exit boundary, and explicitly resolve the next stage/arrival phase. Added per-stage completion logging and cache-busted preview asset version.
 - Added regression coverage for all five catalog stage IDs and boundary transition sequencing. Await GitHub Actions and user browser retest; do not claim visual QA yet.
+
+
+## Destination arrival direction correction — 20 Dec 2026
+
+- User reported Juan entered the destination from the right and failed to stop correctly.
+- Updated route preview so destination phase is explicitly initialized at `x=-180` (left edge), moves right only, and clamps to the canonical scooter parking anchor before stopping and resetting the ride animation.
+- Corrected preview background allocation to load the source, all five transit backgrounds and destination (7 total), rather than the stale four-image array. Arrival-only control now tests the actual destination phase, not transit stage 3.
+- Added regression checks for left entry, rightward clamped movement, exact scooter anchor stop, and seven background allocation. Await publication and user visual retest.
