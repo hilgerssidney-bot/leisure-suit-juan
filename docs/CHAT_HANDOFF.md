@@ -1364,9 +1364,9 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Follow-up: run Scene Lab CI, then deploy the Worker through the approved Cloudflare process and browser-test round-trip persistence for exits plus travel metadata.
 
 
-## Cloudflare Worker production deployment approval — 20 Dec 2026
+## Cloudflare Worker production deployment — 20 Dec 2026
 
-- User explicitly approved deploying the updated Worker to Cloudflare Production after the successful Scene Lab CI validation (76 tests passed, 0 failed).
-- Re-checked `.github/workflows/deploy-worker.yml`: manual `workflow_dispatch`; Wrangler dry-run always runs first; Production deploy runs only when `deploy_production == true`; uses Cloudflare GitHub secrets and Wrangler 4.135.0.
-- The current GitHub connector exposes read operations and repository edits but no workflow-dispatch action. Therefore the production workflow has NOT been triggered and no live deployment is claimed.
-- Manual trigger: GitHub Actions → “Deploy Leisure Suit Juan Worker” → Run workflow → select `main` → check “Deploy to Cloudflare Production after the dry-run succeeds” → Run workflow. Then verify the run's dry-run and deploy steps both succeed before browser-testing the combined scene draft API.
+- User triggered approved GitHub Actions workflow #121, run `50630834498`, on `main` at commit `2afb9cdd9647298d9b6c5d324e105043a5dceb81`.
+- Workflow completed with `success`. Both `Validate Worker deployment bundle` (Wrangler dry-run) and `Deploy Worker to Cloudflare Production` completed successfully.
+- Production deployment is confirmed by the workflow result. Browser QA of Scene Lab cloud restore/save and preservation of exits plus travel metadata remains outstanding.
+- Next: open Scene Lab, connect Cloud Save using the Upload Manager password locally (never share it in chat), restore a scene draft, save travel metadata, then verify existing exits remain intact and vice versa.
