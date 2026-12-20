@@ -20,3 +20,12 @@ test('runtime scene visuals skip scenes without definitions and missing assets',
  const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:()=>null},assetUrl:path=>path,ImageCtor:FakeImage});
  assert.doesNotThrow(()=>visuals.draw({drawImage(){}},'missing',{get(){}}));
 });
+
+test('runtime draws enabled NPC idle sprites at canonical scene spawn points',()=>{
+ const scene={...makeScene(),characters:[{id:'sergio',enabled:true,spawn:{x:675,y:470,facing:'left'},sprite:{idle:'sergio.png'},scale:{height:190}}],depth:{npcScaleMultiplier:1.8}};
+ const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
+ const calls=[],ctx={drawImage:(...args)=>calls.push(args),save(){},restore(){},translate(){},scale(){}};
+ visuals.drawCharacters(ctx,'room',()=>.5);
+ assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/sergio.png');
+ assert.equal(calls[0][1],675- (190*.5*1.8)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
+});
