@@ -39,7 +39,7 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 ### 3.1 Find and use a scooter
 - An outdoor scene may have a scooter instance, authored in that scene's canonical definition. Scooter presence is optional and must never be inferred from the outdoor classification.
 - The scooter has a stable object/hotspot ID and normal scene interaction support.
-- LOOK describes the scooter; USE/INTERACT opens the navigation flow.
+- LOOK describes the scooter; USE PATINETE starts the walk-to-scooter and mount sequence, followed by the navigation window only after Juan is mounted.
 - Juan must be able to reach the scooter through the scene's walkable navigation and approach points.
 - Interior scenes do not automatically receive a scooter. Indoor-to-indoor and indoor-to-outdoor transitions are authored physical exits. Outdoor scenes may also connect by walking exits, including exits at the left or right edge of the scene.
 
