@@ -3,7 +3,7 @@
 - TALK in the Garden Scene Lab now includes a temporary test choice: `TEST: Walk away and return in glamour`.
 - Selecting it closes the conversation panel, plays the uploaded bikini walk frames toward the right edge, then the glamour walk frames toward the flower bed, and resumes the gardening animation.
 - This is explicitly test-only scaffolding. It is not the final dialogue, correct-answer trigger, persistent outfit state, or playable runtime integration. The sequence is to be replaced/connected in Interaction Lab.
-- Bikini walk path used: `assets/characters/maricarmen/walk/bikini/right/`; glamour walk path assumed from the existing Part 01 package: `assets/characters/maricarmen/walk/left/`. Verify these glamour frame URLs resolve in the browser after deployment; if the ZIP used a different subfolder/filename, adjust the loader to the imported package's exact paths.
+- Bikini walk path used: `assets/characters/maricarmen/walk/bikini/right/`; glamour walk path assumed from the existing Part 01 package: `assets/characters/maricarmen/walk/left/maricarmen-glamour-walk-left-01.png` through `-08.png` (and matching `right/` filenames). These exact names were verified against the local JSON-free Part 01 ZIP.
 - Code commit `6901198870841cca1d012cb21ff958cd91b43eec`; regression test commit `2402910cda1819932c2552fa035fc74b9a28ca23`.
 - CI/deployment and browser asset QA pending.
 
