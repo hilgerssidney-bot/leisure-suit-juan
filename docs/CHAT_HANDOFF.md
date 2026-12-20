@@ -774,3 +774,5 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Commits: 4bdcde9 (scene data), a89282f (schema regression assertions).
 - CI status and browser navigation/visual QA are pending. Do not claim production code deployment or visual approval.
 - Next: check Scene Lab validation run; then hard-refresh Production Scene Lab, inspect the imported background and walk Juan from the entry around the sofa toward the Bedroom door and garden doors. Adjust geometry only from observed QA.
+
+- Verification update: Scene Lab CI run 50595206634 passed; GitHub Pages deployment run 50595206613 passed for the revised source. This does not verify live browser visuals, Cloudflare asset presence or production runtime movement. User browser QA is still required.
