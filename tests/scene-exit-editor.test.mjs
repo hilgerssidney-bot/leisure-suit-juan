@@ -108,3 +108,14 @@ test('Exit Editor allocates a free exit ID after deletions and tracks edited IDs
   assert.match(source,/while\(this\.scene\.exits\.some\(exit=>exit\.id===id\)\)/);
   assert.match(source,/if\(previousId!==x\.id\)this\.selectedId=x\.id/);
 });
+
+test('Exit Editor lets authors select, move and resize existing rectangles on the scene',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/hitExit\(point\)/);
+  assert.match(source,/handleAt\(point,b\)/);
+  assert.match(source,/this\.editMode=hit\.handle\|\|'move'/);
+  assert.match(source,/updateEdit\(point\)/);
+  assert.match(source,/Selected exit updated and saved/);
+  assert.match(source,/Exit edit cancelled/);
+  assert.match(source,/handles\.forEach/);
+});
