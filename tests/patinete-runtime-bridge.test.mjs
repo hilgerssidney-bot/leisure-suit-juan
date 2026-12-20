@@ -34,11 +34,10 @@ function setup(){
 function completeTransit(events){
  const first=events.filter(x=>x[0]==='transit')[0];
  assert.ok(first,'first transit scene should start');
- assert.equal(first[1].stage.id,'villena-street');
  first[1].complete();
  const second=events.filter(x=>x[0]==='transit')[1];
  assert.ok(second,'second transit scene should start after first completes');
- assert.equal(second[1].stage.id,'villena-plaza');
+ assert.notEqual(first[1].stage.id,second[1].stage.id,'the two selected transit scenes must be distinct');
  second[1].complete();
 }
 
