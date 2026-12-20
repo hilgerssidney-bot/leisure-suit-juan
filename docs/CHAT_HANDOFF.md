@@ -724,3 +724,18 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - It comprises three separate locations: existing Bedroom (indoor), planned Living Room (indoor) and planned Garden (outdoor).
 - The phrase “3 binnenlocaties in Villena” means three locations within Villena / the home group; do not mark the garden as an indoor environment.
 - Living Room and Garden are not yet canonical scene records. No IDs, assets, hotspots, exits, arrival anchors or connections have been authored.
+
+
+## Scene 2 — Juan's Living Room added to Scene Lab — 20 Dec 2026
+
+- User said “run het naar Scene Lab” after approving the Concept B living-room direction and specified that Bóbi and Nigel also roam in this room.
+- Generated a clean background plate without baked-in interface elements, then prepared SC02 v02 at 960×540. The asset-only ZIP contains the base image, procedural first-pass bump/normal map, walkable mask, depth map, hotspot-ID map, annotated floorplan and JSON manifest.
+- Dropbox upload completed and verified: `/Leisure Suit Juan/Deliverables/SC02_LivingRoom_assets_v02.zip`, 1,057,266 bytes. The earlier v01 package contains the first mockup with UI baked into the image; use v02 only.
+- Added canonical `living-room` scene data with 13 hotspots, bathroom and garden door interaction points, authored polygons, an entry point and depth scaling. Both doors are hotspots only, not connected exits; destination scenes and entry anchors do not yet exist.
+- Added Bóbi and Nigel to the Living Room's scene-specific actor configuration using their existing idle/walk sprite paths, separate spawn points and roaming settings. No sprite assets were replaced.
+- Added Living Room to the Scene Lab scene selector, background loader and bump-map compositing. Updated the asset cache token and added informative USE responses for both doors.
+- Regression tests now assert three registered scenes, Living Room maps, enabled roaming NPCs, walkable actor spawns and a route toward the garden doors.
+- Commits: `a2653e22` (scene definition), `51499f3c` (Scene Lab), `8f52f7fb` (scene schema tests), `a5169ec9` (Nigel spawn), `ff898568` (asset cache and door feedback), `d1ec2e34` (navigation regression assertion).
+- Scene Lab CI passed on run `50593066061`. Pages deployment run `50593066065` was in progress at last check. User import through Production Upload Manager is still required. Browser QA and visual approval are pending.
+- Important technical limits: the bump/normal map is composited as an image, not sampled by a normal-lighting shader; walkable/depth/hotspot-ID PNG maps are not consumed by current runtime systems; the authored polygon geometry and hotspot rectangles currently drive behaviour.
+- Next: confirm Pages deployment, import v02 ZIP in Production Upload Manager, then browser-test Juan/Bóbi/Nigel movement and the bathroom/garden door hotspots. Do not assign either door a destination until its destination scene and entry point are explicitly authored.
