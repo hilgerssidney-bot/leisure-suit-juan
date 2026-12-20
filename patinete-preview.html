@@ -27,7 +27,7 @@ small{display:block;margin-top:10px;color:#cbb6d3}
 <a href="scene-lab.html">BACK TO SCENE LAB</a>
 </div>
 <div id="status" role="status">Loading Outside Juan's Garden and the eight canonical ride frames…</div>
-<small>Preview anchor uses the existing scooter position and scene depth scale. All frames use the same fixed crop ending at the scooter-wheel baseline (source row 600). Tiny stray alpha pixels below that line are ignored, keeping the deck planted across the cycle. The source artwork faces right; “Face left” mirrors it for direction review.</small>
+<small>Preview anchor uses the existing scooter position and scene depth scale. The eight normalized PNGs share a common wheel baseline. Transparent top padding keeps each frame's scooter wheels fixed to the same deck line. The source artwork faces right; “Face left” mirrors it for direction review.</small>
 </section>
 </main>
 <script src="js/scene/scene-registry.js"></script>
@@ -38,7 +38,7 @@ small{display:block;margin-top:10px;color:#cbb6d3}
 'use strict';
 const canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const ASSET_VERSION='20261220-patinette-preview-v4';
+const ASSET_VERSION='20261220-patinette-preview-v5';
 const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;
 const scene=LSJSceneData.find(item=>item.id==='outside-juans-garden');
 if(!scene||!scene.scooter){status.textContent='ERROR: Outside Juan\'s Garden scooter definition is missing.';return;}
@@ -58,22 +58,11 @@ function draw(now=0){
  if(background.complete&&background.naturalWidth)ctx.drawImage(background,0,0,960,540);
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('LOADING OUTSIDE JUAN’S GARDEN…',280,270);}
  const {position}=scene.scooter,footY=position.y,centerX=position.x;
- const height=460*depthScale(footY)*.81*(Number(scale.value)/100);
- // Use one identical source rectangle for every frame. The actual scooter
- // wheel/deck baseline is at source row ~600 in all eight images. Some frames
- // contain isolated stray alpha pixels below it; per-frame alpha bounds would
- // mistake those artifacts for the ground and make the animation bounce.
- const image=animation.images[animation.getFrameIndex()];
- const sourceX=0,sourceY=19,sourceWidth=272,sourceHeight=581;
- if(image&&image.complete&&image.naturalWidth){
-  const drawWidth=height*sourceWidth/sourceHeight;
-  const drawFrame=()=>{
-   ctx.drawImage(image,sourceX,sourceY,sourceWidth,sourceHeight,
-     centerX-drawWidth/2,footY-height,drawWidth,height);
-  };
-  if(flip.checked){ctx.save();ctx.translate(centerX*2,0);ctx.scale(-1,1);drawFrame();ctx.restore();}
-  else drawFrame();
- }
+ const height=460*depthScale(footY)*.81*(685/724)*(Number(scale.value)/100);
+ // Normalized 272x685 frames have transparent top padding as needed and a
+ // shared bottom wheel baseline. The canonical adapter anchors that baseline.
+ if(flip.checked){ctx.save();ctx.translate(centerX*2,0);ctx.scale(-1,1);animation.draw(ctx,{centerX,footY,height});ctx.restore();}
+ else animation.draw(ctx,{centerX,footY,height});
  if(running){const delta=lastTime?Math.min(100,now-lastTime):0;animation.update(delta);lastTime=now;raf=requestAnimationFrame(draw);}
 }
 function report(){
