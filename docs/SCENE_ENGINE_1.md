@@ -75,3 +75,12 @@ Each scene definition owns:
 - Asset-only ZIP: `SC02_Bookcase_Cabinet_Animation_v01.zip` (49,646 bytes), uploaded and verified in Dropbox `/Leisure Suit Juan/Deliverables/`. User must import/apply it through Production Upload Manager before the overlay can load in the live Scene Lab.
 - Source commits: canonical state `a41176a`; renderer `2cdbea3`; schema test `8b4c7c2`; Scene Lab test `0842af4`.
 - Automated validation/deployment status pending. No browser test or live asset-load verification is claimed.
+
+
+## Central Scene Bible catalog — 20 Dec 2026
+
+- `data/scenes/scene-bible.json` is the canonical catalog of active/archived scene IDs and user-facing names. `docs/SCENE_BIBLE.md` documents the catalog contract and current inventory.
+- Scene Lab builds its scene selector from the catalog intersected with complete definitions in `data/scenes/scenes.js`, retaining canonical scene order.
+- Cloudflare Worker reads the same catalog through the static asset binding for both source-scene and destination-scene validation. Hard-coded scene allowlists were removed.
+- To add a future scene, add its catalog record and full canonical scene definition. Its per-scene cloud draft key is automatically `scene-exit-draft:v1:<sceneId>`. Existing keys are preserved.
+- This catalog does not create scene geometry or approve routes; those still require authored data and explicit project decisions.
