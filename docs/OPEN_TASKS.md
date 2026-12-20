@@ -209,3 +209,6 @@ Last reconciled: 2026-12-19
 - [ ] Verify Bóbi/Nigel spawns and roaming do not intersect the sofa, bookcase or dining set.
 - [ ] Refine corridor width, obstacle footprints and hotspot bounds only from observed browser results.
 - [ ] Do not implement Bedroom/Garden destination links until the target scenes and arrival anchors are authored.
+
+- [x] GitHub Actions Scene Lab validation run 50595206634 passed for commit a89282f.
+- [x] GitHub Pages deployment run 50595206613 completed successfully.
