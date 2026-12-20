@@ -52,3 +52,15 @@ Each scene definition owns:
 - Added a PICK UP hotspot for one orange from the dining-table bowl. The first pickup adds `Orange` to the temporary Scene Lab inventory and awards 5 test points; subsequent pickup attempts explain that Juan already has one.
 - Added a LOOK/OPEN/USE hotspot for the small metal lockbox inside the bookcase cupboard. OPEN currently returns narrative feedback: it belonged to Juan's father and remains locked. No key, contents, family-photo identity or future destination has been made canonical yet; those story details remain design proposals until separately approved.
 - These are Scene Lab test interactions, not persistent player inventory or save-game progress.
+
+## Living Room revised artwork integration — 20 Dec 2026
+
+- User confirmed the revised SC02 artwork had been imported through the Production Upload Manager. The artwork is the 960×540 composition with a full red sofa, no separate armchair or coffee table, open lower bookcase cupboard, visible lockbox, orange bowl and garden doors.
+- Updated canonical living-room scene geometry to match the new composition: removed coffee-table, armchair and sideboard collision/hotspot records; repositioned the sofa, TV cabinet, bookcase, garden-door threshold, dining set and object hotspots.
+- Replaced the old bathroom-door target with the visible wooden bedroom-door, matching the user's clarification that this door returns to the Bedroom. The garden doors remain local-only; no destination was inferred.
+- Repositioned Juan's entry and Bóbi/Nigel spawns into the clear right-hand floor area. Authored a narrow corridor behind the sofa and an approach point toward the Bedroom door.
+- Added a canonical bookcaseCabinet state record with initial state open, matching the supplied open-cupboard background. The overlay file is currently a visual marker, not a fully isolated alternate cabinet state; no close animation is claimed.
+- Updated schema regression assertions for the new layout, no-table/no-armchair rule, open cabinet state, orange/lockbox hotspots and routes behind the sofa and toward the garden.
+- The SC02 maps are authored reference assets; the current runtime still uses polygons and hotspot rectangles rather than sampling walkable/depth/hotspot maps.
+- Source commits: scene data 4bdcde9; regression test a89282f. Automated validation and browser route QA remain pending until the GitHub Actions run and Production Scene Lab check complete.
+- Asset package filename clarification: the generated ZIP was SC02_LivingRoom_assets_v04.zip (7 PNGs). The earlier user-facing v05 label was a mistake. User has confirmed import; the assistant has not independently inspected Cloudflare KV contents.
