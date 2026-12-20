@@ -1258,3 +1258,10 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Bedroom now maps ten runtime targets to canonical geometry; El Pirata maps all twelve runtime targets. Remaining Bedroom-only decorative targets without a canonical equivalent retain legacy geometry and descriptions.
 - Updated regression tests to cover the expanded mapping set. Runtime hit-testing continues to use the adapter-produced views, preserving legacy action handlers.
 - This still does not migrate all action logic, save-state flags or scene transitions into canonical data, and does not add scenes to the playable runtime.
+
+
+### CI regression repair — 20 Dec 2026
+
+- Expanded adapter CI run #156 exposed a stale adapter assertion after Bed was added to the canonical map. Updated the assertion to expect canonical Bedroom bed bounds.
+- The same full suite caught a pre-existing scene-data regression: Nigel had reappeared in Juan's Garden despite the approved one-pet composition. Removed Nigel from the Garden character list; Bóbi remains the sole roaming pet. This restores the documented scene decision without changing Nigel in other scenes.
+- Re-run the full Scene Lab suite before proceeding to further runtime migration.
