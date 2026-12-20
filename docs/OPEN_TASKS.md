@@ -351,7 +351,7 @@ Last reconciled: 2026-12-19
 - [x] Validate and preserve the scene-specific arrival anchor in a generated travel plan.
 - [x] Load the shared contract from the game entry page.
 - [x] Add direction/anchor validation tests to the Scene Lab CI workflow.
-- [ ] Connect the contract to a future Travel Manager when the actual patinete runtime is implemented; do not treat this foundation as playable travel.
+- [x] Connect the shared direction contract to the scene-agnostic Travel Manager; keep actual actor animation/runtime integration separate.
 
 
 ## Scene connection validation foundation — 20 Dec 2026
@@ -372,4 +372,9 @@ Last reconciled: 2026-12-19
 - [x] Load the World Registry in the game page and add dedicated CI tests.
 - [x] Verify Scene Lab CI run 50620476048 (run #140): all tests passed, including dynamic World Registry and scene connection validation.
 - [ ] Author world-location records, map positions and route connections only as scenes and links are explicitly approved.
-- [ ] Build the navigation UI and Travel Manager on top of the dynamic registry.
+- [x] Add scene-agnostic Travel Manager lifecycle/state machine on top of World Registry and shared travel-direction contract.
+- [x] Test mount/select/cancel/confirm/depart/arrive/dismount lifecycle, destination filtering, reserved final return ride, entry-anchor validation and one-time credit commit.
+- [x] Load Travel Manager in index.html and validate through Scene Lab CI run #141 (50620710784).
+- [ ] Build the illustrated mounted navigation UI as a reusable, data-driven component.
+- [ ] Integrate the navigation UI and Travel Manager with the eventual canonical playable runtime, scooter actor animations, inventory/card state and player-save persistence.
+- [ ] Do not claim the feature playable until browser QA confirms the complete travel sequence.
