@@ -822,3 +822,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Current Living Room Juan scale remains 90%; NPC scale defaults to 100%. Other scenes default to 100% unless authored otherwise.
 - `COPY SCALE PATCH` copies the selected scene's two scale values as JSON for promotion into canonical `data/scenes/scenes.js`. Slider changes are session-only until that patch is committed to source; they do not silently alter player saves or canonical GitHub data.
 - Tests cover presence of the editor controls and scene NPC scale defaults. Production deployment and visual QA remain pending.
+
+
+## Living Room cloud draft connection fix — 20 Dec 2026
+
+- User reported `Unknown scene` when connecting Scene Lab cloud drafts from Juan's Living Room.
+- Root cause in `worker.js`: both the scene-draft route allowlist and PUT draft validation only accepted `bedroom` and `el-pirata`. The Living Room editor correctly requested `/__updates/api/scenes/living-room`, but the Worker rejected it before storage access.
+- Added `living-room` to the route allowlist and to the destination-scene validation allowlist. Existing KV key namespace remains per scene (`scene-exit-draft:v1:<sceneId>`), so Living Room drafts are stored separately.
+- Added regression assertions for both allowlists in `tests/scene-exit-editor.test.mjs`.
+- Worker commit `ddb37d9`; test commit `2e384dc`. Production Worker deployment and a live authenticated GET/PUT check are still required before calling this fixed in production.
