@@ -137,7 +137,7 @@ const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:fals
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0,walkPreview:null,walkX:430,walkFrame:0,walkLastFrameAt:0,glamour:false};
 const maricarmenFrames=Array.from({length:10},(_,i)=>{const image=new Image();image.alt='MariCarmen gardening frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/gardening/frames/garden-water-'+String(i+1).padStart(2,'0')+'.png');return image;});
-const maricarmenGlamourWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenGlamourWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen glamour walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/'+direction+'/maricarmen-glamour-walk-'+direction+'-'+String(i+1).padStart(2,'0')+'.png');return image;});}
+const maricarmenGlamourWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenGlamourWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen glamour walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/'+direction+'/maricarmen-glamour-walk-'+direction+'-'+String(i+1).padStart(2,'0')+'.png');return image;});}const maricarmenGlamourIdle=new Image();maricarmenGlamourIdle.alt='MariCarmen glamour front-facing idle';maricarmenGlamourIdle.src=assetUrl('assets/characters/maricarmen/idle/maricarmen-glamour-idle-front.png');
 const maricarmenBikiniWalk={right:[],left:[]};for(const direction of ['right','left']){maricarmenBikiniWalk[direction]=Array.from({length:8},(_,i)=>{const image=new Image();image.alt='MariCarmen bikini walk '+direction+' frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/walk/bikini/'+direction+'/walk-'+String(i+1).padStart(2,'0')+'.png');return image;});}
 const maricarmenPortraits={look:new Image(),talk:new Image(),return:new Image()};Object.entries(maricarmenPortraits).forEach(([state,image])=>{image.alt='MariCarmen '+state+' expression';image.src=assetUrl('assets/characters/maricarmen/portraits/maricarmen-'+state+'.png');});
 let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load',()=>{if(activeSpeaker==='MARICARMEN')setSpeaker('MARICARMEN')}));
@@ -343,11 +343,11 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  const actors=[];
  maricarmenWalkTest.disabled=sceneIds[scene]!=='juans-garden'||!!maricarmen.walkPreview;
  if(sceneIds[scene]==='juans-garden'){
-  const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait';const glamourReturning=maricarmen.walkPreview?.phase==='glamour-to-juan';const glamourIdle=maricarmen.glamour&&!maricarmen.walkPreview;const mariFrame=mariHidden?null:maricarmen.walkPreview?(glamourReturning?maricarmenGlamourWalk.left:maricarmenBikiniWalk.left)[maricarmen.walkFrame]:(glamourIdle?maricarmenGlamourWalk.left[0]:maricarmenFrames[maricarmen.frame]);
+  const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait';const glamourReturning=maricarmen.walkPreview?.phase==='glamour-to-juan';const glamourIdle=maricarmen.glamour&&!maricarmen.walkPreview;const mariFrame=mariHidden?null:maricarmen.walkPreview?(glamourReturning?maricarmenGlamourWalk.left:maricarmenBikiniWalk.left)[maricarmen.walkFrame]:(glamourIdle?maricarmenGlamourIdle:maricarmenFrames[maricarmen.frame]);
   if(mariFrame&&mariFrame.complete&&mariFrame.naturalWidth>0){
    actors.push({footY:MARICARMEN_FOOT_Y,draw(){
     const dh=MARICARMEN_RENDER_HEIGHT,dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkPreview?maricarmen.walkX:(glamourIdle?maricarmen.walkX:MARICARMEN_X);
-    ctx.save();if(glamourReturning||glamourIdle){ctx.translate(mx,MARICARMEN_FOOT_Y);ctx.scale(-1,1);ctx.drawImage(mariFrame,-dw/2,-dh,dw,dh);}else ctx.drawImage(mariFrame,mx-dw/2,MARICARMEN_FOOT_Y-dh,dw,dh);ctx.restore();
+    ctx.save();if(glamourReturning){ctx.translate(mx,MARICARMEN_FOOT_Y);ctx.scale(-1,1);ctx.drawImage(mariFrame,-dw/2,-dh,dw,dh);}else ctx.drawImage(mariFrame,mx-dw/2,MARICARMEN_FOOT_Y-dh,dw,dh);ctx.restore();
    }});
   }
  }
