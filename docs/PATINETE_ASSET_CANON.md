@@ -1,0 +1,39 @@
+# Patinete Asset Canon
+
+Status: user-confirmed production rule, 20 December 2026.
+
+## One canonical scooter design
+
+The scooter shown in Juan's riding animation is the single visual source of truth for every scooter asset in Leisure Suit Juan. A scooter placed in a scene must be the exact same model as the scooter in the animation. Do not create a second design, a near-match, or a scene-specific variation.
+
+The canonical model must retain the same:
+- deck silhouette, length, thickness, colour and finish;
+- handlebar shape, grips, steering column and their proportions;
+- wheel size, spacing, tyres and fenders;
+- reflectors and other distinctive details, including the orange reflector where present;
+- side/profile orientation, perspective, lighting logic and illustrated rendering style.
+
+## Reuse across assets
+
+Use this same canonical model in:
+- parked scooter props in every scene;
+- Juan's ride-cycle frames;
+- mount and dismount animations;
+- braking, arrival and departure frames;
+- close-ups, inspection art and any scooter-related UI illustration.
+
+Animation frames may change Juan's pose and the scooter's movement or perspective as required, but must not redesign or substitute the vehicle. Scene placement may scale or position the same model to fit the authored perspective; it may not alter its identity or construction.
+
+## Master asset and validation
+
+Establish one canonical scooter master/reference from the approved riding animation. Derive or faithfully reproduce the parked scene prop from that same master, rather than independently generating a generic scooter. Before approval, compare the prop and animation side by side and verify all distinctive parts, colours, proportions and orientation. Check frame-to-frame consistency and transparency/alpha on exported PNGs.
+
+If a future animation or prop cannot be reconciled with the master, stop and correct the asset. Do not silently accept a visually different scooter.
+
+## Status boundaries
+
+This rule is approved and documented. It does not mean the current generated ride frames or parked prop have passed visual approval, that a master asset has been extracted, or that the scooter is integrated into the playable runtime. Those remain separate production and QA tasks.
+
+## Package format
+
+Scooter asset delivery ZIPs may contain PNG and GIF files only. Do not include JSON, TXT, README, JavaScript, source code, configuration or other file types. Handle code, configuration and documentation directly in their canonical project files.
