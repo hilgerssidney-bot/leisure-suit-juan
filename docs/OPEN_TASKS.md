@@ -711,3 +711,10 @@ Last reconciled: 2026-12-20
 - Canonical scene anchor remains `(875,500)` with approach point `(800,500)`. The approved screenshot shows both wheels grounded on the paving, clear access from the street, and separation from Sergio.
 - Use this as the visual placement/ground-contact reference when composing future scooter-enabled scenes. Preserve the one-patinette world rule; do not pre-place duplicates at destinations.
 - No coordinate or artwork change was needed for this approval.
+
+
+## Next patinette scene-art step — 20 Dec 2026
+
+- [x] User approved the Outside Juan's Garden parked patinette position beside the right-side tree. Canonical anchor `(875,500)`, approach `(800,500)`; screenshot confirms grounded wheels and clear access.
+- [ ] For each planned scooter destination (Castillo de la Atalaya, Plaza de Santiago, Cabezo Redondo), design its scene composition with a dedicated parking footprint, approach room and clear departure lane before final background rendering. Exact placements must be scene-specific and approved; do not copy `(875,500)` across scenes.
+- [ ] Keep the single-patinette world rule: no destination has a second parked scooter while Juan is riding. Move the one scooter's world state to the arrival scene.
