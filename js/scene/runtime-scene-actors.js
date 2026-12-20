@@ -27,14 +27,20 @@
      if(distance<3.5){actor.x=point.x;actor.y=point.y;actor.path.shift();if(!actor.path.length){actor.walking=false;actor.nextAt=now+(cfg.minPauseMs||1800)+this.random()*((cfg.maxPauseMs||4200)-(cfg.minPauseMs||1800));}}
      else{if(Math.abs(dx)>Math.abs(dy))actor.facing=dx<0?'left':'right';const step=Math.min(cfg.speed||1,distance);actor.x+=dx/distance*step;actor.y+=dy/distance*step;}
     }else if(cfg.enabled&&now>=actor.nextAt){
-     const radius=cfg.minTravel||45;let best=null;
-     for(let attempt=0;attempt<24;attempt++){
-      const target={x:Math.max(0,Math.min(scene.size.width,actor.x+(this.random()*2-1)*Math.max(radius,100))),y:Math.max(0,Math.min(scene.size.height,actor.y+(this.random()*2-1)*Math.max(radius,100)))};
-      if(Math.hypot(target.x-actor.x,target.y-actor.y)<radius||!navigator.isWalkable(scene,target))continue;
+     let best=null;
+     for(let attempt=0;attempt<36&&!best;attempt++){
+      const polygons=scene.walkable||[];
+      if(!polygons.length)break;
+      const polygon=polygons[Math.floor(this.random()*polygons.length)];
+      const xs=polygon.points.map(point=>point.x),ys=polygon.points.map(point=>point.y);
+      const target={x:Math.min(...xs)+this.random()*(Math.max(...xs)-Math.min(...xs)),y:Math.min(...ys)+this.random()*(Math.max(...ys)-Math.min(...ys))};
+      if(!navigator.isWalkable(scene,target))continue;
       const path=navigator.findPath(scene,{x:actor.x,y:actor.y},target);
-      if(path.length){best=path;break;}
+      const distance=path.reduce((total,point,index)=>total+(index?Math.hypot(point.x-path[index-1].x,point.y-path[index-1].y):Math.hypot(point.x-actor.x,point.y-actor.y)),0);
+      if(path.length>1&&distance>=(cfg.minTravel||40))best=path;
      }
-     if(best){actor.path=best;actor.walking=true;}else actor.nextAt=now+1200;
+     if(best){actor.path=best;actor.walking=true;actor.facing=best[0].x<actor.x?'left':'right';}
+     else actor.nextAt=now+(cfg.minPauseMs||1800);
     }
     if(actor.walking&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame++;actor.lastFrameAt=now;}else if(!actor.walking&&actor.idleFrames.length){const min=actor.def.sprite.idleFrameMinMs||actor.def.sprite.frameMs||180,max=actor.def.sprite.idleFrameMaxMs||min;if(!actor.nextIdleFrameAt)actor.nextIdleFrameAt=now+min+this.random()*(max-min);else if(now>=actor.nextIdleFrameAt){actor.frame=(actor.frame+1)%actor.idleFrames.length;actor.lastFrameAt=now;actor.nextIdleFrameAt=now+min+this.random()*(max-min);}}
    }
