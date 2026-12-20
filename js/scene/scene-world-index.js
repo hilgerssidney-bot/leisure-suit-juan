@@ -16,6 +16,15 @@
         return;
       }
       const connections=[];
+      (Array.isArray(meta.connections)?meta.connections:[]).forEach((connection,index)=>{
+        if(!connection||!connection.to||!connection.entryPointId||!connection.travelMode){errors.push(scene.id+": worldLocation.connections["+index+"] requires to, entryPointId and travelMode");return;}
+        const targetScene=connection.to===meta.id?scene:scenes.find(candidate=>candidate.worldLocation?.id===connection.to);
+        if(!targetScene){errors.push(scene.id+": worldLocation.connections["+index+"] references unknown target location "+connection.to);return;}
+        connections.push({to:connection.to,entryPointId:connection.entryPointId,travelMode:connection.travelMode,
+          ...(connection.requiresDiscovery!==undefined?{requiresDiscovery:connection.requiresDiscovery}:{}),
+          ...(Array.isArray(connection.requiresFlags)?{requiresFlags:[...connection.requiresFlags]}:{})
+        });
+      });
       (scene.exits||[]).forEach((exit,index)=>{
         const targetScene=bySceneId.get(exit.destinationSceneId);
         if(!targetScene)return;
