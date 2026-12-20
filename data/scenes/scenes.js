@@ -41,6 +41,7 @@
         rect("wall-portrait","Wall portrait",115,40,75,150,"A rather confident holiday portrait. The subject seems to be enjoying the sunshine."),
         rect("potted-plant","Potted plant",0,0,105,145,"A leafy plant spilling over its ceramic pot.")
       ],
+      exits:[],
       depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]},
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
@@ -80,6 +81,7 @@
         rect("floor-tiles","Floor tiles",250,445,650,90,"The terrace tiles are warm from the afternoon sun."),
         rect("terrace-plants","Terrace plants",0,270,95,170,"A large potted plant. It provides shade and a little privacy.")
       ],
+      exits:[],
       depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:.90}],layers:["background","behind-characters","characters","foreground"]}
     }
   ];
