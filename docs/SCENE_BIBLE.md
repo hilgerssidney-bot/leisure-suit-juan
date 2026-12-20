@@ -97,3 +97,12 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Sergio must appear as the neighbour casually smoking a cigar. No rental kiosk, sign, counter or shop props. His new patinete business is discovered through optional dialogue questions, not environmental signage.
 - Patinete remains a separate asset. It is not baked into the background or yet connected to travel.
 - No garden exit connection is activated yet; both scenes must be reviewed and entry/exit anchors aligned before publishing.
+
+
+### Sergio sprite integration — 20 Dec 2026
+
+- Sergio's first cleaned sprite package is `Sergio_NPC_Assets_v01.zip`, imported to Dropbox Deliverables and awaiting user import via Production Upload Manager.
+- 13 individual PNG frames: six walk, three idle/smoking, four talk/gesture.
+- Scene definition now references the first idle, six walk and four talk frames at `assets/characters/sergio/`.
+- Sergio is stationary at spawn (x=675,y=470), facing Juan's arrival side. The scene uses a 190px authored character height as a first scale estimate; confirm visually in production.
+- Sprite frames were extracted from the generated first-pass sheet by removing its near-white background. They are a working sprite set, not a final pixel-perfect recreation of the Library master sheet. Inspect alpha edges, frame baselines and motion in Scene Lab after import.
