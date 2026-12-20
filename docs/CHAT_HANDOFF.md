@@ -1132,3 +1132,8 @@ Approved behavior:
 5. Sergio returns only when Juan has consumed the final ride/credit and returns to the designated card-issuing location.
 
 Implementation note: the current production `index.html` runtime is still a legacy two-scene loop (Bedroom and El Pirata); it does not yet contain the Interaction Manager or the world-travel/credit runtime. The scene registry contains the draft Outside Juan's Garden definition, but that alone does not make the scene playable. Implement this behavior against the real manager/travel state when that architecture is built. Do not simulate it with a timer.
+
+
+## Sergio scene scale — 20 Dec 2026
+- Set the Outside Juan's Garden scene NPC scale multiplier to `1.8` (180%). Sergio is currently the only NPC in this scene, so this sets his Scene Lab scale to 180% while preserving his authored base height of 190.
+- Applied directly to canonical `data/scenes/scenes.js`; no manual scale patch is needed.
