@@ -31,6 +31,18 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("id=\"npc-scale\" type=\"range\""));
   assert.ok(html.includes('function sceneScale(kind)'));
   assert.ok(html.includes("sceneScale('npc')"));
+  assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
+  assert.ok(html.includes("assets/characters/maricarmen/gardening/frames/garden-water-"));
+  assert.ok(html.includes("function pauseMaricarmen(mode)"));
+  assert.ok(html.includes("function resumeMaricarmen()"));
+  assert.ok(html.includes("function updateMaricarmen(now)"));
+  assert.ok(html.includes("pauseMaricarmen(verb)"));
+  assert.ok(html.includes("contextMenu.dataset.conversation='maricarmen'"));
+  assert.ok(html.includes("leave.textContent='End conversation'"));
+  assert.ok(html.includes("if(wasMariConversation)resumeMaricarmen()"));
+  assert.ok(html.includes("verbs:['LOOK','TALK']"));
+  assert.ok(html.includes("MARICARMEN_FRAME_MS=180"));
+  assert.ok(html.includes("updateMaricarmen(now)"));
   assert.ok(html.includes('COPY SCALE PATCH'));
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
