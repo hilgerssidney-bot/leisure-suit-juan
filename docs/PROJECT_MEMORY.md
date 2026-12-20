@@ -227,3 +227,10 @@ User-approved design:
 - Pending: GitHub Actions validation, Production Scene Lab hard-refresh, route/actor browser QA and any geometry tuning based on observed results.
 
 - Verification update: Scene Lab validation run 50595206634 passed; GitHub Pages deployment run 50595206613 passed. Automated assertions cover spawn walkability and routes behind the sofa/toward garden. Browser visual QA and independent Cloudflare asset-store inspection remain unverified.
+
+## Living Room bookcase cupboard animation — 2026-12-20
+
+- Canonical `bookcaseCabinet` state starts open. The Bookcase cupboard hotspot supports LOOK, OPEN and CLOSE.
+- Scene Lab uses `SC02_Bookcase_Cabinet_Closed_Overlay.png` with a 220 ms eased crossfade. The closed overlay conceals the lockbox. This is a smooth visual state transition, not a frame-by-frame hinge swing.
+- Asset ZIP `SC02_Bookcase_Cabinet_Animation_v01.zip` (49,646 bytes) is uploaded and verified in Dropbox Deliverables; user import/apply is still required.
+- Commits: `a41176a` scene state, `2cdbea3` renderer, `8b4c7c2` schema tests, `0842af4` Scene Lab tests. CI, deployment and browser QA pending.
