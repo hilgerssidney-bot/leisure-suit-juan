@@ -1,3 +1,13 @@
+### Verification — MariCarmen Garden interaction pause
+
+- Scene Lab validation passed on GitHub Actions run `50599362551` (job `scene-lab-tests`).
+- GitHub Pages deployment succeeded on run `50599362545`.
+- Automated checks confirm the inline Scene Lab script parses and the MariCarmen frame loading, pause/resume hooks, LOOK/TALK verbs and conversation end control are present.
+- Browser QA is not yet performed. In particular, verify all ten gardening image requests resolve from the Cloudflare asset store and visually confirm actor/shrub alignment and the pause/resume experience.
+- This remains Scene Lab-only. The playable runtime is not updated.
+
+---
+
 ## MariCarmen Garden interaction pause — 20 Dec 2026
 
 - Scene Lab now loads the ten gardening frames from `assets/characters/maricarmen/gardening/frames/garden-water-01.png` through `garden-water-10.png` and renders MariCarmen as a Garden scene actor at the flower bed.
