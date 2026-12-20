@@ -717,3 +717,10 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - GitHub Actions Scene Lab validation succeeded for commit `a5ef4d9` (run `50588971047`). Upload Manager validation including Wrangler Worker bundle dry-run was still in progress at handoff (`50588971050`). Pages deployment and Worker Production deployment must be verified separately.
 - No Cloudflare Worker Production deployment has been run. The Worker workflow is manual-only; Production deploy requires explicit user approval with `deploy_production=true`.
 - Direct in-page GitHub publishing is intentionally not implemented: no GitHub token is exposed to browser code. The current review path is COPY PROJECT PATCH into project chat, review the complete exit data, then commit the canonical scene change separately. A dedicated publish integration remains a separate task.
+
+## Juan's home in Villena — scene inventory clarification, 2026-12-20
+
+- User clarified that Juan's home scene group is in Villena, not El Morrón.
+- It comprises three separate locations: existing Bedroom (indoor), planned Living Room (indoor) and planned Garden (outdoor).
+- The phrase “3 binnenlocaties in Villena” means three locations within Villena / the home group; do not mark the garden as an indoor environment.
+- Living Room and Garden are not yet canonical scene records. No IDs, assets, hotspots, exits, arrival anchors or connections have been authored.
