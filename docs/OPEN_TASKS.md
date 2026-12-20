@@ -475,3 +475,12 @@ Last reconciled: 2026-12-19
 - [ ] Define how cloud Scene Lab drafts are reviewed/published into canonical scene data before they can feed the runtime world index.
 - [ ] Explicitly approve and author selectable outdoor destinations, scooter placements, route connections and target entry anchors. Sergio's card-issuing/return location remains unassigned.
 - [ ] Integrate the built World Registry with the runtime bridge, player travel state, authored animations and scene transitions; do not enable USE PATINETE before these dependencies exist.
+
+
+## Patinete automation authoring
+- [x] Add Scene Lab world-location and scooter authoring controls with validation and local draft export.
+- [x] Add exit discovery and story-flag authoring fields.
+- [ ] Extend Cloudflare Scene Lab draft API to persist world-location and scooter metadata together with exits without overwriting existing fields.
+- [ ] Add review/import workflow to promote approved travel metadata from drafts into canonical `data/scenes/scenes.js`.
+- [ ] Explicitly approve and author destination locations, scooter instances, route connections and entry anchors. Do not infer routes or assign Sergio's return location.
+- [ ] Connect World Registry builder to runtime travel bridge only after approved route data and animation/transition integration are ready.
