@@ -260,10 +260,11 @@ function updateMaricarmen(now){
 }
 function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
 function openMariCarmenConversation(){
- say('MariCarmen pauses her gardening and turns her attention to Juan.','MARICARMEN');
+ say('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”','MARICARMEN');
  contextMenu.replaceChildren();contextMenu.dataset.conversation='maricarmen';
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='MARICARMEN';contextMenu.append(heading);
- const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{closeContextMenu();setSpeaker('JUAN');say('MariCarmen turns back to the flowers and resumes watering.');});
+ const greeting=document.createElement('div');greeting.textContent='“Hola, Juan! Even een pauze van het tuinieren.”';greeting.style.cssText='padding:10px;color:#f3e4c4;font:13px/1.5 Georgia,serif';contextMenu.append(greeting);
+ const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{closeContextMenu();say('MariCarmen turns back to the flowers and resumes watering.');});
  contextMenu.append(leave);contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
 }
 function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
