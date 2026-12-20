@@ -50,7 +50,12 @@
       this.expect('departing');
       this.travel.departed();
       const destination=this.travel.world.get(this.travel.session.destinationLocationId);
-      this.hooks.onSceneTransition({destination,plan:this.travel.session.plan,complete:()=>this.arrived()});
+      const plan=this.travel.session.plan;
+      if(plan.sameScene){
+        this.arrived();
+        return;
+      }
+      this.hooks.onSceneTransition({destination,plan,complete:()=>this.arrived()});
     }
     arrived(){
       this.expect('in-transit');
