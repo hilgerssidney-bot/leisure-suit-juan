@@ -45,7 +45,7 @@
         '<label>EXIT TYPE<select id="exit-type"><option value="">Choose type…</option><option value="door">Door</option><option value="gate">Gate</option><option value="stairs">Stairs</option><option value="window">Window</option><option value="passage">Passage</option><option value="scene-edge">Scene edge</option><option value="scooter">Scooter</option></select></label>'+
         '<label>TRAVEL MODE<select id="exit-travel"><option value="">Choose mode…</option><option value="walk">Walk</option><option value="scooter">Scooter</option></select></label>'+
         '<label>DIRECTIONALITY<select id="exit-direction"><option value="">Choose…</option><option value="one-way">One-way</option><option value="two-way-explicit">Two-way (both ends authored)</option></select></label>'+
-        '<label class="wide">AVAILABILITY CONDITIONS<input id="exit-availability" placeholder="e.g. always, or a story flag condition"></label>'+
+        '<label class="wide">AVAILABILITY CONDITIONS<input id="exit-availability" placeholder="e.g. always, or a story flag condition"></label><label class="wide">REQUIRES DISCOVERY<select id="exit-discovery"><option value="true">Yes · destination must be discovered</option><option value="false">No · always visible when otherwise valid</option></select></label><label class="wide">REQUIRED STORY FLAGS<input id="exit-flags" placeholder="Comma-separated flag IDs, e.g. harbour-unlocked"></label>'+
         '<label class="wide">UNAVAILABLE FEEDBACK<input id="exit-feedback" placeholder="What Juan says when this exit is unavailable"></label></div>'+
         '<div id="exit-validation" role="status">Select DRAW EXIT to begin.</div>';
       view.insertAdjacentElement('afterend',this.panel);
@@ -56,7 +56,7 @@
       this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());
       this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());
       this.$('exit-export').addEventListener('click',()=>this.exportData());
-      ['id','name','destination','entry','type','travel','direction','availability','feedback'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
+      ['id','name','destination','entry','type','travel','direction','availability','feedback','discovery','flags'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
       this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
       this.canvas.addEventListener('pointerdown',e=>this.pointerDown(e),true);
       this.canvas.addEventListener('pointermove',e=>this.pointerMove(e),true);
@@ -176,7 +176,7 @@
       const previousId=x.id;x.id=this.$('exit-id').value.trim();if(previousId!==x.id)this.selectedId=x.id;x.name=this.$('exit-name').value.trim();
       x.destinationSceneId=this.$('exit-destination').value;x.targetEntryPointId=this.$('exit-entry').value;
       x.exitType=this.$('exit-type').value;x.travelMode=this.$('exit-travel').value;x.directionality=this.$('exit-direction').value;
-      x.availability=this.$('exit-availability').value;x.unavailableFeedback=this.$('exit-feedback').value;
+      x.availability=this.$('exit-availability').value;x.unavailableFeedback=this.$('exit-feedback').value;x.requiresDiscovery=this.$('exit-discovery').value==='true';x.requiresFlags=this.$('exit-flags').value.split(',').map(flag=>flag.trim()).filter(Boolean);
       this.persist();this.renderStatus();this.paint();
     }
     populateEntries(){
@@ -185,10 +185,11 @@
       (dest?.entryPoints||[]).forEach(p=>{const o=new Option(p.id+' ('+p.x+', '+p.y+')',p.id);select.append(o)});
     }
     render(){
-      const x=this.selected(),fields=['id','name','destination','entry','type','travel','direction','availability','feedback'];
-      const values=x?{id:x.id,name:x.name,destination:x.destinationSceneId,entry:x.targetEntryPointId,type:x.exitType,travel:x.travelMode,direction:x.directionality,availability:x.availability,feedback:x.unavailableFeedback}:{};
+      const x=this.selected(),fields=['id','name','destination','entry','type','travel','direction','availability','feedback','discovery','flags'];
+      const values=x?{id:x.id,name:x.name,destination:x.destinationSceneId,entry:x.targetEntryPointId,type:x.exitType,travel:x.travelMode,direction:x.directionality,availability:x.availability,feedback:x.unavailableFeedback,discovery:String(x.requiresDiscovery!==false),flags:(x.requiresFlags||[]).join(', ')}:{};
       fields.forEach(k=>{const el=this.$('exit-'+k);el.value=values[k]??'';el.disabled=!x});
       this.$('exit-delete').disabled=!x;
+      this.$('exit-discovery').value=values.discovery??'true';
       this.$('exit-count').textContent=this.scene.exits.length+' exits';
       this.populateEntries();if(x)this.$('exit-entry').value=x.targetEntryPointId||'';
       const list=this.scene.exits.map(exit=>{const b=document.createElement('button');b.type='button';b.className='exit-chip'+(exit.id===this.selectedId?' active':'');b.textContent=exit.name||exit.id;b.addEventListener('click',()=>this.select(exit.id));return b});
