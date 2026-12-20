@@ -10,13 +10,6 @@
       "environment": "indoor"
     },
     {
-      "id": "el-pirata",
-      "name": "El Pirata · Costa Blanca",
-      "status": "draft",
-      "region": "Costa Blanca",
-      "environment": "outdoor"
-    },
-    {
       "id": "living-room",
       "name": "Juan’s Living Room · Villena",
       "status": "active",
