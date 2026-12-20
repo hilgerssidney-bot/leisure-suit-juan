@@ -1431,3 +1431,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - The final single-credit return location now also requires an explicit scooter connection.
 - Added regression tests in `tests/world-registry.test.mjs` and `tests/travel-manager.test.mjs`. CI pending at handoff.
 - Still not playable: canonical world locations/routes and Sergio's return anchor/card Game State are not yet authored; runtime animation/scene/save adapters remain outstanding.
+
+
+## Patinete return anchor and El Pirata removal — 20 Dec 2026
+
+- User confirmed Sergio's card-issuing and final-return location is Outside Juan's Garden, street side of the gate.
+- Exact existing arrival anchor reused: `from-juans-garden` at `(505, 500)`, facing `down`. No new anchor or route edge was invented.
+- `returnLocationId` for Sergio's last ride is `outside-juans-garden`.
+- User reconfirmed full El Pirata removal. It is removed from canonical scene definitions and therefore the Scene Lab's dynamic scene list. Runtime-state and scene-schema tests now assert its absence. Historical mentions in dated docs are retained as history only.
+- Patinete remains infrastructure, not yet playable; explicit source-to-return scooter route edges, card Game State, animations and runtime transition adapters remain outstanding.
