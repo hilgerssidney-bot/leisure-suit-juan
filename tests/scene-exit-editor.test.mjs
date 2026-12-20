@@ -125,3 +125,23 @@ test('Exit Editor lets authors select, move and resize existing rectangles on th
   assert.match(source,/handles\.forEach/);
   assert.match(source,/suppressNextClick/);
 });
+
+
+test('Worker distinguishes planned, draft and active Scene Bible entries',()=>{
+  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+  assert.match(worker, /\["draft","active"\]\.includes\(sceneIds\.get\(sceneId\)\)/);
+  assert.match(worker, /sceneIds\.get\(exit\.destinationSceneId\)!=="active"/);
+  assert.match(worker, /Destination scene must be active/);
+});
+
+test('Scene Lab exposes only draft and active catalog scenes with authored definitions',()=>{
+  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(html, /\['draft','active'\]\.includes\(entry\.status\)/);
+  assert.match(html, /LSJSceneData\.filter\(def=>listed\.has\(def\.id\)/);
+});
+
+test('Draft scene placeholder artwork exists for scenes without final art',()=>{
+  const svg=fs.readFileSync(new URL('../assets/scenes/scene-draft-placeholder.svg',import.meta.url),'utf8');
+  assert.match(svg, /SCENE IN DEVELOPMENT/);
+  assert.match(svg, /ARTWORK NOT YET ASSIGNED/);
+});
