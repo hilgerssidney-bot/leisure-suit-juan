@@ -257,3 +257,15 @@ Inspection of the current `main` source (`data/scenes/scenes.js` and `scene-lab.
 - No explicit `exits` collection or target entry-point binding currently exists in the canonical Bedroom scene data. The Bedroom's canonical exit destination therefore remains unassigned.
 
 This is a source inventory only. No code or scene behavior was changed by this audit.
+
+## 13. Juan's home in Villena — scene inventory clarification, 2026-12-20
+
+The user clarified that Juan's home locations are in **Villena**, not El Morrón. The home is planned as three separate scenes:
+
+| Planned scene | Environment | Canonical status |
+|---|---|---|
+| Bedroom | Indoor | Existing canonical scene `bedroom` |
+| Living Room | Indoor | Planned; not yet implemented |
+| Garden | Outdoor | Planned; not yet implemented |
+
+“Three locations in Villena” describes the location grouping. The garden remains an outdoor environment despite belonging to the home. Do not classify all three as indoor. Do not invent scene IDs, scene connections, exits, entry anchors, scooter placement or map positions. Scene Lab authoring and explicit route decisions remain future work.
