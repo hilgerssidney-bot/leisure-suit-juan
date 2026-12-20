@@ -70,8 +70,9 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
   assert.equal(garden.size.width,960);
   assert.equal(garden.size.height,540);
   assert.ok(garden.background.src.endsWith('scene-draft-placeholder.svg'));
-  assert.ok(garden.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled));
-  assert.ok(garden.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
+  assert.equal(garden.characters.filter(ch=>ch.enabled&&ch.roaming.enabled).length,1,'Only one ambient pet should roam in the Garden');
+  assert.ok(garden.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled),'Bóbi is the Garden’s sole roaming pet');
+  assert.ok(!garden.characters.some(ch=>ch.id==='nigel'),'Nigel is intentionally absent from the Garden');
   const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
   assert.ok(navigator.isWalkable(garden,garden.entryPoints[0]),'Garden entry point must be walkable');
   for(const actor of garden.characters)assert.ok(navigator.isWalkable(garden,actor.spawn),actor.name+' spawn must be walkable');
