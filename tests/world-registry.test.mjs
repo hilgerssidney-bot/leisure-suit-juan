@@ -60,3 +60,18 @@ test('available destinations are filtered by discovery, story flags and the rese
   assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{'harbour-unlocked':true},ridesRemaining:1,returnLocationId:'sergio-return'}).map(x=>x.id).join(','),'sergio-return');
   assert.equal(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,ridesRemaining:0,returnLocationId:'sergio-return'}).length,0);
 });
+
+
+test('patinete destination list excludes explicitly authored walking connections',()=>{
+  const world=setup();
+  world.registerLocation(location('source','home','outdoor',true,[
+    {to:'square',entryPointId:'start',travelMode:'walk'},
+    {to:'harbour',entryPointId:'start',travelMode:'scooter'}
+  ]));
+  world.registerLocation(location('square','square'));
+  world.registerLocation(location('harbour','harbour'));
+  const destinations=world.getAvailableDestinations('source',{
+    discoveredLocationIds:['square','harbour'],ridesRemaining:3
+  });
+  assert.deepEqual(destinations.map(item=>item.id).join(','),'harbour');
+});
