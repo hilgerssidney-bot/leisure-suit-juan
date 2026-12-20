@@ -13,20 +13,6 @@
       "Window":"window",
       "Dresser":"dresser",
       "Wardrobe":"wardrobe"
-    },
-    "el-pirata":{
-      "Barman":"barman",
-      "Bar door":"bar-door",
-      "Menu board":"menu-board",
-      "Counter":"counter",
-      "Bar stools":"bar-stools",
-      "Wall mirror":"wall-mirror",
-      "Framed photograph":"framed-photograph",
-      "Tapas poster":"tapas-poster",
-      "Cafe table":"cafe-table",
-      "Cafe chairs":"cafe-chairs",
-      "Floor tiles":"floor-tiles",
-      "Terrace plants":"terrace-plants"
     }
   };
   function buildRuntimeHotspots(sceneId,sceneDefinition,legacyHotspots){
