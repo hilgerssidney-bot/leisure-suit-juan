@@ -969,3 +969,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - The current frames include both MariCarmen and the flower bush in each cell. Treat as a combined scene-action animation reference; split the character and scene prop into independent layers before production runtime integration.
 - ZIP uploaded and verified: /Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Production_Part02_Gardening.zip (2,294,156 bytes).
 - Not imported or tested in-game. Preserve this status; further QA needed for alpha edges, frame registration and separation of reusable scene props.
+
+
+## MariCarmen water-pour timing — 20 Dec 2026
+
+- Scene Lab now holds gardening frame 06, the clearest sustained water-pour moment in the approved ten-frame sequence, for 5 seconds; all other frames retain the 180 ms cadence.
+- Added a source regression assertion for the five-second hold.
+- Commit: `b6979fa95562a9c1bfbaf50dff182b9fe09e9832`; test update: `a76330dff1050abed7c5618fe7f9f6cb36bd700d1`.
+- Garden background remains the canonical draft placeholder until the Garden blockout ZIP is confirmed imported through Production Upload Manager. Do not point the scene at the PNG before asset delivery is confirmed.
