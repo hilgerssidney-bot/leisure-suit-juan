@@ -119,7 +119,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - New business: Sergio has started a citywide electric patinete rental service. Rental patinetes are stationed at multiple locations around the city.
 - First gameplay offer: Sergio offers Juan an access card for 25 rides in exchange for one orange. This is a specific inventory trade and story beat approved by the user.
 - Intended item source: an orange can be picked up from the orange bowl in Juan's Living Room (the canonical scene already has an orange pickup hotspot). The exact inventory item ID and cross-scene persistence must be verified/implemented in code before wiring the trade.
-- Trade outcome: access card with 25 rides. Exact usage rules, whether rides decrement per journey, and card UI/state persistence remain to be designed; do not invent these mechanics.
+- Trade outcome: access card with 25 rides. The final ride is reserved: when one ride remains, Juan can only travel back to the designated return location where Sergio is stationed. After completing that return journey, the card is empty. The canonical return scene/location ID, arrival anchor, ride decrement timing, cancellation behavior and save persistence remain to be authored.
 - First scene placement: Outside Juan's Garden, Villena, as the neighbour Juan can talk to. The scene placement is user-confirmed; dialogue content and quest dependencies remain unassigned until authored.
 - Dialogue must use the existing Sergio expressions and outfit-state continuity. No dialogue lines, inventory trades or puzzle solutions are inferred from the stylesheet.
 
