@@ -58,7 +58,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">THE COSTA BLANCA AFFAIR&nbsp; · &nbsp;A POINT-AND-CLICK ADVENTURE</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
 <div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load"><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
-<div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
+<div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and continue exploring Villena.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/navigation.js"></script>
@@ -77,7 +77,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image();bg[0].src='assets/bedroom.png';bg[1].src='assets/el-pirata.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';portraitBarman.src='assets/el-pirata.png';
+const bg=[new Image()],sprite=new Image(),keyImg=new Image(),portraitJuan=new Image();bg[0].src='assets/bedroom.png';sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';
 const spriteFootBottoms=Array(8).fill(0);
 sprite.addEventListener('load',()=>{try{const fw=sprite.naturalWidth/8,fh=sprite.naturalHeight,tmp=document.createElement('canvas');tmp.width=sprite.naturalWidth;tmp.height=fh;const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(sprite,0,0);const pixels=t.getImageData(0,0,tmp.width,tmp.height).data;for(let f=0;f<8;f++){let bottom=0;for(let yy=0;yy<fh;yy++){let found=false;for(let xx=Math.floor(f*fw);xx<Math.ceil((f+1)*fw);xx++){if(pixels[(yy*tmp.width+xx)*4+3]>16){found=true;break}}if(found)bottom=yy}spriteFootBottoms[f]=bottom;}}catch(e){spriteFootBottoms.fill(sprite.naturalHeight-1)}});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=470,y=440,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,roomkey:false,bar:false,keyTaken:false};
@@ -85,7 +85,7 @@ const SAVE_KEY='lsj-save-v1';
 const hotspots=[
 [
 {name:'Bedside table',x:840,y:300,w:120,h:170,look:'A carved bedside table. The drawer is slightly ajar.',use(){if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}else say('The drawer is open. The little brass key is still there.')} },
-{name:'Bedroom door',x:0,y:40,w:55,h:350,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan arrives at El Pirata and steps onto the clear foreground floor.')}else say('The door is locked. There may be a key somewhere in this room.')} },
+{name:'Bedroom door',x:0,y:40,w:55,h:350,look:'A heavy wooden door. Freedom, or at least a corridor.',use(){if(flags.roomkey){say('The bedroom door is unlocked, but the next location is not yet connected in the playable runtime.')}else say('The door is locked. There may be a key somewhere in this room.')} },
 {name:'Window',x:150,y:60,w:330,h:300,look:'Blue shutters frame a spectacular view of Villena and the castle. A good omen.'},
 {name:'Dresser',x:500,y:190,w:210,h:250,look:'A polished dresser. The mirror suggests Juan is ready for anything.'},
  {name:'Wardrobe',x:650,y:20,w:180,h:345,look:'A tall double-door wardrobe. The doors conceal Juan’s holiday wardrobe and a few mysteries.'},
@@ -101,27 +101,13 @@ const hotspots=[
 {name:'Balcony shutters',x:150,y:55,w:335,h:300,look:'The blue shutters are open to the warm air. Somewhere outside, a scooter refuses to start.'},
 {name:'Potted plant',x:35,y:340,w:105,h:125,look:'A leafy indoor plant. It appears to be thriving on neglect.'},
 {name:'Terracotta floor',x:100,y:430,w:730,h:105,look:'Terracotta tiles, polished by years of footsteps. Nothing obviously hidden between them.'}
-],
-[
-{name:'Barman',x:475,y:170,w:260,h:250,look:'The barman has the calm expression of a man who has heard every bad pickup line twice.',talk(){say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()}},
-{name:'Bar door',x:0,y:80,w:160,h:440,look:'The beach and promenade stretch beyond the terrace.',use(){scene=0;x=850;y=440;targetX=x;targetY=y;say('Juan heads back to his room. A strategic retreat.')} },
-{name:'Menu board',x:800,y:90,w:150,h:250,look:'TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation.'},
-{name:'Counter',x:180,y:330,w:620,h:160,look:'A polished wooden counter. It has survived decades of questionable decisions.'},
-{name:'Bar stools',x:260,y:365,w:120,h:100,look:'A row of stools. One has a slight wobble.'},
-{name:'Wall mirror',x:390,y:80,w:130,h:110,look:'A slightly cloudy mirror. Juan would approve of the lighting.'},
-{name:'Framed photograph',x:550,y:80,w:115,h:105,look:'A photograph of the beach before the promenade got busy.'},
-{name:'Tapas poster',x:690,y:90,w:95,h:140,look:'A colourful poster advertising the house special. The price is written in suspiciously small print.'},
-{name:'Cafe table',x:35,y:365,w:130,h:110,look:'A small round table with a ring left by somebody’s glass.'},
-{name:'Cafe chairs',x:100,y:390,w:150,h:95,look:'A couple of empty chairs. They look more comfortable than the stools.'},
-{name:'Floor tiles',x:250,y:445,w:650,h:90,look:'The terrace tiles are warm from the afternoon sun.'},
-{name:'Terrace plants',x:0,y:270,w:95,h:170,look:'A large potted plant. It provides shade and a little privacy.'}
 ]
 ];
 /* Scene-authored polygons replace the earlier guessed rectangle collision boxes. */
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
-const sceneIds=['bedroom','el-pirata'];
+const sceneIds=['bedroom'];
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 const runtimeHotspots=sceneIds.map((id,index)=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),hotspots[index]));
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
@@ -140,32 +126,18 @@ function saveGame(){const data={...runtimeSceneState.createSaveFields(scene),ite
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};runtimeObjectState.restore(d.objectStates,d.flags||{});syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
-function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'center center';portrait.style.objectFit='cover'}
-function say(s){status.textContent=s;setSpeaker(s.startsWith('BARMAN:')?'BARMAN':'JUAN')}
+function setSpeaker(){if(!portrait||!speakerName)return;speakerName.textContent='JUAN';portrait.src=portraitJuan.src;portrait.style.objectPosition='center center';portrait.style.objectFit='cover'}
+function say(s){status.textContent=s;setSpeaker()}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
- const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Barman'?['LOOK','TALK']:hit.name==='Bedroom door'||hit.name==='Bar door'?['LOOK','USE','OPEN','CLOSE','PUSH','PULL']:hit.name==='Bedside drawer'||hit.name==='Bedside table'?['LOOK','USE','OPEN','CLOSE','PULL']:['LOOK','TALK','USE','PICK UP'];
+ const options=isKey?['LOOK','USE','PICK UP']:hit.name==='Bedroom door'?['LOOK','USE','OPEN','CLOSE','PUSH','PULL']:hit.name==='Bedside drawer'||hit.name==='Bedside table'?['LOOK','USE','OPEN','CLOSE','PULL']:['LOOK','TALK','USE','PICK UP'];
  contextMenu.replaceChildren();
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent=isKey?'BRASS KEY':hit.name.toUpperCase();contextMenu.append(heading);
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
  const vr=view.getBoundingClientRect();contextMenu.style.left=Math.max(4,Math.min(vr.width-contextMenu.offsetWidth-6,clientX-vr.left))+'px';contextMenu.style.top=Math.max(4,Math.min(vr.height-contextMenu.offsetHeight-6,clientY-vr.top))+'px';contextMenu.hidden=false;
 }
-function openDialogueMenu(){setSpeaker('BARMAN');
- contextMenu.replaceChildren();
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='BARMAN · WHAT DO YOU ASK?';contextMenu.append(heading);
- const choices=[
- ['Ask about the beach','BARMAN: “The beach is lovely. The parking, less so. Go early unless you enjoy circling like a seagull.”'],
- ['Ask about the hotel','BARMAN: “There are several hotels along the coast. If you want recommendations, ask someone who has actually slept in them.”'],
- ['Ask about the local women','BARMAN: “Costa Blanca has all sorts. Best advice? Be polite, buy your own drinks, and listen more than you talk.”'],
- ['Ask about the bar','BARMAN: “El Pirata has been here for years. The furniture is older than some of the stories told over it.”']
- ];
- choices.forEach(([label,response])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{closeContextMenu();say(response)});contextMenu.append(b)});
- const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',closeContextMenu);contextMenu.append(leave);
- contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
-}
-
-function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=scene===0?'JUAN’S BEDROOM · VILLENA':'EL PIRATA · COSTA BLANCA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
+function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent='JUAN’S BEDROOM · VILLENA';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
@@ -225,8 +197,8 @@ function approachPoints(hit,isKey){
  if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
  if(hit.name==='Window')return [{x:350,y:400},{x:350,y:430},{x:320,y:400}];
  if(hit.name==='Dresser')return [{x:470,y:450},{x:470,y:490},{x:730,y:450}];
- if(hit.name==='Barman')return [{x:600,y:440},{x:450,y:440},{x:760,y:440}];
- if(hit.name==='Bar door')return [{x:180,y:440},{x:180,y:490},{x:180,y:380}];
+ 
+ 
  if(hit.name==='Menu board')return [{x:780,y:360},{x:780,y:410},{x:760,y:360}];
  if(hit.name==='Counter')return [{x:500,y:440},{x:150,y:440},{x:820,y:440}];
  const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2;
@@ -234,7 +206,7 @@ function approachPoints(hit,isKey){
 }
 function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
- if(actionId==='barman-dialogue'||hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else setSpeaker('JUAN');
+ setSpeaker();
  if(selectedItem){
   if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
   useInventoryItem(selectedItem,hit);return;
@@ -252,12 +224,12 @@ function performAction(hit,isKey){
  if(verb==='USE'||verb==='OPEN'){if(scene===0&&hit.stateKey==='bedroomDoor'&&verb==='OPEN'&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(scene===0&&['dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key))say(hit.name+' is already open.');else{setSceneObjectOpen('bedroom',key,true);say('Juan opens the '+hit.name.toLowerCase()+'.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
   if(scene===0&&hit.stateKey&&['drawer','dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key)){setSceneObjectOpen('bedroom',key,false);say('Juan closes the '+hit.name.toLowerCase()+'.')}else say('The '+hit.name.toLowerCase()+' is already closed.')}
-  else if(hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
+  
   else say('Juan cannot see anything here that needs closing.');
   return;
  }
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
- if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PUSH'){if(hit.name==='Bedroom door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){if(scene===0&&hit.stateKey==='drawer'){const alreadyOpen=isSceneObjectOpen('bedroom','drawer');setSceneObjectOpen('bedroom','drawer',true);say('Juan gives the drawer a pull. '+(alreadyOpen?'It is already open.':'It slides open.'));}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
