@@ -93,12 +93,18 @@ async function getSceneBible(env,url){
     if(!response.ok)return null;
     const bible=await response.json();
     if(!bible||!Array.isArray(bible.scenes))return null;
-    return new Set(bible.scenes.filter(s=>s&&s.status!=="archived"&&typeof s.id==="string"&&/^[a-z0-9-]{1,64}$/.test(s.id)).map(s=>s.id));
+    const entries=new Map();
+    for(const scene of bible.scenes){
+      if(!scene||!["planned","draft","active","archived"].includes(scene.status)||typeof scene.id!=="string"||!/^[a-z0-9-]{1,64}$/.test(scene.id))continue;
+      if(entries.has(scene.id))return null;
+      entries.set(scene.id,scene.status);
+    }
+    return entries;
   }catch{return null;}
 }
 async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
-  if(!sceneIds.has(sceneId))return "Unknown scene.";
+  if(!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return "Unknown scene.";
   if(!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.exits))return "Expected an exits array.";
   if(value.exits.length>100)return "Maximum 100 exits per scene.";
   const ids=new Set();
@@ -109,7 +115,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
     const b=exit.bounds;
     if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
     for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
-    if(exit.destinationSceneId&&!sceneIds.has(exit.destinationSceneId))return "Unknown destination scene.";
+    if(exit.destinationSceneId&&sceneIds.get(exit.destinationSceneId)!=="active")return "Destination scene must be active.";
     if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
     if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
     if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
@@ -121,7 +127,7 @@ async function sceneDraft(request,env,url,sceneId){
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
   if(!["GET","PUT"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
   const sceneIds=await getSceneBible(env,url);
-  if(!sceneIds||!sceneIds.has(sceneId))return sceneResponse({error:sceneIds?"Unknown scene.":"Scene catalog unavailable."},sceneIds?404:503,request);
+  if(!sceneIds||!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return sceneResponse({error:sceneIds?"Unknown scene.":"Scene catalog unavailable."},sceneIds?404:503,request);
   if(request.method==="PUT"){
     if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
@@ -203,7 +209,7 @@ export default {
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname.startsWith("/__updates/api/scenes/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
-      const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId))return sceneResponse({error:"Unknown scene."},404,request);
+      const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return sceneResponse({error:"Unknown scene."},404,request);
       if(request.method==="OPTIONS")return sceneDraft(request,env,url,sceneId);
       if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
