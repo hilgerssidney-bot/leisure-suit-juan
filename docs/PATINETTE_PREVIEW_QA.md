@@ -37,3 +37,13 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Cache version bumped to `20261220-patinette-preview-v4`.
 - Regression test asserts the fixed crop and absence of per-frame alpha-bound logic.
 - This is a source-level correction based on inspection of all eight supplied PNGs. Browser playback QA remains pending.
+
+## Asset-level baseline normalization — 20 Dec 2026
+
+- User approved a simpler sprite correction: add transparent padding at the top of frames whose visible scooter baseline sat too high in the source canvas.
+- Generated a new asset-only package, preserving the original PNGs in the earlier v01 package. The v02 package contains the same canonical eight filenames, plus a rebuilt horizontal spritesheet and looping GIF preview.
+- All eight normalized frames are 272×685 RGBA. Each frame is vertically shifted so its visible scooter-wheel bottom aligns to the final image row. Transparent padding is added above shorter frames; no artwork is scaled or deformed.
+- Applied vertical offsets to source frames 01–08 respectively: +85, +15, −20, −23, +86, +85, −15, −3 pixels. This makes the scooter baseline identical across the full ride cycle.
+- Updated the isolated preview to use the canonical `RideAnimation.draw()` foot anchor again, with a height adjustment of 685/724 to preserve the previous visual scale. Cache version: `20261220-patinette-preview-v5`.
+- Added source regression tests for normalized-frame preview rendering. Local asset validation confirms eight same-size RGBA frames and a 2176×685 sheet. Browser QA still requires the user to import the v02 asset ZIP through Upload Manager and inspect playback.
+- No production Worker deployment, runtime travel integration, player-save changes or route changes.
