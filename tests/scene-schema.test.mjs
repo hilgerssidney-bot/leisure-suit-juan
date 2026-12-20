@@ -69,7 +69,7 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
   assert.ok(garden);
   assert.equal(garden.size.width,960);
   assert.equal(garden.size.height,540);
-  assert.ok(garden.background.src.endsWith('scene-draft-placeholder.svg'));
+  assert.equal(garden.background.src,'assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png');
   assert.equal(garden.characters.filter(ch=>ch.enabled&&ch.roaming.enabled).length,1,'Only one ambient pet should roam in the Garden');
   assert.ok(garden.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled),'Bóbi is the Garden’s sole roaming pet');
   assert.ok(!garden.characters.some(ch=>ch.id==='nigel'),'Nigel is intentionally absent from the Garden');
