@@ -86,7 +86,9 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("leave.textContent='End conversation'"));
   assert.ok(html.includes("if(wasMariConversation)resumeMaricarmen()"));
   assert.ok(html.includes("verbs:['LOOK','TALK']"));
-  assert.ok(html.includes("?.sprite.frameMs||180"));
+  assert.ok(html.includes('const MARICARMEN_FRAME_MS=maricarmenSprite.frameMs||180'));
+  assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
+  assert.ok(html.includes("loadActorFrames(sergioDef?.sprite.walkFrames,'Sergio walk')"));
   assert.ok(html.includes('maricarmenSprite.gardeningPauseFrame??5'));
   assert.ok(html.includes('maricarmenSprite.gardeningPauseMs||5000'));
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
