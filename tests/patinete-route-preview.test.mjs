@@ -26,3 +26,11 @@ test('existing animation preview links to the expanded route test',async()=>{
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
  assert.match(html,/patinete-route-preview\.html/);
 });
+
+test('individual transit screen tests stop at their own exit edge',async()=>{
+ const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
+ assert.match(html,/stopAfter===1/);
+ assert.match(html,/stopAfter===2/);
+ assert.match(html,/Transit screen 1 complete/);
+ assert.match(html,/Transit screen 2 complete/);
+});
