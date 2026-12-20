@@ -246,3 +246,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - CI run #156 failed in two places: an outdated adapter test still expected Bed to remain legacy-only after its canonical mapping was added, and Garden scene data unexpectedly contained Nigel despite the documented Bóbi-only Garden decision.
 - Corrected the Bed test to expect canonical bounds and removed only Nigel's Garden character record. Nigel's records in other scenes were not changed.
 - Awaiting the full CI rerun.
+
+
+### Canonical hotspot action ID slice — 20 Dec 2026
+
+- Added Scene Registry validation for canonical hotspot action maps: keys must correspond to declared verbs and values must be non-empty IDs.
+- Extended the runtime hotspot adapter to expose canonical action IDs and state keys while retaining legacy target handlers.
+- Updated `performAction` to use the canonical `bedroom-door-transition` ID for the existing bedroom door lock check. Existing Barman dialogue and drawer behavior remain unchanged; their canonical IDs now survive adaptation and are covered by tests. Existing legacy scene transition code was deliberately not reinterpreted as a World Registry connection.
+- Added schema and adapter tests and included `index.html` in Scene Lab CI path filters.
+- Awaiting CI validation before further interaction migration.
