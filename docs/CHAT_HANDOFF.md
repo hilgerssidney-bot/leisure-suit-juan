@@ -1028,3 +1028,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Added regression assertions for the canonical glamour frame path and shared test phase.
 - Commits: Scene Lab cf2af62964efce22b0d55ec0154001a22297a67f; regression test 7aec80f931d6e30b677e53325d5ef4f7a67dbcb6.
 - Automated validation and Pages deployment, followed by browser QA of the full 4-second wait and return-to-Juan sequence, are still required. Do not mark the user-visible fix complete until those checks pass.
+
+
+## Interaction Manager: event-triggered responses (future requirement) — 20 Dec 2026
+- User requests that the future Interaction Manager allow a dialogue/interact response to be triggered by a named game event, not only directly by a hotspot, verb, or player action.
+- Example event: `maricarmen_walkoff` (MariCarmen completes the walk-off/outfit-change sequence). A response could be linked to this event and triggered when it fires.
+- Design generically: support reusable named events and event-to-response bindings so more characters, scenes, animations, puzzle states, and gameplay events can trigger appropriate interaction responses later.
+- Keep event production and response content separate: game/runtime emits an event; Interaction Manager listens for configured event IDs and selects the linked response. Consider one-shot/repeat behavior, conditions, and priority when the Interaction Manager is designed, but do not implement or invent these semantics yet.
+- Status: requirement noted for future Interaction Manager / Interaction Lab design. No implementation authorized or started.
