@@ -94,6 +94,7 @@ Last reconciled: 2026-12-19
 - [x] Production deployments for `ad928ba` succeeded.
 
 ## Scene Lab authority migration — active
+- [x] Add stable canonical scene IDs to legacy runtime save data with backward-compatible numeric save loading; keep current playable scene scope restricted to Bedroom and El Pirata. Add regression tests and CI coverage.
 
 - [x] Record user decision: Scene Lab is the authoritative scene editor and scene-definition source.
 - [x] Inspect current `main`: identify duplicated hotspot definitions in Scene Lab and Game Runtime, and the partial shared registry/navigation foundation.
