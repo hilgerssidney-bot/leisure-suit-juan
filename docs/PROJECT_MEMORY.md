@@ -246,3 +246,12 @@ User-approved design:
 - The canonical return location/arrival anchor, ride decrement timing, cancellation behavior and persistence remain to be designed.
 - This is approved story canon only; no rental card, trade implementation, citywide scooter registry or travel UI is claimed implemented.
 
+
+
+## Outside Juan's Garden scene direction correction — 2026-12-20
+
+- Scene is outside the garden gate on the street side, not in Juan's garden or courtyard.
+- Reuse the same gate from the garden scene, viewed from outside; exact ironwork and masonry continuity is required.
+- No rental signs, kiosk, booth or advertising. Sergio is simply standing by the wall smoking his cigar.
+- Player learns about Sergio's new citywide patinete rental business through the right conversation questions. The 25-ride card and orange trade are dialogue-discovered story beats, not visual signage.
+- Juan, Sergio and parked patinete are separate layers. Generated composite concepts are not production backgrounds or runtime sprite assets.
