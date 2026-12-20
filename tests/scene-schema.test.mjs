@@ -145,3 +145,15 @@ test('Outside Juan’s Garden declares the canonical parked patinete and Scene L
   assert.ok(lab.includes("assets/patinette/juan-patinette-parked.png"));
   assert.ok(lab.includes("actors.push({footY,draw(){ctx.drawImage(parkedPatinete"));
 });
+
+test('MariCarmen animation assets and timing variants are canonical scene data',()=>{
+ const mari=scenes.find(scene=>scene.id==='juans-garden').characters.find(ch=>ch.id==='maricarmen');
+ assert.equal(mari.sprite.idleFrames.length,10);
+ assert.equal(mari.sprite.glamourWalkFrames.right.length,8);
+ assert.equal(mari.sprite.glamourWalkFrames.left.length,8);
+ assert.equal(mari.sprite.bikiniWalkFrames.right.length,8);
+ assert.equal(mari.sprite.bikiniWalkFrames.left.length,8);
+ assert.ok(mari.sprite.glamourIdle.endsWith('maricarmen-glamour-idle-front.png'));
+ assert.equal(mari.sprite.gardeningPauseFrame,5);
+ assert.equal(mari.sprite.gardeningPauseMs,5000);
+});
