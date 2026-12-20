@@ -101,6 +101,7 @@ const runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHots
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
@@ -149,7 +150,7 @@ ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
-if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
+const keyPickup=playerScenePickup('bedroom','brass-key');if(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
 const playerScene=sceneRegistry.get(sceneIds[scene]),playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
