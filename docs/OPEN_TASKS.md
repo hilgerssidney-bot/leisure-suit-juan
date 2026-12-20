@@ -21,8 +21,11 @@ Last reconciled: 2026-12-19
 
 ## Juan's Garden — blockout v01
 - [x] Prepare provisional 960×540 composition and walk-plane proposal: rear house facade, left-side house door, right-side road gate, central flower bed/shrub, foreground route, flowerpot find, and independent Nigel/Bóbi roaming zones.
-- [ ] User review/approval of composition and walk-plane. Do not convert provisional zones into canonical polygons, hotspots, entry points or exits before approval.
-- [ ] After approval, author the garden background/blockout assets and scene-specific geometry; then browser-test all actor routes and interactions.
+- [x] User approved the composition and walk-plane.
+- [x] Add Juan's Garden as a Scene Lab `draft` with 960×540 walk-plane, initial obstacle geometry, entry point, house-door/gate/flower-bed/MariCarmen/pot hotspots, and Bóbi/Nigel actor definitions. No exit destinations were invented.
+- [ ] Replace the generic draft placeholder with approved garden blockout artwork and import it through Upload Manager.
+- [ ] Integrate MariCarmen's gardening animation as a visible scene actor/prop without losing the approved shrub composition.
+- [ ] Browser-test Juan, Bóbi and Nigel movement, interaction approach points, hotspot selection and mobile rendering; then refine geometry from observed QA.
 
 ## Rules
 - Do not mark an item complete without evidence.
