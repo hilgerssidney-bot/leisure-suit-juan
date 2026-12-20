@@ -829,5 +829,6 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - User reported `Unknown scene` when connecting Scene Lab cloud drafts from Juan's Living Room.
 - Root cause in `worker.js`: both the scene-draft route allowlist and PUT draft validation only accepted `bedroom` and `el-pirata`. The Living Room editor correctly requested `/__updates/api/scenes/living-room`, but the Worker rejected it before storage access.
 - Added `living-room` to the route allowlist and to the destination-scene validation allowlist. Existing KV key namespace remains per scene (`scene-exit-draft:v1:<sceneId>`), so Living Room drafts are stored separately.
+- The first validation run exposed that the route allowlist was updated but the destination validator still used a single-quoted list. Corrected that second allowlist as well in commit `9124b1d`.
 - Added regression assertions for both allowlists in `tests/scene-exit-editor.test.mjs`.
 - Worker commit `ddb37d9`; test commit `2e384dc`. Production Worker deployment and a live authenticated GET/PUT check are still required before calling this fixed in production.
