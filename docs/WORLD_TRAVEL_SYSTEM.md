@@ -425,3 +425,12 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Added lifecycle, cancellation, callback-order and credit-commit regression tests. Loaded the bridge from `index.html` and added the new source/test to Scene Lab CI path filters and test command.
 - Important limitation: this is orchestration infrastructure, not a playable travel implementation. The legacy canvas runtime still has no actor animation adapter, no canonical world-location records or route edges, no ride-card Game State/inventory adapter, and no persistent player travel state. No production scene or route data was changed.
 - Next: migrate the playable runtime to canonical Scene Registry/World Registry and provide real actor animation, scene transition and save-state adapters. Do not enable USE PATINETE until Sergio's card state, source location, explicit connections and arrival anchors are authored.
+
+
+## Scene Lab world-index automation foundation — 20 Dec 2026
+
+- Added `js/scene/scene-world-index.js` to build the runtime `WorldRegistry` directly from canonical `SceneRegistry` data. A scene is included only when it has explicit `worldLocation` metadata (`id`, `name`, `environment`, and optional explicit `scooterAccess`/map coordinates).
+- Cross-scene connections are derived only from authored `scene.exits` whose target scene also has explicit world-location metadata and whose `travelMode` and `targetEntryPointId` are present. The target entry point remains validated by `WorldRegistry`; no reciprocal connection, destination, map coordinate or scooter access is inferred.
+- Added regression tests for explicit registration, explicit one-way links, unresolved targets and malformed metadata. CI now runs the new test.
+- No scene metadata, scooter placement, route, arrival anchor, destination or player-facing runtime behaviour was added. Existing scene data therefore produces no new patinete routes. This is the automatic indexing layer, not playable travel.
+- Next: add/confirm Scene Lab authoring fields for world-location metadata and scooter instance/access, then explicitly author approved destinations and connections. Keep Outside Juan's Garden draft and Sergio's card-return location unconnected until approved.
