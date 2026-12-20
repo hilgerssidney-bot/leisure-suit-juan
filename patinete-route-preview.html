@@ -54,7 +54,7 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 'use strict';
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const VERSION='20261220-patinette-route-test-v6-background-slot-fix';
+const VERSION='20261220-patinette-route-test-v7-wait-for-assets';
 const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
@@ -132,7 +132,21 @@ function tick(now){
  if(playing)raf=requestAnimationFrame(tick);
 }
 function startArrivalFromLeft(){startPhase(stages.length+1,-180);addLog('Destination approach: entering from LEFT and braking at scooter anchor '+source.scooter.position.x+'.');}
-function run(){cancelAnimationFrame(raf);stopAfter=null;stages=LSJPatineteTravel.selectTransitStages();backgrounds[0].src=url(paths[0]);backgrounds[3].src=url(paths[0]);TARGET_WHEEL_Y.splice(0,TARGET_WHEEL_Y.length,source.scooter.position.y,510,510,source.scooter.position.y);stages.forEach((stage,i)=>{const img=backgrounds[i+1];img.onload=reportAssets;img.onerror=reportAssets;img.src=url(stage.background);});phase=0;x=source.scooter.position.x;playing=true;last=0;addLog('Journey started: '+stages.map(s=>s.id).join(' → ')+' (random 2/5) → arrival from LEFT.');raf=requestAnimationFrame(tick);}
+function waitForImage(img){if(img.complete&&img.naturalWidth)return Promise.resolve();return new Promise(resolve=>{const done=()=>resolve();img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});});}
+async function run(){
+ cancelAnimationFrame(raf);playing=false;stopAfter=null;
+ stages=LSJPatineteTravel.selectTransitStages();
+ backgrounds[0].src=url(paths[0]);backgrounds[3].src=url(paths[0]);
+ TARGET_WHEEL_Y.splice(0,TARGET_WHEEL_Y.length,source.scooter.position.y,510,510,source.scooter.position.y);
+ stages.forEach((stage,i)=>{const img=backgrounds[i+1];img.onload=reportAssets;img.onerror=reportAssets;img.src=url(stage.background);});
+ const required=[backgrounds[0],backgrounds[1],backgrounds[2],backgrounds[3],...ride.images];
+ status.textContent='Preparing selected route and loading all eight ride frames…';
+ await Promise.all(required.map(waitForImage));
+ if(ride.getReadyFrameCount()!==8||backgrounds.some(img=>!img.complete||!img.naturalWidth)){status.textContent='Route assets failed to load. Please reset and retry.';addLog('Route not started: one or more scenery or ride frames failed to load.');return;}
+ phase=0;x=source.scooter.position.x;ride.reset();playing=true;last=0;
+ addLog('Journey started: '+stages.map(s=>s.id).join(' → ')+' (random 2/5) → arrival from LEFT.');
+ draw();raf=requestAnimationFrame(tick);
+}
 function pause(){playing=false;cancelAnimationFrame(raf);last=0;draw();addLog('Paused at '+phaseName()+'.');}
 function reset(){pause();stopAfter=null;startPhase(0,source.scooter.position.x);events=[];addLog('Reset to departure scene.');draw();}
 function testOnly(which){pause();stages=[catalog[which-1]];backgrounds[1].src=url(stages[0].background);stopAfter=1;startPhase(1,stages[0].entryEdge==='right'?W+160:-180);draw();playing=true;last=0;raf=requestAnimationFrame(tick);}
