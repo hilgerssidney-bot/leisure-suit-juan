@@ -1238,3 +1238,15 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added `tests/patinete-navigation.test.mjs`; wired it into Scene Lab CI and push filters. Run #146 (`50621189179`), job `156198998079`, passed: 47 tests, 47 passed, 0 failed.
 - This is a reusable interface foundation, not a playable travel flow. The UI is loaded but not yet opened by the legacy runtime; no location records/routes, mount/ride/dismount animation or player inventory/save integration has been added.
 - Next: verify CI, then integrate the UI and Travel Manager with a canonical playable runtime and authored actor animations. Do not invent map coordinates or routes.
+
+
+## Canonical runtime hotspot geometry — 20 Dec 2026
+
+- Added `js/scene/runtime-hotspot-adapter.js` to bridge the legacy Bedroom/El Pirata interaction handlers to canonical Scene Registry hotspot geometry.
+- Explicit ID mappings now use canonical geometry and LOOK text for Bedroom: Bedside table, Bedroom door, Window, Dresser; El Pirata: Barman, Bar door, Menu board, Counter.
+- Legacy-only decorative targets remain available with their existing rectangles and behavior. Existing custom `use()` and `talk()` handlers are preserved on mapped targets.
+- Canonical authored approach points are preferred when present; legacy approach behavior remains the fallback for targets without canonical approach points.
+- The player runtime still contains the legacy two-scene scope and old gameplay handlers. This is a geometry-source migration, not a full interaction/action migration or travel feature.
+- Added adapter regression tests and wired the module/test into Scene Lab CI.
+- Previous runtime scene identity CI run #153 passed. The associated GitHub Pages deploy workflow #735 passed; this does not establish a Cloudflare production deployment.
+- Current adapter change is awaiting its own CI result. No production deployment or browser QA is claimed.
