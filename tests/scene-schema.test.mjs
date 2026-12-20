@@ -159,3 +159,8 @@ test('MariCarmen animation assets and timing variants are canonical scene data',
  assert.equal(mari.sprite.portraits.look,'assets/characters/maricarmen/portraits/maricarmen-look.png');
  assert.equal(mari.sprite.portraits.talk,'assets/characters/maricarmen/portraits/maricarmen-talk.png');
 });
+
+test('bedroom brass key pickup uses canonical scene coordinates and dimensions',()=>{
+  const bedroom=LSJSceneData.find(scene=>scene.id==='bedroom');
+  assert.deepEqual(bedroom.pickups.find(item=>item.id==='brass-key'),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36}});
+});
