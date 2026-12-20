@@ -5,6 +5,7 @@
   root.LSJSceneData=[
     {
       id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},
+      exits:[],
       background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},
       maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
       walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
@@ -53,7 +54,7 @@
       }
     },
     {
-      id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},background:{src:"assets/el-pirata.png"},
+      id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},exits:[],background:{src:"assets/el-pirata.png"},
       walkable:[poly("front-terrace-and-floor",[{x:0,y:418},{x:960,y:418},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
         poly("left-cafe-table-and-chairs",[{x:35,y:400},{x:255,y:400},{x:255,y:475},{x:35,y:475}]),
