@@ -45,3 +45,10 @@ Each scene definition owns:
 - GitHub commits: scene data `a2653e2`, Scene Lab `51499f3`, test extension `8f52f7f`, spawn adjustment `a5169ec`, asset cache/door adapters `ff89856`, navigation regression test `d1ec2e3`.
 - Scene Lab CI passed for the new scene and regression tests (run `50593066061`, commit `d1ec2e3`). GitHub Pages deployment run `50593066065` was still in progress at this handoff. No browser QA, live asset load, visual approval or Production Worker deployment is claimed.
 - Next: import the Dropbox ZIP via Production Upload Manager, wait for the Pages deployment to finish, open Production Scene Lab, select Juan's Living Room, and verify background, Juan, Bóbi, Nigel, door hotspots and routes. Adjust walk polygons/hotspots only from observed browser QA.
+
+
+## Living Room gameplay additions — orange and family lockbox
+
+- Added a PICK UP hotspot for one orange from the dining-table bowl. The first pickup adds `Orange` to the temporary Scene Lab inventory and awards 5 test points; subsequent pickup attempts explain that Juan already has one.
+- Added a LOOK/OPEN/USE hotspot for the small metal lockbox inside the bookcase cupboard. OPEN currently returns narrative feedback: it belonged to Juan's father and remains locked. No key, contents, family-photo identity or future destination has been made canonical yet; those story details remain design proposals until separately approved.
+- These are Scene Lab test interactions, not persistent player inventory or save-game progress.
