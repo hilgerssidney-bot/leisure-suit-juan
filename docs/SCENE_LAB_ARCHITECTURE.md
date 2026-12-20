@@ -117,3 +117,11 @@ The first shared-schema slice is committed:
 - The tester reads registered canonical scene definitions, lists authored exits, resolves each destination and target entry point, and reports the arrival coordinates/facing. It also runs registry-wide connection validation.
 - This is a read-only preview. It does not change the active scene, player state, saves, `index.html`, or the existing game runtime. Existing Bedroom/El Pirata gameplay adapters remain untouched.
 - Added `tests/scene-connection-tester.test.mjs` for canonical destination/arrival resolution and runtime isolation. Browser QA remains required.
+
+
+## Scene Lab transition simulator — 20 Dec 2026
+
+- Extended the read-only connection checker with a Scene Lab-only transition test: load the selected source scene, check its authored exit, then travel through that exit to the destination's exact `targetEntryPointId`.
+- The simulator uses the existing Scene Lab reset/render path and resets only temporary test state. It does not touch the playable game runtime, player saves, Cloudflare drafts or canonical scene definitions.
+- Arrival uses the selected entry point's authored x/y/facing, not the destination's default first entry point. Destinations unavailable in the Scene Lab scene catalog are rejected.
+- This tests the authored route and visible destination arrival, not a clickable in-scene door trigger or production gameplay transition.
