@@ -1206,3 +1206,14 @@ Implementation note: the current production `index.html` runtime is still a lega
 - The playable game code still uses a legacy Bedroom/El Pirata two-scene adapter. The manager is loaded but is not wired into the old interaction loop. Patinete travel is not playable.
 - Corrected the CI workflow push path filter to include world-registry.js and world-registry.test.mjs.
 - Next: build a reusable illustrated mounted navigation selector, then connect it to the manager and future canonical runtime. Do not author location records/routes or invent Sergio's return location.
+
+
+## Mounted patinete navigation UI — 20 Dec 2026
+
+- Added `js/scene/patinete-navigation.js` and `assets/css/patinete-navigation.css`. The reusable `MountedNavigation` component is loaded from `index.html`.
+- It accepts a source location, dynamically supplied destination records and optional remaining ride count. It has no fixed destinations list.
+- Only authored normalized map coordinates (`x/y` from 0–100) become map markers. Missing/invalid/out-of-range coordinates leave a destination in the selectable text list rather than inventing a position.
+- Includes marker/list selection, confirm, cancel and Escape cancellation. Confirm callback returns the selected destination ID; Travel Manager must still validate it.
+- Added `tests/patinete-navigation.test.mjs`; wired it into Scene Lab CI and push filters.
+- This is a reusable interface foundation, not a playable travel flow. The UI is loaded but not yet opened by the legacy runtime; no location records/routes, mount/ride/dismount animation or player inventory/save integration has been added.
+- Next: verify CI, then integrate the UI and Travel Manager with a canonical playable runtime and authored actor animations. Do not invent map coordinates or routes.
