@@ -392,3 +392,16 @@ Added js/scene/travel-manager.js as a scene-agnostic state machine over the dyna
 Integration boundary: this is a tested orchestration foundation, not a playable travel feature. It does not render the illustrated navigation window, animate Juan/scooter, load/switch scenes, integrate Sergio's card into inventory or persist player state. The current playable code in index.html still uses a legacy Bedroom/El Pirata two-scene adapter. No world-location records, destination list or route edges have been populated.
 
 Next: create the reusable illustrated mounted navigation selector, then wire it into a canonical runtime with actor animation and save-state integration. Scene Lab owns authored scooter placement, approach point and arrival anchors; no route is inferred.
+
+
+## Mounted navigation selector foundation — 20 Dec 2026
+
+Added reusable UI module `js/scene/patinete-navigation.js` and stylesheet `assets/css/patinete-navigation.css`, loaded by `index.html`.
+
+- `MountedNavigation.open({sourceLocation,destinations,ridesRemaining})` builds the selector from supplied World Registry records. It contains no destination catalogue and does not invent labels or geography.
+- Authored `map: {x,y}` coordinates are interpreted as normalized percentages from 0 to 100 and render as selectable markers. Destinations without valid in-range map coordinates remain selectable in the adjacent destination list; no map position is guessed.
+- The UI displays current location and ride count when supplied, supports marker/list selection, confirm and cancel, and Escape-key cancellation. Confirmation passes only the selected destination ID to its host callback; the Travel Manager remains responsible for final validation and state transitions.
+- The parchment/compass treatment is intentionally illustrative interface framing, not a geographic map. No roads, route lines, distances or landmarks are fabricated.
+- Added `tests/patinete-navigation.test.mjs` for dynamic destination handling and map-coordinate fallback. The component is loaded by the game page but is not yet invoked by the playable legacy runtime; no real routes are populated.
+
+Next: run the complete CI suite, then connect the mounted selector to the Travel Manager from the canonical playable runtime once actor animation and player-state integration are ready.
