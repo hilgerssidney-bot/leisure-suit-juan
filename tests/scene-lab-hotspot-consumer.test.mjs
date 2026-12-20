@@ -36,6 +36,12 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("function pauseMaricarmen(mode)"));
   assert.ok(html.includes("function resumeMaricarmen()"));
   assert.ok(html.includes("function updateMaricarmen(now)"));
+  assert.ok(html.includes("phase==='bikini-to-door'"));
+  assert.ok(html.includes("p.phase='hidden-wait';p.waitUntil=now+4000"));
+  assert.ok(html.includes("phase==='glamour-to-juan'"));
+  assert.ok(html.includes("const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait'"));
+  assert.ok(html.includes("testWalk.textContent='TEST: Change into glamour'"));
+  assert.ok(html.includes("if(maricarmen.glamour)return"));
   assert.ok(html.includes("pauseMaricarmen(verb)"));
   assert.ok(html.includes("contextMenu.dataset.conversation='maricarmen'"));
   assert.ok(html.includes("leave.textContent='End conversation'"));
