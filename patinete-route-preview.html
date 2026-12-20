@@ -23,13 +23,13 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 <body><main>
 <header>
 <h1>PATINETTE · COMPLETE ROUTE TEST</h1>
-<p>Departure → Villena Old Town (←) → Villena Plaza (→) → destination arrival (← entry, moving right).</p>
+<p>Departure → Old Town → Plaza → Avenida de la Constitución → campo → La Solana → destination arrival.</p>
 </header>
-<canvas id="preview" width="960" height="540" aria-label="Animated four-phase patinette route through Villena"></canvas>
+<canvas id="preview" width="960" height="540" aria-label="Animated seven-phase patinette route through Villena"></canvas>
 <section class="panel">
 <div class="controls">
 <button id="play">START COMPLETE ROUTE</button><button id="pause">PAUSE</button><button id="reset">RESET</button>
-<button id="street">TEST SCREEN 1 ←</button><button id="plaza">TEST SCREEN 2 →</button><button id="arrival">TEST ARRIVAL</button>
+<button id="street">TEST OLD TOWN ←</button><button id="plaza">TEST PLAZA →</button><button id="avenida">TEST AVENIDA ←</button><button id="campo">TEST CAMPO →</button><button id="solana">TEST LA SOLANA ←</button><button id="arrival">TEST ARRIVAL</button>
 <label>Juan scale <input id="scale" type="range" min="50" max="140" step="5" value="140"><output id="scale-value">140%</output></label>
 <label>Speed <select id="speed"><option value="0.7">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label>
 <a href="patinete-flow-preview.html">COMPLETE INTERACTION FLOW</a><a href="patinete-preview.html">BACK TO RIDE ANIMATION TEST</a>
@@ -40,9 +40,9 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 <div class="stage"><strong>03 · PLAZA →</strong>Enter left, cross screen, exit right</div>
 <div class="stage"><strong>04 · ARRIVAL</strong>Enter from left, brake at destination</div>
 </div>
-<div id="status" role="status">Loading source/destination scene, two Villena transit plates and eight canonical ride frames…</div>
+<div id="status" role="status">Loading source/destination scene, five Villena transit plates and eight canonical ride frames…</div>
 <div id="log">Route log will appear here.</div>
-<small>This is an isolated visual route test. It uses the approved 140% default scale and existing eight-frame ride animation. Transit scenery is scenery-only, not walkable scenes. Arrival currently uses the existing Outside Juan's Garden scooter anchor as the temporary same-location test destination. Dismount animation and playable-runtime integration are not activated here.</small>
+<small>This is an isolated visual route test. It uses the approved 140% default scale and existing eight-frame ride animation. All five transit scenery plates are scenery-only, not walkable scenes. Arrival currently uses the existing Outside Juan's Garden scooter anchor as the temporary same-location test destination. Dismount animation and playable-runtime integration are not activated here.</small>
 </section>
 </main>
 <script src="js/scene/scene-registry.js"></script>
@@ -54,7 +54,7 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 'use strict';
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const VERSION='20261220-patinette-route-test-v1';
+const VERSION='20261220-patinette-route-test-v2-five-transit-scenes';
 const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
@@ -65,16 +65,16 @@ const backgrounds=[
 const paths=[source.background.src,stages[0].background,stages[1].background,source.background.src];
 backgrounds.forEach((img,i)=>{img.src=url(paths[i]);img.onload=reportAssets;img.onerror=reportAssets;});
 const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
-const controls={play:document.querySelector('#play'),pause:document.querySelector('#pause'),reset:document.querySelector('#reset'),street:document.querySelector('#street'),plaza:document.querySelector('#plaza'),arrival:document.querySelector('#arrival'),scale:document.querySelector('#scale'),scaleValue:document.querySelector('#scale-value'),speed:document.querySelector('#speed')};
-const TARGET_WHEEL_Y=[source.scooter.position.y,510,510,source.scooter.position.y];
+const controls={play:document.querySelector('#play'),pause:document.querySelector('#pause'),reset:document.querySelector('#reset'),street:document.querySelector('#street'),plaza:document.querySelector('#plaza'),avenida:document.querySelector('#avenida'),campo:document.querySelector('#campo'),solana:document.querySelector('#solana'),arrival:document.querySelector('#arrival'),scale:document.querySelector('#scale'),scaleValue:document.querySelector('#scale-value'),speed:document.querySelector('#speed')};
+const TARGET_WHEEL_Y=[source.scooter.position.y,...stages.map(()=>510),source.scooter.position.y];
 let phase=0,x=source.scooter.position.x,playing=false,last=0,raf=0,stopAfter=null,events=[];
 
 function addLog(message){events.push(message);log.textContent=events.slice(-9).join('\n');log.scrollTop=log.scrollHeight;}
 function reportAssets(){
  const bg=backgrounds.filter(i=>i.complete&&i.naturalWidth).length,frames=ride.getReadyFrameCount();
- status.textContent=bg===4&&frames===8?'Ready · 4 route phases · 2 Villena transit backgrounds · 8 ride frames · scale '+controls.scale.value+'%.': 'Assets: '+bg+'/4 backgrounds · '+frames+'/8 ride frames. Import transit scenery ZIP via Upload Manager if transit backgrounds are missing.';
+ status.textContent=bg===backgrounds.length&&frames===8?'Ready · 7 route phases · 5 transit backgrounds · 8 ride frames · scale '+controls.scale.value+'%.': 'Assets: '+bg+'/'+backgrounds.length+' backgrounds · '+frames+'/8 ride frames. Check Upload Manager import if a transit background is missing.';
 }
-function phaseName(){return ['Departure · current scene','Villena Old Town · moving left','Villena Plaza · moving right','Destination · arrival'][phase];}
+function phaseName(){return ['Departure · current scene',...stages.map(s=>s.id.replaceAll('-',' ').replace(/\\b\\w/g,m=>m.toUpperCase())+' · moving '+s.direction),'Destination · arrival'][phase];}
 function startPhase(next,entryX){
  phase=next;x=entryX;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
 }
@@ -94,7 +94,7 @@ function draw(){
  // Ride PNGs are 724px tall but the visible wheel baseline is around source y=596.
  // Anchor that visible baseline to each scene's road line, not the transparent canvas bottom.
  const footY=TARGET_WHEEL_Y[phase]+(724-596)*(height/724);
- const facingLeft=phase===0||phase===1;
+ const facingLeft=phase===0||(phase>0&&phase<=stages.length&&stages[phase-1].direction==='left');
  if(facingLeft){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:x,footY,height});ctx.restore();}
  else ride.draw(ctx,{centerX:x,footY,height});
  ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(phaseName(),22,30);
@@ -107,13 +107,16 @@ function tick(now){
  const speed=Number(controls.speed.value);
  const pxPerMs=.34*speed;
  if(phase===0){x-=pxPerMs*dt;if(x< -180)startPhase(1,W+160);}
- else if(phase===1){x-=pxPerMs*dt;if(x< -180){if(stopAfter===1){playing=false;last=0;addLog('Transit screen 1 complete: Juan exited left.');}else startPhase(2,-180);}}
- else if(phase===2){x+=pxPerMs*dt;if(x>W+180){if(stopAfter===2){playing=false;last=0;addLog('Transit screen 2 complete: Juan exited right.');}else startPhase(3,-180);}}
+ else if(phase>0&&phase<=stages.length){
+  const stage=stages[phase-1],sign=stage.direction==='left'?-1:1,exited=sign<0?x< -180:x>W+180;
+  x+=sign*pxPerMs*dt;
+  if(exited){if(stopAfter===phase){playing=false;last=0;addLog(stage.id+' complete: Juan exited '+stage.exitEdge+'.');}else startPhase(phase+1,stage.entryEdge==='right'?W+160:-180);}
+ }
  else{
   const target=source.scooter.position.x;
   const delta=target-x,step=pxPerMs*dt;
   x+=Math.sign(delta)*Math.min(Math.abs(delta),step);
-  if(Math.abs(target-x)<1){x=target;playing=false;last=0;addLog('Arrival: Juan has reached the temporary Outside Juan’s Garden destination anchor. Dismount is a separate future runtime step.');}
+  if(Math.abs(target-x)<1){x=target;playing=false;last=0;addLog('Arrival: Juan has reached the temporary Outside Juan’s Garden destination anchor.');}
  }
  draw();
  if(playing)raf=requestAnimationFrame(tick);
@@ -121,7 +124,7 @@ function tick(now){
 function run(){cancelAnimationFrame(raf);stopAfter=null;playing=true;last=0;addLog('Journey started: departure → left → right → arrival.');raf=requestAnimationFrame(tick);}
 function pause(){playing=false;cancelAnimationFrame(raf);last=0;draw();addLog('Paused at '+phaseName()+'.');}
 function reset(){pause();stopAfter=null;startPhase(0,source.scooter.position.x);events=[];addLog('Reset to departure scene.');draw();}
-function testOnly(which){pause();stopAfter=which===1||which===2?which:null;startPhase(which,which===1?W+160:-180);draw();run();}
+function testOnly(which){pause();stopAfter=which;const stage=stages[which-1];startPhase(which,stage.entryEdge==='right'?W+160:-180);draw();run();}
 controls.play.addEventListener('click',run);
 controls.pause.addEventListener('click',pause);
 controls.reset.addEventListener('click',reset);
