@@ -23,7 +23,7 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 <body><main>
 <header>
 <h1>PATINETTE · COMPLETE ROUTE TEST</h1>
-<p>Departure → Old Town → Plaza → Avenida de la Constitución → campo → La Solana → destination arrival.</p>
+<p>Departure → Old Town → Plaza → Avenida de la Constitución → campo → La Solana → destination arrival from LEFT.</p>
 </header>
 <canvas id="preview" width="960" height="540" aria-label="Animated seven-phase patinette route through Villena"></canvas>
 <section class="panel">
@@ -54,15 +54,13 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 'use strict';
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const VERSION='20261220-patinette-route-test-v3-transition-fix';
+const VERSION='20261220-patinette-route-test-v4-left-arrival-stop';
 const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
 const stages=LSJPatineteTravel.TRANSIT_STAGES;
-const backgrounds=[
- new Image(),new Image(),new Image(),new Image()
-];
-const paths=[source.background.src,stages[0].background,stages[1].background,source.background.src];
+const backgrounds=Array.from({length:stages.length+2},()=>new Image());
+const paths=[source.background.src,...stages.map(stage=>stage.background),source.background.src];
 backgrounds.forEach((img,i)=>{img.src=url(paths[i]);img.onload=reportAssets;img.onerror=reportAssets;});
 const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
 const controls={play:document.querySelector('#play'),pause:document.querySelector('#pause'),reset:document.querySelector('#reset'),street:document.querySelector('#street'),plaza:document.querySelector('#plaza'),avenida:document.querySelector('#avenida'),campo:document.querySelector('#campo'),solana:document.querySelector('#solana'),arrival:document.querySelector('#arrival'),scale:document.querySelector('#scale'),scaleValue:document.querySelector('#scale-value'),speed:document.querySelector('#speed')};
@@ -74,7 +72,7 @@ function reportAssets(){
  const bg=backgrounds.filter(i=>i.complete&&i.naturalWidth).length,frames=ride.getReadyFrameCount();
  status.textContent=bg===backgrounds.length&&frames===8?'Ready · 7 route phases · 5 transit backgrounds · 8 ride frames · scale '+controls.scale.value+'%.': 'Assets: '+bg+'/'+backgrounds.length+' backgrounds · '+frames+'/8 ride frames. Check Upload Manager import if a transit background is missing.';
 }
-function phaseName(){return ['Departure · current scene',...stages.map(s=>s.id.replaceAll('-',' ').replace(/\\b\\w/g,m=>m.toUpperCase())+' · moving '+s.direction),'Destination · arrival'][phase];}
+function phaseName(){return ['Departure · current scene',...stages.map(s=>s.id.replaceAll('-',' ').replace(/\\b\\w/g,m=>m.toUpperCase())+' · moving '+s.direction),'Destination · arrival from LEFT'][phase];}
 function startPhase(next,entryX){
  phase=next;x=entryX;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
 }
@@ -131,7 +129,8 @@ function tick(now){
  draw();
  if(playing)raf=requestAnimationFrame(tick);
 }
-function run(){cancelAnimationFrame(raf);stopAfter=null;playing=true;last=0;addLog('Journey started: departure → left → right → arrival.');raf=requestAnimationFrame(tick);}
+function startArrivalFromLeft(){startPhase(stages.length+1,-180);addLog('Destination approach: entering from LEFT and braking at scooter anchor '+source.scooter.position.x+'.');}
+function run(){cancelAnimationFrame(raf);stopAfter=null;playing=true;last=0;addLog('Journey started: departure → five transit scenes → destination from LEFT.');raf=requestAnimationFrame(tick);}
 function pause(){playing=false;cancelAnimationFrame(raf);last=0;draw();addLog('Paused at '+phaseName()+'.');}
 function reset(){pause();stopAfter=null;startPhase(0,source.scooter.position.x);events=[];addLog('Reset to departure scene.');draw();}
 function testOnly(which){pause();stopAfter=which;const stage=stages[which-1];startPhase(which,stage.entryEdge==='right'?W+160:-180);draw();run();}
@@ -140,7 +139,7 @@ controls.pause.addEventListener('click',pause);
 controls.reset.addEventListener('click',reset);
 controls.street.addEventListener('click',()=>testOnly(1));
 controls.plaza.addEventListener('click',()=>testOnly(2));
-controls.arrival.addEventListener('click',()=>testOnly(3));
+controls.arrival.addEventListener('click',()=>{pause();stopAfter=null;startArrivalFromLeft();run();});
 controls.scale.addEventListener('input',()=>{controls.scaleValue.value=controls.scale.value+'%';draw();});
 controls.speed.addEventListener('change',()=>draw());
 ride.images.forEach(img=>{img.addEventListener('load',reportAssets);img.addEventListener('error',reportAssets);});
