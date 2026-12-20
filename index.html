@@ -67,7 +67,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/travel-manager.js"></script>
 <script src="js/scene/patinete-navigation.js"></script>
 <script src="js/scene/patinete-runtime-bridge.js"></script>
-<script src="js/scene/runtime-scene-state.js"></script>
+<script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script>
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
@@ -123,12 +123,16 @@ const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 const sceneIds=['bedroom','el-pirata'];
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 const runtimeHotspots=sceneIds.map((id,index)=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),hotspots[index]));
+const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
+function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
+function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
+function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
-function saveGame(){const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
+function saveGame(){const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates:runtimeObjectState.serialize()};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};runtimeObjectState.restore(d.objectStates,d.flags||{});syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'center center';portrait.style.objectFit='cover'}
@@ -180,7 +184,7 @@ function characterScale(footY){
 function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
-if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
+if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){
  const fw=sprite.width/8,fh=sprite.height,scale=characterScale(y)*0.42;
@@ -208,7 +212,7 @@ if(scene===1&&bg[1].complete){
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
-function objectAt(mx,my){const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;if(keyHit)return 'Brass key';const hit=runtimeHotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit?.approach?.length)return hit.approach;
  if(isKey||hit.name==='Bedside table')return [{x:820,y:430},{x:820,y:470},{x:830,y:380}];
@@ -231,7 +235,7 @@ function performAction(hit,isKey){
  }
  if(verb==='PICK UP'){
   if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;updateHud();say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
-  else if(hit&&hit.name==='Bedside table'&&!flags.drawer)say('The drawer is shut. Juan should open it first.');
+  else if(hit&&hit.name==='Bedside table'&&!isSceneObjectOpen('bedroom','drawer'))say('The drawer is shut. Juan should open it first.');
   else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
   else say('Juan: “I’m not carrying home the furniture.”');
   return;
@@ -239,16 +243,16 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look);return}
  if(verb==='TALK'){if(actionId==='barman-dialogue'&&hit.talk)hit.talk();else if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='USE'||verb==='OPEN'){if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
-  if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){if(flags.drawer){flags.drawer=false;say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
+  if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer')){setSceneObjectOpen('bedroom','drawer',false);say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
   else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
   else say('Juan cannot see anything here that needs closing.');
   return;
  }
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){if(actionId==='open-bedside-drawer'||hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='PULL'){if(scene===0&&hit.stateKey==='drawer'){const alreadyOpen=isSceneObjectOpen('bedroom','drawer');setSceneObjectOpen('bedroom','drawer',true);say('Juan gives the drawer a pull. '+(alreadyOpen?'It is already open.':'It slides open.'));}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
  const pair=item+'|'+hit.name;
@@ -277,7 +281,7 @@ c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
  e.preventDefault();
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
- const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+ const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
  const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
  if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
