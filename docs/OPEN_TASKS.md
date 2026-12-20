@@ -415,3 +415,10 @@ Last reconciled: 2026-12-19
 - [x] Expand mapping regression coverage.
 - [ ] Verify CI after expanded mapping and test changes.
 - [ ] Continue only after browser QA of hit areas and approach positions; canonical Bedroom geometry differs materially from the old runtime rectangles.
+
+
+### CI regression repair — 20 Dec 2026
+
+- [x] Correct stale adapter assertion for the now-canonical Bed target.
+- [x] Restore Garden cast constraint: Bóbi is the only roaming pet; Nigel is absent from Juan's Garden.
+- [ ] Verify the full Scene Lab CI suite after both corrections.
