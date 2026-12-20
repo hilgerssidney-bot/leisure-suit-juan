@@ -1307,3 +1307,14 @@ Implementation note: the current production `index.html` runtime is still a lega
 - User clarified the intended Scene Lab catalog: four active scenes are Juan’s Bedroom (`bedroom`), Juan’s Living Room (`living-room`), Juan’s Garden (`juans-garden`) and Outside Juan’s Garden (`outside-juans-garden`).
 - El Pirata (`el-pirata`) is a draft and must not be offered as an active exit destination.
 - The Scene Bible catalog is the source used by the Worker to validate scene authoring and active exit destinations. Scene status does not create route connections or promote the legacy runtime.
+
+
+### All-scene Cloudflare draft export — 20 Dec 2026
+
+- Added **EXPORT ALL CLOUD DRAFTS** to the Scene Lab Character Scale panel.
+- It performs read-only GET requests for both exits and scaling across every scene definition, then downloads `leisure-suit-juan-cloud-scene-drafts.json`.
+- No cloud records are modified. Export contents still need review and a controlled merge into canonical `data/scenes/scenes.js`; publishing is not automatic.
+- User supplied the Upload Manager password in chat. Do not copy it into source, docs, logs or exported JSON. Recommend rotating it after the export.
+- Source commit: `70c27d0fed1810969e2735d80190b93af2b5361b`.
+- GitHub Pages deployment is automatic on push to `main`; production Cloudflare Worker deployment is a separate manual workflow and is not required for this static Scene Lab UI change.
+- Next: user opens Scene Lab, enters the password in Character Scale, downloads the export, and attaches the JSON here. Then inspect all drafts, merge valid exit/scaling data into canonical scene definitions, run tests, update docs and publish.
