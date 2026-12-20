@@ -1,5 +1,14 @@
 
 
+## Temporary canonical patinete loop — 20 Dec 2026
+
+- Outside Juan's Garden is the sole temporary source and destination until additional scooter locations are authored.
+- Added the dedicated `patinete-arrival` entry point at `(800,500)`, matching the authored scooter approach position. The existing `from-juans-garden` entry at `(505,500)` remains unchanged for the physical garden-gate return and is not reused for scooter arrival.
+- The canonical world connection now points from `outside-juans-garden` back to itself via `patinete-arrival`. The travel plan therefore uses the same scene for departure and destination, plays two randomly selected transit screens, skips a redundant scene reload, then rides in from the left and stops at the scooter approach anchor.
+- Updated `patinete-flow-preview.html` to build its Scene Registry and World Registry from canonical scene data instead of a hard-coded mock. This remains an isolated integration preview, not activation of `USE PATINETE` in the legacy playable runtime. Browser QA and runtime/card/inventory adapters remain outstanding.
+
+---
+
 ## Isolated patinette animation preview — 20 Dec 2026
 
 - Added `patinete-preview.html`, linked from the Scene Lab toolbar. It loads the canonical Outside Juan's Garden background and scooter position from `data/scenes/scenes.js`, and the eight canonical ride frames through `LSJPatineteRideAnimation`.
