@@ -93,3 +93,12 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Updated route preview to define target visible wheel lines per phase: source/destination use the canonical source scooter Y; both transit plates use Y=510 based on their foreground paving. Render footY adds `(724-596) * height / 724` so visible wheels, not transparent canvas bottom, meet those target lines.
 - Uses source-scene depth scaling and user-approved 140% scale. Added a regression test.
 - Browser QA still required to fine-tune transit road baselines; no runtime or Cloudflare deployment changes.
+
+
+## Five-screen transit route — 20 Dec 2026
+
+- User confirmed import of `LSJ_Patinette_Transit_Scenery_v03.zip` through the Production Upload Manager.
+- Added three new scenery-only transit stages to the shared travel catalog: `LSJ_Patinette_Transit_03_Avenida_Constitucion.png` (leftward), `LSJ_Patinette_Transit_04_Campo.png` (rightward), and `LSJ_Patinette_Transit_05_Estadio_La_Solana.png` (leftward). These extend the existing Old Town and Plaza stages; the complete route now has five transit backgrounds.
+- Expanded `patinete-route-preview.html` to load and sequence all five transit backgrounds, with individual test controls and per-stage direction. Juan remains a separate canonical ride sprite. Transit scenes remain scenery-only and are not walkable destinations.
+- Transit wheel baseline currently uses `Y=510` for all five plates as an initial preview anchor. Visual browser QA is still required to verify each background's road contact and fine-tune individual baselines if needed.
+- No playable runtime activation or Cloudflare Worker deployment was performed. Asset import confirmation came from the user; individual asset HTTP delivery and visual browser rendering still require QA.
