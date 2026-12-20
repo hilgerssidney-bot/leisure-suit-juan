@@ -2,10 +2,10 @@
 (function(root){
   'use strict';
   class PatineteRuntimeBridge{
-    constructor({travelManager,navigation,onApproach=()=>{},onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onTransitScene=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
+    constructor({travelManager,navigation,onApproach=()=>{},onMountAnimation=({complete})=>complete(),onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onTransitScene=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
       if(!travelManager||!navigation)throw new Error('travelManager and navigation are required');
       this.travel=travelManager;this.navigation=navigation;
-      this.hooks={onApproach,onMount,onDeparture,onSceneTransition,onTransitScene,onArrival,onDismount,onComplete,onError};
+      this.hooks={onApproach,onMountAnimation,onMount,onDeparture,onSceneTransition,onTransitScene,onArrival,onDismount,onComplete,onError};
       this.busy=false;this.context=null;
     }
     start(context){
@@ -14,9 +14,14 @@
       this.busy=true;
       try{
         const state=this.travel.start(context);
-        this.hooks.onApproach(()=>this.mounted());
+        this.hooks.onApproach(()=>this.beginMount());
         return state;
       }catch(error){this.fail(error);throw error;}
+    }
+    beginMount(){
+      this.expect('approaching-scooter');
+      try{this.hooks.onMountAnimation({complete:()=>this.mounted()});}
+      catch(error){this.fail(error);throw error;}
     }
     mounted(){
       this.expect('approaching-scooter');
