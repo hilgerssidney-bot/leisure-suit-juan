@@ -1250,3 +1250,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added adapter regression tests and wired the module/test into Scene Lab CI.
 - Previous runtime scene identity CI run #153 passed. The associated GitHub Pages deploy workflow #735 passed; this does not establish a Cloudflare production deployment.
 - Current adapter change is awaiting its own CI result. No production deployment or browser QA is claimed.
+
+
+### Runtime hotspot migration expanded — 20 Dec 2026
+
+- Expanded explicit canonical hotspot mappings across the existing playable Bedroom and El Pirata scenes.
+- Bedroom now maps ten runtime targets to canonical geometry; El Pirata maps all twelve runtime targets. Remaining Bedroom-only decorative targets without a canonical equivalent retain legacy geometry and descriptions.
+- Updated regression tests to cover the expanded mapping set. Runtime hit-testing continues to use the adapter-produced views, preserving legacy action handlers.
+- This still does not migrate all action logic, save-state flags or scene transitions into canonical data, and does not add scenes to the playable runtime.
