@@ -189,7 +189,7 @@
       ],
       exits:[],
       states:{},
-      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],npcScaleMultiplier:1.8,layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
