@@ -685,3 +685,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - No Worker code changed and no Worker deployment was triggered. Pages code now points to the existing Worker asset endpoint; live image delivery and browser rendering still require verification after Pages deployment.
 - Next: confirm validation and Pages run 50586741781; open Scene Lab on Android with hard refresh; confirm Bedroom background, overlays, Juan/other actors and El Pirata render. If Worker asset endpoint returns missing assets, inspect KV listing and exact paths before re-uploading anything. Preserve existing uploaded files.
 - Exit Editor is visible in the screenshot and its panel loads. It remains separate from actual runtime navigation; no exit destinations have been authored.
+
+## Scene Lab exit draft save and project patch — 20 Dec 2026
+
+- Scene Lab stores exit-authoring drafts separately per scene in the dedicated `lsj-scene-exit-drafts-v1` browser-local key. Drafts restore after reload in the same browser profile. This is authoring data only, not player Game State or canonical GitHub scene data.
+- Added one-click **COPY PROJECT PATCH**. It copies a scene-scoped JSON patch to the clipboard. Paste that patch into this project chat for review and application to canonical GitHub scene data.
+- **DOWNLOAD BACKUP** is the fallback if clipboard access is unavailable.
+- Copy/export is not a GitHub publish. Canonical `data/scenes/scenes.js` changes only after review and a separate GitHub commit. Direct in-page publishing requires a separately authenticated GitHub integration; never expose credentials in client code.
+- Browser-local drafts do not sync between devices or browser profiles. Worker-backed cross-device persistence is a separate future task requiring Worker deployment.
+- Never infer exit destinations or reverse links.
