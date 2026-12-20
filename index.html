@@ -167,21 +167,7 @@ patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta
   ctx.restore();
  }
 });
-/* Temporary, tightly bounded counter-fascia occlusion.
-   Do not repaint the whole bar: that hid Juan behind posts and unrelated props.
-   This polygon follows only the solid front panel below the counter lip. */
-if(scene===1&&bg[1].complete){
- ctx.save();
- ctx.beginPath();
- ctx.moveTo(355,365);
- ctx.lineTo(960,365);
- ctx.lineTo(960,455);
- ctx.lineTo(355,455);
- ctx.closePath();
- ctx.clip();
- ctx.drawImage(bg[1],0,0,960,540);
- ctx.restore();
-}
+runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
