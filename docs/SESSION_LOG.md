@@ -264,3 +264,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Added `objectStates` to new saves. Legacy saves migrate `flags.drawer` when no canonical object-state payload exists; canonical saved state takes precedence when both fields exist. The key-taken flag remains separate.
 - Scene Registry now rejects hotspot state keys that do not exist in the scene definition. Added unit and schema regression coverage and CI workflow filters/test command.
 - Browser QA remains outstanding. This slice changes logical state handling only and does not claim that additional drawer artwork/animation is implemented.
+
+
+### Visual state asset audit — 20 Dec 2026
+
+- Confirmed Scene Lab CI run #169 (`50625778250`) passed all 64 tests. GitHub Pages deployment run #778 (`50625778234`) succeeded; no Cloudflare production deployment was performed.
+- Audited declared Bedroom state overlay paths in GitHub. Dresser, wardrobe, window open/closed, and bedroom door open overlay assets are absent at the declared paths. The current playable canvas renderer does not draw canonical object-state overlays.
+- Kept scope honest: canonical drawer state, persistence and compatibility are implemented and unit-tested; visual browser QA is still outstanding. Next work is asset import/confirmation plus a tested overlay rendering path, not another speculative state migration.
