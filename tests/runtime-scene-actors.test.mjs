@@ -20,7 +20,7 @@ test('runtime actors move using canonical roaming settings and draw',()=>{
 });
 test('non-roaming actors remain at their canonical spawn',()=>{
  scene.characters[0].roaming.enabled=false;
- const actors=new window.LSJRuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
  actors.update('room',99999,navigator);assert.equal(actors.load('room')[0].x,50);
 });
 
