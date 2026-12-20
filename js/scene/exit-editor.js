@@ -83,7 +83,7 @@
     cloudStatus(message){this.$('exit-cloud-status').textContent=message;}
     async cloudRequest(method){
       const response=await root.fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/scenes/'+encodeURIComponent(this.scene.id),{method,headers:{'x-asset-admin-password':this.cloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({exits:cloneExits(this.scene.exits)}):undefined});
-      let data={};try{data=await response.json()}catch{};return response.ok?data:{ok:false,error:data.error||('HTTP '+response.status)};
+      let data={};try{data=await response.json()}catch{};return response.ok?{ok:true,...data}:{ok:false,error:data.error||('HTTP '+response.status)};
     }
     persistLocalOnly(){try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));return true}catch{return false}}
     queueCloudSave(){if(!this.cloudReady)return;clearTimeout(this.cloudTimer);this.cloudStatus('Saving '+this.scene.name+' to cloud…');const sceneId=this.scene.id;this.cloudTimer=setTimeout(async()=>{if(!this.scene||this.scene.id!==sceneId)return;try{const result=await this.cloudRequest('PUT');if(!result.ok)throw new Error(result.error);this.cloudStatus('Cloud saved · '+sceneId);}catch(error){this.cloudStatus('Cloud save failed · '+error.message);}},500);}
