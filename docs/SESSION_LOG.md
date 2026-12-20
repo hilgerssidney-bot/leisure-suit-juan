@@ -181,3 +181,15 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Scene Lab loads the overlay and animates its opacity over 220 ms to transition between open and closed. This is a crossfade, not a frame-by-frame hinge swing.
 - Added schema and Scene Lab regression assertions. Commits: `a41176a`, `2cdbea3`, `8b4c7c2`, `0842af4`.
 - CI/Pages deployment and live browser QA remain to be verified. User must import the ZIP through Production Upload Manager.
+
+
+## 2026-12-20 — Dynamic World Registry foundation
+
+- User confirmed the destination list must remain adaptable as future scenes are added. Recorded the data-driven architecture in project memory and the travel-system documentation.
+- Added js/scene/world-registry.js with dynamic location registration, explicit scene references, directed connections, target-entry validation, scooter eligibility validation and filtering by discovery, story flags and ride credits including the reserved final return ride.
+- Added tests/world-registry.test.mjs and wired it into .github/workflows/validate-scene-lab.yml.
+- Loaded the World Registry from index.html; corrected malformed external script tags around navigation and patinete travel so each script is independently loaded.
+- Added handoff and open-task records. No scene definitions, route connections, destination records or map coordinates were invented or changed.
+- CI: initial run #138 exposed a remaining cross-realm strict-array assertion; corrected it. Run #140 (50620476048) completed successfully with all steps passing.
+- GitHub Pages deploy run 50620476101 was cancelled during subsequent commits. No Cloudflare production deployment or browser QA is claimed.
+- Remaining: author explicit location/route data when approved, then implement the mounted navigation UI and Travel Manager runtime.
