@@ -219,12 +219,12 @@ Current canonical scene data contains two scenes:
 
 | Scene ID | Current display name | Environment classification | Scooter placement | Status |
 |---|---|---|---|---|
-| `bedroom` | Villena bedroom | Not yet confirmed by user | Not applicable unless reclassified as outdoor | Existing canonical scene; 13 hotspots |
+| `bedroom` | Villena bedroom | **Indoor** (user-confirmed) | **No scooter** | Existing canonical scene; 13 hotspots |
 | `el-pirata` | El Pirata bar | **Outdoor** (user-confirmed) | **At the terrace** | Existing canonical scene; 12 hotspots |
 
 El Pirata is treated as an outdoor location for the world/travel inventory. Its electric rental scooter (*patinete eléctrico*) must be authored at the terrace, not inside the bar. This is a scene-inventory decision; the scooter object/hotspot and navigation behavior have not yet been implemented in Scene Lab. Do not infer the final world-map coordinates, route connections, or other location names from this classification.
 
-The Bedroom environment classification remains open and must be confirmed separately. The current legacy Bedroom ↔ El Pirata transition is not thereby approved as world-travel connectivity.
+The Bedroom is classified as **indoor** by user confirmation on 2026-12-20. Its physical exit destination remains unassigned. The current legacy Bedroom ↔ El Pirata transition is not thereby approved as world-travel connectivity.
 
 
 ## 10. Clarification: walking exits and optional scooters — user confirmation, 2026-12-20
@@ -235,3 +235,10 @@ The Bedroom environment classification remains open and must be confirmed separa
 - Each exit is individually authored with its destination scene/location, target entry point, directionality, conditions and travel mode. Walking exits do not require a scooter. Scooter travel is available only where a scooter is explicitly present and connected.
 - Reverse exits are never inferred. A left-edge exit in one scene does not automatically create a right-edge exit in the destination.
 - This clarification supersedes any earlier blanket wording that every outdoor location must contain a scooter.
+
+
+## 11. Bedroom classification — user confirmation, 2026-12-20
+
+- Canonical scene `bedroom` (Villena bedroom) is an **indoor** location.
+- It does not receive a scooter. Its exit or exits must be authored as physical indoor exits leading to an explicitly selected indoor or outdoor destination, with a specific target entry point.
+- The Bedroom's actual destination is still unassigned. Do not treat the legacy Bedroom → El Pirata transition as approved world connectivity.
