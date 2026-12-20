@@ -209,4 +209,4 @@ Append-only chronology. New entries go at the top, below this instruction.
 
 - Post-run audit found that run #141 was triggered by the workflow change but its test command did not yet include tests/travel-manager.test.mjs, and the push path filters still omitted World Registry paths.
 - Corrected both push path filters and the node --test command in .github/workflows/validate-scene-lab.yml (commit 9f73653337aea84e7f151122e21e8a0739478811).
-- New full validation run #142 (50620812097) is queued/in progress. Do not mark the Travel Manager test suite verified until this run completes successfully.
+- Run #142 (50620812097) failed on two cross-realm array assertions in tests/travel-manager.test.mjs. Changed those comparisons to stable string comparisons (commit 49a0e3b1478a2eeec615299dbc8ce1ec5d9a8917). Full Scene Lab CI run #143 (50620895826), job 156198066146, then completed successfully.
