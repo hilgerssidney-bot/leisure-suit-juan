@@ -21,7 +21,7 @@ const status=document.querySelector('#status'),log=document.querySelector('#log'
 const step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
 const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v5-stop-walk-switch';
 const url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
-let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[];
+let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[],activeStage=null,backgroundIndex=0;
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(scene=>sceneRegistry.register(scene));
 const worldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
@@ -29,7 +29,8 @@ if(worldBuild.errors.length)throw new Error('Canonical world index: '+worldBuild
 const world=worldBuild.world,location=world.get('outside-juans-garden');
 const scenes=sceneRegistry,scene=scenes.get(location.sceneId);
 if(!location.connections.some(connection=>connection.to===location.id&&connection.entryPointId==='patinete-arrival'))throw new Error('Canonical same-location patinete return connection is missing');
-const bgPaths=['assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png',...LSJPatineteTravel.TRANSIT_STAGES.map(s=>s.background),'assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png'];
+const destinationBackground=scene.background.src;
+const bgPaths=[destinationBackground,...LSJPatineteTravel.TRANSIT_STAGES.map(s=>s.background),destinationBackground];
 const backgrounds=bgPaths.map(path=>{const img=new Image();img.src=url(path);img.onload=report;img.onerror=report;return img;});
 const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
 const parkedScooter=new Image();parkedScooter.src=url('assets/patinette/juan-patinette-parked.png');parkedScooter.onload=report;parkedScooter.onerror=report;
@@ -39,11 +40,11 @@ const sourceScene=LSJPatineteTravel.SCENE_CONFIG?.source||null;
 const scooterPosition={x:875,y:500},approachPosition={x:800,y:500},arrivalAnchor=scene.entryPoints.find(point=>point.id==='patinete-arrival');
 if(!arrivalAnchor)throw new Error('Canonical patinete-arrival entry point is missing');
 function add(s){events.push(s);log.textContent=events.slice(-9).join('\n');}
-function report(){status.textContent='Assets: '+backgrounds.filter(i=>i.complete&&i.naturalWidth).length+'/4 scenery · '+ride.getReadyFrameCount()+'/8 Juan frames · '+credits+' ride credits';}
+function report(){status.textContent='Assets: '+backgrounds.filter(i=>i.complete&&i.naturalWidth).length+'/'+backgrounds.length+' scenery · '+ride.getReadyFrameCount()+'/8 Juan frames · '+credits+' ride credits';}
 function fail(e){status.textContent='PREVIEW ERROR: '+(e&&e.message||String(e));add(status.textContent);console.error(e);}
 function prompt(title,copy,label,fn){playing=false;cancelAnimationFrame(raf);stepTitle.textContent=title;stepCopy.textContent=copy;stepAction.textContent=label;step.classList.add('visible');stepAction.onclick=()=>{step.classList.remove('visible');try{fn();}catch(e){fail(e);}};}
 function draw(){
- const index=phase==='street'?1:phase==='plaza'?2:phase==='arrival'?3:0,bg=backgrounds[index];
+ const bg=backgrounds[backgroundIndex];
  ctx.clearRect(0,0,W,H);
  if(bg&&bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);else{ctx.fillStyle='#252033';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3d48a';ctx.font='22px Georgia';ctx.fillText('LOADING VILLENA SCENERY…',300,270);}
  const scale=Number(document.querySelector('#scale').value)/100,walkHeight=460*.98*.81*scale,height=walkHeight*(724/596),footY=(phase==='street'||phase==='plaza'?510:500)+(724-596)*(height/724);
@@ -54,30 +55,44 @@ function draw(){
  }
  if(phase==='mounted'||['departure','street','plaza','arrival'].includes(phase)){
   const rideX=phase==='mounted'?scooterPosition.x:x;
-  if(phase==='departure'||phase==='street'){ctx.save();ctx.translate(rideX*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:rideX,footY,height});ctx.restore();}
+  const movingLeft=phase==='departure'||(phase==='transit'&&activeStage?.direction==='left');
+  if(movingLeft){ctx.save();ctx.translate(rideX*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:rideX,footY,height});ctx.restore();}
   else ride.draw(ctx,{centerX:rideX,footY,height});
  }
- ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({approach:'JUAN WALKS TO THE PARKED PATINETTE',mounted:'READY TO RIDE · MOUNTING SKIPPED',departure:'OUTSIDE JUAN’S GARDEN · DEPARTURE',street:'VILLENA OLD TOWN',plaza:'VILLENA PLAZA',arrival:'OUTSIDE JUAN’S GARDEN · ARRIVAL',dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'})[phase]||'PATINETTE FLOW TEST',20,28);
+ ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({approach:'JUAN WALKS TO THE PARKED PATINETTE',mounted:'READY TO RIDE · MOUNTING SKIPPED',departure:'OUTSIDE JUAN’S GARDEN · DEPARTURE',transit:activeStage?activeStage.id.toUpperCase().replaceAll('-',' '):'TRANSIT',arrival:'OUTSIDE JUAN’S GARDEN · ARRIVAL RIDE-IN',dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'})[phase]||'PATINETTE FLOW TEST',20,28);
 }
 function animate(next,start,direction,done,endX=null){phase=next;x=start;ride.reset();playing=true;last=0;const end=endX??(next==='approach'?approachPosition.x:direction<0?-180:direction>0?1140:505);function tick(now){if(!playing)return;const dt=last?Math.min(50,now-last):0;last=now;if(next!=='approach')ride.update(dt);x+=direction*.34*Number(document.querySelector('#speed').value)*dt;if((direction<0&&x<end)||(direction>0&&x>end)){playing=false;last=0;x=end;draw();done();return;}draw();raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);}
-function transit(p){const street=p.stage.id==='villena-street';add('Transit: '+p.stage.id);animate(street?'street':'plaza',street?1120:-160,street?-1:1,p.complete);}
-function arrival(p){add('Arrival ride-in: Juan stops at the authored scooter approach anchor.');animate('arrival',-160,1,p.complete,arrivalAnchor.x);}
-function dismount(p){phase='dismounted';x=arrivalAnchor.x-55;draw();add('Juan stapt direct over naar zijn wandelpose. De patinette blijft geparkeerd op de aankomstplek.');p.complete();}
+function transit(p){
+ activeStage=p.stage;
+ backgroundIndex=1+LSJPatineteTravel.TRANSIT_STAGES.findIndex(stage=>stage.id===p.stage.id);
+ if(backgroundIndex<1)throw new Error('Unknown transit scenery: '+p.stage.id);
+ const direction=p.stage.direction==='left'?-1:1;
+ const start=p.stage.entryEdge==='right'?1120:-160;
+ add('Transit '+(p.index+1)+'/'+p.total+': '+p.stage.id+' · '+p.stage.direction.toUpperCase());
+ animate('transit',start,direction,p.complete);
+}
+function arrival(p){
+ activeStage=null;
+ backgroundIndex=backgrounds.length-1;
+ add('Destination arrival: Juan rides in from LEFT and brakes at scooter approach anchor '+arrivalAnchor.x+'.');
+ animate('arrival',-160,1,p.complete,arrivalAnchor.x);
+}
+function dismount(p){backgroundIndex=0;phase='dismounted';x=arrivalAnchor.x-55;draw();add('Juan stapt direct over naar zijn wandelpose. De patinette blijft geparkeerd op de aankomstplek.');p.complete();}
 try{
  nav=new LSJPatineteNavigation.MountedNavigation({document,onConfirm:id=>bridge.confirm(id),onCancel:()=>bridge.cancel()});
  bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({
   travelManager:new LSJTravelManager.TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation:nav,
-  onApproach:complete=>{add('Juan walks from the garden gate to the parked patinette.');animate('approach',505,1,complete);},
+  onApproach:complete=>{backgroundIndex=0;add('Juan walks from the garden gate to the parked patinette.');animate('approach',505,1,complete);},
   onMountAnimation:({complete})=>{phase='mounted';x=scooterPosition.x;ride.reset();draw();add('Juan zit op de patinette. Navigatiesysteem opent over 2 seconden.');mountTimer=window.setTimeout(()=>{mountTimer=0;add('2 seconden voorbij. Navigatiesysteem opent.');complete();},2000);},
   onMount:()=>{phase='mounted';x=scooterPosition.x;draw();add('CITY RIDES geopend.');},
-  onDeparture:p=>{add('Departure from the parked position.');animate('departure',scooterPosition.x,-1,p.complete);},
+  onDeparture:p=>{backgroundIndex=0;activeStage=null;add('Departure from the parked position.');animate('departure',scooterPosition.x,-1,p.complete);},
   onTransitScene:transit,onArrival:arrival,onDismount:dismount,
   
   onComplete:r=>{credits=r.ridesRemaining;draw();status.textContent='COMPLETE · ride credit committed · '+credits+' rides remaining.';add('Journey complete.');},
   onError:fail
  });
  document.querySelector('#start').addEventListener('click',()=>{try{if(bridge.busy)return;credits=3;events=[];bridge.start({sourceLocationId:location.id,rideCard:{valid:true,credits},discoveredLocationIds:[location.id],returnLocationId:location.id});}catch(e){fail(e);}});
- document.querySelector('#reset').addEventListener('click',()=>{playing=false;cancelAnimationFrame(raf);window.clearTimeout(mountTimer);mountTimer=0;nav.close();step.classList.remove('visible');if(bridge.busy&&bridge.travel.snapshot().phase==='selecting-destination')bridge.cancel();phase='idle';x=505;draw();add('Reset.');});
+ document.querySelector('#reset').addEventListener('click',()=>{playing=false;cancelAnimationFrame(raf);window.clearTimeout(mountTimer);mountTimer=0;nav.close();step.classList.remove('visible');if(bridge.busy&&bridge.travel.snapshot().phase==='selecting-destination')bridge.cancel();phase='idle';backgroundIndex=0;activeStage=null;x=505;draw();add('Reset.');});
  document.querySelector('#scale').addEventListener('input',e=>{document.querySelector('#scale-value').value=e.target.value+'%';draw();});
  document.querySelector('#speed').addEventListener('change',draw);
  ride.images.forEach(i=>{i.addEventListener('load',report);i.addEventListener('error',report);});
