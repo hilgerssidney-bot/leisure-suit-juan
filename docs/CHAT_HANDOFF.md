@@ -1110,7 +1110,7 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 ## Outside Juan's Garden — scene scaffold — 20 Dec 2026
 
 - User confirmed SC04 background package imported through Production Upload Manager: `SC04_Outside_Juans_Garden_assets_v03.zip`.
-- Canonical scene ID: `outside-juans-garden`; status `draft`.
+- Canonical scene ID: `outside-juans-garden`; user-approved for production on 2026-12-20 and included in the approved outdoor destination pool. Scene-level approval does not yet author its gate route, patinete route edge or travel anchors.
 - Scene Lab scene definition added with 960×540 background, street walk plane, gate/Sergio/patinete interaction targets and an arrival anchor from the garden.
 - Sergio and Juan character sprite paths are not wired yet. Sergio's approved Library stylesheet remains the visual source; Juan remains the player character.
 - Patinete is a separate future sprite/animation, not part of the background.
@@ -1149,3 +1149,10 @@ Implementation note: the current production `index.html` runtime is still a lega
 ## Sergio scene scale — 20 Dec 2026
 - Set the Outside Juan's Garden scene NPC scale multiplier to `1.8` (180%). Sergio is currently the only NPC in this scene, so this sets his Scene Lab scale to 180% while preserving his authored base height of 190.
 - Applied directly to canonical `data/scenes/scenes.js`; no manual scale patch is needed.
+
+
+## Outside Juan's Garden production approval — 20 Dec 2026
+
+- User explicitly confirmed the scene is fully acceptable and may go into production.
+- Treat `outside-juans-garden` as production-approved and include it in the approved outdoor destination pool for world-map planning.
+- Do not treat this as route implementation: garden-gate connection, explicit route edges, scooter departure/arrival trajectories and target entry anchors remain to be authored. Preserve the existing scene and do not rebuild it unnecessarily.
