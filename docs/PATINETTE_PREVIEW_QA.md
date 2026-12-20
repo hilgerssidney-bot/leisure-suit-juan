@@ -28,3 +28,12 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Preview renderer now crops each current frame to its measured visible alpha bounds and aligns the cropped visible bottom to the scooter deck. This removes variable transparent padding from the anchor calculation.
 - Preview cache version: `20261220-patinette-preview-v3`.
 - Automated source test added. Browser visual QA remains required; no claim of visual pass until the user confirms.
+
+## Follow-up correction — fixed shared wheel baseline
+
+- User observed vertical bouncing during playback after the per-frame alpha-bound crop.
+- Inspection of the actual eight PNGs showed the real scooter wheel/deck baseline remains around source row 599–600. Several frames also contain isolated stray alpha pixels far below that baseline (up to row 707), which distorted the per-frame alpha bounding box.
+- Replaced per-frame crop bounds with one identical source rectangle for all frames: x=0, y=19, width=272, height=581. Every frame is now rendered with the same scale and the same source baseline at the same canvas y-coordinate.
+- Cache version bumped to `20261220-patinette-preview-v4`.
+- Regression test asserts the fixed crop and absence of per-frame alpha-bound logic.
+- This is a source-level correction based on inspection of all eight supplied PNGs. Browser playback QA remains pending.
