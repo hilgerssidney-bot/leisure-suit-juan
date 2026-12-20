@@ -7,6 +7,7 @@ on:
       - "worker.js"
       - "scene-lab.html"
       - "data/scenes/scenes.js"
+      - "index.html"
       - "js/scene/scene-registry.js"
       - "js/scene/exit-editor.js"
       - "js/scene/patinete-travel.js"
