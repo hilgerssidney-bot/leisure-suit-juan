@@ -462,3 +462,11 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Tightened the one-credit guard in `TravelManager.start()`: the designated Sergio return location must be connected by an explicit scooter edge, not merely by any connection with the same destination ID.
 - Added regression tests for mixed walk/scooter connections and a walking-only final-return connection.
 - This is a correctness fix to the shared travel infrastructure. It does not create destinations, route edges, scooter placements, player card state or playable travel. Automated CI is pending for commit `63779ac`.
+
+
+## Sergio ride-card return point — user-confirmed 20 Dec 2026
+
+- Canonical return world location ID: `outside-juans-garden` (Outside Juan's Garden, street side of the garden gate).
+- Exact arrival entry-point ID: `from-juans-garden`.
+- This is the existing authored Outside Juan's Garden entry point at `(505, 500)`, facing `down`. Reuse it unchanged for Sergio's final return ride; do not create a second anchor or adjust its coordinates/facing.
+- `TravelManager.start()` receives `returnLocationId: "outside-juans-garden"` for the card's final credit. The World Registry must expose an explicitly authored scooter connection to that location from any selectable source before the final ride can be offered. This decision does not invent or add route edges.
