@@ -75,7 +75,11 @@ async function authorized(request, env) {
 const SCENE_LAB_ORIGINS = new Set(["https://hilgerssidney-bot.github.io"]);
 function sameOriginWrite(request, url) {
   const origin = request.headers.get("origin");
-  return !origin || origin === url.origin || SCENE_LAB_ORIGINS.has(origin);
+  return !origin || origin === url.origin;
+}
+function sceneLabWrite(request) {
+  const origin=request.headers.get("origin");
+  return Boolean(origin&&SCENE_LAB_ORIGINS.has(origin));
 }
 function sceneCors(request) {
   const origin=request.headers.get("origin")||"";
@@ -103,7 +107,7 @@ async function sceneDraft(request,env,url,sceneId){
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
   if(!["GET","PUT"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
   if(request.method==="PUT"){
-    if(!sameOriginWrite(request,url))return sceneResponse({error:"Cross-origin request blocked."},403,request);
+    if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
     let body;try{body=await request.json()}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
     const problem=validSceneDraft(sceneId,body);if(problem)return sceneResponse({error:problem},400,request);
