@@ -91,6 +91,19 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 #exit-editor .exit-cloud label,#exit-editor #exit-cloud-status{grid-column:1/-1;color:#e8c879;font:10px Georgia;letter-spacing:.6px}
 #exit-editor .exit-cloud input{min-width:0}
 @media(max-width:520px){#exit-editor .exit-cloud{grid-template-columns:1fr}#exit-editor .exit-cloud button{width:100%}}
+#scene-travel-editor{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;color:#f3e4c4;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008}
+#scene-travel-editor .travel-head{display:flex;justify-content:space-between;gap:8px;color:#e8c879;font:bold 12px Georgia;letter-spacing:1.5px}
+#scene-travel-editor .travel-note{margin:8px 0;color:#cbb6d3;font:10px/1.45 Georgia}
+#scene-travel-editor .travel-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#scene-travel-editor label{display:flex;flex-direction:column;gap:4px;color:#e8c879;font:10px Georgia;letter-spacing:.7px}
+#scene-travel-editor input,#scene-travel-editor select{width:100%;min-width:0;background:#160f20;color:#f3e4c4;border:1px solid #80613d;padding:7px;font:12px Georgia}
+#scene-travel-editor .travel-check{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1}
+#scene-travel-editor .travel-check input{width:auto;accent-color:#d8b46b}
+#scene-travel-editor .travel-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#scene-travel-editor #travel-validation{margin-top:9px;padding:8px;background:#120d1b;border:1px solid #735438;color:#f1d58e;font:11px/1.4 Georgia}
+#scene-travel-editor #travel-validation.ready{border-color:#438f70;color:#8ce0b9}
+#scene-travel-editor #travel-validation.incomplete{border-color:#a17b48}
+@media(max-width:520px){#scene-travel-editor .travel-fields{grid-template-columns:1fr}}
 </style></head><body><main id="game">
 <div id="lab-tools"><label for="lab-scene">SCENE</label><select id="lab-scene" aria-label="Select scene"></select><button id="lab-reset" type="button">RESET SCENE</button><button id="maricarmen-walk-test" type="button" disabled>TEST BIKINI WALK</button><span id="lab-status">SCENE LAB · TEST BUILD</span></div><p class="lab-note">Development test mode. Jump directly between available locations, inspect interactions, and reset the current scene. Story progress and normal save slots are kept separate.</p>
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">SCENE LAB&nbsp; · &nbsp;DEVELOPMENT TEST BUILD</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
@@ -100,6 +113,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/exit-editor.js"></script>
+<script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
@@ -151,13 +165,14 @@ const SERGIO_FRAME_MS=170,SERGIO_IDLE_MIN=900,SERGIO_IDLE_MAX=2600;
 const labSceneSelect=document.querySelector('#lab-scene');
 const maricarmenWalkTest=document.querySelector('#maricarmen-walk-test');
 maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
-function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.glamour=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,bar:false,keyTaken:false};bookcaseCabinetAlpha=0;lastCabinetFrame=0;path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;sergio.x=675;sergio.y=470;sergio.facing='left';sergio.mode='idle';sergio.frame=0;sergio.lastFrameAt=performance.now();sergio.idleUntil=performance.now()+1200;sergio.visible=true;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
+function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.glamour=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,bar:false,keyTaken:false};bookcaseCabinetAlpha=0;lastCabinetFrame=0;path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;sergio.x=675;sergio.y=470;sergio.facing='left';sergio.mode='idle';sergio.frame=0;sergio.lastFrameAt=performance.now();sergio.idleUntil=performance.now()+1200;sergio.visible=true;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
+const travelEditor=new LSJSceneTravelEditor.SceneTravelEditor({scenes:LSJSceneData,onStatus:message=>say(message)});
  const scaleEditor=document.createElement('section');scaleEditor.id='character-scale-editor';scaleEditor.innerHTML=
   '<div class="scale-head"><strong>CHARACTER SCALE</strong><span id="scale-scene-name"></span></div>'+
   '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="180" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
