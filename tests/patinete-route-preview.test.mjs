@@ -54,7 +54,7 @@ test('complete flow preview walks Juan to the parked scooter and skips mounting 
  assert.match(html,/assets\/patinette\/juan-patinette-parked\.png/);
  assert.match(html,/assets\/characters\/juan-v2\/juan-walk-0/);
  assert.match(html,/scooterPosition=\{x:875,y:500\},approachPosition=\{x:800,y:500\}/);
- assert.match(html,/onApproach:complete=>\{add\('Juan walks from the garden gate to the parked patinette\.'\);animate\('approach',505,1,complete\);\}/);
+ assert.match(html,/onApproach:complete=>\{backgroundIndex=0;add\('Juan walks from the garden gate to the parked patinette\.'\);animate\('approach',505,1,complete\);\}/);
  assert.match(html,/onMountAnimation:\(\{complete\}\)=>\{phase='mounted';x=scooterPosition\.x;ride\.reset\(\);draw\(\);/);
  assert.doesNotMatch(html,/boarding|dismount animation/i);
  assert.match(html,/animate\('departure',scooterPosition\.x,-1,p\.complete\)/);
@@ -66,7 +66,7 @@ test('flow preview holds the mounted pose for two seconds before opening navigat
  const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
  assert.match(html,/setTimeout\(\(\)=>\{mountTimer=0;add\('2 seconden voorbij\. Navigatiesysteem opent\.'\);complete\(\);\},2000\)/);
  assert.match(html,/phase='mounted';x=scooterPosition\.x;ride\.reset\(\);draw\(\)/);
- assert.match(html,/height=walkHeight\*\(724\/596\)/);
+ assert.match(html,/height=walkHeight\*rideScale\*\(724\/596\)/);
  assert.match(html,/const dh=walkHeight/);
  assert.match(html,/clearTimeout\(mountTimer\)/);
 });
@@ -75,7 +75,7 @@ test('flow preview holds the mounted pose for two seconds before opening navigat
 test('complete flow arrival stops at the scooter anchor and switches directly to walking Juan',async()=>{
  const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
  assert.match(html,/function animate\(next,start,direction,done,endX=null\)/);
- assert.match(html,/function arrival\(p\)\{add\('Arrival ride-in: Juan stops at the authored scooter approach anchor\.'\);animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\);\}/);
+ assert.match(html,/function arrival\(p\)\{[\s\S]*?Destination arrival: Juan rides in from LEFT[\s\S]*?animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\);\}/);
  assert.match(html,/function dismount\(p\)\{phase='dismounted';x=arrivalAnchor\.x-55;draw\(\);add\('Juan stapt direct over naar zijn wandelpose\. De patinette blijft geparkeerd op de aankomstplek\.'\);p\.complete\(\);\}/);
  assert.match(html,/phase==='idle'\|\|phase==='approach'\|\|phase==='dismounted'/);
  assert.match(html,/dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'/);
@@ -95,7 +95,7 @@ test('destination arrival always enters from left and clamps at scooter parking 
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
  assert.match(html,/function startArrivalFromLeft\(\)\{startPhase\(stages\.length\+1,-180\)/);
  assert.match(html,/Destination approach: entering from LEFT/);
- assert.match(html,/x=Math\.min\(target,x\+step\)/);
+ assert.match(html,/x\+=Math\.sign\(delta\)\*Math\.min\(Math\.abs\(delta\),step\)/);
  assert.match(html,/Arrival: Juan has reached the temporary Outside Juan’s Garden scooter approach anchor/);
  assert.match(html,/const backgrounds=Array\.from\(\{length:stages\.length\+2\}/);
 });
