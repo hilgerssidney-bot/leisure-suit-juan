@@ -1,5 +1,15 @@
 
 
+## Stable runtime scene identity — 20 Dec 2026
+
+- Added `js/scene/runtime-scene-state.js` to give the legacy canvas runtime stable canonical scene IDs while retaining its current two-scene scope (`bedroom`, `el-pirata`). The adapter validates that IDs exist in Scene Registry and rejects unsupported scene IDs rather than silently loading the wrong scene.
+- New saves now include both the existing numeric `scene` field and canonical `sceneId`. Loading prefers the stable ID and falls back to the numeric index for existing saves. The current playable scene list remains only Bedroom and El Pirata; this does not promote or activate Living Room, Garden or Outside Juan's Garden.
+- Added unit tests for stable IDs, legacy-save compatibility and invalid scene rejection. The runtime still uses legacy canvas artwork/hotspot adapters; full canonical hotspot/actor rendering migration remains outstanding.
+- CI follow-up: the prior runtime-bridge workflow run exposed a stale Living Room cupboard assertion expecting `open`, conflicting with the approved closed default in current scene data. Updated that regression expectation to `closed` and included both new runtime scene-state source/tests in push and pull-request validation.
+- Next: migrate legacy runtime hotspot/action consumers to canonical scene data in small tested slices, without changing current Bedroom/El Pirata interactions or activating unapproved scenes.
+
+
+
 ## Runtime orchestration bridge foundation — 20 Dec 2026
 
 - Added `js/scene/patinete-runtime-bridge.js`, a host-injected coordinator around the existing World Registry, Travel Manager and Mounted Navigation UI.
