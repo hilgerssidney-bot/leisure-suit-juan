@@ -33,7 +33,7 @@ test('talking actors use the talk frames declared by the scene',()=>{
 });
 
 test('runtime actor idle and talk animation timing comes from canonical sprite definitions',()=>{
- scene.characters[0].roaming.enabled=true;
+ scene.characters[0].roaming.enabled=false;
  scene.characters[0].sprite.idleFrames=['idle-1.png','idle-2.png'];
  scene.characters[0].sprite.idleFrameMinMs=900;scene.characters[0].sprite.idleFrameMaxMs=900;
  scene.characters[0].sprite.talkFrames=['talk-1.png','talk-2.png'];scene.characters[0].sprite.frameMs=170;
@@ -45,7 +45,7 @@ test('runtime actor idle and talk animation timing comes from canonical sprite d
  actors.draw(ctx,'room',()=>1,1900);assert.equal(calls[0][0].src,'/idle-2.png');
  actors.talk('room','dog',2000);actors.update('room',2170,navigator);calls.length=0;actors.draw(ctx,'room',()=>1,2170);
  assert.equal(calls[0][0].src,'/talk-2.png');
- actors.update('room',4000,navigator);assert.equal(actors.load('room')[0].walking,true);
+ scene.characters[0].roaming.enabled=true;actors.update('room',4000,navigator);assert.equal(actors.load('room')[0].walking,true);
 });
 test('runtime actor scale multiplier is read from canonical character scale',()=>{
  scene.characters[0].roaming.enabled=false;scene.characters[0].scale.multiplier=1.5;
