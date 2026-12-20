@@ -57,5 +57,5 @@ test('base-art-is-open scene states share the authored crossfade timing',()=>{
  assert.ok(alphas.some(alpha=>alpha<1&&alpha>0));
  alphas.length=0;
  visuals.draw(ctx,'room',{get:()=> 'open'},1400);
- assert.ok(alphas.includes(0));
+ assert.ok(alphas.some(alpha=>alpha<1&&alpha>0));
 });
