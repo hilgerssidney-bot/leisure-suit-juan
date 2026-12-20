@@ -171,11 +171,11 @@ User decision: **Scene Lab is leidend.** Scene Lab is the primary scene editor a
 User-approved design:
 - Game world scope: Villena and El Morrón.
 - Every outdoor location has an electric rental kick scooter (*patinete eléctrico*).
-- Juan walks to the scooter, opens its navigation interface, chooses an available destination, and travels through a visible scene roll-out / destination roll-in transition.
+- Juan walks to the scooter, opens its navigation interface, chooses an available destination, and rides out of the current scene on the scooter, then rides into the destination scene, brakes and dismounts. The scene itself does not independently slide as the travel effect.
 - This is a connected point-and-click world graph, not continuous open-world driving or teleportation.
 - Destination visibility/availability is driven by discovery and story unlock state.
 - Scene Lab remains authoritative for scene-local scooter placement, hotspot, approach point, exits and arrival anchors. A separate World Registry owns only cross-scene locations, map placement, connections and travel metadata. Runtime executes travel; persistent progress belongs in player Game State; Scene Lab test state remains isolated.
 - Specific locations, roads, route topology, distances and travel times are not yet approved and must not be invented.
 - Detailed design: `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
-- Design only: no code, world registry, UI, assets, tests, browser QA or deployment implemented.
+- Design only: no code, world registry, UI, scooter/travel animation assets, tests, browser QA or deployment implemented.
 - Next dependency: establish the actual location inventory and indoor/outdoor classification, then agree the first route graph.
