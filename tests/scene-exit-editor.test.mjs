@@ -88,8 +88,11 @@ test('Worker provides authenticated per-scene draft GET and PUT with strict scen
   assert.match(worker,/validSceneDraft/);
   assert.match(worker,/x-asset-admin-password/);
   assert.match(worker,/Unknown scene/);
-  assert.match(worker,/\[\"bedroom\",\"el-pirata\",\"living-room\"\]/);
-  assert.match(worker,/destinationSceneId&&!\['bedroom','el-pirata','living-room'\]\.includes/);
+  assert.match(worker,/getSceneBible/);
+  assert.match(worker,/sceneIds\.has\(sceneId\)/);
+  assert.match(worker,/sceneIds\.has\(exit\.destinationSceneId\)/);
+  assert.doesNotMatch(worker,/\['bedroom','el-pirata','living-room'\]/);
+  assert.doesNotMatch(worker,/\[\"bedroom\",\"el-pirata\",\"living-room\"\]/);
 });
 
 test('Exit Editor treats successful cloud GET responses as connected',()=>{
