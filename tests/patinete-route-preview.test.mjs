@@ -47,3 +47,15 @@ test('route preview anchors visible scooter wheels to the per-phase road baselin
  assert.match(html,/footY=TARGET_WHEEL_Y\[phase\]\+\(724-596\)\*\(height\/724\)/);
  assert.match(html,/visible wheel baseline/);
 });
+
+
+test('complete flow preview walks Juan to the parked scooter and skips mounting into the first ride frame',async()=>{
+ const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
+ assert.match(html,/assets\/patinette\/juan-patinette-parked\.png/);
+ assert.match(html,/assets\/characters\/juan-v2\/juan-walk-0/);
+ assert.match(html,/scooterPosition=\{x:875,y:500\},approachPosition=\{x:800,y:500\}/);
+ assert.match(html,/onApproach:complete=>\{add\('Juan walks from the garden gate to the parked patinette\.'\);animate\('approach',505,1,complete\);\}/);
+ assert.match(html,/Mount animation skipped: cut directly to the first canonical ride frame/);
+ assert.match(html,/animate\('departure',scooterPosition\.x,-1,p\.complete\)/);
+ assert.doesNotMatch(html,/APPROACH THE SCOOTER.*CONTINUE/s);
+});
