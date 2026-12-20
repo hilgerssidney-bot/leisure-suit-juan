@@ -172,19 +172,18 @@ if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.com
 /* Actor rendering is opt-in: walking retains the exact legacy draw path. */
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
-if(sprite.complete){
- const fw=sprite.width/8,fh=sprite.height,scale=characterScale(y)*0.42;
- patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
-  ride:{centerX:x,footY:y,height:fh*scale},
-  walk:()=>{
-   const dh=fh*scale,dw=fw*scale,dx=x-dw/2,dy=y-((spriteFootBottoms[Math.floor(frame)%8]??fh-1)+1)*scale;
-   ctx.save();
-   if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
-   else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
-   ctx.restore();
-  }
- });
-}
+const fw=sprite.complete?sprite.width/8:0,fh=sprite.complete?sprite.height:0,scale=characterScale(y)*0.42;
+patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
+ ride:{centerX:x,footY:y,height:fh*scale},
+ walk:()=>{
+  if(!sprite.complete)return;
+  const dh=fh*scale,dw=fw*scale,dx=x-dw/2,dy=y-((spriteFootBottoms[Math.floor(frame)%8]??fh-1)+1)*scale;
+  ctx.save();
+  if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
+  else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
+  ctx.restore();
+ }
+});
 /* Temporary, tightly bounded counter-fascia occlusion.
    Do not repaint the whole bar: that hid Juan behind posts and unrelated props.
    This polygon follows only the solid front panel below the counter lip. */
