@@ -505,3 +505,11 @@ Last reconciled: 2026-12-19
 - [x] Verify GitHub Actions Scene Lab CI run #190 (`50630384159`): 76 tests passed, 0 failed.
 - [ ] Deploy the updated Worker to Cloudflare only through the authorized production workflow, then browser-test combined exit + travel draft round trips.
 - [ ] Build the review/import workflow into canonical scene data; do not auto-publish drafts.
+
+
+## Cloudflare Worker production deployment approval — 20 Dec 2026
+
+- User explicitly approved deploying the updated Worker to Cloudflare Production after the successful Scene Lab CI validation (76 tests passed, 0 failed).
+- Re-checked `.github/workflows/deploy-worker.yml`: manual `workflow_dispatch`; Wrangler dry-run always runs first; Production deploy runs only when `deploy_production == true`; uses Cloudflare GitHub secrets and Wrangler 4.135.0.
+- The current GitHub connector exposes read operations and repository edits but no workflow-dispatch action. Therefore the production workflow has NOT been triggered and no live deployment is claimed.
+- Manual trigger: GitHub Actions → “Deploy Leisure Suit Juan Worker” → Run workflow → select `main` → check “Deploy to Cloudflare Production after the dry-run succeeds” → Run workflow. Then verify the run's dry-run and deploy steps both succeed before browser-testing the combined scene draft API.
