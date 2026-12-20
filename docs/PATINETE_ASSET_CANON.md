@@ -42,3 +42,8 @@ Scooter asset delivery ZIPs may contain PNG and GIF files only. Do not include J
 ## Single-scooter world-state rule
 
 There is exactly one patinette in the game world. It is parked at the current location only when Juan is not riding it. While travelling, it is not simultaneously present at the departure or destination. On arrival at a scooter-enabled destination, it is parked there at that location's authored parking anchor. A destination must never show a duplicate pre-placed scooter while Juan is arriving. The current temporary Outside Juan's Garden test placement is `(755,465)` with approach point `(700,500)`; these coordinates are scene-specific, not global defaults.
+
+
+## Scooter parking space in scene artwork
+
+Every scooter-enabled scene must reserve and visibly compose a clear parking area in its background artwork. The parking area must fit the full scooter silhouette at its authored scene scale, sit on a convincing ground plane with both wheels contacting the ground, avoid character/NPC blocking, and leave a clear approach and departure lane. Scene backgrounds and object placements must be planned together; do not add a scooter to an already crowded scene as an afterthought. There is only one world scooter, so the reserved parking spot is used only when the scooter is parked at that current location.
