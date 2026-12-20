@@ -26,6 +26,12 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('bookcaseCabinetAlpha+=(targetAlpha-bookcaseCabinetAlpha)'));
   assert.ok(html.includes('const startPoint=currentSceneDefinition()?.entryPoints?.[0]'));
   assert.ok(html.includes('x=startPoint.x;y=startPoint.y;'));
+  assert.ok(html.includes('CHARACTER SCALE'));
+  assert.ok(html.includes("id='juan-scale' type='range'"));
+  assert.ok(html.includes("id='npc-scale' type='range'"));
+  assert.ok(html.includes('function sceneScale(kind)'));
+  assert.ok(html.includes("sceneScale('npc')"));
+  assert.ok(html.includes('COPY SCALE PATCH'));
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
