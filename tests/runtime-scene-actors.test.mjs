@@ -33,6 +33,7 @@ test('talking actors use the talk frames declared by the scene',()=>{
 });
 
 test('runtime actor idle and talk animation timing comes from canonical sprite definitions',()=>{
+ scene.characters[0].roaming.enabled=true;
  scene.characters[0].sprite.idleFrames=['idle-1.png','idle-2.png'];
  scene.characters[0].sprite.idleFrameMinMs=900;scene.characters[0].sprite.idleFrameMaxMs=900;
  scene.characters[0].sprite.talkFrames=['talk-1.png','talk-2.png'];scene.characters[0].sprite.frameMs=170;
