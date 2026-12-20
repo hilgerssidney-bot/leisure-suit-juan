@@ -11,20 +11,42 @@ const {SceneRegistry}=context.window.LSJSceneRegistry;
 const {validExit,rectFromPoints}=context.window.LSJExitEditor;
 const scenes=context.window.LSJSceneData;
 
-test('canonical scenes register and preserve the authored Bedroom-to-Living-Room exit',()=>{
+test('canonical scenes register and preserve reviewed Cloudflare exits and scale drafts',()=>{
   const registry=new SceneRegistry();
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
-  const bedroom=registry.get('bedroom');
-  assert.equal(bedroom.exits.length,1);
-  assert.deepEqual(JSON.parse(JSON.stringify(bedroom.exits[0])),{
-    id:'exit-01',name:'New exit',bounds:{x:842,y:108,width:103,height:251},
+  assert.deepEqual(registry.validateConnections(),[]);
+  const byId=id=>registry.get(id);
+  const exits=scene=>JSON.parse(JSON.stringify(byId(scene).exits));
+  assert.deepEqual(exits('bedroom'),[{
+    id:'exit-01',name:'New exit',bounds:{x:842,y:111,width:103,height:251},
     destinationSceneId:'living-room',targetEntryPointId:'start',exitType:'door',
-    travelMode:'walk',directionality:'two-way-explicit',availability:'Always',
+    travelMode:'walk',directionality:'one-way',availability:'Always',
     unavailableFeedback:'No go amigo'
-  });
-  for(const scene of scenes.filter(item=>item.id!=='bedroom'))assert.deepEqual(Array.from(scene.exits),[]);
+  }]);
+  assert.deepEqual(exits('living-room'),[
+    {id:'exit-01',name:'Tuin',bounds:{x:682,y:110,width:130,height:207},destinationSceneId:'juans-garden',targetEntryPointId:'start',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'',unavailableFeedback:'No go amigo'},
+    {id:'exit-02',name:'Bedroom',bounds:{x:200,y:97,width:75,height:237},destinationSceneId:'bedroom',targetEntryPointId:'start',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'',unavailableFeedback:'No go amigo'}
+  ]);
+  assert.deepEqual(exits('juans-garden'),[
+    {id:'exit-01',name:'Huiskamer',bounds:{x:99,y:115,width:95,height:211},destinationSceneId:'living-room',targetEntryPointId:'start',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'',unavailableFeedback:'No go amigo'},
+    {id:'exit-02',name:'Oprit',bounds:{x:802,y:141,width:110,height:185},destinationSceneId:'outside-juans-garden',targetEntryPointId:'from-juans-garden',exitType:'gate',travelMode:'walk',directionality:'one-way',availability:'',unavailableFeedback:'No go amigo'}
+  ]);
+  assert.deepEqual(exits('outside-juans-garden'),[{
+    id:'exit-01',name:'Poort',bounds:{x:339,y:185,width:130,height:181},
+    destinationSceneId:'juans-garden',targetEntryPointId:'start',exitType:'gate',
+    travelMode:'walk',directionality:'one-way',availability:'',
+    unavailableFeedback:'No go amigo'
+  }]);
+  assert.deepEqual(exits('el-pirata'),[]);
+  assert.deepEqual(
+    ['bedroom','juans-garden','outside-juans-garden'].map(id=>({
+      id,actor:byId(id).depth.actorScaleMultiplier,npc:byId(id).depth.npcScaleMultiplier
+    })),
+    [{id:'bedroom',actor:1,npc:1},{id:'juans-garden',actor:1,npc:1.1},{id:'outside-juans-garden',actor:.95,npc:1.8}]
+  );
+  assert.equal(byId('living-room').depth.actorScaleMultiplier,.90);
+  assert.equal(byId('living-room').depth.npcScaleMultiplier,undefined);
 });
-
 test('drag rectangle normalizes reverse-direction pointer movement',()=>{
   assert.deepEqual(JSON.parse(JSON.stringify(rectFromPoints({x:90,y:80},{x:20,y:10}))),{x:20,y:10,width:70,height:70});
 });
