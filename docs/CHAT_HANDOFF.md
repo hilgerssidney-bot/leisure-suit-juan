@@ -1,5 +1,14 @@
 
 
+## Patinette flow preview correction — 20 Dec 2026
+
+- Fixed `patinete-flow-preview.html` so the two selected transit stages render their actual catalog backgrounds and follow each stage's authored direction, instead of mapping every selection onto the old fixed street/plaza pair.
+- Fixed destination arrival rendering to use the canonical Outside Juan's Garden background. Juan now remains in the riding state and is animated from the left edge to the canonical `patinete-arrival` anchor; only after that callback completes does the preview switch to the walking pose.
+- This is a source-level correction to the isolated preview. GitHub Pages deployment and visual browser verification remain pending; do not describe the playable runtime as fixed or activated.
+- Commits: `68fdc64d` and cache-version follow-up `c7788309`.
+
+---
+
 ## Temporary canonical patinete loop — 20 Dec 2026
 
 - Outside Juan's Garden is the sole temporary source and destination until additional scooter locations are authored.
