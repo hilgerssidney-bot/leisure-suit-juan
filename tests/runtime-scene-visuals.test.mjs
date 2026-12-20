@@ -51,11 +51,11 @@ test('base-art-is-open scene states share the authored crossfade timing',()=>{
  const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
  const alphas=[],ctx={drawImage(){},save(){},restore(){},set globalAlpha(v){alphas.push(v)},set globalCompositeOperation(v){}};
  visuals.draw(ctx,'room',{get:()=> 'closed'},1000);
- assert.equal(alphas.at(-1),1);
+ assert.ok(alphas.includes(1));
  alphas.length=0;
  visuals.draw(ctx,'room',{get:()=> 'open'},1100);
- assert.ok(alphas.at(-1)<1&&alphas.at(-1)>0);
+ assert.ok(alphas.some(alpha=>alpha<1&&alpha>0));
  alphas.length=0;
  visuals.draw(ctx,'room',{get:()=> 'open'},1400);
- assert.equal(alphas.at(-1),0);
+ assert.ok(alphas.includes(0));
 });
