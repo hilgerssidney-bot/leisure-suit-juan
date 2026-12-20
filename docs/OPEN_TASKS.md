@@ -528,3 +528,12 @@ Last reconciled: 2026-12-19
 - [x] Keep unknown map coordinates and unapproved route edges empty; do not infer Sergio's return location.
 - [ ] Add El Pirata's approved terrace scooter as an explicit physical scene object with reviewed position/approach before enabling scooter departure there.
 - [ ] Build and browser-test the Scene Lab draft-to-canonical review/import workflow; Cloud Save browser round-trip remains unverified.
+
+
+## Scene Lab transition testing — 20 Dec 2026
+
+- [x] Extend Connection Tester to load a source scene and perform a Scene Lab-only transition through its selected authored exit.
+- [x] Use the exit's exact destination entry-point ID and authored x/y/facing for arrival.
+- [ ] Run CI and deploy current Scene Lab build.
+- [ ] Browser-test every authored transition, including visual arrival placement.
+- Scope boundary: no changes to the existing playable game runtime or player saves.
