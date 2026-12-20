@@ -320,3 +320,13 @@ Last reconciled: 2026-12-19
 - [ ] User imports `Sergio_NPC_Assets_v01.zip` via Production Upload Manager.
 - [ ] Verify alpha edges, scale, baseline, idle/talk/walk playback in production Scene Lab.
 - [ ] Implement dialogue tree and orange-for-25-rides trade separately from sprite wiring.
+
+
+## Sergio interaction events — 20 Dec 2026
+
+- Sergio's idle behavior: cycle through the three authored idle poses with varied, non-synchronous pauses while he is present and not interacting.
+- While a conversation is active, use the four-frame talk sequence; return to idle cycling when the conversation closes.
+- The first departure is triggered immediately after the access card has been successfully handed to Juan, not when the conversation merely starts or when the offer is made.
+- Departure must be an explicit Interaction Manager event named `SERGIO_WALKOFF`. It plays the six walk frames, moves Sergio to the right until fully off-screen, then marks him absent.
+- Sergio remains absent while Juan has rides/credits remaining. Reappearance is triggered only when the final ride/credit has been consumed and Juan returns to the designated card-issuing location.
+- This is approved behavior/design. Runtime Interaction Manager, ride-credit state, and event execution are not yet implemented. Do not fake this with a dialogue timeout or scene-local visual toggle.
