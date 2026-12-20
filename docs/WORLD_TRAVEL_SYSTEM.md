@@ -333,3 +333,13 @@ Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47af
 - Include Outside Juan's Garden in the approved outdoor destination pool for world-map planning.
 - This approval does not create a route edge, activate the patinete runtime, or approve an inferred reverse connection. The garden gate connection, scooter departure/arrival trajectories and exact target entry anchors still require explicit authoring.
 - Preserve the existing scene ID and scene content. Do not downgrade it to draft or rebuild it as part of this approval.
+
+
+## Universal patinete screen direction — user confirmation, 2026-12-20
+
+- Every patinete journey uses the same screen direction, regardless of source or destination scene.
+- **Departure:** Juan rides left and exits the source scene at the left edge of the frame.
+- **Arrival:** Juan rides into the destination scene from the left edge of the frame, moving into the scene from left to right.
+- After entering, Juan brakes at the authored local arrival point, dismounts using the reverse of the mount movement, and settles into his standing/idle pose.
+- Scene-specific authoring still defines the arrival/braking/dismount/standing positions and safe walkable placement. It does not change the universal left-edge entry/exit direction.
+- This rule applies only to patinete travel. It does not alter ordinary walking exits or Sergio's separate NPC walk-off behavior.
