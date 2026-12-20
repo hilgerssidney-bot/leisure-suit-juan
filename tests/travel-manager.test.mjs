@@ -66,3 +66,11 @@ test('destination confirmation requires a real authored target entry point',()=>
  manager.mounted();
  assert.throws(()=>manager.confirmDestination('destination'),/entry point is missing/);
 });
+
+
+test('last-credit return location must have an authored scooter connection',()=>{
+ const {manager}=setup();
+ const source=manager.world.get('source');
+ source.connections=source.connections.map(connection=>connection.to==='return'?{...connection,travelMode:'walk'}:connection);
+ assert.throws(()=>manager.start({sourceLocationId:'source',rideCard:{valid:true,credits:1},discoveredLocationIds:['return'],returnLocationId:'return'}),/reserved return destination is not connected/);
+});
