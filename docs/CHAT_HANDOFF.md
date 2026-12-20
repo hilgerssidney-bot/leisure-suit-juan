@@ -1010,3 +1010,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Regression assertions added for the greeting.
 - Code commit: `25eede973b4c7ac88e3d022bff4ee2c0bf7b4117`; test commit: `7dc47db7e3cbbbc06d0e4dc75071d217e1c66e20`.
 - Await CI and GitHub Pages deployment, then browser QA.
+
+
+## MariCarmen door outfit-change test sequence (20 December 2026)
+- Updated the temporary TALK test choice: MariCarmen now walks left in her bikini toward the house door and disappears at the doorway.
+- She remains off-screen for exactly four seconds, then reappears at that doorway in her glamour outfit and walks right toward Juan.
+- At the end she remains in glamour state; the gardening/watering loop does not resume and she does not change back to bikini. Scene reset restores the initial gardening state for another test.
+- The glamour walk's first right-facing frame is currently held as a temporary idle pose because no dedicated glamour idle asset has been approved/imported yet.
+- Scene Lab and regression test commits: `45de9c341cddf28931be19e4be251d5c3a63b150`, `cf005102658faa4a8781e24defc02590a9f748ef`.
+- Browser QA and CI/deployment verification still required before calling this tested/live.
