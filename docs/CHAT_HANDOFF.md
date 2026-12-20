@@ -1370,3 +1370,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Workflow completed with `success`. Both `Validate Worker deployment bundle` (Wrangler dry-run) and `Deploy Worker to Cloudflare Production` completed successfully.
 - Production deployment is confirmed by the workflow result. Browser QA of Scene Lab cloud restore/save and preservation of exits plus travel metadata remains outstanding.
 - Next: open Scene Lab, connect Cloud Save using the Upload Manager password locally (never share it in chat), restore a scene draft, save travel metadata, then verify existing exits remain intact and vice versa.
+
+
+## Scene Lab connection tester — 20 Dec 2026
+
+- Added a standalone read-only connection tester to Scene Lab, loading `js/scene/scene-connection-tester.js` after the scene registry.
+- It tests individual authored exits and validates all canonical exit destinations/entry points, showing arrival coordinates and facing. It does not transition the live canvas scene or touch player saves.
+- Existing `index.html` and legacy Bedroom/El Pirata transition logic were not modified.
+- Commits: tester module `1be81d2`, Scene Lab integration `086a7d7`, tests `b22b6c1`. Browser QA and CI status pending.
