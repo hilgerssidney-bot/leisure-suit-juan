@@ -67,7 +67,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/travel-manager.js"></script>
 <script src="js/scene/patinete-navigation.js"></script>
 <script src="js/scene/patinete-runtime-bridge.js"></script>
-<script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script>
+<script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script><script src="js/scene/runtime-scene-state-layers.js"></script>
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
@@ -124,6 +124,10 @@ const sceneIds=['bedroom','el-pirata'];
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 const runtimeHotspots=sceneIds.map((id,index)=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),hotspots[index]));
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
+const STATE_ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
+const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
+const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
+Object.entries(bedroomStatePaths).forEach(([key,path])=>{bedroomStateLayers[key].src=STATE_ASSET_BASE+'/'+path+'?v=20261220-runtime-state-layers-v1';});
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
@@ -184,6 +188,7 @@ function characterScale(footY){
 function draw(){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
+if(scene===0){const activeLayers=LSJRuntimeSceneStateLayers.getActiveBedroomLayers(runtimeObjectState);activeLayers.forEach(key=>{const layer=bedroomStateLayers[key];if(layer&&layer.complete&&layer.naturalWidth>0)ctx.drawImage(layer,0,0,960,540);});}
 if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Juan's feet stay anchored to the floor; his scale follows scene perspective. */
 if(sprite.complete){
@@ -243,10 +248,10 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look);return}
  if(verb==='TALK'){if(actionId==='barman-dialogue'&&hit.talk)hit.talk();else if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='USE'||verb==='OPEN'){if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(scene===0&&['dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key))say(hit.name+' is already open.');else{setSceneObjectOpen('bedroom',key,true);say('Juan opens the '+hit.name.toLowerCase()+'.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
-  if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer')){setSceneObjectOpen('bedroom','drawer',false);say('Juan closes the drawer with a quiet click.')}else say('The drawer is already closed.')}
-  else if(hit.name==='Bedroom door'||hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
+  if(scene===0&&hit.stateKey&&['drawer','dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key)){setSceneObjectOpen('bedroom',key,false);say('Juan closes the '+hit.name.toLowerCase()+'.')}else say('The '+hit.name.toLowerCase()+' is already closed.')}
+  else if(hit.name==='Bar door')say('Juan closes the door. A solid, reassuring thunk.');
   else say('Juan cannot see anything here that needs closing.');
   return;
  }
