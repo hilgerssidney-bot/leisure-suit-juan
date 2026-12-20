@@ -370,6 +370,6 @@ Last reconciled: 2026-12-19
 - [x] Validate destination location and target scene entry-point references without inferring reverse links.
 - [x] Add discovery/story-flag/ride-credit filtering, including the reserved final return ride.
 - [x] Load the World Registry in the game page and add dedicated CI tests.
-- [ ] Verify latest CI run for the dynamic registry and connection test suite.
+- [x] Verify Scene Lab CI run 50620476048 (run #140): all tests passed, including dynamic World Registry and scene connection validation.
 - [ ] Author world-location records, map positions and route connections only as scenes and links are explicitly approved.
 - [ ] Build the navigation UI and Travel Manager on top of the dynamic registry.
