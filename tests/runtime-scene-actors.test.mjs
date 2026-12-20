@@ -6,7 +6,7 @@ const window={};vm.runInNewContext(fs.readFileSync(new URL('../js/scene/runtime-
 class FakeImage{constructor(){this.complete=true;this.naturalWidth=100;this.naturalHeight=100;}}
 const scene={id:'room',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'dog',enabled:true,spawn:{x:50,y:50,facing:'left'},roaming:{enabled:true,minPauseMs:100,maxPauseMs:100,minTravel:10,speed:2},sprite:{idle:'idle.png',walkFrames:['walk.png']},scale:{height:20}}]};
 const registry={get:id=>id==='room'?scene:null};
-const navigator={isWalkable:()=>true,findPath:(s,a,b)=>[b]};
+const navigator={isWalkable:()=>true,findPath:(s,a,b)=>[{x:(a.x+b.x)/2,y:(a.y+b.y)/2},b]};
 test('runtime actors load canonical spawns and sprite definitions',()=>{
  const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage,random:()=>.9});
  assert.equal(actors.load('room')[0].x,50);assert.equal(actors.load('room')[0].idle.src,'/idle.png');
