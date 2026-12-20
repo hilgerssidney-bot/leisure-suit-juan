@@ -454,3 +454,11 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Added regression assertions for Worker merge semantics, validation and the travel editor cloud flow. No scene values, routes, scooter placements or canonical scene definitions were added.
 - Cloudflare Worker source is updated in GitHub, but the Worker has NOT been deployed to Cloudflare production. The new cloud sync will become available only after the authorized Worker deployment.
 - Follow-up: run Scene Lab CI, then deploy the Worker through the approved Cloudflare process and browser-test round-trip persistence for exits plus travel metadata.
+
+
+## Patinete route-mode filtering — 20 Dec 2026
+
+- Tightened `WorldRegistry.getAvailableDestinations()`: the mounted patinete selector now returns only explicitly authored `travelMode: "scooter"` connections. Authored walking exits remain physical scene transitions and can no longer leak into the scooter destination list.
+- Tightened the one-credit guard in `TravelManager.start()`: the designated Sergio return location must be connected by an explicit scooter edge, not merely by any connection with the same destination ID.
+- Added regression tests for mixed walk/scooter connections and a walking-only final-return connection.
+- This is a correctness fix to the shared travel infrastructure. It does not create destinations, route edges, scooter placements, player card state or playable travel. Automated CI is pending for commit `63779ac`.
