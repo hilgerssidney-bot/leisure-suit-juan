@@ -624,3 +624,15 @@ Last reconciled: 2026-12-20
 - [x] Add renderer regression tests and include renderer/ride tests in Scene Lab CI.
 - [x] Verify GitHub Actions Scene Lab CI run #247: 96 tests passed, 0 failed.
 - [ ] Browser-render the ride cycle in the actual Outside Juan's Garden scene. Do not expose a gameplay action or connect the bridge until the scene/runtime/card prerequisites are complete.
+
+
+## Villena patinette transit screens — 20 Dec 2026
+- [x] Create separate Villena old-town street scenery for transit stage 1 (Juan rides right-to-left).
+- [x] Create separate Villena plaza/fountain scenery for transit stage 2 (Juan rides left-to-right).
+- [x] Export both backgrounds as 960×540, 256-colour assets without Juan baked into the scenery.
+- [x] Add the ordered two-stage route presentation contract to patinette travel plans.
+- [x] Extend the runtime bridge to await both transit-stage completion callbacks before destination entry.
+- [ ] Import `LSJ_Villena_Patinette_Transit_Scenery_v01.zip` via Upload Manager.
+- [ ] Implement a route-preview host that animates Juan at approved 140% scale across each screen, exits at the authored edge, then enters the destination from the left.
+- [ ] Wire the tested sequence to the playable runtime only after route preview QA and ride-card/source/destination prerequisites are complete.
+- [ ] Run Scene Lab CI and verify the bridge sequence tests pass. No production deployment without explicit approval.
