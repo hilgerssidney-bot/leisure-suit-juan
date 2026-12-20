@@ -1265,3 +1265,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Expanded adapter CI run #156 exposed a stale adapter assertion after Bed was added to the canonical map. Updated the assertion to expect canonical Bedroom bed bounds.
 - The same full suite caught a pre-existing scene-data regression: Nigel had reappeared in Juan's Garden despite the approved one-pet composition. Removed Nigel from the Garden character list; Bóbi remains the sole roaming pet. This restores the documented scene decision without changing Nigel in other scenes.
 - Re-run the full Scene Lab suite before proceeding to further runtime migration.
+
+
+### Canonical hotspot action IDs — 20 Dec 2026
+
+- Scene Registry now validates each hotspot `actions` declaration: action keys must be verbs declared by that hotspot, and each action ID must be a non-empty string.
+- Runtime hotspot adapter now carries canonical `actions` and `stateKey` metadata into the playable hotspot view without discarding legacy handlers.
+- The playable runtime now resolves the bedroom-door lock gate using canonical action ID `bedroom-door-transition`; the existing Barman dialogue, bedside drawer PULL, and legacy `use()` handlers remain intact. Canonical IDs are also preserved for `open-bedside-drawer`, `barman-dialogue`, and `bar-door-transition`.
+- Added schema and adapter tests. CI path filters now include `index.html`, so changes to the playable interaction dispatcher trigger Scene Lab validation.
+- Scope remains deliberately narrow: this does not migrate all legacy verb branches, object-state persistence, inventory logic or scene transitions. The legacy Bedroom/El Pirata prototype transition remains unapproved world canon and must not be used as a travel connection.
