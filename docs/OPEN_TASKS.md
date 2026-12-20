@@ -553,10 +553,18 @@ Last reconciled: 2026-12-20
 - [x] User explicitly approved full removal of El Pirata.
 - [x] Removed its canonical scene definition, Scene Bible entry, Scene Lab-specific portrait/dialogue adapters, legacy playable-scene entry and hotspot array, runtime hotspot mapping, and background asset.
 - [x] Updated schema and runtime-adapter tests to reflect the four remaining canonical scenes and Bedroom-only legacy playable runtime.
-- [ ] Run CI and inspect the deployed Scene Lab/game after publication. Historical documentation references remain as project history and are not active scene registrations.
+- [x] Scene Lab CI run #233 (`50635364914`) passed on commit `c23c650`; GitHub Pages deployment run #917 (`50635364946`) succeeded.
+- [ ] Browser visual QA after publication. Historical documentation references remain as project history and are not active scene registrations.
 
 
 ## Sergio patinete return location — confirmed 20 Dec 2026
 - [x] Set the final ride-card return location to `outside-juans-garden`.
 - [x] Reuse the exact existing arrival entry point `from-juans-garden` at `(505, 500)`, facing `down`; no duplicate anchor created.
 - [ ] Author explicit scooter route edges to Outside Juan's Garden from approved source locations before enabling the final-credit destination.
+
+
+## Verification — Sergio return point and complete El Pirata removal — 20 Dec 2026
+- [x] Scene Lab CI #233 passed (84 tests, 0 failures).
+- [x] GitHub Pages deployment #917 succeeded.
+- [ ] Browser visual QA remains outstanding.
+- [ ] Implement the actual patinete travel runtime, card state and explicit route edges; current work is infrastructure and canonical decision recording only.
