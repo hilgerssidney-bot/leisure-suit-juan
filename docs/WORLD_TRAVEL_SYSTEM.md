@@ -52,13 +52,12 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 
 ### 3.3 Travel transition
 - Close the navigation overlay.
-- Roll/slide the current scene out of frame.
-- Optionally show a short stylised route line, road/countryside vignette or scooter travel animation. Keep this brief and skippable if it interrupts pacing.
-- Roll/slide the destination scene in.
-- Spawn Juan at the destination's authored arrival point, with the correct facing and safe walkable position.
-- Restore normal scene input only after the arrival transition completes.
+- Juan mounts the scooter and rides completely out of the source scene.
+- Only after Juan has exited the frame may the destination scene load/be revealed.
+- Juan rides into the destination through its authored entry edge and trajectory, brakes, dismounts and settles at the authored arrival point.
+- Restore normal scene input only after the dismount completes.
 
-The travel animation is the transition. Do not independently slide/roll the scene as the primary travel effect. Juan and the scooter are visibly animated in both scenes: mount → ride out → destination handoff → ride in → brake → dismount → idle. The destination's authored entry edge, ride-in trajectory, arrival point and facing must match the selected route. For reverse travel, use the corresponding opposite direction/entry setup. Exact frame timing, easing, sprite sheet layout and sound remain presentation tuning values to be authored.
+The travel animation is the transition. Do not independently slide/roll the scene as the primary travel effect. The destination's authored entry edge, ride-in trajectory, braking point, dismount position, final standing position and facing must match the selected route. Exact frame timing, easing, sprite sheet layout and sound remain presentation tuning values to be authored.
 
 ## 4. System ownership
 
@@ -67,13 +66,25 @@ Scene Lab is authoritative for all scene-local content:
 - Scooter presence, visual asset, placement, scale, depth/layer and hotspot geometry.
 - Scooter LOOK and interaction text/action identifier.
 - Scooter approach point(s) and navigation reachability.
-- Scene exit portals and transition triggers.
+- Every physical exit/portal (door, gate, staircase, window, passage, outdoor scooter point) as an individually authored exit record.
+- The explicit destination of each exit: target world-location ID and canonical target scene ID. No destination may be inferred from scene order, proximity, a legacy transition handler or a generic door action.
+- The exact target entry-point ID in the destination scene, plus arrival facing and any required approach/landing position.
+- Exit type and travel mode, directionality, availability conditions, locked/unavailable feedback and any authored transition trigger.
 - Travel departure position and ride-out direction/trajectory.
 - Arrival entry edge, ride-in trajectory, braking point, dismount position, facing and safe final standing position.
 - Outdoor/indoor classification for the scene.
 - Any scene-local travel presentation elements.
 
 Scene Lab must preview/test scooter interaction, approach navigation, map launch, exit/arrival anchors and transition framing. Test state remains isolated from player saves.
+
+### Exit destination authoring contract
+- In Scene Lab, selecting any door or other exit must expose an editable **Leads to** destination field. The author chooses an existing canonical world location/scene and a specific entry point in that destination.
+- The editor must show the source exit and destination together, so an obviously nonsensical connection can be caught before saving.
+- Each direction is authored explicitly. A destination does not automatically create a reverse exit; the reverse doorway/portal and its target must also be authored.
+- Indoor doors and passages use their authored physical destination. Scooter travel is a separate outdoor travel action and must not be silently substituted for a door connection.
+- A scene with an unassigned exit remains unconnected/unfinished. Do not silently route it to a default scene.
+- Scene Lab's exit record is the authoring source. The World Registry validates and indexes the cross-scene connection; it must not invent or silently rewrite the target.
+- The current Bedroom door must not route to El Pirata merely because the prototype currently has a bedroom-door transition adapter and an El Pirata from-bedroom entry point. That legacy wiring is not approved world canon. Leave the destination unassigned until the user authors the sensible destination.
 
 ### World Registry
 A separate world-level data module owns cross-scene data:
@@ -184,7 +195,7 @@ A travel feature is not complete until:
 
 1. Inventory all current scene IDs and classify each as indoor/outdoor with the user; do not infer missing locations.
 2. Define the first approved location list and the connection graph for Villena and El Morrón.
-3. Extend the canonical scene schema for scooter objects, scene exits and arrival anchors, then validate it in Scene Lab.
+3. Extend the canonical scene schema and Scene Lab editor for scooter objects, explicit exit destinations, target entry-point selection, exit conditions and arrival anchors; validate connections and reject implicit/default destinations.
 4. Create the World Registry and graph validation tests.
 5. Implement the navigation map UI and Travel Manager against the registry.
 6. Implement scene roll-out/roll-in and arrival handling.
