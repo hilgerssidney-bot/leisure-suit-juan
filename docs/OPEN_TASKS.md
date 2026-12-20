@@ -309,3 +309,14 @@ Last reconciled: 2026-12-19
 - [ ] Produce a clean background-only scene and verify the gate against the canonical garden artwork.
 - [ ] Keep Sergio, Juan and the parked patinete as separate transparent/gameplay layers.
 - [ ] Author dialogue branches so questions reveal the rental business and later the 25-ride orange exchange.
+
+
+## Sergio NPC sprite integration — 20 Dec 2026
+
+- [x] Extract individual Sergio PNG frames: 6 walk, 3 idle, 4 talk.
+- [x] Package only PNG assets with canonical `assets/characters/sergio/` paths.
+- [x] Upload ZIP to Dropbox Deliverables and verify exact file.
+- [x] Add Sergio as stationary NPC in Outside Juan's Garden scene data.
+- [ ] User imports `Sergio_NPC_Assets_v01.zip` via Production Upload Manager.
+- [ ] Verify alpha edges, scale, baseline, idle/talk/walk playback in production Scene Lab.
+- [ ] Implement dialogue tree and orange-for-25-rides trade separately from sprite wiring.
