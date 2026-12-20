@@ -620,4 +620,5 @@ Last reconciled: 2026-12-20
 - [x] Connect the renderer to the existing canvas draw loop behind an explicit `window.LSJGameActor.setRenderMode('walking'|'riding')` seam; default remains `walking`.
 - [x] Keep the Bedroom walk path unchanged and guard ride drawing until the walk sprite has loaded to provide the existing actor-height reference.
 - [x] Add renderer regression tests and include renderer/ride tests in Scene Lab CI.
-- [ ] Verify CI result and browser-render the ride cycle in the actual Outside Juan's Garden scene. Do not expose a gameplay action or connect the bridge until the scene/runtime/card prerequisites are complete.
+- [x] Verify GitHub Actions Scene Lab CI run #247: 96 tests passed, 0 failed.
+- [ ] Browser-render the ride cycle in the actual Outside Juan's Garden scene. Do not expose a gameplay action or connect the bridge until the scene/runtime/card prerequisites are complete.
