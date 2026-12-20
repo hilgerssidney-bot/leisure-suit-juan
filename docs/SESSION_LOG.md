@@ -152,3 +152,13 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Source commits: `a2653e22`, `51499f3c`, `8f52f7fb`, `a5169ec9`, `ff898568`, `d1ec2e34`.
 - GitHub Actions Scene Lab validation passed (run `50593066061`, commit `d1ec2e34`). Pages deployment run `50593066065` was in progress at last check. No browser QA, user visual approval or Worker Production deployment is claimed.
 - Next: verify Pages deployment; user imports the v02 ZIP through Production Upload Manager; then test Scene Lab visually and adjust the movement/hotspot geometry from observed results.
+
+## 2026-12-20 — Living Room revised artwork integration
+
+- User confirmed the revised Living Room assets were imported through the Production Upload Manager.
+- Prepared a new 960×540 background composition with a full red sofa, no separate coffee table or armchair, open bookcase cupboard, visible father's lockbox, orange bowl and garden doors. Built an asset-only ZIP with seven PNGs at canonical assets/scenes/scene-02-living-room/ paths.
+- Correction: the actual generated ZIP filename was SC02_LivingRoom_assets_v04.zip; the prior response incorrectly called it v05. The generated ZIP contained seven PNGs; its manifest was not included in the asset-only ZIP.
+- Updated data/scenes/scenes.js to match the new composition, remove obsolete furniture geometry/hotspots, reposition actors and Juan's entry, add a behind-sofa corridor and Bedroom-door approach, and record the cupboard's initial open state.
+- Updated tests/scene-schema.test.mjs with assertions for no coffee table/armchair/sideboard, open cupboard, orange/lockbox hotspots and navigation routes.
+- Commits: 4bdcde9982e46e7eee33afcf010c0fc99de2a4d8 (scene data), a89282f2688f293136885cf95aad18ba8273a757 (tests).
+- No browser test or Production code deployment has been completed. GitHub Actions validation and live asset serving must be verified next.
