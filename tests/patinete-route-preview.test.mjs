@@ -40,3 +40,10 @@ test('route phase transition does not assign an undeclared phaseStarted variable
  assert.match(html,/function startPhase\(next,entryX\)\{\s*phase=next;x=entryX;ride\.reset\(\);/);
  assert.doesNotMatch(html,/phaseStarted/);
 });
+
+test('route preview anchors visible scooter wheels to the per-phase road baseline',async()=>{
+ const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
+ assert.match(html,/TARGET_WHEEL_Y=\[source\.scooter\.position\.y,510,510,source\.scooter\.position\.y\]/);
+ assert.match(html,/footY=TARGET_WHEEL_Y\[phase\]\+\(724-596\)\*\(height\/724\)/);
+ assert.match(html,/visible wheel baseline/);
+});
