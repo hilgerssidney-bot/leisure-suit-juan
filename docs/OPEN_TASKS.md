@@ -194,3 +194,18 @@ Last reconciled: 2026-12-19
 - [ ] Refine walkable polygons, obstacle footprints and hotspot bounds from browser QA.
 - [ ] Create separate Bathroom and Garden scene records before assigning either Living Room door an exit destination/arrival anchor.
 - [ ] Improve the procedural bump/normal map and calibrate depth map; current renderer only softly composites the bump image and does not sample the map PNGs for lighting/navigation/hit testing.
+
+## Living Room revised artwork integration — 20 Dec 2026
+
+- [x] Generate revised 960×540 SC02 artwork and seven-PNG asset package with canonical assets/scenes/scene-02-living-room/ paths.
+- [x] User confirmed the assets were imported through Production Upload Manager. Package name generated was SC02_LivingRoom_assets_v04.zip; correct the earlier chat label that said v05.
+- [x] Align canonical Living Room background/map paths, hotspots, object anchors, collision polygons, actor spawns and entry point to the revised artwork.
+- [x] Remove coffee table, separate armchair and sideboard from Living Room scene data.
+- [x] Add full sofa footprint, corridor behind sofa, Bedroom door hotspot, open bookcase-cupboard state, orange pickup and family lockbox hotspot.
+- [x] Add regression assertions for removed furniture, open cupboard, hotspots and navigation targets.
+- [ ] Confirm GitHub Actions validation for commits 4bdcde9 and a89282f.
+- [ ] Hard-refresh Production Scene Lab and verify all SC02 image paths resolve after import.
+- [ ] Browser QA: Juan can move from entry through the right-hand lane and behind the sofa to the Bedroom-door approach, and reach the garden-door approach without crossing furniture.
+- [ ] Verify Bóbi/Nigel spawns and roaming do not intersect the sofa, bookcase or dining set.
+- [ ] Refine corridor width, obstacle footprints and hotspot bounds only from observed browser results.
+- [ ] Do not implement Bedroom/Garden destination links until the target scenes and arrival anchors are authored.
