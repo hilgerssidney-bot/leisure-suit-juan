@@ -1072,3 +1072,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Compared the first visible implementation (commit 7a4e3551d12a614e343ac82e22b1a441831004d5) with current main. The first implementation displayed the verified glamour LEFT frame sequence during its return leg. Current choreography moves MariCarmen right from the doorway toward Juan and had switched to the RIGHT asset folder.
 - To reuse the frame set known to have rendered in Scene Lab while preserving rightward movement, current return phase now draws the verified LEFT glamour frames with a horizontal canvas flip. Bikini walk-off, 4-second hidden interval, return path, and persistent glamour state are unchanged. Cache token: 20261220-maricarmen-glamour-left-frame-return-v5.
 - Code commit: 3715b97e3fe8b52871d6bf6f19092130e9315711. Workflow run lookup immediately after commit returned no runs; deployment and browser QA are not yet confirmed. Do not call this fixed/live until CI/deployment succeeds and the user verifies the Scene Lab.
+
+
+## MariCarmen glamour idle anchor fix — 20 Dec 2026
+
+- User tested the Scene Manager and reported MariCarmen disappears when she reaches Juan; she must remain visible in an idle pose.
+- Root cause in Scene Lab draw code: after walkPreview was cleared, the draw path reset the actor x-coordinate to MARICARMEN_X (gardening start position) and selected the RIGHT glamour idle frame, despite the return animation using the known-visible LEFT frame set. This could place her away from the arrival point and select an unavailable frame.
+- Updated glamour idle to use the same known-visible LEFT glamour frame 01, horizontally flipped, and retain maricarmen.walkX as the idle anchor after the return. Bikini walk-off and 4-second hidden interval remain unchanged. Cache token: 20261220-maricarmen-glamour-idle-anchor-v6.
+- Code commit: 8e7e191cae5805ecbe0a832d4d1956b72a99d566. CI/deployment and browser verification pending; do not mark complete until user confirms she stays visible beside Juan.
