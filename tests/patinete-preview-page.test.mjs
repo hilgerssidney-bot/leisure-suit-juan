@@ -17,7 +17,7 @@ test('patinette preview uses original full-height frames with the canonical foot
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
  assert.match(html,/20261220-patinette-preview-v7-wheel-anchor/);
  assert.doesNotMatch(html,/685\/724/);
- assert.match(html,/animation\.draw\(ctx,\{centerX,footY,height\}\)/);
+ assert.match(html,/animation\.draw\(ctx,\{centerX,footY:anchoredFootY,height\}\)/);
  assert.doesNotMatch(html,/visibleBounds=\[/);
  assert.doesNotMatch(html,/sourceX=0,sourceY=19/);
 });
