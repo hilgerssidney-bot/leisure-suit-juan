@@ -5,7 +5,7 @@
   constructor({sceneRegistry,assetUrl,ImageCtor}={}){
    if(!sceneRegistry||typeof sceneRegistry.get!=='function')throw new Error('SceneRegistry is required');
    if(typeof assetUrl!=='function')throw new Error('assetUrl is required');
-   this.registry=sceneRegistry;this.assetUrl=assetUrl;this.ImageCtor=ImageCtor||Image;this.cache=new Map();
+   this.registry=sceneRegistry;this.assetUrl=assetUrl;this.ImageCtor=ImageCtor||Image;this.cache=new Map();this.transitions=new Map();
   }
   image(path){
    if(!path)return null;
@@ -33,19 +33,26 @@
     ctx.save();if(character.spawn.facing==='left'){ctx.translate(character.spawn.x,footY);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,character.spawn.x-width/2,footY-height,width,height);ctx.restore();
    });
   }
-  draw(ctx,sceneId,objectState){
+  draw(ctx,sceneId,objectState,now=0){
    const scene=this.registry.get(sceneId);if(!scene)return;
    Object.entries(scene.states||{}).forEach(([key,definition])=>{
     const value=objectState.get(sceneId,key);
-    const path=value==='open'?definition.openAsset:definition.closedAsset;
-    const image=this.image(path);
+    if(definition.animation&&definition.animation.type==='crossfade'&&definition.visual==='base-art-is-open'){
+     const target=value==='closed'?1:0,id=sceneId+':'+key;
+     let alpha=this.transitions.get(id);
+     if(!alpha){alpha={value:target,last:now};this.transitions.set(id,alpha);}
+     const elapsed=alpha.last?Math.max(0,Math.min(50,now-alpha.last)):16;
+     alpha.value+=(target-alpha.value)*Math.min(1,elapsed/(definition.animation.durationMs||220));
+     alpha.last=now;
+     const image=this.image(definition.closedAsset);
+     if(image&&image.complete&&image.naturalWidth>0&&alpha.value>0.001){ctx.save();ctx.globalAlpha=alpha.value;ctx.drawImage(image,0,0,scene.size.width,scene.size.height);ctx.restore();}
+     return;
+    }
+    const path=value==='open'?definition.openAsset:definition.closedAsset,image=this.image(path);
     if(image&&image.complete&&image.naturalWidth>0)ctx.drawImage(image,0,0,scene.size.width,scene.size.height);
    });
    const bump=this.image(scene.maps&&scene.maps.bump);
-   if(bump&&bump.complete&&bump.naturalWidth>0){
-    ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';
-    ctx.drawImage(bump,0,0,scene.size.width,scene.size.height);ctx.restore();
-   }
+   if(bump&&bump.complete&&bump.naturalWidth>0){ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';ctx.drawImage(bump,0,0,scene.size.width,scene.size.height);ctx.restore();}
   }
  }
  root.LSJRuntimeSceneVisuals={RuntimeSceneVisuals};
