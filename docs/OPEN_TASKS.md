@@ -1,10 +1,10 @@
 # Leisure Suit Juan — Open Tasks
 
-Last reconciled: 2026-12-19
+Last reconciled: 2026-12-20
 
 ## Active
 - [x] Add direct on-scene selection, dragging to move, and edge/corner handles to resize existing Scene Lab exits. Persist edits to the per-scene browser/cloud draft. Automated source regression test added; live mouse/touch QA remains pending.
-- [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and El Pirata retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
+- [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and other active scenes retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
 - [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
 - [ ] Deploy the Worker API to Production after explicit approval, then verify cloud connect/save/restore from Scene Lab on mobile and desktop.
 - [ ] Build a dedicated reviewed GitHub publish workflow for complete exit patches. Do not silently merge incomplete or unapproved destinations into canonical scene data.
@@ -87,14 +87,14 @@ Last reconciled: 2026-12-19
 
 ## Nigel — Juan's Bedroom integration <badge-placeholder>
 
-- [x] Add Nigel as an enabled, data-driven bedroom actor only. El Pirata remains unchanged by explicit user instruction.
+- [x] Add Nigel as an enabled, data-driven bedroom actor only. El Pirata was subsequently removed entirely by user instruction on 20 Dec 2026.
 - [x] Add Nigel's idle/walk sprite paths, roaming parameters, speaker portrait selection, LOOK/TALK responses, hit testing and shared depth sorting. Commits: `40b2aab` (scene config), `0c461ce` (Scene Lab integration).
 - [x] Nigel assets uploaded/applied by user; Nigel and Bóbi are present together in Juan's Bedroom.
 - [x] User confirmed Scene 1 bedroom scene completed after Nigel was enlarged to 150% and click hit-testing was fixed in commit `ad928ba`.
 - [x] Production deployments for `ad928ba` succeeded.
 
 ## Scene Lab authority migration — active
-- [x] Add stable canonical scene IDs to legacy runtime save data with backward-compatible numeric save loading; keep current playable scene scope restricted to Bedroom and El Pirata. Add regression tests and CI coverage.
+- [x] Add stable canonical scene IDs to legacy runtime save data with backward-compatible numeric save loading; keep current playable scene scope restricted to Bedroom. Add regression tests and CI coverage.
 
 - [x] Record user decision: Scene Lab is the authoritative scene editor and scene-definition source.
 - [x] Inspect current `main`: identify duplicated hotspot definitions in Scene Lab and Game Runtime, and the partial shared registry/navigation foundation.
@@ -102,10 +102,10 @@ Last reconciled: 2026-12-19
 - [x] Author all 13 current Bedroom hotspot geometry/LOOK/verb definitions in canonical `data/scenes/scenes.js` (legacy Scene Lab definitions remain until consumer migration).
 - [x] Refactor Scene Lab static hotspot source to canonical scene definitions; hover/hit-test, context-menu verbs, LOOK responses and authored approach points now derive from shared scene data. Test state no longer touches browser player-save storage. Commits: `bbb3d39`, `d5cec0f`, `72d9022`.
 - [x] Run Scene Lab consumer/schema CI successfully (GitHub Actions run #2, `50546757861`).
-- [ ] Browser-test Bedroom plus El Pirata.
+- [ ] Browser-test Bedroom, Living Room and Garden.
 - [ ] Execute `tests/scene-schema.test.mjs` in CI/local environment; tests are authored but not yet run.
 - [ ] Refactor Game Runtime to consume the same scene objects/hotspots/states without a second hardcoded scene definition.
-- [x] Author all 12 current El Pirata hotspot geometry/LOOK/verb definitions in canonical scene data.
+- [x] Historical: El Pirata hotspot definitions were authored before the scene was removed on 20 Dec 2026.
 - [ ] Regression-test El Pirata and all existing gameplay transitions/inventory/puzzle state after the shared-runtime migration.
 - [ ] Run automated validation and browser QA. Scene approval remains a separate user visual sign-off.
 
@@ -546,3 +546,11 @@ Last reconciled: 2026-12-19
 - [x] Fall back to the authored target entry point when the reverse door is missing or ambiguous; never guess between multiple doors.
 - [ ] Run Scene Lab CI and browser-test every authored connection after the relevant production deployment.
 - Scope remains Scene Lab only; do not modify the existing playable runtime as part of this tester feature.
+
+
+## El Pirata removal — 20 Dec 2026
+
+- [x] User explicitly approved full removal of El Pirata.
+- [x] Removed its canonical scene definition, Scene Bible entry, Scene Lab-specific portrait/dialogue adapters, legacy playable-scene entry and hotspot array, runtime hotspot mapping, and background asset.
+- [x] Updated schema and runtime-adapter tests to reflect the four remaining canonical scenes and Bedroom-only legacy playable runtime.
+- [ ] Run CI and inspect the deployed Scene Lab/game after publication. Historical documentation references remain as project history and are not active scene registrations.
