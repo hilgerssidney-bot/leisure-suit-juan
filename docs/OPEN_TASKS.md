@@ -240,3 +240,12 @@ Last reconciled: 2026-12-19
 - [ ] Complete per-file and animation QA; revise manifest and production package.
 - [ ] Import via Production Upload Manager; integrate and visually test in game.
 - [ ] Obtain user's in-game visual approval before marking MariCarmen game-ready.
+
+
+## MariCarmen NPC-004 gardening animation — 20 Dec 2026
+
+- [x] Generate 10-frame garden watering/tending action sequence.
+- [x] Export fixed-cell RGBA PNG frames, 180 ms loop preview, contact sheet and manifest.
+- [x] Upload ZIP to Dropbox Deliverables and verify completion.
+- [ ] Separate MariCarmen character layer from flower-bush scene prop for reusable production sprites.
+- [ ] QA frame alignment, alpha edges and scene composition; import and test in-game.
