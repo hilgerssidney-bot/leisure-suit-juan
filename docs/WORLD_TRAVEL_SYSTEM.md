@@ -1,6 +1,6 @@
 # World Map & Patinete Travel System
 
-Status: approved design direction; implementation not started.
+Status: approved design; shared patinete screen-direction contract implemented; full travel runtime not started.
 Decision date: 2026-12-20.
 Project: Leisure Suit Juan.
 Canonical branch: `main`.
@@ -343,3 +343,12 @@ Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47af
 - After entering, Juan brakes at the authored local arrival point, dismounts using the reverse of the mount movement, and settles into his standing/idle pose.
 - Scene-specific authoring still defines the arrival/braking/dismount/standing positions and safe walkable placement. It does not change the universal left-edge entry/exit direction.
 - This rule applies only to patinete travel. It does not alter ordinary walking exits or Sergio's separate NPC walk-off behavior.
+
+
+## Shared screen-direction contract — implementation foundation, 2026-12-20
+
+- Added `js/scene/patinete-travel.js` and loaded it from `index.html` as the shared source for patinete screen direction.
+- The contract fixes departure to the left edge moving left and arrival to the left edge moving right, independent of scene.
+- `createTravelPlan` binds source/destination scene IDs to a locally authored arrival point and rejects missing scenes/anchors or arrival coordinates outside the destination frame.
+- Added `tests/patinete-travel.test.mjs` and included it in the Scene Lab validation workflow.
+- This is a tested architecture foundation only. The current game runtime still has no patinete mount/navigation/ride transition or Travel Manager consumer; no scooter journey is playable yet. Do not mark the travel feature complete or deploy as a finished feature.
