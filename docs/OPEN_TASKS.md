@@ -461,3 +461,9 @@ Last reconciled: 2026-12-19
 - [x] Add overlay-layer resolver regression tests and include them in Scene Lab CI.
 - [ ] Verify CI result and browser-test each visual state plus save/load.
 - [ ] Bedroom drawer remains logical-only; its lack of a visual overlay is unchanged.
+
+
+## Scene catalog status correction — 20 Dec 2026
+- [x] Set Bedroom, Living Room, Juan’s Garden and Outside Juan’s Garden to `active` in the Scene Bible catalog.
+- [x] Set El Pirata to `draft`; it remains authorable in Scene Lab but is not eligible as an exit destination.
+- [ ] Verify the Scene Lab/Worker production deployment and test saving a draft for each active scene; confirm El Pirata is selectable for authoring but rejected as an exit destination.
