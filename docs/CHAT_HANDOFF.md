@@ -1570,3 +1570,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Runtime bridge mount hook receives `direction:'forward'`. Dismount callback exposes `playReverse(complete)`, which invokes the injected dismount animation hook with `direction:'reverse'`; the host must call its completion callback after playback.
 - CI includes the helper/test.
 - This is sequencing infrastructure, not finished animation art. No mount/dismount frames have been authored or connected to the game renderer yet. Next: create one high-quality boarding sequence, test forward/reverse at 140%, then wire the same frames to both lifecycle hooks.
+
+## Complete patinette interaction flow preview — 20 Dec 2026
+
+- Added `patinete-flow-preview.html`, an isolated browser test that instantiates the real canonical Scene Registry/World Index, World Registry, Travel Manager, Runtime Bridge and MountedNavigation selector.
+- Uses the approved temporary same-location test connection at Outside Juan's Garden, the real two Villena transit stages and canonical eight-frame ride animation. Includes scale/speed controls and journey log.
+- Flow: start → explicit mount-art placeholder pause → real CITY RIDES destination selector → animated departure → Villena Old Town → Villena Plaza → animated arrival at the temporary scooter anchor → explicit reverse-dismount-art placeholder pause → completion/credit commit.
+- Mount/dismount artwork is not authored, so the preview pauses for manual confirmation rather than inventing animation. It is an isolated harness, not a playable runtime integration. No production deployment or save/inventory changes.
+- Linked from `patinete-route-preview.html`. GitHub Pages deployment workflow queued at run #1039 for initial page commit; later link/docs commits may trigger a subsequent run. Browser QA still required.
