@@ -1396,3 +1396,13 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Connection Tester now provides LOAD SOURCE SCENE, CHECK CONNECTION and TRAVEL THROUGH EXIT. Travel switches the Scene Lab canvas to the destination and places Juan at the exact authored target entry point (x/y/facing).
 - This is temporary Scene Lab test behavior only. It deliberately does not modify the existing playable runtime, player save data, Cloudflare drafts or canonical scene definitions.
 - Remaining QA: validate in the deployed Scene Lab browser that each authored exit visibly transitions and Juan appears at the correct entry point. This does not yet test clicking the exit rectangle in the scene itself.
+
+## Door-aware Scene Lab transition testing — 20 Dec 2026
+
+- User clarified that the tester must know which door Juan used, without requiring an artificial two-way exit declaration.
+- Updated `js/scene/scene-connection-tester.js` to match a destination-side reverse exit by its `destinationSceneId`. Current authored connections have one unambiguous reverse exit per scene pair.
+- On arrival, the tester finds the nearest walkable point beside that reverse exit using canonical walkable/obstacle polygons. It stores the departure scene and exact departure exit rectangle in an in-memory history stack.
+- Returning through the route restores Juan beside the exact door he originally left. The stack supports backtracking through multiple scenes.
+- If multiple or no reverse exits exist, it deliberately falls back to the authored `targetEntryPointId` instead of guessing.
+- `scene-lab.html` now accepts explicit arrival coordinates/facing in its reset path. The playable runtime (`index.html`) is untouched.
+- Added regression tests for all current paired door arrivals, walkability, and a multi-scene return sequence. CI result pending. Cloudflare Worker production deployment and browser QA are not yet confirmed.
