@@ -1422,3 +1422,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added regression coverage that the canonical scene catalog contains five definitions: four active scenes plus El Pirata as an editable draft with no authored exits.
 - El Pirata remains non-playable as an exit destination while still available for Scene Lab authoring. No runtime behavior was changed by this restoration.
 - After arrival, the tester now switches its source selector to the destination scene and preselects the unique exit back to the scene Juan just left. The travel-history stack is preserved, so the next click can test the return immediately.
+
+
+## Patinete travel continuation — 20 Dec 2026
+
+- Rechecked the current GitHub travel design and implementation before continuing.
+- Fixed a route-filtering gap: walking exits can no longer appear in the mounted patinete destination selector; only explicit scooter edges are eligible.
+- The final single-credit return location now also requires an explicit scooter connection.
+- Added regression tests in `tests/world-registry.test.mjs` and `tests/travel-manager.test.mjs`. CI pending at handoff.
+- Still not playable: canonical world locations/routes and Sergio's return anchor/card Game State are not yet authored; runtime animation/scene/save adapters remain outstanding.
