@@ -1,3 +1,10 @@
+## Scene Lab scale editor improvements — 20 Dec 2026
+
+- Juan and NPC scale sliders now support 50–180% in 5% increments.
+- The save-patch control now reveals a selected, read-only JSON textarea as a clipboard-independent fallback. It still attempts the Clipboard API in secure contexts.
+- Scale changes are live in the current Scene Lab session. Permanent project changes still require applying the generated depth multipliers to the selected scene in data/scenes/scenes.js.
+- Regression assertions cover both slider limits and the visible patch fallback.
+
 ## Sergio conversation spacing and facing — 20 Dec 2026
 
 - Juan now approaches Sergio from a little farther away (left-side approach points at x=540/560) so their conversation has more breathing room.
