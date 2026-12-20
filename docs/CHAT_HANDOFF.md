@@ -1615,3 +1615,12 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Mount animation is intentionally skipped in this test: when Juan reaches the approach point, the bridge's mount-animation callback completes immediately and the preview shows the first canonical ride frame at the parked scooter. Departure then rides away from `(875,500)`.
 - This is an isolated preview only. It does not activate `USE PATINETTE`, alter the playable runtime, change travel credits or deploy the Cloudflare Worker. Visual browser QA remains pending.
 - Added regression assertions to `tests/patinete-route-preview.test.mjs` and added the flow-preview file to Scene Lab validation workflow path filters.
+
+
+## Juan scale match and 3-second mount pause — 20 Dec 2026
+
+- Updated isolated `patinete-flow-preview.html` so the mounted pose appears immediately after Juan reaches the scooter, then holds for exactly 3000 ms before the destination navigation opens.
+- Reset cancels the pending delay, preventing a stale timer from opening navigation after reset.
+- Matched the visible riding-Juan height to the existing walking sprite height: walking render height is `460 * 0.98 * 0.81 * scale`; ride canvas height compensates for its transparent lower padding using `724 / 596`, keeping the visible wheel baseline anchored. Both use the same scale control.
+- This is still isolated preview behavior, not a change to the playable game runtime. Visual browser QA is pending.
+- Regression assertions added to `tests/patinete-route-preview.test.mjs`.
