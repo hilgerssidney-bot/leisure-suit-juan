@@ -35,7 +35,7 @@
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
       this.panel=document.createElement('section');this.panel.id='exit-editor';this.panel.innerHTML=
         '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
-        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-export">EXPORT PROJECT DATA</button></div>'+
+        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-copy">COPY PROJECT PATCH</button><button type="button" id="exit-export">DOWNLOAD BACKUP</button></div>'+
         '<p class="exit-help">Draw a rectangle over a physical exit. Changes autosave separately per scene in this browser, including after reload. EXPORT PROJECT DATA downloads a JSON patch for review and GitHub integration. Unassigned exits remain incomplete.</p>'+
         '<div class="exit-fields">'+
         '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
@@ -52,6 +52,7 @@
       this.scenes.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;this.$('exit-destination').append(o)});
       this.$('exit-draw').addEventListener('click',()=>{this.enabled=!this.enabled;this.$('exit-draw').classList.toggle('active',this.enabled);this.$('exit-draw').textContent=this.enabled?'CANCEL DRAW':'＋ DRAW EXIT';this.onStatus(this.enabled?'Exit drawing enabled. Drag over an exit on the scene.':'Exit drawing cancelled.');});
       this.$('exit-delete').addEventListener('click',()=>this.removeSelected());
+      this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());
       this.$('exit-export').addEventListener('click',()=>this.exportData());
       ['id','name','destination','entry','type','travel','direction','availability','feedback'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
       this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
@@ -143,8 +144,17 @@
       this.scene.exits.forEach(x=>{const b=x.bounds,selected=x.id===this.selectedId;c.save();c.strokeStyle=selected?'#ffe36e':'#55e6c1';c.lineWidth=selected?3:2;c.setLineDash(selected?[]:[7,4]);c.fillStyle=selected?'#ffe36e22':'#55e6c122';c.fillRect(b.x,b.y,b.width,b.height);c.strokeRect(b.x,b.y,b.width,b.height);c.fillStyle=selected?'#ffe36e':'#55e6c1';c.font='bold 14px Georgia';c.fillText(x.name||x.id,b.x+3,Math.max(14,b.y-5));c.restore()});
       if(this.drawing&&this.dragStart&&this.dragEnd){const b=rectFromPoints(this.dragStart,this.dragEnd);c.save();c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([5,3]);c.strokeRect(b.x,b.y,b.width,b.height);c.restore()}
     }
+    projectPatch(){return {sceneId:this.scene.id,exits:cloneExits(this.scene.exits),format:'lsj-scene-exit-patch-v1'};}
+    async copyProjectPatch(){
+      const payload=JSON.stringify(this.projectPatch(),null,2);
+      try{
+        if(!root.navigator?.clipboard?.writeText)throw new Error('Clipboard access is unavailable. Use DOWNLOAD BACKUP instead.');
+        await root.navigator.clipboard.writeText(payload);
+        this.onStatus('Project patch copied. Paste it into the Leisure Suit Juan project chat and I can apply it to canonical GitHub scene data.');
+      }catch(error){this.onStatus('COPY FAILED · '+error.message+' Use DOWNLOAD BACKUP instead.');}
+    }
     exportData(){
-      const payload={sceneId:this.scene.id,exits:cloneExits(this.scene.exits),format:'lsj-scene-exit-patch-v1'};
+      const payload=this.projectPatch();
       const blob=new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'});
       const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=this.scene.id+'-exits.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       this.onStatus('Project patch exported. Browser autosave remains active; GitHub canonical scene data is unchanged until this patch is reviewed and committed.');
