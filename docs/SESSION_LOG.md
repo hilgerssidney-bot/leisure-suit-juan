@@ -164,3 +164,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - No browser test or Production code deployment has been completed. GitHub Actions validation and live asset serving must be verified next.
 
 - Follow-up verification: Scene Lab validation run 50595206634 completed successfully; GitHub Pages deployment run 50595206613 completed successfully. The automated schema/navigation assertions passed. No browser visual QA or independent Cloudflare asset-store inspection is claimed.
+
+## 2026-12-20 — Living Room bookcase cupboard animation
+
+- Created a closed-cupboard overlay from the approved Living Room artwork. The 960×540 RGBA overlay is transparent outside the cabinet facade and covers the lockbox when applied.
+- Built `SC02_Bookcase_Cabinet_Animation_v01.zip` containing only the canonical overlay path and uploaded it to Dropbox `/Leisure Suit Juan/Deliverables/`; exact filename and 49,646-byte size verified.
+- Added canonical bookcase cabinet initial-open state and `closedAsset`; added OPEN/CLOSE verbs and state-aware LOOK feedback.
+- Scene Lab loads the overlay and animates its opacity over 220 ms to transition between open and closed. This is a crossfade, not a frame-by-frame hinge swing.
+- Added schema and Scene Lab regression assertions. Commits: `a41176a`, `2cdbea3`, `8b4c7c2`, `0842af4`.
+- CI/Pages deployment and live browser QA remain to be verified. User must import the ZIP through Production Upload Manager.
