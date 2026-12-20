@@ -24,7 +24,7 @@ Last reconciled: 2026-12-19
 - [x] Prepare 960×540 blockout background and JSON-free asset-only ZIP with exact `assets/scenes/scene-03-juans-garden/` path.
 - [ ] User imports `SC03_Juans_Garden_Blockout_assets_v01.zip` through Production Upload Manager.
 - [ ] After import confirmation, update canonical garden background asset path and verify asset delivery in browser.
-- [ ] Browser QA: Juan routes to house door, road gate, flower bed and flowerpot; Bóbi and Nigel roam independently without crossing obstacles or blocking interactions.
+- [ ] Browser QA: Juan routes to house door, road gate, flower bed and flowerpot; Bóbi roams independently without crossing obstacles or blocking interactions. Confirm Nigel is absent from the garden.
 - [ ] Integrate MariCarmen's gardening animation as a scene actor and verify placement/scale against the retained flowering shrub.
 - [ ] Review final scene art, hotspots and interaction states with user before marking scene complete.
 
@@ -34,7 +34,7 @@ Last reconciled: 2026-12-19
 - [x] Add Juan's Garden as a Scene Lab `draft` with 960×540 walk-plane, initial obstacle geometry, entry point, house-door/gate/flower-bed/MariCarmen/pot hotspots, and Bóbi/Nigel actor definitions. No exit destinations were invented.
 - [ ] Replace the generic draft placeholder with approved garden blockout artwork and import it through Upload Manager.
 - [ ] Integrate MariCarmen's gardening animation as a visible scene actor/prop without losing the approved shrub composition.
-- [ ] Browser-test Juan, Bóbi and Nigel movement, interaction approach points, hotspot selection and mobile rendering; then refine geometry from observed QA.
+- [ ] Browser-test Juan and Bóbi movement, MariCarmen's gardening placement, interaction approach points, hotspot selection and mobile rendering; confirm Nigel is absent. Refine geometry from observed QA.
 
 ## Rules
 - Do not mark an item complete without evidence.
