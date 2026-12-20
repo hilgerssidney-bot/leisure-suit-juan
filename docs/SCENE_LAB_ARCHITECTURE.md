@@ -99,3 +99,14 @@ The first shared-schema slice is committed:
 - The export is read-only. It downloads one JSON file with per-scene exits, actor/NPC scaling multipliers and source timestamps. Missing cloud drafts are represented as `null`; they are not replaced with canonical values.
 - The Upload Manager password is entered in the existing scale panel and is used only for the browser requests. It is not embedded in source or included in the export.
 - Export is a backup/transfer step, not a publish. Review and merge into `data/scenes/scenes.js` is still required before GitHub publication.
+
+
+## Reviewed Cloudflare scene draft publishing — 20 Dec 2026
+
+- Scene Lab's all-scene export is read-only and retrieves per-scene exits and scaling from Cloudflare ASSET_STORE.
+- A reviewed export dated `2026-12-20T13:10:58.283Z` was merged into canonical `data/scenes/scenes.js`.
+- Exit data was imported for Bedroom, Living Room, Juan's Garden and Outside Juan's Garden. All destination scene IDs resolve to active catalog entries and all target entry points exist.
+- Scaling multipliers were imported only where the export contained a cloud draft. A missing scaling draft means preserve canonical values, not reset them.
+- El Pirata remains draft and has no exported exits/scaling. Empty availability strings are preserved verbatim.
+- The cloud draft records are not deleted by canonical publishing. The GitHub commit is the reviewed canonical snapshot; subsequent cloud edits require a fresh export and review.
+- This is authoring-data publication only. It does not imply the legacy playable runtime has gained these scene transitions.
