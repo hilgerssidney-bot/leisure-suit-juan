@@ -554,3 +554,9 @@ Last reconciled: 2026-12-20
 - [x] Removed its canonical scene definition, Scene Bible entry, Scene Lab-specific portrait/dialogue adapters, legacy playable-scene entry and hotspot array, runtime hotspot mapping, and background asset.
 - [x] Updated schema and runtime-adapter tests to reflect the four remaining canonical scenes and Bedroom-only legacy playable runtime.
 - [ ] Run CI and inspect the deployed Scene Lab/game after publication. Historical documentation references remain as project history and are not active scene registrations.
+
+
+## Sergio patinete return location — confirmed 20 Dec 2026
+- [x] Set the final ride-card return location to `outside-juans-garden`.
+- [x] Reuse the exact existing arrival entry point `from-juans-garden` at `(505, 500)`, facing `down`; no duplicate anchor created.
+- [ ] Author explicit scooter route edges to Outside Juan's Garden from approved source locations before enabling the final-credit destination.
