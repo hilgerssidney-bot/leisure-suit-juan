@@ -254,7 +254,7 @@ function updateMaricarmen(now){
  if(maricarmen.paused){if(maricarmen.resumeAt&&now>=maricarmen.resumeAt)resumeMaricarmen();return;}
  if(now-maricarmen.lastFrameAt>=MARICARMEN_FRAME_MS){maricarmen.frame=(maricarmen.frame+Math.floor((now-maricarmen.lastFrameAt)/MARICARMEN_FRAME_MS))%maricarmenFrames.length;maricarmen.lastFrameAt=now;}
 }
-function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
+function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
 function openMariCarmenConversation(){
  setSpeaker('JUAN');say('MariCarmen pauses her gardening and turns her attention to Juan.');
  contextMenu.replaceChildren();contextMenu.dataset.conversation='maricarmen';
