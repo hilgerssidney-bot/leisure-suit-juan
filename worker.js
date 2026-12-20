@@ -87,8 +87,18 @@ function sceneCors(request) {
   return {"access-control-allow-origin":origin,"access-control-allow-methods":"GET, PUT, OPTIONS","access-control-allow-headers":"content-type, x-asset-admin-password","access-control-max-age":"600","vary":"Origin"};
 }
 function sceneResponse(data,status,request){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...sceneCors(request)}})}
-function validSceneDraft(sceneId,value){
-  if(!["bedroom","el-pirata","living-room"].includes(sceneId))return "Unknown scene.";
+async function getSceneBible(env,url){
+  try{
+    const response=await env.ASSETS.fetch(new Request(new URL("/data/scenes/scene-bible.json",url)));
+    if(!response.ok)return null;
+    const bible=await response.json();
+    if(!bible||!Array.isArray(bible.scenes))return null;
+    return new Set(bible.scenes.filter(s=>s&&s.status!=="archived"&&typeof s.id==="string"&&/^[a-z0-9-]{1,64}$/.test(s.id)).map(s=>s.id));
+  }catch{return null;}
+}
+async function validSceneDraft(sceneId,value,sceneIds){
+  if(!sceneIds)return "Scene catalog unavailable.";
+  if(!sceneIds.has(sceneId))return "Unknown scene.";
   if(!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.exits))return "Expected an exits array.";
   if(value.exits.length>100)return "Maximum 100 exits per scene.";
   const ids=new Set();
@@ -99,7 +109,7 @@ function validSceneDraft(sceneId,value){
     const b=exit.bounds;
     if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
     for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
-    if(exit.destinationSceneId&&!['bedroom','el-pirata','living-room'].includes(exit.destinationSceneId))return "Unknown destination scene.";
+    if(exit.destinationSceneId&&!sceneIds.has(exit.destinationSceneId))return "Unknown destination scene.";
     if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
     if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
     if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
@@ -110,11 +120,13 @@ async function sceneDraft(request,env,url,sceneId){
   const key="scene-exit-draft:v1:"+sceneId;
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
   if(!["GET","PUT"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
+  const sceneIds=await getSceneBible(env,url);
+  if(!sceneIds||!sceneIds.has(sceneId))return sceneResponse({error:sceneIds?"Unknown scene.":"Scene catalog unavailable."},sceneIds?404:503,request);
   if(request.method==="PUT"){
     if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
     let body;try{const raw=await request.text();if(raw.length>65536)return sceneResponse({error:"Draft is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
-    const problem=validSceneDraft(sceneId,body);if(problem)return sceneResponse({error:problem},400,request);
+    const problem=await validSceneDraft(sceneId,body,sceneIds);if(problem)return sceneResponse({error:problem},400,request);
     const serialized=JSON.stringify({sceneId,exits:body.exits,updatedAt:new Date().toISOString(),format:"lsj-scene-exit-draft-v1"});
     if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
     try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,updatedAt:JSON.parse(serialized).updatedAt},200,request)}catch{return sceneResponse({error:"Could not save scene draft."},503,request)}
@@ -191,7 +203,7 @@ export default {
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname.startsWith("/__updates/api/scenes/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
-      if(!["bedroom","el-pirata","living-room"].includes(sceneId))return sceneResponse({error:"Unknown scene."},404,request);
+      const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId))return sceneResponse({error:"Unknown scene."},404,request);
       if(request.method==="OPTIONS")return sceneDraft(request,env,url,sceneId);
       if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
