@@ -78,7 +78,7 @@ test('complete flow arrival stops at the scooter anchor and switches directly to
  assert.match(html,/function arrival\(p\)/);
  assert.match(html,/Destination arrival: Juan rides in from LEFT/);
  assert.match(html,/animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\)/);
- assert.match(html,/function dismount\(p\)\{phase='dismounted';x=arrivalAnchor\.x-55;draw\(\);add\('Juan stapt direct over naar zijn wandelpose\. De patinette blijft geparkeerd op de aankomstplek\.'\);p\.complete\(\);\}/);
+ assert.match(html,/function dismount\(p\)\{backgroundIndex=0;phase='dismounted';x=arrivalAnchor\.x-55;draw\(\);add\('Juan stapt direct over naar zijn wandelpose\. De patinette blijft geparkeerd op de aankomstplek\.'\);p\.complete\(\);\}/);
  assert.match(html,/phase==='idle'\|\|phase==='approach'\|\|phase==='dismounted'/);
  assert.match(html,/dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'/);
  assert.doesNotMatch(html,/playReverse|REVERSE BOARDING|COMPLETE DISMOUNT/);
