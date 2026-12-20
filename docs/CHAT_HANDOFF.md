@@ -776,3 +776,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Next: check Scene Lab validation run; then hard-refresh Production Scene Lab, inspect the imported background and walk Juan from the entry around the sofa toward the Bedroom door and garden doors. Adjust geometry only from observed QA.
 
 - Verification update: Scene Lab CI run 50595206634 passed; GitHub Pages deployment run 50595206613 passed for the revised source. This does not verify live browser visuals, Cloudflare asset presence or production runtime movement. User browser QA is still required.
+
+
+## MariCarmen — master approved and full production authorized — 20 Dec 2026
+
+- User approved revised character sheet v02, specifically the glamorous night-out outfit with sheer pantyhose. The garden bikini state remains unchanged.
+- Master reference saved and verified in Dropbox: `/Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Character-Sheet_v02.png` (2,521,184 bytes; 1536×1024 PNG).
+- User explicitly authorized full-resolution production: complete applicable asset set including transparent individual poses/frames, directional walk cycles, idle, talk, facial expression portraits and relevant interactions, across both approved outfit states.
+- Design status: approved; full production authorized. Do not call assets complete or game-ready until all individual files, dimensions, alpha, frame alignment, previews and manifest have passed QA. Game integration and in-game approval remain separate.
+- MariCarmen-specific wardrobe rule: sheer pantyhose are part of the glamour/night-out outfit; keep the garden bikini state as approved on master sheet v02.
+- Production must follow `docs/NPC_ASSET_PRODUCTION_STANDARD.md`; inspect actual Juan assets and renderer before locking canvases. No unrelated scene/code changes authorized.
