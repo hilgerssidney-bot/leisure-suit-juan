@@ -113,3 +113,15 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - User confirmed the four currently approved Scene Lab scenes should be active: Juan’s Bedroom, Juan’s Living Room, Juan’s Garden and Outside Juan’s Garden.
 - El Pirata is intentionally `draft`, not an active exit destination.
 - This changes Scene Bible availability/exit validation only. It does not by itself approve new exits, route connections, or playable-runtime integration.
+
+
+## Cloudflare scene drafts published to canonical data — 20 Dec 2026
+
+- Reviewed the read-only export `leisure-suit-juan-cloud-scene-drafts.json`, exported from Cloudflare ASSET_STORE at `2026-12-20T13:10:58.283Z`.
+- Published the authored exits for Bedroom, Living Room, Juan's Garden and Outside Juan's Garden into `data/scenes/scenes.js`. All referenced destination scenes are active and all target entry-point IDs exist.
+- The latest cloud Bedroom draft is authoritative over the earlier hand-authored patch: its exit rectangle is `{x:842,y:111,width:103,height:251}` and directionality is `one-way` (not y=108 / two-way-explicit).
+- Living Room now has separate one-way exits to Juan's Garden and Bedroom. Garden has separate one-way exits to Living Room and Outside Juan's Garden. Outside Juan's Garden has a one-way return gate to Garden. No reciprocal geometry or links were invented.
+- Published cloud scaling where present: Bedroom actor/NPC 1.0/1.0; Garden 1.0/1.1; Outside Juan's Garden 0.95/1.8. Living Room had no cloud scaling draft, so its existing actor multiplier 0.90 was preserved and no NPC multiplier was added. El Pirata had no cloud exits or scaling draft and remains unchanged/draft.
+- Export fields with empty `availability` strings remain empty; no conditions were inferred.
+- Cloud export timestamps are recorded in the handoff. Cloud drafts remain stored separately; this commit publishes a reviewed snapshot and does not delete or rewrite the cloud drafts.
+- Browser QA of each exit rectangle and in-game traversal remains pending.
