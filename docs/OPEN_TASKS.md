@@ -178,3 +178,19 @@ Last reconciled: 2026-12-19
 - [ ] Design and author Juan's Garden as a separate outdoor Scene Lab scene; decide independently whether a scooter is present.
 - [ ] Define explicit exits and target entry anchors between the three home scenes. Do not infer reciprocal links.
 - [ ] Add canonical scene records only after scene design/asset decisions are approved; do not invent IDs or route links.
+
+
+## Scene 2 — Juan's Living Room — 20 Dec 2026
+
+- [x] Create the first clean 960×540 Living Room background and SC02 v02 asset package (base, bump/normal, walkable mask, depth map, hotspot-ID map, annotated floorplan, manifest).
+- [x] Upload `SC02_LivingRoom_assets_v02.zip` to Dropbox Deliverables and verify the exact file (1,057,266 bytes). Use v02, not the superseded v01 mockup.
+- [x] Add canonical `living-room` scene with 13 hotspots, floor/obstacle polygons, depth scale and Juan entry point.
+- [x] Add Bóbi and Nigel as enabled roaming actors with their existing sprite paths and separate spawns.
+- [x] Add Living Room to Scene Lab selector/background loading and door interaction feedback.
+- [x] Add schema and navigation regression assertions; Scene Lab CI run 50593066061 passed.
+- [ ] Wait for GitHub Pages deployment run 50593066065 to complete, then verify the Production Scene Lab URL.
+- [ ] Import `SC02_LivingRoom_assets_v02.zip` through Production Upload Manager and verify all files are applied at their exact paths.
+- [ ] Browser QA: Juan, Bóbi and Nigel spawn and roam without crossing furniture; check route to garden doors, hotspot hit areas and background loading on desktop/Android.
+- [ ] Refine walkable polygons, obstacle footprints and hotspot bounds from browser QA.
+- [ ] Create separate Bathroom and Garden scene records before assigning either Living Room door an exit destination/arrival anchor.
+- [ ] Improve the procedural bump/normal map and calibrate depth map; current renderer only softly composites the bump image and does not sample the map PNGs for lighting/navigation/hit testing.
