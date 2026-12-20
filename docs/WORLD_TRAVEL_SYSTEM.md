@@ -482,3 +482,12 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - The ride credit remains unchanged during ride-in and throughout the dismount animation. It is committed only when the dismount hook calls its completion callback, after which `onComplete` fires.
 - The bridge now explicitly closes the mounted navigation UI when a destination is confirmed, as well as on cancellation/failure.
 - Expanded bridge regression coverage for navigation closure, the separate dismount hook, and credit timing. This is still a host-injected orchestration layer; the playable runtime has not been wired to it and no new locations/routes/assets were created.
+
+
+## Temporary same-location patinete test loop — 20 Dec 2026
+
+- User approved using Outside Juan's Garden as both the temporary departure and arrival location until additional scenes are ready.
+- Added one explicit, directed scooter self-connection to the existing outside-juans-garden world-location metadata. It targets the already-authored from-juans-garden entry point at (505, 500), facing down; no new coordinates, scooter placement, scene or reciprocal edge is invented.
+- Extended the canonical world-index builder to ingest explicitly authored worldLocation.connections alongside existing scene exits. This keeps the test loop data-driven and validates its target entry point through the existing World Registry.
+- The Travel Manager/bridge already supports same-scene plans: after ride-out completes it proceeds to arrival without reloading the scene. The host still needs to provide the actual animation callbacks and playable runtime wiring.
+- This self-loop is a temporary QA route, not proof that USE PATINETE is playable. Do not activate it in the legacy Bedroom-only runtime, issue ride cards, or deploy the Worker as part of this metadata change.
