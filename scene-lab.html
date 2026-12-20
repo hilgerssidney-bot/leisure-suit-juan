@@ -252,7 +252,9 @@ function resumeMaricarmen(){maricarmen.paused=false;maricarmen.interaction=false
 function updateMaricarmen(now){
  if(sceneIds[scene]!=='juans-garden')return;
  if(maricarmen.paused){if(maricarmen.resumeAt&&now>=maricarmen.resumeAt)resumeMaricarmen();return;}
- if(now-maricarmen.lastFrameAt>=MARICARMEN_FRAME_MS){maricarmen.frame=(maricarmen.frame+Math.floor((now-maricarmen.lastFrameAt)/MARICARMEN_FRAME_MS))%maricarmenFrames.length;maricarmen.lastFrameAt=now;}
+ // Frame 06 is the clearest sustained water-pour moment in the approved ten-frame loop.
+ const frameDuration=maricarmen.frame===5?5000:MARICARMEN_FRAME_MS;
+ if(now-maricarmen.lastFrameAt>=frameDuration){maricarmen.frame=(maricarmen.frame+1)%maricarmenFrames.length;maricarmen.lastFrameAt=now;}
 }
 function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
 function openMariCarmenConversation(){
