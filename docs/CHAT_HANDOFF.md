@@ -992,3 +992,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Scene Lab now selects the LOOK portrait on LOOK, TALK portrait during the conversation, and return portrait is prepared for the gardening state; Juan's speaker portrait returns when the interaction ends.
 - Code commit: `a6d00f9eddef21e525f807cf0e221df42bad341e`.
 - Facial PNGs are packaged in `MariCarmen_NPC-004_Facial_Expressions_ASSETS_NO_JSON.zip`; the package still needs importing through Production Upload Manager before browser QA. Do not mark the feature live or tested until import and mobile/desktop checks pass.
+
+
+## MariCarmen TALK placeholder greeting (20 December 2026)
+- User confirmed full dialogue content will be designed later in a dedicated Interaction Lab.
+- For Scene Lab testing only, TALK now pauses the gardening animation, selects MariCarmen's TALK portrait, and displays the temporary greeting: “Hola, Juan! Even een pauze van het tuinieren.” with an End conversation control.
+- This is explicitly a temporary test interaction, not approved story dialogue. Do not expand it into dialogue branches or canon until the Interaction Lab work.
+- Regression assertions added for the greeting.
+- Code commit: `25eede973b4c7ac88e3d022bff4ee2c0bf7b4117`; test commit: `7dc47db7e3cbbbc06d0e4dc75071d217e1c66e20`.
+- Await CI and GitHub Pages deployment, then browser QA.
