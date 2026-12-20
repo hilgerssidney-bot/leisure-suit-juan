@@ -140,6 +140,6 @@ test('Outside Juan’s Garden declares the canonical parked patinete and Scene L
   assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.position)),{x:790,y:465});
   assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.approach)),{x:730,y:500});
   const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
-  assert.match(lab,/assets\\/patinette\\/juan-patinette-parked\\.png/);
-  assert.match(lab,/actors\\.push\\(\\{footY,draw\\(\\)\\{ctx\\.drawImage\\(parkedPatinete/);
+  assert.ok(lab.includes("assets/patinette/juan-patinette-parked.png"));
+  assert.ok(lab.includes("actors.push({footY,draw(){ctx.drawImage(parkedPatinete"));
 });
