@@ -703,3 +703,11 @@ Last reconciled: 2026-12-20
 - Updated `patinete-flow-preview.html`: after the ride-in brakes at the original parking anchor `(875,500)`, the renderer immediately switches from the ride cycle to the existing idle/walking Juan sprite. The parked patinette remains visible at the destination. The runtime bridge then completes the dismount phase and commits the ride credit.
 - The mounted pause is 2 seconds before the destination selector opens. No production runtime, player saves, inventory, binary assets or Cloudflare Worker were changed.
 - Regression test now verifies the stop anchor, direct walking-state switch, parked scooter and absence of reverse-boarding UI/hooks.
+
+
+## Approved Outside Juan's Garden patinette parking reference — 20 Dec 2026
+
+- User visually confirmed the parked patinette placement beside the right-side tree in Scene Lab. Treat the current placement as approved, not provisional.
+- Canonical scene anchor remains `(875,500)` with approach point `(800,500)`. The approved screenshot shows both wheels grounded on the paving, clear access from the street, and separation from Sergio.
+- Use this as the visual placement/ground-contact reference when composing future scooter-enabled scenes. Preserve the one-patinette world rule; do not pre-place duplicates at destinations.
+- No coordinate or artwork change was needed for this approval.
