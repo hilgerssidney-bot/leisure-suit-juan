@@ -12,6 +12,16 @@
    if(!this.cache.has(path)){const image=new this.ImageCtor();image.src=this.assetUrl(path);this.cache.set(path,image);}
    return this.cache.get(path);
   }
+  drawCharacters(ctx,sceneId,scaleAt=()=>1){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   (scene.characters||[]).filter(character=>character.enabled!==false&&character.spawn&&character.sprite&&character.sprite.idle).forEach(character=>{
+    const image=this.image(character.sprite.idle);if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
+    const footY=character.spawn.y;
+    const height=(character.scale&&character.scale.height||100)*scaleAt(footY)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
+    const width=height*image.naturalWidth/image.naturalHeight;
+    ctx.save();if(character.spawn.facing==='left'){ctx.translate(character.spawn.x,footY);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,character.spawn.x-width/2,footY-height,width,height);ctx.restore();
+   });
+  }
   draw(ctx,sceneId,objectState){
    const scene=this.registry.get(sceneId);if(!scene)return;
    Object.entries(scene.states||{}).forEach(([key,definition])=>{
