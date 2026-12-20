@@ -694,3 +694,10 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Copy/export is not a GitHub publish. Canonical `data/scenes/scenes.js` changes only after review and a separate GitHub commit. Direct in-page publishing requires a separately authenticated GitHub integration; never expose credentials in client code.
 - Browser-local drafts do not sync between devices or browser profiles. Worker-backed cross-device persistence is a separate future task requiring Worker deployment.
 - Never infer exit destinations or reverse links.
+
+## Scene Lab cloud draft sync — implementation staged, not deployed
+
+- User approved proceeding with the next task: secure cloud persistence for Exit Editor drafts.
+- Implementation adds per-scene Worker KV draft endpoints using the existing Upload Manager admin password, exact GitHub Pages origin allow-list, bounded JSON payloads and server-side validation. Browser holds the password in tab memory only.
+- Cloud drafts are separate from player Game State and canonical scene definitions. The feature does not publish to GitHub; project patches remain explicitly reviewed and applied separately.
+- Worker changes require a manual Production deployment through `.github/workflows/deploy-worker.yml` with `deploy_production=true`. Do not claim cloud sync is live until deployment and browser verification succeed.
