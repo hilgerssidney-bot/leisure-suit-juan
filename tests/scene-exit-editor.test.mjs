@@ -118,4 +118,5 @@ test('Exit Editor lets authors select, move and resize existing rectangles on th
   assert.match(source,/Selected exit updated and saved/);
   assert.match(source,/Exit edit cancelled/);
   assert.match(source,/handles\.forEach/);
+  assert.match(source,/suppressNextClick/);
 });
