@@ -134,8 +134,15 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
 
+
+
+**Character sheet — first visual draft (20 December 2026)**
+- Generated a first VGA-style pixel-art character-sheet draft showing MariCarmen's garden bikini state and glamorous night-out state, portrait expressions, turnaround views and example animation poses.
+- Status: Visual draft for review only. The sheet is not a production sprite pack; individual transparent frames, consistent frame dimensions, clean silhouettes and runtime-ready exports still need to be created after the user approves the design.
+- Review focus: preserve her petite adult silhouette and blonde updo across both outfits; verify the face, outfit details, palette and sprite readability at game scale.
+
 **Visual production**
-- Character design reference: Pending.
+- Character design reference: Pending approval of the generated first visual draft.
 - Portrait required: Yes, if recurring dialogue uses the speaker panel.
 - Required poses: Gardening idle/work pose, walk, talk, glamorous night-out state and facial expressions.
 - Transparent asset paths: To be assigned after design approval.
