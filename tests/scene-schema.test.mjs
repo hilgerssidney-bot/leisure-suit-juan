@@ -91,6 +91,8 @@ test('canonical world-location metadata classifies all scenes and registers only
   }
   const outside=scenes.find(item=>item.id==='outside-juans-garden');
   assert.ok(outside.entryPoints.some(point=>point.id==='from-juans-garden'&&point.x===505&&point.y===500&&point.facing==='down'),'Sergio return must reuse the exact existing Outside Juan’s Garden arrival anchor');
+  assert.ok(outside.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x===800&&point.y===500&&point.facing==='right'),'Patinete arrival must use the authored scooter approach anchor, not the garden-gate entry');
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(outside.worldLocation.scooterAccess,true);
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
