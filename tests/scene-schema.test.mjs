@@ -137,8 +137,8 @@ test('canonical hotspot state keys must reference declared scene states',()=>{
 test('Outside Juan’s Garden declares the canonical parked patinete and Scene Lab renders it as a depth-sorted actor',()=>{
   const outside=scenes.find(scene=>scene.id==='outside-juans-garden');
   assert.equal(outside.scooter.present,true);
-  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.position)),{x:755,y:465});
-  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.approach)),{x:700,y:500});
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.position)),{x:850,y:465});
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.approach)),{x:800,y:500});
   const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
   assert.ok(lab.includes("assets/patinette/juan-patinette-parked.png"));
   assert.ok(lab.includes("actors.push({footY,draw(){ctx.drawImage(parkedPatinete"));
