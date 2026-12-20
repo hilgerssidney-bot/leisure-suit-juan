@@ -1421,3 +1421,4 @@ Implementation note: the current production `index.html` runtime is still a lega
 - A source cleanup commit had removed the El Pirata scene definition even though the agreed status is `draft`, not deleted. Restored its existing scene definition from the preceding canonical source while preserving the four active scenes and current garden character composition.
 - Added regression coverage that the canonical scene catalog contains five definitions: four active scenes plus El Pirata as an editable draft with no authored exits.
 - El Pirata remains non-playable as an exit destination while still available for Scene Lab authoring. No runtime behavior was changed by this restoration.
+- After arrival, the tester now switches its source selector to the destination scene and preselects the unique exit back to the scene Juan just left. The travel-history stack is preserved, so the next click can test the return immediately.
