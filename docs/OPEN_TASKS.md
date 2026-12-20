@@ -590,3 +590,11 @@ Last reconciled: 2026-12-20
 - [x] Record that Juan's Garden and Teatro Chapí are not scooter locations under this selection; preserve the existing scooter at Outside Juan's Garden.
 - [ ] When authoring each selected scene, add a separate scooter object/hotspot and explicitly design its scene position and player approach point; do not guess coordinates now.
 - [ ] Only after scene definitions and entry anchors exist, author and validate directed scooter route edges and map positions.
+
+
+## Patinete runtime bridge follow-up — 20 Dec 2026
+- [x] Add an explicit dismount animation callback after destination ride-in/braking; keep the ride credit unchanged until that callback completes.
+- [x] Close mounted navigation explicitly on destination confirmation.
+- [x] Add regression coverage for callback order, navigation closure and post-dismount credit commit.
+- [ ] Verify the new bridge regression tests in GitHub Actions. Latest observed runs were queued; do not mark validation passed until a completed green run is available.
+- [ ] Wire the tested bridge into the playable runtime with real actor animation, scene transition and player Game State adapters. Keep patinete travel disabled until the ride-card state and explicitly authored source/destination route data are connected.
