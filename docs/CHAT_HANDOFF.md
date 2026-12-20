@@ -1318,3 +1318,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Source commit: `70c27d0fed1810969e2735d80190b93af2b5361b`.
 - GitHub Pages deployment is automatic on push to `main`; production Cloudflare Worker deployment is a separate manual workflow and is not required for this static Scene Lab UI change.
 - Next: user opens Scene Lab, enters the password in Character Scale, downloads the export, and attaches the JSON here. Then inspect all drafts, merge valid exit/scaling data into canonical scene definitions, run tests, update docs and publish.
+
+
+## Scene Lab → World Registry automation foundation — 20 Dec 2026
+
+- Added `js/scene/scene-world-index.js`: `LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry)` builds the World Registry from canonical Scene Registry scenes with explicit `worldLocation` metadata.
+- Scene-local exits become cross-location connections only when the source and target both have explicit world metadata and the exit contains an explicit travel mode and target entry-point ID. Existing World Registry validation checks the target entry point and scooter constraints.
+- Added `tests/scene-world-index.test.mjs` and included source/test in Scene Lab CI.
+- No world metadata or route records were added to `data/scenes/scenes.js`; no new destination becomes selectable. This is an indexing foundation, not live Scene Lab cloud-draft integration or playable patinete travel.
+- CI pending at handoff. No deployment requested or performed.
