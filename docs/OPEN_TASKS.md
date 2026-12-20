@@ -361,3 +361,15 @@ Last reconciled: 2026-12-19
 - [x] Include the tests in Scene Lab CI and push path filters.
 - [ ] Verify the latest CI run for this change before treating the foundation as validated.
 - [ ] Author the actual world connections and entry anchors only after explicit route decisions; do not infer them from legacy transitions.
+
+
+## Dynamic World Registry — 20 Dec 2026
+
+- [x] Make the destination catalogue data-driven and dynamically extensible, with no fixed scene list in runtime code.
+- [x] Add explicit world-location registration with canonical scene references, environment, scooter access and directed connection data.
+- [x] Validate destination location and target scene entry-point references without inferring reverse links.
+- [x] Add discovery/story-flag/ride-credit filtering, including the reserved final return ride.
+- [x] Load the World Registry in the game page and add dedicated CI tests.
+- [ ] Verify latest CI run for the dynamic registry and connection test suite.
+- [ ] Author world-location records, map positions and route connections only as scenes and links are explicitly approved.
+- [ ] Build the navigation UI and Travel Manager on top of the dynamic registry.
