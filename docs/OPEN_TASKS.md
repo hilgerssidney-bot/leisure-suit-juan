@@ -3,6 +3,7 @@
 Last reconciled: 2026-12-19
 
 ## Active
+- [x] Add direct on-scene selection, dragging to move, and edge/corner handles to resize existing Scene Lab exits. Persist edits to the per-scene browser/cloud draft. Automated source regression test added; live mouse/touch QA remains pending.
 - [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and El Pirata retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
 - [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
 - [ ] Deploy the Worker API to Production after explicit approval, then verify cloud connect/save/restore from Scene Lab on mobile and desktop.
