@@ -118,7 +118,7 @@
         rect("television","Television",35,220,105,145,"An old CRT television. It looks ready for a night of questionable programming."),
         rect("tv-cabinet","TV cabinet",0,330,180,145,"A sturdy wooden cabinet full of tapes and old electronics.",["LOOK","OPEN","CLOSE"]),
         rect("bookcase","Bookcase",390,125,255,235,"A crowded bookcase with novels, travel guides and a few suspiciously glossy magazines."),
-        rect("bookcase-cabinet","Bookcase cupboard",390,245,255,115,"The lower cupboard stands open. Inside, among old linens and keepsakes, sits a small metal lockbox.",["LOOK"]),
+        rect("bookcase-cabinet","Bookcase cupboard",390,245,255,115,"The lower bookcase cupboard.",["LOOK","OPEN","CLOSE"],{stateKey:"bookcaseCabinetOpen",approach:[{x:650,y:380},{x:660,y:390}]}),
         rect("lockbox","Small metal lockbox",495,285,50,38,"A small metal lockbox sits inside the open cupboard. Its brass keyhole is unusually clean. It belonged to Juan's father, but the lock will not yield.",["LOOK","OPEN","USE"],{approach:[{x:650,y:380},{x:660,y:390}]}),
         rect("castle-picture","Castle picture",870,60,90,165,"A framed view of Villena's castle, proudly watching over the room."),
         rect("potted-plant","Potted plants",0,150,185,215,"Several leafy plants soften the corners of the room."),
@@ -128,7 +128,7 @@
       ],
       exits:[],
       states:{
-        bookcaseCabinet:{initial:"open",openAsset:"assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Open_Overlay.png",visual:"open-in-base-art"}
+        bookcaseCabinet:{initial:"open",closedAsset:"assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png",animation:{type:"crossfade",durationMs:220},visual:"base-art-is-open"}
       },
       depth:{scaleByFootY:[{y:350,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
     }
