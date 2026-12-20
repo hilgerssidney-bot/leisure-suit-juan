@@ -1529,3 +1529,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Preview page restored to original full-height draw, removed 685/724 scale multiplier, cache v6-original. Re-import v03 via Upload Manager is still required to replace imported v02 assets.
 - Original artwork's wheel silhouette baseline is consistent near y=582–583, but Juan's torso pose intentionally changes height. Do not claim that padding alone resolves torso bob. Next art fix must preserve entire frame and align rider upper body relative to scooter, or revise sprite artwork.
 - No production Worker deployment and no playable runtime integration.
+
+## Villena patinette transit interstitials — 20 Dec 2026
+- User approved Villena as the setting for two non-interactive travel interstitial screens.
+- Created two separate 960×540, 256-colour scenery assets with no baked-in Juan: old-town street (ride right-to-left), then plaza/fountain (ride left-to-right). Asset paths are under `assets/scenes/patinette-transit/`.
+- Asset-only package: `LSJ_Villena_Patinette_Transit_Scenery_v01.zip`. Awaiting user import via Upload Manager.
+- Added ordered `transitStages` to patinette travel plans and sequential `onTransitScene` callbacks to PatineteRuntimeBridge. Host must animate Juan across each transit screen and complete each stage only after he exits the proper edge.
+- Existing runtime is still not wired to invoke the bridge in the playable game. No destination locations, routes, or walkable scenes were added. No Cloudflare Worker production deployment.
+- Automated regression tests were updated but have not yet been run in GitHub Actions. Browser QA awaits asset import and a route-preview/host-renderer implementation.
