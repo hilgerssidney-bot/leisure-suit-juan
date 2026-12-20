@@ -143,7 +143,7 @@
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
-      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true},scooter:{id:"rental-patinete",present:true,position:{x:790,y:465},approach:{x:730,y:500}},
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"from-juans-garden",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,position:{x:790,y:465},approach:{x:730,y:500}},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
       walkable:[poly("outside-garden-street",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
