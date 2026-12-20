@@ -388,7 +388,7 @@ Last reconciled: 2026-12-19
 - [x] Add selection, confirm, cancel and Escape-key cancellation callbacks.
 - [x] Load selector module and stylesheet from index.html.
 - [x] Add navigation model regression tests and include them in Scene Lab CI.
-- [ ] Verify the latest full Scene Lab CI run after adding the navigation UI tests.
+- [x] Verify Scene Lab CI run #146 (`50621189179`), job `156198998079`: 47 tests passed, 0 failed.
 - [ ] Wire the selector to the Travel Manager from the canonical playable runtime after mount animation completes.
 - [ ] Integrate ride-out/ride-in/dismount animations, scene switching, Sergio card inventory state and persistent player save state.
 - [ ] Author world-location map coordinates and route connections only when each location/connection is approved; no guessed geography.
