@@ -1156,3 +1156,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - User explicitly confirmed the scene is fully acceptable and may go into production.
 - Treat `outside-juans-garden` as production-approved and include it in the approved outdoor destination pool for world-map planning.
 - Do not treat this as route implementation: garden-gate connection, explicit route edges, scooter departure/arrival trajectories and target entry anchors remain to be authored. Preserve the existing scene and do not rebuild it unnecessarily.
+
+
+## Patinete travel screen direction — 20 Dec 2026
+
+- Universal rule confirmed: Juan always rides left to exit the source frame.
+- At every destination he always rides in from the left edge, moving into the scene.
+- Scene-specific arrival/braking/dismount/standing anchors remain authored per destination; the entry/exit side is not configurable per scene.
+- This does not change ordinary walking exits or Sergio's independent NPC walk-off sequence.
