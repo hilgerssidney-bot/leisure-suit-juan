@@ -1,3 +1,9 @@
+## Sergio conversation spacing and facing — 20 Dec 2026
+
+- Juan now approaches Sergio from a little farther away (left-side approach points at x=540/560) so their conversation has more breathing room.
+- Sergio's talk frames use their authored left-facing orientation toward Juan; idle and walk continue using the normal facing flip logic.
+- Scene Lab only. This does not implement the Interaction Manager or change the final dialogue system.
+
 ## MariCarmen temporary TALK walk-off test — 20 Dec 2026
 
 - TALK in the Garden Scene Lab now includes a temporary test choice: `TEST: Walk away and return in glamour`.
