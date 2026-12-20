@@ -664,3 +664,10 @@ Last reconciled: 2026-12-20
 
 - User rejected the scooter beside Sergio because Sergio obstructed access. Moved the parked patinette to the right, in front of the right-side tree: `(850,465)`. Juan's approach point is now `(800,500)`. Object anchor, interaction points, hotspot bounds, and hotspot approach points were updated. Sergio remains unchanged at `(675,470)`.
 - This is a new visual placement proposal awaiting browser screenshot QA; check clearance from the tree trunk and room to ride away before treating it as final.
+
+
+## Parked patinette ground contact revision — 20 Dec 2026
+
+- User feedback: the tree-side scooter appeared to float. Revised Outside Juan's Garden parking anchor to `(875,500)`, moving it closer to the right-side tree and lowering the wheel baseline to the scene ground line. Approach remains `(800,500)`; object anchor, interaction points and hotspot bounds/approaches updated.
+- Browser screenshot QA still required. Confirm both wheels contact the paving and the scooter reads as parked against the tree, not embedded in it.
+- Permanent scene-art requirement: every future scooter-enabled scene must reserve a dedicated parking footprint in the background composition, including ground contact, approach space and departure clearance. Add this to scene planning before backgrounds are finalized.
