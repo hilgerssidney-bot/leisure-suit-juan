@@ -66,3 +66,12 @@ Each scene definition owns:
 - Asset package filename clarification: the generated ZIP was SC02_LivingRoom_assets_v04.zip (7 PNGs). The earlier user-facing v05 label was a mistake. User has confirmed import; the assistant has not independently inspected Cloudflare KV contents.
 
 - Validation follow-up: GitHub Actions Scene Lab validation run 50595206634 completed successfully for test commit a89282f. GitHub Pages deployment run 50595206613 also completed successfully. This confirms schema/navigation regression tests and the Pages deployment workflow, not browser visual QA or Cloudflare asset-store contents.
+
+## Living Room bookcase cupboard animation — 20 Dec 2026
+
+- Added a transparent 960×540 closed-cupboard overlay at `assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png`. It replaces the open cupboard facade and hides the lockbox when the doors are closed; the canonical base artwork remains the open state.
+- Added canonical `bookcaseCabinet` state with initial `open`, a `closedAsset` reference and a 220 ms crossfade transition. The `Bookcase cupboard` hotspot now supports LOOK, OPEN and CLOSE.
+- Scene Lab loads the closed overlay, eases its alpha toward the requested state, and reports the current state on LOOK. Reset returns the cupboard to open. This is a smooth visual state transition, not a frame-by-frame hinged door rotation.
+- Asset-only ZIP: `SC02_Bookcase_Cabinet_Animation_v01.zip` (49,646 bytes), uploaded and verified in Dropbox `/Leisure Suit Juan/Deliverables/`. User must import/apply it through Production Upload Manager before the overlay can load in the live Scene Lab.
+- Source commits: canonical state `a41176a`; renderer `2cdbea3`; schema test `8b4c7c2`; Scene Lab test `0842af4`.
+- Automated validation/deployment status pending. No browser test or live asset-load verification is claimed.
