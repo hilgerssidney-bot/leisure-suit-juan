@@ -24,6 +24,8 @@
   class SceneExitEditor{
     constructor({canvas,view,scenes,onStatus}){
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
+      // Touch browsers otherwise interpret a drag on the scene as page scrolling.
+      this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
       this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
@@ -53,6 +55,7 @@
       this.canvas.addEventListener('pointerdown',e=>this.pointerDown(e),true);
       this.canvas.addEventListener('pointermove',e=>this.pointerMove(e),true);
       this.canvas.addEventListener('pointerup',e=>this.pointerUp(e),true);
+      this.canvas.addEventListener('pointercancel',e=>this.pointerCancel(e),true);
       this.canvas.addEventListener('click',e=>{if(this.enabled){e.preventDefault();e.stopImmediatePropagation()}},true);
       this.setScene(scenes[0].id);
     }
@@ -68,9 +71,10 @@
       return {x:clamp((e.clientX-r.left)*960/r.width,0,959),y:clamp((e.clientY-r.top)*540/r.height,0,539)};
     }
     pointerDown(e){
-      if(!this.enabled||e.button!==0)return;
+      if(!this.enabled||(e.pointerType==='mouse'&&e.button!==0))return;
       e.preventDefault();e.stopImmediatePropagation();this.drawing=true;this.dragStart=this.point(e);this.dragEnd=this.dragStart;
-      this.canvas.setPointerCapture?.(e.pointerId);this.paint();
+      try{this.canvas.setPointerCapture?.(e.pointerId)}catch{}
+      this.paint();
     }
     pointerMove(e){if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.paint()}
     pointerUp(e){
@@ -84,6 +88,11 @@
         this.render();this.onStatus('Exit rectangle created. Complete its destination and arrival-point fields.');
       }else this.onStatus('Rectangle too small. Drag a larger area.');
       this.dragStart=this.dragEnd=null;this.paint();
+    }
+    pointerCancel(e){
+      if(!this.drawing)return;
+      e.preventDefault();e.stopImmediatePropagation();this.drawing=false;this.dragStart=this.dragEnd=null;this.paint();
+      this.onStatus('Drawing cancelled by the browser. Try again without scrolling the page.');
     }
     selected(){return this.scene.exits.find(x=>x.id===this.selectedId)||null}
     select(id){this.selectedId=id;this.render()}
