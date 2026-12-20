@@ -1,3 +1,7 @@
+## Scene Lab exit direct manipulation
+
+- Added direct on-canvas editing for existing exit rectangles: tap/click inside to select, drag inside to move, and drag any of eight edge/corner handles to resize. Edits are clamped to the 960×540 scene, saved through existing per-scene draft persistence, and cancelled edits restore the original bounds. Selection and drawing remain distinct. Automated source regression test added; live desktop/mobile browser QA still required.
+
 # Leisure Suit Juan — Chat Handoff
 
 ## Scene Lab exit draft persistence — 20 Dec 2026
