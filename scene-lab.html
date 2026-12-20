@@ -130,6 +130,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and continue exploring Villena.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
+<script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
@@ -190,6 +191,7 @@ function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(s
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
+const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
 const travelEditor=new LSJSceneTravelEditor.SceneTravelEditor({scenes:LSJSceneData,onStatus:message=>say(message)});
@@ -533,9 +535,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  if(nigelActive()){const readyNigelFrames=nigelWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),nigelSprite=nigel.walking&&readyNigelFrames.length?readyNigelFrames[Math.floor(now/175)%readyNigelFrames.length]:nigelIdle;if(nigelSprite.complete&&nigelSprite.naturalWidth>0){actors.push({footY:nigel.y,draw(){const nh=nigelHeight(),nw=nh*(nigelSprite.naturalWidth/nigelSprite.naturalHeight);ctx.save();if(nigel.facing==='left'){ctx.translate(nigel.x,nigel.y);ctx.scale(-1,1);ctx.drawImage(nigelSprite,-nw/2,-nh,nw,nh);}else ctx.drawImage(nigelSprite,nigel.x-nw/2,nigel.y-nh,nw,nh);ctx.restore();}});}}
   actors.sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
  fctx.clearRect(0,0,960,540);
-if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
- fctx.save();fctx.beginPath();fctx.moveTo(355,365);fctx.lineTo(960,365);fctx.lineTo(960,455);fctx.lineTo(355,455);fctx.closePath();fctx.clip();fctx.drawImage(bg[1],0,0,960,540);fctx.restore();
-}
+sceneVisuals.drawForeground(fctx,sceneIds[scene]);
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
