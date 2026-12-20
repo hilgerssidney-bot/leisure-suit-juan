@@ -30,6 +30,13 @@ test('Scene Lab toolbar is moved directly below the scene view before the tool a
   assert.match(html,/const labToolbar=document\.getElementById\('lab-tools'\);\s*if\(labToolbar&&view\) view\.insertAdjacentElement\('afterend',labToolbar\);/);
   assert.ok(html.indexOf("wrapLabTool('scene-connection-tester'")<html.indexOf("view.insertAdjacentElement('afterend',labToolbar)"));
 });
+test('Game verbs and inventory sit directly below the scene, with lab accordions after them',()=>{
+  assert.match(html,/if\(gameControls&&view\)view\.insertAdjacentElement\('afterend',gameControls\);/);
+  assert.match(html,/if\(statusPanel&&gameControls\)gameControls\.insertAdjacentElement\('afterend',statusPanel\);/);
+  assert.match(html,/if\(accordion\)statusPanel\.insertAdjacentElement\('afterend',accordion\);/);
+  assert.ok(html.includes("document.getElementById('controls')"));
+  assert.ok(html.includes("document.getElementById('status-wrap')"));
+});
 test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('const hotspots=LSJSceneData.map(createSceneLabHotspots)'));
   assert.ok(html.includes('const sceneRegistry=new LSJSceneRegistry.SceneRegistry()'));
