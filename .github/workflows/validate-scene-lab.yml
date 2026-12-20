@@ -111,6 +111,16 @@ on:
       - "tests/scene-exit-editor.test.mjs"
       - "tests/scene-schema.test.mjs"
       - "tests/scene-lab-hotspot-consumer.test.mjs"
+      - "js/scene/runtime-scene-visuals.js"
+      - "js/scene/runtime-scene-actors.js"
+      - "tests/runtime-scene-visuals.test.mjs"
+      - "tests/runtime-scene-actors.test.mjs"
+      - "tests/runtime-gameplay-state-adapter.test.mjs"
+      - "tests/gameplay-state.test.mjs"
+      - "tests/patinete-route-preview.test.mjs"
+      - "tests/patinete-preview-page.test.mjs"
+      - "patinete-flow-preview.html"
+      - "patinete-route-preview.html"
       - ".github/workflows/validate-scene-lab.yml"
 
 permissions:
