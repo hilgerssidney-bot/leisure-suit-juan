@@ -39,7 +39,7 @@
       const distance=path.reduce((total,point,index)=>total+(index?Math.hypot(point.x-path[index-1].x,point.y-path[index-1].y):Math.hypot(point.x-actor.x,point.y-actor.y)),0);
       if(path.length>1&&distance>=(cfg.minTravel||40))best=path;
      }
-     if(best){actor.path=best;actor.walking=true;actor.facing=best[0].x<actor.x?'left':'right';}
+     if(best){actor.path=best;actor.walking=true;actor.frame=0;actor.lastFrameAt=now;actor.facing=best[0].x<actor.x?'left':'right';}
      else actor.nextAt=now+(cfg.minPauseMs||1800);
     }
     if(actor.walking&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame++;actor.lastFrameAt=now;}else if(!actor.walking&&actor.idleFrames.length){const min=actor.def.sprite.idleFrameMinMs||actor.def.sprite.frameMs||180,max=actor.def.sprite.idleFrameMaxMs||min;if(!actor.nextIdleFrameAt)actor.nextIdleFrameAt=now+min+this.random()*(max-min);else if(now>=actor.nextIdleFrameAt){actor.frame=(actor.frame+1)%actor.idleFrames.length;actor.lastFrameAt=now;actor.nextIdleFrameAt=now+min+this.random()*(max-min);}}
