@@ -80,7 +80,7 @@ test("Juan's Garden draft has walkable routes, find hotspot and independent roam
   }
   assert.ok(garden.hotspots.some(h=>h.id==='maricarmen-gardening'&&h.verbs.includes('TALK')));
   assert.ok(garden.hotspots.some(h=>h.id==='terracotta-pot'&&h.verbs.includes('PICK UP')&&h.verbs.includes('USE')));
-  assert.deepEqual(garden.exits,[]);
+  assert.equal(garden.exits.length,0);
   assert.ok(garden.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
