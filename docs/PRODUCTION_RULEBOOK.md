@@ -523,9 +523,12 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 ## World Map & Patinete Travel System — approved design direction, 20 Dec 2026
 
 - The confirmed game-world scope is Villena and El Morrón.
-- Every outdoor location has an electric rental scooter/patinete. Juan walks to it, opens its navigation interface, selects an available destination, and mounts the scooter, rides fully out of the current scene, then rides into the destination scene, brakes and dismounts. Juan and the scooter provide the visible transition; do not use an independent scene slide as the primary travel effect.
+- Scooters are optional and must be explicitly placed per outdoor scene; outdoor classification alone does not imply scooter access. Patinete travel is possible only while Juan owns Sergio's valid ride card with credits remaining.
+- USE PATINETE plays Juan's walk-to-scooter and mount animation first. Only once Juan is mounted does a separate navigation window open, presented as the scooter's own navigation system. The player then chooses an available outdoor destination.
+- On destination confirmation, close the navigation window and play Juan's ride-out until he fully exits the source frame. Only then load/reveal the destination scene; play ride-in, brake, and the reverse of the mount animation to dismount. Restore normal input only after dismount completes.
 - Use a connected point-and-click scene graph, not continuous open-world scooter driving and not teleportation.
-- The destination map is an illustrated, in-world navigation interface. Destination availability is controlled by discovery and story progression.
+- The destination selector is an illustrated, in-world navigation interface shown in its own window after Juan mounts the scooter. Destination availability is controlled by discovery and story progression; indoor locations are not patinete destinations.
+- Each completed journey costs one ride credit. Sergio offers 25 credits for one orange. With 2+ credits, all otherwise valid unlocked outdoor destinations may be selected. With exactly 1 credit, only the designated Sergio card-issuing/return location is selectable. Completing that return journey consumes the final credit; at 0 credits, travel is unavailable. Cancelling before destination confirmation does not consume a credit.
 - Scene Lab remains authoritative for scene-local scooter placement, hotspot, approach point, exits and arrival anchors. A World Registry owns cross-scene location IDs, map placement and route connections only. The runtime executes travel; player progress remains in player Game State; Scene Lab test state is isolated from player saves.
 - Do not invent specific locations, streets, roads, route topology, distances or travel times. These must be grounded in the approved location inventory and story design.
 - See `docs/WORLD_TRAVEL_SYSTEM.md` for the detailed system contract and acceptance criteria.
