@@ -491,3 +491,9 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Extended the canonical world-index builder to ingest explicitly authored worldLocation.connections alongside existing scene exits. This keeps the test loop data-driven and validates its target entry point through the existing World Registry.
 - The Travel Manager/bridge already supports same-scene plans: after ride-out completes it proceeds to arrival without reloading the scene. The host still needs to provide the actual animation callbacks and playable runtime wiring.
 - This self-loop is a temporary QA route, not proof that USE PATINETE is playable. Do not activate it in the legacy Bedroom-only runtime, issue ride cards, or deploy the Worker as part of this metadata change.
+
+
+## Opt-in patinete actor rendering — 20 Dec 2026
+- The legacy canvas renderer now routes actor drawing through a small adapter. `walking` remains the default and invokes the previous walk drawing logic unchanged.
+- A guarded `riding` mode advances the eight-frame patinete cycle and draws it using the current Juan actor's height scale and floor anchor. It is an integration seam only; the Travel Manager/runtime bridge does not yet switch the actor into this mode.
+- Browser validation must happen in the canonical Outside Juan's Garden scene after a controlled runtime preview exists. Do not treat the renderer seam as a playable patinete feature.
