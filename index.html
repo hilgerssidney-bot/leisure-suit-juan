@@ -147,7 +147,7 @@ function characterScale(footY){
 function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
-runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState);
+runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
