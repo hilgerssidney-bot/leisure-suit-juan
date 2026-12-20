@@ -42,5 +42,6 @@ The catalog does not invent or approve new locations, exits, destinations, story
 - Environment: Spanish/Mediterranean garden in Villena.
 - Required composition: a flower bed where MariCarmen gardens; retain the flowering shrub from her existing gardening animation as a scene prop/composition reference; one door to the house; one gate to the road.
 - Ambient characters: MariCarmen performs her gardening activity; Nigel and Bóbi roam independently around the garden.
+- Hidden find (user-approved): an old metal key fob is partly concealed beneath a slightly uneven terracotta flowerpot beside the flower bed. LOOK hints that the pot is not sitting flat; moving/lifting the pot reveals the find. Keep the pot, metal glint and nearby flowers visually readable as separate hotspot targets where practical. The find's eventual puzzle/story purpose is deliberately unassigned.
 - Exit destinations and entry anchors are not assigned yet.
 - Scene remains `planned`: no canonical scene geometry, hotspots, walkable polygons, asset paths or playable exits are authored yet. It must not be selectable or used as an exit destination until the scene brief/blockout is approved and a matching scene definition exists.
