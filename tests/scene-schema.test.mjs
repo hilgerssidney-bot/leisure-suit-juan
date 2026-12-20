@@ -132,3 +132,14 @@ test('canonical hotspot state keys must reference declared scene states',()=>{
   invalid.hotspots.find(h=>h.id==='bedside-drawer').stateKey='missing-state';
   assert.match(SceneRegistry.validate(invalid).join(' '),/references unknown stateKey missing-state/);
 });
+
+
+test('Outside Juan’s Garden declares the canonical parked patinete and Scene Lab renders it as a depth-sorted actor',()=>{
+  const outside=scenes.find(scene=>scene.id==='outside-juans-garden');
+  assert.equal(outside.scooter.present,true);
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.position)),{x:790,y:465});
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.scooter.approach)),{x:730,y:500});
+  const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(lab,/assets\\/patinette\\/juan-patinette-parked\\.png/);
+  assert.match(lab,/actors\\.push\\(\\{footY,draw\\(\\)\\{ctx\\.drawImage\\(parkedPatinete/);
+});
