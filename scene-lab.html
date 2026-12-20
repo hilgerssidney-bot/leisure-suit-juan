@@ -184,7 +184,7 @@ function createSceneLabHotspots(def){
 const hotspots=LSJSceneData.map(createSceneLabHotspots);
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 let sceneIds=LSJSceneData.map(def=>def.id);
-function renderSceneBible(bible){const available=new Set(LSJSceneData.map(def=>def.id));sceneIds=(bible.scenes||[]).filter(entry=>entry&&entry.status!=='archived'&&available.has(entry.id)).map(entry=>entry.id);labSceneSelect.replaceChildren(...sceneIds.map((id,index)=>{const entry=bible.scenes.find(item=>item.id===id),option=document.createElement('option');option.value=String(index);option.textContent=entry.name||sceneRegistry.get(id)?.name||id;return option;}));if(sceneIds.length){scene=Math.min(scene,sceneIds.length-1);resetLabScene(scene);}}
+function renderSceneBible(bible){const available=new Set(LSJSceneData.map(def=>def.id));const listed=new Set((bible.scenes||[]).filter(entry=>entry&&entry.status!=='archived').map(entry=>entry.id));sceneIds=LSJSceneData.filter(def=>listed.has(def.id)&&available.has(def.id)).map(def=>def.id);labSceneSelect.replaceChildren(...sceneIds.map((id,index)=>{const entry=bible.scenes.find(item=>item.id===id),option=document.createElement('option');option.value=String(index);option.textContent=entry.name||sceneRegistry.get(id)?.name||id;return option;}));if(sceneIds.length){scene=Math.min(scene,sceneIds.length-1);resetLabScene(scene);}}
 fetch('data/scenes/scene-bible.json?v=1').then(response=>{if(!response.ok)throw new Error('Scene Bible unavailable');return response.json();}).then(renderSceneBible).catch(error=>say('Scene Bible could not be loaded: '+error.message));
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
