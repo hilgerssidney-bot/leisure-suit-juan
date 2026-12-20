@@ -18,7 +18,7 @@ function register(items){const registry=new SceneRegistry();items.forEach(item=>
 test('world index includes only scenes with explicit world-location metadata',()=>{
   const scenes=register([scene('draft'),scene('bar',{worldLocation:{id:'el-pirata',name:'El Pirata',environment:'outdoor',scooterAccess:true}})]);
   const {world,errors}=buildWorldRegistry(scenes);
-  assert.deepEqual(errors,[]);
+  assert.equal(errors.length,0);
   assert.equal(world.list().length,1);
   assert.equal(world.get('el-pirata').scooterAccess,true);
 });
@@ -32,7 +32,7 @@ test('world index derives only explicitly authored exits and never creates rever
     scene('b',{worldLocation:{id:'b-place',name:'B',environment:'outdoor',scooterAccess:false}})
   ]);
   const {world,errors}=buildWorldRegistry(scenes);
-  assert.deepEqual(errors,[]);
+  assert.equal(errors.length,0);
   assert.equal(world.get('a-place').connections.length,1);
   assert.equal(world.get('a-place').connections[0].to,'b-place');
   assert.equal(world.get('b-place').connections.length,0);
@@ -44,7 +44,7 @@ test('world index omits unresolved targets instead of inventing destinations',()
     availability:'always',unavailableFeedback:'No route'
   }]})]);
   const {world,errors}=buildWorldRegistry(scenes);
-  assert.deepEqual(errors,[]);
+  assert.equal(errors.length,0);
   assert.equal(world.list()[0].connections.length,0);
 });
 test('world index reports malformed authored location metadata',()=>{
