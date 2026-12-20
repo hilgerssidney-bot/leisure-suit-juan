@@ -1489,3 +1489,10 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Local Node test run: 5/5 passing after correcting one timing expectation. GitHub Actions did not report a workflow run for the final commit at handoff; CI status remains unverified.
 - Important boundary: this is a standalone animation adapter, not yet connected to the legacy canvas `draw()` loop or to the patinete runtime bridge. It does not activate USE PATINETE, create route edges, add a ride-card state, or perform scene transitions. No production Worker deployment was triggered.
 - Next: verify all eight PNGs are delivered from Cloudflare at their canonical paths; then add a controlled runtime state hook that can switch between walk and ride rendering without altering existing walk behaviour. Keep travel gameplay disabled until route/card/arrival prerequisites are authored.
+
+
+## Temporary patinete same-location loop — 20 Dec 2026
+- User-approved test route: outside-juans-garden to outside-juans-garden until more locations are ready.
+- Canonical metadata now contains an explicit scooter self-connection to existing entry point from-juans-garden at (505,500), facing down.
+- scene-world-index.js now reads explicit worldLocation.connections in addition to scene exits; regression test added for same-scene scooter destination.
+- The Travel Manager and runtime bridge already model same-scene travel without a scene reload. Actual actor animation hooks, renderer integration, mounted selector/runtime wiring and browser QA remain outstanding. This does not yet make the patinette playable.
