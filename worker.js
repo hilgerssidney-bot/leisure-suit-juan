@@ -88,7 +88,7 @@ function sceneCors(request) {
 }
 function sceneResponse(data,status,request){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...sceneCors(request)}})}
 function validSceneDraft(sceneId,value){
-  if(!["bedroom","el-pirata"].includes(sceneId))return "Unknown scene.";
+  if(!["bedroom","el-pirata","living-room"].includes(sceneId))return "Unknown scene.";
   if(!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.exits))return "Expected an exits array.";
   if(value.exits.length>100)return "Maximum 100 exits per scene.";
   const ids=new Set();
@@ -191,7 +191,7 @@ export default {
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname.startsWith("/__updates/api/scenes/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
-      if(!["bedroom","el-pirata"].includes(sceneId))return sceneResponse({error:"Unknown scene."},404,request);
+      if(!["bedroom","el-pirata","living-room"].includes(sceneId))return sceneResponse({error:"Unknown scene."},404,request);
       if(request.method==="OPTIONS")return sceneDraft(request,env,url,sceneId);
       if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
