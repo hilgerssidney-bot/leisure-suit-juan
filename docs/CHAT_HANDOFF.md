@@ -832,3 +832,14 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - The first validation run exposed that the route allowlist was updated but the destination validator still used a single-quoted list. Corrected that second allowlist as well in commit `9124b1d`.
 - Added regression assertions for both allowlists in `tests/scene-exit-editor.test.mjs`.
 - Worker commit `ddb37d9`; test commit `2e384dc`. Production Worker deployment and a live authenticated GET/PUT check are still required before calling this fixed in production.
+
+
+## Central Scene Bible and dynamic cloud scene registry — 20 Dec 2026
+
+- Added machine-readable catalog `data/scenes/scene-bible.json` and human-readable `docs/SCENE_BIBLE.md`.
+- Active scene catalog currently lists Bedroom, El Pirata and Living Room. Scene Lab now builds its scene selector from the catalog, intersected with fully authored definitions in `data/scenes/scenes.js`; it preserves canonical scene-data ordering so hotspot arrays remain aligned.
+- Cloudflare Worker now reads the same catalog through the static asset binding for scene draft GET/PUT validation and destination-scene validation. Removed hard-coded scene allowlists. Missing catalog returns a service-unavailable error rather than accepting an unverified ID.
+- Existing per-scene KV namespace `scene-exit-draft:v1:<sceneId>` is unchanged, so existing draft keys are preserved.
+- New scene procedure: add an active entry to `scene-bible.json` and a complete canonical scene definition to `data/scenes/scenes.js`. No Worker allowlist edit is needed. The catalog does not invent exits or approve world connectivity.
+- Commits: catalog `7f956c3`, Worker `1216d41`, Scene Lab selector `8f5a258` and ordering correction `92ce050`, cloud regression tests `f5bf36d`, Scene Bible docs `3799238`.
+- Remaining verification: automated CI, production Worker deployment, and live cloud GET/PUT checks against all three active scene IDs.
