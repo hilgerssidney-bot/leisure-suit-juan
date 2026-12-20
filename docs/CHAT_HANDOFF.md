@@ -1,3 +1,12 @@
+## Juan's Garden hidden find — user approved — 20 Dec 2026
+
+- User approved the proposed discovery: an old metal key fob partly hidden beneath a slightly uneven terracotta flowerpot beside the flower bed.
+- LOOK should hint that the pot is not sitting flat. Moving/lifting the pot reveals the find.
+- Compose the pot, its small metallic glint and surrounding flowers so the relevant hotspot targets remain legible. The key fob's puzzle/story purpose is intentionally not assigned yet.
+- Added this discovery to the planned scene brief and Open Tasks. No scene geometry, hotspot or gameplay code has been authored yet.
+
+---
+
 ## Juan's Garden — new planned scene — 20 Dec 2026
 
 - User confirmed a new Spanish/Mediterranean garden scene for Juan in Villena.
