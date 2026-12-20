@@ -220,3 +220,15 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Visual style is parchment/compass adventure-game framing only. No fictional roads, landmarks, routes or map positions are introduced.
 - Added `tests/patinete-navigation.test.mjs` and included it in the Scene Lab CI test command and push/pull-request path filters. Scene Lab CI run #146 (`50621189179`), job `156198998079`, completed successfully: 47 tests passed, 0 failed. The separate Deploy Leisure Suit Juan workflow run #707 was cancelled during subsequent commits; no production deployment is claimed.
 - No route/location data, actor animation, player inventory/save integration or Cloudflare production deployment changed.
+
+
+## 2026-12-20 — Canonical runtime hotspot geometry
+
+- Verified the previous stable scene identity validation: Scene Lab CI run #153 (50622478998) passed. GitHub Pages deployment workflow #735 (50622479084) also passed. This is not evidence of a Cloudflare production deployment.
+- Re-read current `index.html`, `data/scenes/scenes.js`, Scene Registry and CI workflow before changing the playable runtime.
+- Added `js/scene/runtime-hotspot-adapter.js` with explicit mappings for four Bedroom targets and four El Pirata targets. Canonical bounds and LOOK descriptions now drive these mapped targets; authored approach points take precedence when available.
+- Legacy decorative hotspots remain intact as fallback geometry. Custom `use()` and `talk()` functions remain attached to mapped runtime objects to avoid changing existing gameplay behavior.
+- Loaded the adapter in `index.html`, built runtime hotspot views from the registered canonical scenes, and changed runtime hit-testing to use those views.
+- Added `tests/runtime-hotspot-adapter.test.mjs` for geometry precedence, legacy fallback, handler preservation and invalid mapping rejection. Added both paths to Scene Lab CI filters and test command.
+- Commits: adapter `3ae5840`; tests `879d235`; runtime wiring `1b5f8f0`; CI `e967300`.
+- Current change is awaiting CI. Browser interaction QA and any deployment of this new change remain outstanding.
