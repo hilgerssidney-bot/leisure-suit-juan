@@ -168,8 +168,8 @@ const nigelIdle=new Image();nigelIdle.alt='Nigel idle';nigelIdle.src=assetUrl(ni
 const nigelWalkFrames=loadActorFrames(nigelAuthored?.sprite.walkFrames,'Nigel walk');
 
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
-const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
- const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
+const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false,walkFrame:0,lastFrameAt:0};
+ const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false,walkFrame:0,lastFrameAt:0};
 const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0,walkPreview:null,walkX:430,walkFrame:0,walkLastFrameAt:0,glamour:false};
 const maricarmenDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='maricarmen'))?.characters.find(ch=>ch.id==='maricarmen');
 const maricarmenSprite=maricarmenDef?.sprite||{};
@@ -425,10 +425,10 @@ function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.c
 function bobiActive(){return !!bobiSceneDefinition();}
  function nigelSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='nigel'&&ch.enabled)||null;}
  function nigelActive(){return !!nigelSceneDefinition();}
- function placeNigelForScene(){const cfg=nigelSceneDefinition();if(!cfg)return;nigel.x=cfg.spawn.x;nigel.y=cfg.spawn.y;nigel.facing=cfg.spawn.facing||'right';nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;nigel.nextAt=performance.now()+1800;}
-function placeBobiForScene(){const cfg=bobiSceneDefinition();if(!cfg)return;bobi.x=cfg.spawn.x;bobi.y=cfg.spawn.y;bobi.facing=cfg.spawn.facing||'right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+900;}
-function chooseNigelDestination(now){if(!nigelActive()||nigel.paused||nigel.interaction||!nigelIdle.complete||!nigelIdle.naturalWidth)return;const def=currentSceneDefinition();if(!def||!Array.isArray(def.walkable)||!def.walkable.length)return;let choice=null;for(let attempt=0;attempt<36&&!choice;attempt++){const poly=def.walkable[Math.floor(Math.random()*def.walkable.length)],minX=Math.min(...poly.points.map(p=>p.x)),maxX=Math.max(...poly.points.map(p=>p.x)),minY=Math.min(...poly.points.map(p=>p.y)),maxY=Math.max(...poly.points.map(p=>p.y)),candidate={x:minX+Math.random()*(maxX-minX),y:minY+Math.random()*(maxY-minY)};if(!navigator.isWalkable(def,candidate))continue;const route=navigator.findPath(def,{x:nigel.x,y:nigel.y},candidate);if(route.length>1&&route.reduce((n,p,i)=>n+(i?Math.hypot(p.x-route[i-1].x,p.y-route[i-1].y):Math.hypot(p.x-nigel.x,p.y-nigel.y)),0)>(nigelAuthored?.roaming?.minTravel||40))choice=route;}if(choice){nigel.path=choice;nigel.walking=true;nigel.facing=choice[0].x<nigel.x?'left':'right';}else nigel.nextAt=now+(nigelAuthored?.roaming?.minPauseMs||1800);}
- function updateNigel(now){if(!nigelActive()||nigel.paused||nigel.interaction||!nigelIdle.complete||!nigelIdle.naturalWidth)return;if(nigel.walking&&nigel.path.length){const p=nigel.path[0],dx=p.x-nigel.x,dy=p.y-nigel.y,d=Math.hypot(dx,dy);if(d<3.5){nigel.x=p.x;nigel.y=p.y;nigel.path.shift();if(!nigel.path.length){nigel.walking=false;const cfg=nigelAuthored?.roaming||{};nigel.nextAt=now+(cfg.minPauseMs||2600)+Math.random()*((cfg.maxPauseMs||6200)-(cfg.minPauseMs||2600));}}else{if(Math.abs(dx)>Math.abs(dy))nigel.facing=dx<0?'left':'right';const step=Math.min(nigelAuthored?.roaming?.speed||1.05,d);nigel.x+=dx/d*step;nigel.y+=dy/d*step;}}else if(now>=nigel.nextAt)chooseNigelDestination(now);}
+ function placeNigelForScene(){const cfg=nigelSceneDefinition();if(!cfg)return;nigel.x=cfg.spawn.x;nigel.y=cfg.spawn.y;nigel.facing=cfg.spawn.facing||'right';nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;nigel.nextAt=performance.now()+1800;nigel.walkFrame=0;nigel.lastFrameAt=performance.now();}
+function placeBobiForScene(){const cfg=bobiSceneDefinition();if(!cfg)return;bobi.x=cfg.spawn.x;bobi.y=cfg.spawn.y;bobi.facing=cfg.spawn.facing||'right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+900;bobi.walkFrame=0;bobi.lastFrameAt=performance.now();}
+function chooseNigelDestination(now){if(!nigelActive()||nigel.paused||nigel.interaction||!nigelIdle.complete||!nigelIdle.naturalWidth)return;const def=currentSceneDefinition();if(!def||!Array.isArray(def.walkable)||!def.walkable.length)return;let choice=null;for(let attempt=0;attempt<36&&!choice;attempt++){const poly=def.walkable[Math.floor(Math.random()*def.walkable.length)],minX=Math.min(...poly.points.map(p=>p.x)),maxX=Math.max(...poly.points.map(p=>p.x)),minY=Math.min(...poly.points.map(p=>p.y)),maxY=Math.max(...poly.points.map(p=>p.y)),candidate={x:minX+Math.random()*(maxX-minX),y:minY+Math.random()*(maxY-minY)};if(!navigator.isWalkable(def,candidate))continue;const route=navigator.findPath(def,{x:nigel.x,y:nigel.y},candidate);if(route.length>1&&route.reduce((n,p,i)=>n+(i?Math.hypot(p.x-route[i-1].x,p.y-route[i-1].y):Math.hypot(p.x-nigel.x,p.y-nigel.y)),0)>(nigelAuthored?.roaming?.minTravel||40))choice=route;}if(choice){nigel.path=choice;nigel.walking=true;nigel.walkFrame=0;nigel.lastFrameAt=now;nigel.facing=choice[0].x<nigel.x?'left':'right';}else nigel.nextAt=now+(nigelAuthored?.roaming?.minPauseMs||1800);}
+ function updateNigel(now){if(!nigelActive()||nigel.paused||nigel.interaction||!nigelIdle.complete||!nigelIdle.naturalWidth)return;if(nigel.walking&&now-nigel.lastFrameAt>=(nigelAuthored?.sprite?.frameMs||175)){nigel.walkFrame=(nigel.walkFrame+1)%Math.max(1,nigelWalkFrames.length);nigel.lastFrameAt=now;}if(nigel.walking&&nigel.path.length){const p=nigel.path[0],dx=p.x-nigel.x,dy=p.y-nigel.y,d=Math.hypot(dx,dy);if(d<3.5){nigel.x=p.x;nigel.y=p.y;nigel.path.shift();if(!nigel.path.length){nigel.walking=false;const cfg=nigelAuthored?.roaming||{};nigel.nextAt=now+(cfg.minPauseMs||2600)+Math.random()*((cfg.maxPauseMs||6200)-(cfg.minPauseMs||2600));}}else{if(Math.abs(dx)>Math.abs(dy))nigel.facing=dx<0?'left':'right';const step=Math.min(nigelAuthored?.roaming?.speed||1.05,d);nigel.x+=dx/d*step;nigel.y+=dy/d*step;}}else if(now>=nigel.nextAt)chooseNigelDestination(now);}
  function nigelHeight(){const cfg=nigelSceneDefinition();return (cfg?.scale?.height||64)*(cfg?.scale?.multiplier||1)*characterScale(nigel.y)*sceneScale('npc');}
   function nigelHitTest(mx,my){if(!nigelActive()||!nigelIdle.complete||!nigelIdle.naturalWidth)return false;const h=nigelHeight(),w=h*(nigelIdle.naturalWidth/nigelIdle.naturalHeight);return mx>=nigel.x-w*.62&&mx<=nigel.x+w*.62&&my>=nigel.y-h-8&&my<=nigel.y+10;}
  function nigelHotspot(){const h=nigelHeight(),w=h*(nigelIdle.naturalWidth/nigelIdle.naturalHeight);return {name:'Nigel',x:nigel.x-w*.55,y:nigel.y-h,w:w*1.1,h:h,approach:[{x:Math.max(35,nigel.x-70),y:nigel.y},{x:Math.min(900,nigel.x+70),y:nigel.y}],look:'Nigel is a fluffy Coton de Tuléar with a permanently unimpressed expression. He raises one eyebrow as if this interruption had better be important.',talk(){nigel.interaction=true;nigel.paused=true;nigel.walking=false;nigel.path=[];say(nigelSceneDefinition()?.interaction?.talk||'Nigel: “What now? I was having a perfectly good rest.”','NIGEL');}};}
@@ -445,11 +445,12 @@ function chooseNigelDestination(now){if(!nigelActive()||nigel.paused||nigel.inte
   const route=navigator.findPath(def,{x:bobi.x,y:bobi.y},candidate);
   if(route.length>1&&route.reduce((n,p,i)=>n+(i?Math.hypot(p.x-route[i-1].x,p.y-route[i-1].y):Math.hypot(p.x-bobi.x,p.y-bobi.y)),0)>(bobiAuthored?.roaming?.minTravel||55))choice=route;
  }
- if(choice){bobi.path=choice;bobi.walking=true;bobi.facing=choice[0].x<bobi.x?'left':'right';}
+ if(choice){bobi.path=choice;bobi.walking=true;bobi.walkFrame=0;bobi.lastFrameAt=now;bobi.facing=choice[0].x<bobi.x?'left':'right';}
  else bobi.nextAt=now+1200;
 }
 function updateBobi(now){
  if(!bobiActive()||bobi.paused||bobi.interaction||!bobiIdle.complete||!bobiIdle.naturalWidth)return;
+ if(bobi.walking&&now-bobi.lastFrameAt>=BOBI_WALK_FRAME_MS){bobi.walkFrame=(bobi.walkFrame+1)%Math.max(1,bobiWalkFrames.length);bobi.lastFrameAt=now;}
  if(bobi.walking&&bobi.path.length){
   const p=bobi.path[0],dx=p.x-bobi.x,dy=p.y-bobi.y,d=Math.hypot(dx,dy);
   if(d<3.5){bobi.x=p.x;bobi.y=p.y;bobi.path.shift();if(!bobi.path.length){bobi.walking=false;bobi.nextAt=now+BOBI_MIN_PAUSE+Math.random()*(BOBI_MAX_PAUSE-BOBI_MIN_PAUSE);}}
@@ -504,7 +505,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  }
  if(bobiActive()){
   const readyBobiFrames=bobiWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
-  const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[Math.floor(now/BOBI_WALK_FRAME_MS)%readyBobiFrames.length]:bobiIdle;
+  const bobiSprite=bobi.walking&&readyBobiFrames.length?readyBobiFrames[bobi.walkFrame%readyBobiFrames.length]:bobiIdle;
   if(bobiSprite.complete&&bobiSprite.naturalWidth>0){
    actors.push({footY:bobi.y,draw(){
     const bh=(bobiAuthored?.scale?.height||104)*(bobiAuthored?.scale?.multiplier||1)*characterScale(bobi.y)*sceneScale('npc'),bw=bh*(bobiSprite.naturalWidth/bobiSprite.naturalHeight);
@@ -524,7 +525,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
    ctx.save();const flipSergio=sergio.mode==='talk'?false:sergio.facing==='left';if(flipSergio){ctx.translate(sergio.x,sergio.y);ctx.scale(-1,1);ctx.drawImage(actorFrame,-sw/2,-sh,sw,sh);}else ctx.drawImage(actorFrame,sergio.x-sw/2,sergio.y-sh,sw,sh);ctx.restore();
   }});
  }
- if(nigelActive()){const readyNigelFrames=nigelWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),nigelSprite=nigel.walking&&readyNigelFrames.length?readyNigelFrames[Math.floor(now/(nigelSceneDefinition()?.sprite.frameMs||175))%readyNigelFrames.length]:nigelIdle;if(nigelSprite.complete&&nigelSprite.naturalWidth>0){actors.push({footY:nigel.y,draw(){const nh=nigelHeight(),nw=nh*(nigelSprite.naturalWidth/nigelSprite.naturalHeight);ctx.save();if(nigel.facing==='left'){ctx.translate(nigel.x,nigel.y);ctx.scale(-1,1);ctx.drawImage(nigelSprite,-nw/2,-nh,nw,nh);}else ctx.drawImage(nigelSprite,nigel.x-nw/2,nigel.y-nh,nw,nh);ctx.restore();}});}}
+ if(nigelActive()){const readyNigelFrames=nigelWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),nigelSprite=nigel.walking&&readyNigelFrames.length?readyNigelFrames[nigel.walkFrame%readyNigelFrames.length]:nigelIdle;if(nigelSprite.complete&&nigelSprite.naturalWidth>0){actors.push({footY:nigel.y,draw(){const nh=nigelHeight(),nw=nh*(nigelSprite.naturalWidth/nigelSprite.naturalHeight);ctx.save();if(nigel.facing==='left'){ctx.translate(nigel.x,nigel.y);ctx.scale(-1,1);ctx.drawImage(nigelSprite,-nw/2,-nh,nw,nh);}else ctx.drawImage(nigelSprite,nigel.x-nw/2,nigel.y-nh,nw,nh);ctx.restore();}});}}
   actors.sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
  fctx.clearRect(0,0,960,540);
 sceneVisuals.drawForeground(fctx,sceneIds[scene]);
