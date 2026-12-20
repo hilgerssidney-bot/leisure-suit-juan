@@ -130,3 +130,23 @@ test('same-scene development loop skips scene reload but still rides in, dismoun
  assert.equal(rideCard.credits,2);
  assert.equal(events.at(-1)[0],'complete');
 });
+
+test('destination selection waits until the injected mount animation completes',()=>{
+ const scenes=new SceneRegistry();
+ const makeScene=id=>({id,name:id,size:{width:960,height:540},background:{src:'placeholder.png'},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],entryPoints:[{id:'arrival',x:180,y:492,facing:'right'}],exits:[]});
+ scenes.register(makeScene('source'));scenes.register(makeScene('destination'));
+ const world=new WorldRegistry(scenes);
+ world.registerLocation({id:'source',sceneId:'source',name:'Source',environment:'outdoor',scooterAccess:true,connections:[{to:'destination',entryPointId:'arrival',travelMode:'scooter'}]});
+ world.registerLocation({id:'destination',sceneId:'destination',name:'Destination',environment:'outdoor',scooterAccess:false});
+ const navigation={opened:null,closed:0,open(data){this.opened=data;},close(){this.closed++;this.opened=null;}};
+ let finishMount=null;
+ const bridge=new PatineteRuntimeBridge({travelManager:new TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation,
+  onApproach:done=>done(),onMountAnimation:({complete})=>{finishMount=complete;}});
+ bridge.start({sourceLocationId:'source',rideCard:{valid:true,credits:2},discoveredLocationIds:['destination']});
+ assert.equal(bridge.travel.snapshot().phase,'approaching-scooter');
+ assert.equal(navigation.opened,null,'destination menu must not appear while Juan is mounting');
+ assert.equal(typeof finishMount,'function');
+ finishMount();
+ assert.equal(bridge.travel.snapshot().phase,'selecting-destination');
+ assert.ok(navigation.opened,'destination menu appears after mount animation completes');
+});
