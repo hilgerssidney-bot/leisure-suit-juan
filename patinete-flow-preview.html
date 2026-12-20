@@ -8,7 +8,7 @@
 <header><h1>PATINETTE · COMPLETE INTERACTION TEST</h1><p>Approach → mount → CITY RIDES → choose destination → departure → Villena street → Villena plaza → arrival → stop → walking Juan.</p></header>
 <div id="view"><canvas id="preview" width="960" height="540" aria-label="Patinette journey flow preview"></canvas>
 <div id="step" class="overlay"><section class="dialog"><h2 id="step-title">READY</h2><p id="step-copy"></p><button id="step-action">CONTINUE</button></section></div></div>
-<section class="panel"><div class="controls"><button id="start">START PATINETTE</button><button id="reset">RESET TEST</button><label>Juan scale <input id="scale" type="range" min="50" max="140" step="5" value="140"><output id="scale-value">140%</output></label><label>Speed <select id="speed"><option value=".7">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label><a href="patinete-route-preview.html">ROUTE-ONLY TEST</a></div>
+<section class="panel"><div class="controls"><button id="start">START PATINETTE</button><button id="reset">RESET TEST</button><label>Ride animation scale <input id="scale" type="range" min="50" max="160" step="5" value="140"><output id="scale-value">140%</output></label><label>Speed <select id="speed"><option value=".7">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label><a href="patinete-route-preview.html">ROUTE-ONLY TEST</a></div>
 <div class="stages"><div class="stage"><strong>01 · MOUNT</strong>Direct switch to riding Juan</div><div class="stage"><strong>02 · NAVIGATION</strong>Choose a ride</div><div class="stage"><strong>03 · TRANSIT</strong>Two Villena screens</div><div class="stage"><strong>04 · ARRIVAL</strong>Ride to scooter anchor</div><div class="stage"><strong>05 · DISMOUNT</strong>Direct switch to walking Juan</div></div>
 <div id="status" role="status">Loading canonical scene, transit scenery and ride frames…</div><div id="log">Flow log will appear here.</div>
 <p class="notice">Isolated test only. Uses the real Travel Manager, Runtime Bridge and destination selector. Mounting and dismounting use direct sprite-state changes, without boarding animations. No player save, inventory or production runtime is changed.</p></section>
@@ -19,7 +19,7 @@
 'use strict';
 const status=document.querySelector('#status'),log=document.querySelector('#log'),canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),view=document.querySelector('#view');
 const step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
-const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v6-destination-ride-in';
+const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v7-walk-100-ride-140';
 const url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
 let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[],activeStage=null,backgroundIndex=0;
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
@@ -47,7 +47,7 @@ function draw(){
  const bg=backgrounds[backgroundIndex];
  ctx.clearRect(0,0,W,H);
  if(bg&&bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);else{ctx.fillStyle='#252033';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3d48a';ctx.font='22px Georgia';ctx.fillText('LOADING VILLENA SCENERY…',300,270);}
- const scale=Number(document.querySelector('#scale').value)/100,walkHeight=460*.98*.81*scale,height=walkHeight*(724/596),footY=(phase==='street'||phase==='plaza'?510:500)+(724-596)*(height/724);
+ const walkHeight=460*.98*.81,rideScale=Number(document.querySelector('#scale').value)/100,height=walkHeight*rideScale*(724/596),footY=(phase==='transit'?510:500)+(724-596)*(height/724);
  if(phase==='idle'||phase==='approach'||phase==='dismounted'){
   if(parkedScooter.complete&&parkedScooter.naturalWidth){const sh=220*.98,sw=sh*(parkedScooter.naturalWidth/parkedScooter.naturalHeight);ctx.drawImage(parkedScooter,scooterPosition.x-sw/2,scooterPosition.y-sh,sw,sh);}
   const sprite=phase==='approach'&&walkFrames.length?walkFrames[Math.floor(performance.now()/140)%walkFrames.length]:idleJuan;
