@@ -122,3 +122,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Its electric rental scooter (*patinete eléctrico*) is to be placed at the terrace.
 - Recorded the classification and placement requirement in the world travel design, project memory, handoff and open tasks. Scene Lab object/hotspot implementation is not yet done.
 - Bedroom remains unclassified pending user confirmation; no route topology or destination was inferred.
+
+
+## 2026-12-20 — Bedroom scene inventory classification
+
+- User confirmed canonical scene `bedroom` (Villena bedroom) is an indoor location.
+- No scooter is assigned to the Bedroom. Its physical exit destination and target entry point remain unassigned pending explicit authoring.
+- The legacy Bedroom → El Pirata transition is not approved world connectivity.
+- Current confirmed scene inventory: Bedroom = indoor; El Pirata = outdoor with scooter at terrace. Scooters are optional per outdoor scene; walking exits can connect scenes at left/right edges, and each exit is authored explicitly.
+- Updated the world travel design, project memory, handoff and open tasks. No code, scene editor implementation or deployment was performed.
