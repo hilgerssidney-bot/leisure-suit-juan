@@ -125,3 +125,11 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Export fields with empty `availability` strings remain empty; no conditions were inferred.
 - Cloud export timestamps are recorded in the handoff. Cloud drafts remain stored separately; this commit publishes a reviewed snapshot and does not delete or rewrite the cloud drafts.
 - Browser QA of each exit rectangle and in-game traversal remains pending.
+
+## Initial canonical world-location metadata — 20 Dec 2026
+
+- Added explicit world-location IDs and indoor/outdoor classification for all five existing scene definitions in `data/scenes/scenes.js`.
+- Added the already-authored parked patinete in Outside Juan's Garden to the travel metadata using its existing scene object position (790,465) and interaction approach point (730,500). This is authoring metadata only; the scooter is not yet wired to playable travel.
+- Bedroom, Living Room and Garden are marked indoor/outdoor as documented; none has scooter departure access. Outside Juan's Garden is the only currently registered scooter departure point.
+- El Pirata is classified outdoor but scooter access remains false until the approved terrace placement is actually represented by a physical scene scooter object and authored coordinates. No coordinates or map positions were guessed.
+- World-map coordinates remain unset. No route edges, Sergio return location, or new exits were created. Existing exits are unchanged.
