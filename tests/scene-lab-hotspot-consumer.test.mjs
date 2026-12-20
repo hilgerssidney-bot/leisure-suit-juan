@@ -40,7 +40,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("p.phase='hidden-wait';p.waitUntil=now+4000"));
   assert.ok(html.includes("phase==='glamour-to-juan'"));
   assert.ok(html.includes("assets/characters/maricarmen/walk/'+direction+'/maricarmen-glamour-walk-'+direction+'-'+String(i+1).padStart(2,'0')+'.png"));
-  assert.ok(html.includes('maricarmen-glamour-walk-'+direction+'-'));
+  assert.ok(html.includes("maricarmen-glamour-walk-'+direction+'-"));
   assert.ok(html.includes('20261220-maricarmen-glamour-filename-fix-v4'));
   assert.ok(html.includes("phase:'bikini-to-door'"));
   assert.ok(html.includes("const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait'"));
