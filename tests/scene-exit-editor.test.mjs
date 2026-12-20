@@ -90,7 +90,12 @@ test('Worker provides authenticated per-scene draft GET and PUT with strict scen
   assert.match(worker,/Unknown scene/);
 });
 
-test('Exit Editor treats successful cloud GET responses as connected',()=>{\n  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');\n  assert.match(source,/response\.ok\?\{ok:true,\.\.\.data\}/);\n});\n\ntest('Exit Editor exposes explicit cloud connection and saves scene drafts remotely',()=>{
+test('Exit Editor treats successful cloud GET responses as connected',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/response\.ok\?\{ok:true,\.\.\.data\}/);
+});
+
+test('Exit Editor exposes explicit cloud connection and saves scene drafts remotely',()=>{
   const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
   assert.match(source,/CONNECT CLOUD SAVE/);
   assert.match(source,/cloudRequest\('PUT'\)/);
