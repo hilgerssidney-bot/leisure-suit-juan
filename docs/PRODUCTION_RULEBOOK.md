@@ -523,7 +523,7 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 ## World Map & Patinete Travel System — approved design direction, 20 Dec 2026
 
 - The confirmed game-world scope is Villena and El Morrón.
-- Every outdoor location has an electric rental scooter/patinete. Juan walks to it, opens its navigation interface, selects an available destination, and travels through a visible scene roll-out / destination roll-in transition.
+- Every outdoor location has an electric rental scooter/patinete. Juan walks to it, opens its navigation interface, selects an available destination, and mounts the scooter, rides fully out of the current scene, then rides into the destination scene, brakes and dismounts. Juan and the scooter provide the visible transition; do not use an independent scene slide as the primary travel effect.
 - Use a connected point-and-click scene graph, not continuous open-world scooter driving and not teleportation.
 - The destination map is an illustrated, in-world navigation interface. Destination availability is controlled by discovery and story progression.
 - Scene Lab remains authoritative for scene-local scooter placement, hotspot, approach point, exits and arrival anchors. A World Registry owns cross-scene location IDs, map placement and route connections only. The runtime executes travel; player progress remains in player Game State; Scene Lab test state is isolated from player saves.
