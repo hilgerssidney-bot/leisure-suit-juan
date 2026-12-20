@@ -38,3 +38,17 @@ test('canonical action IDs survive runtime hotspot adaptation',()=>{
  assert.equal(drawer.actions.OPEN,'open-bedside-drawer');
  assert.equal(drawer.actions.PULL,'open-bedside-drawer');
 });
+
+test('runtime consumes canonical hotspots for every registered scene',()=>{
+ for(const scene of scenes){
+  const result=adapter.buildRuntimeHotspots(scene.id,scene);
+  assert.equal(result.length,scene.hotspots.length,scene.id);
+  result.forEach((hotspot,index)=>{
+   const source=scene.hotspots[index];
+   assert.equal(hotspot.canonicalId,source.id);
+   assert.deepEqual([hotspot.x,hotspot.y,hotspot.w,hotspot.h],[source.bounds.x,source.bounds.y,source.bounds.width,source.bounds.height]);
+   assert.equal(hotspot.look,source.look);
+   assert.deepEqual(hotspot.verbs,source.verbs);
+  });
+ }
+});
