@@ -60,6 +60,23 @@
         if(typeof x.availability!=='string')e.push(at+' needs availability text');
         if(typeof x.unavailableFeedback!=='string'||!x.unavailableFeedback.trim())e.push(at+' needs unavailableFeedback');
       });
+      const sceneIdsForExits=new Set();
+      (s.entryPoints||[]).forEach((p,i)=>{if(!p||!p.id)e.push('entryPoints['+i+'] needs an id')});
+      (s.exits||[]).forEach((x,i)=>{
+        const at='exits['+i+']';
+        if(!x.id||typeof x.id!=='string')e.push(at+' needs an id');
+        if(x.id&&sceneIdsForExits.has(x.id))e.push(at+' duplicates exit id '+x.id);
+        if(x.id)sceneIdsForExits.add(x.id);
+        if(!x.name||typeof x.name!=='string')e.push(at+' needs a name');
+        if(!validRect(x.bounds))e.push(at+' needs positive bounds {x,y,width,height}');
+        if(!x.destinationSceneId||typeof x.destinationSceneId!=='string')e.push(at+' needs destinationSceneId');
+        if(!x.targetEntryPointId||typeof x.targetEntryPointId!=='string')e.push(at+' needs targetEntryPointId');
+        if(!['walk','scooter'].includes(x.travelMode))e.push(at+' needs travelMode walk or scooter');
+        if(!['one-way','two-way-explicit'].includes(x.directionality))e.push(at+' needs explicit directionality');
+        if(!x.exitType||typeof x.exitType!=='string')e.push(at+' needs exitType');
+        if(typeof x.availability!=='string')e.push(at+' needs availability conditions');
+        if(!x.unavailableFeedback||typeof x.unavailableFeedback!=='string')e.push(at+' needs unavailableFeedback');
+      });
       Object.entries(s.states||{}).forEach(([key,state])=>{
         if(!state||!['open','closed'].includes(state.initial))e.push('states.'+key+' needs initial open or closed state');
         ['openAsset','closedAsset'].forEach(field=>{if(state&&state[field]!==undefined&&state[field]!==null&&typeof state[field]!=='string')e.push('states.'+key+'.'+field+' must be a path or null')});
