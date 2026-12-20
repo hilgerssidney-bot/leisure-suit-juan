@@ -1,3 +1,11 @@
+## 2026-12-20 — Patinete interaction, navigation and ride-card rules clarified
+
+- User confirmed the exact interaction order: choose USE PATINETE; Juan walks to the scooter and plays the mount animation; only after he is mounted does a separate navigation window open, visually presented as the scooter's own navigation system.
+- The player selects an available outdoor destination. Confirming the destination closes the window and starts Juan's ride-out; the destination scene loads only after he has fully exited the source frame. Juan rides into the destination, brakes and dismounts using the reverse of the mount animation, then returns to idle and normal input.
+- Patinete travel is impossible without Sergio's valid ride card. Each completed journey costs one credit. The 25-credit card consists of 24 freely selectable rides and one reserved final return to the designated location where Sergio issued the card. With one credit remaining, only that return destination is selectable; completing it empties the card. Zero credits means no further travel.
+- Cancelling the navigation window before confirming a destination does not consume a credit. The precise credit commit point for a completed journey, interrupted-transition handling and persistence remain implementation decisions.
+- Updated `WORLD_TRAVEL_SYSTEM.md`, `CHAT_HANDOFF.md`, `PROJECT_MEMORY.md`, `OPEN_TASKS.md` and `PRODUCTION_RULEBOOK.md`. Documentation only: no code, animation assets, UI, tests, browser QA or deployment changed.
+
 ## 2026-12-19 — Project-wide asset directory and Dropbox ZIP handoff standard
 
 - User asked to make the complete asset delivery procedure known across all project chats.
