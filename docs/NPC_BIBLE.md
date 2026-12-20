@@ -15,7 +15,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-001 | Nigel | Terugkerende sidekick, commentator, humor en hints | To be documented | Design approved |
 | NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | Scene 1 — slaapkamer (ambient roaming requirement) | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
-| NPC-004 | MariCarmen | Juan's friend with benefits | Juan's Garden · Villena (planned) | Design approved; full production authorized |
+| NPC-004 | MariCarmen | Juan's friend with benefits | Juan's Garden · Villena | Design approved; full production authorized |
 
 ### NPC-001 — Nigel
 
@@ -103,10 +103,10 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 **Core identity**
 - Name: MariCarmen.
 - Role in the story: Recurring adult NPC; Juan's friend with benefits.
-- First appearance / scene: Garden scene; exact scene/location to be assigned.
+- First appearance / scene: Juan's Garden · Villena.
 - Age: 45.
 - Background: Dutch.
-- Status: Character brief accepted; revised visual concept awaiting user approval.
+- Status: Design approved; full production authorized. Individual assets and in-game integration remain in progress.
 
 **Character**
 - Appearance and silhouette: Petite blonde Dutch woman, clearly adult, approximately 45.
@@ -130,7 +130,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Reactions to story/puzzle states: To be authored.
 
 **Gameplay and interactions**
-- Hotspot and interaction target: To be defined with the garden scene.
+- Hotspot and interaction target: Gardening position at the flower bed in Juan's Garden; runtime actor integration remains outstanding.
 - Available actions: LOOK and TALK at minimum; other actions to be designed.
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
