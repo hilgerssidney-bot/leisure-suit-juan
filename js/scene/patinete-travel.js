@@ -13,6 +13,8 @@
     return Object.freeze({
       sourceSceneId:sourceScene.id,
       destinationSceneId:destinationScene.id,
+      sameScene:sourceScene.id===destinationScene.id,
+      requiresSceneReload:sourceScene.id!==destinationScene.id,
       departure:Object.freeze({...SCREEN_DIRECTION.departure}),
       arrival:Object.freeze({...SCREEN_DIRECTION.arrival,anchor:Object.freeze({x:arrivalPoint.x,y:arrivalPoint.y})})
     });
