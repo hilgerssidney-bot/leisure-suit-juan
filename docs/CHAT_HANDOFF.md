@@ -1292,3 +1292,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Checked the currently declared Bedroom overlay assets directly in the repository. `SC01_Dresser_Drawers_Open_Overlay.png`, `SC01_Wardrobe_Open_Overlay.png`, `SC01_Window_Open_Overlay.png`, `SC01_Window_Closed_Overlay.png`, and `SC01_Door_Open_Overlay.png` are not present at their declared paths (404). Do not wire visual state changes to missing assets or silently substitute another image.
 - The current canvas renderer draws the legacy Bedroom background and the drawer key sprite; it does not yet render canonical state overlays. The drawer migration is therefore logically/save-state tested, but not visually browser-QA verified.
 - Next blocker: import/confirm the authored open/closed overlay assets and then implement a tested state-overlay renderer before migrating another visually stateful object. Browser QA of drawer open/close, key pickup, save/load and legacy-save migration remains open.
+
+
+### Runtime Bedroom state overlays reused from Scene Lab — 20 Dec 2026
+
+- Corrected the earlier asset audit: Scene Lab loads game artwork through the Cloudflare Worker asset store (`https://leisure-suit-juan.hilgerssidney.workers.dev/<asset-path>`), not GitHub's repository file tree. A GitHub Contents 404 is not proof that the uploaded Worker KV asset is missing. The user confirmed the four Scene Lab object overlays visually work.
+- Added `js/scene/runtime-scene-state-layers.js` to resolve canonical Bedroom states to the same layer names used by Scene Lab. Playable runtime now loads the existing five layer paths through the Worker asset endpoint and draws active layers over the background.
+- Wired canonical OPEN/CLOSE states for dresser, wardrobe, window and bedroom door. Added the missing playable Wardrobe hotspot, mapped to canonical Scene Registry bounds. Bedroom door OPEN still respects the key lock; USE retains its existing transition behavior. Drawer remains logical-only as authored.
+- Added resolver tests and expanded hotspot mapping tests; Scene Lab CI workflow now includes the new test file/module. Browser QA and successful CI are still pending. No Cloudflare production deployment was requested or performed.
