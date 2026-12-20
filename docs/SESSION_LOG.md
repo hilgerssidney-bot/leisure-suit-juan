@@ -232,3 +232,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Added `tests/runtime-hotspot-adapter.test.mjs` for geometry precedence, legacy fallback, handler preservation and invalid mapping rejection. Added both paths to Scene Lab CI filters and test command.
 - Commits: adapter `3ae5840`; tests `879d235`; runtime wiring `1b5f8f0`; CI `e967300`.
 - Current change is awaiting CI. Browser interaction QA and any deployment of this new change remain outstanding.
+
+
+### Runtime hotspot migration expanded — 20 Dec 2026
+
+- Expanded the adapter's explicit ID map: ten Bedroom targets and all twelve El Pirata targets now resolve to canonical Scene Registry hotspots. Remaining Bedroom legacy decorations are retained as fallback targets because no canonical equivalent exists.
+- Expanded adapter tests to assert all mapped targets resolve. No interaction handlers, route graph or scene scope changed.
+- Awaiting CI validation for this expansion; browser QA is still needed, particularly because canonical Bedroom geometry differs from the old hitboxes.
