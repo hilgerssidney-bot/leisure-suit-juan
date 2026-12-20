@@ -19,8 +19,9 @@ test('canonical hotspot geometry replaces mapped legacy geometry without losing 
  assert.equal(result[0].look,bedroom.hotspots.find(h=>h.id==='bedroom-door').look);
  assert.equal(result[0].use,handler);
  assert.equal(result[0].source,'scene-registry');
- assert.deepEqual([result[1].x,result[1].y,result[1].w,result[1].h],[620,285,250,145]);
- assert.equal(result[1].source,'legacy-runtime');
+ assert.deepEqual([result[1].x,result[1].y,result[1].w,result[1].h],[0,175,420,285]);
+ assert.equal(result[1].canonicalId,'bed');
+ assert.equal(result[1].source,'scene-registry');
 });
 test('all mapped Bedroom and El Pirata runtime targets resolve explicitly',()=>{
  for(const [sceneId,names] of [['bedroom',['Bedside table','Bedroom door','Window','Dresser','Bed','Bedside drawer','Bedroom chair','Bedroom carpet','Balcony shutters','Potted plant']],['el-pirata',['Barman','Bar door','Menu board','Counter','Bar stools','Wall mirror','Framed photograph','Tapas poster','Cafe table','Cafe chairs','Floor tiles','Terrace plants']]]){
