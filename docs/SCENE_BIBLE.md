@@ -33,6 +33,7 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | `el-pirata` | El Pirata · Costa Blanca | active | Costa Blanca | outdoor |
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
 | `juans-garden` | Juan’s Garden · Villena | draft | Villena | outdoor |
+| `outside-juans-garden` | Outside Juan’s Garden · Villena | draft | Villena | outdoor |
 
 ## Important boundary
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
@@ -85,3 +86,14 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Status: `planned`. No canonical geometry, hotspots, walkable mask, depth map, exit links or runtime integration are approved yet.
 - Status: `planned`. No canonical geometry, hotspots, walkable mask, depth map, exit links or runtime integration are approved yet.
 
+
+
+## Outside Juan's Garden — blockout v02 — 20 Dec 2026
+
+- User confirmed this location is outside the garden gate, on the street side, not inside the garden.
+- Background-only package imported by the user: `SC04_Outside_Juans_Garden_assets_v03.zip`, containing only `assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png`.
+- Background is a 960×540 first blockout. The gate is reconstructed from the Scene Lab screenshot and is not yet pixel-identical to the garden gate; compare/refine when original source art can be accessed.
+- Scene definition is a draft scaffold: street walk plane, gate, Sergio and parked patinete interaction targets. Character and scooter sprites are not yet wired.
+- Sergio must appear as the neighbour casually smoking a cigar. No rental kiosk, sign, counter or shop props. His new patinete business is discovered through optional dialogue questions, not environmental signage.
+- Patinete remains a separate asset. It is not baked into the background or yet connected to travel.
+- No garden exit connection is activated yet; both scenes must be reviewed and entry/exit anchors aligned before publishing.
