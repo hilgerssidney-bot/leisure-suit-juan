@@ -444,3 +444,13 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Expanded Exit Editor with explicit discovery requirement and comma-separated story-flag requirements. Existing destination scene, target entry point, travel mode, directionality and availability fields remain intact. The World Registry builder consumes these fields.
 - No location or scooter metadata was pre-filled for any scene; no routes were created or activated. CI covers the new editor validation tests.
 - Next: safely extend the Cloudflare draft API to persist world-location/scooter metadata alongside exits without dropping existing draft fields, then add a review/import path into canonical scene data. Only then author approved routes and anchors.
+
+
+## Cloud scene draft travel metadata sync — 20 Dec 2026
+
+- Extended the existing authenticated per-scene Cloudflare draft record to hold `exits`, `worldLocation` and `scooter` together under the existing scene key. Existing exit-only records remain readable; each PUT merges only the fields supplied and preserves the other stored fields.
+- Added Worker validation for world-location IDs/names/environment, optional 0–100 map coordinates, scooter IDs and 960×540 placement/approach points. Scooter departure access is rejected unless the location is outdoor and a physical scooter is present.
+- Added authenticated Cloud Save connect/restore/save controls to Scene Lab's World Location & Patinete panel. It uses the same Upload Manager password header and saves only travel metadata, leaving exits intact. Local browser drafts remain available and take precedence when already present.
+- Added regression assertions for Worker merge semantics, validation and the travel editor cloud flow. No scene values, routes, scooter placements or canonical scene definitions were added.
+- Cloudflare Worker source is updated in GitHub, but the Worker has NOT been deployed to Cloudflare production. The new cloud sync will become available only after the authorized Worker deployment.
+- Follow-up: run Scene Lab CI, then deploy the Worker through the approved Cloudflare process and browser-test round-trip persistence for exits plus travel metadata.
