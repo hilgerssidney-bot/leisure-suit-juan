@@ -93,3 +93,15 @@ test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
   scene.hotspots[0].bounds.width=0;
   assert.match(SceneRegistry.validate(scene).join(' '),/needs positive bounds/);
 });
+
+test('canonical hotspot action IDs must map to declared verbs and non-empty IDs',()=>{
+  const bedroom=scenes.find(scene=>scene.id==='bedroom');
+  const door=bedroom.hotspots.find(h=>h.id==='bedroom-door');
+  assert.equal(door.actions.USE,'bedroom-door-transition');
+  const invalidVerb=JSON.parse(JSON.stringify(bedroom));
+  invalidVerb.hotspots.find(h=>h.id==='bedroom-door').actions.FLY='fly-away';
+  assert.match(SceneRegistry.validate(invalidVerb).join(' '),/action FLY must be an allowed hotspot verb/);
+  const invalidId=JSON.parse(JSON.stringify(bedroom));
+  invalidId.hotspots.find(h=>h.id==='bedroom-door').actions.USE=' ';
+  assert.match(SceneRegistry.validate(invalidId).join(' '),/needs a non-empty action ID/);
+});
