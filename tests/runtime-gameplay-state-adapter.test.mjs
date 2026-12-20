@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const context={window:{}};
+for(const file of ['gameplay-state.js','runtime-gameplay-state-adapter.js'])vm.runInNewContext(fs.readFileSync(new URL('../js/scene/'+file,import.meta.url),'utf8'),context);
+const {GameplayState}=context.window.LSJGameplayState;
+const {RuntimeGameplayStateAdapter}=context.window.LSJRuntimeGameplayStateAdapter;
+const make=()=>new RuntimeGameplayStateAdapter({gameplayState:new GameplayState({initial:{inventory:[],flags:{},objectStates:{}}})});
+test('runtime adapter captures inventory, flags and canonical object states in shared player state',()=>{
+ const adapter=make(),snapshot=adapter.capture({inventory:['Brass key'],flags:{keyTaken:true},objectStates:{bedroom:{drawer:'open'}}});
+ assert.deepEqual(snapshot.data.inventory,['Brass key']);
+ assert.equal(snapshot.data.flags.keyTaken,true);
+ assert.equal(snapshot.data.objectStates.bedroom.drawer,'open');
+});
+test('runtime adapter restores a snapshot as detached legacy-compatible values',()=>{
+ const adapter=make(),snapshot=adapter.capture({inventory:['Brass key'],flags:{roomkey:true},objectStates:{bedroom:{drawer:'open'}}});
+ const restored=make().restore(snapshot);
+ assert.deepEqual(restored.inventory,['Brass key']);
+ assert.equal(restored.flags.roomkey,true);
+ assert.equal(restored.objectStates.bedroom.drawer,'open');
+ restored.inventory.push('tamper');
+ assert.deepEqual(adapter.restore(snapshot).inventory,['Brass key']);
+});
+test('runtime adapter imports legacy save fields when no shared snapshot exists',()=>{
+ const restored=make().restore(null,{items:['Brass key'],flags:{drawer:true},objectStates:{bedroom:{drawer:'open'}}});
+ assert.deepEqual(restored.inventory,['Brass key']);
+ assert.equal(restored.flags.drawer,true);
+ assert.equal(restored.objectStates.bedroom.drawer,'open');
+});
+test('runtime adapter refuses Scene Lab state as its player state',()=>{
+ assert.throws(()=>new RuntimeGameplayStateAdapter({gameplayState:new GameplayState({mode:'scene-lab'})}),/player GameplayState/);
+});
