@@ -1458,3 +1458,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - No scooter route edges exist yet. With only one scooter-enabled location, there is no distinct approved scooter departure location for the final return journey. Another placement/route must be explicitly approved before graph authoring.
 - The tested World Registry, Travel Manager, navigation UI and runtime bridge are not yet integrated into the Bedroom-only production runtime. No ride card is yet issued or persisted in player Game State.
 - CI #233 passed (84 tests) and Pages deployment #917 succeeded after the scene removal. The subsequent documentation-only reconciliation is committed as `cf2dd1d`.
+
+
+## User-confirmed world location inventory — 20 Dec 2026
+
+User's intended location list:
+- Indoor: Juan's Bedroom; Juan's Living Room; Supermercado Olandi; Ferri; Bar Luis, Avenida de la Constitución; Baraca, Plaza de Santiago.
+- Outdoor: Juan's Garden; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
+
+Bedroom, Living Room and Garden already exist canonically. Supermercado Olandi, Ferri, Bar Luis, Baraca, Castillo de la Atalaya, Plaza de Santiago, Teatro Chapí and Cabezo Redondo are planning entries only. Preserve the exact supplied names/spelling, especially Ferri. Do not create scene definitions, IDs, exits, scooter positions, map coordinates or route edges until separately designed and approved. Existing `outside-juans-garden` remains a fourth canonical scene and Sergio's street-side arrival/return location; it is not being removed because it was not repeated in the user's grouped list. El Pirata remains removed.
