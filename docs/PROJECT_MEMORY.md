@@ -196,3 +196,13 @@ User-approved design:
 - The Bedroom's actual destination remains unassigned. The legacy Bedroom → El Pirata transition is not approved world canon.
 - Current confirmed inventory: `bedroom` = indoor; `el-pirata` = outdoor, scooter at terrace.
 - Scooter presence is optional per outdoor scene; walking exits can connect scenes at left/right edges. Every exit destination and target entry point is authored explicitly; reverse links are not inferred.
+
+
+
+## Bedroom exit source audit — 2026-12-20
+
+- Current `data/scenes/scenes.js` contains one physical-exit candidate: hotspot `bedroom-door`, at bounds x=845, y=35, width=115, height=335 (right side of the 960×540 canvas).
+- `scene-lab.html` still has a legacy USE adapter gated by `flags.roomkey` that switches to `el-pirata` at (120,510). This is compatibility behavior, not approved world canon or a canonical destination assignment.
+- The `bedroom-door` object anchor `{x:40,y:350}` and interaction points near the left side conflict with the right-side hotspot bounds. Reconcile against the scene artwork before authoring exit anchors.
+- Window and balcony-shutter hotspots are not currently defined as traversable exits. No canonical `exits` collection or destination/target-entry binding exists yet.
+- Bedroom destination remains unassigned; do not infer Bedroom → El Pirata.
