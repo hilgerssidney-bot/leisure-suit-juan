@@ -57,3 +57,11 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Inspection of original alpha rows shows the broad scooter-wheel silhouette ends around source row 582–583 in every frame. Alpha pixels below that are stray/isolated and should not be used as the wheel baseline.
 - Important: original artwork still contains intentional body-pose height changes between frames. The original sprite set restores full artwork and baseline, but does not by itself remove torso bob. A future fix must align the rider's upper body independently of the scooter, or revise the artwork, without cropping feet or scooter.
 - No Cloudflare Worker production deployment. User must re-import v03 original frames through Upload Manager to replace v02.
+
+## Ground-height adjustment after v03 restore — 20 Dec 2026
+
+- User confirmed the ride cycle no longer bounces and feet are intact, but the complete scooter+Juan sprite sits too high above the paving.
+- Inspected all eight original v03 PNG alpha channels: the visible content's last meaningful row is consistently 595–596, while the full canvas is 724 px high. The previous renderer incorrectly anchored the transparent canvas bottom at the scene's scooter footY.
+- Updated preview to offset the animation anchor by `(724 - 596) * renderedHeight / 724`, aligning the visible wheel baseline to the scene scooter ground anchor without cropping or scaling the artwork differently.
+- Preview cache version: `20261220-patinette-preview-v7-wheel-anchor`.
+- Added a source regression test. Browser visual QA remains pending.
