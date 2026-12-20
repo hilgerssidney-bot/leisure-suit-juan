@@ -105,3 +105,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Updated project memory, handoff, open tasks and rulebook to record the approved durable design.
 - Design only. No source feature, map art, scooter asset, runtime UI, tests, browser QA or deployment has been implemented.
 - Next: inventory actual canonical scene IDs and determine indoor/outdoor classification before defining map markers and route edges.
+
+
+## 2026-12-20 — Patinete travel animation clarified
+
+- User clarified the travel transition: Juan mounts the scooter, rides out of the current scene, then rides into the destination scene and dismounts. This is the reverse of a scene-only roll/slide transition.
+- Updated the travel system design to make Juan and the scooter the visible transition: mount → ride out → destination handoff → ride in → brake → dismount → idle.
+- Scene Lab must author the departure trajectory, destination entry edge/trajectory, braking/dismount point and final arrival facing/position. The destination scene must not appear before Juan has exited the source frame. Input remains locked until dismount completes.
+- Reverse travel uses the corresponding opposite entry/direction setup.
+- Documentation only; no animation assets, source code, tests, browser QA or deployment were created.
