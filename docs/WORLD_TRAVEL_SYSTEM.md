@@ -362,3 +362,16 @@ Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47af
 - Added the test to Scene Lab CI and its push path filters.
 - Existing canonical scenes still have empty `exits` arrays. This adds validation only; it does not author a world graph, classify new scenes, activate routes or make patinete travel playable.
 - Next dependency remains explicit authoring/approval of location connections and destination entry points before a route registry or selectable travel destinations can be populated.
+
+
+## Dynamic World Registry foundation — 20 Dec 2026
+
+The destination catalogue is **not a fixed list**. New authored scenes and locations must be addable as data without changes to the Travel Manager or navigation UI.
+
+- Added `js/scene/world-registry.js`, a dynamic registry that accepts explicitly authored world-location records at runtime. It contains no hard-coded destination catalogue and does not auto-promote every scene into a travel destination.
+- A world-location record explicitly identifies its canonical `sceneId`, display name, indoor/outdoor classification, whether scooter access is authored, optional map coordinates and its outgoing connections.
+- Each connection explicitly identifies a destination world-location ID, target scene entry-point ID and travel mode. Discovery and story-flag requirements are data-driven.
+- Registry validation checks scene/location/entry-point references. Scooter links require an explicitly outdoor source with authored scooter access and an outdoor destination. No reciprocal links are inferred.
+- Destination filtering is a reusable registry operation: it filters by authored connections, discovery, story flags, remaining ride credits and the reserved final return-location ID.
+- The module is loaded by the game page and has dedicated automated tests in Scene Lab CI.
+- No production location catalogue, map coordinates, route graph or new destination has been authored by this implementation. Existing scene data remains untouched. The World Registry is a system foundation, not a playable travel feature.
