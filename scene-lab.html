@@ -92,8 +92,11 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261219-nigel-bedroom-v1';
-const assetUrl=path=>path+'?v='+ASSET_VERSION;
+const ASSET_VERSION='20261220-worker-kv-assets-v1';
+// Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
+// Cloudflare Worker KV asset store. Route every game asset through that Worker.
+const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
+const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\\/+/, '')+'?v='+ASSET_VERSION;
 // Juan v2: use only the supplied no-sunglasses character pack. Walking is drawn
 // from the six individual transparent PNGs, not from an animated GIF.
 const idle=new Image();idle.alt='Juan standing idle';idle.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
