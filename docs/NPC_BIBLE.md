@@ -130,7 +130,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Reactions to story/puzzle states: To be authored.
 
 **Gameplay and interactions**
-- Hotspot and interaction target: Gardening position at the flower bed in Juan's Garden; runtime actor integration remains outstanding.
+- Hotspot and interaction target: Gardening position at the flower bed in Juan's Garden. Scene Lab loads the ten-frame gardening action; LOOK briefly pauses it and TALK holds the current frame until End conversation. Playable game-runtime integration remains outstanding.
 - Available actions: LOOK and TALK at minimum; other actions to be designed.
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
