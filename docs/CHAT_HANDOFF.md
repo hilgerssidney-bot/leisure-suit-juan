@@ -1107,3 +1107,15 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Production Upload Manager import required before sprites can render.
 - Scene definition references idle, walkFrames and talkFrames. Juan remains the player character; Sergio is a stationary NPC.
 - First-pass extraction from generated sprite sheet; production QA still required for transparent edges, baseline, scale and animation timing.
+
+
+## Sergio behavior handoff — 20 Dec 2026
+
+Approved behavior:
+1. Three idle poses cycle with varied pauses while Sergio is waiting.
+2. Four talk frames play while Juan is conversing with him.
+3. Immediately after the card is successfully handed over, fire Interaction Manager event `SERGIO_WALKOFF`.
+4. Sergio walks right with his six walk frames and exits fully beyond the scene edge, then remains absent.
+5. Sergio returns only when Juan has consumed the final ride/credit and returns to the designated card-issuing location.
+
+Implementation note: the current production `index.html` runtime is still a legacy two-scene loop (Bedroom and El Pirata); it does not yet contain the Interaction Manager or the world-travel/credit runtime. The scene registry contains the draft Outside Juan's Garden definition, but that alone does not make the scene playable. Implement this behavior against the real manager/travel state when that architecture is built. Do not simulate it with a timer.
