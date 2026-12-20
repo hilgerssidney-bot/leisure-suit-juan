@@ -1647,3 +1647,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Canonical scene anchor remains `(875,500)` with approach point `(800,500)`. The approved screenshot shows both wheels grounded on the paving, clear access from the street, and separation from Sergio.
 - Use this as the visual placement/ground-contact reference when composing future scooter-enabled scenes. Preserve the one-patinette world rule; do not pre-place duplicates at destinations.
 - No coordinate or artwork change was needed for this approval.
+
+
+## Five-screen transit scenery — 20 Dec 2026
+
+- User confirmed v03 transit ZIP import via Upload Manager. It contains three new 960×540, 256-color PNGs: Avenida de la Constitución, Spanish campo, and Estadio La Solana.
+- Shared transit catalog now has five stages total: original Old Town left, original Plaza right, Avenida left, campo right, La Solana left. All are scenery-only, not walkable scenes.
+- Isolated `patinete-route-preview.html` now loads the source scene + five transit backgrounds + temporary destination, with separate test controls for each transit screen. Wheel baselines are provisionally 510 for all transit stages and need visual QA.
+- No playable runtime integration or Cloudflare Worker deployment. User should test the updated Pages route preview after publication; verify all five assets render and wheel contact before calling art/route QA complete.
