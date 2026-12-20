@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leisure Suit Juan · Patinette Flow Test</title>
+<link rel="stylesheet" href="assets/css/patinete-navigation.css">
+<style>
+:root{color-scheme:dark;--gold:#d8b46b;--cream:#f3e4c4}*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(ellipse at 50% 0%,#55415e,#21172b 48%,#0d0912);color:var(--cream);font:14px Georgia,serif}main{width:min(100%,1080px);margin:auto;padding:12px;background:linear-gradient(135deg,#d5b16a,#4a2d24 48%,#c9a15b);border:1px solid #f7e3a8;box-shadow:0 18px 55px #000b}header,.panel{background:#21152e;border:1px solid #9a7541;padding:12px}h1{margin:0;color:#f1d58e;font-weight:normal;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}p{line-height:1.45;color:#d9c6a2;margin:.5em 0}canvas{display:block;width:100%;height:auto;background:#120d1b;border:3px solid #6c4a2d;image-rendering:pixelated}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button,a{background:linear-gradient(#665075,#25192f);color:#f5e8ca;border:1px solid #b18b55;padding:9px 12px;font:12px Georgia;text-decoration:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}#status,#log{margin-top:10px;padding:10px;background:#120d1b;border:1px solid #735438;color:#f1d58e;min-height:40px}#log{color:#d9c6a2;font:12px/1.6 monospace;white-space:pre-wrap;max-height:140px;overflow:auto}.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.stage{padding:9px;background:#21152e;border:1px solid #735438;text-align:center;color:#d9c6a2;font-size:12px}.stage strong{display:block;color:#f1d58e;margin-bottom:4px}.overlay{position:absolute;inset:0;z-index:25;display:none;place-items:center;background:#100b18eF;padding:20px}.overlay.visible{display:grid}.dialog{width:min(94%,560px);padding:18px;background:#30213a;border:3px solid #b18b55;box-shadow:0 12px 35px #000d;text-align:center}.dialog h2{color:#f3d48a;font-weight:normal;letter-spacing:2px}.dialog p{margin:12px 0}.dialog button{margin:5px}.notice{font-size:11px;color:#cbb6d3}.viewport{position:relative}#view{position:relative}@media(max-width:620px){body{padding:4px}main{padding:6px}.stages{grid-template-columns:repeat(2,1fr)}button,a{padding:8px;font-size:11px}}
+</style></head><body><main>
+<header><h1>PATINETTE · COMPLETE INTERACTION TEST</h1><p>Approach → mount → CITY RIDES → choose destination → departure → Villena street → Villena plaza → arrival → dismount.</p></header>
+<div id="view"><canvas id="preview" width="960" height="540" aria-label="Patinette journey flow preview"></canvas>
+<div id="step" class="overlay"><section class="dialog"><h2 id="step-title">READY</h2><p id="step-copy"></p><button id="step-action">CONTINUE</button></section></div></div>
+<section class="panel"><div class="controls"><button id="start">START PATINETTE</button><button id="reset">RESET TEST</button><label>Juan scale <input id="scale" type="range" min="50" max="140" step="5" value="140"><output id="scale-value">140%</output></label><label>Speed <select id="speed"><option value=".7">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label><a href="patinete-route-preview.html">ROUTE-ONLY TEST</a></div>
+<div class="stages"><div class="stage"><strong>01 · MOUNT</strong>Boarding sequence</div><div class="stage"><strong>02 · NAVIGATION</strong>Choose a ride</div><div class="stage"><strong>03 · TRANSIT</strong>Two Villena screens</div><div class="stage"><strong>04 · ARRIVAL</strong>Ride to scooter anchor</div><div class="stage"><strong>05 · DISMOUNT</strong>Reverse boarding sequence</div></div>
+<div id="status" role="status">Loading canonical scene, transit scenery and ride frames…</div><div id="log">Flow log will appear here.</div>
+<p class="notice">Isolated test only. Uses the real Travel Manager, Runtime Bridge and destination selector. Mount/dismount artwork is not authored yet, so those two steps pause for explicit manual confirmation instead of showing invented animation. No player save, inventory or production runtime is changed.</p></section>
+</main>
+<script src="js/scene/scene-registry.js"></script><script src="data/scenes/scenes.js"></script><script src="js/scene/patinete-travel.js"></script><script src="js/scene/patinete-ride-animation.js"></script><script src="js/scene/world-registry.js"></script><script src="js/scene/scene-world-index.js"></script><script src="js/scene/travel-manager.js"></script><script src="js/scene/patinete-navigation.js"></script><script src="js/scene/patinete-runtime-bridge.js"></script>
+<script>
+(()=>{'use strict';
+const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log'),step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
+const BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v1',url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
+const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
+if(!source||!source.scooter){status.textContent='ERROR: Outside Juan’s Garden scooter anchor missing.';return;}
+const scenes=new LSJSceneRegistry.SceneRegistry();LSJSceneData.forEach(s=>scenes.register(s));
+const built=LSJSceneWorldIndex.buildWorldRegistry(scenes);
+if(built.errors.length){status.textContent='WORLD DATA ERROR: '+built.errors.join(' · ');return;}
+const world=built.world,sourceLocation=world.get('outside-juans-garden');
+if(!sourceLocation||!sourceLocation.connections?.some(c=>c.to===sourceLocation.id&&c.travelMode==='scooter')){status.textContent='ERROR: approved same-location test connection missing from canonical data.';return;}
+const bgPaths=[source.background.src,...LSJPatineteTravel.TRANSIT_STAGES.map(s=>s.background),source.background.src],backgrounds=bgPaths.map(p=>{const i=new Image();i.src=url(p);i.onload=reportAssets;i.onerror=reportAssets;return i;});
+const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
+const nav=new LSJPatineteNavigation.MountedNavigation({document,onConfirm:id=>bridge.confirm(id),onCancel:()=>bridge.cancel()});
+const rideCard={valid:true,credits:3};let bridge,phase='idle',x=source.scooter.position.x,playing=false,last=0,raf=0,stageIndex=0,logLines=[];
+const wheelY=[source.scooter.position.y,510,510,source.scooter.position.y];
+function add(message){logLines.push(message);log.textContent=logLines.slice(-10).join('\n');}
+function reportAssets(){const b=backgrounds.filter(i=>i.complete&&i.naturalWidth).length,f=ride.getReadyFrameCount();status.textContent='Assets: '+b+'/4 backgrounds · '+f+'/8 ride frames · scale '+document.querySelector('#scale').value+'% · ride credits '+rideCard.credits;}
+function prompt(title,copy,label,fn){playing=false;cancelAnimationFrame(raf);stepTitle.textContent=title;stepCopy.textContent=copy;stepAction.textContent=label;step.classList.add('visible');stepAction.onclick=()=>{step.classList.remove('visible');fn();};}
+function depthScale(y){const pts=source.depth?.scaleByFootY||[];if(!pts.length)return .85;if(y<=pts[0].y)return pts[0].scale;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(y<=b.y){const t=(y-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}}return pts.at(-1).scale;}
+function draw(){ctx.clearRect(0,0,W,H);const bg=backgrounds[phase==='street'?1:phase==='plaza'?2:phase==='arrival'?3:0];if(bg?.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('WAITING FOR SCENERY ASSETS…',300,270);}
+const sceneY=phase==='street'||phase==='plaza'?510:source.scooter.position.y,height=460*depthScale(source.scooter.position.y)*.81*(Number(document.querySelector('#scale').value)/100),footY=sceneY+(724-596)*(height/724),left=phase==='departure'||phase==='street';
+if(phase==='riding'||phase==='street'||phase==='plaza'||phase==='arrival'||phase==='approach'){if(left){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:x,footY,height});ctx.restore();}else ride.draw(ctx,{centerX:x,footY,height});}
+ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({departure:'Outside Juan’s Garden · scooter',street:'Villena Old Town · moving left',plaza:'Villena Plaza · moving right',arrival:'Outside Juan’s Garden · arrival',approach:'Juan approaches the scooter',riding:'Mounted · ready to ride'})[phase]||'PATINETTE FLOW TEST',22,30);}
+function animate(nextPhase,startX,direction,done){phase=nextPhase;x=startX;ride.reset();playing=true;last=0;const end=direction<0?-180:direction>0?W+180:source.scooter.position.x;function tick(now){if(!playing)return;const dt=last?Math.min(50,now-last):0;last=now;ride.update(dt);const stepPx=.34*Number(document.querySelector('#speed').value)*dt;x+=direction*stepPx;if((direction<0&&x<end)||(direction>0&&x>end)||(direction===0&&Math.abs(end-x)<1)){x=end;playing=false;last=0;draw();done();return;}draw();raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);}
+function beginDeparture(){add('Destination confirmed: '+sourceLocation.name);animate('departure',source.scooter.position.x,-1,()=>{bridge.departed();});}
+function runTransit(payload){stageIndex=payload.index;const isStreet=payload.stage.id==='villena-street';add('Transit '+(stageIndex+1)+': '+payload.stage.id);animate(isStreet?'street':'plaza',isStreet?W+160:-180,isStreet?-1:1,()=>payload.complete());}
+function onArrival(){add('Arrival ride-in started.');animate('arrival',-180,1,()=>{add('Arrival anchor reached.');bridge.arrived();});}
+function onDismount(payload){phase='dismount';draw();prompt('DISMOUNT · REVERSE BOARDING','The same boarding frames will play in reverse. The artwork is not ready yet, so this test pauses here rather than inventing frames.','CONFIRM REVERSE PLAYBACK',()=>{payload.playReverse(()=>payload.complete());});}
+bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({travelManager:new LSJTravelManager.TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation:nav,
+onApproach:complete=>{add('Approach started.');phase='approach';draw();prompt('MOUNT · BOARD THE PATINETTE','Mount animation placeholder. The approved single boarding sequence will play forward here.','COMPLETE MOUNT STEP',complete);},
+onMount:()=>{phase='riding';draw();add('Mount complete. CITY RIDES opened.');},
+onDeparture:payload=>{phase='departure';payload.complete();},
+onTransitScene:runTransit,onArrival:payload=>onArrival(payload),
+onDismount,
+onDismountAnimation:({direction,complete})=>{add('Boarding sequence requested in '+direction+' direction.');complete();},
+onComplete:result=>{phase='idle';draw();add('Journey complete. Credits remaining: '+result.ridesRemaining);status.textContent='COMPLETE · ride credit committed after dismount · '+result.ridesRemaining+' rides left.';},
+onError:error=>{status.textContent='FLOW ERROR: '+error.message;add('ERROR: '+error.message);}
+});
+document.querySelector('#start').addEventListener('click',()=>{if(bridge.busy){add('A journey is already active.');return;}logLines=[];rideCard.credits=3;phase='approach';bridge.start({sourceLocationId:'outside-juans-garden',rideCard,discoveredLocationIds:['outside-juans-garden'],returnLocationId:'outside-juans-garden'});});
+document.querySelector('#reset').addEventListener('click',()=>{playing=false;cancelAnimationFrame(raf);nav.close();step.classList.remove('visible');if(bridge.busy&&bridge.travel.snapshot().phase==='selecting-destination')bridge.cancel();phase='idle';x=source.scooter.position.x;draw();add('Preview reset.');});
+document.querySelector('#scale').addEventListener('input',e=>{document.querySelector('#scale-value').value=e.target.value+'%';draw();});
+document.querySelector('#speed').addEventListener('change',draw);
+ride.images.forEach(i=>{i.addEventListener('load',reportAssets);i.addEventListener('error',reportAssets);});
+draw();reportAssets();
+})();
+</script></body></html>
