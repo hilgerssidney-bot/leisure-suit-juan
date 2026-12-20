@@ -38,3 +38,10 @@ test('runtime draws a parked scooter from canonical scene prop data',()=>{
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/patinete.png');
  assert.equal(calls[0][1],765);assert.equal(calls[0][2],280);
 });
+
+test('foreground occlusion polygons are read from canonical scene definitions',()=>{
+ const scene={...makeScene(),foregroundOcclusion:[{points:[{x:10,y:20},{x:90,y:20},{x:90,y:50},{x:10,y:50}]}]};
+ const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
+ const calls=[],ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},drawImage:(...args)=>calls.push(args)};
+ visuals.drawForeground(ctx,'room');assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/bump.png');
+});
