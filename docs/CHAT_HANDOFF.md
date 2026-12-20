@@ -1,3 +1,14 @@
+## Juan's Garden — blockout artwork v01 prepared — 20 Dec 2026
+
+- User approved the blockout composition and walk-plane.
+- Generated a 960×540 painted background plate: left-side house door, central flower bed/flowering shrub, terracotta pot/find location, right-side road gate and open foreground walk plane.
+- Prepared `SC03_Juans_Garden_Blockout_assets_v01.zip`, containing only `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png`; no JSON or README.
+- The ZIP has not been imported into the Cloudflare asset store. Keep the canonical placeholder path until the user confirms import; then update the garden background path and perform browser QA.
+- Existing draft scene geometry, hotspots, walkable floor and independent Bóbi/Nigel configurations are already present in `data/scenes/scenes.js`. MariCarmen runtime actor integration remains outstanding.
+- Next: user imports the ZIP through Production Upload Manager; then wire the base path and test movement/interaction.
+
+---
+
 ## Juan's Garden — approved blockout implemented as Scene Lab draft — 20 Dec 2026
 
 - User approved blockout proposal v01. Added canonical `juans-garden` scene definition to `data/scenes/scenes.js` on the 960×540 canvas.
