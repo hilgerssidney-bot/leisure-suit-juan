@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "title": "Leisure Suit Juan Scene Bible",
+  "scenes": [
+    {
+      "id": "bedroom",
+      "name": "Juan’s Bedroom · Villena",
+      "status": "active",
+      "region": "Villena",
+      "environment": "indoor"
+    },
+    {
+      "id": "el-pirata",
+      "name": "El Pirata · Costa Blanca",
+      "status": "active",
+      "region": "Costa Blanca",
+      "environment": "outdoor"
+    },
+    {
+      "id": "living-room",
+      "name": "Juan’s Living Room · Villena",
+      "status": "active",
+      "region": "Villena",
+      "environment": "indoor"
+    }
+  ]
+}
