@@ -813,3 +813,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Added a schema regression assertion for the Living Room multiplier and bumped the Scene Lab asset cache token.
 - Commits: scene data `ba36ec9`, Scene Lab renderer `82c86a8`, test and cache-token commits follow in GitHub history.
 - CI and Production Pages deployment must be verified. User visual check remains required to confirm the new apparent size in the actual scene.
+
+
+## Scene Lab character scale controls — 20 Dec 2026
+
+- Added a Character Scale panel to Scene Lab with separate 50–150% sliders for Juan and all NPCs in the selected scene, in 5% increments.
+- Changes apply immediately to the active scene. Juan scale uses `depth.actorScaleMultiplier`; NPC scale uses `depth.npcScaleMultiplier` and applies to Bóbi and Nigel rendering and hit areas.
+- Current Living Room Juan scale remains 90%; NPC scale defaults to 100%. Other scenes default to 100% unless authored otherwise.
+- `COPY SCALE PATCH` copies the selected scene's two scale values as JSON for promotion into canonical `data/scenes/scenes.js`. Slider changes are session-only until that patch is committed to source; they do not silently alter player saves or canonical GitHub data.
+- Tests cover presence of the editor controls and scene NPC scale defaults. Production deployment and visual QA remain pending.
