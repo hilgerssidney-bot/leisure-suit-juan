@@ -255,3 +255,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Updated `performAction` to use the canonical `bedroom-door-transition` ID for the existing bedroom door lock check. Existing Barman dialogue and drawer behavior remain unchanged; their canonical IDs now survive adaptation and are covered by tests. Existing legacy scene transition code was deliberately not reinterpreted as a World Registry connection.
 - Added schema and adapter tests and included `index.html` in Scene Lab CI path filters.
 - Awaiting CI validation before further interaction migration.
+
+
+### Canonical Bedroom drawer state slice — 20 Dec 2026
+
+- Added `RuntimeSceneObjectState`, seeded from `SceneRegistry` scene state definitions, with validated open/closed transitions and save serialization/restoration.
+- Wired the playable Bedroom drawer to canonical `bedroom.drawer` for opening, pulling, closing, and showing/hit-testing the brass key. `flags.drawer` is now only a backwards-compatibility mirror.
+- Added `objectStates` to new saves. Legacy saves migrate `flags.drawer` when no canonical object-state payload exists; canonical saved state takes precedence when both fields exist. The key-taken flag remains separate.
+- Scene Registry now rejects hotspot state keys that do not exist in the scene definition. Added unit and schema regression coverage and CI workflow filters/test command.
+- Browser QA remains outstanding. This slice changes logical state handling only and does not claim that additional drawer artwork/animation is implemented.
