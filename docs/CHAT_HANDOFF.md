@@ -1467,3 +1467,8 @@ User's intended location list:
 - Outdoor: Juan's Garden; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
 
 Bedroom, Living Room and Garden already exist canonically. Supermercado Olandi, Ferri, Bar Luis, Baraca, Castillo de la Atalaya, Plaza de Santiago, Teatro Chapí and Cabezo Redondo are planning entries only. Preserve the exact supplied names/spelling, especially Ferri. Do not create scene definitions, IDs, exits, scooter positions, map coordinates or route edges until separately designed and approved. Existing `outside-juans-garden` remains a fourth canonical scene and Sergio's street-side arrival/return location; it is not being removed because it was not repeated in the user's grouped list. El Pirata remains removed.
+
+
+## Scooter locations — user-confirmed selection, 20 Dec 2026
+
+User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de Santiago** and **Cabezo Redondo** are designated scooter locations. **Juan's Garden** and **Teatro Chapí** are not designated scooter locations by this selection. The existing separate **Outside Juan's Garden** scene retains its existing patinete. The three selected destinations remain planned scene entries; record scooter presence as approved in principle, but do not invent scene IDs, placement/approach coordinates, map positions or route edges. Scene creation and local scooter placement still need to be authored and reviewed.
