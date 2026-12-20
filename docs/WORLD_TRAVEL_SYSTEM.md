@@ -373,5 +373,5 @@ The destination catalogue is **not a fixed list**. New authored scenes and locat
 - Each connection explicitly identifies a destination world-location ID, target scene entry-point ID and travel mode. Discovery and story-flag requirements are data-driven.
 - Registry validation checks scene/location/entry-point references. Scooter links require an explicitly outdoor source with authored scooter access and an outdoor destination. No reciprocal links are inferred.
 - Destination filtering is a reusable registry operation: it filters by authored connections, discovery, story flags, remaining ride credits and the reserved final return-location ID.
-- The module is loaded by the game page and has dedicated automated tests in Scene Lab CI.
+- The module is loaded by the game page and has dedicated automated tests in Scene Lab CI. Run 50620476048 (run #140) completed successfully.
 - No production location catalogue, map coordinates, route graph or new destination has been authored by this implementation. Existing scene data remains untouched. The World Registry is a system foundation, not a playable travel feature.
