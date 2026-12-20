@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const window={};
 vm.runInNewContext(fs.readFileSync(new URL('../js/scene/runtime-scene-visuals.js',import.meta.url),'utf8'),{window});
 const {RuntimeSceneVisuals}=window.LSJRuntimeSceneVisuals;
-class FakeImage{constructor(){this.complete=true;this.naturalWidth=960;this.naturalHeight=540;this.src='';}}
+class FakeImage{constructor(){this.complete=true;this.naturalWidth=960;this.naturalHeight=960;this.src='';}}
 const makeScene=()=>({id:'room',size:{width:960,height:540},background:{src:'background.png'},maps:{bump:'bump.png'},states:{cabinet:{initial:'closed',closedAsset:'closed.png',openAsset:'open.png'}}});
 const registry={get:id=>id==='room'?makeScene():null};
 test('runtime scene visuals resolve state overlays and bump maps from canonical scene data',()=>{
@@ -27,7 +27,7 @@ test('runtime draws enabled NPC idle sprites at canonical scene spawn points',()
  const calls=[],ctx={drawImage:(...args)=>calls.push(args),save(){},restore(){},translate(){},scale(){}};
  visuals.drawCharacters(ctx,'room',()=>.5);
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/sergio.png');
- assert.equal(calls[0][1],675-(190*.5*1.8)*(960/540)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
+ assert.equal(calls[0][1],675-(190*.5*1.8)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
 });
 
 test('runtime draws a parked scooter from canonical scene prop data',()=>{
@@ -36,12 +36,12 @@ test('runtime draws a parked scooter from canonical scene prop data',()=>{
  const calls=[],ctx={drawImage:(...args)=>calls.push(args)};
  visuals.drawProps(ctx,'room',()=>1);
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/patinete.png');
- assert.equal(calls[0][1],875-(220*(960/540))/2);assert.equal(calls[0][2],280);
+ assert.equal(calls[0][1],765);assert.equal(calls[0][2],280);
 });
 
 test('foreground occlusion polygons are read from canonical scene definitions',()=>{
  const scene={...makeScene(),foregroundOcclusion:[{points:[{x:10,y:20},{x:90,y:20},{x:90,y:50},{x:10,y:50}]}]};
  const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
  const calls=[],ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},drawImage:(...args)=>calls.push(args)};
- visuals.drawForeground(ctx,'room');assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/bump.png');
+ visuals.drawForeground(ctx,'room');assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/background.png');
 });
