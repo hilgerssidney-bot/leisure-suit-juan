@@ -22,11 +22,13 @@ const step=document.querySelector('#step'),stepTitle=document.querySelector('#st
 const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v5-stop-walk-switch';
 const url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
 let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[];
-const location={id:'outside-juans-garden',sceneId:'outside-juans-garden',name:'Outside Juan’s Garden',environment:'outdoor',scooterAccess:true,map:null,connections:[{to:'outside-juans-garden',entryPointId:'from-juans-garden',travelMode:'scooter',requiresDiscovery:false}]};
-const world={get:id=>id===location.id?location:null,getAvailableDestinations:(id,{ridesRemaining=0}={})=>id===location.id&&ridesRemaining>0?[location]:[]};
-const scene={id:location.sceneId,size:{width:960,height:540},entryPoints:[{id:'from-juans-garden',x:505,y:500,facing:'down'}]};
-const scenes={get:id=>id===scene.id?scene:null};
-const images=[location,location];
+const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
+LSJSceneData.forEach(scene=>sceneRegistry.register(scene));
+const worldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
+if(worldBuild.errors.length)throw new Error('Canonical world index: '+worldBuild.errors.join('; '));
+const world=worldBuild.world,location=world.get('outside-juans-garden');
+const scenes=sceneRegistry,scene=scenes.get(location.sceneId);
+if(!location.connections.some(connection=>connection.to===location.id&&connection.entryPointId==='patinete-arrival'))throw new Error('Canonical same-location patinete return connection is missing');
 const bgPaths=['assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png',...LSJPatineteTravel.TRANSIT_STAGES.map(s=>s.background),'assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png'];
 const backgrounds=bgPaths.map(path=>{const img=new Image();img.src=url(path);img.onload=report;img.onerror=report;return img;});
 const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
