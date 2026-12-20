@@ -441,3 +441,12 @@ Last reconciled: 2026-12-19
 - [x] Validate hotspot state-key references and add regression tests.
 - [ ] Browser QA: verify drawer interaction, key pickup, save/load, and old-save compatibility in the playable build.
 - [ ] Select the next object state only after confirming its authored visual assets and exact interaction behavior.
+
+
+### Visual state and browser QA blockers — 20 Dec 2026
+
+- [x] Scene Lab CI run #169: 64 tests, 0 failures.
+- [x] GitHub Pages run #778 succeeded; this does not represent Cloudflare production.
+- [ ] Browser QA: drawer OPEN/CLOSE, key pickup, save/load and legacy-save migration.
+- [ ] Import/confirm Bedroom state overlay assets. Declared dresser, wardrobe, window and door overlays were checked and are missing at their current repository paths.
+- [ ] Implement/test canonical state overlay rendering before claiming visible open/closed object states or migrating another visual object.
