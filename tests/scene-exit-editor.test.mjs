@@ -11,9 +11,18 @@ const {SceneRegistry}=context.window.LSJSceneRegistry;
 const {validExit,rectFromPoints}=context.window.LSJExitEditor;
 const scenes=context.window.LSJSceneData;
 
-test('canonical scenes register with explicit empty exit collections',()=>{
+test('canonical scenes register and preserve the authored Bedroom-to-Living-Room exit',()=>{
   const registry=new SceneRegistry();
-  for(const scene of scenes){assert.deepEqual(Array.from(scene.exits),[]);assert.equal(registry.register(scene).id,scene.id);}
+  for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
+  const bedroom=registry.get('bedroom');
+  assert.equal(bedroom.exits.length,1);
+  assert.deepEqual(JSON.parse(JSON.stringify(bedroom.exits[0])),{
+    id:'exit-01',name:'New exit',bounds:{x:842,y:108,width:103,height:251},
+    destinationSceneId:'living-room',targetEntryPointId:'start',exitType:'door',
+    travelMode:'walk',directionality:'two-way-explicit',availability:'Always',
+    unavailableFeedback:'No go amigo'
+  });
+  for(const scene of scenes.filter(item=>item.id!=='bedroom'))assert.deepEqual(Array.from(scene.exits),[]);
 });
 
 test('drag rectangle normalizes reverse-direction pointer movement',()=>{
