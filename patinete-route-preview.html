@@ -78,7 +78,14 @@ function phaseName(){return ['Departure · current scene','Villena Old Town · m
 function startPhase(next,entryX){
  phase=next;x=entryX;phaseStarted=true;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
 }
-function depthScale(y){\n const points=source.depth?.scaleByFootY||[];\n if(!points.length)return .85;\n if(y<=points[0].y)return points[0].scale;\n for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(y<=b.y){const t=(y-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}}\n return points[points.length-1].scale;\n}\nfunction draw(){
+function depthScale(y){
+ const points=source.depth?.scaleByFootY||[];
+ if(!points.length)return .85;
+ if(y<=points[0].y)return points[0].scale;
+ for(let k=1;k<points.length;k++){const a=points[k-1],b=points[k];if(y<=b.y){const t=(y-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}}
+ return points[points.length-1].scale;
+}
+function draw(){
  ctx.clearRect(0,0,W,H);
  const bg=backgrounds[phase];
  if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
