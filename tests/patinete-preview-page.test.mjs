@@ -13,26 +13,11 @@ test('patinette preview remains isolated and uses canonical scene and ride asset
  assert.match(html,/Face left/);
 });
 
-test('patinette preview compensates scale against the scooter deck ground anchor', async()=>{
+test('patinette preview uses baseline-normalized frames with the canonical foot anchor', async()=>{
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/const visualFootY=footY\+height\*0\.055/);
- assert.match(html,/transparent lower margin/);
- assert.match(html,/20261220-patinette-preview-v2/);
-});
-
-test('patinette preview crops each frame to its measured visible alpha bounds', async()=>{
- const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/visibleBounds=\[/);
- assert.match(html,/animation\.getFrameIndex\(\)/);
- assert.match(html,/ctx\.drawImage\(image,left,top,right-left,bottom-top/);
- assert.match(html,/footY-cropHeight/);
- assert.match(html,/20261220-patinette-preview-v3/);
-});
-
-test('patinette preview uses one fixed crop and ignores stray alpha below the wheel baseline', async()=>{
- const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/sourceX=0,sourceY=19,sourceWidth=272,sourceHeight=581/);
- assert.match(html,/source row ~600/);
+ assert.match(html,/20261220-patinette-preview-v5/);
+ assert.match(html,/685\/724/);
+ assert.match(html,/animation\.draw\(ctx,\{centerX,footY,height\}\)/);
  assert.doesNotMatch(html,/visibleBounds=\[/);
- assert.match(html,/20261220-patinette-preview-v4/);
+ assert.doesNotMatch(html,/sourceX=0,sourceY=19/);
 });
