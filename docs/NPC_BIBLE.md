@@ -15,7 +15,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-001 | Nigel | Terugkerende sidekick, commentator, humor en hints | To be documented | Design approved |
 | NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | Scene 1 — slaapkamer (ambient roaming requirement) | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
-| NPC-004 | MariCarmen | Juan's friend with benefits | Garden scene; exact placement TBD | Visual draft revised; awaiting approval |
+| NPC-004 | MariCarmen | Juan's friend with benefits | Garden scene; exact placement TBD | Design approved; full production authorized |
 
 ### NPC-001 — Nigel
 
@@ -114,7 +114,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
   - Gardening state: bikini, appropriate to working in the garden.
   - Night-out state: glamorous evening dress with sheer pantyhose (panty) and heels.
   - Preserve a recognisable face, hairstyle and petite silhouette across both states.
-  - The pantyhose requirement applies to the glamour/night-out look, not the garden bikini state.
+  - MariCarmen-specific approved wardrobe: pantyhose are part of the glamour/night-out outfit; the garden bikini state remains as shown on the approved sheet.
 - Personality and temperament: Not yet specified.
 - Humour and speech style: Not yet specified.
 - Background and motivations: Not yet specified.
@@ -135,18 +135,19 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
 
-**Character sheet — revised visual draft (20 December 2026)**
+**Character sheet — approved master (20 December 2026)**
 - Generated a revised VGA-style pixel-art character-sheet draft after user feedback.
 - The glamour/night-out outfit now explicitly includes sheer pantyhose (panty), with heels. The garden bikini state remains unchanged.
-- This remains a concept sheet, not a production sprite pack. Individual transparent frames, consistent frame dimensions, clean silhouettes and runtime-ready exports still need to be created after the user approves the design.
-- Current review focus: confirm the glamour outfit/pantyhose treatment and overall character identity.
+- User explicitly approved this revised sheet as the character design and authorized full-resolution production, including animation, facial expressions and the complete applicable asset package.
+- Master reference saved to Dropbox: `/Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Character-Sheet_v02.png`.
+- The master sheet remains a reference only, not a production sprite pack. Generate individual transparent frames at registered dimensions; do not crop miniature sheet samples.
 
 **Visual production**
-- Character design reference: Revised visual draft; awaiting approval.
+- Character design reference: Approved master sheet v02, saved in Dropbox Deliverables.
 - Portrait required: Yes, if recurring dialogue uses the speaker panel.
 - Required poses: Gardening idle/work pose, walk, talk, glamorous night-out state and facial expressions.
 - Transparent asset paths: To be assigned after design approval.
-- Visual approval notes: Do not start final sprite production until the user approves the character sheet.
+- Visual approval notes: Character design approved; full asset production authorized on 20 December 2026. Game integration and in-game visual approval remain separate gates.
 
 ---
 
@@ -239,3 +240,5 @@ Copy this section for each new NPC.
 - 2026-12-19: User approved the existing Nigel & Bóbi joint character sheet. Both designs are now Design approved; full asset production remains gated by explicit GO.
 - 2026-12-19: Recorded the user's Scene 1 requirement for Bóbi to autonomously roam reachable bedroom walk paths, using pathfinding, idle pauses and interaction yielding. Implementation and QA remain pending.
 - 2026-12-20: Added MariCarmen's visual continuity rule: sheer pantyhose are part of the glamorous night-out outfit; the garden bikini state is unchanged.
+
+- 2026-12-20: User approved MariCarmen's revised master sheet and explicitly authorized full-resolution production of the complete applicable asset package.
