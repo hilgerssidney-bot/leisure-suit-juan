@@ -139,6 +139,23 @@ async function sceneDraft(request,env,url,sceneId){
   }
   try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),draft:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not load scene draft."},503,request)}
 }
+async function scaleDraft(request,env,url,sceneId){
+  const key="scene-scale-draft:v1:"+sceneId;
+  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
+  if(!["GET","PUT"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
+  const sceneIds=await getSceneBible(env,url);
+  if(!sceneIds||!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:sceneIds?"Scene is not available for authoring.":"Scene catalog unavailable."},sceneIds?404:503,request);
+  if(request.method==="PUT"){
+    if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
+    const length=Number(request.headers.get("content-length")||0);if(length>4096)return sceneResponse({error:"Scale draft is too large."},413,request);
+    let body;try{const raw=await request.text();if(raw.length>4096)return sceneResponse({error:"Scale draft is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
+    const depth=body?.depth;
+    if(!depth||typeof depth!=="object"||Array.isArray(depth)||!Number.isFinite(depth.actorScaleMultiplier)||!Number.isFinite(depth.npcScaleMultiplier)||depth.actorScaleMultiplier<0.5||depth.actorScaleMultiplier>1.8||depth.npcScaleMultiplier<0.5||depth.npcScaleMultiplier>1.8)return sceneResponse({error:"Both scale multipliers must be between 0.5 and 1.8."},400,request);
+    const serialized=JSON.stringify({sceneId,depth:{actorScaleMultiplier:depth.actorScaleMultiplier,npcScaleMultiplier:depth.npcScaleMultiplier},updatedAt:new Date().toISOString(),format:"lsj-scene-scale-draft-v1"});
+    try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,updatedAt:JSON.parse(serialized).updatedAt},200,request)}catch{return sceneResponse({error:"Could not save scene scale."},503,request)}
+  }
+  try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),draft:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not load scene scale."},503,request)}
+}
 async function listUpdates(env) {
   const items = [];
   let cursor;
@@ -207,6 +224,13 @@ export default {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
     }
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
+    if (url.pathname.startsWith("/__updates/api/scales/")) {
+      const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scales/".length));
+      if(request.method==="OPTIONS")return scaleDraft(request,env,url,sceneId);
+      if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
+      if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
+      return scaleDraft(request,env,url,sceneId);
+    }
     if (url.pathname.startsWith("/__updates/api/scenes/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
       const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available for authoring."},404,request);
