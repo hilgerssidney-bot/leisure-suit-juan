@@ -38,6 +38,20 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
 
 
+## Juan's Garden — blockout proposal v01 — 20 Dec 2026
+
+Status: proposed layout for user review; not approved canonical geometry.
+
+- Canvas: 960×540.
+- Composition proposal: house facade across the rear edge; one house door toward the left; one road gate toward the right; flower bed and MariCarmen's retained flowering shrub between them.
+- Walk plane: broad foreground garden floor, approximately y=360..540, with a continuous unobstructed route connecting the house door approach and road gate approach. Keep the flower bed and garden-wall structures outside this main route.
+- Find placement: terracotta flowerpot beside the flower bed, slightly offset from level; the small metal key fob is partly concealed beneath it. Keep the pot and nearby shrub readable as separate interaction targets.
+- Actor staging proposal: MariCarmen remains at the flower bed using her approved gardening action; Juan enters on the foreground floor; Bóbi and Nigel receive separate foreground spawn/roaming zones. Nigel's slower roaming and longer pauses remain distinct from Bóbi's livelier movement.
+- Provisional coordinate zones only: house door x=100..220; flower bed x=270..650; road gate x=760..900; primary walk plane y=360..540. These are layout guides, not authored hotspot rectangles, collision polygons or entry anchors.
+- No exit destination, arrival anchor, key-fob purpose, or additional garden object has been approved or assigned.
+
+Approval gate: review and approve the composition and walk-plane before authoring canonical geometry, hotspots, scene assets or runtime integration.
+
 ## Juan's Garden — planned scene
 - Environment: Spanish/Mediterranean garden in Villena.
 - Required composition: a flower bed where MariCarmen gardens; retain the flowering shrub from her existing gardening animation as a scene prop/composition reference; one door to the house; one gate to the road.
