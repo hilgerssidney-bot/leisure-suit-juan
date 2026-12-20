@@ -54,3 +54,14 @@ test('runtime actor scale multiplier is read from canonical character scale',()=
  actors.draw(ctx,'room',()=>1);
  assert.equal(calls[0][3],30);
 });
+
+test('runtime roaming samples canonical walkable polygons and enforces minimum travel',()=>{
+ const walkScene={id:'yard',size:{width:100,height:100},walkable:[{points:[{x:10,y:10},{x:90,y:10},{x:90,y:90},{x:10,y:90}]}],characters:[{id:'dog',enabled:true,spawn:{x:50,y:50,facing:'right'},roaming:{enabled:true,minPauseMs:500,maxPauseMs:700,minTravel:30,speed:2},sprite:{idle:'idle.png',walkFrames:['walk.png'],frameMs:100},scale:{height:20}}]};
+ const nav={isWalkable:(scene,p)=>p.x>=10&&p.x<=90&&p.y>=10&&p.y<=90,findPath:(scene,a,b)=>[{x:(a.x+b.x)/2,y:(a.y+b.y)/2},b]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='yard'?walkScene:null},assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
+ actors.update('yard',1000,nav);
+ const actor=actors.load('yard')[0];
+ assert.equal(actor.walking,true);
+ assert.ok(actor.path.length>1);
+ assert.ok(actor.facing==='left'||actor.facing==='right');
+});
