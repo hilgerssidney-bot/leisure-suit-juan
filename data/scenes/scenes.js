@@ -58,6 +58,39 @@
       }
     },
     {
+      id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},worldLocation:{id:"el-pirata",name:"El Pirata",environment:"outdoor",scooterAccess:false},exits:[],background:{src:"assets/el-pirata.png"},
+      walkable:[poly("front-terrace-and-floor",[{x:0,y:418},{x:960,y:418},{x:960,y:540},{x:0,y:540}])],
+      obstacles:[
+        poly("left-cafe-table-and-chairs",[{x:35,y:400},{x:255,y:400},{x:255,y:475},{x:35,y:475}]),
+        poly("bar-counter",[{x:365,y:335},{x:790,y:335},{x:790,y:425},{x:365,y:425}]),
+        poly("right-wall-fixture",[{x:900,y:330},{x:960,y:330},{x:960,y:410},{x:900,y:410}])
+      ],
+      entryPoints:[{id:"from-bedroom",x:120,y:510,facing:"right"}],
+      objects:[
+        {id:"barman",name:"Barman",anchor:{x:620,y:420},interactionPoints:[{x:310,y:495},{x:810,y:495}],layer:"background",verbs:["LOOK","TALK","GIVE"]},
+        {id:"bar-door",name:"Bar door",anchor:{x:35,y:425},interactionPoints:[{x:270,y:500},{x:300,y:440}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
+        {id:"menu-board",name:"Menu board",anchor:{x:890,y:245},interactionPoints:[{x:810,y:485},{x:820,y:430}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"counter",name:"Counter",anchor:{x:580,y:440},interactionPoints:[{x:300,y:495},{x:810,y:495}],layer:"foreground",verbs:["LOOK","USE","PUSH"]}
+      ],
+      hotspots:[
+        rect("barman","Barman",475,170,260,250,"The barman has the calm expression of a man who has heard every bad pickup line twice.",["LOOK","TALK","GIVE"],{actions:{TALK:"barman-dialogue"}}),
+        rect("bar-door","Bar door",0,80,160,440,"The beach and promenade stretch beyond the terrace.",["LOOK","OPEN","CLOSE","USE"],{actions:{USE:"bar-door-transition"}}),
+        rect("menu-board","Menu board",800,90,150,250,"TAPAS · PAELLA · SANGRIA · COCKTAILS. The essentials of civilisation."),
+        rect("counter","Counter",180,330,620,160,"A polished wooden counter. It has survived decades of questionable decisions.",["LOOK","USE","PUSH"]),
+        rect("bar-stools","Bar stools",260,365,120,100,"A row of stools. One has a slight wobble."),
+        rect("wall-mirror","Wall mirror",390,80,130,110,"A slightly cloudy mirror. Juan would approve of the lighting."),
+        rect("framed-photograph","Framed photograph",550,80,115,105,"A photograph of the beach before the promenade got busy."),
+        rect("tapas-poster","Tapas poster",690,90,95,140,"A colourful poster advertising the house special. The price is written in suspiciously small print."),
+        rect("cafe-table","Cafe table",35,365,130,110,"A small round table with a ring left by somebody’s glass."),
+        rect("cafe-chairs","Cafe chairs",100,390,150,95,"A couple of empty chairs. They look more comfortable than the stools."),
+        rect("floor-tiles","Floor tiles",250,445,650,90,"The terrace tiles are warm from the afternoon sun."),
+        rect("terrace-plants","Terrace plants",0,270,95,170,"A large potted plant. It provides shade and a little privacy.")
+      ],
+      exits:[],
+      depth:{scaleByFootY:[{y:418,scale:.72},{y:540,scale:.90}],layers:["background","behind-characters","characters","foreground"]}
+    },
+
+    {
       id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},worldLocation:{id:"juans-living-room",name:"Juan’s Living Room",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-02-living-room/SC02_LivingRoom_Base.png"},
       maps:{bump:"assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png",walkable:"assets/scenes/scene-02-living-room/SC02_Walkable_Mask.png",depth:"assets/scenes/scene-02-living-room/SC02_Depth_Map.png",hotspotIds:"assets/scenes/scene-02-living-room/SC02_Hotspot_ID_Map.png"},
