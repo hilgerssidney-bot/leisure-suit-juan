@@ -133,3 +133,10 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Bedroom, Living Room and Garden are marked indoor/outdoor as documented; none has scooter departure access. Outside Juan's Garden is the only currently registered scooter departure point.
 - El Pirata is classified outdoor but scooter access remains false until the approved terrace placement is actually represented by a physical scene scooter object and authored coordinates. No coordinates or map positions were guessed.
 - World-map coordinates remain unset. No route edges, Sergio return location, or new exits were created. Existing exits are unchanged.
+
+
+## Scene removal decision — 20 Dec 2026
+
+- El Pirata has been removed from the current game and Scene Lab by explicit user decision.
+- It is not an active scene, draft scene, destination, or runtime location. Historical notes mentioning it describe prior project state only.
+- Current canonical scene set: Bedroom, Living Room, Juan's Garden, Outside Juan's Garden.
