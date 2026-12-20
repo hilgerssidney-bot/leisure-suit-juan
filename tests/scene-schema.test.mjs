@@ -12,7 +12,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,4);
+  assert.equal(scenes.length,5);
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
