@@ -221,6 +221,20 @@ wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
 wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
 wrapLabTool('scene-travel-editor','WORLD LOCATION & PATINETE');
 wrapLabTool('scene-connection-tester','CONNECTION TESTER · TEST SCENE TRANSITIONS');
+// Keep the actual game toolbar (verbs + inventory) immediately below the scene.
+// Place the authoring accordions after the game toolbar and dialogue/status panel.
+const gameControls=document.getElementById('controls');
+const statusPanel=document.getElementById('status-wrap');
+if(gameControls&&view)view.insertAdjacentElement('afterend',gameControls);
+if(statusPanel&&gameControls)gameControls.insertAdjacentElement('afterend',statusPanel);
+if(statusPanel){
+ ['exit-editor','character-scale-editor','scene-travel-editor','scene-connection-tester'].forEach(id=>{
+  const panel=document.getElementById(id);
+  const accordion=panel?.closest('.lab-accordion');
+  if(accordion)statusPanel.insertAdjacentElement('afterend',accordion);
+ });
+}
+
 // Put the scene selector/reset toolbar directly beneath the scene canvas.
 // The authoring accordions already follow the canvas and therefore remain below it.
 const labToolbar=document.getElementById('lab-tools');
