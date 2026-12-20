@@ -19,7 +19,7 @@
 'use strict';
 const status=document.querySelector('#status'),log=document.querySelector('#log'),canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),view=document.querySelector('#view');
 const step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
-const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v5-stop-walk-switch';
+const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v6-destination-ride-in';
 const url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
 let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[],activeStage=null,backgroundIndex=0;
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
