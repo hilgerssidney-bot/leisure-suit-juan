@@ -1194,3 +1194,15 @@ Implementation note: the current production `index.html` runtime is still a lega
 - This is not a playable travel feature: no mounted navigation UI, Travel Manager transition sequence, card inventory integration, mount/dismount animation or save-state integration exists yet.
 - Verified: Scene Lab CI run 50620476048 (run #140) completed successfully, including World Registry and existing scene/patinete tests. The preceding run #138 exposed one remaining cross-realm assertion; it was corrected before run #140.
 - GitHub Pages deploy run 50620476101 was cancelled during subsequent commits. No Cloudflare production deployment has been performed.
+
+
+## Travel Manager foundation — 20 Dec 2026
+
+- Added js/scene/travel-manager.js, a scene-agnostic travel state machine using World Registry for dynamic destination availability and Scene Registry for the authored target entry point.
+- Lifecycle: approaching-scooter → selecting-destination → confirmed → departing → in-transit → dismounting → idle. Cancel is allowed before destination confirmation only.
+- Requires an outdoor source with explicitly authored scooter access and a valid ride card with positive integer credits. Applies discovery/story filtering and reserved final-return rule through World Registry. Builds the shared left-edge departure/arrival plan.
+- Credit is deducted only when the caller signals completed dismount. Cancelled selection consumes no credit. The manager does not animate actors, switch scenes, persist card state or render UI; those are integration responsibilities.
+- Added tests/travel-manager.test.mjs and loaded the module from index.html. Scene Lab CI run #141 (50620710784), job 156197492324, passed.
+- The playable game code still uses a legacy Bedroom/El Pirata two-scene adapter. The manager is loaded but is not wired into the old interaction loop. Patinete travel is not playable.
+- Corrected the CI workflow push path filter to include world-registry.js and world-registry.test.mjs.
+- Next: build a reusable illustrated mounted navigation selector, then connect it to the manager and future canonical runtime. Do not author location records/routes or invent Sergio's return location.
