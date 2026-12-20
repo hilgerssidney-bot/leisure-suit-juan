@@ -658,3 +658,9 @@ Last reconciled: 2026-12-20
 - Moved Juan's approach point from `(730,500)` to `(700,500)`. Updated the object anchor, interaction points, hotspot bounds, and hotspot approach points consistently.
 - Sergio remains at `(675,470)`; no NPC placement change.
 - Fixed gameplay rule: exactly one patinette exists in the world. It is parked only at Juan's current location while not riding; during travel it is absent from both scenes, then appears parked at the destination on arrival. No pre-placed duplicate at scooter destinations.
+
+
+## Latest placement revision — 20 Dec 2026
+
+- User rejected the scooter beside Sergio because Sergio obstructed access. Moved the parked patinette to the right, in front of the right-side tree: `(850,465)`. Juan's approach point is now `(800,500)`. Object anchor, interaction points, hotspot bounds, and hotspot approach points were updated. Sergio remains unchanged at `(675,470)`.
+- This is a new visual placement proposal awaiting browser screenshot QA; check clearance from the tree trunk and room to ride away before treating it as final.
