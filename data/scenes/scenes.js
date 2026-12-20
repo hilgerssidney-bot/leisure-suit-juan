@@ -132,5 +132,39 @@
       },
       depth:{scaleByFootY:[{y:350,scale:.70},{y:540,scale:.98}],actorScaleMultiplier:.90,layers:["background","behind-characters","characters","foreground"]}
     }
+    ,
+    {
+      id:"juans-garden",name:"Juan's Garden · Villena",size:{width:960,height:540},
+      background:{src:"assets/scenes/scene-draft-placeholder.svg"},
+      walkable:[poly("garden-foreground-walk-plane",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
+      obstacles:[
+        poly("garden-flower-bed",[{x:270,y:220},{x:665,y:220},{x:665,y:355},{x:270,y:355}]),
+        poly("house-facade",[{x:0,y:0},{x:960,y:0},{x:960,y:115},{x:0,y:115}]),
+        poly("left-garden-wall",[{x:0,y:115},{x:70,y:115},{x:70,y:360},{x:0,y:360}]),
+        poly("right-garden-wall",[{x:890,y:115},{x:960,y:115},{x:960,y:360},{x:890,y:360}])
+      ],
+      characters:[
+        {id:"bobi",name:"Bóbi",enabled:true,spawn:{x:350,y:475,facing:"right"},roaming:{enabled:true,minPauseMs:1100,maxPauseMs:3600,minTravel:48,speed:1.65,collisionRadius:9},sprite:{idle:"assets/characters/bobi/bobi-idle.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/bobi/bobi-walk-0"+(i+1)+".png"),portrait:"assets/characters/bobi/bobi-speaker-portrait-v2.png"},scale:{height:104}},
+        {id:"nigel",name:"Nigel",enabled:true,spawn:{x:620,y:490,facing:"left"},roaming:{enabled:true,minPauseMs:2600,maxPauseMs:6200,minTravel:36,speed:1.05,collisionRadius:13},sprite:{idle:"assets/characters/nigel/nigel-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/nigel/nigel-walk-0"+(i+1)+".png"),portrait:"assets/characters/nigel/nigel-speaker-portrait.png"},scale:{height:64}}
+      ],
+      entryPoints:[{id:"start",x:480,y:500,facing:"up"}],
+      objects:[
+        {id:"garden-house-door",name:"House door",anchor:{x:155,y:300},interactionPoints:[{x:210,y:420},{x:230,y:445}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
+        {id:"garden-road-gate",name:"Garden gate",anchor:{x:850,y:300},interactionPoints:[{x:810,y:420},{x:790,y:445}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
+        {id:"garden-flower-bed",name:"Flower bed",anchor:{x:465,y:350},interactionPoints:[{x:470,y:385},{x:520,y:390}],layer:"background",verbs:["LOOK"]},
+        {id:"maricarmen-gardening",name:"MariCarmen",anchor:{x:430,y:345},interactionPoints:[{x:480,y:405},{x:530,y:405}],layer:"characters",verbs:["LOOK","TALK"]},
+        {id:"terracotta-pot",name:"Terracotta flowerpot",anchor:{x:590,y:365},interactionPoints:[{x:575,y:420},{x:625,y:420}],layer:"characters",verbs:["LOOK","PICK UP","USE"]}
+      ],
+      hotspots:[
+        rect("garden-house-door","House door",75,110,155,230,"The door leads back into Juan's house.",["LOOK","USE","OPEN","CLOSE"],{approach:[{x:210,y:420},{x:230,y:445}]}),
+        rect("garden-road-gate","Road gate",785,110,145,245,"The garden gate opens onto the road outside.",["LOOK","USE","OPEN","CLOSE"],{approach:[{x:810,y:420},{x:790,y:445}]}),
+        rect("garden-flower-bed","Flower bed",265,215,405,145,"A colourful flower bed, carefully tended. The flowering shrub gives the garden its centrepiece.",["LOOK"],{approach:[{x:470,y:385},{x:520,y:390}]}),
+        rect("maricarmen-gardening","MariCarmen",365,235,150,145,"MariCarmen is busy tending the flowers. The watering can is making short work of the thirsty blooms.",["LOOK","TALK"],{approach:[{x:480,y:405},{x:530,y:405}]}),
+        rect("terracotta-pot","Terracotta flowerpot",555,325,95,75,"A terracotta pot sits slightly unevenly beside the flower bed. Something about it catches Juan's eye.",["LOOK","PICK UP","USE"],{approach:[{x:575,y:420},{x:625,y:420}]})
+      ],
+      exits:[],
+      states:{},
+      depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+    }
   ];
 })(window);
