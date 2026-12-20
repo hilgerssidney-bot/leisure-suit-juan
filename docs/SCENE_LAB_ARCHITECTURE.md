@@ -125,3 +125,11 @@ The first shared-schema slice is committed:
 - The simulator uses the existing Scene Lab reset/render path and resets only temporary test state. It does not touch the playable game runtime, player saves, Cloudflare drafts or canonical scene definitions.
 - Arrival uses the selected entry point's authored x/y/facing, not the destination's default first entry point. Destinations unavailable in the Scene Lab scene catalog are rejected.
 - This tests the authored route and visible destination arrival, not a clickable in-scene door trigger or production gameplay transition.
+
+## Door-aware Scene Lab transition testing — 20 Dec 2026
+
+- The Scene Lab Connection Tester now keeps a temporary in-memory travel history. When an exit has exactly one authored reverse exit in the destination scene, Juan arrives beside that destination-side doorway rather than at the generic scene entry point.
+- The tester resolves the nearest walkable point outside the doorway rectangle using the destination scene's canonical walkable and obstacle polygons. Juan faces toward the doorway.
+- Returning to the previous scene restores Juan beside the exact exit rectangle he originally left. The history is a stack, so multi-scene backtracking restores each doorway in order.
+- If there is no unique reverse exit, the tester uses the authored target entry point rather than guessing which door is intended. This fallback is reported in the tester.
+- Arrival history exists only in the Scene Lab tester instance. It does not modify canonical scene definitions, Cloudflare drafts, player saves, or the playable game runtime.
