@@ -56,3 +56,11 @@ test('Exit Editor supports touch dragging without browser page-scroll gestures',
   assert.match(source,/pointercancel/);
   assert.match(source,/e\.pointerType==='mouse'&&e\.button!==0/);
 });
+
+
+test('Exit Editor switches its authored exit list with gameplay scene transitions',()=>{
+  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(html,/if\(flags\.roomkey\)\{scene=1;exitEditor\.setScene\(sceneIds\[scene\]\)/);
+  assert.match(html,/if\(source\.id==='bar-door'\)hit\.use=\(\)=>\{scene=0;exitEditor\.setScene\(sceneIds\[scene\]\)/);
+  assert.match(html,/scene=1;exitEditor\.setScene\(sceneIds\[scene\]\);x=120;y=510/);
+});
