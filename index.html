@@ -288,7 +288,7 @@ c.addEventListener('contextmenu',e=>{
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
-const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
+const keyHit=scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&mx>=858&&mx<=928&&my>=390&&my<=440;
 const hit=hotspots[scene].filter(o=>mx>=o.x&&mx<=o.x+o.w&&my>=o.y&&my<=o.y+o.h).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
 if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
