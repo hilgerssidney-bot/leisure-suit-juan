@@ -82,9 +82,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',ASSET_VERSION='20261220-parked-patinette-render-v1';const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),sprite=new Image(),keyImg=new Image(),portraitJuan=new Image();sprite.src='assets/juan-walk-right.png';keyImg.src='assets/brass-key.png';portraitJuan.src='assets/juan-speaker-portrait.png';
-const spriteFootBottoms=Array(8).fill(0);
-sprite.addEventListener('load',()=>{try{const fw=sprite.naturalWidth/8,fh=sprite.naturalHeight,tmp=document.createElement('canvas');tmp.width=sprite.naturalWidth;tmp.height=fh;const t=tmp.getContext('2d',{willReadFrequently:true});t.drawImage(sprite,0,0);const pixels=t.getImageData(0,0,tmp.width,tmp.height).data;for(let f=0;f<8;f++){let bottom=0;for(let yy=0;yy<fh;yy++){let found=false;for(let xx=Math.floor(f*fw);xx<Math.ceil((f+1)*fw);xx++){if(pixels[(yy*tmp.width+xx)*4+3]>16){found=true;break}}if(found)bottom=yy}spriteFootBottoms[f]=bottom;}}catch(e){spriteFootBottoms.fill(sprite.naturalHeight-1)}});
+const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',ASSET_VERSION='20261220-parked-patinette-render-v1';const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),juanIdle=new Image(),juanWalkFrames=LSJPlayerVisuals.walkFrames.map(path=>{const image=new Image();image.src=assetUrl(path);return image;}),keyImg=new Image(),portraitJuan=new Image();juanIdle.src=assetUrl(LSJPlayerVisuals.idle);keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
 const runtimeGameplayState=new LSJRuntimeGameplayStateAdapter.RuntimeGameplayStateAdapter({gameplayState:new LSJGameplayState.GameplayState({initial:{inventory:[],flags:{drawer:false,roomkey:false,bar:false,keyTaken:false},objectStates:{}}})});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags=runtimeGameplayState.record('flags');
 const patineteRideAnimation=new LSJPatineteRideAnimation.RideAnimation();
@@ -154,15 +152,15 @@ if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.com
 /* Actor rendering is opt-in: walking retains the exact legacy draw path. */
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
-const fw=sprite.complete?sprite.width/8:0,fh=sprite.complete?sprite.height:0,scale=characterScale(y)*0.42;
-if(actorRenderMode==='walking'||sprite.complete)patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
- ride:{centerX:x,footY:y,height:fh*scale},
+const playerScene=sceneRegistry.get(sceneIds[scene]),playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
+patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
+ ride:{centerX:x,footY:y,height:juanHeight},
  walk:()=>{
-  if(!sprite.complete)return;
-  const dh=fh*scale,dw=fw*scale,dx=x-dw/2,dy=y-((spriteFootBottoms[Math.floor(frame)%8]??fh-1)+1)*scale;
+  if(!juanSprite.complete||!juanSprite.naturalWidth)return;
+  const dw=juanHeight*juanSprite.naturalWidth/juanSprite.naturalHeight;
   ctx.save();
-  if(facing==='left'){ctx.translate(x,0);ctx.scale(-1,1);ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,-dw/2,dy,dw,dh)}
-  else ctx.drawImage(sprite,Math.floor(frame)*fw,0,fw,fh,dx,dy,dw,dh);
+  if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-juanHeight,dw,juanHeight)}
+  else ctx.drawImage(juanSprite,x-dw/2,y-juanHeight,dw,juanHeight);
   ctx.restore();
  }
 });
@@ -267,7 +265,7 @@ if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
-[...bg,sprite,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
+[...bg,juanIdle,...juanWalkFrames,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();requestAnimationFrame(loop);
 })();
