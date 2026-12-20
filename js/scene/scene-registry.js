@@ -20,6 +20,26 @@
     }
     get(id){return this.scenes.get(id)||null;}
     list(){return [...this.scenes.values()];}
+    validateConnections(){
+      const errors=[];
+      this.scenes.forEach(source=>{
+        (source.exits||[]).forEach((exit,index)=>{
+          const at=source.id+'.exits['+index+']';
+          const target=this.scenes.get(exit.destinationSceneId);
+          if(!target){
+            errors.push(at+' references unknown destination scene '+exit.destinationSceneId);
+            return;
+          }
+          if(!(target.entryPoints||[]).some(point=>point.id===exit.targetEntryPointId)){
+            errors.push(at+' references unknown target entry point '+exit.targetEntryPointId+' in '+target.id);
+          }
+          if(exit.travelMode==='scooter'&&target.environment!=='outdoor'){
+            errors.push(at+' scooter destination '+target.id+' must be explicitly classified outdoor');
+          }
+        });
+      });
+      return errors;
+    }
     static validate(s){
       const e=[];
       if(!s||typeof s!=='object')return ['scene must be an object'];
