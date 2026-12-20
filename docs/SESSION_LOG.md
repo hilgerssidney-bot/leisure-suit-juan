@@ -193,3 +193,13 @@ Append-only chronology. New entries go at the top, below this instruction.
 - CI: initial run #138 exposed a remaining cross-realm strict-array assertion; corrected it. Run #140 (50620476048) completed successfully with all steps passing.
 - GitHub Pages deploy run 50620476101 was cancelled during subsequent commits. No Cloudflare production deployment or browser QA is claimed.
 - Remaining: author explicit location/route data when approved, then implement the mounted navigation UI and Travel Manager runtime.
+
+
+## 2026-12-20 — Scene-agnostic Travel Manager foundation
+
+- Re-read the current game entry page and canonical scene definitions. The playable runtime in index.html still uses a legacy two-scene adapter; canonical World Registry has no populated location catalogue or approved route graph. No route or destination data was invented.
+- Added js/scene/travel-manager.js: approach scooter, mounted destination selection, cancel, confirm, departure, in-transit, arrival/dismount and completion. It queries World Registry dynamically and resolves the authored destination entry point through Scene Registry.
+- Enforces valid card/credits, authored scooter access, discovered/story-unlocked destinations, reserved final return destination, cancellation without charge and one credit deducted only after completed dismount.
+- Added tests/travel-manager.test.mjs, loaded the module from index.html, and added the new module/test to Scene Lab CI. Corrected the workflow push path filter to include world-registry.js and world-registry.test.mjs.
+- GitHub Actions Scene Lab run #141 (50620710784), job 156197492324, passed. No browser QA, playable UI integration, Cloudflare production deployment or actual travel animation integration is claimed.
+- Next: build the mounted illustrated destination selector as a reusable UI component, then integrate its callbacks with the Travel Manager and eventual canonical runtime. Do not populate destination records or route edges until explicitly authored/approved.
