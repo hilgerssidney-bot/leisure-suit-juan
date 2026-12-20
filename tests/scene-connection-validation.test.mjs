@@ -38,7 +38,7 @@ test('connection validation accepts an explicitly authored scene and entry-point
   const registry=new SceneRegistry();
   registry.register(scene('source',[{id:'start',x:100,y:500}], [exit()]));
   registry.register(scene('destination'));
-  assert.deepEqual(registry.validateConnections(),[]);
+  assert.equal(registry.validateConnections().length,0);
 });
 
 test('connection validation rejects a destination scene that does not exist',()=>{
@@ -58,6 +58,6 @@ test('connection validation never invents a reciprocal exit',()=>{
   const registry=new SceneRegistry();
   registry.register(scene('source',[{id:'start',x:100,y:500}], [exit()]));
   registry.register(scene('destination'));
-  assert.deepEqual(registry.get('destination').exits,[]);
+  assert.equal(registry.get('destination').exits.length,0);
   assert.deepEqual(registry.validateConnections(),[]);
 });
