@@ -206,3 +206,11 @@ User-approved design:
 - The `bedroom-door` object anchor `{x:40,y:350}` and interaction points near the left side conflict with the right-side hotspot bounds. Reconcile against the scene artwork before authoring exit anchors.
 - Window and balcony-shutter hotspots are not currently defined as traversable exits. No canonical `exits` collection or destination/target-entry binding exists yet.
 - Bedroom destination remains unassigned; do not infer Bedroom → El Pirata.
+
+## Juan's home in Villena — scene inventory clarification, 2026-12-20
+
+- User clarified that the three locations being discussed belong to Juan's home in **Villena**, not El Morrón.
+- Home location set: existing `bedroom`, plus a new `living-room` scene and a new `garden` scene.
+- Environment classification: Bedroom = indoor; Living Room = indoor; Garden = outdoor. The user's phrase “3 binnenlocaties in Villena” is recorded as three locations within Villena / Juan's home, not as a claim that the garden is physically indoors.
+- Only Bedroom currently exists as a canonical scene. Living Room and Garden are planned scene additions; no scene IDs, exits, entry anchors, assets or routes have been implemented or approved yet.
+- Do not relocate these home scenes to El Morrón. The wider world scope remains Villena and El Morrón.
