@@ -2,6 +2,9 @@
 (function(root){
   'use strict';
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  const DRAFT_KEY='lsj-scene-exit-drafts-v1';
+  function readDrafts(){try{const value=JSON.parse(root.localStorage.getItem(DRAFT_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}}
+  function cloneExits(exits){return JSON.parse(JSON.stringify(Array.isArray(exits)?exits:[]))}
   function rectFromPoints(a,b){
     const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
     return {x:Math.round(x),y:Math.round(y),width:Math.round(Math.abs(b.x-a.x)),height:Math.round(Math.abs(b.y-a.y))};
@@ -26,14 +29,14 @@
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
       // Touch browsers otherwise interpret a drag on the scene as page scrolling.
       this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
-      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;
+      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
       this.panel=document.createElement('section');this.panel.id='exit-editor';this.panel.innerHTML=
         '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
-        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-export">EXPORT EXIT DATA</button></div>'+
-        '<p class="exit-help">Draw a rectangle over a physical exit. Then assign its destination and exact arrival point. Unassigned exits remain incomplete. No reverse link is created automatically.</p>'+
+        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-export">EXPORT PROJECT DATA</button></div>'+
+        '<p class="exit-help">Draw a rectangle over a physical exit. Changes autosave separately per scene in this browser, including after reload. EXPORT PROJECT DATA downloads a JSON patch for review and GitHub integration. Unassigned exits remain incomplete.</p>'+
         '<div class="exit-fields">'+
         '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
         '<label>DESTINATION SCENE<select id="exit-destination"><option value="">Choose scene…</option></select></label>'+
@@ -59,9 +62,16 @@
       this.canvas.addEventListener('click',e=>{if(this.enabled){e.preventDefault();e.stopImmediatePropagation()}},true);
       this.setScene(scenes[0].id);
     }
+    persist(){
+      if(!this.scene)return false;
+      this.drafts[this.scene.id]=cloneExits(this.scene.exits);
+      try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));this.onStatus('Saved in this browser · '+this.scene.name);return true}
+      catch(error){this.onStatus('SAVE ERROR · Browser storage is unavailable or full. Export the exit data before leaving this scene.');return false}
+    }
     setScene(id){
       this.scene=this.scenes.find(s=>s.id===id)||this.scenes[0];
       if(!Array.isArray(this.scene.exits))this.scene.exits=[];
+      if(Object.prototype.hasOwnProperty.call(this.drafts,this.scene.id))this.scene.exits=cloneExits(this.drafts[this.scene.id]);
       this.selectedId=null;this.enabled=false;this.dragStart=this.dragEnd=null;
       this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
       this.render();
@@ -81,11 +91,10 @@
       if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.drawing=false;
       const bounds=rectFromPoints(this.dragStart,this.dragEnd);
       if(bounds.width>=2&&bounds.height>=2){
-        const n=this.scene.exits.length+1;
-        const id='exit-'+String(n).padStart(2,'0');
+        let n=1,id='';do{id='exit-'+String(n++).padStart(2,'0')}while(this.scene.exits.some(exit=>exit.id===id));
         this.scene.exits.push({id,name:'New exit',bounds,destinationSceneId:'',targetEntryPointId:'',exitType:'',travelMode:'',directionality:'',availability:'',unavailableFeedback:''});
         this.selectedId=id;this.enabled=false;this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
-        this.render();this.onStatus('Exit rectangle created. Complete its destination and arrival-point fields.');
+        this.persist();this.render();this.onStatus('Exit rectangle created. Complete its destination and arrival-point fields.');
       }else this.onStatus('Rectangle too small. Drag a larger area.');
       this.dragStart=this.dragEnd=null;this.paint();
     }
@@ -98,11 +107,11 @@
     select(id){this.selectedId=id;this.render()}
     updateFromFields(){
       const x=this.selected();if(!x)return;
-      x.id=this.$('exit-id').value.trim();x.name=this.$('exit-name').value.trim();
+      const previousId=x.id;x.id=this.$('exit-id').value.trim();if(previousId!==x.id)this.selectedId=x.id;x.name=this.$('exit-name').value.trim();
       x.destinationSceneId=this.$('exit-destination').value;x.targetEntryPointId=this.$('exit-entry').value;
       x.exitType=this.$('exit-type').value;x.travelMode=this.$('exit-travel').value;x.directionality=this.$('exit-direction').value;
       x.availability=this.$('exit-availability').value;x.unavailableFeedback=this.$('exit-feedback').value;
-      this.renderStatus();this.paint();
+      this.persist();this.renderStatus();this.paint();
     }
     populateEntries(){
       const select=this.$('exit-entry'),dest=this.scenes.find(s=>s.id===this.$('exit-destination').value);
@@ -127,7 +136,7 @@
     }
     removeSelected(){
       if(!this.selected())return;
-      this.scene.exits=this.scene.exits.filter(x=>x.id!==this.selectedId);this.selectedId=null;this.render();this.onStatus('Selected exit removed from the current editor session.');
+      this.scene.exits=this.scene.exits.filter(x=>x.id!==this.selectedId);this.selectedId=null;this.persist();this.render();this.onStatus('Selected exit removed from the current editor session.');
     }
     paint(){
       const c=this.octx;if(!c)return;c.clearRect(0,0,960,540);
@@ -135,10 +144,10 @@
       if(this.drawing&&this.dragStart&&this.dragEnd){const b=rectFromPoints(this.dragStart,this.dragEnd);c.save();c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([5,3]);c.strokeRect(b.x,b.y,b.width,b.height);c.restore()}
     }
     exportData(){
-      const payload={sceneId:this.scene.id,exits:this.scene.exits};
+      const payload={sceneId:this.scene.id,exits:cloneExits(this.scene.exits),format:'lsj-scene-exit-patch-v1'};
       const blob=new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'});
-      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=this.scene.id+'-exits.json';a.click();URL.revokeObjectURL(url);
-      this.onStatus('Exit data exported. It is not committed to canonical scene data until reviewed and merged into GitHub.');
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=this.scene.id+'-exits.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      this.onStatus('Project patch exported. Browser autosave remains active; GitHub canonical scene data is unchanged until this patch is reviewed and committed.');
     }
   }
   root.LSJExitEditor={SceneExitEditor,validExit,rectFromPoints};
