@@ -59,6 +59,8 @@ const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
 const catalog=LSJPatineteTravel.TRANSIT_STAGES;
+const arrivalAnchor=source.entryPoints.find(point=>point.id==='patinete-arrival');
+if(!arrivalAnchor){status.textContent='ERROR: canonical patinete-arrival anchor missing.';return;}
 let stages=[];
 const backgrounds=Array.from({length:4},()=>new Image());
 const paths=[source.background.src,...catalog.map(stage=>stage.background),source.background.src];
@@ -123,15 +125,15 @@ function tick(now){
   }
  }
  else{
-  const target=source.scooter.position.x;
+  const target=arrivalAnchor.x;
   const delta=target-x,step=pxPerMs*dt;
   x+=Math.sign(delta)*Math.min(Math.abs(delta),step);
-  if(Math.abs(target-x)<1){x=target;playing=false;last=0;addLog('Arrival: Juan has reached the temporary Outside Juan’s Garden destination anchor.');}
+  if(Math.abs(target-x)<1){x=target;playing=false;last=0;addLog('Arrival: Juan has reached the temporary Outside Juan’s Garden scooter approach anchor.');}
  }
  draw();
  if(playing)raf=requestAnimationFrame(tick);
 }
-function startArrivalFromLeft(){startPhase(stages.length+1,-180);addLog('Destination approach: entering from LEFT and braking at scooter anchor '+source.scooter.position.x+'.');}
+function startArrivalFromLeft(){startPhase(stages.length+1,-180);addLog('Destination approach: entering from LEFT and braking at scooter approach anchor '+arrivalAnchor.x+'.');}
 function waitForImage(img){if(img.complete&&img.naturalWidth)return Promise.resolve();return new Promise(resolve=>{const done=()=>resolve();img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});});}
 async function run(){
  cancelAnimationFrame(raf);playing=false;stopAfter=null;
