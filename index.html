@@ -150,7 +150,7 @@ if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState);
 runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
-runtimeSceneActors.draw(ctx,sceneIds[scene],characterScale);
+runtimeSceneActors.draw(ctx,sceneIds[scene],characterScale,timestamp);
 if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
 /* Actor rendering is opt-in: walking retains the exact legacy draw path. */
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
@@ -202,7 +202,7 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look||'Juan takes a closer look at '+hit.name+'.');return}
- if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite)say(hit.name+': “Good to see you, Juan.”');else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(verb==='USE'||verb==='OPEN'){if(scene===0&&hit.stateKey==='bedroomDoor'&&verb==='OPEN'&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(scene===0&&['dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key))say(hit.name+' is already open.');else{setSceneObjectOpen('bedroom',key,true);say('Juan opens the '+hit.name.toLowerCase()+'.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
  if(verb==='CLOSE'){
   if(scene===0&&hit.stateKey&&['drawer','dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key)){setSceneObjectOpen('bedroom',key,false);say('Juan closes the '+hit.name.toLowerCase()+'.')}else say('The '+hit.name.toLowerCase()+' is already closed.')}
