@@ -1080,3 +1080,14 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Root cause in Scene Lab draw code: after walkPreview was cleared, the draw path reset the actor x-coordinate to MARICARMEN_X (gardening start position) and selected the RIGHT glamour idle frame, despite the return animation using the known-visible LEFT frame set. This could place her away from the arrival point and select an unavailable frame.
 - Updated glamour idle to use the same known-visible LEFT glamour frame 01, horizontally flipped, and retain maricarmen.walkX as the idle anchor after the return. Bikini walk-off and 4-second hidden interval remain unchanged. Cache token: 20261220-maricarmen-glamour-idle-anchor-v6.
 - Code commit: 8e7e191cae5805ecbe0a832d4d1956b72a99d566. CI/deployment and browser verification pending; do not mark complete until user confirms she stays visible beside Juan.
+
+
+## Outside Juan's Garden — scene scaffold — 20 Dec 2026
+
+- User confirmed SC04 background package imported through Production Upload Manager: `SC04_Outside_Juans_Garden_assets_v03.zip`.
+- Canonical scene ID: `outside-juans-garden`; status `draft`.
+- Scene Lab scene definition added with 960×540 background, street walk plane, gate/Sergio/patinete interaction targets and an arrival anchor from the garden.
+- Sergio and Juan character sprite paths are not wired yet. Sergio's approved Library stylesheet remains the visual source; Juan remains the player character.
+- Patinete is a separate future sprite/animation, not part of the background.
+- Sergio has no rental signage or kiosk. The player discovers the rental business through optional TALK dialogue and follow-up questions.
+- Gate is reconstructed from the Scene Lab screenshot, not yet pixel-identical. Garden-to-street exit remains unconnected until both sides are visually and geometrically verified.
