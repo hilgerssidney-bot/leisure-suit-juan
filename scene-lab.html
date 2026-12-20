@@ -144,8 +144,8 @@ function createSceneLabHotspots(def){
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
   if(source.id==='bedside-drawer')hit.use=()=>{if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key.')}else say('The drawer is already open. The brass key is still inside.')};
-  if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan steps out and heads for El Pirata.')}else say('The bedroom door is locked. Juan needs a key.')};
-  if(source.id==='bar-door')hit.use=()=>{scene=0;flags.windowOpen=true;x=850;y=440;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan heads back to his room. The window is open, with Villena’s castle visible beyond it.')};
+  if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){scene=1;exitEditor.setScene(sceneIds[scene]);x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan steps out and heads for El Pirata.')}else say('The bedroom door is locked. Juan needs a key.')};
+  if(source.id==='bar-door')hit.use=()=>{scene=0;exitEditor.setScene(sceneIds[scene]);flags.windowOpen=true;x=850;y=440;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan heads back to his room. The window is open, with Villena’s castle visible beyond it.')};
   if(source.id==='barman')hit.talk=()=>{say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()};
   return hit;
  });
@@ -379,7 +379,7 @@ function useInventoryItem(item,hit){
   'Brass key|Bedroom door':()=>{
    if(scene!==0){say('The brass key does not fit anything here.');return}
    flags.roomkey=true;selectedItem=null;renderInventory();
-   scene=1;x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+   scene=1;exitEditor.setScene(sceneIds[scene]);x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
    say('The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket.');
   }
  };
