@@ -27,7 +27,7 @@ test('world locations are registered dynamically without a hard-coded destinatio
   world.registerLocation(location('home','home','indoor'));
   world.registerLocation(location('square','square'));
   world.registerLocation(location('new-place','new-place'));
-  assert.deepEqual(world.list().map(x=>x.id),['home','square','new-place']);
+  assert.equal(world.list().map(x=>x.id).join(','),'home,square,new-place');
 });
 test('world connection validation requires real locations and authored target entry points',()=>{
   const world=setup();
@@ -55,8 +55,8 @@ test('available destinations are filtered by discovery, story flags and the rese
   world.registerLocation(location('harbour','harbour'));
   world.registerLocation(location('sergio-return','new-place'));
   const allDiscovered=['square','harbour','sergio-return'];
-  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{},ridesRemaining:3,returnLocationId:'sergio-return'}).map(x=>x.id),['square','sergio-return']);
-  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{'harbour-unlocked':true},ridesRemaining:3,returnLocationId:'sergio-return'}).map(x=>x.id),['square','harbour','sergio-return']);
-  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{'harbour-unlocked':true},ridesRemaining:1,returnLocationId:'sergio-return'}).map(x=>x.id),['sergio-return']);
+  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{},ridesRemaining:3,returnLocationId:'sergio-return'}).map(x=>x.id).join(','),'square,sergio-return');
+  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{'harbour-unlocked':true},ridesRemaining:3,returnLocationId:'sergio-return'}).map(x=>x.id).join(','),'square,harbour,sergio-return');
+  assert.deepEqual(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,storyFlags:{'harbour-unlocked':true},ridesRemaining:1,returnLocationId:'sergio-return'}).map(x=>x.id).join(','),'sergio-return');
   assert.equal(world.getAvailableDestinations('source',{discoveredLocationIds:allDiscovered,ridesRemaining:0,returnLocationId:'sergio-return'}).length,0);
 });
