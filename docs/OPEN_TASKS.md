@@ -375,7 +375,7 @@ Last reconciled: 2026-12-19
 - [x] Add scene-agnostic Travel Manager lifecycle/state machine on top of World Registry and shared travel-direction contract.
 - [x] Add tests for mount/select/cancel/confirm/depart/arrive/dismount lifecycle, destination filtering, reserved final return ride, entry-anchor validation and one-time credit commit.
 - [x] Load Travel Manager in index.html.
-- [ ] Verify the complete World Registry + Travel Manager suite in Scene Lab CI run #142 (50620812097); run #141 did not yet include the new Travel Manager test in its command.
+- [x] Verify the complete World Registry + Travel Manager suite in Scene Lab CI run #143 (50620895826), job 156198066146. Run #142 exposed two cross-realm test assertions; both were fixed before #143 passed.
 - [ ] Build the illustrated mounted navigation UI as a reusable, data-driven component.
 - [ ] Integrate the navigation UI and Travel Manager with the eventual canonical playable runtime, scooter actor animations, inventory/card state and player-save persistence.
 - [ ] Do not claim the feature playable until browser QA confirms the complete travel sequence.
