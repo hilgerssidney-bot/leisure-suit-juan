@@ -537,3 +537,12 @@ Last reconciled: 2026-12-19
 - [ ] Run CI and deploy current Scene Lab build.
 - [ ] Browser-test every authored transition, including visual arrival placement.
 - Scope boundary: no changes to the existing playable game runtime or player saves.
+
+## Door-aware Scene Lab transition tester — 20 Dec 2026
+
+- [x] Remember which source exit Juan used during Scene Lab test travel.
+- [x] Match the unique reverse exit in the destination scene and place Juan at the nearest walkable point beside that doorway.
+- [x] Restore Juan beside the exact original departure door when returning, including multi-scene backtracking.
+- [x] Fall back to the authored target entry point when the reverse door is missing or ambiguous; never guess between multiple doors.
+- [ ] Run Scene Lab CI and browser-test every authored connection after the relevant production deployment.
+- Scope remains Scene Lab only; do not modify the existing playable runtime as part of this tester feature.
