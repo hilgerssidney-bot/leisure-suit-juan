@@ -234,3 +234,14 @@ User-approved design:
 - Scene Lab uses `SC02_Bookcase_Cabinet_Closed_Overlay.png` with a 220 ms eased crossfade. The closed overlay conceals the lockbox. This is a smooth visual state transition, not a frame-by-frame hinge swing.
 - Asset ZIP `SC02_Bookcase_Cabinet_Animation_v01.zip` (49,646 bytes) is uploaded and verified in Dropbox Deliverables; user import/apply is still required.
 - Commits: `a41176a` scene state, `2cdbea3` renderer, `8b4c7c2` schema tests, `0842af4` Scene Lab tests. CI, deployment and browser QA pending.
+
+
+## Sergio's patinete rental business — user-confirmed story, 2026-12-20
+
+- Sergio is Juan's neighbour and has started a new electric patinete rental business.
+- Rental patinetes are stationed at multiple locations throughout the city. Presence remains an explicit per-scene authoring choice.
+- Sergio offers Juan an access card for 25 rides in exchange for one orange.
+- The orange is intended to be picked up from the orange bowl in Juan's Living Room. Verify the canonical item ID and cross-scene inventory persistence before implementation.
+- Access-card state, ride decrement rules and persistence remain to be designed.
+- This is approved story canon only; no rental card, trade implementation, citywide scooter registry or travel UI is claimed implemented.
+
