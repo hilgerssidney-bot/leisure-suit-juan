@@ -12,10 +12,8 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,5,'four active scenes plus the retained El Pirata draft');
-  const elPirata=scenes.find(scene=>scene.id==='el-pirata');
-  assert.ok(elPirata,'El Pirata remains available as an editable draft scene');
-  assert.deepEqual(Array.from(elPirata.exits||[]),[]);
+  assert.equal(scenes.length,4,'only the four approved Villena scenes remain');
+  assert.equal(scenes.some(scene=>scene.id==='el-pirata'),false,'El Pirata is fully removed from the canonical scene registry');
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
@@ -92,6 +90,7 @@ test('canonical world-location metadata classifies all scenes and registers only
     assert.equal(scene.worldLocation.environment,environment);
   }
   const outside=scenes.find(item=>item.id==='outside-juans-garden');
+  assert.ok(outside.entryPoints.some(point=>point.id==='from-juans-garden'&&point.x===505&&point.y===500&&point.facing==='down'),'Sergio return must reuse the exact existing Outside Juan’s Garden arrival anchor');
   assert.equal(outside.worldLocation.scooterAccess,true);
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
