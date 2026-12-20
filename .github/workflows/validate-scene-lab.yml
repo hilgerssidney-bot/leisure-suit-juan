@@ -11,6 +11,7 @@ on:
       - "js/scene/exit-editor.js"
       - "js/scene/patinete-travel.js"
       - "tests/patinete-travel.test.mjs"
+      - "tests/scene-connection-validation.test.mjs"
       - "tests/scene-exit-editor.test.mjs"
       - "tests/scene-schema.test.mjs"
       - "tests/scene-lab-hotspot-consumer.test.mjs"
@@ -40,4 +41,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate scene schema and Scene Lab consumer
-        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs
+        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs tests/scene-connection-validation.test.mjs
