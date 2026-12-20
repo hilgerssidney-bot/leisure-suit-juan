@@ -352,3 +352,12 @@ Last reconciled: 2026-12-19
 - [x] Load the shared contract from the game entry page.
 - [x] Add direction/anchor validation tests to the Scene Lab CI workflow.
 - [ ] Connect the contract to a future Travel Manager when the actual patinete runtime is implemented; do not treat this foundation as playable travel.
+
+
+## Scene connection validation foundation — 20 Dec 2026
+
+- [x] Add registry-level validation that each authored exit references an existing destination scene and a real target entry-point ID.
+- [x] Add regression tests for valid connections, missing destination scenes, missing target entry points and no inferred reciprocal exits.
+- [x] Include the tests in Scene Lab CI and push path filters.
+- [ ] Verify the latest CI run for this change before treating the foundation as validated.
+- [ ] Author the actual world connections and entry anchors only after explicit route decisions; do not infer them from legacy transitions.
