@@ -32,3 +32,16 @@ Each scene definition owns:
 2. Test every bedroom route, narrow passage, obstacle edge and interaction approach point at multiple actor positions.
 3. Verify object hit regions, OPEN/CLOSE visual transitions, actor foreground occlusion, foot anchoring and perspective scaling in the browser.
 4. Recalibrate polygons/hotspots based on actual runtime QA, then approve Scene 1 as the reference implementation.
+
+
+## Scene 2 — Juan's Living Room (first Scene Lab integration, 20 Dec 2026)
+
+- Added canonical scene ID `living-room` at 960×540 with the new SC02 asset paths, authored walkable/obstacle polygons, entry point, depth scale, object anchors and 13 LOOK-first hotspots.
+- Bathroom door and garden doors are authored as local interaction hotspots only. They are not connected exits: the Bathroom and Garden destination scenes/arrival anchors have not been authored, and no destination was inferred.
+- Bóbi and Nigel are enabled in this scene with independent spawn points and the existing sprite/walk-frame asset paths and roaming settings. Juan starts at the authored Living Room entry point.
+- Scene Lab now lists the Living Room as its third scene, loads its background, applies the first-pass bump/normal image as a subtle soft-light layer, and gives the two doors clear USE feedback. This does not implement true normal-map lighting.
+- SC02 package: `SC02_LivingRoom_assets_v02.zip`, uploaded to Dropbox `/Leisure Suit Juan/Deliverables/` (1,057,266 bytes). User must import/apply it through the Production Upload Manager before the Worker asset URLs can resolve.
+- SC02 bump/normal, walkable, depth and hotspot-ID maps are supplied as data assets. Current Scene Engine still navigates using canonical polygons, uses the depth scale curve, and uses canonical hotspot rectangles; these PNG maps are not sampled by the runtime.
+- GitHub commits: scene data `a2653e2`, Scene Lab `51499f3`, test extension `8f52f7f`, spawn adjustment `a5169ec`, asset cache/door adapters `ff89856`, navigation regression test `d1ec2e3`.
+- Scene Lab CI passed for the new scene and regression tests (run `50593066061`, commit `d1ec2e3`). GitHub Pages deployment run `50593066065` was still in progress at this handoff. No browser QA, live asset load, visual approval or Production Worker deployment is claimed.
+- Next: import the Dropbox ZIP via Production Upload Manager, wait for the Pages deployment to finish, open Production Scene Lab, select Juan's Living Room, and verify background, Juan, Bóbi, Nigel, door hotspots and routes. Adjust walk polygons/hotspots only from observed browser QA.
