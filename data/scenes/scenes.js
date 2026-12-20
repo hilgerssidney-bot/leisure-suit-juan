@@ -135,7 +135,7 @@
     ,
     {
       id:"juans-garden",name:"Juan's Garden · Villena",size:{width:960,height:540},
-      background:{src:"assets/scenes/scene-draft-placeholder.svg"},
+      background:{src:"assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png"},
       walkable:[poly("garden-foreground-walk-plane",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
         poly("garden-flower-bed",[{x:270,y:220},{x:665,y:220},{x:665,y:355},{x:270,y:355}]),
