@@ -99,6 +99,10 @@ function validSceneDraft(sceneId,value){
     const b=exit.bounds;
     if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
     for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
+    if(exit.destinationSceneId&&!['bedroom','el-pirata'].includes(exit.destinationSceneId))return "Unknown destination scene.";
+    if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
+    if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
+    if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
   }
   return null;
 }
@@ -109,7 +113,7 @@ async function sceneDraft(request,env,url,sceneId){
   if(request.method==="PUT"){
     if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
-    let body;try{body=await request.json()}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
+    let body;try{const raw=await request.text();if(raw.length>65536)return sceneResponse({error:"Draft is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
     const problem=validSceneDraft(sceneId,body);if(problem)return sceneResponse({error:problem},400,request);
     const serialized=JSON.stringify({sceneId,exits:body.exits,updatedAt:new Date().toISOString(),format:"lsj-scene-exit-draft-v1"});
     if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
