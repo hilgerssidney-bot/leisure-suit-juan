@@ -29,7 +29,7 @@
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
       // Touch browsers otherwise interpret a drag on the scene as page scrolling.
       this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
-      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
+      this.scene=null;this.selectedId=null;this.drawing=false;this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
@@ -37,7 +37,7 @@
         '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
         '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-copy">COPY PROJECT PATCH</button><button type="button" id="exit-export">DOWNLOAD BACKUP</button></div>'+
         '<div class="exit-cloud"><label for="exit-cloud-password">CLOUD DRAFT SYNC · Upload Manager password</label><input id="exit-cloud-password" type="password" autocomplete="current-password" placeholder="Connect to cloud drafts"><button type="button" id="exit-cloud-connect">CONNECT CLOUD SAVE</button><span id="exit-cloud-status">Browser autosave active · cloud not connected</span></div>'+
-        '<p class="exit-help">Draw a rectangle over a physical exit. Changes autosave separately per scene in this browser, including after reload. EXPORT PROJECT DATA downloads a JSON patch for review and GitHub integration. Unassigned exits remain incomplete.</p>'+
+        '<p class="exit-help">Draw a rectangle over a physical exit. Tap an existing rectangle to select it; drag inside to move it, or drag an edge/corner handle to resize it. Changes autosave separately per scene. Unassigned exits remain incomplete.</p>'+
         '<div class="exit-fields">'+
         '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
         '<label>DESTINATION SCENE<select id="exit-destination"><option value="">Choose scene…</option></select></label>'+
@@ -101,13 +101,26 @@
       return {x:clamp((e.clientX-r.left)*960/r.width,0,959),y:clamp((e.clientY-r.top)*540/r.height,0,539)};
     }
     pointerDown(e){
-      if(!this.enabled||(e.pointerType==='mouse'&&e.button!==0))return;
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      if(!this.enabled){
+        const point=this.point(e),hit=this.hitExit(point);
+        if(!hit){if(this.selectedId){this.selectedId=null;this.render()}return;}
+        e.preventDefault();e.stopImmediatePropagation();this.selectedId=hit.exit.id;
+        this.editing=true;this.editMode=hit.handle||'move';this.editOrigin=point;this.editOriginalBounds={...hit.exit.bounds};
+        try{this.canvas.setPointerCapture?.(e.pointerId)}catch{}
+        this.render();return;
+      }
       e.preventDefault();e.stopImmediatePropagation();this.drawing=true;this.dragStart=this.point(e);this.dragEnd=this.dragStart;
       try{this.canvas.setPointerCapture?.(e.pointerId)}catch{}
       this.paint();
     }
-    pointerMove(e){if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.paint()}
+    pointerMove(e){
+      if(this.editing){e.preventDefault();e.stopImmediatePropagation();this.updateEdit(this.point(e));return;}
+      if(!this.drawing){if(!this.enabled){const hit=this.hitExit(this.point(e));this.canvas.style.cursor=hit?(hit.handle?'nwse-resize':'move'):'default';}return;}
+      e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.paint()
+    }
     pointerUp(e){
+      if(this.editing){e.preventDefault();e.stopImmediatePropagation();this.updateEdit(this.point(e));this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.persist();this.render();this.onStatus('Selected exit updated and saved.');return;}
       if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.drawing=false;
       const bounds=rectFromPoints(this.dragStart,this.dragEnd);
       if(bounds.width>=2&&bounds.height>=2){
@@ -119,9 +132,42 @@
       this.dragStart=this.dragEnd=null;this.paint();
     }
     pointerCancel(e){
+      if(this.editing){e.preventDefault();e.stopImmediatePropagation();const x=this.selected();if(x&&this.editOriginalBounds)x.bounds={...this.editOriginalBounds};this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.render();this.onStatus('Exit edit cancelled.');return;}
       if(!this.drawing)return;
       e.preventDefault();e.stopImmediatePropagation();this.drawing=false;this.dragStart=this.dragEnd=null;this.paint();
       this.onStatus('Drawing cancelled by the browser. Try again without scrolling the page.');
+    }
+    handleAt(point,b){
+      const size=10,midX=b.x+b.width/2,midY=b.y+b.height/2;
+      const handles=[['nw',b.x,b.y],['n',midX,b.y],['ne',b.x+b.width,b.y],['e',b.x+b.width,midY],['se',b.x+b.width,b.y+b.height],['s',midX,b.y+b.height],['sw',b.x,b.y+b.height],['w',b.x,midY]];
+      for(const [name,x,y] of handles)if(Math.abs(point.x-x)<=size&&Math.abs(point.y-y)<=size)return name;
+      return null;
+    }
+    hitExit(point){
+      for(let i=this.scene.exits.length-1;i>=0;i--){
+        const exit=this.scene.exits[i],b=exit.bounds;
+        if(point.x>=b.x-8&&point.x<=b.x+b.width+8&&point.y>=b.y-8&&point.y<=b.y+b.height+8){
+          const handle=this.handleAt(point,b);
+          if(handle||(point.x>=b.x&&point.x<=b.x+b.width&&point.y>=b.y&&point.y<=b.y+b.height))return {exit,handle};
+        }
+      }
+      return null;
+    }
+    updateEdit(point){
+      const exit=this.selected(),origin=this.editOrigin,base=this.editOriginalBounds;
+      if(!exit||!origin||!base)return;
+      const dx=point.x-origin.x,dy=point.y-origin.y;
+      if(this.editMode==='move'){
+        exit.bounds={x:clamp(Math.round(base.x+dx),0,960-base.width),y:clamp(Math.round(base.y+dy),0,540-base.height),width:base.width,height:base.height};
+      }else{
+        let left=base.x,right=base.x+base.width,top=base.y,bottom=base.y+base.height;
+        if(this.editMode.includes('w'))left=clamp(base.x+dx,0,right-2);
+        if(this.editMode.includes('e'))right=clamp(base.x+base.width+dx,left+2,960);
+        if(this.editMode.includes('n'))top=clamp(base.y+dy,0,bottom-2);
+        if(this.editMode.includes('s'))bottom=clamp(base.y+base.height+dy,top+2,540);
+        exit.bounds={x:Math.round(left),y:Math.round(top),width:Math.round(right-left),height:Math.round(bottom-top)};
+      }
+      this.paint();
     }
     selected(){return this.scene.exits.find(x=>x.id===this.selectedId)||null}
     select(id){this.selectedId=id;this.render()}
@@ -160,7 +206,7 @@
     }
     paint(){
       const c=this.octx;if(!c)return;c.clearRect(0,0,960,540);
-      this.scene.exits.forEach(x=>{const b=x.bounds,selected=x.id===this.selectedId;c.save();c.strokeStyle=selected?'#ffe36e':'#55e6c1';c.lineWidth=selected?3:2;c.setLineDash(selected?[]:[7,4]);c.fillStyle=selected?'#ffe36e22':'#55e6c122';c.fillRect(b.x,b.y,b.width,b.height);c.strokeRect(b.x,b.y,b.width,b.height);c.fillStyle=selected?'#ffe36e':'#55e6c1';c.font='bold 14px Georgia';c.fillText(x.name||x.id,b.x+3,Math.max(14,b.y-5));c.restore()});
+      this.scene.exits.forEach(x=>{const b=x.bounds,selected=x.id===this.selectedId;c.save();c.strokeStyle=selected?'#ffe36e':'#55e6c1';c.lineWidth=selected?3:2;c.setLineDash(selected?[]:[7,4]);c.fillStyle=selected?'#ffe36e22':'#55e6c122';c.fillRect(b.x,b.y,b.width,b.height);c.strokeRect(b.x,b.y,b.width,b.height);c.fillStyle=selected?'#ffe36e':'#55e6c1';c.font='bold 14px Georgia';c.fillText(x.name||x.id,b.x+3,Math.max(14,b.y-5));if(selected){const handles=[[b.x,b.y],[b.x+b.width/2,b.y],[b.x+b.width,b.y],[b.x+b.width,b.y+b.height/2],[b.x+b.width,b.y+b.height],[b.x+b.width/2,b.y+b.height],[b.x,b.y+b.height],[b.x,b.y+b.height/2]];c.fillStyle='#fff';handles.forEach(([hx,hy])=>{c.fillRect(hx-4,hy-4,8,8)});}c.restore()});
       if(this.drawing&&this.dragStart&&this.dragEnd){const b=rectFromPoints(this.dragStart,this.dragEnd);c.save();c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([5,3]);c.strokeRect(b.x,b.y,b.width,b.height);c.restore()}
     }
     projectPatch(){return {sceneId:this.scene.id,exits:cloneExits(this.scene.exits),format:'lsj-scene-exit-patch-v1'};}
