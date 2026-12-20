@@ -2,14 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('route preview contains the complete four-phase patinette journey',async()=>{
+test('route preview contains departure, five transit scenes and destination arrival',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- for(const phase of ['Departure · current scene','Villena Old Town · moving left','Villena Plaza · moving right','Destination · arrival']) assert.ok(html.includes(phase),`missing route phase: ${phase}`);
- assert.match(html,/LSJPatineteTravel\.TRANSIT_STAGES/);
+ for(const phase of ['Departure · current scene','Old Town','Plaza','Avenida','Campo','La Solana','Destination · arrival']) assert.ok(html.includes(phase),`missing route phase: ${phase}`);
+ assert.match(html,/LSJPatineteTravel\\.TRANSIT_STAGES/);
  assert.match(html,/START COMPLETE ROUTE/);
- assert.match(html,/TEST SCREEN 1/);
- assert.match(html,/TEST SCREEN 2/);
- assert.match(html,/TEST ARRIVAL/);
+ for(const id of ['street','plaza','avenida','campo','solana','arrival']) assert.match(html,new RegExp('id="'+id+'"'));
 });
 
 test('route preview uses canonical scenery paths and ride frames at the approved 140 percent default',async()=>{
@@ -43,7 +41,7 @@ test('route phase transition does not assign an undeclared phaseStarted variable
 
 test('route preview anchors visible scooter wheels to the per-phase road baseline',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- assert.match(html,/TARGET_WHEEL_Y=\[source\.scooter\.position\.y,510,510,source\.scooter\.position\.y\]/);
+ assert.match(html,/TARGET_WHEEL_Y=\\[source\\.scooter\\.position\\.y,\\.\\.\\.stages\\.map\\(\\(\\)=>510\\),source\\.scooter\\.position\\.y\\]/);
  assert.match(html,/footY=TARGET_WHEEL_Y\[phase\]\+\(724-596\)\*\(height\/724\)/);
  assert.match(html,/visible wheel baseline/);
 });
