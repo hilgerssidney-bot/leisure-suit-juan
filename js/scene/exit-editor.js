@@ -72,7 +72,7 @@
     async connectCloud(){
       const password=this.$('exit-cloud-password').value;
       if(!password){this.cloudStatus('Enter your Upload Manager password first.');return}
-      this.cloudPassword=password;
+      this.cloudPassword=password;this.$('exit-cloud-password').value='';
       try{const response=await this.cloudRequest('GET');if(!response.ok)throw new Error(response.error||'Cloud connection failed.');this.cloudReady=true;
         if(response.exists&&response.draft&&Array.isArray(response.draft.exits)&&!Object.prototype.hasOwnProperty.call(this.drafts,this.scene.id)){this.drafts[this.scene.id]=cloneExits(response.draft.exits);this.scene.exits=cloneExits(response.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Connected · '+this.scene.name+' cloud draft restored.');}
         else{this.$('exit-cloud-password').value='';this.queueCloudSave();this.cloudStatus('Connected · local draft kept and backed up to cloud.');}
