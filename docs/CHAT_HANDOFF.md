@@ -1046,3 +1046,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Added regression coverage for the exact canonical glamour filename pattern and cache token.
 - Code commit: `faf5f88e3b2155900fa5af207dcfe9581fd615db`; regression-test commit: `ca9b0821cbae72b2871b8ea384a208fac7c1752a`.
 - This fixes the confirmed filename mismatch in source. Still required: CI validation, Pages deployment, then user browser QA of the complete bikini-to-door, four-second hidden wait, glamour return and walk-to-Juan sequence.
+
+
+## MariCarmen glamour return path follow-up — 20 Dec 2026
+
+- User reports that MariCarmen still does not walk back into view after the previous deployment.
+- Revisited the canonical asset manifest recorded for the imported glamour ZIP: directional folders contain generic `walk-01.png` through `walk-08.png`. The prefixed filename assumption in the previous correction was incorrect and has been reverted.
+- Scene Lab now requests `assets/characters/maricarmen/walk/<direction>/walk-01.png` through `walk-08.png`, with cache token `20261220-maricarmen-glamour-path-correction-v3`. Bikini paths and the 4-second choreography are unchanged.
+- Code commit: `c7cb2dc67a9581608fd7f0d29188dfb39ef75140`; regression-test commit: `79ab8c0554f140192fedc2529e56b0bbb94d7f07`.
+- Previous prefixed-name test commit `ca9b0821...` passed, but validated the wrong filename assumption. The current generic-name correction is the intended canonical path based on the recorded ZIP manifest; fresh CI and deployment must complete before asking for another browser test.
