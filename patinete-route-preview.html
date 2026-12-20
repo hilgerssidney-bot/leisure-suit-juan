@@ -68,7 +68,7 @@ const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAni
 const controls={play:document.querySelector('#play'),pause:document.querySelector('#pause'),reset:document.querySelector('#reset'),street:document.querySelector('#street'),plaza:document.querySelector('#plaza'),arrival:document.querySelector('#arrival'),scale:document.querySelector('#scale'),scaleValue:document.querySelector('#scale-value'),speed:document.querySelector('#speed')};
 const Y=[465,455,455,465],HEIGHT_BASE=460*.98*.81;
 let phase=0,x=source.scooter.position.x,playing=false,last=0,raf=0,phaseStarted=false,events=[];
-const duration=3500;
+
 function addLog(message){events.push(message);log.textContent=events.slice(-9).join('\n');log.scrollTop=log.scrollHeight;}
 function reportAssets(){
  const bg=backgrounds.filter(i=>i.complete&&i.naturalWidth).length,frames=ride.getReadyFrameCount();
@@ -78,12 +78,12 @@ function phaseName(){return ['Departure · current scene','Villena Old Town · m
 function startPhase(next,entryX){
  phase=next;x=entryX;phaseStarted=true;ride.reset();addLog('Phase '+(phase+1)+': '+phaseName());
 }
-function draw(){
+function depthScale(y){\n const points=source.depth?.scaleByFootY||[];\n if(!points.length)return .85;\n if(y<=points[0].y)return points[0].scale;\n for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(y<=b.y){const t=(y-a.y)/(b.y-a.y);return a.scale+(b.scale-a.scale)*t;}}\n return points[points.length-1].scale;\n}\nfunction draw(){
  ctx.clearRect(0,0,W,H);
  const bg=backgrounds[phase];
  if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('WAITING FOR SCENERY ASSETS…',300,270);}
- const height=HEIGHT_BASE*(Number(controls.scale.value)/100);
+ const height=460*depthScale(phase===3?source.scooter.position.y:Y[phase])*.81*(Number(controls.scale.value)/100);
  const footY=Y[phase];
  const facingLeft=phase===0||phase===1;
  if(facingLeft){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:x,footY,height});ctx.restore();}
