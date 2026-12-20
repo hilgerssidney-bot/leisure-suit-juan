@@ -59,3 +59,13 @@ test('complete flow preview walks Juan to the parked scooter and skips mounting 
  assert.match(html,/animate\('departure',scooterPosition\.x,-1,p\.complete\)/);
  assert.doesNotMatch(html,/APPROACH THE SCOOTER.*CONTINUE/s);
 });
+
+
+test('flow preview holds the mounted pose for three seconds before opening navigation',async()=>{
+ const html=await readFile(new URL('../patinete-flow-preview.html',import.meta.url),'utf8');
+ assert.match(html,/setTimeout\(\(\)=>\{mountTimer=0;add\('3 seconden voorbij\. Navigatiesysteem opent\.'\);complete\(\);\},3000\)/);
+ assert.match(html,/phase='mounted';x=scooterPosition\.x;ride\.reset\(\);draw\(\)/);
+ assert.match(html,/height=walkHeight\*\(724\/596\)/);
+ assert.match(html,/const dh=walkHeight/);
+ assert.match(html,/clearTimeout\(mountTimer\)/);
+});
