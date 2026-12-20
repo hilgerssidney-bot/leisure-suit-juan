@@ -53,7 +53,8 @@
       this.scenes.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;this.$('exit-destination').append(o)});
       this.$('exit-draw').addEventListener('click',()=>{this.enabled=!this.enabled;this.$('exit-draw').classList.toggle('active',this.enabled);this.$('exit-draw').textContent=this.enabled?'CANCEL DRAW':'＋ DRAW EXIT';this.onStatus(this.enabled?'Exit drawing enabled. Drag over an exit on the scene.':'Exit drawing cancelled.');});
       this.$('exit-delete').addEventListener('click',()=>this.removeSelected());
-      this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());\n      this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());
+      this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());
+      this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());
       this.$('exit-export').addEventListener('click',()=>this.exportData());
       ['id','name','destination','entry','type','travel','direction','availability','feedback'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
       this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
