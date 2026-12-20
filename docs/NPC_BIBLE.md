@@ -98,6 +98,34 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
+### NPC-005 — Sergio
+
+**Core identity**
+- Name: Sergio.
+- Age: 48.
+- Role: Juan's neighbour; flamenco venue operator (café / bar / tablao); important NPC and contact.
+- Status: Existing character design approved. Use the existing Library stylesheet as the sole visual source.
+
+**Character**
+- Personality: Loud, sociable, charming, roguish, impulsive and stubborn.
+- Build: Heavyset, approximately 140 kg, with a broad, grounded posture.
+- Appearance: Short, slightly wavy black hair; thick eyebrows; broad nose; thick moustache and goatee; expressive face.
+- Signature accessory: Frequently smokes a cigar.
+- Clothing: Preserve the five outfit states shown in the approved sheet: standard red shirt and dark trousers; relaxed post-drink state; flamenco performance outfit; indoor shirt state; casual sleeveless state. Do not invent additional outfit states.
+- Lifestyle: Flamenco, music, food, drink, cigars and sociability.
+
+**Gameplay**
+- Important NPC for information, contacts, trade and possible puzzle assignments.
+- First scene placement: Outside Juan's Garden, Villena, as the neighbour Juan can talk to. The scene placement is user-confirmed; dialogue content and quest dependencies remain unassigned until authored.
+- Dialogue must use the existing Sergio expressions and outfit-state continuity. No dialogue lines, inventory trades or puzzle solutions are inferred from the stylesheet.
+
+**Visual production**
+- Canonical reference: Library file `NPC-004 Sergio - Stylesheet.png`.
+- The sheet includes five outfit states, walk-cycle examples, idle/talk/interaction poses, facial expressions and front/back views.
+- Reuse the approved design. Do not redesign Sergio or derive production sprite paths from the reference sheet; actual exported animation assets and paths must be verified before runtime wiring.
+
+---
+
 ### NPC-004 — MariCarmen
 
 **Core identity**
