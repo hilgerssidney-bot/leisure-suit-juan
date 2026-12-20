@@ -1,3 +1,15 @@
+## MariCarmen Garden interaction pause — 20 Dec 2026
+
+- Scene Lab now loads the ten gardening frames from `assets/characters/maricarmen/gardening/frames/garden-water-01.png` through `garden-water-10.png` and renders MariCarmen as a Garden scene actor at the flower bed.
+- Scene Lab scene backgrounds are now loaded from canonical scene definitions, including the fourth Garden draft scene, instead of a three-image hard-coded array.
+- LOOK freezes the current gardening frame briefly (1.8 seconds), then resumes the loop.
+- TALK freezes the current frame and opens a minimal interaction panel. The animation resumes when the user selects End conversation or dismisses the panel. Resetting/changing scenes clears the interaction pause.
+- No MariCarmen dialogue branches or portrait were invented. The panel is an interaction placeholder until authored dialogue and portrait assets are integrated.
+- This change is Scene Lab authoring/test behavior only. The playable runtime in `index.html` still uses its older two-scene implementation and does not yet include the Garden/NPC actor layer. Runtime integration remains a separate task.
+- Commits: Scene Lab `96156fcba2f929ee50316cfecb89fe50d5acd453` and LOOK/TALK hotspot verbs `523fccc3665af080250d3bad6e8caefe25bb597a`; consumer regression assertions `0b95ca33bcd75c00e66bd584f7caf93996c95e3b`.
+
+---
+
 ## Juan's Garden cast adjustment — Bóbi only — 20 Dec 2026
 
 - User clarified that only Bóbi should roam in Juan's Garden; Nigel would make the scene too busy.
