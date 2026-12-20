@@ -24,6 +24,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('regions:Array.isArray(source.regions)'));
   assert.ok(html.includes('SC02_Bookcase_Cabinet_Closed_Overlay.png'));
   assert.ok(html.includes('bookcaseCabinetAlpha+=(targetAlpha-bookcaseCabinetAlpha)'));
+  assert.ok(html.includes('const startPoint=currentSceneDefinition()?.entryPoints?.[0]'));
+  assert.ok(html.includes('x=startPoint.x;y=startPoint.y;'));
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
