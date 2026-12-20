@@ -56,10 +56,10 @@ function draw(){
  }
  ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({approach:'JUAN WALKS TO THE PARKED PATINETTE',mounted:'READY TO RIDE · MOUNTING SKIPPED',departure:'OUTSIDE JUAN’S GARDEN · DEPARTURE',street:'VILLENA OLD TOWN',plaza:'VILLENA PLAZA',arrival:'OUTSIDE JUAN’S GARDEN · ARRIVAL'})[phase]||'PATINETTE FLOW TEST',20,28);
 }
-function animate(next,start,direction,done){phase=next;x=start;ride.reset();playing=true;last=0;const end=next==='approach'?approachPosition.x:direction<0?-180:direction>0?1140:505;function tick(now){if(!playing)return;const dt=last?Math.min(50,now-last):0;last=now;if(next!=='approach')ride.update(dt);x+=direction*.34*Number(document.querySelector('#speed').value)*dt;if((direction<0&&x<end)||(direction>0&&x>end)){playing=false;last=0;x=end;draw();done();return;}draw();raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);}
+function animate(next,start,direction,done,endX=null){phase=next;x=start;ride.reset();playing=true;last=0;const end=endX??(next==='approach'?approachPosition.x:direction<0?-180:direction>0?1140:505);function tick(now){if(!playing)return;const dt=last?Math.min(50,now-last):0;last=now;if(next!=='approach')ride.update(dt);x+=direction*.34*Number(document.querySelector('#speed').value)*dt;if((direction<0&&x<end)||(direction>0&&x>end)){playing=false;last=0;x=end;draw();done();return;}draw();raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);}
 function transit(p){const street=p.stage.id==='villena-street';add('Transit: '+p.stage.id);animate(street?'street':'plaza',street?1120:-160,street?-1:1,p.complete);}
-function arrival(p){add('Arrival ride-in.');animate('arrival',-160,1,()=>p.complete());}
-function dismount(p){prompt('DISMOUNT · REVERSE BOARDING','The same boarding animation will play backwards. Artwork is still pending, so confirm this placeholder step.','COMPLETE DISMOUNT',()=>p.playReverse(p.complete));}
+function arrival(p){add('Arrival ride-in: Juan stops at the original parked-scooter position.');animate('arrival',-160,1,p.complete,scooterPosition.x);}
+function dismount(p){prompt('DISMOUNT · REVERSE BOARDING','Juan is stopped at the original scooter parking spot. The reverse boarding animation will play here once its approved frames are ready; for now, confirm this placeholder step.','COMPLETE DISMOUNT',()=>p.playReverse(p.complete));}
 try{
  nav=new LSJPatineteNavigation.MountedNavigation({document,onConfirm:id=>bridge.confirm(id),onCancel:()=>bridge.cancel()});
  bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({
