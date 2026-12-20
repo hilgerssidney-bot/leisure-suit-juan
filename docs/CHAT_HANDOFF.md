@@ -631,3 +631,8 @@ Architecture contract:
 No feature implementation, scooter/travel animation assets, tests, browser QA or deployment occurred in this design checkpoint.
 
 Next: inventory the actual canonical scene IDs and classify each as indoor/outdoor, then agree the initial location list and connections. Continue to honour the existing Scene Lab authority migration and its regression requirements.
+
+
+## Scene Lab exit destination rule — 20 Dec 2026
+
+User requirement: when authoring a scene in Scene Lab, the author must be able to specify exactly where each physical exit (door, gate, stairs, window, passage, etc.) leads. This includes selecting the destination world location/canonical scene and the target entry point in that scene. Directionality, exit type/travel mode, availability conditions and unavailable feedback are authored explicitly. Reverse links are not automatic. No destination may be inferred or defaulted. Indoor door connections are distinct from the outdoor scooter travel system. The existing prototype Bedroom → El Pirata transition is not approved world canon and must not be assumed as the intended connection. See docs/WORLD_TRAVEL_SYSTEM.md and docs/PRODUCTION_RULEBOOK.md section 16. Design requirement documented; no editor/code implementation yet.
