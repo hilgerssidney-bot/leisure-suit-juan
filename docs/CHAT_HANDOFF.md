@@ -1553,3 +1553,12 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Root cause was strict-mode ReferenceError in `startPhase()`: stale assignment to undeclared `phaseStarted` stopped requestAnimationFrame at first phase transition.
 - Removed stale assignment; regression test added in `tests/patinete-route-preview.test.mjs`.
 - Retest at `patinete-route-preview.html`; no Cloudflare changes needed.
+
+## Patinette mount/dismount first — 20 Dec 2026
+
+- User chose to implement mount and dismount before expanding the six-landmark random transit scenery library.
+- Re-read current GitHub main: `patinete-runtime-bridge.js` already exposed approach, departure, arrival and dismount hooks, but approach completion immediately opened destination selection. There were no dedicated approved mount/dismount animation frames in the repository; do not fake these using ride frames.
+- Added explicit asynchronous `onMountAnimation({complete})` hook. Flow is now approach → mount animation callback → mounted state/destination selector. Default callback completes immediately for backward compatibility with existing hosts.
+- Added regression test proving destination selection remains closed until mount callback completes.
+- Dismount callback already exists and still gates ride-credit commit; commit occurs only after its `complete()`.
+- Next: author/approve separate mount and dismount pixel-art sequences, then build isolated visual preview using original character/scooter references at 140% scale. Preserve full feet/deck silhouette and scene ground anchor. Only then connect real renderer callbacks. No Production deployment or playable `USE PATINETE` activation.
