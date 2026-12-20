@@ -41,6 +41,10 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.ok(room.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled));
   assert.ok(room.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
   const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+  assert.ok(room.entryPoints.length>0,'Living Room must define Juan entry point');
+  assert.ok(navigator.isWalkable(room,room.entryPoints[0]),'Juan entry point must be walkable');
+  assert.equal(room.entryPoints[0].x,690);
+  assert.equal(room.entryPoints[0].y,500);
   for(const actor of room.characters)assert.ok(navigator.isWalkable(room,actor.spawn),actor.name+' spawn must be walkable');
   assert.ok(navigator.findPath(room,room.entryPoints[0],{x:780,y:385}).length>0,'Juan should be able to route toward the garden doors');
   assert.ok(navigator.findPath(room,room.entryPoints[0],{x:350,y:380}).length>0,'Juan should be able to pass behind the sofa toward the bedroom door');
