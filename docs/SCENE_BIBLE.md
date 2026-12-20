@@ -32,7 +32,7 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | `bedroom` | Juan’s Bedroom · Villena | active | Villena | indoor |
 | `el-pirata` | El Pirata · Costa Blanca | active | Costa Blanca | outdoor |
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
-| `juans-garden` | Juan’s Garden · Villena | planned | Villena | outdoor |
+| `juans-garden` | Juan’s Garden · Villena | draft | Villena | outdoor |
 
 ## Important boundary
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
@@ -58,4 +58,4 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Ambient characters: MariCarmen performs her gardening activity; Nigel and Bóbi roam independently around the garden.
 - Hidden find (user-approved): an old metal key fob is partly concealed beneath a slightly uneven terracotta flowerpot beside the flower bed. LOOK hints that the pot is not sitting flat; moving/lifting the pot reveals the find. Keep the pot, metal glint and nearby flowers visually readable as separate hotspot targets where practical. The find's eventual puzzle/story purpose is deliberately unassigned.
 - Exit destinations and entry anchors are not assigned yet.
-- Scene remains `planned`: no canonical scene geometry, hotspots, walkable polygons, asset paths or playable exits are authored yet. It must not be selectable or used as an exit destination until the scene brief/blockout is approved and a matching scene definition exists.
+- Scene is now `draft`: the approved first-pass geometry and interaction hotspots are available in Scene Lab against the standard draft placeholder background. It is not a playable destination and has no authored exits. Final art, MariCarmen runtime sprite integration, browser QA and user visual approval remain outstanding.
