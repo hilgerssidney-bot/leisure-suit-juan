@@ -2,10 +2,10 @@
 (function(root){
   'use strict';
   class PatineteRuntimeBridge{
-    constructor({travelManager,navigation,onApproach=()=>{},onMountAnimation=({complete})=>complete(),onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onTransitScene=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
+    constructor({travelManager,navigation,onApproach=()=>{},onMountAnimation=({complete})=>complete(),onDismountAnimation=({complete})=>complete(),onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onTransitScene=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
       if(!travelManager||!navigation)throw new Error('travelManager and navigation are required');
       this.travel=travelManager;this.navigation=navigation;
-      this.hooks={onApproach,onMountAnimation,onMount,onDeparture,onSceneTransition,onTransitScene,onArrival,onDismount,onComplete,onError};
+      this.hooks={onApproach,onMountAnimation,onDismountAnimation,onMount,onDeparture,onSceneTransition,onTransitScene,onArrival,onDismount,onComplete,onError};
       this.busy=false;this.context=null;
     }
     start(context){
@@ -20,7 +20,7 @@
     }
     beginMount(){
       this.expect('approaching-scooter');
-      try{this.hooks.onMountAnimation({complete:()=>this.mounted()});}
+      try{this.hooks.onMountAnimation({direction:'forward',complete:()=>this.mounted()});}
       catch(error){this.fail(error);throw error;}
     }
     mounted(){
@@ -81,7 +81,7 @@
     beginDismount(){
       this.expect('dismounting');
       const destination=this.travel.world.get(this.travel.session.destinationLocationId);
-      this.hooks.onDismount({destination,plan:this.travel.session.plan,complete:()=>this.dismounted()});
+      this.hooks.onDismount({destination,plan:this.travel.session.plan,playReverse:complete=>this.hooks.onDismountAnimation({direction:'reverse',complete}),complete:()=>this.dismounted()});
     }
     dismounted(){
       this.expect('dismounting');
