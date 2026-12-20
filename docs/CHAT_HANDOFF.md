@@ -755,3 +755,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Two visual states: bikini while working in the garden; glamorous outfit for a night out. Preserve recognisable identity between states; keep presentation non-explicit.
 - Personality, dialogue, exact garden scene placement, puzzle/gameplay role and detailed outfit design remain unspecified. Do not invent these details.
 - Character brief recorded in NPC Bible and continuity rules in Production Rulebook. Visual character sheet and sprite production have not yet started and require user approval.
+
+
+## MariCarmen visual sheet draft — 20 Dec 2026
+
+- Generated the first MariCarmen character-sheet concept in VGA-style pixel art. Image file: `/mnt/data/a_detailed_pixel_art_character_sprite_sheet_for_m.png` (conversation-generated attachment).
+- Sheet depicts adult Dutch blonde woman, 45, petite, with garden bikini and glamorous night-out states; portrait expressions, turnaround, and example idle/talk/walk poses.
+- This is a visual concept sheet only, not production-ready sprite assets. Await user review/approval before extracting or generating final transparent frames. Then create consistent frame sizes, test silhouette readability at scene scale, and build runtime asset package.
+- `docs/NPC_BIBLE.md` updated to record this draft and its approval gate.
