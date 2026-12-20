@@ -265,27 +265,6 @@ The Bedroom is classified as **indoor** by user confirmation on 2026-12-20. Its 
 
 
 
-## 13. Canonical scene inventory audit — current GitHub source, 2026-12-20
-
-A fresh read of `data/scenes/scenes.js` on `main` confirms five canonical scene definitions. The inventory below separates scene environment, known scooter placement and implementation status; a scene definition alone does not make a draft scene a playable world destination.
-
-| Scene ID | Display name | Environment | Scooter status | World-travel status |
-|---|---|---|---|---|
-| `bedroom` | Villena bedroom | Indoor (user-confirmed) | No scooter | Canonical scene; physical exit destination remains unassigned |
-| `el-pirata` | El Pirata bar | Outdoor (user-confirmed) | Scooter placement approved at terrace | Placement/navigation integration still pending |
-| `living-room` | Juan's Living Room · Villena | Indoor | No scooter | Canonical scene; indoor physical exits remain to be authored |
-| `juans-garden` | Juan's Garden · Villena | Outdoor (user-confirmed) | No scooter placement approved | Canonical scene; garden gate/house connections remain to be authored |
-| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present in the draft scene definition | Draft scene; not yet an active playable destination; gate connection and travel anchors remain unapproved |
-
-Rules from this audit:
-- The only explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in the draft Outside Juan's Garden scene. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
-- The Outside Juan's Garden patinete is a draft scene object/interaction target, not proof that the scooter travel runtime is implemented.
-- Indoor scenes are never patinete destinations. Outdoor classification alone does not guarantee that a location is a valid destination or has a scooter.
-- Do not publish map markers or route edges from this inventory alone. First approve the playable location list, scene activation status, explicit connections and destination entry anchors.
-- The canonical scene data currently has no authored exit connections for these five scene definitions; do not infer connections from legacy transitions, door labels or visual proximity.
-
-Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47aface41649e82a8ac4c`. This is a source inventory, not a route approval or implementation claim.
-
 ## 12. Bedroom physical-exit source audit — 2026-12-20
 
 Inspection of the current `main` source (`data/scenes/scenes.js` and `scene-lab.html`) identifies one currently authored physical-exit candidate in the Bedroom:
@@ -324,3 +303,25 @@ The approved Sergio NPC lifecycle is:
 - Return: only after the final ride/credit is consumed and Juan returns to the designated card-issuing location.
 
 This behavior is approved but not implemented. The current production runtime remains the legacy Bedroom/El Pirata loop and does not yet expose an Interaction Manager or ride-credit travel runtime. Implement against those systems when available; do not substitute timers or scene-only toggles.
+
+## 14. Canonical scene inventory audit — current GitHub source, 2026-12-20
+
+A fresh read of `data/scenes/scenes.js` on `main` confirms five canonical scene definitions. The inventory below separates scene environment, known scooter placement and implementation status; a scene definition alone does not make a draft scene a playable world destination.
+
+| Scene ID | Display name | Environment | Scooter status | World-travel status |
+|---|---|---|---|---|
+| `bedroom` | Villena bedroom | Indoor (user-confirmed) | No scooter | Canonical scene; physical exit destination remains unassigned |
+| `el-pirata` | El Pirata bar | Outdoor (user-confirmed) | Scooter placement approved at terrace | Placement/navigation integration still pending |
+| `living-room` | Juan's Living Room · Villena | Indoor | No scooter | Canonical scene; indoor physical exits remain to be authored |
+| `juans-garden` | Juan's Garden · Villena | Outdoor (user-confirmed) | No scooter placement approved | Canonical scene; garden gate/house connections remain to be authored |
+| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present in the draft scene definition | Draft scene; not yet an active playable destination; gate connection and travel anchors remain unapproved |
+
+Rules from this audit:
+- The only explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in the draft Outside Juan's Garden scene. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
+- The Outside Juan's Garden patinete is a draft scene object/interaction target, not proof that the scooter travel runtime is implemented.
+- Indoor scenes are never patinete destinations. Outdoor classification alone does not guarantee that a location is a valid destination or has a scooter.
+- Do not publish map markers or route edges from this inventory alone. First approve the playable location list, scene activation status, explicit connections and destination entry anchors.
+- The canonical scene data currently has no authored exit connections for these five scene definitions; do not infer connections from legacy transitions, door labels or visual proximity.
+
+Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47aface41649e82a8ac4c`. This is a source inventory, not a route approval or implementation claim.
+
