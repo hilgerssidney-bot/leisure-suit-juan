@@ -97,7 +97,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261220-sc02-living-room-v1';
+const ASSET_VERSION='20261220-sc02-cabinet-animation-v1';
 // Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
 // Cloudflare Worker KV asset store. Route every game asset through that Worker.
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
@@ -119,16 +119,16 @@ const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=asset
 const bobiWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl('assets/characters/bobi/bobi-walk-0'+(i+1)+'.png');return image;});
  const nigelIdle=new Image();nigelIdle.alt='Nigel idle';nigelIdle.src=assetUrl('assets/characters/nigel/nigel-idle-01.png');
  const nigelWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Nigel walk frame '+(i+1);image.src=assetUrl('assets/characters/nigel/nigel-walk-0'+(i+1)+'.png');return image;});
-const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');const livingRoomBumpMap=new Image();livingRoomBumpMap.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png');
+const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');const livingRoomBumpMap=new Image();livingRoomBumpMap.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png');const bookcaseCabinetClosed=new Image();bookcaseCabinetClosed.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png');let bookcaseCabinetAlpha=0,lastCabinetFrame=0;
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=assetUrl(src)});
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:true,roomkey:false,bar:false,keyTaken:false};
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(2,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();if(scene===0){x=500;y=500}else if(scene===1){x=120;y=510}else{x=500;y=505}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(['Scene reset: Juan’s Bedroom. Test the room from its initial state.','Scene reset: El Pirata. Test the bar from its initial state.','Scene reset: Juan’s Living Room. Juan, Bóbi and Nigel are active.'][scene]);labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(2,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:true,roomkey:false,bar:false,keyTaken:false};bookcaseCabinetAlpha=0;lastCabinetFrame=0;path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();if(scene===0){x=500;y=500}else if(scene===1){x=120;y=510}else{x=500;y=505}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(['Scene reset: Juan’s Bedroom. Test the room from its initial state.','Scene reset: El Pirata. Test the bar from its initial state.','Scene reset: Juan’s Living Room. Juan, Bóbi and Nigel are active.'][scene]);labSceneSelect.value=String(scene);updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
@@ -261,7 +261,14 @@ function bobiHotspot(){return {name:'Bóbi',x:bobi.x-35,y:bobi.y-105,w:70,h:110,
 function draw(now){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
-if(scene===0){
+if(scene===2){
+  const targetAlpha=flags.bookcaseCabinetOpen?0:1;
+  const elapsed=lastCabinetFrame?Math.min(50,now-lastCabinetFrame):16;
+  bookcaseCabinetAlpha+=(targetAlpha-bookcaseCabinetAlpha)*Math.min(1,elapsed/220);
+  lastCabinetFrame=now;
+  if(bookcaseCabinetClosed.complete&&bookcaseCabinetClosed.naturalWidth>0&&bookcaseCabinetAlpha>0.001){ctx.save();ctx.globalAlpha=bookcaseCabinetAlpha;ctx.drawImage(bookcaseCabinetClosed,0,0,960,540);ctx.restore();}
+ }
+ if(scene===0){
   const activeLayers=[];
   // The supplied pack has no bedside-drawer overlay; the drawer/key remain logical gameplay state.
   if(flags.dresserOpen)activeLayers.push('dresserOpen');
@@ -355,7 +362,7 @@ function performAction(hit,isKey){
    'Window':flags.windowOpen?'The window is open.':'The window is closed.',
    
    'Bedroom door':flags.bedroomDoorOpen?'The bedroom door is open.':'The bedroom door is closed.',
-   'Bar door':flags.barDoorOpen?'The bar door is open.':'The bar door is closed.'
+   'Bar door':flags.barDoorOpen?'The bar door is open.':'The bar door is closed.','Bookcase cupboard':flags.bookcaseCabinetOpen?'The lower cupboard doors are open.':'The lower cupboard doors are closed.'
   };
   say(hit.look+(stateText[hit.name]?' '+stateText[hit.name]:''));return
  }
@@ -363,7 +370,7 @@ function performAction(hit,isKey){
  if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
   if(hit&&hit.name==='Small metal lockbox'){say('The lockbox is firmly locked. Juan recognises it as his father’s. The keyhole looks too new for such an old box. He should keep it in mind.');return}
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
   if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
   if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
   if(flags[stateKey]){say(hit.name+' is already open.');return}
@@ -373,7 +380,7 @@ function performAction(hit,isKey){
   return
  }
  if(verb==='CLOSE'){
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
   if(!stateKey){say('Juan cannot find anything here that closes.');return}
   if(!flags[stateKey]){say(hit.name+' is already closed.');return}
   flags[stateKey]=false;
