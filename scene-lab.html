@@ -138,6 +138,7 @@ const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:fals
 const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0};
 const maricarmenFrames=Array.from({length:10},(_,i)=>{const image=new Image();image.alt='MariCarmen gardening frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/gardening/frames/garden-water-'+String(i+1).padStart(2,'0')+'.png');return image;});
 const maricarmenPortraits={look:new Image(),talk:new Image(),return:new Image()};Object.entries(maricarmenPortraits).forEach(([state,image])=>{image.alt='MariCarmen '+state+' expression';image.src=assetUrl('assets/characters/maricarmen/portraits/maricarmen-'+state+'.png');});
+let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load',()=>{if(activeSpeaker==='MARICARMEN')setSpeaker('MARICARMEN')}));
 const MARICARMEN_FRAME_MS=180,MARICARMEN_RENDER_HEIGHT=246,MARICARMEN_X=430,MARICARMEN_FOOT_Y=390;
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
@@ -201,7 +202,7 @@ document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
 labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
  renderScaleEditor();
-function setSpeaker(name){if(!portrait||!speakerName)return;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isBarman=name==='BARMAN',isMari=name==='MARICARMEN';const who=isBarman?'BARMAN':isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBarman?portraitBarman.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBarman?'76% 45%':isBobi?'50% 100%':isNigel?'50% 50%':'50% 10%';portrait.style.objectFit='cover'}
+function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isBarman=name==='BARMAN',isMari=name==='MARICARMEN';const who=isBarman?'BARMAN':isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBarman?portraitBarman.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBarman?'76% 45%':isBobi?'50% 100%':isNigel?'50% 50%':'50% 10%';portrait.style.objectFit='cover'}
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('BARMAN:')?'BARMAN':'JUAN'))}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
@@ -259,7 +260,7 @@ function updateMaricarmen(now){
 }
 function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
 function openMariCarmenConversation(){
- setSpeaker('MARICARMEN');say('MariCarmen pauses her gardening and turns her attention to Juan.');
+ say('MariCarmen pauses her gardening and turns her attention to Juan.','MARICARMEN');
  contextMenu.replaceChildren();contextMenu.dataset.conversation='maricarmen';
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='MARICARMEN';contextMenu.append(heading);
  const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{closeContextMenu();setSpeaker('JUAN');say('MariCarmen turns back to the flowers and resumes watering.');});
@@ -392,7 +393,7 @@ function approachPoints(hit,isKey){
 function performAction(hit,isKey){
  if(hit&&hit.name==='MariCarmen'&&!selectedItem&&(verb==='LOOK'||verb==='TALK')){
   pauseMaricarmen(verb);
-  if(verb==='LOOK')say('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.');
+  if(verb==='LOOK')say('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.','MARICARMEN');
   else openMariCarmenConversation();
   return;
  }
