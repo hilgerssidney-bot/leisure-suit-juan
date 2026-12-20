@@ -1,3 +1,14 @@
+## Juan's Garden cast adjustment — Bóbi only — 20 Dec 2026
+
+- User clarified that only Bóbi should roam in Juan's Garden; Nigel would make the scene too busy.
+- Removed Nigel from the Garden's canonical `characters` array. Bóbi remains the sole enabled roaming pet. Nigel's definitions and placements in other scenes are unchanged.
+- Updated the scene-schema regression test to require exactly one roaming pet (Bóbi) and assert Nigel is absent.
+- Updated Scene Bible, NPC Bible and Open Tasks to match this scene-specific decision.
+- MariCarmen remains at the flower bed; Juan remains the player-controlled actor. No other scene composition or gameplay details were changed.
+- Commits: scene data `045c5295cb46bdb16b4d8e7a85e8e9de2b37a01e`; regression test `4bc4c7c0fd4833fed31772b0608e3c27deb0525d`.
+
+---
+
 ### Verification update — Juan's Garden draft
 
 - Scene Lab validation run `50598837770` (workflow run 78) passed after updating a stale Worker-response assertion in `tests/scene-exit-editor.test.mjs`.
