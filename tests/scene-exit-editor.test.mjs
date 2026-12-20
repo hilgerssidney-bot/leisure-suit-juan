@@ -43,7 +43,7 @@ test('scene registry rejects exit rectangles outside the authored scene',()=>{
 
 test('Scene Lab routes uploaded asset paths through the Cloudflare Worker KV endpoint',()=>{
   const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
-  assert.match(html,/const ASSET_BASE='https:\/\/leisure-suit-juan\\.hilgerssidney\\.workers\\.dev'/);
+  assert.ok(html.includes("const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev'"));
   assert.ok(html.includes("const assetUrl=path=>ASSET_BASE+'/'"));
   assert.match(html,/SC01_Bedroom_Base\.png/);
   assert.match(html,/SC01_Window_Closed_Overlay\.png/);
