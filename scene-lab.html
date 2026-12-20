@@ -289,7 +289,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  const juanSprite=walking&&readyWalkFrames.length?readyWalkFrames[walkIndex]:idle;
  if(juanSprite.complete&&juanSprite.naturalWidth>0){
   actors.push({footY:y,draw(){
-   const scale=characterScale(y),dh=460*scale*0.81,dw=dh*(juanSprite.naturalWidth/juanSprite.naturalHeight);
+   const sceneScale=currentSceneDefinition()?.depth?.actorScaleMultiplier??1,scale=characterScale(y)*sceneScale,dh=460*scale*0.81,dw=dh*(juanSprite.naturalWidth/juanSprite.naturalHeight);
    ctx.save();
    if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-dh,dw,dh);}
    else ctx.drawImage(juanSprite,x-dw/2,y-dh,dw,dh);
