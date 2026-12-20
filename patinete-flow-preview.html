@@ -53,7 +53,7 @@ function draw(){
   const sprite=phase==='approach'&&walkFrames.length?walkFrames[Math.floor(performance.now()/140)%walkFrames.length]:idleJuan;
   if(sprite.complete&&sprite.naturalWidth){const dh=walkHeight,dw=dh*(sprite.naturalWidth/sprite.naturalHeight);ctx.drawImage(sprite,x-dw/2,500-dh,dw,dh);}
  }
- if(phase==='mounted'||['departure','street','plaza','arrival'].includes(phase)){
+ if(phase==='mounted'||['departure','transit','street','plaza','arrival'].includes(phase)){
   const rideX=phase==='mounted'?scooterPosition.x:x;
   const movingLeft=phase==='departure'||(phase==='transit'&&activeStage?.direction==='left');
   if(movingLeft){ctx.save();ctx.translate(rideX*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:rideX,footY,height});ctx.restore();}
