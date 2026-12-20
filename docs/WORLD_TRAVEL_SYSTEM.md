@@ -434,3 +434,13 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Added regression tests for explicit registration, explicit one-way links, unresolved targets and malformed metadata. CI now runs the new test.
 - No scene metadata, scooter placement, route, arrival anchor, destination or player-facing runtime behaviour was added. Existing scene data therefore produces no new patinete routes. This is the automatic indexing layer, not playable travel.
 - Next: add/confirm Scene Lab authoring fields for world-location metadata and scooter instance/access, then explicitly author approved destinations and connections. Keep Outside Juan's Garden draft and Sergio's card-return location unconnected until approved.
+
+
+## Scene Lab travel authoring controls — 20 Dec 2026
+
+- Added `js/scene/scene-travel-editor.js` and integrated it into `scene-lab.html`. Scene Lab now exposes per-scene world-location ID/name, indoor/outdoor classification, optional world-map coordinates, scooter presence, scooter departure access, stable scooter object ID, scene position and player approach point.
+- Scooter departure access is invalid unless the scene is outdoor and a physical scooter is explicitly present. A present scooter requires a stable ID plus finite position and approach coordinates. Map coordinates are authored on a 0–100 canvas; scene-local coordinates use the 960×540 scene space.
+- Travel metadata is saved in browser-local draft storage and can be copied/exported as a `lsj-scene-travel-patch-v1` patch. It does not write canonical GitHub scene data, player saves or Cloudflare scene drafts. This is intentionally separate from the existing cloud exit draft API until that API is extended safely.
+- Expanded Exit Editor with explicit discovery requirement and comma-separated story-flag requirements. Existing destination scene, target entry point, travel mode, directionality and availability fields remain intact. The World Registry builder consumes these fields.
+- No location or scooter metadata was pre-filled for any scene; no routes were created or activated. CI covers the new editor validation tests.
+- Next: safely extend the Cloudflare draft API to persist world-location/scooter metadata alongside exits without dropping existing draft fields, then add a review/import path into canonical scene data. Only then author approved routes and anchors.
