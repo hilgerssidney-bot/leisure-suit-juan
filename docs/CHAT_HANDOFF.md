@@ -1601,3 +1601,9 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 
 - User rejected the scooter beside Sergio because Sergio obstructed access. Moved the parked patinette to the right, in front of the right-side tree: `(850,465)`. Juan's approach point is now `(800,500)`. Object anchor, interaction points, hotspot bounds, and hotspot approach points were updated. Sergio remains unchanged at `(675,470)`.
 - This is a new visual placement proposal awaiting browser screenshot QA; check clearance from the tree trunk and room to ride away before treating it as final.
+
+
+## Handoff — scooter ground contact and future scene artwork
+
+- Current Outside Juan's Garden test anchor is `(875,500)`, placed beside the right-side tree with approach `(800,500)`. This is a revised proposal to correct the floating appearance; browser screenshot confirmation is pending.
+- New permanent art direction: all future scooter-enabled scene backgrounds must reserve a dedicated parking footprint with convincing ground contact, sufficient approach room, and a clear departure lane. Plan this during scene composition, not as a later overlay. One scooter exists globally and appears only at its current parked location.
