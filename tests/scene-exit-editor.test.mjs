@@ -200,3 +200,24 @@ test('Scene Lab scale editor loads and saves protected per-scene Cloudflare draf
   assert.match(html,/scaleCloudRequest\('GET'\)/);
   assert.doesNotMatch(html,/scale-patch-output/);
 });
+
+
+test('Worker merges travel metadata into the existing per-scene draft without replacing exits',()=>{
+  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+  assert.match(worker,/const merged=\{sceneId,\.\.\.previous\}/);
+  assert.match(worker,/if\(body\.exits!==undefined\)merged\.exits=body\.exits/);
+  assert.match(worker,/if\(body\.worldLocation!==undefined\)merged\.worldLocation=body\.worldLocation/);
+  assert.match(worker,/if\(body\.scooter!==undefined\)merged\.scooter=body\.scooter/);
+  assert.match(worker,/lsj-scene-draft-v2/);
+  assert.match(worker,/validSceneTravelMetadata/);
+  assert.match(worker,/Scooter access requires an outdoor scene with a physically present scooter/);
+});
+
+test('Scene Travel Editor authenticates, restores and saves only its travel fields',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/scene-travel-editor.js',import.meta.url),'utf8');
+  assert.match(source,/travel-cloud-password/);
+  assert.match(source,/x-asset-admin-password/);
+  assert.match(source,/restoreCloudScene/);
+  assert.match(source,/JSON\.stringify\(\{worldLocation:clone\(this\.scene\.worldLocation\|\|null\),scooter:clone\(this\.scene\.scooter\|\|null\)\}\)/);
+  assert.match(source,/saveCloudScene/);
+});
