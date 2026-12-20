@@ -12,7 +12,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,3);
+  assert.equal(scenes.length,4);
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
@@ -62,6 +62,26 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.ok(cupboard.verbs.includes('OPEN')&&cupboard.verbs.includes('CLOSE'));
   assert.equal(cupboard.stateKey,'bookcaseCabinetOpen');
   assert.ok(room.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
+});
+
+test("Juan's Garden draft has walkable routes, find hotspot and independent roaming actors",()=>{
+  const garden=scenes.find(scene=>scene.id==='juans-garden');
+  assert.ok(garden);
+  assert.equal(garden.size.width,960);
+  assert.equal(garden.size.height,540);
+  assert.ok(garden.background.src.endsWith('scene-draft-placeholder.svg'));
+  assert.ok(garden.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled));
+  assert.ok(garden.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
+  const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+  assert.ok(navigator.isWalkable(garden,garden.entryPoints[0]),'Garden entry point must be walkable');
+  for(const actor of garden.characters)assert.ok(navigator.isWalkable(garden,actor.spawn),actor.name+' spawn must be walkable');
+  for(const point of [{x:210,y:420},{x:810,y:420},{x:575,y:420}]) {
+    assert.ok(navigator.findPath(garden,garden.entryPoints[0],point).length>0,'Juan should reach garden interaction point '+point.x+','+point.y);
+  }
+  assert.ok(garden.hotspots.some(h=>h.id==='maricarmen-gardening'&&h.verbs.includes('TALK')));
+  assert.ok(garden.hotspots.some(h=>h.id==='terracotta-pot'&&h.verbs.includes('PICK UP')&&h.verbs.includes('USE')));
+  assert.deepEqual(garden.exits,[]);
+  assert.ok(garden.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
