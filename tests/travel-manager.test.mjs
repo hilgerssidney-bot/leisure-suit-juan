@@ -28,7 +28,7 @@ test('travel follows the mount, select, depart, arrive and dismount lifecycle; c
  manager.start({sourceLocationId:'source',rideCard,discoveredLocationIds:['destination','return'],returnLocationId:'return'});
  assert.equal(manager.snapshot().phase,'approaching-scooter');
  manager.mounted();
- assert.deepEqual(manager.destinations().map(x=>x.id),['destination','return']);
+ assert.equal(manager.destinations().map(x=>x.id).join(','),'destination,return');
  manager.confirmDestination('destination');
  assert.equal(manager.snapshot().phase,'confirmed');
  manager.beginDeparture();manager.departed();manager.arrived();
@@ -49,7 +49,7 @@ test('last credit exposes only the designated return location',()=>{
  const {manager}=setup(),rideCard={valid:true,credits:1};
  manager.start({sourceLocationId:'source',rideCard,discoveredLocationIds:['destination','return'],returnLocationId:'return'});
  manager.mounted();
- assert.deepEqual(manager.destinations().map(x=>x.id),['return']);
+ assert.equal(manager.destinations().map(x=>x.id).join(','),'return');
  assert.throws(()=>manager.confirmDestination('destination'),/not currently available/);
 });
 test('invalid cards, inaccessible sources and out-of-order transitions are rejected',()=>{
