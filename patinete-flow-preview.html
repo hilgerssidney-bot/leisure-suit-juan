@@ -44,7 +44,7 @@ function runTransit(payload){stageIndex=payload.index;const isStreet=payload.sta
 function onArrival(payload){add('Arrival ride-in started.');animate('arrival',-180,1,()=>{add('Arrival anchor reached.');payload.complete();});}
 function onDismount(payload){phase='dismount';draw();prompt('DISMOUNT · REVERSE BOARDING','The same boarding frames will play in reverse. The artwork is not ready yet, so this test pauses here rather than inventing frames.','CONFIRM REVERSE PLAYBACK',()=>{payload.playReverse(()=>payload.complete());});}
 bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({travelManager:new LSJTravelManager.TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation:nav,
-onApproach:complete=>{add('Approach started.');phase='approach';draw();prompt('MOUNT · BOARD THE PATINETTE','Mount animation placeholder. The approved single boarding sequence will play forward here.','COMPLETE MOUNT STEP',complete);},
+onApproach:complete=>{add('Approach phase.');phase='approach';draw();prompt('APPROACH THE SCOOTER','Juan reaches the scooter. The walking approach is represented as a manual checkpoint in this test.','CONTINUE TO MOUNT',complete);},\nonMountAnimation:({direction,complete})=>{prompt('MOUNT · BOARD THE PATINETTE','Boarding artwork is not authored yet. The approved single sequence will play forward here.','COMPLETE MOUNT STEP',complete);},
 onMount:()=>{phase='riding';draw();add('Mount complete. CITY RIDES opened.');},
 onDeparture:payload=>{add('Departure animation started.');animate('departure',source.scooter.position.x,-1,()=>payload.complete());},
 onTransitScene:runTransit,onArrival,
