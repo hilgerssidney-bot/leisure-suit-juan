@@ -1055,3 +1055,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Scene Lab now requests `assets/characters/maricarmen/walk/<direction>/walk-01.png` through `walk-08.png`, with cache token `20261220-maricarmen-glamour-path-correction-v3`. Bikini paths and the 4-second choreography are unchanged.
 - Code commit: `c7cb2dc67a9581608fd7f0d29188dfb39ef75140`; regression-test commit: `79ab8c0554f140192fedc2529e56b0bbb94d7f07`.
 - Previous prefixed-name test commit `ca9b0821...` passed, but validated the wrong filename assumption. The current generic-name correction is the intended canonical path based on the recorded ZIP manifest; fresh CI and deployment must complete before asking for another browser test.
+
+
+## MariCarmen glamour walk filename correction — 20 Dec 2026
+
+- Browser QA still failed after the generic walk-01.png correction. Reopened the original local production ZIP MariCarmen_NPC-004_Production_Part01_GlamourWalk_NO_JSON.zip and inspected its actual archive entries.
+- Confirmed the real filenames are maricarmen-glamour-walk-right-01.png through -08.png in assets/characters/maricarmen/walk/right/, and maricarmen-glamour-walk-left-01.png through -08.png in the matching left/ folder. The generic filenames documented in the previous handoff were incorrect.
+- Correct Scene Lab loader must construct assets/characters/maricarmen/walk/<direction>/maricarmen-glamour-walk-<direction>-<NN>.png. Bikini walk paths remain .../walk/bikini/<direction>/walk-<NN>.png.
+- Updated regression assertion and cache token to 20261220-maricarmen-glamour-filename-fix-v4.
+- This is a Scene Lab asset-loader correction only. Await CI and Pages deployment before asking for another browser test. Then verify glamour frames visibly load; do not infer Cloudflare asset availability from code deployment.
