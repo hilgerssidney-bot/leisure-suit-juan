@@ -1448,3 +1448,13 @@ Implementation note: the current production `index.html` runtime is still a lega
 - GitHub Pages deployment run #917 (`50635364946`) succeeded for the same commit.
 - Automated validation covers four canonical scenes, absence of El Pirata from Scene Lab data, the existing Sergio return entry point, and the runtime/exit-editor test updates.
 - Browser visual QA remains outstanding. The final-return route edges, ride-card Game State and playable patinete animation/transition sequence are still not implemented.
+
+
+## Current canonical patinete boundary — reconciled 20 Dec 2026
+
+- Re-read current GitHub `main` and reconciled the world-travel inventory: four canonical scenes remain; El Pirata is fully removed.
+- Only `outside-juans-garden` currently has an explicitly authored scooter. `juans-garden` has no scooter placement; do not infer one from its outdoor status.
+- Sergio's card return destination is `outside-juans-garden`, arrival anchor `from-juans-garden` at `(505, 500)`, facing `down`.
+- No scooter route edges exist yet. With only one scooter-enabled location, there is no distinct approved scooter departure location for the final return journey. Another placement/route must be explicitly approved before graph authoring.
+- The tested World Registry, Travel Manager, navigation UI and runtime bridge are not yet integrated into the Bedroom-only production runtime. No ride card is yet issued or persisted in player Game State.
+- CI #233 passed (84 tests) and Pages deployment #917 succeeded after the scene removal. The subsequent documentation-only reconciliation is committed as `cf2dd1d`.
