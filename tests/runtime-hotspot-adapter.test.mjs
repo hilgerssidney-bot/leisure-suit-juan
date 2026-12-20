@@ -19,6 +19,7 @@ test('canonical hotspot geometry replaces mapped legacy geometry without losing 
  assert.equal(result[0].look,bedroom.hotspots.find(h=>h.id==='bedroom-door').look);
  assert.equal(result[0].use,handler);
  assert.equal(result[0].source,'scene-registry');
+ assert.equal(result[0].actions.USE,'bedroom-door-transition');
  assert.deepEqual([result[1].x,result[1].y,result[1].w,result[1].h],[0,175,420,285]);
  assert.equal(result[1].canonicalId,'bed');
  assert.equal(result[1].source,'scene-registry');
@@ -37,4 +38,18 @@ test('rejects mismatched scene definitions and stale canonical mappings',()=>{
  assert.throws(()=>adapter.buildRuntimeHotspots('el-pirata',bedroom,[]),/matching canonical/);
  const broken={...bedroom,hotspots:bedroom.hotspots.filter(h=>h.id!=='bedroom-door')};
  assert.throws(()=>adapter.buildRuntimeHotspots('bedroom',broken,[{name:'Bedroom door'}]),/missing canonical hotspot/);
+});
+
+test('canonical action IDs survive runtime hotspot adaptation',()=>{
+ const bedroom=scenes.find(s=>s.id==='bedroom');
+ const pirata=scenes.find(s=>s.id==='el-pirata');
+ const door=adapter.buildRuntimeHotspots('bedroom',bedroom,[{name:'Bedroom door'}])[0];
+ const drawer=adapter.buildRuntimeHotspots('bedroom',bedroom,[{name:'Bedside drawer'}])[0];
+ const barman=adapter.buildRuntimeHotspots('el-pirata',pirata,[{name:'Barman'}])[0];
+ const barDoor=adapter.buildRuntimeHotspots('el-pirata',pirata,[{name:'Bar door'}])[0];
+ assert.equal(door.actions.USE,'bedroom-door-transition');
+ assert.equal(drawer.actions.OPEN,'open-bedside-drawer');
+ assert.equal(drawer.actions.PULL,'open-bedside-drawer');
+ assert.equal(barman.actions.TALK,'barman-dialogue');
+ assert.equal(barDoor.actions.USE,'bar-door-transition');
 });
