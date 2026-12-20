@@ -1415,3 +1415,9 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Scene Lab El Pirata portrait/dialogue and bar-specific adapters removed. `assets/el-pirata.png` deleted from the repository.
 - Remaining canonical scenes are Bedroom, Living Room, Juan's Garden and Outside Juan's Garden. Historical log references to El Pirata are retained as history, not active configuration.
 - CI/browser verification is pending.
+
+## El Pirata draft scene retained — 20 Dec 2026
+
+- A source cleanup commit had removed the El Pirata scene definition even though the agreed status is `draft`, not deleted. Restored its existing scene definition from the preceding canonical source while preserving the four active scenes and current garden character composition.
+- Added regression coverage that the canonical scene catalog contains five definitions: four active scenes plus El Pirata as an editable draft with no authored exits.
+- El Pirata remains non-playable as an exit destination while still available for Scene Lab authoring. No runtime behavior was changed by this restoration.
