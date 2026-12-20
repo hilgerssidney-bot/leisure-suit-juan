@@ -180,3 +180,8 @@ The user selected outdoor list items 2, 3 and 5 as scooter locations:
 - Cabezo Redondo — scooter location approved in principle; scene and exact scooter placement are still planned.
 
 The other two entries in the supplied outdoor list, Juan's Garden and Teatro Chapí, are not selected as scooter locations by this decision. The existing separate canonical scene Outside Juan's Garden retains its already-authored parked patinete. This approval identifies locations where rental scooters should be present; it does not define scooter coordinates, approach points, map coordinates, travel edges, routes or animation assets. Do not add these planned locations to canonical scene data until their scenes are authored.
+
+
+## Scooter-location art requirement
+
+For every scooter-enabled location, reserve a dedicated visible parking footprint in the scene artwork. The scooter must rest on the ground plane, have clear space for Juan to approach and mount, and have an unobstructed departure lane. Do not compose the background first and squeeze the scooter in later. Only the single world scooter appears at its current parked location.
