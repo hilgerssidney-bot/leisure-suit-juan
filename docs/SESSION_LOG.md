@@ -114,3 +114,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Scene Lab must author the departure trajectory, destination entry edge/trajectory, braking/dismount point and final arrival facing/position. The destination scene must not appear before Juan has exited the source frame. Input remains locked until dismount completes.
 - Reverse travel uses the corresponding opposite entry/direction setup.
 - Documentation only; no animation assets, source code, tests, browser QA or deployment were created.
+
+
+## 2026-12-20 — El Pirata scene inventory classification
+
+- User confirmed canonical scene `el-pirata` (El Pirata bar) is an outdoor location for the world/travel system.
+- Its electric rental scooter (*patinete eléctrico*) is to be placed at the terrace.
+- Recorded the classification and placement requirement in the world travel design, project memory, handoff and open tasks. Scene Lab object/hotspot implementation is not yet done.
+- Bedroom remains unclassified pending user confirmation; no route topology or destination was inferred.
