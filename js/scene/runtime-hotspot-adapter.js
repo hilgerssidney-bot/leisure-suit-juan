@@ -11,7 +11,8 @@
       "Potted plant":"potted-plant",
       "Bedroom door":"bedroom-door",
       "Window":"window",
-      "Dresser":"dresser"
+      "Dresser":"dresser",
+      "Wardrobe":"wardrobe"
     },
     "el-pirata":{
       "Barman":"barman",
