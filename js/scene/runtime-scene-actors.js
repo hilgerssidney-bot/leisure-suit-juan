@@ -1,0 +1,61 @@
+/* Runtime actors driven by canonical scene character definitions. */
+(function(root){
+ 'use strict';
+ class RuntimeSceneActors{
+  constructor({sceneRegistry,assetUrl,ImageCtor,random=Math.random}={}){
+   if(!sceneRegistry||typeof sceneRegistry.get!=='function')throw new Error('SceneRegistry is required');
+   if(typeof assetUrl!=='function')throw new Error('assetUrl is required');
+   this.registry=sceneRegistry;this.assetUrl=assetUrl;this.ImageCtor=ImageCtor||Image;this.random=random;this.scenes=new Map();
+  }
+  load(sceneId){
+   if(this.scenes.has(sceneId))return this.scenes.get(sceneId);
+   const scene=this.registry.get(sceneId);if(!scene)return [];
+   const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite).map(def=>({
+    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,
+    idle:this.image(def.sprite.idle),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path))
+   }));
+   this.scenes.set(sceneId,actors);return actors;
+  }
+  image(path){if(!path)return null;const image=new this.ImageCtor();image.src=this.assetUrl(path);return image;}
+  update(sceneId,now,navigator){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   for(const actor of this.load(sceneId)){
+    const cfg=actor.def.roaming||{};
+    if(actor.walking&&actor.path.length){
+     const point=actor.path[0],dx=point.x-actor.x,dy=point.y-actor.y,distance=Math.hypot(dx,dy);
+     if(distance<3.5){actor.x=point.x;actor.y=point.y;actor.path.shift();if(!actor.path.length){actor.walking=false;actor.nextAt=now+(cfg.minPauseMs||1800)+this.random()*((cfg.maxPauseMs||4200)-(cfg.minPauseMs||1800));}}
+     else{if(Math.abs(dx)>Math.abs(dy))actor.facing=dx<0?'left':'right';const step=Math.min(cfg.speed||1,distance);actor.x+=dx/distance*step;actor.y+=dy/distance*step;}
+    }else if(cfg.enabled&&now>=actor.nextAt){
+     const radius=cfg.minTravel||45;let best=null;
+     for(let attempt=0;attempt<24;attempt++){
+      const target={x:Math.max(0,Math.min(scene.size.width,actor.x+(this.random()*2-1)*Math.max(radius,100))),y:Math.max(0,Math.min(scene.size.height,actor.y+(this.random()*2-1)*Math.max(radius,100)))};
+      if(Math.hypot(target.x-actor.x,target.y-actor.y)<radius||!navigator.isWalkable(scene,target))continue;
+      const path=navigator.findPath(scene,{x:actor.x,y:actor.y},target);
+      if(path.length){best=path;break;}
+     }
+     if(best){actor.path=best;actor.walking=true;}else actor.nextAt=now+1200;
+    }
+    if(actor.walking&&now-actor.lastFrameAt>=135){actor.frame++;actor.lastFrameAt=now;}
+   }
+  }
+  draw(ctx,sceneId,scaleAt=()=>1){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   const actors=this.load(sceneId).slice().sort((a,b)=>a.y-b.y);
+   actors.forEach(actor=>{
+    const images=actor.walking?actor.walk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
+    const image=images.length?images[actor.frame%images.length]:actor.idle;
+    if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
+    const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
+    const width=height*image.naturalWidth/image.naturalHeight;
+    ctx.save();if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
+   });
+  }
+  hitTest(sceneId,mx,my,scaleAt=()=>1){
+   const scene=this.registry.get(sceneId);if(!scene)return null;
+   const actors=this.load(sceneId).slice().reverse();
+   for(const actor of actors){const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8;if(mx>=actor.x-width/2&&mx<=actor.x+width/2&&my>=actor.y-height&&my<=actor.y)return actor.def;}
+   return null;
+  }
+ }
+ root.LSJRuntimeSceneActors={RuntimeSceneActors};
+})(window);
