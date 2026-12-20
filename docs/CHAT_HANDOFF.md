@@ -1019,3 +1019,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - The glamour walk's first right-facing frame is currently held as a temporary idle pose because no dedicated glamour idle asset has been approved/imported yet.
 - Scene Lab and regression test commits: `45de9c341cddf28931be19e4be251d5c3a63b150`, `cf005102658faa4a8781e24defc02590a9f748ef`.
 - Browser QA and CI/deployment verification still required before calling this tested/live.
+
+
+## MariCarmen glamour return asset path correction — 20 Dec 2026
+- User reported that MariCarmen walked away in the bikini but did not reappear after the four-second doorway pause.
+- Compared the current Scene Lab loader against the established walk-pack folder/file convention. The glamour loader requested a non-existent prefixed filename (maricarmen-glamour-walk-...) instead of the packaged frame filename (walk-01.png through walk-08.png) in the directional folders. The phase logic was already advancing, but the glamour frames could not load, leaving the return invisible.
+- Corrected the glamour loader to use assets/characters/maricarmen/walk/<direction>/walk-01.png through walk-08.png. Also corrected the toolbar test trigger to start the same bikini-to-door phase as the TALK-menu test.
+- Added regression assertions for the canonical glamour frame path and shared test phase.
+- Commits: Scene Lab cf2af62964efce22b0d55ec0154001a22297a67f; regression test 7aec80f931d6e30b677e53325d5ef4f7a67dbcb6.
+- Automated validation and Pages deployment, followed by browser QA of the full 4-second wait and return-to-Juan sequence, are still required. Do not mark the user-visible fix complete until those checks pass.
