@@ -150,3 +150,11 @@ Last reconciled: 2026-12-19
 - [ ] Verify copy/download and draft restoration in the live mobile browser.
 - [ ] Review each exported patch before applying it to canonical `data/scenes/scenes.js`; never infer destination links.
 - [ ] Consider authenticated Worker-backed draft sync only if cross-device persistence is needed.
+
+## Scene Lab cloud draft persistence — implementation in progress
+
+- [ ] Add authenticated Worker KV endpoints for per-scene exit drafts and exact GitHub Pages CORS allow-list.
+- [ ] Add explicit cloud connection in Scene Lab using the existing Upload Manager password; keep it in tab memory only.
+- [ ] Validate draft scene IDs, exit count, unique IDs, rectangle geometry and payload size server-side.
+- [ ] Run Worker dry-run and Scene Lab CI; review CORS/auth behaviour before deployment.
+- [ ] Production Worker deployment requires explicit approval. GitHub canonical publish remains a separate reviewed action.
