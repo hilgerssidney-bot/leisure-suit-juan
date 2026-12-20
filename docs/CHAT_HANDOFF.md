@@ -976,4 +976,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Scene Lab now holds gardening frame 06, the clearest sustained water-pour moment in the approved ten-frame sequence, for 5 seconds; all other frames retain the 180 ms cadence.
 - Added a source regression assertion for the five-second hold.
 - Commit: `b6979fa95562a9c1bfbaf50dff182b9fe09e9832`; test update: `a76330dff1050abed7c5618fe7f9f6cb36bd700d1`.
-- Garden background remains the canonical draft placeholder until the Garden blockout ZIP is confirmed imported through Production Upload Manager. Do not point the scene at the PNG before asset delivery is confirmed.
+- User confirmed Garden blockout ZIP import through Production Upload Manager. `data/scenes/scenes.js` now points to `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png` (commit `311607e1bf585e9cdd2c0ae0befbdb23e2126aa0`). Scene schema regression now asserts this exact asset path (commit `45ae6b66cfe8d74c392de182ef0ff8aa77bda8b5`).
+
+
+## Garden blockout background connected — 20 Dec 2026
+
+- User confirmed the Garden blockout ZIP was imported through Production Upload Manager.
+- Canonical Garden background now uses `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png`.
+- Scene Bible updated to reflect imported status. Automated schema assertion updated to require the exact asset path.
+- Browser verification of the deployed Scene Lab image request and visual alignment remains outstanding.
