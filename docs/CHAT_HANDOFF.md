@@ -1036,3 +1036,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Design generically: support reusable named events and event-to-response bindings so more characters, scenes, animations, puzzle states, and gameplay events can trigger appropriate interaction responses later.
 - Keep event production and response content separate: game/runtime emits an event; Interaction Manager listens for configured event IDs and selects the linked response. Consider one-shot/repeat behavior, conditions, and priority when the Interaction Manager is designed, but do not implement or invent these semantics yet.
 - Status: requirement noted for future Interaction Manager / Interaction Lab design. No implementation authorized or started.
+
+
+## MariCarmen glamour return asset-path correction — 20 Dec 2026
+
+- User reported that MariCarmen still did not reappear after the bikini walk-off and four-second hidden interval.
+- Re-inspected the actual imported source ZIP `MariCarmen_NPC-004_Production_Part01_GlamourWalk_NO_JSON.zip`. Its eight glamour frames are named `maricarmen-glamour-walk-right-01.png` through `-08.png` and corresponding `left` files. The earlier code incorrectly requested generic `walk-01.png` filenames, so the glamour frames could not load. The ZIP paths are the authoritative filenames.
+- Corrected the Scene Lab loader to request the exact prefixed filenames in both directions and bumped the asset cache token. Bikini paths and choreography remain unchanged.
+- Added regression coverage for the exact canonical glamour filename pattern and cache token.
+- Code commit: `faf5f88e3b2155900fa5af207dcfe9581fd615db`; regression-test commit: `ca9b0821cbae72b2871b8ea384a208fac7c1752a`.
+- This fixes the confirmed filename mismatch in source. Still required: CI validation, Pages deployment, then user browser QA of the complete bikini-to-door, four-second hidden wait, glamour return and walk-to-Juan sequence.
