@@ -6,6 +6,7 @@ import vm from 'node:vm';
 const context={window:{}};
 vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),context);
 vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),context);
+vm.runInNewContext(fs.readFileSync(new URL('../js/scene/navigation.js',import.meta.url),'utf8'),context);
 const {SceneRegistry}=context.window.LSJSceneRegistry;
 const scenes=context.window.LSJSceneData;
 
@@ -39,6 +40,9 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.ok(room.maps.hotspotIds.endsWith('SC02_Hotspot_ID_Map.png'));
   assert.ok(room.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled));
   assert.ok(room.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
+  const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+  for(const actor of room.characters)assert.ok(navigator.isWalkable(room,actor.spawn),actor.name+' spawn must be walkable');
+  assert.ok(navigator.findPath(room,room.entryPoints[0],{x:780,y:420}).length>0,'Juan should be able to route toward the garden doors');
   assert.ok(room.hotspots.some(h=>h.id==='bathroom-door'));
   assert.ok(room.hotspots.some(h=>h.id==='garden-doors'));
   assert.ok(room.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
