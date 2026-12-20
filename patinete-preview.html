@@ -27,7 +27,7 @@ small{display:block;margin-top:10px;color:#cbb6d3}
 <a href="scene-lab.html">BACK TO SCENE LAB</a>
 </div>
 <div id="status" role="status">Loading Outside Juan's Garden and the eight canonical ride frames…</div>
-<small>Preview anchor uses the existing scooter position and scene depth scale. Each frame is cropped to its own visible alpha bounds and bottom-aligned to the scooter deck, so transparent padding cannot make Juan float. The source artwork faces right; “Face left” mirrors it for direction review.</small>
+<small>Preview anchor uses the existing scooter position and scene depth scale. All frames use the same fixed crop ending at the scooter-wheel baseline (source row 600). Tiny stray alpha pixels below that line are ignored, keeping the deck planted across the cycle. The source artwork faces right; “Face left” mirrors it for direction review.</small>
 </section>
 </main>
 <script src="js/scene/scene-registry.js"></script>
@@ -38,7 +38,7 @@ small{display:block;margin-top:10px;color:#cbb6d3}
 'use strict';
 const canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const ASSET_VERSION='20261220-patinette-preview-v3';
+const ASSET_VERSION='20261220-patinette-preview-v4';
 const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;
 const scene=LSJSceneData.find(item=>item.id==='outside-juans-garden');
 if(!scene||!scene.scooter){status.textContent='ERROR: Outside Juan\'s Garden scooter definition is missing.';return;}
@@ -59,18 +59,17 @@ function draw(now=0){
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('LOADING OUTSIDE JUAN’S GARDEN…',280,270);}
  const {position}=scene.scooter,footY=position.y,centerX=position.x;
  const height=460*depthScale(footY)*.81*(Number(scale.value)/100);
- // Every source frame has a different transparent alpha margin. Crop to its
- // measured visible bounds, then align that frame's visible bottom to the deck.
- const visibleBounds=[
-  [0,109,271,600],[2,124,271,670],[0,39,271,705],[0,23,272,708],
-  [0,19,272,599],[0,25,271,600],[0,107,271,700],[0,95,272,688]
- ];
- const frameIndex=animation.getFrameIndex(),image=animation.images[frameIndex];
- const [left,top,right,bottom]=visibleBounds[frameIndex];
+ // Use one identical source rectangle for every frame. The actual scooter
+ // wheel/deck baseline is at source row ~600 in all eight images. Some frames
+ // contain isolated stray alpha pixels below it; per-frame alpha bounds would
+ // mistake those artifacts for the ground and make the animation bounce.
+ const image=animation.images[animation.getFrameIndex()];
+ const sourceX=0,sourceY=19,sourceWidth=272,sourceHeight=581;
  if(image&&image.complete&&image.naturalWidth){
-  const factor=height/724,cropWidth=(right-left)*factor,cropHeight=(bottom-top)*factor;
+  const drawWidth=height*sourceWidth/sourceHeight;
   const drawFrame=()=>{
-   ctx.drawImage(image,left,top,right-left,bottom-top,centerX-cropWidth/2,footY-cropHeight,cropWidth,cropHeight);
+   ctx.drawImage(image,sourceX,sourceY,sourceWidth,sourceHeight,
+     centerX-drawWidth/2,footY-height,drawWidth,height);
   };
   if(flip.checked){ctx.save();ctx.translate(centerX*2,0);ctx.scale(-1,1);drawFrame();ctx.restore();}
   else drawFrame();
