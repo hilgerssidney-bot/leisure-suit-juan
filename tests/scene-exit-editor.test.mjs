@@ -48,3 +48,11 @@ test('Scene Lab routes uploaded asset paths through the Cloudflare Worker KV end
   assert.match(html,/SC01_Bedroom_Base\.png/);
   assert.match(html,/SC01_Window_Closed_Overlay\.png/);
 });
+
+
+test('Exit Editor supports touch dragging without browser page-scroll gestures',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/touchAction='none'/);
+  assert.match(source,/pointercancel/);
+  assert.match(source,/e\.pointerType==='mouse'&&e\.button!==0/);
+});
