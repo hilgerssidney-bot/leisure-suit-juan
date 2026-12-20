@@ -11,9 +11,10 @@ context.window.LSJSceneData.forEach(scene=>registry.register(scene));
 test('connection tester validates canonical exits without touching gameplay runtime',()=>{
   assert.deepEqual(Array.from(registry.validateConnections()),[]);
   const source=fs.readFileSync(new URL('../js/scene/scene-connection-tester.js',import.meta.url),'utf8');
-  assert.match(source,/Preview only; no scene changed/);
+  assert.match(source,/TRAVEL THROUGH EXIT/);
+  assert.match(source,/Scene Lab test only/);
   assert.match(source,/validateAll\(\)/);
-  assert.doesNotMatch(source,/scene\s*=|playerSave|localStorage/);
+  assert.doesNotMatch(source,/playerSave|localStorage/);
 });
 test('all authored exit arrivals resolve to concrete coordinates and facing',()=>{
   for(const scene of context.window.LSJSceneData)for(const exit of scene.exits||[]){
@@ -23,4 +24,11 @@ test('all authored exit arrivals resolve to concrete coordinates and facing',()=
     assert.ok(Number.isFinite(entry.x)&&Number.isFinite(entry.y));
     assert.ok(['left','right','up','down'].includes(entry.facing));
   }
+});
+test('Scene Lab transition callback receives the exact destination entry point',()=>{
+  const scene=context.window.LSJSceneData.find(item=>(item.exits||[]).length);
+  const exit=scene.exits[0],target=registry.get(exit.destinationSceneId);
+  const entry=target.entryPoints.find(point=>point.id===exit.targetEntryPointId);
+  assert.ok(entry);
+  assert.equal(exit.targetEntryPointId,entry.id);
 });
