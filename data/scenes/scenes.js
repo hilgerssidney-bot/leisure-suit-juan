@@ -4,7 +4,7 @@
   const rect=(id,name,x,y,w,h,look,verbs=["LOOK"],extra={})=>({id,name,bounds:{x,y,width:w,height:h},look,verbs,...extra});
   root.LSJSceneData=[
     {
-      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},
+      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},worldLocation:{id:"villena-bedroom",name:"Juan’s Bedroom",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},
       maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
       walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
@@ -58,7 +58,7 @@
       }
     },
     {
-      id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},exits:[],background:{src:"assets/el-pirata.png"},
+      id:"el-pirata",name:"El Pirata bar",size:{width:960,height:540},worldLocation:{id:"el-pirata",name:"El Pirata",environment:"outdoor",scooterAccess:false},exits:[],background:{src:"assets/el-pirata.png"},
       walkable:[poly("front-terrace-and-floor",[{x:0,y:418},{x:960,y:418},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
         poly("left-cafe-table-and-chairs",[{x:35,y:400},{x:255,y:400},{x:255,y:475},{x:35,y:475}]),
@@ -91,7 +91,7 @@
     },
 
     {
-      id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},
+      id:"living-room",name:"Juan's Living Room · Villena",size:{width:960,height:540},worldLocation:{id:"juans-living-room",name:"Juan’s Living Room",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-02-living-room/SC02_LivingRoom_Base.png"},
       maps:{bump:"assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png",walkable:"assets/scenes/scene-02-living-room/SC02_Walkable_Mask.png",depth:"assets/scenes/scene-02-living-room/SC02_Depth_Map.png",hotspotIds:"assets/scenes/scene-02-living-room/SC02_Hotspot_ID_Map.png"},
       walkable:[poly("living-room-floor",[{x:0,y:330},{x:175,y:330},{x:300,y:330},{x:390,y:330},{x:610,y:330},{x:690,y:330},{x:815,y:345},{x:960,y:345},{x:960,y:540},{x:0,y:540}])],
@@ -141,7 +141,7 @@
     }
     ,
     {
-      id:"juans-garden",name:"Juan's Garden · Villena",size:{width:960,height:540},
+      id:"juans-garden",name:"Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"juans-garden",name:"Juan’s Garden",environment:"outdoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png"},
       walkable:[poly("garden-foreground-walk-plane",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
@@ -176,7 +176,7 @@
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
-      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true},scooter:{id:"rental-patinete",present:true,position:{x:790,y:465},approach:{x:730,y:500}},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
       walkable:[poly("outside-garden-street",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
