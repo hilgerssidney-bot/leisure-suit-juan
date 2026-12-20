@@ -72,7 +72,7 @@ async function authorized(request, env) {
   for (let i=0;i<expected.length;i++) diff |= expected.charCodeAt(i) ^ supplied.charCodeAt(i);
   return diff === 0;
 }
-const SCENE_LAB_ORIGINS = new Set(["https://hilgerssidney-bot.github.io"]);
+const SCENE_LAB_ORIGINS = new Set(["https://hilgerssidney-bot.github.io","https://leisure-suit-juan.hilgerssidney.workers.dev"]);
 function sameOriginWrite(request, url) {
   const origin = request.headers.get("origin");
   return !origin || origin === url.origin;
