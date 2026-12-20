@@ -67,3 +67,15 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Hidden find (user-approved): an old metal key fob is partly concealed beneath a slightly uneven terracotta flowerpot beside the flower bed. LOOK hints that the pot is not sitting flat; moving/lifting the pot reveals the find. Keep the pot, metal glint and nearby flowers visually readable as separate hotspot targets where practical. The find's eventual puzzle/story purpose is deliberately unassigned.
 - Exit destinations and entry anchors are not assigned yet.
 - Scene is now `draft`: the approved first-pass geometry and interaction hotspots are available in Scene Lab. It is not a playable destination and has no authored exits. Final art, MariCarmen runtime sprite integration, browser QA and user visual approval remain outstanding. Bóbi is the only roaming pet in the garden; Nigel is excluded.
+
+## Outside Juan's Garden — planned scene
+
+- Scene ID: `outside-juans-garden`.
+- Region: Villena. Environment: outdoor residential street immediately beyond Juan's garden gate.
+- The garden screenshot supplied on 20 Dec 2026 is the current visual reference for the gate. The exterior background must preserve continuity with the same black wrought-iron double gate, arched ornamental top, stone pillars and adjoining ochre garden wall. The current generated blockout is an interpretation from the screenshot, not a pixel-exact extraction.
+- Required scene elements: the garden gate seen from the street side; Juan's patinete as a separate interactive prop in the final asset implementation; Sergio as a separate NPC sprite, using the existing Library reference `NPC-004 Sergio - Stylesheet.png`.
+- Sergio is Juan's neighbour. His approved design is documented as NPC-005 in `docs/NPC_BIBLE.md`. Do not redesign him or bake him into the background.
+- Gameplay intent: Juan can walk to Sergio and talk; the patinete is the departure point for the previously specified travel sequence. The exact destination menu, travel routes and arrival anchors must use the existing World Travel System rules and must not be invented.
+- Initial generated background is a first visual blockout only. The scooter is currently baked into that image and must be separated into an overlay/prop before gameplay integration. Sergio is intentionally absent from the background.
+- Status: `planned`. No canonical geometry, hotspots, walkable mask, depth map, exit links or runtime integration are approved yet.
+
