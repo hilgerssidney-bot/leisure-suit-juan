@@ -1,3 +1,14 @@
+## Juan's Garden — blockout proposal v01 — 20 Dec 2026
+
+- Prepared a provisional 960×540 composition: rear house facade, house door toward the left, road gate toward the right, central flower bed with MariCarmen's retained flowering shrub, and a broad foreground walk plane.
+- Proposed walk-plane zone is approximately y=360..540, with an unobstructed route between the door and gate.
+- The terracotta flowerpot/key-fob find sits beside the flower bed and remains a separate interaction target.
+- MariCarmen is staged at the flower bed; Juan enters on the foreground; Bóbi and Nigel have separate roaming zones and retain their distinct movement tempos.
+- These are review coordinates only, not canonical geometry. No scene code, hotspots, exits, entry anchors or final art have been authored.
+- Next gate: user approval of composition and walk-plane, then author canonical scene geometry and blockout assets.
+
+---
+
 ## Juan's Garden hidden find — user approved — 20 Dec 2026
 
 - User approved the proposed discovery: an old metal key fob partly hidden beneath a slightly uneven terracotta flowerpot beside the flower bed.
