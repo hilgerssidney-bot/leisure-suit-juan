@@ -91,7 +91,25 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 #exit-editor .exit-cloud label,#exit-editor #exit-cloud-status{grid-column:1/-1;color:#e8c879;font:10px Georgia;letter-spacing:.6px}
 #exit-editor .exit-cloud input{min-width:0}
 @media(max-width:520px){#exit-editor .exit-cloud{grid-template-columns:1fr}#exit-editor .exit-cloud button{width:100%}}
-#scene-connection-tester{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;color:#f3e4c4;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008}\n#scene-connection-tester .travel-head{display:flex;justify-content:space-between;gap:8px;color:#e8c879;font:bold 12px Georgia;letter-spacing:1.5px}\n#scene-connection-tester .travel-note{margin:8px 0;color:#cbb6d3;font:10px/1.45 Georgia}\n#scene-connection-tester .travel-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n#scene-connection-tester label{display:flex;flex-direction:column;gap:4px;color:#e8c879;font:10px Georgia}\n#scene-connection-tester select{width:100%;background:#160f20;color:#f3e4c4;border:1px solid #80613d;padding:7px;font:12px Georgia}\n#scene-connection-tester .travel-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}\n#scene-connection-tester #connection-result{margin-top:9px;padding:8px;background:#120d1b;border:1px solid #735438;color:#f1d58e;font:11px/1.4 Georgia}\n#scene-connection-tester #connection-result.ready{border-color:#438f70;color:#8ce0b9}\n#scene-connection-tester #connection-result.incomplete{border-color:#a17b48}\n@media(max-width:520px){#scene-connection-tester .travel-fields{grid-template-columns:1fr}}\n#scene-travel-editor{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;color:#f3e4c4;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008}
+#scene-connection-tester{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;color:#f3e4c4;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008}\n#scene-connection-tester .travel-head{display:flex;justify-content:space-between;gap:8px;color:#e8c879;font:bold 12px Georgia;letter-spacing:1.5px}\n#scene-connection-tester .travel-note{margin:8px 0;color:#cbb6d3;font:10px/1.45 Georgia}\n#scene-connection-tester .travel-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n#scene-connection-tester label{display:flex;flex-direction:column;gap:4px;color:#e8c879;font:10px Georgia}\n#scene-connection-tester select{width:100%;background:#160f20;color:#f3e4c4;border:1px solid #80613d;padding:7px;font:12px Georgia}\n#scene-connection-tester .travel-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}\n#scene-connection-tester #connection-result{margin-top:9px;padding:8px;background:#120d1b;border:1px solid #735438;color:#f1d58e;font:11px/1.4 Georgia}\n#scene-connection-tester #connection-result.ready{border-color:#438f70;color:#8ce0b9}\n#scene-connection-tester #connection-result.incomplete{border-color:#a17b48}\n@media(max-width:520px){#scene-connection-tester .travel-fields{grid-template-columns:1fr}}
+
+/* Compact accordion layout for Scene Lab authoring tools. */
+.lab-accordion{margin-top:8px;border:1px solid #a17b48;background:linear-gradient(145deg,#30213b,#191120);box-shadow:0 3px 8px #0008;color:var(--cream)}
+.lab-accordion>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 13px;cursor:pointer;list-style:none;color:#f1d58e;font:bold 11px Georgia,serif;letter-spacing:1.5px;user-select:none}
+.lab-accordion>summary::-webkit-details-marker{display:none}
+.lab-accordion>summary:before{content:"＋";display:grid;place-items:center;width:19px;height:19px;border:1px solid #80613d;color:#f5dfa2;font:14px Georgia;flex:0 0 auto}
+.lab-accordion[open]>summary:before{content:"−"}
+.lab-accordion>summary:after{content:"OPEN";margin-left:auto;color:#bda77f;font:9px Georgia;letter-spacing:1px}
+.lab-accordion[open]>summary:after{content:"CLOSE"}
+.lab-accordion>summary:hover{background:#f5dfa20d}
+.lab-accordion>summary:focus-visible{outline:2px solid #f5dfa2;outline-offset:-3px}
+.lab-accordion>.accordion-content{padding:0 9px 9px}
+.lab-accordion>.accordion-content>*{margin-top:0!important}
+.lab-accordion>.accordion-content>#exit-editor,
+.lab-accordion>.accordion-content>#character-scale-editor,
+.lab-accordion>.accordion-content>#scene-travel-editor,
+.lab-accordion>.accordion-content>#scene-connection-tester{border-top:1px solid #735438}
+\n#scene-travel-editor{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;color:#f3e4c4;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008}
 #scene-travel-editor .travel-head{display:flex;justify-content:space-between;gap:8px;color:#e8c879;font:bold 12px Georgia;letter-spacing:1.5px}
 #scene-travel-editor .travel-note{margin:8px 0;color:#cbb6d3;font:10px/1.45 Georgia}
 #scene-travel-editor .travel-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -183,6 +201,27 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   '<p id="scale-cloud-status" class="scale-note" role="status">Scale changes are temporary until saved to the protected Cloudflare scene draft.</p>'+
   '<p class="scale-note">Save stores Juan and NPC multipliers per scene in Cloudflare. It does not change canonical GitHub scene data or player saves.</p>';
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
+
+// Keep the game view clear and group each authoring tool in its own accordion.
+function wrapLabTool(id,title){
+ const panel=document.getElementById(id);
+ if(!panel||panel.closest('.lab-accordion'))return;
+ const details=document.createElement('details');
+ details.className='lab-accordion';
+ details.dataset.tool=id;
+ const summary=document.createElement('summary');
+ summary.textContent=title;
+ const content=document.createElement('div');
+ content.className='accordion-content';
+ panel.parentNode.insertBefore(details,panel);
+ details.append(summary,content);
+ content.append(panel);
+}
+wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
+wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
+wrapLabTool('scene-travel-editor','WORLD LOCATION & PATINETE');
+wrapLabTool('scene-connection-tester','CONNECTION TESTER · TEST SCENE TRANSITIONS');
+
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
  function renderScaleEditor(){const def=currentSceneDefinition();if(!def)return;const juan=Math.round(sceneScale('juan')*100),npc=Math.round(sceneScale('npc')*100);juanScaleInput.value=String(juan);npcScaleInput.value=String(npc);scaleEditor.querySelector('#juan-scale-value').textContent=juan+'%';scaleEditor.querySelector('#npc-scale-value').textContent=npc+'%';scaleEditor.querySelector('#scale-scene-name').textContent=def.id.toUpperCase();}
