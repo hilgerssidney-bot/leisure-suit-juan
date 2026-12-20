@@ -1632,3 +1632,10 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Updated `patinete-flow-preview.html` so `animate()` accepts an optional explicit endpoint; arrival now ends at `scooterPosition.x` (`875`), matching the original parking anchor `(875,500)`. The ride-in completes there and only then invokes the bridge dismount phase.
 - Dismount remains a clearly labeled manual placeholder until the approved boarding sequence art exists. The bridge's reverse-animation callback path is present; no fake ride frames are used.
 - Added a regression test. No production runtime, saves, inventory, assets or Cloudflare Worker were changed. Browser visual QA is still needed after Pages publication.
+
+
+## Patinette no-boarding decision — 20 Dec 2026
+
+- User clarified that the flow should proceed without any boarding/dismount animation. Do not author or wait for reversible boarding frames for this interaction.
+- `patinete-flow-preview.html` now brakes at `(875,500)`, then changes directly from the riding animation to the existing idle/walking Juan sprite positioned beside the parked patinette (`x = scooterPosition.x - 55`). The parked scooter remains visible. The bridge dismount phase completes immediately after this state change.
+- The 3-second mounted pause and CITY RIDES selector are unchanged. Regression test updated to assert arrival stop, direct walking-state switch and no reverse-boarding UI/hooks. Preview-only change; no production runtime or Cloudflare Worker deployment.
