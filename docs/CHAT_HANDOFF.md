@@ -1164,3 +1164,10 @@ Implementation note: the current production `index.html` runtime is still a lega
 - At every destination he always rides in from the left edge, moving into the scene.
 - Scene-specific arrival/braking/dismount/standing anchors remain authored per destination; the entry/exit side is not configurable per scene.
 - This does not change ordinary walking exits or Sergio's independent NPC walk-off sequence.
+
+
+## Patinete direction contract implementation — 20 Dec 2026
+
+- Added and loaded the shared `js/scene/patinete-travel.js` contract. It exposes universal left-edge departure/arrival metadata and a travel-plan builder that validates a destination-local arrival anchor.
+- Added regression tests and wired them into the Scene Lab GitHub Actions validation workflow.
+- This does not implement a playable scooter journey. Mount/dismount animation, mounted navigation UI, Travel Manager, credit handling, scene transition choreography and authored route edges remain outstanding.
