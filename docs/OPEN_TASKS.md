@@ -142,3 +142,11 @@ Last reconciled: 2026-12-19
 - [ ] Confirm latest Scene Lab validation run 50586741672 and Pages deployment run 50586741781 succeed.
 - [ ] Browser-test on Android after hard refresh: Bedroom background and all uploaded overlays, Juan idle/walk sprites, Bóbi/Nigel, then El Pirata. Do not mark visual QA complete based on CI.
 - [ ] If Worker asset requests fail, inspect exact Worker response and KV path listing before asking for any re-upload. Do not replace/delete existing assets.
+
+## Scene Lab exit editor
+
+- [x] Per-scene browser autosave and restore for exit drafts in the same browser profile.
+- [x] One-click clipboard copy of a scene-scoped project patch, with JSON download fallback.
+- [ ] Verify copy/download and draft restoration in the live mobile browser.
+- [ ] Review each exported patch before applying it to canonical `data/scenes/scenes.js`; never infer destination links.
+- [ ] Consider authenticated Worker-backed draft sync only if cross-device persistence is needed.
