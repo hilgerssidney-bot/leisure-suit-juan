@@ -146,8 +146,8 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Character design reference: Approved master sheet v02, saved in Dropbox Deliverables.
 - Portrait required: Yes, if recurring dialogue uses the speaker panel.
 - Required poses: Gardening idle/work pose, walk, talk, glamorous night-out state and facial expressions.
-- Transparent asset paths: To be assigned after design approval.
-- Visual approval notes: Character design approved; full asset production authorized on 20 December 2026. Game integration and in-game visual approval remain separate gates.
+- Transparent asset paths: assets/characters/maricarmen/ (first batch: walk/right/ and walk/left/).
+- Visual approval notes: Character design approved; full asset production authorized on 20 December 2026. First glamour walk batch is packaged but not yet imported or visually approved in-game. Game integration and in-game visual approval remain separate gates.
 
 ---
 
@@ -242,3 +242,5 @@ Copy this section for each new NPC.
 - 2026-12-20: Added MariCarmen's visual continuity rule: sheer pantyhose are part of the glamorous night-out outfit; the garden bikini state is unchanged.
 
 - 2026-12-20: User approved MariCarmen's revised master sheet and explicitly authorized full-resolution production of the complete applicable asset package.
+
+- 2026-12-20: First production batch created: 8 glamour walk-right frames and 8 mirrored walk-left frames, each 360×540 RGBA PNG, 180 ms preview GIFs, contact sheet and manifest. Technical alpha/dimension checks passed. ZIP MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip uploaded and verified in Dropbox Deliverables. Full package remains in progress.
