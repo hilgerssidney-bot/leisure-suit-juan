@@ -605,3 +605,11 @@ Last reconciled: 2026-12-20
 - [x] Add unit coverage for frame loading/order, looping timing, floor anchoring, unloaded images and invalid input. Local Node run: 5/5 passing.
 - [ ] Verify all eight PNG requests resolve from the production Cloudflare asset store and visually inspect the riding frames in browser.
 - [ ] Connect the adapter to a guarded runtime animation state, preserving current walking animation and interactions. Do not enable full patinete travel until authored routes, Sergio card state and arrival/departure anchors are complete.
+
+
+## Temporary patinete same-location loop — 20 Dec 2026
+- [x] Record user approval for Outside Juan's Garden as both temporary departure and arrival until more locations exist.
+- [x] Add an explicit scooter self-connection to the existing from-juans-garden arrival anchor (505, 500), facing down.
+- [x] Extend world-index ingestion and add a regression test for the explicit same-scene connection.
+- [ ] Run Scene Lab CI and verify the same-scene Travel Manager + bridge callback sequence end-to-end.
+- [ ] Connect ride animation, approach/mount/ride-out/ride-in/dismount callbacks and mounted selector to the playable runtime; keep USE PATINETE disabled until this is browser-tested.
