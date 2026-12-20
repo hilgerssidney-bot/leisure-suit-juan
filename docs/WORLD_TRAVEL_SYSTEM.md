@@ -242,3 +242,18 @@ The Bedroom is classified as **indoor** by user confirmation on 2026-12-20. Its 
 - Canonical scene `bedroom` (Villena bedroom) is an **indoor** location.
 - It does not receive a scooter. Its exit or exits must be authored as physical indoor exits leading to an explicitly selected indoor or outdoor destination, with a specific target entry point.
 - The Bedroom's actual destination is still unassigned. Do not treat the legacy Bedroom → El Pirata transition as approved world connectivity.
+
+
+
+## 12. Bedroom physical-exit source audit — 2026-12-20
+
+Inspection of the current `main` source (`data/scenes/scenes.js` and `scene-lab.html`) identifies one currently authored physical-exit candidate in the Bedroom:
+
+- Canonical hotspot: `bedroom-door` / “Bedroom door”. Its hotspot bounds are `x:845, y:35, width:115, height:335` on the 960×540 scene canvas, placing it on the right side of the image.
+- It supports LOOK, OPEN, CLOSE, USE and PUSH. The current Scene Lab action adapter handles USE as a legacy transition, gated by `flags.roomkey`.
+- The legacy adapter currently switches to scene index 1 (`el-pirata`) and places Juan at `(120,510)`. This is prototype compatibility behavior only and is **not approved world connectivity**. Do not copy it into the canonical exit destination.
+- Source inconsistency to resolve during Scene Lab authoring: the Bedroom `objects` record for `bedroom-door` has anchor `{x:40,y:350}`, while its hotspot is on the far right. The object interaction points are also near the left side. Confirm/correct the visual anchor and interaction points against the actual Bedroom artwork before using them as exit/departure anchors.
+- The window and balcony shutters are currently interaction/state hotspots, not authored physical exits. Do not treat them as traversable exits without a separate user decision and scene design.
+- No explicit `exits` collection or target entry-point binding currently exists in the canonical Bedroom scene data. The Bedroom's canonical exit destination therefore remains unassigned.
+
+This is a source inventory only. No code or scene behavior was changed by this audit.
