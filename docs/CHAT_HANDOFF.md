@@ -1562,3 +1562,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Added regression test proving destination selection remains closed until mount callback completes.
 - Dismount callback already exists and still gates ride-credit commit; commit occurs only after its `complete()`.
 - Next: author/approve separate mount and dismount pixel-art sequences, then build isolated visual preview using original character/scooter references at 140% scale. Preserve full feet/deck silhouette and scene ground anchor. Only then connect real renderer callbacks. No Production deployment or playable `USE PATINETE` activation.
+
+## Single reversible mount/dismount animation — 20 Dec 2026
+
+- User approved reusing one authored animation: mount plays forward, dismount plays the exact same frames in reverse.
+- Added `js/scene/patinete-boarding-animation.js` with tested frame-order helper and `tests/patinete-boarding-animation.test.mjs`.
+- Runtime bridge mount hook receives `direction:'forward'`. Dismount callback exposes `playReverse(complete)`, which invokes the injected dismount animation hook with `direction:'reverse'`; the host must call its completion callback after playback.
+- CI includes the helper/test.
+- This is sequencing infrastructure, not finished animation art. No mount/dismount frames have been authored or connected to the game renderer yet. Next: create one high-quality boarding sequence, test forward/reverse at 140%, then wire the same frames to both lifecycle hooks.
