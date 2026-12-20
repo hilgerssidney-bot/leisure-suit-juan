@@ -12,6 +12,12 @@
    if(!this.cache.has(path)){const image=new this.ImageCtor();image.src=this.assetUrl(path);this.cache.set(path,image);}
    return this.cache.get(path);
   }
+  drawProps(ctx,sceneId,scaleAt=()=>1){
+   const scene=this.registry.get(sceneId);if(!scene||!scene.scooter||!scene.scooter.present||!scene.scooter.asset)return;
+   const scooter=scene.scooter,image=this.image(scooter.asset);if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
+   const footY=scooter.position.y,height=220*scaleAt(footY),width=height*image.naturalWidth/image.naturalHeight;
+   ctx.drawImage(image,scooter.position.x-width/2,footY-height,width,height);
+  }
   drawCharacters(ctx,sceneId,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return;
    (scene.characters||[]).filter(character=>character.enabled!==false&&character.spawn&&character.sprite&&character.sprite.idle).forEach(character=>{
