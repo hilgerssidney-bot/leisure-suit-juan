@@ -14,6 +14,18 @@ test('Scene Lab inline JavaScript parses',()=>{
   assert.doesNotThrow(()=>new vm.Script(inlineScript));
 });
 
+test('Scene Lab authoring tools are grouped into collapsed accessible accordions',()=>{
+  assert.match(html,/function wrapLabTool\(id,title\)/);
+  for(const id of ['exit-editor','character-scale-editor','scene-travel-editor','scene-connection-tester']){
+    assert.ok(html.includes("wrapLabTool('"+id+"'"),id+' has an accordion wrapper');
+  }
+  assert.match(html,/details\.className='lab-accordion'/);
+  assert.match(html,/summary\.textContent=title/);
+  assert.match(html,/content\.append\(panel\)/);
+  assert.match(html,/\.lab-accordion>summary:focus-visible/);
+  assert.match(html,/\.lab-accordion\[open\]>summary:before/);
+});
+ 
 test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('const hotspots=LSJSceneData.map(createSceneLabHotspots)'));
   assert.ok(html.includes('const sceneRegistry=new LSJSceneRegistry.SceneRegistry()'));
