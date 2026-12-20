@@ -81,7 +81,24 @@ test('Exit Editor autosaves drafts independently per scene and restores them on 
   assert.match(source,/format:'lsj-scene-exit-patch-v1'/);
 });
 
-test('Worker provides authenticated per-scene draft GET and PUT with strict scene validation',()=>{\n  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');\n  assert.match(worker,/scene-exit-draft:v1:/);\n  assert.match(worker,/SCENE_LAB_ORIGINS/);\n  assert.match(worker,/validSceneDraft/);\n  assert.match(worker,/x-asset-admin-password/);\n  assert.match(worker,/Unknown scene/);\n});\n\ntest('Exit Editor exposes explicit cloud connection and saves scene drafts remotely',()=>{\n  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');\n  assert.match(source,/CONNECT CLOUD SAVE/);\n  assert.match(source,/cloudRequest\('PUT'\)/);\n  assert.match(source,/restoreCloudScene/);\n  assert.match(source,/cloudTimer/);\n});\n\ntest('Exit Editor allocates a free exit ID after deletions and tracks edited IDs',()=>{
+test('Worker provides authenticated per-scene draft GET and PUT with strict scene validation',()=>{
+  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+  assert.match(worker,/scene-exit-draft:v1:/);
+  assert.match(worker,/SCENE_LAB_ORIGINS/);
+  assert.match(worker,/validSceneDraft/);
+  assert.match(worker,/x-asset-admin-password/);
+  assert.match(worker,/Unknown scene/);
+});
+
+test('Exit Editor exposes explicit cloud connection and saves scene drafts remotely',()=>{
+  const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(source,/CONNECT CLOUD SAVE/);
+  assert.match(source,/cloudRequest\('PUT'\)/);
+  assert.match(source,/restoreCloudScene/);
+  assert.match(source,/cloudTimer/);
+});
+
+test('Exit Editor allocates a free exit ID after deletions and tracks edited IDs',()=>{
   const source=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
   assert.match(source,/while\(this\.scene\.exits\.some\(exit=>exit\.id===id\)\)/);
   assert.match(source,/if\(previousId!==x\.id\)this\.selectedId=x\.id/);
