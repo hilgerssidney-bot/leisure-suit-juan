@@ -119,3 +119,13 @@ Last reconciled: 2026-12-19
 
 - [x] User confirmed canonical scene `bedroom` (Villena bedroom) is an indoor location; no scooter belongs there by default.
 - [ ] Author the Bedroom's physical exit destination and target entry point in Scene Lab after the destination is explicitly chosen. Do not assume El Pirata; the legacy transition is not approved world canon.
+
+
+
+## Bedroom exit authoring audit — 20 Dec 2026
+
+- [x] Inspect current canonical Bedroom source: one physical-exit candidate, `bedroom-door`, hotspot at the right edge (`x=845..960`).
+- [x] Identify legacy Scene Lab USE adapter to El Pirata, gated by `flags.roomkey`; explicitly classify it as prototype compatibility only, not approved world canon.
+- [ ] Reconcile the Bedroom door object anchor (`x=40`) and interaction points (left side) with the right-side hotspot bounds and actual scene artwork.
+- [ ] In Scene Lab, author an explicit exit record for `bedroom-door`, including physical exit position, travel mode, selected destination and target entry point. Keep destination unassigned until approved by user.
+- [ ] Decide separately whether the Bedroom window/balcony should ever function as a physical exit; current source defines them only as interaction/state hotspots.
