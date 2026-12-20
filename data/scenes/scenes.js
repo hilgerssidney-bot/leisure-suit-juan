@@ -126,7 +126,9 @@
         rect("castle-picture","Castle picture",870,60,90,165,"A framed view of Villena's castle, proudly watching over the room."),
         rect("rug","Living-room rug",95,390,665,145,"A richly patterned rug anchors the seating area."),
         rect("potted-plant","Potted plants",0,150,185,215,"Several leafy plants soften the corners of the room."),
-        rect("dining-table","Dining table",800,280,160,250,"A small dining table with a lace cloth and a bowl of oranges.")
+        rect("dining-table","Dining table",800,280,160,250,"A small dining table with a lace cloth and a bowl of oranges."),
+        rect("orange-bowl","Bowl of oranges",850,430,110,85,"A bowl of ripe Valencian oranges. One looks particularly tempting.",["LOOK","PICK UP"],{approach:[{x:780,y:500},{x:790,y:460}]}),
+        rect("lockbox","Small metal lockbox",485,435,75,48,"A small metal lockbox sits behind the open cupboard doors. Its brass keyhole is unusually clean. It belonged to Juan's father, but the lock will not yield.",["LOOK","OPEN","USE"],{approach:[{x:390,y:430},{x:650,y:430}]})
       ],
       exits:[],
       depth:{scaleByFootY:[{y:380,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
