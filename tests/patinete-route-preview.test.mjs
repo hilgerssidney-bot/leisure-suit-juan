@@ -19,7 +19,7 @@ test('route preview uses canonical scenery paths and ride frames at the approved
  assert.match(html,/CANONICAL_FRAME_PATHS/);
  assert.match(html,/value="140"/);
  assert.match(html,/source\.scooter\.position/);
- assert.match(html,/scale\(phase===3\?source\.scooter\.position\.y:Y\[phase\]\)/);
+ assert.match(html,/depthScale\(source\.scooter\.position\.y\)/);
 });
 
 test('existing animation preview links to the expanded route test',async()=>{
