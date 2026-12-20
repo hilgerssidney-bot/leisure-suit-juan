@@ -1284,3 +1284,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Scene Registry now validates that hotspot `stateKey` references exist in the scene's declared `states`. Tests cover initial values, transitions, serialization, legacy migration and invalid references.
 - Scope is limited to the logical Bedroom drawer state. Other Bedroom object states/assets (dresser, wardrobe, window, shutters, door) are not migrated or visually wired by this slice.
 - No production deployment or browser QA is claimed. Next: verify CI, then migrate another object state only after its visual open/closed assets and interaction semantics are checked.
+
+
+### Visual QA and next-state asset check — 20 Dec 2026
+
+- Scene Lab CI run #169 (`50625778250`) passed: 64 tests, 0 failures. The companion GitHub Pages deployment run #778 (`50625778234`) also succeeded; this is GitHub Pages, not Cloudflare production.
+- Checked the currently declared Bedroom overlay assets directly in the repository. `SC01_Dresser_Drawers_Open_Overlay.png`, `SC01_Wardrobe_Open_Overlay.png`, `SC01_Window_Open_Overlay.png`, `SC01_Window_Closed_Overlay.png`, and `SC01_Door_Open_Overlay.png` are not present at their declared paths (404). Do not wire visual state changes to missing assets or silently substitute another image.
+- The current canvas renderer draws the legacy Bedroom background and the drawer key sprite; it does not yet render canonical state overlays. The drawer migration is therefore logically/save-state tested, but not visually browser-QA verified.
+- Next blocker: import/confirm the authored open/closed overlay assets and then implement a tested state-overlay renderer before migrating another visually stateful object. Browser QA of drawer open/close, key pickup, save/load and legacy-save migration remains open.
