@@ -110,3 +110,10 @@ The first shared-schema slice is committed:
 - El Pirata remains draft and has no exported exits/scaling. Empty availability strings are preserved verbatim.
 - The cloud draft records are not deleted by canonical publishing. The GitHub commit is the reviewed canonical snapshot; subsequent cloud edits require a fresh export and review.
 - This is authoring-data publication only. It does not imply the legacy playable runtime has gained these scene transitions.
+
+## Isolated Scene Lab connection tester — 20 Dec 2026
+
+- Added `js/scene/scene-connection-tester.js` and integrated it only into `scene-lab.html`.
+- The tester reads registered canonical scene definitions, lists authored exits, resolves each destination and target entry point, and reports the arrival coordinates/facing. It also runs registry-wide connection validation.
+- This is a read-only preview. It does not change the active scene, player state, saves, `index.html`, or the existing game runtime. Existing Bedroom/El Pirata gameplay adapters remain untouched.
+- Added `tests/scene-connection-tester.test.mjs` for canonical destination/arrival resolution and runtime isolation. Browser QA remains required.
