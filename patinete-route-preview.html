@@ -66,7 +66,7 @@ const paths=[source.background.src,stages[0].background,stages[1].background,sou
 backgrounds.forEach((img,i)=>{img.src=url(paths[i]);img.onload=reportAssets;img.onerror=reportAssets;});
 const ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(url)});
 const controls={play:document.querySelector('#play'),pause:document.querySelector('#pause'),reset:document.querySelector('#reset'),street:document.querySelector('#street'),plaza:document.querySelector('#plaza'),arrival:document.querySelector('#arrival'),scale:document.querySelector('#scale'),scaleValue:document.querySelector('#scale-value'),speed:document.querySelector('#speed')};
-const Y=[465,455,455,465],HEIGHT_BASE=460*.98*.81;
+const TARGET_WHEEL_Y=[source.scooter.position.y,510,510,source.scooter.position.y];
 let phase=0,x=source.scooter.position.x,playing=false,last=0,raf=0,stopAfter=null,events=[];
 
 function addLog(message){events.push(message);log.textContent=events.slice(-9).join('\n');log.scrollTop=log.scrollHeight;}
@@ -90,8 +90,10 @@ function draw(){
  const bg=backgrounds[phase];
  if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('WAITING FOR SCENERY ASSETS…',300,270);}
- const height=460*depthScale(phase===3?source.scooter.position.y:Y[phase])*.81*(Number(controls.scale.value)/100);
- const footY=Y[phase];
+ const height=460*depthScale(source.scooter.position.y)*.81*(Number(controls.scale.value)/100);
+ // Ride PNGs are 724px tall but the visible wheel baseline is around source y=596.
+ // Anchor that visible baseline to each scene's road line, not the transparent canvas bottom.
+ const footY=TARGET_WHEEL_Y[phase]+(724-596)*(height/724);
  const facingLeft=phase===0||phase===1;
  if(facingLeft){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:x,footY,height});ctx.restore();}
  else ride.draw(ctx,{centerX:x,footY,height});
