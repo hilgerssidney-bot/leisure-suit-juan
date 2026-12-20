@@ -3,6 +3,8 @@
 Last reconciled: 2026-12-19
 
 ## Active
+- [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and El Pirata retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
+- [ ] Design and implement secure authenticated cloud persistence and an explicit reviewed GitHub commit/publish action for Scene Lab exit data. Do not silently merge incomplete or unapproved destinations into canonical scene data.
 - [ ] Verify the Scene Lab fix deployed from commit `d4259773d52094a78f757d10af0857d9c2db00a7`: canonical six-frame GIF path, cache-busting query strings and visible asset-load errors. User reports the old sunglasses Juan and sliding/no animation; do not mark fixed without visual confirmation.
 - [ ] Repair visible OPEN/CLOSE rendering for dresser drawers, wardrobe and bedroom door. Verify each supplied R2 overlay is fetched and aligned to the 960×540 scene; clicks changing flags/status alone do not count as a working visual state.
 - [ ] Rebuild the open-window composition so the opening is genuinely transparent and the Villena castle/outside view remains visible. A transparent overlay placed over a background that already contains closed glass/shutters is not sufficient.
@@ -21,6 +23,7 @@ Last reconciled: 2026-12-19
 - Move completed items to a dated completed section rather than silently deleting their history.
 
 ## Completed
+- 2026-12-20: Added per-scene browser-local autosave/restore for Scene Lab exit authoring, persisted create/edit/delete operations, unique ID allocation and stable selection after ID edits. Added regression tests. Commits: `be91105`, `5b50f74`. CI/Pages and user browser verification pending at handoff.
 - 2026-12-19: Scene Lab now references the repository's canonical `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` instead of the alternate `assets/juan-walk.gif`; cache-busting was added to Scene Lab asset requests and failed scene-layer loads are surfaced in the status panel. Commits: `f60b5a0`, `d425977`. Deployment and visual correctness still require verification.
 - 2026-12-19: User confirmed that uploading works.
 
