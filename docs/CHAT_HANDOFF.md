@@ -1595,3 +1595,9 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 
 - User asked to make the parked patinette easier to reach. Outside Juan's Garden temporary placement changed to `(755,465)`; approach point `(700,500)`. Object anchor, interaction points, hotspot bounds and hotspot approach points were updated together. Sergio remains unchanged at `(675,470)`.
 - User established a permanent world rule: there is exactly one patinette. When Juan rides away, it is no longer left behind; at arrival it is parked at the destination. Scooter destinations must not contain a second pre-placed vehicle. This must guide future location-specific scooter state and runtime work.
+
+
+## Latest placement revision — 20 Dec 2026
+
+- User rejected the scooter beside Sergio because Sergio obstructed access. Moved the parked patinette to the right, in front of the right-side tree: `(850,465)`. Juan's approach point is now `(800,500)`. Object anchor, interaction points, hotspot bounds, and hotspot approach points were updated. Sergio remains unchanged at `(675,470)`.
+- This is a new visual placement proposal awaiting browser screenshot QA; check clearance from the tree trunk and room to ride away before treating it as final.
