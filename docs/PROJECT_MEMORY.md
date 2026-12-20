@@ -165,3 +165,17 @@ User decision: **Scene Lab is leidend.** Scene Lab is the primary scene editor a
 - Added `tests/scene-lab-hotspot-consumer.test.mjs` and `.github/workflows/validate-scene-lab.yml`. GitHub Actions validation succeeded (run #2, `50546757861`); no browser QA or visual approval is claimed.
 - Commits: `bbb3d39`, `d5cec0f`, `72d9022`, `c6fbf9e`, `6dd8dc8`, `f3d02cf`.
 - Remaining: verify CI, browser-test both scenes, then migrate Game Runtime. No production deployment or visual approval has occurred.
+
+## World Map & Patinete Travel System — approved direction, 2026-12-20
+
+User-approved design:
+- Game world scope: Villena and El Morrón.
+- Every outdoor location has an electric rental kick scooter (*patinete eléctrico*).
+- Juan walks to the scooter, opens its navigation interface, chooses an available destination, and travels through a visible scene roll-out / destination roll-in transition.
+- This is a connected point-and-click world graph, not continuous open-world driving or teleportation.
+- Destination visibility/availability is driven by discovery and story unlock state.
+- Scene Lab remains authoritative for scene-local scooter placement, hotspot, approach point, exits and arrival anchors. A separate World Registry owns only cross-scene locations, map placement, connections and travel metadata. Runtime executes travel; persistent progress belongs in player Game State; Scene Lab test state remains isolated.
+- Specific locations, roads, route topology, distances and travel times are not yet approved and must not be invented.
+- Detailed design: `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
+- Design only: no code, world registry, UI, assets, tests, browser QA or deployment implemented.
+- Next dependency: establish the actual location inventory and indoor/outdoor classification, then agree the first route graph.
