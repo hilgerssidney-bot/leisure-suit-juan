@@ -618,7 +618,7 @@ Next: verify the CI run, correct any failures, then browser-test Scene Lab in Be
 User approved the following direction:
 - The game world is Villena and El Morrón.
 - Every outdoor location has an electric rental scooter/patinete.
-- Juan walks to the scooter, opens its navigation interface, selects an available destination, and the current scene rolls out before the destination scene rolls in.
+- Juan walks to the scooter, opens its navigation interface, selects an available destination, and Juan mounts the scooter, rides fully out of the current scene, then rides into the destination scene, brakes and dismounts. The scene itself does not independently slide as the primary travel effect.
 - The map is a diegetic, illustrated destination selector. Destinations are gated by discovery/story state. This is a connected scene graph, not an open-world driving simulator or teleport menu.
 
 Architecture contract:
@@ -628,6 +628,6 @@ Architecture contract:
 - Do not invent destination names, roads, route graph, distances or travel times. Only Villena and El Morrón are confirmed world scope at this point.
 - Detailed approved design is in `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 
-No feature implementation, assets, tests, browser QA or deployment occurred in this design checkpoint.
+No feature implementation, scooter/travel animation assets, tests, browser QA or deployment occurred in this design checkpoint.
 
 Next: inventory the actual canonical scene IDs and classify each as indoor/outdoor, then agree the initial location list and connections. Continue to honour the existing Scene Lab authority migration and its regression requirements.
