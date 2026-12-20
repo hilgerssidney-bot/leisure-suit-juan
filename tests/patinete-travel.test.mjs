@@ -34,3 +34,17 @@ test('travel plan rejects missing scenes and arrival anchors outside the destina
   assert.throws(()=>createTravelPlan({sourceScene:scene('a'),destinationScene:scene('b'),arrivalPoint:{x:-1,y:100}}),/inside destination scene bounds/);
   assert.throws(()=>createTravelPlan({sourceScene:scene('a'),destinationScene:scene('b'),arrivalPoint:{x:961,y:100}}),/inside destination scene bounds/);
 });
+
+
+test('same-scene development loop is explicit and does not require a scene reload',()=>{
+  const plan=createTravelPlan({
+    sourceScene:scene('outside-juans-garden'),
+    destinationScene:scene('outside-juans-garden'),
+    arrivalPoint:{x:505,y:500}
+  });
+  assert.equal(plan.sameScene,true);
+  assert.equal(plan.requiresSceneReload,false);
+  assert.deepEqual(JSON.parse(JSON.stringify(plan.arrival)),{
+    edge:'left',direction:'right',anchor:{x:505,y:500}
+  });
+});
