@@ -45,3 +45,17 @@ test('foreground occlusion polygons are read from canonical scene definitions',(
  const calls=[],ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},drawImage:(...args)=>calls.push(args)};
  visuals.drawForeground(ctx,'room');assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/background.png');
 });
+
+test('base-art-is-open scene states share the authored crossfade timing',()=>{
+ const scene={...makeScene(),states:{cabinet:{initial:'closed',closedAsset:'closed.png',animation:{type:'crossfade',durationMs:220},visual:'base-art-is-open'}}};
+ const visuals=new RuntimeSceneVisuals({sceneRegistry:{get:id=>id==='room'?scene:null},assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
+ const alphas=[],ctx={drawImage(){},save(){},restore(){},set globalAlpha(v){alphas.push(v)},set globalCompositeOperation(v){}};
+ visuals.draw(ctx,'room',{get:()=> 'closed'},1000);
+ assert.equal(alphas.at(-1),1);
+ alphas.length=0;
+ visuals.draw(ctx,'room',{get:()=> 'open'},1100);
+ assert.ok(alphas.at(-1)<1&&alphas.at(-1)>0);
+ alphas.length=0;
+ visuals.draw(ctx,'room',{get:()=> 'open'},1400);
+ assert.equal(alphas.at(-1),0);
+});
