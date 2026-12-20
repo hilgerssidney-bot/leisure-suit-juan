@@ -185,3 +185,12 @@ The other two entries in the supplied outdoor list, Juan's Garden and Teatro Cha
 ## Scooter-location art requirement
 
 For every scooter-enabled location, reserve a dedicated visible parking footprint in the scene artwork. The scooter must rest on the ground plane, have clear space for Juan to approach and mount, and have an unobstructed departure lane. Do not compose the background first and squeeze the scooter in later. Only the single world scooter appears at its current parked location.
+
+
+## Approved patinette parking reference — Outside Juan's Garden — 20 Dec 2026
+
+- User visually approved the Scene Lab screenshot showing the parked patinette beside the right-side tree. Treat this as the canonical visual reference for parked-scooter composition and ground contact.
+- Canonical authored anchor in `data/scenes/scenes.js`: `(875,500)`; approach point: `(800,500)`. The visible wheels sit on the paving, with clear street-side approach and departure space. Sergio remains unobstructed.
+- Future scooter-enabled scene artwork must reserve a comparable dedicated footprint before the background is finalized: believable ground contact, room for Juan to approach, and a clear riding departure lane. Match the scooter's visual scale to the scene depth plane rather than copying the same pixel coordinates between scenes.
+- Scooter locations approved in principle remain Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo. Their scene backgrounds, parking coordinates, approach points and routes are not authored yet. Do not invent or publish those values until each scene composition is designed and approved.
+- The world still contains exactly one patinette. A destination must not show a second pre-placed scooter while Juan is riding; the scooter relocates with him and is parked only at his current location.
