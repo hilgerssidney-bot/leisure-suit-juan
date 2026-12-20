@@ -148,25 +148,21 @@ function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState);
-runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
-runtimeSceneActors.draw(ctx,sceneIds[scene],characterScale,timestamp);
 if(scene===0&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete)ctx.drawImage(keyImg,866,398,54,36);
-/* Actor rendering is opt-in: walking retains the exact legacy draw path. */
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
 const playerScene=sceneRegistry.get(sceneIds[scene]),playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
-patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
- ride:{centerX:x,footY:y,height:juanHeight},
- walk:()=>{
-  if(!juanSprite.complete||!juanSprite.naturalWidth)return;
-  const dw=juanHeight*juanSprite.naturalWidth/juanSprite.naturalHeight;
-  ctx.save();
-  if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-juanHeight,dw,juanHeight)}
-  else ctx.drawImage(juanSprite,x-dw/2,y-juanHeight,dw,juanHeight);
-  ctx.restore();
- }
-});
+runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,{footY:y},()=>{
+ patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
+  ride:{centerX:x,footY:y,height:juanHeight},
+  walk:()=>{
+   if(!juanSprite.complete||!juanSprite.naturalWidth)return;
+   const dw=juanHeight*juanSprite.naturalWidth/juanSprite.naturalHeight;
+   ctx.save();if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-juanHeight,dw,juanHeight)}else ctx.drawImage(juanSprite,x-dw/2,y-juanHeight,dw,juanHeight);ctx.restore();
+  }
+ });
+},()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale));
 runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
