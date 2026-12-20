@@ -503,7 +503,8 @@ Last reconciled: 2026-12-19
 - [x] Add Scene Lab cloud connect, restore and save controls for travel metadata.
 - [x] Add regression coverage for merge behavior and cloud editor wiring.
 - [x] Verify GitHub Actions Scene Lab CI run #190 (`50630384159`): 76 tests passed, 0 failed.
-- [ ] Deploy the updated Worker to Cloudflare only through the authorized production workflow, then browser-test combined exit + travel draft round trips.
+- [x] Deploy the updated Worker to Cloudflare Production via approved workflow #121 (`50630834498`); Wrangler dry-run and production deploy both succeeded.
+- [ ] Browser-test combined exit + travel draft round trips in Scene Lab, including partial saves preserving the other fields.
 - [ ] Build the review/import workflow into canonical scene data; do not auto-publish drafts.
 
 
