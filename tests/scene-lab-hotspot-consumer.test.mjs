@@ -26,6 +26,10 @@ test('Scene Lab authoring tools are grouped into collapsed accessible accordions
   assert.match(html,/\.lab-accordion\[open\]>summary:before/);
 });
  
+test('Scene Lab toolbar is moved directly below the scene view before the tool accordions',()=>{
+  assert.match(html,/const labToolbar=document\.getElementById\('lab-tools'\);\s*if\(labToolbar&&view\) view\.insertAdjacentElement\('afterend',labToolbar\);/);
+  assert.ok(html.indexOf("wrapLabTool('scene-connection-tester'")<html.indexOf("view.insertAdjacentElement('afterend',labToolbar)"));
+});
 test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('const hotspots=LSJSceneData.map(createSceneLabHotspots)'));
   assert.ok(html.includes('const sceneRegistry=new LSJSceneRegistry.SceneRegistry()'));
