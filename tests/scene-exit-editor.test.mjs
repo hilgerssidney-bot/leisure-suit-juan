@@ -147,3 +147,25 @@ test('Draft scene placeholder artwork exists for scenes without final art',()=>{
   assert.match(svg, /SCENE IN DEVELOPMENT/);
   assert.match(svg, /ARTWORK NOT YET ASSIGNED/);
 });
+
+test('Worker provides authenticated per-scene scale draft GET and PUT with bounded multipliers',()=>{
+  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+  assert.match(worker,/scene-scale-draft:v1:/);
+  assert.match(worker,/lsj-scene-scale-draft-v1/);
+  assert.match(worker,/actorScaleMultiplier<0\.5/);
+  assert.match(worker,/actorScaleMultiplier>1\.8/);
+  assert.match(worker,/npcScaleMultiplier<0\.5/);
+  assert.match(worker,/npcScaleMultiplier>1\.8/);
+  assert.match(worker,/__updates\/api\/scales\//);
+});
+
+test('Scene Lab scale editor loads and saves protected per-scene Cloudflare drafts without clipboard dependency',()=>{
+  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(html,/scale-cloud-password/);
+  assert.match(html,/scale-cloud-load/);
+  assert.match(html,/scale-cloud-save/);
+  assert.match(html,/__updates\/api\/scales\//);
+  assert.match(html,/scaleCloudRequest\('PUT'\)/);
+  assert.match(html,/scaleCloudRequest\('GET'\)/);
+  assert.doesNotMatch(html,/scale-patch-output/);
+});
