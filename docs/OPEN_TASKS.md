@@ -379,3 +379,16 @@ Last reconciled: 2026-12-19
 - [ ] Build the illustrated mounted navigation UI as a reusable, data-driven component.
 - [ ] Integrate the navigation UI and Travel Manager with the eventual canonical playable runtime, scooter actor animations, inventory/card state and player-save persistence.
 - [ ] Do not claim the feature playable until browser QA confirms the complete travel sequence.
+
+
+## Patinete mounted navigation selector — 20 Dec 2026
+
+- [x] Add reusable destination selector driven by World Registry data, with no hard-coded destination list.
+- [x] Show only explicitly authored map coordinates as markers; keep unpositioned destinations available in a list.
+- [x] Add selection, confirm, cancel and Escape-key cancellation callbacks.
+- [x] Load selector module and stylesheet from index.html.
+- [x] Add navigation model regression tests and include them in Scene Lab CI.
+- [ ] Verify the latest full Scene Lab CI run after adding the navigation UI tests.
+- [ ] Wire the selector to the Travel Manager from the canonical playable runtime after mount animation completes.
+- [ ] Integrate ride-out/ride-in/dismount animations, scene switching, Sergio card inventory state and persistent player save state.
+- [ ] Author world-location map coordinates and route connections only when each location/connection is approved; no guessed geography.
