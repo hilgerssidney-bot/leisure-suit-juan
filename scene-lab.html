@@ -106,7 +106,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261220-scene-character-scale-editor-v1';
+const ASSET_VERSION='20261220-maricarmen-garden-interaction-v1';
 // Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
 // Cloudflare Worker KV asset store. Route every game asset through that Worker.
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
@@ -122,7 +122,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=[new Image(),new Image(),new Image()],keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image(),portraitBobi=new Image(),portraitNigel=new Image();bg[0].src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png');bg[1].src=assetUrl('assets/el-pirata.png');bg[2].src=assetUrl('assets/scenes/scene-02-living-room/SC02_LivingRoom_Base.png');keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
+const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
 // Bóbi uses independent transparent sprite frames and an independent navigation actor.
 const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=assetUrl('assets/characters/bobi/bobi-idle.png');
 const bobiWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl('assets/characters/bobi/bobi-walk-0'+(i+1)+'.png');return image;});
@@ -135,9 +135,12 @@ Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:true,roomkey:false,bar:false,keyTaken:false};
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
+const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0};
+const maricarmenFrames=Array.from({length:10},(_,i)=>{const image=new Image();image.alt='MariCarmen gardening frame '+(i+1);image.src=assetUrl('assets/characters/maricarmen/gardening/frames/garden-water-'+String(i+1).padStart(2,'0')+'.png');return image;});
+const MARICARMEN_FRAME_MS=180,MARICARMEN_RENDER_HEIGHT=246,MARICARMEN_X=430,MARICARMEN_FOOT_Y=390;
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:true,roomkey:false,bar:false,keyTaken:false};bookcaseCabinetAlpha=0;lastCabinetFrame=0;path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
+function resetLabScene(nextScene=scene){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:true,roomkey:false,bar:false,keyTaken:false};bookcaseCabinetAlpha=0;lastCabinetFrame=0;path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
@@ -200,7 +203,7 @@ labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value)
 function setSpeaker(name){if(!portrait||!speakerName)return;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isBarman=name==='BARMAN';const who=isBarman?'BARMAN':isBobi?'BÓBI':isNigel?'NIGEL':'JUAN';speakerName.textContent=who;portrait.src=isBarman?portraitBarman.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:portraitJuan.src;portrait.style.objectPosition=isBarman?'76% 45%':isBobi?'50% 100%':isNigel?'50% 50%':'50% 10%';portrait.style.objectFit='cover'}
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('BARMAN:')?'BARMAN':'JUAN'))}
 const contextMenu=document.querySelector('#context-menu');
-function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
+function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
 function showContextMenu(hit,isKey,clientX,clientY){
  const options=isKey?['LOOK','USE','PICK UP']:(hit.name==='Bóbi'||hit.name==='Nigel'?['LOOK','TALK']:(hit.verbs||['LOOK']).filter(action=>['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE'].includes(action)));
  contextMenu.replaceChildren();
@@ -222,7 +225,7 @@ function openDialogueMenu(){setSpeaker('BARMAN');
  contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
 }
 
-function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=['JUAN’S BEDROOM · VILLENA','EL PIRATA · COSTA BLANCA','JUAN’S LIVING ROOM · VILLENA'][scene];if(view)view.className=selectedItem?'item-mode':'walk-mode'}
+function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=currentSceneDefinition()?.name||'SCENE';if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
@@ -244,6 +247,21 @@ function characterScale(footY){
  return points[points.length-1].scale;
 }
 function currentSceneDefinition(){return sceneRegistry.get(sceneIds[scene]);}
+function pauseMaricarmen(mode){maricarmen.paused=true;maricarmen.interaction=true;maricarmen.resumeAt=mode==='LOOK'?performance.now()+1800:0;}
+function resumeMaricarmen(){maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;maricarmen.lastFrameAt=performance.now();}
+function updateMaricarmen(now){
+ if(sceneIds[scene]!=='juans-garden')return;
+ if(maricarmen.paused){if(maricarmen.resumeAt&&now>=maricarmen.resumeAt)resumeMaricarmen();return;}
+ if(now-maricarmen.lastFrameAt>=MARICARMEN_FRAME_MS){maricarmen.frame=(maricarmen.frame+Math.floor((now-maricarmen.lastFrameAt)/MARICARMEN_FRAME_MS))%maricarmenFrames.length;maricarmen.lastFrameAt=now;}
+}
+function maricarmenHotspot(){return {name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],look:'MariCarmen is tending the flower bed. The watering can moves steadily as she works.'};}
+function openMariCarmenConversation(){
+ setSpeaker('JUAN');say('MariCarmen pauses her gardening and turns her attention to Juan.');
+ contextMenu.replaceChildren();contextMenu.dataset.conversation='maricarmen';
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='MARICARMEN';contextMenu.append(heading);
+ const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{closeContextMenu();say('MariCarmen turns back to the flowers and resumes watering.');});
+ contextMenu.append(leave);contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
 function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
 function bobiActive(){return !!bobiSceneDefinition();}
  function nigelSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='nigel'&&ch.enabled)||null;}
@@ -309,8 +327,17 @@ if(scene===2){
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;}}else walking=false;
 // Update both actors before drawing, then depth-sort by their foot Y.
  // Lower screen Y is farther away; higher screen Y is closer to the camera.
- if(bobiActive()) updateBobi(now);if(nigelActive())updateNigel(now);
+ if(bobiActive()) updateBobi(now);if(nigelActive())updateNigel(now);updateMaricarmen(now);
  const actors=[];
+ if(sceneIds[scene]==='juans-garden'){
+  const mariFrame=maricarmenFrames[maricarmen.frame];
+  if(mariFrame&&mariFrame.complete&&mariFrame.naturalWidth>0){
+   actors.push({footY:MARICARMEN_FOOT_Y,draw(){
+    const dh=MARICARMEN_RENDER_HEIGHT,dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight);
+    ctx.drawImage(mariFrame,MARICARMEN_X-dw/2,MARICARMEN_FOOT_Y-dh,dw,dh);
+   }});
+  }
+ }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
  const juanSprite=walking&&readyWalkFrames.length?readyWalkFrames[walkIndex]:idle;
@@ -345,7 +372,7 @@ if(scene===1&&bg[1].complete&&bg[1].naturalWidth>0){
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
-function objectAt(mx,my){if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){if(sceneIds[scene]==='juans-garden'&&mx>=MARICARMEN_X-75&&mx<=MARICARMEN_X+75&&my>=MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT&&my<=MARICARMEN_FOOT_Y)return 'MariCarmen';if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit&&Array.isArray(hit.approach)&&hit.approach.length)return hit.approach;
  if(isKey||hit.name==='Bedside table'||hit.name==='Bedside drawer')return [{x:185,y:470},{x:190,y:505}];
@@ -360,6 +387,12 @@ function approachPoints(hit,isKey){
  return [{x:hit.x-24,y:cy},{x:hit.x+hit.w+24,y:cy},{x:cx,y:hit.y-24},{x:cx,y:hit.y+hit.h+24}];
 }
 function performAction(hit,isKey){
+ if(hit&&hit.name==='MariCarmen'&&!selectedItem&&(verb==='LOOK'||verb==='TALK')){
+  pauseMaricarmen(verb);
+  if(verb==='LOOK')say('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.');
+  else openMariCarmenConversation();
+  return;
+ }
  if(hit&&hit.name==='Nigel'&&(verb==='LOOK'||verb==='TALK')){nigel.interaction=true;nigel.paused=true;nigel.walking=false;nigel.path=[];if(verb==='LOOK')say('Nigel is a small, fluffy Coton de Tuléar with a permanently irritated expression. He is Bóbi’s best friend, although he often wonders why.','NIGEL');else say('Nigel: “What now, Juan? I was enjoying a quiet moment.”','NIGEL');return;}
   if(hit&&hit.name==='Bóbi'&&(verb==='LOOK'||verb==='TALK')){bobi.interaction=true;bobi.paused=true;bobi.walking=false;bobi.path=[];if(verb==='LOOK')say('Bóbi is a miniature whirlwind on four slender legs. He looks at Juan with bright eyes and an expression that promises trouble.','BOBI');else if(verb==='TALK')say('Bóbi: “Waf! Waf! (Blij kwispelend.)”','BOBI');else say('Bóbi tilts his head.','BOBI');return;}
  if(hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else if(hit&&hit.name==='Nigel'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('NIGEL');else setSpeaker('JUAN');
@@ -433,6 +466,7 @@ function useInventoryItem(item,hit){
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
+ if(maricarmen.interaction)resumeMaricarmen();
  if(hit&&hit.name==='Bóbi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}else{bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+1400;}if(hit&&hit.name==='Nigel'){nigel.paused=true;nigel.interaction=true;nigel.walking=false;nigel.path=[];}else{nigel.paused=false;nigel.interaction=false;nigel.nextAt=performance.now()+1800;}
  const spots=approachPoints(hit,isKey);let best=null;
  for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
@@ -448,14 +482,14 @@ c.addEventListener('contextmenu',e=>{
  e.preventDefault();
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
  const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;
- const hit=nigelHitTest(mx,my)?nigelHotspot():bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+ const hit=sceneIds[scene]==='juans-garden'&&mx>=MARICARMEN_X-75&&mx<=MARICARMEN_X+75&&my>=MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT&&my<=MARICARMEN_FOOT_Y?maricarmenHotspot():nigelHitTest(mx,my)?nigelHotspot():bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
  if(hit||keyHit)showContextMenu(hit||{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;
-const hit=nigelHitTest(mx,my)?nigelHotspot():bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+const hit=sceneIds[scene]==='juans-garden'&&mx>=MARICARMEN_X-75&&mx<=MARICARMEN_X+75&&my>=MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT&&my<=MARICARMEN_FOOT_Y?maricarmenHotspot():nigelHitTest(mx,my)?nigelHotspot():bobiHitTest(mx,my)?bobiHotspot():hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
 if(verb==='WALK'&&!selectedItem){pendingInteraction=null;if(bobiHitTest(mx,my)){say('Bóbi is busy exploring. Choose LOOK or TALK to interact.');return}if(nigelHitTest(mx,my)){say('Nigel would rather not be walked over. Choose LOOK or TALK to interact.');return}path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit&&!keyHit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,keyHit);
@@ -466,7 +500,7 @@ walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk
 Object.entries(bedroomStateLayers).forEach(([key,img])=>{
  img.onerror=()=>{say('SCENE LAYER ERROR: '+key+' failed to load. Check the uploaded asset path: '+bedroomStatePaths[key])};
 });
-[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,portraitBobi,portraitNigel,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,portraitBobi,portraitNigel,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenFrames,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
