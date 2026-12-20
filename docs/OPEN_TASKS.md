@@ -108,7 +108,7 @@ Last reconciled: 2026-12-19
 - [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 - [ ] Inventory the actual canonical scene/location list and classify each as indoor/outdoor with the user. Do not invent missing locations.
 - [ ] Agree the first approved location list and route graph for Villena and El Morrón.
-- [ ] Extend Scene Lab canonical schema for scooter objects, scene exits and arrival anchors.
+- [ ] Extend Scene Lab canonical schema/editor for scooter objects and explicit exit destinations (Leads to location/scene + target entry point), conditions, directionality and arrival anchors. No implicit/default destinations; verify legacy Bedroom → El Pirata wiring is not treated as canon.
 - [ ] Implement and validate World Registry, scooter navigation UI, Travel Manager and Juan/scooter mount → ride-out → ride-in → brake → dismount animation flow.
 - [ ] Add isolated Scene Lab travel testing; migrate Game Runtime; regression-test existing scenes.
 - [ ] Browser QA and user visual approval. No implementation, asset creation or deployment has occurred as part of the design decision.
