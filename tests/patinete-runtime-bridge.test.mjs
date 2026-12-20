@@ -27,7 +27,7 @@ function setup(){
  const bridge=new PatineteRuntimeBridge({travelManager:new TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation,
   onApproach:done=>events.push(['approach',done]),onMount:()=>events.push(['mounted']),
   onDeparture:payload=>events.push(['departure',payload]),onSceneTransition:payload=>events.push(['transition',payload]),
-  onArrival:payload=>events.push(['arrival',payload]),onComplete:result=>events.push(['complete',result]),onError:error=>events.push(['error',error.message])});
+  onArrival:payload=>events.push(['arrival',payload]),onDismount:payload=>events.push(['dismount',payload]),onComplete:result=>events.push(['complete',result]),onError:error=>events.push(['error',error.message])});
  return {bridge,navigation,events,rideCard};
 }
 test('bridge sequences injected approach, mount, selection, ride-out, scene transition, arrival and dismount',()=>{
@@ -39,13 +39,18 @@ test('bridge sequences injected approach, mount, selection, ride-out, scene tran
  assert.equal(navigation.opened.destinations.map(x=>x.id).join(','),'destination,return');
  bridge.confirm('destination');
  assert.equal(bridge.travel.snapshot().phase,'departing');
+ assert.equal(navigation.closed,1);
  events.find(x=>x[0]==='departure')[1].complete();
  assert.equal(bridge.travel.snapshot().phase,'in-transit');
  events.find(x=>x[0]==='transition')[1].complete();
  assert.equal(bridge.travel.snapshot().phase,'dismounting');
  events.find(x=>x[0]==='arrival')[1].complete();
+ assert.equal(bridge.travel.snapshot().phase,'dismounting');
+ assert.equal(rideCard.credits,3);
+ events.find(x=>x[0]==='dismount')[1].complete();
  assert.equal(bridge.travel.snapshot().phase,'idle');
  assert.equal(rideCard.credits,2);
+ assert.equal(events.at(-2)[0],'dismount');
  assert.equal(events.at(-1)[0],'complete');
 });
 test('cancelling mounted destination selection closes navigation and consumes no credit',()=>{
@@ -65,5 +70,7 @@ test('bridge rejects out-of-order callbacks and does not commit credits before d
  bridge.confirm('destination');
  events.find(x=>x[0]==='departure')[1].complete();
  events.find(x=>x[0]==='transition')[1].complete();
+ events.find(x=>x[0]==='arrival')[1].complete();
  assert.equal(rideCard.credits,3);
+ assert.equal(events.at(-1)[0],'dismount');
 });
