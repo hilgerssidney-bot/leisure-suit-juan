@@ -74,3 +74,43 @@ test('bridge rejects out-of-order callbacks and does not commit credits before d
  assert.equal(rideCard.credits,3);
  assert.equal(events.at(-1)[0],'dismount');
 });
+
+
+test('same-scene development loop skips scene reload but still rides in, dismounts and commits once',()=>{
+ const scenes=new SceneRegistry();
+ const sameScene={id:'outside-juans-garden',name:'Outside Juan’s Garden',size:{width:960,height:540},
+  background:{src:'placeholder.png'},
+  walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],
+  entryPoints:[{id:'from-juans-garden',x:505,y:500,facing:'down'}],exits:[]};
+ scenes.register(sameScene);
+ const world=new WorldRegistry(scenes);
+ world.registerLocation({id:'outside-juans-garden',sceneId:'outside-juans-garden',
+  name:'Outside Juan’s Garden',environment:'outdoor',scooterAccess:true,
+  connections:[{to:'outside-juans-garden',entryPointId:'from-juans-garden',travelMode:'scooter'}]});
+ const navigation={opened:null,closed:0,open(data){this.opened=data;},close(){this.closed++;this.opened=null;}};
+ const events=[];
+ const rideCard={valid:true,credits:3};
+ const bridge=new PatineteRuntimeBridge({travelManager:new TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation,
+  onApproach:done=>events.push(['approach',done]),
+  onDeparture:payload=>events.push(['departure',payload]),
+  onSceneTransition:payload=>events.push(['transition',payload]),
+  onArrival:payload=>events.push(['arrival',payload]),
+  onDismount:payload=>events.push(['dismount',payload]),
+  onComplete:result=>events.push(['complete',result]),
+  onError:error=>events.push(['error',error.message])});
+ bridge.start({sourceLocationId:'outside-juans-garden',rideCard,discoveredLocationIds:['outside-juans-garden']});
+ events.find(x=>x[0]==='approach')[1]();
+ assert.equal(navigation.opened.destinations[0].id,'outside-juans-garden');
+ bridge.confirm('outside-juans-garden');
+ const plan=events.find(x=>x[0]==='departure')[1].plan;
+ assert.equal(plan.sameScene,true);
+ assert.equal(plan.requiresSceneReload,false);
+ events.find(x=>x[0]==='departure')[1].complete();
+ assert.equal(events.some(x=>x[0]==='transition'),false,'same-scene loop must not reload the scene');
+ assert.equal(events.at(-1)[0],'arrival','ride-in/braking still runs after departure');
+ assert.equal(rideCard.credits,3,'credit is not committed before dismount');
+ events.find(x=>x[0]==='arrival')[1].complete();
+ events.find(x=>x[0]==='dismount')[1].complete();
+ assert.equal(rideCard.credits,2);
+ assert.equal(events.at(-1)[0],'complete');
+});
