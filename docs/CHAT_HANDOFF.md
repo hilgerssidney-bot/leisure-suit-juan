@@ -1098,3 +1098,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - The existing eight-frame glamour walk remains unchanged. Once the return walk completes, Scene Lab now holds the separate front-facing idle image at the arrival position; it is not inserted into or looped with the walk frames.
 - Scene Lab source commit: `fdbf44efbfc1e76d83d4ac38560762b37b556da9`.
 - The idle PNG has been prepared as a separate transparent asset ZIP for import through Production Upload Manager. It is not yet imported into Cloudflare KV or runtime-verified. After import, verify the walk-to-idle transition in Scene Lab and check foot anchoring/scale.
+
+
+## Sergio sprites — handoff 20 Dec 2026
+
+- Asset ZIP: `Sergio_NPC_Assets_v01.zip`, Dropbox `/Leisure Suit Juan/Deliverables/`, verified present (1,168,040 bytes).
+- Contains exactly 13 PNGs, no TXT/README: 6 walk, 3 idle, 4 talk frames under `assets/characters/sergio/`.
+- Production Upload Manager import required before sprites can render.
+- Scene definition references idle, walkFrames and talkFrames. Juan remains the player character; Sergio is a stationary NPC.
+- First-pass extraction from generated sprite sheet; production QA still required for transparent edges, baseline, scale and animation timing.
