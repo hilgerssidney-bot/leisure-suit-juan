@@ -613,3 +613,11 @@ Last reconciled: 2026-12-20
 - [x] Extend world-index ingestion and add a regression test for the explicit same-scene connection.
 - [ ] Run Scene Lab CI and verify the same-scene Travel Manager + bridge callback sequence end-to-end.
 - [ ] Connect ride animation, approach/mount/ride-out/ride-in/dismount callbacks and mounted selector to the playable runtime; keep USE PATINETE disabled until this is browser-tested.
+
+
+## Patinete actor renderer hookup — 20 Dec 2026
+- [x] Add an opt-in actor renderer that delegates walking to the exact legacy draw callback and advances/draws the eight-frame ride adapter only in riding mode.
+- [x] Connect the renderer to the existing canvas draw loop behind an explicit `window.LSJGameActor.setRenderMode('walking'|'riding')` seam; default remains `walking`.
+- [x] Keep the Bedroom walk path unchanged and guard ride drawing until the walk sprite has loaded to provide the existing actor-height reference.
+- [x] Add renderer regression tests and include renderer/ride tests in Scene Lab CI.
+- [ ] Verify CI result and browser-render the ride cycle in the actual Outside Juan's Garden scene. Do not expose a gameplay action or connect the bridge until the scene/runtime/card prerequisites are complete.
