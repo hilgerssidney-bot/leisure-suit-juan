@@ -257,3 +257,11 @@ User-approved design:
 - No rental signs, kiosk, booth or advertising. Sergio is simply standing by the wall smoking his cigar.
 - Player learns about Sergio's new citywide patinete rental business through the right conversation questions. The 25-ride card and orange trade are dialogue-discovered story beats, not visual signage.
 - Juan, Sergio and parked patinete are separate layers. Generated composite concepts are not production backgrounds or runtime sprite assets.
+
+
+## Dynamic World Registry architecture decision — 2026-12-20
+
+- The destination catalogue must remain dynamically extensible as new scenes are conceived. Do not hard-code a fixed list of destinations or automatically turn every registered scene into a travel destination.
+- Separate canonical scenes from world locations and from player availability: a scene exists in Scene Registry; a location is explicitly registered in World Registry; player availability is filtered by authored directed connections, discovery, story flags and ride-card credits.
+- Each location explicitly records its scene ID, environment, scooter access and optional map coordinates. Each directed connection explicitly records destination location, target entry-point ID and travel mode. Never infer reciprocal links.
+- js/scene/world-registry.js is the implemented registry foundation. CI run 50620476048 passed. This is not yet a playable travel system; location records, routes, map UI and Travel Manager remain future work.
