@@ -19,6 +19,11 @@ Last reconciled: 2026-12-19
 - [ ] Reconcile `docs/CHAT_HANDOFF.md` old Vercel/Scene Lab deployment references with the current architecture and latest verified deployment evidence, without deleting still-valid historical notes.
 - [ ] Recheck PRs #3, #5 and #6, current branch heads and Cloudflare deployment status before deciding merge/deployment steps.
 
+## Juan's Garden — blockout v01
+- [x] Prepare provisional 960×540 composition and walk-plane proposal: rear house facade, left-side house door, right-side road gate, central flower bed/shrub, foreground route, flowerpot find, and independent Nigel/Bóbi roaming zones.
+- [ ] User review/approval of composition and walk-plane. Do not convert provisional zones into canonical polygons, hotspots, entry points or exits before approval.
+- [ ] After approval, author the garden background/blockout assets and scene-specific geometry; then browser-test all actor routes and interactions.
+
 ## Rules
 - Do not mark an item complete without evidence.
 - Keep production deployment separate from preview deployment.
