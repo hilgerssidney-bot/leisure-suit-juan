@@ -497,3 +497,22 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - The legacy canvas renderer now routes actor drawing through a small adapter. `walking` remains the default and invokes the previous walk drawing logic unchanged.
 - A guarded `riding` mode advances the eight-frame patinete cycle and draws it using the current Juan actor's height scale and floor anchor. It is an integration seam only; the Travel Manager/runtime bridge does not yet switch the actor into this mode.
 - Browser validation must happen in the canonical Outside Juan's Garden scene after a controlled runtime preview exists. Do not treat the renderer seam as a playable patinete feature.
+
+
+## Two-screen Villena patinette interstitial — 20 Dec 2026
+
+Approved presentation for every confirmed patinette journey:
+1. Juan rides out of the source scene and exits left.
+2. Transit screen 1: Villena old-town street with archway, flowered façades and bakery; Juan enters from the right and rides left, exiting left.
+3. Transit screen 2: a distinct Villena plaza with shade trees, fountain and arcades; Juan enters from the left and rides right, exiting right.
+4. The destination scene is revealed; Juan enters from the left, rides right to its authored arrival point, brakes and dismounts.
+
+The two transit screens are non-interactive travel interstitials, not discoverable world locations, scooter destinations, or walkable scenes. They do not add route edges or alter the destination selector.
+
+### Asset and bridge contract
+- Transit 1: `assets/scenes/patinette-transit/LSJ_Patinette_Transit_01_Villena_Street.png`
+- Transit 2: `assets/scenes/patinette-transit/LSJ_Patinette_Transit_02_Villena_Plaza.png`
+- Both are 960×540, 256-colour backgrounds with no baked-in Juan sprite.
+- `createTravelPlan()` carries the two ordered `transitStages` with entry/exit edges and travel directions.
+- `PatineteRuntimeBridge` invokes the injected `onTransitScene` callback for each stage in order. Only after both callbacks complete does it continue to the destination scene transition (or same-scene arrival). The host renderer must animate Juan across each screen and call each stage's `complete()` only after Juan exits the appropriate edge.
+- Runtime travel is still not enabled in the legacy playable game. This is orchestration support and authored artwork, not a claim that the full game sequence is browser-tested or playable.
