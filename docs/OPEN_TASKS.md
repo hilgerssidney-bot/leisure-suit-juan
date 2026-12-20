@@ -745,3 +745,12 @@ Last reconciled: 2026-12-20
 - Updated route preview so destination phase is explicitly initialized at `x=-180` (left edge), moves right only, and clamps to the canonical scooter parking anchor before stopping and resetting the ride animation.
 - Corrected preview background allocation to load the source, all five transit backgrounds and destination (7 total), rather than the stale four-image array. Arrival-only control now tests the actual destination phase, not transit stage 3.
 - Added regression checks for left entry, rightward clamped movement, exact scooter anchor stop, and seven background allocation. Await publication and user visual retest.
+
+
+## Patinette transit actor visibility fix — 20 Dec 2026
+
+- [x] Fix the complete flow preview renderer so the canonical eight-frame riding Juan is drawn during the `transit` phase as well as departure, mounted and arrival phases. Previously the scenery advanced through both transit screens while Juan was not included in the render-phase condition.
+- [x] Preserve each selected transit stage's authored direction and entry edge; keep departure, destination ride-in, 100% walking scale and 140% riding scale unchanged.
+- [x] Add a regression assertion that the flow preview includes the transit phase in its ride-render condition and invokes the transit animation.
+- [x] GitHub Pages deployment run #1140 succeeded for commit `77d1a3b`.
+- [ ] Browser-check the published complete flow and confirm Juan remains visibly riding across both selected transit scenery plates, including wheel/road contact. This is still isolated preview QA, not playable-runtime integration.
