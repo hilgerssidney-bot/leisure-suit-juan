@@ -5,13 +5,13 @@
 <style>
 :root{color-scheme:dark;--gold:#d8b46b;--cream:#f3e4c4}*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(ellipse at 50% 0%,#55415e,#21172b 48%,#0d0912);color:var(--cream);font:14px Georgia,serif}main{width:min(100%,1080px);margin:auto;padding:12px;background:linear-gradient(135deg,#d5b16a,#4a2d24 48%,#c9a15b);border:1px solid #f7e3a8;box-shadow:0 18px 55px #000b}header,.panel{background:#21152e;border:1px solid #9a7541;padding:12px}h1{margin:0;color:#f1d58e;font-weight:normal;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}p{line-height:1.45;color:#d9c6a2;margin:.5em 0}canvas{display:block;width:100%;height:auto;background:#120d1b;border:3px solid #6c4a2d;image-rendering:pixelated}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button,a{background:linear-gradient(#665075,#25192f);color:#f5e8ca;border:1px solid #b18b55;padding:9px 12px;font:12px Georgia;text-decoration:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}#status,#log{margin-top:10px;padding:10px;background:#120d1b;border:1px solid #735438;color:#f1d58e;min-height:40px}#log{color:#d9c6a2;font:12px/1.6 monospace;white-space:pre-wrap;max-height:140px;overflow:auto}.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.stage{padding:9px;background:#21152e;border:1px solid #735438;text-align:center;color:#d9c6a2;font-size:12px}.stage strong{display:block;color:#f1d58e;margin-bottom:4px}.overlay{position:absolute;inset:0;z-index:25;display:none;place-items:center;background:#100b18eF;padding:20px}.overlay.visible{display:grid}.dialog{width:min(94%,560px);padding:18px;background:#30213a;border:3px solid #b18b55;box-shadow:0 12px 35px #000d;text-align:center}.dialog h2{color:#f3d48a;font-weight:normal;letter-spacing:2px}.dialog p{margin:12px 0}.dialog button{margin:5px}.notice{font-size:11px;color:#cbb6d3}.viewport{position:relative}#view{position:relative}@media(max-width:620px){body{padding:4px}main{padding:6px}.stages{grid-template-columns:repeat(2,1fr)}button,a{padding:8px;font-size:11px}}
 </style></head><body><main>
-<header><h1>PATINETTE · COMPLETE INTERACTION TEST</h1><p>Approach → mount → CITY RIDES → choose destination → departure → Villena street → Villena plaza → arrival → dismount.</p></header>
+<header><h1>PATINETTE · COMPLETE INTERACTION TEST</h1><p>Approach → mount → CITY RIDES → choose destination → departure → Villena street → Villena plaza → arrival → stop → walking Juan.</p></header>
 <div id="view"><canvas id="preview" width="960" height="540" aria-label="Patinette journey flow preview"></canvas>
 <div id="step" class="overlay"><section class="dialog"><h2 id="step-title">READY</h2><p id="step-copy"></p><button id="step-action">CONTINUE</button></section></div></div>
 <section class="panel"><div class="controls"><button id="start">START PATINETTE</button><button id="reset">RESET TEST</button><label>Juan scale <input id="scale" type="range" min="50" max="140" step="5" value="140"><output id="scale-value">140%</output></label><label>Speed <select id="speed"><option value=".7">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label><a href="patinete-route-preview.html">ROUTE-ONLY TEST</a></div>
-<div class="stages"><div class="stage"><strong>01 · MOUNT</strong>Boarding sequence</div><div class="stage"><strong>02 · NAVIGATION</strong>Choose a ride</div><div class="stage"><strong>03 · TRANSIT</strong>Two Villena screens</div><div class="stage"><strong>04 · ARRIVAL</strong>Ride to scooter anchor</div><div class="stage"><strong>05 · DISMOUNT</strong>Reverse boarding sequence</div></div>
+<div class="stages"><div class="stage"><strong>01 · MOUNT</strong>Direct switch to riding Juan</div><div class="stage"><strong>02 · NAVIGATION</strong>Choose a ride</div><div class="stage"><strong>03 · TRANSIT</strong>Two Villena screens</div><div class="stage"><strong>04 · ARRIVAL</strong>Ride to scooter anchor</div><div class="stage"><strong>05 · DISMOUNT</strong>Direct switch to walking Juan</div></div>
 <div id="status" role="status">Loading canonical scene, transit scenery and ride frames…</div><div id="log">Flow log will appear here.</div>
-<p class="notice">Isolated test only. Uses the real Travel Manager, Runtime Bridge and destination selector. Mount/dismount artwork is not authored yet, so those two steps pause for explicit manual confirmation instead of showing invented animation. No player save, inventory or production runtime is changed.</p></section>
+<p class="notice">Isolated test only. Uses the real Travel Manager, Runtime Bridge and destination selector. Mounting and dismounting use direct sprite-state changes, without boarding animations. No player save, inventory or production runtime is changed.</p></section>
 </main>
 <script src="js/scene/scene-registry.js"></script><script src="data/scenes/scenes.js"></script><script src="js/scene/patinete-travel.js"></script><script src="js/scene/patinete-ride-animation.js"></script><script src="js/scene/world-registry.js"></script><script src="js/scene/scene-world-index.js"></script><script src="js/scene/travel-manager.js"></script><script src="js/scene/patinete-navigation.js"></script><script src="js/scene/patinete-runtime-bridge.js"></script>
 <script>
@@ -19,7 +19,7 @@
 'use strict';
 const status=document.querySelector('#status'),log=document.querySelector('#log'),canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),view=document.querySelector('#view');
 const step=document.querySelector('#step'),stepTitle=document.querySelector('#step-title'),stepCopy=document.querySelector('#step-copy'),stepAction=document.querySelector('#step-action');
-const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v4-matched-scale-3s';
+const W=960,H=540,BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',VERSION='20261220-patinette-flow-v5-stop-walk-switch';
 const url=p=>BASE+'/'+p.replace(/^\/+/, '')+'?v='+VERSION;
 let bridge,nav,phase='idle',x=505,playing=false,last=0,raf=0,mountTimer=0,credits=3,events=[];
 const location={id:'outside-juans-garden',sceneId:'outside-juans-garden',name:'Outside Juan’s Garden',environment:'outdoor',scooterAccess:true,map:null,connections:[{to:'outside-juans-garden',entryPointId:'from-juans-garden',travelMode:'scooter',requiresDiscovery:false}]};
@@ -44,7 +44,7 @@ function draw(){
  ctx.clearRect(0,0,W,H);
  if(bg&&bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);else{ctx.fillStyle='#252033';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f3d48a';ctx.font='22px Georgia';ctx.fillText('LOADING VILLENA SCENERY…',300,270);}
  const scale=Number(document.querySelector('#scale').value)/100,walkHeight=460*.98*.81*scale,height=walkHeight*(724/596),footY=(phase==='street'||phase==='plaza'?510:500)+(724-596)*(height/724);
- if(phase==='idle'||phase==='approach'){
+ if(phase==='idle'||phase==='approach'||phase==='dismounted'){
   if(parkedScooter.complete&&parkedScooter.naturalWidth){const sh=220*.98,sw=sh*(parkedScooter.naturalWidth/parkedScooter.naturalHeight);ctx.drawImage(parkedScooter,scooterPosition.x-sw/2,scooterPosition.y-sh,sw,sh);}
   const sprite=phase==='approach'&&walkFrames.length?walkFrames[Math.floor(performance.now()/140)%walkFrames.length]:idleJuan;
   if(sprite.complete&&sprite.naturalWidth){const dh=walkHeight,dw=dh*(sprite.naturalWidth/sprite.naturalHeight);ctx.drawImage(sprite,x-dw/2,500-dh,dw,dh);}
@@ -54,12 +54,12 @@ function draw(){
   if(phase==='departure'||phase==='street'){ctx.save();ctx.translate(rideX*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:rideX,footY,height});ctx.restore();}
   else ride.draw(ctx,{centerX:rideX,footY,height});
  }
- ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({approach:'JUAN WALKS TO THE PARKED PATINETTE',mounted:'READY TO RIDE · MOUNTING SKIPPED',departure:'OUTSIDE JUAN’S GARDEN · DEPARTURE',street:'VILLENA OLD TOWN',plaza:'VILLENA PLAZA',arrival:'OUTSIDE JUAN’S GARDEN · ARRIVAL'})[phase]||'PATINETTE FLOW TEST',20,28);
+ ctx.fillStyle='#f1d58e';ctx.font='16px Georgia';ctx.fillText(({approach:'JUAN WALKS TO THE PARKED PATINETTE',mounted:'READY TO RIDE · MOUNTING SKIPPED',departure:'OUTSIDE JUAN’S GARDEN · DEPARTURE',street:'VILLENA OLD TOWN',plaza:'VILLENA PLAZA',arrival:'OUTSIDE JUAN’S GARDEN · ARRIVAL',dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'})[phase]||'PATINETTE FLOW TEST',20,28);
 }
 function animate(next,start,direction,done,endX=null){phase=next;x=start;ride.reset();playing=true;last=0;const end=endX??(next==='approach'?approachPosition.x:direction<0?-180:direction>0?1140:505);function tick(now){if(!playing)return;const dt=last?Math.min(50,now-last):0;last=now;if(next!=='approach')ride.update(dt);x+=direction*.34*Number(document.querySelector('#speed').value)*dt;if((direction<0&&x<end)||(direction>0&&x>end)){playing=false;last=0;x=end;draw();done();return;}draw();raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);}
 function transit(p){const street=p.stage.id==='villena-street';add('Transit: '+p.stage.id);animate(street?'street':'plaza',street?1120:-160,street?-1:1,p.complete);}
 function arrival(p){add('Arrival ride-in: Juan stops at the original parked-scooter position.');animate('arrival',-160,1,p.complete,scooterPosition.x);}
-function dismount(p){prompt('DISMOUNT · REVERSE BOARDING','Juan is stopped at the original scooter parking spot. The reverse boarding animation will play here once its approved frames are ready; for now, confirm this placeholder step.','COMPLETE DISMOUNT',()=>p.playReverse(p.complete));}
+function dismount(p){phase='dismounted';x=scooterPosition.x-55;draw();add('Juan stapt direct over naar zijn wandelpose. De patinette blijft geparkeerd op de aankomstplek.');p.complete();}
 try{
  nav=new LSJPatineteNavigation.MountedNavigation({document,onConfirm:id=>bridge.confirm(id),onCancel:()=>bridge.cancel()});
  bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({
@@ -69,7 +69,7 @@ try{
   onMount:()=>{phase='mounted';x=scooterPosition.x;draw();add('CITY RIDES geopend.');},
   onDeparture:p=>{add('Departure from the parked position.');animate('departure',scooterPosition.x,-1,p.complete);},
   onTransitScene:transit,onArrival:arrival,onDismount:dismount,
-  onDismountAnimation:({complete})=>complete(),
+  
   onComplete:r=>{credits=r.ridesRemaining;draw();status.textContent='COMPLETE · ride credit committed · '+credits+' rides remaining.';add('Journey complete.');},
   onError:fail
  });
