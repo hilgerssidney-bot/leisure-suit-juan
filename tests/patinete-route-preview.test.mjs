@@ -34,3 +34,9 @@ test('individual transit screen tests stop at their own exit edge',async()=>{
  assert.match(html,/Transit screen 1 complete/);
  assert.match(html,/Transit screen 2 complete/);
 });
+
+test('route phase transition does not assign an undeclared phaseStarted variable',async()=>{
+ const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
+ assert.match(html,/function startPhase\(next,entryX\)\{\s*phase=next;x=entryX;ride\.reset\(\);/);
+ assert.doesNotMatch(html,/phaseStarted/);
+});
