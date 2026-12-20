@@ -29,13 +29,13 @@
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
       // Touch browsers otherwise interpret a drag on the scene as page scrolling.
       this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
-      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();
+      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
       this.panel=document.createElement('section');this.panel.id='exit-editor';this.panel.innerHTML=
         '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
-        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-copy">COPY PROJECT PATCH</button><button type="button" id="exit-export">DOWNLOAD BACKUP</button></div>'+
+        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-copy">COPY PROJECT PATCH</button><button type="button" id="exit-export">DOWNLOAD BACKUP</button></div>'+\n        '<div class="exit-cloud"><label for="exit-cloud-password">CLOUD DRAFT SYNC · Upload Manager password</label><input id="exit-cloud-password" type="password" autocomplete="current-password" placeholder="Connect to cloud drafts"><button type="button" id="exit-cloud-connect">CONNECT CLOUD SAVE</button><span id="exit-cloud-status">Browser autosave active · cloud not connected</span></div>'+
         '<p class="exit-help">Draw a rectangle over a physical exit. Changes autosave separately per scene in this browser, including after reload. EXPORT PROJECT DATA downloads a JSON patch for review and GitHub integration. Unassigned exits remain incomplete.</p>'+
         '<div class="exit-fields">'+
         '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
@@ -52,7 +52,7 @@
       this.scenes.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;this.$('exit-destination').append(o)});
       this.$('exit-draw').addEventListener('click',()=>{this.enabled=!this.enabled;this.$('exit-draw').classList.toggle('active',this.enabled);this.$('exit-draw').textContent=this.enabled?'CANCEL DRAW':'＋ DRAW EXIT';this.onStatus(this.enabled?'Exit drawing enabled. Drag over an exit on the scene.':'Exit drawing cancelled.');});
       this.$('exit-delete').addEventListener('click',()=>this.removeSelected());
-      this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());
+      this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());\n      this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());
       this.$('exit-export').addEventListener('click',()=>this.exportData());
       ['id','name','destination','entry','type','travel','direction','availability','feedback'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
       this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
@@ -66,17 +66,34 @@
     persist(){
       if(!this.scene)return false;
       this.drafts[this.scene.id]=cloneExits(this.scene.exits);
-      try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));this.onStatus('Saved in this browser · '+this.scene.name);return true}
+      try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));this.onStatus('Saved in this browser · '+this.scene.name);if(this.cloudReady)this.queueCloudSave();return true}
       catch(error){this.onStatus('SAVE ERROR · Browser storage is unavailable or full. Export the exit data before leaving this scene.');return false}
     }
+    async connectCloud(){
+      const password=this.$('exit-cloud-password').value;
+      if(!password){this.cloudStatus('Enter your Upload Manager password first.');return}
+      this.cloudPassword=password;
+      try{const response=await this.cloudRequest('GET');if(!response.ok)throw new Error(response.error||'Cloud connection failed.');this.cloudReady=true;
+        if(response.exists&&response.draft&&Array.isArray(response.draft.exits)){this.drafts[this.scene.id]=cloneExits(response.draft.exits);this.scene.exits=cloneExits(response.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Connected · '+this.scene.name+' cloud draft restored.');}
+        else{this.queueCloudSave();this.cloudStatus('Connected · this scene will be backed up to cloud.');}
+      }catch(error){this.cloudReady=false;this.cloudPassword='';this.cloudStatus('Cloud connection failed · '+error.message);}
+    }
+    cloudStatus(message){this.$('exit-cloud-status').textContent=message;}
+    async cloudRequest(method){
+      const response=await root.fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/scenes/'+encodeURIComponent(this.scene.id),{method,headers:{'x-asset-admin-password':this.cloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({exits:cloneExits(this.scene.exits)}):undefined});
+      let data={};try{data=await response.json()}catch{};return response.ok?data:{ok:false,error:data.error||('HTTP '+response.status)};
+    }
+    persistLocalOnly(){try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));return true}catch{return false}}
+    queueCloudSave(){if(!this.cloudReady)return;clearTimeout(this.cloudTimer);this.cloudStatus('Saving '+this.scene.name+' to cloud…');const sceneId=this.scene.id;this.cloudTimer=setTimeout(async()=>{if(!this.scene||this.scene.id!==sceneId)return;try{const result=await this.cloudRequest('PUT');if(!result.ok)throw new Error(result.error);this.cloudStatus('Cloud saved · '+sceneId);}catch(error){this.cloudStatus('Cloud save failed · '+error.message);}},500);}
     setScene(id){
       this.scene=this.scenes.find(s=>s.id===id)||this.scenes[0];
       if(!Array.isArray(this.scene.exits))this.scene.exits=[];
       if(Object.prototype.hasOwnProperty.call(this.drafts,this.scene.id))this.scene.exits=cloneExits(this.drafts[this.scene.id]);
       this.selectedId=null;this.enabled=false;this.dragStart=this.dragEnd=null;
       this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
-      this.render();
+      this.render();if(this.cloudReady){this.cloudStatus('Cloud connected · '+this.scene.name);this.restoreCloudScene();}
     }
+    async restoreCloudScene(){const sceneId=this.scene.id;try{const result=await this.cloudRequest('GET');if(!result.ok)throw new Error(result.error);if(this.scene.id!==sceneId)return;if(result.exists&&result.draft&&Array.isArray(result.draft.exits)){this.scene.exits=cloneExits(result.draft.exits);this.drafts[sceneId]=cloneExits(result.draft.exits);this.persistLocalOnly();this.render();this.cloudStatus('Cloud draft restored · '+sceneId);}else this.queueCloudSave();}catch(error){this.cloudStatus('Cloud restore failed · '+error.message);}}
     point(e){
       const r=this.canvas.getBoundingClientRect();
       return {x:clamp((e.clientX-r.left)*960/r.width,0,959),y:clamp((e.clientY-r.top)*540/r.height,0,539)};
