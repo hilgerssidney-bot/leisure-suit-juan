@@ -85,3 +85,11 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Root cause: `startPhase()` assigned `phaseStarted=true` after that variable had been removed from the state declaration. Because the preview runs in strict mode, the first phase transition threw a `ReferenceError` and stopped the animation loop.
 - Removed the stale assignment. Added a regression test asserting the phase transition only mutates declared route state.
 - No scenery or Cloudflare asset changes required. Browser QA still required to confirm all three transitions.
+
+## Route-preview road alignment — 20 Dec 2026
+
+- User completed the full route and reported Juan is too high relative to the road on the route screens.
+- Cause: route preview used fixed canvas footY values but omitted the v7 visible-wheel anchor correction. The 724px ride PNG has its visible wheel baseline near source row 596, with transparent padding below.
+- Updated route preview to define target visible wheel lines per phase: source/destination use the canonical source scooter Y; both transit plates use Y=510 based on their foreground paving. Render footY adds `(724-596) * height / 724` so visible wheels, not transparent canvas bottom, meet those target lines.
+- Uses source-scene depth scaling and user-approved 140% scale. Added a regression test.
+- Browser QA still required to fine-tune transit road baselines; no runtime or Cloudflare deployment changes.
