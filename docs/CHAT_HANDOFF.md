@@ -662,3 +662,16 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - The Bedroom door object's anchor is `{x:40,y:350}` and its interaction points are near the left side, inconsistent with the right-side hotspot bounds. Reconcile against the actual artwork before using these values for exit geometry.
 - Window and balcony shutters are interaction/state hotspots only, not defined as exits. No canonical exit record/destination/target entry binding exists yet.
 - Bedroom destination remains unassigned. No code was changed during this audit.
+
+
+## Scene Lab uploaded-asset routing fix — 20 Dec 2026
+
+- User screenshot showed the Scene Lab UI and Exit Editor loading, but the Bedroom canvas remained on LOADING SCENE ART and the status panel reported windowClosed failed to load from assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png.
+- Root cause in current source: Scene Lab is hosted on GitHub Pages, while Upload Manager stores uploaded assets in Cloudflare KV behind the Worker /assets/* route. The Scene Lab assetUrl() helper incorrectly used relative GitHub Pages URLs, bypassing the Worker KV lookup.
+- Fixed scene-lab.html so all Scene Lab image requests use the production Worker asset endpoint and a new cache-busting version token. Commits: 2e01f8d and b2c6f27 (path normalization).
+- Added regression coverage to tests/scene-exit-editor.test.mjs. The first CI attempt exposed a malformed test assertion; it was corrected. Commits: 53c05a3, fca0c45 and 38267d1.
+- Cleaned .github/workflows/validate-scene-lab.yml: removed duplicate paths/test invocation and included Exit Editor source/test files in push path filters. Commit: f579b0f.
+- Pages deployment and validation for f579b0f were queued at handoff time. Earlier validation on b2c6f27 failed because of the malformed test assertion; do not report final validation as passed until run 50586741672 completes.
+- No Worker code changed and no Worker deployment was triggered. Pages code now points to the existing Worker asset endpoint; live image delivery and browser rendering still require verification after Pages deployment.
+- Next: confirm validation and Pages run 50586741781; open Scene Lab on Android with hard refresh; confirm Bedroom background, overlays, Juan/other actors and El Pirata render. If Worker asset endpoint returns missing assets, inspect KV listing and exact paths before re-uploading anything. Preserve existing uploaded files.
+- Exit Editor is visible in the screenshot and its panel loads. It remains separate from actual runtime navigation; no exit destinations have been authored.
