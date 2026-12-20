@@ -516,3 +516,10 @@ The two transit screens are non-interactive travel interstitials, not discoverab
 - `createTravelPlan()` carries the two ordered `transitStages` with entry/exit edges and travel directions.
 - `PatineteRuntimeBridge` invokes the injected `onTransitScene` callback for each stage in order. Only after both callbacks complete does it continue to the destination scene transition (or same-scene arrival). The host renderer must animate Juan across each screen and call each stage's `complete()` only after Juan exits the appropriate edge.
 - Runtime travel is still not enabled in the legacy playable game. This is orchestration support and authored artwork, not a claim that the full game sequence is browser-tested or playable.
+
+
+## Temporary same-location development loop — 20 December 2026
+
+Until additional scooter destinations have complete authored scenes and parking anchors, the only available development destination is the current location, Outside Juan's Garden. Its canonical scooter connection returns to the same world location through the dedicated `patinete-arrival` entry point at `(800,500)`, the authored approach position beside the parked scooter. The existing `from-juans-garden` entry point remains reserved for the physical garden-gate return and is not reused for scooter arrival. The travel plan uses two randomly selected transit scenery plates, skips a redundant same-scene reload, then brings Juan in from the left toward the scooter approach anchor.
+
+Mounting and dismounting are direct sprite-state switches between walking Juan and riding Juan. No boarding or dismounting animation is required or to be authored. This same-location loop is for integration and QA only; it does not activate `USE PATINETE` in the legacy playable runtime. The ride-card/inventory gate, host rendering adapters and browser QA remain separate prerequisites.
