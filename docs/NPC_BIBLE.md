@@ -244,3 +244,5 @@ Copy this section for each new NPC.
 - 2026-12-20: User approved MariCarmen's revised master sheet and explicitly authorized full-resolution production of the complete applicable asset package.
 
 - 2026-12-20: First production batch created: 8 glamour walk-right frames and 8 mirrored walk-left frames, each 360×540 RGBA PNG, 180 ms preview GIFs, contact sheet and manifest. Technical alpha/dimension checks passed. ZIP MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip uploaded and verified in Dropbox Deliverables. Full package remains in progress.
+
+- 2026-12-20: Part 02 gardening/watering action created as 10 fixed-cell RGBA PNG frames (307×512) with 180 ms loop preview, contact sheet and manifest. Packaged and uploaded to Dropbox Deliverables as MariCarmen_NPC-004_Production_Part02_Gardening.zip (2,294,156 bytes). This is a combined character-plus-flower-bush action reference; not yet separated into character-only and scene-prop layers, imported or QA-approved in game.
