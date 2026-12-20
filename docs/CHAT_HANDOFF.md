@@ -1472,3 +1472,11 @@ Bedroom, Living Room and Garden already exist canonically. Supermercado Olandi, 
 ## Scooter locations — user-confirmed selection, 20 Dec 2026
 
 User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de Santiago** and **Cabezo Redondo** are designated scooter locations. **Juan's Garden** and **Teatro Chapí** are not designated scooter locations by this selection. The existing separate **Outside Juan's Garden** scene retains its existing patinete. The three selected destinations remain planned scene entries; record scooter presence as approved in principle, but do not invent scene IDs, placement/approach coordinates, map positions or route edges. Scene creation and local scooter placement still need to be authored and reviewed.
+
+
+## Patinete bridge dismount correction — 20 Dec 2026
+- `js/scene/patinete-runtime-bridge.js` now separates destination ride-in/braking from the dismount animation. The host's `onArrival(...).complete()` starts `onDismount`; only `onDismount(...).complete()` commits the ride credit and fires `onComplete`.
+- Confirming a destination explicitly closes the navigation UI. Cancellation still consumes no credit.
+- Regression test updated in `tests/patinete-runtime-bridge.test.mjs` for navigation closure, separate dismount callback and credit timing.
+- Commits: bridge `2a07921d21fc6b22e0ab6b1f4f62448c1b61da81`; tests `942b6d292e1cfccda3c93bb2636f437c57b2bae0`; travel docs `d78d52754dcf714f8bc031af380b90c1686b829c`.
+- CI/deployment runs were queued at handoff; validation is not yet confirmed. This remains infrastructure only, not playable runtime travel.
