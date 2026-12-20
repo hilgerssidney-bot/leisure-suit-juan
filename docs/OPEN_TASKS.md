@@ -170,3 +170,11 @@ Last reconciled: 2026-12-19
 - [ ] Cloudflare Worker Production deployment and live API smoke test. Not deployed yet.
 - [ ] End-to-end test of cloud save/restore across two devices/browser profiles.
 - [ ] Direct GitHub publish is not implemented. Current safe flow remains copy patch into project chat, review it, then apply to canonical GitHub scene data.
+
+## Juan's home in Villena — scene inventory clarification, 2026-12-20
+
+- [x] Record home scene group in Villena: existing Bedroom (indoor), planned Living Room (indoor), planned Garden (outdoor).
+- [ ] Design and author Juan's Living Room as a separate Scene Lab scene.
+- [ ] Design and author Juan's Garden as a separate outdoor Scene Lab scene; decide independently whether a scooter is present.
+- [ ] Define explicit exits and target entry anchors between the three home scenes. Do not infer reciprocal links.
+- [ ] Add canonical scene records only after scene design/asset decisions are approved; do not invent IDs or route links.
