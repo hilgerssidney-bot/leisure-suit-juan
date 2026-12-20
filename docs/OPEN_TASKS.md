@@ -495,3 +495,13 @@ Last reconciled: 2026-12-19
 - [ ] Verify latest GitHub Actions validation and intended production deployment; do not infer Cloudflare Worker production status from the GitHub Pages workflow.
 - [ ] Browser QA each exit rectangle and test traversal/arrival in Scene Lab. Confirm one-way behavior is intentional; do not auto-create reciprocal exits without authored geometry.
 - [ ] Consider a reviewed publish workflow so future cloud drafts can be promoted to canonical GitHub data without manual file editing.
+
+## Cloudflare scene draft travel metadata sync
+- [x] Extend the existing scene draft record to merge exits, worldLocation and scooter fields while preserving fields omitted from each partial update.
+- [x] Keep legacy exit-only draft records readable and retain the existing authenticated per-scene API.
+- [x] Add server validation for location identity/environment/map bounds and scooter identity/placement/approach/access constraints.
+- [x] Add Scene Lab cloud connect, restore and save controls for travel metadata.
+- [x] Add regression coverage for merge behavior and cloud editor wiring.
+- [ ] Verify the new GitHub Actions Scene Lab CI run.
+- [ ] Deploy the updated Worker to Cloudflare only through the authorized production workflow, then browser-test combined exit + travel draft round trips.
+- [ ] Build the review/import workflow into canonical scene data; do not auto-publish drafts.
