@@ -162,7 +162,7 @@ const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJScen
   '<div class="scale-head"><strong>CHARACTER SCALE</strong><span id="scale-scene-name"></span></div>'+
   '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="180" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
   '<div class="scale-row"><label for="npc-scale">NPCs</label><input id="npc-scale" type="range" min="50" max="180" step="5" value="100"><output id="npc-scale-value">100%</output></div>'+
-  '<div class="scale-actions"><input id="scale-cloud-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Upload Manager password" style="min-width:190px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scale-cloud-load">LOAD CLOUD SCALE</button><button type="button" id="scale-cloud-save">SAVE TO CLOUD</button></div>'+
+  '<div class="scale-actions"><input id="scale-cloud-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Upload Manager password" style="min-width:190px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scale-cloud-load">LOAD CLOUD SCALE</button><button type="button" id="scale-cloud-save">SAVE TO CLOUD</button><button type="button" id="cloud-export-all">EXPORT ALL CLOUD DRAFTS</button></div>'+
   '<p id="scale-cloud-status" class="scale-note" role="status">Scale changes are temporary until saved to the protected Cloudflare scene draft.</p>'+
   '<p class="scale-note">Save stores Juan and NPC multipliers per scene in Cloudflare. It does not change canonical GitHub scene data or player saves.</p>';
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
@@ -195,6 +195,32 @@ const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJScen
  scaleEditor.querySelector('#scale-cloud-password').addEventListener('change',e=>{scaleCloudPassword=e.target.value});
  scaleEditor.querySelector('#scale-cloud-load').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;loadScaleCloud()});
  scaleEditor.querySelector('#scale-cloud-save').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;saveScaleCloud()});
+ async function exportAllCloudDrafts(){
+  scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;
+  if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
+  const scenes=LSJSceneData.map(def=>({id:def.id,name:def.name}));
+  scaleCloudStatus('Reading exits and scaling for '+scenes.length+' scenes…');
+  const requestDraft=async(sceneId,kind)=>{
+   const endpoint=kind==='exits'?'/__updates/api/scenes/':'/__updates/api/scales/';
+   const response=await fetch(ASSET_BASE+endpoint+encodeURIComponent(sceneId),{method:'GET',headers:{'x-asset-admin-password':scaleCloudPassword}});
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok)throw new Error(sceneId+' '+kind+': '+(data.error||('HTTP '+response.status)));
+   return data;
+  };
+  try{
+   const records=await Promise.all(scenes.map(async sceneInfo=>{
+    const [exits,scale]=await Promise.all([requestDraft(sceneInfo.id,'exits'),requestDraft(sceneInfo.id,'scale')]);
+    return {sceneId:sceneInfo.id,sceneName:sceneInfo.name,exits:exits.exists?(exits.draft?.exits||[]):null,exitsUpdatedAt:exits.draft?.updatedAt||null,scaling:scale.exists?(scale.draft?.depth||null):null,scalingUpdatedAt:scale.draft?.updatedAt||null};
+   }));
+   const payload={format:'lsj-cloud-scene-drafts-export-v1',exportedAt:new Date().toISOString(),source:'Cloudflare ASSET_STORE',scenes:records};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;link.download='leisure-suit-juan-cloud-scene-drafts.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+   const exitCount=records.reduce((n,item)=>n+(item.exits?.length||0),0),scaleCount=records.filter(item=>item.scaling).length;
+   scaleCloudStatus('Export downloaded · '+records.length+' scenes · '+exitCount+' exits · '+scaleCount+' scaling records. Read-only; nothing changed in cloud.');
+  }catch(error){scaleCloudStatus('Export failed · '+error.message);say('Cloud export failed: '+error.message);}
+ }
+ scaleEditor.querySelector('#cloud-export-all').addEventListener('click',exportAllCloudDrafts);
 
 function createSceneLabHotspots(def){
  return def.hotspots.map(source=>{
