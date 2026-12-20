@@ -53,3 +53,16 @@ test('world index reports malformed authored location metadata',()=>{
   assert.equal(world.list().length,0);
   assert.match(errors.join('\n'),/indoor\/outdoor environment/);
 });
+
+
+test('world index includes an explicitly authored same-scene scooter test loop',()=>{
+  const scenes=register([scene('outside',{worldLocation:{id:'outside',name:'Outside',environment:'outdoor',scooterAccess:true,connections:[{to:'outside',entryPointId:'street-arrival',travelMode:'scooter',requiresDiscovery:false}]},entryPoints:[{id:'street-arrival',x:505,y:500,facing:'down'}]})]);
+  const {world,errors}=buildWorldRegistry(scenes);
+  assert.deepEqual(errors,[]);
+  const location=world.get('outside');
+  assert.equal(location.connections.length,1);
+  assert.equal(location.connections[0].to,'outside');
+  assert.equal(location.connections[0].entryPointId,'street-arrival');
+  assert.equal(location.connections[0].travelMode,'scooter');
+  assert.deepEqual(world.getAvailableDestinations('outside',{ridesRemaining:2}),[location]);
+});
