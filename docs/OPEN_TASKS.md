@@ -256,6 +256,7 @@ Last reconciled: 2026-12-19
 - [x] Record the new Spanish/Mediterranean garden location in the Scene Bible as `planned`.
 - [x] Confirm core composition: flower bed with MariCarmen gardening; retain the flowering shrub from her gardening animation as part of the planned artwork; one door to the house; one gate to the road.
 - [x] Record Nigel and Bóbi as independent ambient roaming characters in this scene.
+- [x] Approve a hidden find: old metal key fob concealed beneath a slightly uneven terracotta flowerpot beside the flower bed; reveal it by moving/lifting the pot. Puzzle purpose remains unassigned.
 - [ ] Prepare scene blockout: camera/composition, walkable floor plane, obstacle/collision zones, and actor roaming areas.
 - [ ] User approves blockout and walk plane before final background artwork.
 - [ ] Design final 960×540 scene artwork and separate any required foreground/prop layers in the approved painted late-1990s adventure style.
