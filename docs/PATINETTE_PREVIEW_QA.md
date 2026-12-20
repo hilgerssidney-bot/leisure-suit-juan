@@ -78,3 +78,10 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - The transit scenery ZIP has been prepared, but must be imported through Upload Manager before browser visual QA. No production Worker deployment and no playable-runtime travel activation.
 - Added `tests/patinete-route-preview.test.mjs` to Scene Lab CI.
 - Arrival currently stops at the existing scooter anchor. A proper dismount sequence, destination-specific arrival anchors, and runtime bridge integration remain separate work.
+
+## Route-preview transition bug — 20 Dec 2026
+
+- User reported Juan exits the departure scene and then only the transit scenery remains.
+- Root cause: `startPhase()` assigned `phaseStarted=true` after that variable had been removed from the state declaration. Because the preview runs in strict mode, the first phase transition threw a `ReferenceError` and stopped the animation loop.
+- Removed the stale assignment. Added a regression test asserting the phase transition only mutates declared route state.
+- No scenery or Cloudflare asset changes required. Browser QA still required to confirm all three transitions.
