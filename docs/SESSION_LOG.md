@@ -131,3 +131,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - The legacy Bedroom → El Pirata transition is not approved world connectivity.
 - Current confirmed scene inventory: Bedroom = indoor; El Pirata = outdoor with scooter at terrace. Scooters are optional per outdoor scene; walking exits can connect scenes at left/right edges, and each exit is authored explicitly.
 - Updated the world travel design, project memory, handoff and open tasks. No code, scene editor implementation or deployment was performed.
+
+## 2026-12-20 — Juan's home in Villena scene inventory clarification
+
+- User clarified that the three home locations are in Villena, not El Morrón.
+- Recorded the planned home group as Bedroom (existing, indoor), Living Room (new, indoor) and Garden (new, outdoor).
+- Interpreted “three locations in Villena” as the home/location grouping, not as classifying the garden as an indoor environment.
+- No scene IDs, assets, hotspots, exits, entry anchors, route links or code changes were made.
