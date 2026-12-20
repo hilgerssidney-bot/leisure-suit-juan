@@ -210,3 +210,13 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Post-run audit found that run #141 was triggered by the workflow change but its test command did not yet include tests/travel-manager.test.mjs, and the push path filters still omitted World Registry paths.
 - Corrected both push path filters and the node --test command in .github/workflows/validate-scene-lab.yml (commit 9f73653337aea84e7f151122e21e8a0739478811).
 - Run #142 (50620812097) failed on two cross-realm array assertions in tests/travel-manager.test.mjs. Changed those comparisons to stable string comparisons (commit 49a0e3b1478a2eeec615299dbc8ce1ec5d9a8917). Full Scene Lab CI run #143 (50620895826), job 156198066146, then completed successfully.
+
+
+## 2026-12-20 — Mounted patinete navigation selector
+
+- Re-read the current World Registry, Travel Manager, index.html and travel-system docs before implementation. The runtime remains a legacy Bedroom/El Pirata adapter; World Registry has no populated location records or approved route graph.
+- Added reusable `js/scene/patinete-navigation.js` and `assets/css/patinete-navigation.css`, loaded by index.html. The UI receives dynamic source/destination data, renders authored map positions only, and keeps unpositioned destinations available in a list.
+- Added marker/list selection, confirm, cancel and Escape cancellation. Confirm returns the selected destination ID to its host callback; Travel Manager remains responsible for validation and travel state.
+- Visual style is parchment/compass adventure-game framing only. No fictional roads, landmarks, routes or map positions are introduced.
+- Added `tests/patinete-navigation.test.mjs` and included it in the Scene Lab CI test command and push/pull-request path filters. Full CI verification pending.
+- No route/location data, actor animation, player inventory/save integration or Cloudflare production deployment changed.
