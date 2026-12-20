@@ -17,6 +17,16 @@
   };
   function buildRuntimeHotspots(sceneId,sceneDefinition,legacyHotspots){
     if(!sceneId||!sceneDefinition||sceneDefinition.id!==sceneId)throw new Error("A matching canonical scene definition is required");
+    if(legacyHotspots===undefined){
+      return (sceneDefinition.hotspots||[]).map(source=>{
+        const b=source.bounds;
+        return {id:source.id,name:source.name,x:b.x,y:b.y,w:b.width,h:b.height,look:source.look,
+          verbs:[...(source.verbs||['LOOK'])],
+          approach:Array.isArray(source.approach)?source.approach.map(p=>({x:p.x,y:p.y})):undefined,
+          regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
+          stateKey:source.stateKey,actions:{...(source.actions||{})},source:'scene-registry',canonicalId:source.id};
+      });
+    }
     if(!Array.isArray(legacyHotspots))throw new Error("Legacy hotspot descriptors must be an array");
     const canonicalById=new Map((sceneDefinition.hotspots||[]).map(h=>[h.id,h]));
     const mapping=MAP[sceneId]||{};
