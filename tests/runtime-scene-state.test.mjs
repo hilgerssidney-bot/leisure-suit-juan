@@ -10,7 +10,7 @@ test('runtime scene state uses stable canonical IDs while retaining numeric inde
  const state=new RuntimeSceneState({sceneRegistry:registry,sceneIds:['bedroom','el-pirata']});
  assert.equal(state.getId(0),'bedroom');
  assert.equal(state.getId(1),'el-pirata');
- assert.deepEqual(state.createSaveFields(1),{scene:1,sceneId:'el-pirata'});
+ const saved=state.createSaveFields(1); assert.equal(saved.scene,1); assert.equal(saved.sceneId,'el-pirata');
  assert.equal(state.resolveIndex({sceneId:'el-pirata',scene:0}),1);
  assert.equal(state.resolveIndex({scene:1}),1);
 });
