@@ -162,9 +162,9 @@ const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJScen
   '<div class="scale-head"><strong>CHARACTER SCALE</strong><span id="scale-scene-name"></span></div>'+
   '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="180" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
   '<div class="scale-row"><label for="npc-scale">NPCs</label><input id="npc-scale" type="range" min="50" max="180" step="5" value="100"><output id="npc-scale-value">100%</output></div>'+
-  '<div class="scale-actions"><button type="button" id="scale-copy">SHOW SAVE PATCH</button></div>'+
-  '<textarea id="scale-patch-output" readonly aria-label="Scene scale save patch" hidden style="display:none;width:100%;min-height:112px;margin-top:8px;padding:8px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e;font:12px/1.45 monospace;white-space:pre;resize:vertical"></textarea>'+
-  '<p class="scale-note">Adjust Juan and NPCs independently up to 180%. To save permanently, copy the patch below and apply its depth values to this scene in data/scenes/scenes.js.</p>';
+  '<div class="scale-actions"><input id="scale-cloud-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Upload Manager password" style="min-width:190px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scale-cloud-load">LOAD CLOUD SCALE</button><button type="button" id="scale-cloud-save">SAVE TO CLOUD</button></div>'+
+  '<p id="scale-cloud-status" class="scale-note" role="status">Scale changes are temporary until saved to the protected Cloudflare scene draft.</p>'+
+  '<p class="scale-note">Save stores Juan and NPC multipliers per scene in Cloudflare. It does not change canonical GitHub scene data or player saves.</p>';
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
@@ -172,7 +172,29 @@ const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJScen
  function updateSceneScale(kind,value){const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth[kind==='npc'?'npcScaleMultiplier':'actorScaleMultiplier']=value/100;renderScaleEditor();}
  juanScaleInput.addEventListener('input',()=>updateSceneScale('juan',Number(juanScaleInput.value)));
  npcScaleInput.addEventListener('input',()=>updateSceneScale('npc',Number(npcScaleInput.value)));
- scaleEditor.querySelector('#scale-copy').addEventListener('click',async()=>{const def=currentSceneDefinition(),patch={sceneId:def.id,depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}},output=scaleEditor.querySelector('#scale-patch-output');output.value=JSON.stringify(patch,null,2);output.hidden=false;output.style.display='block';output.focus();output.select();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(output.value);say('Scale patch copied. It still needs to be applied to data/scenes/scenes.js to save permanently.');}else{say('Scale patch is shown and selected below. Copy it manually, then apply it to data/scenes/scenes.js.');}}catch{say('Clipboard unavailable. The patch is shown and selected below. Copy it manually, then apply it to data/scenes/scenes.js.');}});
+ let scaleCloudPassword='';
+ const scaleCloudStatus=message=>{scaleEditor.querySelector('#scale-cloud-status').textContent=message};
+ async function scaleCloudRequest(method){
+  const def=currentSceneDefinition();if(!def)throw new Error('No scene selected.');
+  const response=await fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method,headers:{'x-asset-admin-password':scaleCloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}}):undefined});
+  let data={};try{data=await response.json()}catch{};if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data;
+ }
+ async function loadScaleCloud(){
+  if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
+  const sceneId=currentSceneDefinition()?.id;
+  scaleCloudStatus('Loading saved scale…');
+  try{const result=await scaleCloudRequest('GET');if(currentSceneDefinition()?.id!==sceneId)return;if(result.exists&&result.draft?.depth){const depth=result.draft.depth;const def=currentSceneDefinition();def.depth=def.depth||{};def.depth.actorScaleMultiplier=depth.actorScaleMultiplier;def.depth.npcScaleMultiplier=depth.npcScaleMultiplier;renderScaleEditor();scaleCloudStatus('Cloud scale loaded · '+sceneId+'.');}else scaleCloudStatus('No cloud scale saved for '+sceneId+'. Current scene values are unchanged.');}
+  catch(error){scaleCloudStatus('Load failed · '+error.message);}
+ }
+ async function saveScaleCloud(){
+  if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
+  scaleCloudStatus('Saving scale to Cloudflare…');
+  try{const result=await scaleCloudRequest('PUT');scaleCloudStatus('Cloud saved · '+result.sceneId+' · '+new Date(result.updatedAt).toLocaleString());say('Character scale saved to the Cloudflare scene draft.');}
+  catch(error){scaleCloudStatus('Save failed · '+error.message);say('Scale cloud save failed: '+error.message);}
+ }
+ scaleEditor.querySelector('#scale-cloud-password').addEventListener('change',e=>{scaleCloudPassword=e.target.value});
+ scaleEditor.querySelector('#scale-cloud-load').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;loadScaleCloud()});
+ scaleEditor.querySelector('#scale-cloud-save').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;saveScaleCloud()});
 
 function createSceneLabHotspots(def){
  return def.hotspots.map(source=>{
