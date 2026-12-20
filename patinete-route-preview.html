@@ -134,7 +134,7 @@ function tick(now){
  if(playing)raf=requestAnimationFrame(tick);
 }
 function startArrivalFromLeft(){startPhase(stages.length+1,-180);addLog('Destination approach: entering from LEFT and braking at scooter approach anchor '+arrivalAnchor.x+'.');}
-function waitForImage(img){if(img.complete&&img.naturalWidth)return Promise.resolve();return new Promise(resolve=>{const done=()=>resolve();img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});});}
+function waitForImage(img){if(img.complete)return Promise.resolve();return new Promise(resolve=>{const done=()=>resolve();img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});});}
 async function run(){
  cancelAnimationFrame(raf);playing=false;stopAfter=null;
  stages=LSJPatineteTravel.selectTransitStages();
