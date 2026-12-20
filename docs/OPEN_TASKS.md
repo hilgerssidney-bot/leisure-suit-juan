@@ -336,3 +336,10 @@ Last reconciled: 2026-12-19
 - This is approved behavior/design. Runtime Interaction Manager, ride-credit state, and event execution are not yet implemented. Do not fake this with a dialogue timeout or scene-local visual toggle.
 
 - [ ] Add `outside-juans-garden` to the approved outdoor destination pool in world-map planning; author explicit gate and patinete route edges plus departure/arrival anchors before enabling travel.
+
+
+## Patinete travel direction — user-confirmed global rule — 20 Dec 2026
+
+- [x] Juan always rides left out of the source frame.
+- [x] Juan always rides in from the left edge when arriving at any destination.
+- [ ] For each destination, author the local ride-in trajectory, braking point, reverse-mount dismount position and final standing anchor while preserving the universal left-edge entry direction.
