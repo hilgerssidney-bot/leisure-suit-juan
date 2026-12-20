@@ -750,10 +750,13 @@ Next: verify the CI run, correct any failures, then browser-test Scene Lab in Be
 ## World Map & Patinete Travel System — design checkpoint, 20 Dec 2026
 
 User approved the following direction:
-- The game world is Villena and El Morrón.
-- Every outdoor location has an electric rental scooter/patinete.
-- Juan walks to the scooter, opens its navigation interface, selects an available destination, and Juan mounts the scooter, rides fully out of the current scene, then rides into the destination scene, brakes and dismounts. The scene itself does not independently slide as the primary travel effect.
-- The map is a diegetic, illustrated destination selector. Destinations are gated by discovery/story state. This is a connected scene graph, not an open-world driving simulator or teleport menu.
+- The game world is Villena and El Morrón. Scooters are optional and explicitly placed per outdoor scene; not every outdoor scene automatically has one.
+- Travel is possible only when Juan owns a valid Sergio ride card with credits remaining.
+- Choosing USE PATINETE makes Juan walk to the scooter and play the mount animation first. Once he is standing on it in riding pose, a separate navigation window opens, presented as the scooter's own navigation system.
+- The player selects an available, discovered/unlocked outdoor destination. Cancelling before confirming returns to the scene without consuming a credit.
+- Confirming a destination closes the navigation window. Juan rides fully out of the source frame; only then does the destination scene load. He rides into the destination, brakes and dismounts using the reverse of the mount animation, then returns to normal idle/input.
+- One credit is charged per completed journey. Sergio's card has 25 credits, received in exchange for one orange. With two or more credits, all otherwise valid unlocked outdoor destinations are available. With exactly one credit, only the designated location where Sergio issued the card is selectable. Completing that return ride empties the card; zero credits means no travel.
+- This is a connected scene graph, not an open-world driving simulator or teleport menu.
 
 Architecture contract:
 - Scene Lab remains authoritative for local scooter object/hotspot/approach point, scene exits and arrival anchors.
@@ -762,7 +765,7 @@ Architecture contract:
 - Do not invent destination names, roads, route graph, distances or travel times. Only Villena and El Morrón are confirmed world scope at this point.
 - Detailed approved design is in `docs/WORLD_TRAVEL_SYSTEM.md`, commit `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 
-No feature implementation, scooter/travel animation assets, tests, browser QA or deployment occurred in this design checkpoint.
+Design/documentation only: no feature implementation, scooter/travel animation assets, tests, browser QA or deployment occurred in this design checkpoint.
 
 Next: inventory the actual canonical scene IDs and classify each as indoor/outdoor, then agree the initial location list and connections. Continue to honour the existing Scene Lab authority migration and its regression requirements.
 
