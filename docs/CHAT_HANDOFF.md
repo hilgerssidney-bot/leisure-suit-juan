@@ -1496,3 +1496,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Canonical metadata now contains an explicit scooter self-connection to existing entry point from-juans-garden at (505,500), facing down.
 - scene-world-index.js now reads explicit worldLocation.connections in addition to scene exits; regression test added for same-scene scooter destination.
 - The Travel Manager and runtime bridge already model same-scene travel without a scene reload. Actual actor animation hooks, renderer integration, mounted selector/runtime wiring and browser QA remain outstanding. This does not yet make the patinette playable.
+
+
+## Patinete actor renderer hookup — 20 Dec 2026
+- Added `js/scene/patinete-actor-renderer.js`. It delegates the existing walk draw callback unchanged in `walking` mode and advances/draws `LSJPatineteRideAnimation` in opt-in `riding` mode.
+- Loaded the adapter in `index.html` and routed the legacy canvas actor draw through it. The default mode remains `walking`; `window.LSJGameActor.setRenderMode('walking'|'riding')` is a narrow integration seam, not a player-facing control.
+- Ride height currently uses the existing walk sprite's frame height and scene depth scale, retaining the current actor floor anchor. Ride rendering waits for the walk sprite to load. No approach/mount/departure/dismount hooks or navigation bridge are activated.
+- Added `tests/patinete-actor-renderer.test.mjs` and added both actor-renderer and ride-animation tests to Scene Lab CI.
+- Scope boundary: canonical playable runtime remains Bedroom-only; Outside Juan's Garden is not yet a playable runtime scene. This change does not enable USE PATINETE, alter saves/inventory, or deploy Cloudflare Production. CI and browser visual QA are pending.
