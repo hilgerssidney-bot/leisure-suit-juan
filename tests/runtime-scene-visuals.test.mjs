@@ -27,7 +27,7 @@ test('runtime draws enabled NPC idle sprites at canonical scene spawn points',()
  const calls=[],ctx={drawImage:(...args)=>calls.push(args),save(){},restore(){},translate(){},scale(){}};
  visuals.drawCharacters(ctx,'room',()=>.5);
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/sergio.png');
- assert.equal(calls[0][1],675- (190*.5*1.8)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
+ assert.equal(calls[0][1],675-(190*.5*1.8)*(960/540)/2);assert.equal(calls[0][2],470-(190*.5*1.8));
 });
 
 test('runtime draws a parked scooter from canonical scene prop data',()=>{
@@ -36,7 +36,7 @@ test('runtime draws a parked scooter from canonical scene prop data',()=>{
  const calls=[],ctx={drawImage:(...args)=>calls.push(args)};
  visuals.drawProps(ctx,'room',()=>1);
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/assets/patinete.png');
- assert.equal(calls[0][1],765);assert.equal(calls[0][2],280);
+ assert.equal(calls[0][1],875-(220*(960/540))/2);assert.equal(calls[0][2],280);
 });
 
 test('foreground occlusion polygons are read from canonical scene definitions',()=>{
