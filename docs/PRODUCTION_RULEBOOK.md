@@ -518,3 +518,15 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Migrate existing scenes incrementally. Preserve current behaviour and approved assets; do not remove legacy definitions until both Scene Lab and Game Runtime consume and pass tests against the shared replacement.
 - First migration target is SC01 Juan's Bedroom. El Pirata remains in scope for compatibility regression, not redesign.
 
+
+
+## World Map & Patinete Travel System — approved design direction, 20 Dec 2026
+
+- The confirmed game-world scope is Villena and El Morrón.
+- Every outdoor location has an electric rental scooter/patinete. Juan walks to it, opens its navigation interface, selects an available destination, and travels through a visible scene roll-out / destination roll-in transition.
+- Use a connected point-and-click scene graph, not continuous open-world scooter driving and not teleportation.
+- The destination map is an illustrated, in-world navigation interface. Destination availability is controlled by discovery and story progression.
+- Scene Lab remains authoritative for scene-local scooter placement, hotspot, approach point, exits and arrival anchors. A World Registry owns cross-scene location IDs, map placement and route connections only. The runtime executes travel; player progress remains in player Game State; Scene Lab test state is isolated from player saves.
+- Do not invent specific locations, streets, roads, route topology, distances or travel times. These must be grounded in the approved location inventory and story design.
+- See `docs/WORLD_TRAVEL_SYSTEM.md` for the detailed system contract and acceptance criteria.
+- This is a design decision, not a claim that the feature is implemented or deployed.
