@@ -271,3 +271,8 @@ User-approved design:
 ## User-confirmed world location inventory — 2026-12-20
 
 The user supplied the planned world list. Indoor: Juan's Bedroom (existing), Juan's Living Room (existing), Supermercado Olandi (planned), Ferri (planned, spelling preserved), Bar Luis, Avenida de la Constitución (planned), Baraca, Plaza de Santiago (planned). Outdoor: Juan's Garden (existing), Castillo de la Atalaya (planned), Plaza de Santiago (planned), Teatro Chapí (planned), Cabezo Redondo (planned). This is an inventory only: the four canonical scenes remain unchanged; the eight new named locations are not yet scene definitions, exits, map points, scooter placements or approved routes. The existing street-side scene Outside Juan's Garden remains canonical for Sergio's arrival/return and is retained in addition to the user's grouped list. El Pirata remains removed.
+
+
+## Scooter locations — user selection, 2026-12-20
+
+The user selected items 2, 3 and 5 from the outdoor location list as patinete locations: Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo. Juan's Garden and Teatro Chapí are not selected by this decision. Outside Juan's Garden remains a separate existing canonical scene with its already-authored parked scooter. The three newly selected places are still planned scenes: this approves scooter presence in principle only, not scene creation, exact scooter placement/approach points, map coordinates, route edges or runtime integration.
