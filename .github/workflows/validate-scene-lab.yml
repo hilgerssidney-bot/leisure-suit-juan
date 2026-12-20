@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "worker.js"
       - "scene-lab.html"
       - "data/scenes/scenes.js"
       - "js/scene/scene-registry.js"
@@ -15,6 +16,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "worker.js"
       - "scene-lab.html"
       - "data/scenes/scenes.js"
       - "js/scene/scene-registry.js"
