@@ -701,5 +701,5 @@ Last reconciled: 2026-12-20
 
 - User confirmed the flow should remain animation-free for mounting and dismounting. No boarding frames or reverse playback are required for this flow.
 - Updated `patinete-flow-preview.html`: after the ride-in brakes at the original parking anchor `(875,500)`, the renderer immediately switches from the ride cycle to the existing idle/walking Juan sprite. The parked patinette remains visible at the destination. The runtime bridge then completes the dismount phase and commits the ride credit.
-- The 3-second mounted pause and destination selector remain unchanged. No production runtime, player saves, inventory, binary assets or Cloudflare Worker were changed.
+- The mounted pause is 2 seconds before the destination selector opens. No production runtime, player saves, inventory, binary assets or Cloudflare Worker were changed.
 - Regression test now verifies the stop anchor, direct walking-state switch, parked scooter and absence of reverse-boarding UI/hooks.
