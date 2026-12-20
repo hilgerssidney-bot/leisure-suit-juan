@@ -291,7 +291,9 @@ Last reconciled: 2026-12-19
 - [x] Story decision: Sergio offers Juan an access card for 25 rides in exchange for one orange.
 - [ ] Verify the Living Room orange pickup's canonical item ID and inventory persistence across scenes.
 - [ ] Author Sergio's LOOK/TALK dialogue and the GIVE orange trade response.
-- [ ] Define access-card item/state, ride counter semantics, save persistence and what happens when the 25 rides are used.
+- [x] Story rule: 25 rides comprise 24 freely selectable journeys and one reserved final return journey; with one ride left, only Sergio's designated return location is selectable.
+- [ ] Assign Sergio's return location a canonical scene/location ID and arrival anchor.
+- [ ] Define ride decrement timing, cancellation/refund behavior, card UI/state and save persistence; empty card cannot start another journey.
 - [ ] Implement and test the trade as a deterministic offline game action; do not let AI dialogue directly grant the card.
 - [ ] Author each rental patinete placement explicitly in its scene; do not auto-place one in every outdoor scene.
 - [ ] Integrate rental-card availability with the World Registry/Travel Manager after those systems exist.
