@@ -1182,3 +1182,14 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Deployment run `50619839882` completed successfully (GitHub Pages). No Cloudflare production deployment was performed.
 - Not yet verified: CI result for the new connection-validation commit series. Do not mark the tests as passed until the latest workflow run is checked.
 - Next: verify CI, then continue only with explicit user-approved route/entry authoring. Do not invent a Bedroom destination, route graph or Sergio return location.
+
+
+## Dynamic World Registry foundation — 20 Dec 2026
+
+- User clarified the destination list must remain editable as new scenes are invented. The design is a dynamic data-driven catalogue, not a hard-coded five-scene list.
+- Added `js/scene/world-registry.js`: dynamic location registration, explicit location-to-scene references, authored directed connections, target entry-point validation, discovery/story-flag filtering and ride-credit filtering including Sergio's reserved final return ride.
+- Added `tests/world-registry.test.mjs`; wired it into Scene Lab CI.
+- Added the World Registry script to `index.html`. While doing so, corrected malformed adjacent script tags around `js/scene/navigation.js` and `js/scene/patinete-travel.js` so each external module loads as a separate script.
+- No current scene definitions, exits, destinations, map coordinates or route edges were changed. No World Registry location data has yet been populated.
+- This is not a playable travel feature: no mounted navigation UI, Travel Manager transition sequence, card inventory integration, mount/dismount animation or save-state integration exists yet.
+- Verify latest Scene Lab CI before marking this foundation validated. No Cloudflare production deployment has been performed.
