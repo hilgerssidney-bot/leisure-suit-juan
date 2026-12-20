@@ -5,7 +5,7 @@
   root.LSJPlayerVisuals={idle:'assets/characters/juan-v2/juan-idle-front.png',walkFrames:Array.from({length:6},(_,i)=>'assets/characters/juan-v2/juan-walk-0'+(i+1)+'.png')};
   root.LSJSceneData=[
     {
-      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},worldLocation:{id:"villena-bedroom",name:"Juan’s Bedroom",environment:"indoor",scooterAccess:false},
+      id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},pickups:[{id:"brass-key",name:"Brass key",position:{x:38,y:382},size:{width:54,height:36}}],worldLocation:{id:"villena-bedroom",name:"Juan’s Bedroom",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/scene-01-bedroom/SC01_Bedroom_Base.png"},
       maps:{bump:"assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png",walkable:"assets/scenes/scene-01-bedroom/SC01_Walkable_Mask.png",depth:"assets/scenes/scene-01-bedroom/SC01_Depth_Map.png",hotspotIds:"assets/scenes/scene-01-bedroom/SC01_Hotspot_ID_Map.png"},
       walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
