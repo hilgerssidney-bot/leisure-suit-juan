@@ -312,31 +312,27 @@ The approved Sergio NPC lifecycle is:
 - Away: keep Sergio absent while rides/credits remain.
 - Return: only after the final ride/credit is consumed and Juan returns to the designated card-issuing location.
 
-This behavior is approved but not implemented. The current production runtime remains the legacy Bedroom/El Pirata loop and does not yet expose an Interaction Manager or ride-credit travel runtime. Implement against those systems when available; do not substitute timers or scene-only toggles.
+This behavior is approved but not implemented. El Pirata has since been removed completely from the canonical scene catalog. The current production runtime is Bedroom-only and does not yet expose an Interaction Manager or ride-credit travel runtime. Implement against those systems when available; do not substitute timers or scene-only toggles.
 
-## 14. Canonical scene inventory audit — current GitHub source, 2026-12-20
+## 14. Canonical scene inventory audit — current GitHub source, 2026-12-20 (reconciled)
 
-A fresh read of `data/scenes/scenes.js` on `main` confirms five canonical scene definitions. The inventory below separates scene environment, known scooter placement and implementation status; a scene definition alone does not make a draft scene a playable world destination.
+A fresh read of `data/scenes/scenes.js` on `main` confirms **four** canonical scene definitions. El Pirata was removed by explicit user instruction and is not part of the active catalog or Scene Lab scene list.
 
 | Scene ID | Display name | Environment | Scooter status | World-travel status |
 |---|---|---|---|---|
-| `bedroom` | Villena bedroom | Indoor (user-confirmed) | No scooter | Canonical scene; physical exit destination remains unassigned |
-| `el-pirata` | El Pirata bar | Outdoor (user-confirmed) | Scooter placement approved at terrace | Placement/navigation integration still pending |
-| `living-room` | Juan's Living Room · Villena | Indoor | No scooter | Canonical scene; indoor physical exits remain to be authored |
-| `juans-garden` | Juan's Garden · Villena | Outdoor (user-confirmed) | No scooter placement approved | Canonical scene; garden gate/house connections remain to be authored |
-| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present; production scene approved by user on 2026-12-20 | Approved for production and included in the outdoor destination pool; explicit route connection, gate linkage and travel arrival/departure anchors remain to be authored |
+| `bedroom` | Villena bedroom | Indoor | No scooter | Canonical scene; current playable runtime scene |
+| `living-room` | Juan's Living Room · Villena | Indoor | No scooter | Canonical scene; not yet in playable runtime |
+| `juans-garden` | Juan's Garden · Villena | Outdoor | No scooter; user has not approved a placement | Canonical scene; explicit walking exits exist, but no scooter route |
+| `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | One parked patinete is explicitly authored | Production-approved scene; exact Sergio return anchor exists, but no scooter route edge is authored |
 
-Rules from this audit:
-- The explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in production-approved Outside Juan's Garden. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
-- User approved Outside Juan's Garden for production on 2026-12-20; include it in the approved outdoor destination pool. Its parked patinete remains a scene object/interaction target and is not proof that the scooter travel runtime is implemented.
-- Indoor scenes are never patinete destinations. Outdoor classification alone does not guarantee that a location is a valid destination or has a scooter.
-- Outside Juan's Garden is now approved for production and inclusion in the outdoor destination pool. Do not publish its route edge or finalize map placement until its explicit connections and destination entry/departure anchors are authored.
-- The canonical scene data currently has no authored exit connections for these five scene definitions; do not infer connections from legacy transitions, door labels or visual proximity.
+Rules from this reconciled audit:
+- The only scooter currently authored in the canonical scene data is the parked patinete in Outside Juan's Garden. Do not infer a second scooter at Juan's Garden, Living Room or Bedroom.
+- The Outside Juan's Garden arrival point `from-juans-garden` at `(505, 500)`, facing `down`, is the exact user-confirmed return anchor for Sergio's final card ride.
+- The World Registry currently has no canonical route edges between these four locations. Existing physical walking exits are not scooter connections and must not be exposed in the patinete selector.
+- Because Outside Juan's Garden is currently the only scooter-enabled location, there is not yet a distinct approved scooter departure location from which Juan can take the reserved final ride back to Sergio. Do not invent a second scooter placement or route to work around this.
+- El Pirata is removed from current scene definitions. Historical references to it elsewhere in this document describe superseded project history, not current game canon.
 
-Source checked: `data/scenes/scenes.js` on `main`, blob `bb73ac6971d5aff6a4d47aface41649e82a8ac4c`. This is a source inventory, not a route approval or implementation claim.
-
-
-
+This is a source inventory, not route approval or playable travel implementation.
 ## Outside Juan's Garden production approval — user confirmation, 2026-12-20
 
 - The user explicitly approved canonical scene `outside-juans-garden` for production; the scene is considered visually/content-ready at the scene level.
@@ -470,3 +466,11 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - Exact arrival entry-point ID: `from-juans-garden`.
 - This is the existing authored Outside Juan's Garden entry point at `(505, 500)`, facing `down`. Reuse it unchanged for Sergio's final return ride; do not create a second anchor or adjust its coordinates/facing.
 - `TravelManager.start()` receives `returnLocationId: "outside-juans-garden"` for the card's final credit. The World Registry must expose an explicitly authored scooter connection to that location from any selectable source before the final ride can be offered. This decision does not invent or add route edges.
+
+
+## Current implementation boundary — reconciled 20 Dec 2026
+
+- Scene Lab CI #233 passed (84 tests) and GitHub Pages deployment #917 succeeded after El Pirata removal.
+- The current canonical data has four scenes and one explicitly authored scooter, at Outside Juan's Garden. There is no authored scooter route graph yet.
+- Sergio's final return location and exact arrival anchor are fixed as documented above. The remaining graph cannot be completed without another explicitly approved scooter departure location and its route/arrival metadata.
+- The Travel Manager, World Registry, navigation UI and runtime bridge are tested infrastructure only. They are not wired into the Bedroom-only production runtime; no ride card is yet issued or persisted in player Game State.
