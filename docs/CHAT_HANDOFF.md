@@ -1406,3 +1406,12 @@ Implementation note: the current production `index.html` runtime is still a lega
 - If multiple or no reverse exits exist, it deliberately falls back to the authored `targetEntryPointId` instead of guessing.
 - `scene-lab.html` now accepts explicit arrival coordinates/facing in its reset path. The playable runtime (`index.html`) is untouched.
 - Added regression tests for all current paired door arrivals, walkability, and a multi-scene return sequence. CI result pending. Cloudflare Worker production deployment and browser QA are not yet confirmed.
+
+
+## El Pirata removal — 20 Dec 2026
+
+- User explicitly confirmed: remove El Pirata completely, not merely stop developing it.
+- Canonical scene registry and Scene Bible now exclude `el-pirata`; legacy playable runtime is reduced to Bedroom only, and the bedroom door no longer attempts to load a removed scene.
+- Scene Lab El Pirata portrait/dialogue and bar-specific adapters removed. `assets/el-pirata.png` deleted from the repository.
+- Remaining canonical scenes are Bedroom, Living Room, Juan's Garden and Outside Juan's Garden. Historical log references to El Pirata are retained as history, not active configuration.
+- CI/browser verification is pending.
