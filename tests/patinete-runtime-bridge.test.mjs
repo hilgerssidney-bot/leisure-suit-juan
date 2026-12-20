@@ -26,10 +26,22 @@ function setup(){
  const events=[];
  const bridge=new PatineteRuntimeBridge({travelManager:new TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation,
   onApproach:done=>events.push(['approach',done]),onMount:()=>events.push(['mounted']),
-  onDeparture:payload=>events.push(['departure',payload]),onSceneTransition:payload=>events.push(['transition',payload]),
+  onDeparture:payload=>events.push(['departure',payload]),onTransitScene:payload=>events.push(['transit',payload]),onSceneTransition:payload=>events.push(['transition',payload]),
   onArrival:payload=>events.push(['arrival',payload]),onDismount:payload=>events.push(['dismount',payload]),onComplete:result=>events.push(['complete',result]),onError:error=>events.push(['error',error.message])});
  return {bridge,navigation,events,rideCard};
 }
+
+function completeTransit(events){
+ const first=events.filter(x=>x[0]==='transit')[0];
+ assert.ok(first,'first transit scene should start');
+ assert.equal(first[1].stage.id,'villena-street');
+ first[1].complete();
+ const second=events.filter(x=>x[0]==='transit')[1];
+ assert.ok(second,'second transit scene should start after first completes');
+ assert.equal(second[1].stage.id,'villena-plaza');
+ second[1].complete();
+}
+
 test('bridge sequences injected approach, mount, selection, ride-out, scene transition, arrival and dismount',()=>{
  const {bridge,navigation,events,rideCard}=setup();
  bridge.start({sourceLocationId:'source',rideCard,discoveredLocationIds:['destination','return'],returnLocationId:'return'});
@@ -42,6 +54,7 @@ test('bridge sequences injected approach, mount, selection, ride-out, scene tran
  assert.equal(navigation.closed,1);
  events.find(x=>x[0]==='departure')[1].complete();
  assert.equal(bridge.travel.snapshot().phase,'in-transit');
+ completeTransit(events);
  events.find(x=>x[0]==='transition')[1].complete();
  assert.equal(bridge.travel.snapshot().phase,'dismounting');
  events.find(x=>x[0]==='arrival')[1].complete();
@@ -69,6 +82,7 @@ test('bridge rejects out-of-order callbacks and does not commit credits before d
  events[0][1]();
  bridge.confirm('destination');
  events.find(x=>x[0]==='departure')[1].complete();
+ completeTransit(events);
  events.find(x=>x[0]==='transition')[1].complete();
  events.find(x=>x[0]==='arrival')[1].complete();
  assert.equal(rideCard.credits,3);
@@ -106,6 +120,7 @@ test('same-scene development loop skips scene reload but still rides in, dismoun
  assert.equal(plan.sameScene,true);
  assert.equal(plan.requiresSceneReload,false);
  events.find(x=>x[0]==='departure')[1].complete();
+ completeTransit(events);
  assert.equal(events.some(x=>x[0]==='transition'),false,'same-scene loop must not reload the scene');
  assert.equal(events.at(-1)[0],'arrival','ride-in/braking still runs after departure');
  assert.equal(rideCard.credits,3,'credit is not committed before dismount');
