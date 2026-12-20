@@ -12,7 +12,10 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,4,'only four current scenes remain');
+  assert.equal(scenes.length,5,'four active scenes plus the retained El Pirata draft');
+  const elPirata=scenes.find(scene=>scene.id==='el-pirata');
+  assert.ok(elPirata,'El Pirata remains available as an editable draft scene');
+  assert.deepEqual(Array.from(elPirata.exits||[]),[]);
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
