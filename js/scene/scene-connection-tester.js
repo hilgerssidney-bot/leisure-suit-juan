@@ -99,7 +99,7 @@
       const plan=planTransition(this.registry,this.history,result.source,result.exit);
       if(plan.error){box.textContent='FAILED · '+plan.error;box.className='incomplete';return}
       if(this.onNavigate(result.destination.id,plan.arrival)){
-        this.history=plan.history;box.className='ready';
+        this.history=plan.history;this.$('connection-source').value=result.destination.id;this.renderExits();box.className='ready';
         const detail=plan.kind==='return'?'Returned to the exact door Juan originally left.':plan.kind==='paired-door'?'Matched the destination-side return door.':plan.kind==='ambiguous-fallback'?'Several return doors match; used the authored fallback entry point.':'No unique return door; used the authored fallback entry point.';
         box.textContent='TRANSITION COMPLETE · '+result.source.name+' → '+result.destination.name+' | '+detail+' Juan arrives at x='+plan.arrival.x+', y='+plan.arrival.y+', facing='+plan.arrival.facing+'. Scene Lab test only.';
         this.onStatus('Scene Lab transition tested: '+result.source.id+' → '+result.destination.id);
