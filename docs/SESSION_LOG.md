@@ -315,3 +315,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Removed canonical scene data, Scene Bible registration, Scene Lab and legacy runtime bar interactions, runtime hotspot mapping, adapter/schema tests, and `assets/el-pirata.png`.
 - Legacy playable runtime now registers only Bedroom; its door no longer transitions to the removed location. Other canonical scenes remain in Scene Lab and their authored exits are preserved.
 - Automated validation and deployed browser QA pending.
+
+
+## 2026-12-20 — User supplied the world location inventory
+
+- User provided the intended indoor locations: Juan's Bedroom; Juan's Living Room; Supermercado Olandi; Ferri; Bar Luis, Avenida de la Constitución; Baraca, Plaza de Santiago.
+- User provided the intended outdoor locations: Juan's Garden; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
+- Recorded the list as planning canon in the Scene Bible, project memory, handoff and open tasks. Existing canonical scene definitions remain unchanged: Bedroom, Living Room, Garden and Outside Juan's Garden. The eight additions remain planned only; no scene IDs, geometry, assets, exits, map coordinates, scooter placements or routes were created. El Pirata remains removed.
