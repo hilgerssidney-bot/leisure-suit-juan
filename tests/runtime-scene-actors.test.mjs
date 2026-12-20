@@ -23,3 +23,11 @@ test('non-roaming actors remain at their canonical spawn',()=>{
  const actors=new window.LSJRuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
  actors.update('room',99999,navigator);assert.equal(actors.load('room')[0].x,50);
 });
+
+test('talking actors use the talk frames declared by the scene',()=>{
+ scene.characters[0].sprite.talkFrames=['talk.png'];
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ assert.equal(actors.talk('room','dog',500),true);
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
+ actors.draw(ctx,'room',()=>1,600);assert.equal(calls[0][0].src,'/talk.png');
+});
