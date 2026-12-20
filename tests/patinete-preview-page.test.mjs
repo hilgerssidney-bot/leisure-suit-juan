@@ -21,3 +21,11 @@ test('patinette preview uses original full-height frames with the canonical foot
  assert.doesNotMatch(html,/visibleBounds=\[/);
  assert.doesNotMatch(html,/sourceX=0,sourceY=19/);
 });
+
+test('patinette preview anchors the visible wheel baseline instead of transparent canvas bottom', async()=>{
+ const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
+ assert.match(html,/20261220-patinette-preview-v7-wheel-anchor/);
+ assert.match(html,/wheelBaselineY=596/);
+ assert.match(html,/anchoredFootY=footY\+\(724-wheelBaselineY\)\*\(height\/724\)/);
+ assert.match(html,/footY:anchoredFootY/);
+});
