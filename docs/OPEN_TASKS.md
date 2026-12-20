@@ -129,3 +129,13 @@ Last reconciled: 2026-12-19
 - [ ] Reconcile the Bedroom door object anchor (`x=40`) and interaction points (left side) with the right-side hotspot bounds and actual scene artwork.
 - [ ] In Scene Lab, author an explicit exit record for `bedroom-door`, including physical exit position, travel mode, selected destination and target entry point. Keep destination unassigned until approved by user.
 - [ ] Decide separately whether the Bedroom window/balcony should ever function as a physical exit; current source defines them only as interaction/state hotspots.
+
+
+## Scene Lab asset delivery — 20 Dec 2026
+
+- [x] Diagnose screenshot: relative asset URLs on GitHub Pages bypassed the Cloudflare Worker KV asset override route.
+- [x] Change Scene Lab asset URL helper to route image requests through the production Worker /assets/* endpoint and refresh the asset cache token. Commits: 2e01f8d, b2c6f27.
+- [x] Add regression coverage and clean Scene Lab validation workflow paths/test command. Commits: 53c05a3, fca0c45, 38267d1, f579b0f.
+- [ ] Confirm latest Scene Lab validation run 50586741672 and Pages deployment run 50586741781 succeed.
+- [ ] Browser-test on Android after hard refresh: Bedroom background and all uploaded overlays, Juan idle/walk sprites, Bóbi/Nigel, then El Pirata. Do not mark visual QA complete based on CI.
+- [ ] If Worker asset requests fail, inspect exact Worker response and KV path listing before asking for any re-upload. Do not replace/delete existing assets.
