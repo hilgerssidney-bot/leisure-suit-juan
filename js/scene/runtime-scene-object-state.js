@@ -16,7 +16,7 @@
     }
     get(sceneId,key){
       const scene=this.states.get(sceneId);
-      if(!scene||!Object.prototype.hasOwnProperty.call(scene,key))return null;
+      if(!scene||!Object.prototype.hasOwnProperty.call(scene,key))throw new Error('Unknown scene object state '+sceneId+'.'+key);
       return scene[key];
     }
     set(sceneId,key,value){
