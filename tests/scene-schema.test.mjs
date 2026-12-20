@@ -94,7 +94,7 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.equal(outside.worldLocation.scooterAccess,true);
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
-  assert.equal(outside.scooter.position.x,755);
+  assert.equal(outside.scooter.position.x,875);
   assert.equal(outside.scooter.position.y,465);
   assert.equal(outside.scooter.approach.x,700);
   assert.equal(outside.scooter.approach.y,500);
