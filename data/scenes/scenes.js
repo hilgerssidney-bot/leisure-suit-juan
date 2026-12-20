@@ -165,7 +165,6 @@
       states:{},
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
     },
-    ,
     {
       id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
