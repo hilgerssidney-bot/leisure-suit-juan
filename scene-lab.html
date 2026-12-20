@@ -335,6 +335,10 @@ function performAction(hit,isKey){
  }
  if(verb==='PICK UP'){
   if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;updateHud();say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
+  else if(hit&&hit.name==='Bowl of oranges'){
+   if(items.includes('Orange'))say('Juan already picked an orange. One is quite enough.');
+   else{add('Orange');score+=5;updateHud();say('Juan takes one ripe orange from the bowl. “A little vitamin C never hurt anyone.”')}
+  }
   else if(hit&&hit.name==='Bedside table'&&!flags.drawer)say('The drawer is shut. Juan should open it first.');
   else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
   else say('Juan: “I’m not carrying home the furniture.”');
@@ -358,6 +362,7 @@ function performAction(hit,isKey){
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
+  if(hit&&hit.name==='Small metal lockbox'){say('The lockbox is firmly locked. Juan recognises it as his father’s. The keyhole looks too new for such an old box. He should keep it in mind.');return}
   const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen'}[hit.name];
   if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
   if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
