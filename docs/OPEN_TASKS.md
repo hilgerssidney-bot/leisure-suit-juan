@@ -568,3 +568,11 @@ Last reconciled: 2026-12-20
 - [x] GitHub Pages deployment #917 succeeded.
 - [ ] Browser visual QA remains outstanding.
 - [ ] Implement the actual patinete travel runtime, card state and explicit route edges; current work is infrastructure and canonical decision recording only.
+
+
+## Patinete next implementation boundary — reconciled 20 Dec 2026
+- [x] Reconcile the current world-travel inventory with the four canonical scenes after El Pirata removal.
+- [x] Confirm only Outside Juan's Garden has an authored patinete and preserve Sergio's exact return anchor.
+- [ ] Obtain/record an explicitly approved second scooter departure location before authoring scooter route edges. Do not infer a placement at Juan's Garden.
+- [ ] Implement ride-card issue/trade and persistent Game State after the Living Room orange item and inventory interaction are in the playable runtime.
+- [ ] Integrate the tested travel infrastructure into the production runtime, then add authored ride-in/ride-out and dismount animation hooks.
