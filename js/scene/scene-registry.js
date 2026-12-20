@@ -58,6 +58,7 @@
         if(typeof h.look!=='string'||!h.look.trim())e.push(at+' needs a non-empty LOOK response');
         if(!Array.isArray(h.verbs)||!h.verbs.includes('LOOK'))e.push(at+' must include LOOK in verbs');
         (h.verbs||[]).forEach(v=>{if(!allowedVerbs.has(v))e.push(at+' has unsupported verb '+v)});
+        Object.entries(h.actions||{}).forEach(([verb,actionId])=>{if(!(h.verbs||[]).includes(verb))e.push(at+' action '+verb+' must be an allowed hotspot verb');if(typeof actionId!=='string'||!actionId.trim())e.push(at+' action '+verb+' needs a non-empty action ID')});
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
       });
