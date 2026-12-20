@@ -2,6 +2,7 @@
 (function(root){
   const poly=(id,points)=>({id,points});
   const rect=(id,name,x,y,w,h,look,verbs=["LOOK"],extra={})=>({id,name,bounds:{x,y,width:w,height:h},look,verbs,...extra});
+  root.LSJPlayerVisuals={idle:'assets/characters/juan-v2/juan-idle-front.png',walkFrames:Array.from({length:6},(_,i)=>'assets/characters/juan-v2/juan-walk-0'+(i+1)+'.png')};
   root.LSJSceneData=[
     {
       id:"bedroom",name:"Villena bedroom",size:{width:960,height:540},worldLocation:{id:"villena-bedroom",name:"Juan’s Bedroom",environment:"indoor",scooterAccess:false},
