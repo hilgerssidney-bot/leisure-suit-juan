@@ -1064,3 +1064,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Correct Scene Lab loader must construct assets/characters/maricarmen/walk/<direction>/maricarmen-glamour-walk-<direction>-<NN>.png. Bikini walk paths remain .../walk/bikini/<direction>/walk-<NN>.png.
 - Updated regression assertion and cache token to 20261220-maricarmen-glamour-filename-fix-v4.
 - This is a Scene Lab asset-loader correction only. Await CI and Pages deployment before asking for another browser test. Then verify glamour frames visibly load; do not infer Cloudflare asset availability from code deployment.
+
+
+## MariCarmen glamour return frame fallback — 20 Dec 2026
+
+- User confirmed the bikini walk-off works, but the glamour return animation is invisible in Scene Lab; user recalls the glamour walk visibly working in the first Scene Lab version.
+- Compared the first visible implementation (commit 7a4e3551d12a614e343ac82e22b1a441831004d5) with current main. The first implementation displayed the verified glamour LEFT frame sequence during its return leg. Current choreography moves MariCarmen right from the doorway toward Juan and had switched to the RIGHT asset folder.
+- To reuse the frame set known to have rendered in Scene Lab while preserving rightward movement, current return phase now draws the verified LEFT glamour frames with a horizontal canvas flip. Bikini walk-off, 4-second hidden interval, return path, and persistent glamour state are unchanged. Cache token: 20261220-maricarmen-glamour-left-frame-return-v5.
+- Code commit: 3715b97e3fe8b52871d6bf6f19092130e9315711. Workflow run lookup immediately after commit returned no runs; deployment and browser QA are not yet confirmed. Do not call this fixed/live until CI/deployment succeeds and the user verifies the Scene Lab.
