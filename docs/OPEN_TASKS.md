@@ -3,6 +3,7 @@
 Last reconciled: 2026-12-20
 
 ## Active
+- [x] Integrate the temporary same-location patinete loop in canonical scene data: Outside Juan's Garden routes back to itself through the dedicated `patinete-arrival` entry point at the scooter approach anchor `(800,500)`. The flow preview now builds its world from the canonical Scene Registry/World Index instead of a hard-coded mock. This is a development/test loop only; playable `USE PATINETE` remains inactive pending runtime adapters, card/inventory gating and browser QA.
 - [x] Add an isolated end-to-end patinette interaction flow preview using the real World Registry, Travel Manager, Runtime Bridge and mounted destination selector. Covers mount pause → CITY RIDES → departure → two Villena transit screens → arrival anchor → reverse-dismount pause. Mount/dismount artwork is explicitly marked pending; no invented animation is shown. Preview: `patinete-flow-preview.html`.
 - [x] Add an isolated expanded route preview with two randomly selected, distinct transit scenes from the five-scene Villena catalog; avoid repeating the same unordered pair on consecutive journeys. Preserve each scene's authored direction and arrival from LEFT. GitHub Pages workflow #1115 succeeded on 2026-12-20; browser QA remains pending.
 - [x] Import the Villena transit scenery packages through Upload Manager, including the corrected La Solana v02 clean ZIP; user confirmed import on 2026-12-20. Browser verification of the corrected La Solana asset remains pending.
