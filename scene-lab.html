@@ -492,9 +492,11 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  if(sceneIds[scene]==='juans-garden'){
   const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait';const glamourReturning=maricarmen.walkPreview?.phase==='glamour-to-juan';const glamourIdle=maricarmen.glamour&&!maricarmen.walkPreview;const mariFrame=mariHidden?null:maricarmen.walkPreview?(glamourReturning?maricarmenGlamourWalk.left:maricarmenBikiniWalk.left)[maricarmen.walkFrame]:(glamourIdle?maricarmenGlamourIdle:maricarmenFrames[maricarmen.frame]);
   if(mariFrame&&mariFrame.complete&&mariFrame.naturalWidth>0){
-   actors.push({footY:MARICARMEN_FOOT_Y,draw(){
-    const dh=MARICARMEN_RENDER_HEIGHT,dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkPreview?maricarmen.walkX:(glamourIdle?maricarmen.walkX:MARICARMEN_X);
-    ctx.save();if(glamourReturning){ctx.translate(mx,MARICARMEN_FOOT_Y);ctx.scale(-1,1);ctx.drawImage(mariFrame,-dw/2,-dh,dw,dh);}else ctx.drawImage(mariFrame,mx-dw/2,MARICARMEN_FOOT_Y-dh,dw,dh);ctx.restore();
+   const mariDef=(currentSceneDefinition()?.characters||[]).find(ch=>ch.id==='maricarmen');
+   const mariX=mariDef?.spawn?.x??MARICARMEN_X,mariY=mariDef?.spawn?.y??MARICARMEN_FOOT_Y,mariHeight=mariDef?.scale?.height??MARICARMEN_RENDER_HEIGHT;
+   actors.push({footY:mariY,draw(){
+    const dh=mariHeight*characterScale(mariY)*sceneScale('npc'),dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkPreview?maricarmen.walkX:(glamourIdle?maricarmen.walkX:mariX);
+    ctx.save();if(glamourReturning){ctx.translate(mx,mariY);ctx.scale(-1,1);ctx.drawImage(mariFrame,-dw/2,-dh,dw,dh);}else ctx.drawImage(mariFrame,mx-dw/2,mariY-dh,dw,dh);ctx.restore();
    }});
   }
  }
@@ -539,7 +541,7 @@ sceneVisuals.drawForeground(fctx,sceneIds[scene]);
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
-function objectAt(mx,my){if(sergioActive()){const sh=190*characterScale(sergio.y)*sceneScale('npc'),sw=sh*.8;if(mx>=sergio.x-sw*.6&&mx<=sergio.x+sw*.6&&my>=sergio.y-sh&&my<=sergio.y+8)return 'Sergio';}if(sceneIds[scene]==='juans-garden'&&mx>=MARICARMEN_X-75&&mx<=MARICARMEN_X+75&&my>=MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT&&my<=MARICARMEN_FOOT_Y)return 'MariCarmen';if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){if(sergioActive()){const sh=190*characterScale(sergio.y)*sceneScale('npc'),sw=sh*.8;if(mx>=sergio.x-sw*.6&&mx<=sergio.x+sw*.6&&my>=sergio.y-sh&&my<=sergio.y+8)return 'Sergio';}const mariDef=(currentSceneDefinition()?.characters||[]).find(ch=>ch.id==='maricarmen');if(mariDef){const mariX=mariDef.spawn.x,mariY=mariDef.spawn.y,mariHeight=mariDef.scale?.height||MARICARMEN_RENDER_HEIGHT;if(mx>=mariX-75&&mx<=mariX+75&&my>=mariY-mariHeight&&my<=mariY)return 'MariCarmen';}if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyHit=scene===0&&flags.drawer&&!flags.keyTaken&&mx>=30&&mx<=98&&my>=375&&my<=425;if(keyHit)return 'Brass key';const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit,isKey){
  if(hit&&Array.isArray(hit.approach)&&hit.approach.length)return hit.approach;
  if(isKey||hit.name==='Bedside table'||hit.name==='Bedside drawer')return [{x:185,y:470},{x:190,y:505}];
