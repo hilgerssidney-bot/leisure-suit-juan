@@ -636,3 +636,11 @@ Next: inventory the actual canonical scene IDs and classify each as indoor/outdo
 ## Scene Lab exit destination rule — 20 Dec 2026
 
 User requirement: when authoring a scene in Scene Lab, the author must be able to specify exactly where each physical exit (door, gate, stairs, window, passage, etc.) leads. This includes selecting the destination world location/canonical scene and the target entry point in that scene. Directionality, exit type/travel mode, availability conditions and unavailable feedback are authored explicitly. Reverse links are not automatic. No destination may be inferred or defaulted. Indoor door connections are distinct from the outdoor scooter travel system. The existing prototype Bedroom → El Pirata transition is not approved world canon and must not be assumed as the intended connection. See docs/WORLD_TRAVEL_SYSTEM.md and docs/PRODUCTION_RULEBOOK.md section 16. Design requirement documented; no editor/code implementation yet.
+
+
+## Scene inventory update — El Pirata outdoor classification, 20 Dec 2026
+
+- User confirmed `el-pirata` is an **outdoor** location for the world/travel system.
+- Place its electric rental scooter (*patinete eléctrico*) **at the terrace**. This must be authored in Scene Lab; it is not yet implemented as a scene object/hotspot.
+- Current canonical scene inventory contains `bedroom` and `el-pirata`. Bedroom indoor/outdoor classification is still awaiting user confirmation.
+- This does not approve any route from Bedroom to El Pirata. The legacy transition adapter remains compatibility behavior only, not world canon.
