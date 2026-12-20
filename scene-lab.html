@@ -109,7 +109,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">SCENE LAB&nbsp; · &nbsp;DEVELOPMENT TEST BUILD</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
 <div id="controls" aria-label="Game controls"><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><div id="save-load" hidden><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
-<div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
+<div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and continue exploring Villena.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/exit-editor.js"></script>
@@ -137,7 +137,7 @@ if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('befo
 ctx.imageSmoothingEnabled=false;
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBarman=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBarman.src=assetUrl('assets/el-pirata.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
+const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),keyImg=new Image(),portraitJuan=new Image(),portraitBobi=new Image(),portraitNigel=new Image();keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');portraitBobi.src=assetUrl('assets/characters/bobi/bobi-speaker-portrait-v2.png');portraitNigel.src=assetUrl('assets/characters/nigel/nigel-speaker-portrait.png');
 // Bóbi uses independent transparent sprite frames and an independent navigation actor.
 const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=assetUrl('assets/characters/bobi/bobi-idle.png');
 const bobiWalkFrames=Array.from({length:6},(_,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl('assets/characters/bobi/bobi-walk-0'+(i+1)+'.png');return image;});
@@ -147,7 +147,7 @@ const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scen
 const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
 const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
 Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=assetUrl(src)});
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,bar:false,keyTaken:false};
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const maricarmen={frame:0,lastFrameAt:0,paused:false,interaction:false,resumeAt:0,walkPreview:null,walkX:430,walkFrame:0,walkLastFrameAt:0,glamour:false};
@@ -253,9 +253,7 @@ function createSceneLabHotspots(def){
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
   if(source.id==='bedside-drawer')hit.use=()=>{if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key.')}else say('The drawer is already open. The brass key is still inside.')};
-  if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){scene=1;exitEditor.setScene(sceneIds[scene]);x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan steps out and heads for El Pirata.')}else say('The bedroom door is locked. Juan needs a key.')};
-  if(source.id==='bar-door')hit.use=()=>{scene=0;exitEditor.setScene(sceneIds[scene]);flags.windowOpen=true;x=850;y=440;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;say('Juan heads back to his room. The window is open, with Villena’s castle visible beyond it.')};
-  if(source.id==='barman')hit.talk=()=>{say('BARMAN: “Buenas. What would you like to know?”');openDialogueMenu()};
+  if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){say('The bedroom door is unlocked. Its destination is not yet assigned in the playable runtime.')}else say('The bedroom door is locked. Juan needs a key.')};
   if(source.id==='sergio')hit.talk=()=>openSergioConversation();
   if(source.id==='bathroom-door')hit.use=()=>say('The bathroom is behind this door. Its interior will be authored as a separate scene.');
   if(source.id==='garden-doors')hit.use=()=>say('The garden is just outside. Its scene and arrival point are not connected yet.');
@@ -278,8 +276,8 @@ document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
 labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
  renderScaleEditor();
-function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isBarman=name==='BARMAN',isMari=name==='MARICARMEN',isSergio=name==='SERGIO';const who=isBarman?'BARMAN':isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBarman?portraitBarman.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBarman?'76% 45%':isBobi?'50% 100%':isNigel?'50% 50%':'50% 10%';portrait.style.objectFit='cover'}
-function say(s,speaker){status.textContent=s;setSpeaker(speaker||(s.startsWith('BARMAN:')?'BARMAN':'JUAN'))}
+function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isMari=name==='MARICARMEN',isSergio=name==='SERGIO';const who=isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBarman?portraitBarman.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBobi?'50% 100%':isNigel?'50% 50%':'50% 10%';portrait.style.objectFit='cover'}
+function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN')}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
 function showContextMenu(hit,isKey,clientX,clientY){
@@ -498,7 +496,7 @@ function approachPoints(hit,isKey){
  if(hit.name==='Bedroom door')return [{x:120,y:430},{x:120,y:480},{x:120,y:360}];
  if(hit.name==='Window')return [{x:350,y:400},{x:350,y:430},{x:320,y:400}];
  if(hit.name==='Dresser')return [{x:470,y:450},{x:470,y:490},{x:730,y:450}];
- if(hit.name==='Barman')return [{x:600,y:440},{x:450,y:440},{x:760,y:440}];
+ 
  if(hit.name==='Bar door')return [{x:180,y:440},{x:180,y:490},{x:180,y:380}];
  if(hit.name==='Menu board')return [{x:780,y:360},{x:780,y:410},{x:760,y:360}];
  if(hit.name==='Counter')return [{x:500,y:440},{x:150,y:440},{x:820,y:440}];
@@ -515,7 +513,7 @@ function performAction(hit,isKey){
  }
  if(hit&&hit.name==='Nigel'&&(verb==='LOOK'||verb==='TALK')){nigel.interaction=true;nigel.paused=true;nigel.walking=false;nigel.path=[];if(verb==='LOOK')say('Nigel is a small, fluffy Coton de Tuléar with a permanently irritated expression. He is Bóbi’s best friend, although he often wonders why.','NIGEL');else say('Nigel: “What now, Juan? I was enjoying a quiet moment.”','NIGEL');return;}
   if(hit&&hit.name==='Bóbi'&&(verb==='LOOK'||verb==='TALK')){bobi.interaction=true;bobi.paused=true;bobi.walking=false;bobi.path=[];if(verb==='LOOK')say('Bóbi is a miniature whirlwind on four slender legs. He looks at Juan with bright eyes and an expression that promises trouble.','BOBI');else if(verb==='TALK')say('Bóbi: “Waf! Waf! (Blij kwispelend.)”','BOBI');else say('Bóbi tilts his head.','BOBI');return;}
- if(hit&&hit.name==='Barman'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('BARMAN');else if(hit&&hit.name==='Nigel'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('NIGEL');else setSpeaker('JUAN');
+ if(hit&&hit.name==='Nigel'&&(verb==='LOOK'||verb==='TALK'))setSpeaker('NIGEL');else setSpeaker('JUAN');
  if(selectedItem){
   if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
   useInventoryItem(selectedItem,hit);return;
@@ -542,7 +540,7 @@ function performAction(hit,isKey){
    'Window':flags.windowOpen?'The window is open.':'The window is closed.',
    
    'Bedroom door':flags.bedroomDoorOpen?'The bedroom door is open.':'The bedroom door is closed.',
-   'Bar door':flags.barDoorOpen?'The bar door is open.':'The bar door is closed.','Bookcase cupboard':flags.bookcaseCabinetOpen?'The lower cupboard doors are open.':'The lower cupboard doors are closed.'
+   'Bookcase cupboard':flags.bookcaseCabinetOpen?'The lower cupboard doors are open.':'The lower cupboard doors are closed.'
   };
   say(hit.look+(stateText[hit.name]?' '+stateText[hit.name]:''));return
  }
@@ -550,7 +548,7 @@ function performAction(hit,isKey){
  if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
   if(hit&&hit.name==='Small metal lockbox'){say('The lockbox is firmly locked. Juan recognises it as his father’s. The keyhole looks too new for such an old box. He should keep it in mind.');return}
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bar door':'barDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
+  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
   if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
   if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
   if(flags[stateKey]){say(hit.name+' is already open.');return}
@@ -620,7 +618,7 @@ walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk
 Object.entries(bedroomStateLayers).forEach(([key,img])=>{
  img.onerror=()=>{say('SCENE LAYER ERROR: '+key+' failed to load. Check the uploaded asset path: '+bedroomStatePaths[key])};
 });
-[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBarman,portraitBobi,portraitNigel,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenFrames,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBobi,portraitNigel,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenFrames,bedroomBumpMap].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
