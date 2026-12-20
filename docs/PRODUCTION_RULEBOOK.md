@@ -544,3 +544,11 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Scene Lab is the authoring source; the World Registry validates/indexes these links and must not invent or silently change them.
 - Scene QA must verify each exit's destination, target entry point, arrival facing/position, unlock conditions, unavailable feedback and return route where one is intended.
 - The prototype Bedroom-to-El Pirata door transition is not approved world canon. Do not preserve or reintroduce that destination unless the user explicitly approves it.
+
+
+## MariCarmen — character continuity
+
+- MariCarmen is a confirmed adult NPC: Dutch, 45, petite and blonde, Juan's friend with benefits.
+- Preserve two approved brief-level outfit states: a bikini while working in the garden, and a glamorous night-out look. Keep the same recognisable face, hairstyle and silhouette between states.
+- Keep all depictions non-explicit. Do not infer exclusivity, jealousy or deeper romantic commitment from the friends-with-benefits relationship.
+- Visual design and final sprite production require the user's approval of the character sheet before assets are produced.
