@@ -48,3 +48,14 @@ test('same-scene development loop is explicit and does not require a scene reloa
     edge:'left',direction:'right',anchor:{x:505,y:500}
   });
 });
+
+test('travel plan includes two ordered Villena transit scenes with opposing directions',()=>{
+ const plan=createTravelPlan({sourceScene:scene('source'),destinationScene:scene('destination'),arrivalPoint:{x:180,y:492}});
+ assert.equal(plan.transitStages.length,2);
+ assert.deepEqual(JSON.parse(JSON.stringify(plan.transitStages.map(({id,direction,entryEdge,exitEdge})=>({id,direction,entryEdge,exitEdge})))),[
+  {id:'villena-street',direction:'left',entryEdge:'right',exitEdge:'left'},
+  {id:'villena-plaza',direction:'right',entryEdge:'left',exitEdge:'right'}
+ ]);
+ assert.match(plan.transitStages[0].background,/LSJ_Patinette_Transit_01_Villena_Street\.png$/);
+ assert.match(plan.transitStages[1].background,/LSJ_Patinette_Transit_02_Villena_Plaza\.png$/);
+});
