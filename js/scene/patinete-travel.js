@@ -1,6 +1,10 @@
 /* Shared, scene-independent screen-direction contract for patinete travel. */
 (function(root){
   'use strict';
+  const TRANSIT_STAGES=Object.freeze([
+    Object.freeze({id:'villena-street',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_01_Villena_Street.png',direction:'left',entryEdge:'right',exitEdge:'left'}),
+    Object.freeze({id:'villena-plaza',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_02_Villena_Plaza.png',direction:'right',entryEdge:'left',exitEdge:'right'})
+  ]);
   const SCREEN_DIRECTION=Object.freeze({
     departure:Object.freeze({edge:'left',direction:'left'}),
     arrival:Object.freeze({edge:'left',direction:'right'})
@@ -14,10 +18,11 @@
       sourceSceneId:sourceScene.id,
       destinationSceneId:destinationScene.id,
       sameScene:sourceScene.id===destinationScene.id,
+      transitStages:TRANSIT_STAGES.map(stage=>Object.freeze({...stage})),
       requiresSceneReload:sourceScene.id!==destinationScene.id,
       departure:Object.freeze({...SCREEN_DIRECTION.departure}),
       arrival:Object.freeze({...SCREEN_DIRECTION.arrival,anchor:Object.freeze({x:arrivalPoint.x,y:arrivalPoint.y})})
     });
   }
-  root.LSJPatineteTravel=Object.freeze({SCREEN_DIRECTION,createTravelPlan});
+  root.LSJPatineteTravel=Object.freeze({SCREEN_DIRECTION,TRANSIT_STAGES,createTravelPlan});
 })(window);
