@@ -206,6 +206,15 @@ A travel feature is not complete until:
 9. Regression-test existing scenes and gameplay; browser-test; obtain user visual approval.
 10. Deploy only with the separately required explicit Production approval.
 
+## Sergio's citywide patinete rental business — user-confirmed story, 2026-12-20
+
+- Sergio has started a new electric patinete rental business.
+- Rental patinetes are stationed at multiple locations throughout the city. This establishes a story reason for distributed scooter access points, but does not mean every outdoor scene automatically receives one; each placement remains explicitly authored.
+- Sergio offers Juan an access card for **25 rides** in exchange for **one orange**.
+- The orange is intended to come from the orange pickup in Juan's Living Room. Confirm the canonical inventory item ID and persistence before implementing the trade.
+- The access card's exact runtime representation, ride decrement rules, eligibility/availability, and save persistence are not yet specified.
+- This is story canon, not evidence that scooter rental, card inventory, travel UI or the World Registry is implemented.
+
 ## 9. Current status
 
 - User approved the world scope Villena and El Morrón, scooter travel at selected outdoor locations, and a visible mount/ride-out/ride-in/brake/dismount sequence for scooter journeys. Walking scene-to-scene exits are also valid.
