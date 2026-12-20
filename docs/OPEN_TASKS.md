@@ -422,3 +422,12 @@ Last reconciled: 2026-12-19
 - [x] Correct stale adapter assertion for the now-canonical Bed target.
 - [x] Restore Garden cast constraint: Bóbi is the only roaming pet; Nigel is absent from Juan's Garden.
 - [ ] Verify the full Scene Lab CI suite after both corrections.
+
+
+### Runtime interaction migration — 20 Dec 2026
+
+- [x] Validate canonical hotspot action declarations against each hotspot's authored verbs.
+- [x] Carry canonical action IDs/state keys through the runtime hotspot adapter.
+- [x] Use the canonical Bedroom door action ID for its existing locked-door gate without changing the legacy transition.
+- [x] Add schema/adapter regression coverage and trigger CI on `index.html` changes.
+- [ ] Migrate remaining verb dispatch and object-state handling in small tested slices; preserve existing gameplay and do not infer scene exits.
