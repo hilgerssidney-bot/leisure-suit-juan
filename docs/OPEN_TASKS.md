@@ -640,3 +640,13 @@ Last reconciled: 2026-12-20
 - [ ] Implement a route-preview host that animates Juan at approved 140% scale across each screen, exits at the authored edge, then enters the destination from the left.
 - [ ] Wire the tested sequence to the playable runtime only after route preview QA and ride-card/source/destination prerequisites are complete.
 - [ ] Run Scene Lab CI and verify the bridge sequence tests pass. No production deployment without explicit approval.
+
+
+## Parked patinete visual render — 20 Dec 2026
+
+- Scene Lab now loads `assets/patinette/juan-patinette-parked.png` and draws it as a depth-sorted scene actor when the canonical scene definition declares `scooter.present`.
+- Outside Juan's Garden retains the approved parked position `(790,465)` and approach point `(730,500)`. The existing hotspot and object record are reused; no duplicate scooter hotspot was added.
+- Rendering uses the scene foot-Y scale curve and sorts against Juan/NPC actors by foot Y. Juan therefore naturally draws in front when his foot position is lower on screen.
+- GitHub commits: renderer `415248b`; regression assertion `e828a66`.
+- Current image is a concept asset based on the approved model's visual cues, not yet user-approved as an exact match to the canonical ride scooter. User asked to proceed with a best-effort design. Visual comparison in the browser is still required.
+- Next: wait for GitHub Pages deployment, reload Scene Lab with cache refresh, select Outside Juan's Garden, inspect size/ground contact/occlusion, then adjust only from user screenshot feedback. No Cloudflare Worker deployment or runtime `USE PATINETTE` integration is included in this change.
