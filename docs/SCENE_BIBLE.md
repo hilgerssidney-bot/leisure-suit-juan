@@ -170,3 +170,13 @@ The user supplied the following intended location list for the game world. Prese
 - Current canonical Scene Bible/Scene Registry remains the four existing scenes only: Bedroom, Living Room, Garden and Outside Juan's Garden.
 - The eight named additions (Supermercado Olandi, Ferri, Bar Luis, Baraca, Castillo de la Atalaya, Plaza de Santiago, Teatro Chapí and Cabezo Redondo) are planning entries only. Do not create scene IDs, backgrounds, hotspots, exits, scooter placements, map coordinates or travel routes until each is separately designed/approved.
 - El Pirata remains fully removed by explicit user decision and is not restored by this inventory.
+
+
+## Scooter location selection — user-confirmed 20 Dec 2026
+
+The user selected outdoor list items 2, 3 and 5 as scooter locations:
+- Castillo de la Atalaya — scooter location approved in principle; scene and exact scooter placement are still planned.
+- Plaza de Santiago — scooter location approved in principle; scene and exact scooter placement are still planned.
+- Cabezo Redondo — scooter location approved in principle; scene and exact scooter placement are still planned.
+
+The other two entries in the supplied outdoor list, Juan's Garden and Teatro Chapí, are not selected as scooter locations by this decision. The existing separate canonical scene Outside Juan's Garden retains its already-authored parked patinete. This approval identifies locations where rental scooters should be present; it does not define scooter coordinates, approach points, map coordinates, travel edges, routes or animation assets. Do not add these planned locations to canonical scene data until their scenes are authored.
