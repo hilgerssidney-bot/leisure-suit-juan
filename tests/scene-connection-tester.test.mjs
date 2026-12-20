@@ -15,6 +15,7 @@ test('connection tester validates canonical exits without touching gameplay runt
   assert.match(source,/TRAVEL THROUGH EXIT/);
   assert.match(source,/Scene Lab test only/);
   assert.match(source,/validateAll\(\)/);
+  assert.match(source,/returnExits=\(result\.destination\.exits\|\|\[\]\)\.filter\(candidate=>candidate\.destinationSceneId===result\.source\.id\)/);
   assert.doesNotMatch(source,/playerSave|localStorage/);
 });
 test('all authored exit arrivals resolve to concrete coordinates and facing',()=>{
