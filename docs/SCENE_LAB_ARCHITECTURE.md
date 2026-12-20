@@ -133,3 +133,10 @@ The first shared-schema slice is committed:
 - Returning to the previous scene restores Juan beside the exact exit rectangle he originally left. The history is a stack, so multi-scene backtracking restores each doorway in order.
 - If there is no unique reverse exit, the tester uses the authored target entry point rather than guessing which door is intended. This fallback is reported in the tester.
 - Arrival history exists only in the Scene Lab tester instance. It does not modify canonical scene definitions, Cloudflare drafts, player saves, or the playable game runtime.
+
+## Collapsible Scene Lab tools — 20 Dec 2026
+
+- The Exit Editor, Character Scale, World Location & Patinete editor, and Connection Tester are each wrapped in their own native `<details>` accordion with an accessible summary.
+- All four tool panels start collapsed so the scene canvas and core game controls remain the visual focus. Opening a panel preserves its existing DOM IDs, editor state, event handlers, autosave behavior, and cloud-sync behavior.
+- Scene selection and reset controls remain visible in the compact top toolbar. The accordion layout is presentation-only and does not change game runtime behavior or scene data.
+- Regression coverage verifies all four wrappers and the accordion structure.
