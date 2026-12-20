@@ -129,6 +129,8 @@ Last reconciled: 2026-12-19
 
 ## World Map & Patinete Travel System — approved design, 20 Dec 2026
 
+- [x] Add injected runtime orchestration bridge for the travel lifecycle; add regression tests and load it in the runtime HTML. This is infrastructure only; no playable travel adapter, routes, credits persistence or animation integration is claimed.
+
 - [x] Record user-approved direction: the world is Villena and El Morrón; explicitly selected outdoor locations may have a scooter; Juan can also walk through authored physical exits. Patinete travel requires Sergio's valid ride card, uses one credit per journey, mounts Juan before opening the scooter's separate navigation window, then ride-out, ride-in, brake and reverse-mount dismount.
 - [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 - [x] Inventory current canonical scenes and record El Pirata as outdoor, with its rental scooter placed at the terrace (user-confirmed 20 Dec 2026). Bedroom is user-confirmed indoor; its exit destination remains unassigned.
