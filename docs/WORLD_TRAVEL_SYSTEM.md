@@ -212,7 +212,11 @@ A travel feature is not complete until:
 - Rental patinetes are stationed at multiple locations throughout the city. This establishes a story reason for distributed scooter access points, but does not mean every outdoor scene automatically receives one; each placement remains explicitly authored.
 - Sergio offers Juan an access card for **25 rides** in exchange for **one orange**.
 - The orange is intended to come from the orange pickup in Juan's Living Room. Confirm the canonical inventory item ID and persistence before implementing the trade.
-- The access card's exact runtime representation, ride decrement rules, eligibility/availability, and save persistence are not yet specified.
+- The 25-ride card contains 24 freely selectable journeys plus one reserved final return journey.
+- When exactly one ride remains, the destination selector must only allow travel back to the designated return location where Sergio is stationed. No other destination may be selected with that final ride.
+- The final return location is the specific place where Sergio stands and issued the card; author its canonical scene/location ID and arrival anchor explicitly. Do not infer it from Sergio's NPC ID or from a scene name.
+- After the return journey is completed, the card has zero rides remaining and cannot initiate another journey.
+- The exact runtime representation, ride decrement timing, cancellation/refund behavior and save persistence remain to be designed.
 - This is story canon, not evidence that scooter rental, card inventory, travel UI or the World Registry is implemented.
 
 ## 9. Current status
