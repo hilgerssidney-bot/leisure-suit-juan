@@ -652,3 +652,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Its physical exit destination and target entry point still need explicit authoring in Scene Lab. The destination may be another indoor or an outdoor location, but it has not yet been chosen.
 - Do not infer Bedroom → El Pirata from the legacy prototype transition. It is not approved world canon.
 - Inventory now confirmed: `bedroom` = indoor; `el-pirata` = outdoor with scooter at the terrace. Scooter presence is optional at other outdoor locations; walking exits can connect scenes via left/right scene edges.
+
+
+
+## Bedroom exit source audit — 20 Dec 2026
+
+- Current canonical source has one physical-exit candidate: `bedroom-door`, hotspot bounds x=845, y=35, width=115, height=335 on the right side of the Bedroom canvas.
+- Scene Lab still contains a legacy USE adapter that switches to El Pirata at (120,510) when `flags.roomkey` is true. This is not approved world connectivity; do not carry it into the new World Registry or canonical exit destination.
+- The Bedroom door object's anchor is `{x:40,y:350}` and its interaction points are near the left side, inconsistent with the right-side hotspot bounds. Reconcile against the actual artwork before using these values for exit geometry.
+- Window and balcony shutters are interaction/state hotspots only, not defined as exits. No canonical exit record/destination/target entry binding exists yet.
+- Bedroom destination remains unassigned. No code was changed during this audit.
