@@ -4,7 +4,9 @@ Last reconciled: 2026-12-19
 
 ## Active
 - [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and El Pirata retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
-- [ ] Design and implement secure authenticated cloud persistence and an explicit reviewed GitHub commit/publish action for Scene Lab exit data. Do not silently merge incomplete or unapproved destinations into canonical scene data.
+- [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
+- [ ] Deploy the Worker API to Production after explicit approval, then verify cloud connect/save/restore from Scene Lab on mobile and desktop.
+- [ ] Build a dedicated reviewed GitHub publish workflow for complete exit patches. Do not silently merge incomplete or unapproved destinations into canonical scene data.
 - [ ] Verify the Scene Lab fix deployed from commit `d4259773d52094a78f757d10af0857d9c2db00a7`: canonical six-frame GIF path, cache-busting query strings and visible asset-load errors. User reports the old sunglasses Juan and sliding/no animation; do not mark fixed without visual confirmation.
 - [ ] Repair visible OPEN/CLOSE rendering for dresser drawers, wardrobe and bedroom door. Verify each supplied R2 overlay is fetched and aligned to the 960×540 scene; clicks changing flags/status alone do not count as a working visual state.
 - [ ] Rebuild the open-window composition so the opening is genuinely transparent and the Villena castle/outside view remains visible. A transparent overlay placed over a background that already contains closed glass/shutters is not sufficient.
@@ -158,3 +160,12 @@ Last reconciled: 2026-12-19
 - [ ] Validate draft scene IDs, exit count, unique IDs, rectangle geometry and payload size server-side.
 - [ ] Run Worker dry-run and Scene Lab CI; review CORS/auth behaviour before deployment.
 - [ ] Production Worker deployment requires explicit approval. GitHub canonical publish remains a separate reviewed action.
+
+## Scene Lab cloud draft sync — code implemented, deployment pending
+
+- [x] Worker KV draft API scoped to `bedroom` and `el-pirata`, with existing Upload Manager password authentication, exact GitHub Pages CORS allow-list for the draft endpoint, payload-size limits, unique exit IDs, 960×540 bounds and enum validation.
+- [x] Scene Lab cloud connection control. Password stays in tab memory and the password input is cleared after the connection attempt. Local drafts are preserved when present; cloud drafts restore on a browser profile without a local draft.
+- [x] CI validation for Scene Lab and Worker bundle was triggered on the latest source commit `a5ef4d9`; Scene Lab validation passed. Worker bundle dry-run is still running at handoff.
+- [ ] Cloudflare Worker Production deployment and live API smoke test. Not deployed yet.
+- [ ] End-to-end test of cloud save/restore across two devices/browser profiles.
+- [ ] Direct GitHub publish is not implemented. Current safe flow remains copy patch into project chat, review it, then apply to canonical GitHub scene data.
