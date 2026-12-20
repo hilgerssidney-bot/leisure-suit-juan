@@ -642,5 +642,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 
 - User confirmed `el-pirata` is an **outdoor** location for the world/travel system.
 - Place its electric rental scooter (*patinete eléctrico*) **at the terrace**. This must be authored in Scene Lab; it is not yet implemented as a scene object/hotspot.
-- Current canonical scene inventory contains `bedroom` and `el-pirata`. Bedroom indoor/outdoor classification is still awaiting user confirmation.
+- Current canonical scene inventory contains `bedroom` and `el-pirata`. Bedroom is now user-confirmed **indoor**. Its exit destination remains unassigned.
 - This does not approve any route from Bedroom to El Pirata. The legacy transition adapter remains compatibility behavior only, not world canon.
+
+
+## Scene inventory update — Bedroom indoor classification, 20 Dec 2026
+
+- User confirmed `bedroom` (Villena bedroom) is an **indoor** location. No scooter is assigned there.
+- Its physical exit destination and target entry point still need explicit authoring in Scene Lab. The destination may be another indoor or an outdoor location, but it has not yet been chosen.
+- Do not infer Bedroom → El Pirata from the legacy prototype transition. It is not approved world canon.
+- Inventory now confirmed: `bedroom` = indoor; `el-pirata` = outdoor with scooter at the terrace. Scooter presence is optional at other outdoor locations; walking exits can connect scenes via left/right scene edges.
