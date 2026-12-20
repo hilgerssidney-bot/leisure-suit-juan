@@ -143,7 +143,7 @@
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
-      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"from-juans-garden",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,position:{x:755,y:465},approach:{x:700,y:500}},
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"from-juans-garden",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,position:{x:850,y:465},approach:{x:800,y:500}},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
       walkable:[poly("outside-garden-street",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
@@ -157,12 +157,12 @@
       objects:[
         {id:"juans-garden-gate",name:"Juan's garden gate",anchor:{x:400,y:310},interactionPoints:[{x:475,y:410},{x:520,y:410}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
         {id:"sergio",name:"Sergio",anchor:{x:675,y:430},interactionPoints:[{x:540,y:470},{x:560,y:490}],layer:"characters",verbs:["LOOK","TALK","GIVE"]},
-        {id:"rental-patinete",name:"Parked patinete",anchor:{x:755,y:465},interactionPoints:[{x:700,y:500},{x:810,y:500}],layer:"characters",verbs:["LOOK","USE"]}
+        {id:"rental-patinete",name:"Parked patinete",anchor:{x:850,y:465},interactionPoints:[{x:800,y:500},{x:900,y:500}],layer:"characters",verbs:["LOOK","USE"]}
       ],
       hotspots:[
         rect("juans-garden-gate","Juan's garden gate",280,130,245,245,"The same garden gate Juan just came through. The view is now from the street side.",["LOOK","USE","OPEN","CLOSE"],{approach:[{x:475,y:410},{x:520,y:410}]}),
         rect("sergio","Sergio",600,270,155,220,"Sergio, Juan's neighbour, stands outside having a smoke. He seems in no particular hurry.",["LOOK","TALK","GIVE"],{approach:[{x:540,y:470},{x:560,y:490}]}),
-        rect("rental-patinete","Parked patinete",720,375,155,145,"A parked electric patinete. It is not yet connected to the travel system.",["LOOK","USE"],{approach:[{x:700,y:500},{x:810,y:500}]})
+        rect("rental-patinete","Parked patinete",775,375,155,145,"A parked electric patinete. It is not yet connected to the travel system.",["LOOK","USE"],{approach:[{x:800,y:500},{x:900,y:500}]})
       ],
       exits:[
         {id:"exit-01",name:"Poort",bounds:{x:339,y:185,width:130,height:181},destinationSceneId:"juans-garden",targetEntryPointId:"start",exitType:"gate",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"}
