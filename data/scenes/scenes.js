@@ -174,7 +174,9 @@
         poly("garden-boundary-wall-and-gate",[{x:0,y:0},{x:960,y:0},{x:960,y:345},{x:0,y:345}]),
         poly("right-shade-tree",[{x:900,y:0},{x:960,y:0},{x:960,y:440},{x:920,y:440}])
       ],
-      characters:[],
+      characters:[
+        {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio-walk-0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+".png")},scale:{height:190}}
+      ],
       entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"}],
       objects:[
         {id:"juans-garden-gate",name:"Juan's garden gate",anchor:{x:400,y:310},interactionPoints:[{x:475,y:410},{x:520,y:410}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
