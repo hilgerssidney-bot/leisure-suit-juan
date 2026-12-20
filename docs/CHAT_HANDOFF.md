@@ -1511,3 +1511,13 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Ride height currently uses the existing walk sprite's frame height and scene depth scale, retaining the current actor floor anchor. Ride rendering waits for the walk sprite to load. No approach/mount/departure/dismount hooks or navigation bridge are activated.
 - Added `tests/patinete-actor-renderer.test.mjs` and added both actor-renderer and ride-animation tests to Scene Lab CI.
 - Scope boundary: canonical playable runtime remains Bedroom-only; Outside Juan's Garden is not yet a playable runtime scene. This change does not enable USE PATINETE, alter saves/inventory, or deploy Cloudflare Production. GitHub Actions Scene Lab CI run #247 passed (96 tests, 0 failures). Browser visual QA remains pending.
+
+
+## Patinette sprite baseline normalization — 20 Dec 2026
+
+- User approved normalizing the eight ride PNGs by adding transparent top padding to frames whose scooter sat higher in the original 272×724 canvas.
+- Prepared asset-only ZIP `Juan_Patinette_Ride_Animation_v02_normalized_assets.zip` with eight normalized 272×685 RGBA frames, rebuilt 2176×685 sheet and looping GIF. Source artwork is translated only, never scaled or deformed. Original v01 assets remain unchanged in their earlier package.
+- Per-frame vertical offsets (source frames 01–08): +85, +15, −20, −23, +86, +85, −15, −3 px. All visible wheel baselines now align to the bottom row.
+- Updated `patinete-preview.html` to use the canonical `RideAnimation.draw()` bottom anchor again, with height multiplier 685/724 to retain visual scale. Cache version v5. Tests and QA docs updated.
+- GitHub commits: preview `5c06e31775f64d0225c19189c34731a28363dd14`; tests `932a987df08d91c76153b810adafdb2d91daed0c`; QA `5e4d96be1ee91cc7bc1d7a65902750586b962b7c`; task list `4de4cc8aff9f4474cc8d751ee8bd3b4bee021de7`.
+- Pending user action: import v02 ZIP via Upload Manager to replace canonical binary assets. Then hard-refresh Patinette Preview and browser-test playback at several scales. No Cloudflare Worker deployment, playable runtime integration, route change or save-state change performed.
