@@ -2,10 +2,10 @@
 (function(root){
   'use strict';
   class PatineteRuntimeBridge{
-    constructor({travelManager,navigation,onApproach=()=>{},onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
+    constructor({travelManager,navigation,onApproach=()=>{},onMount=()=>{},onDeparture=()=>{},onSceneTransition=()=>{},onTransitScene=()=>{},onArrival=()=>{},onDismount=()=>{},onComplete=()=>{},onError=()=>{}}={}){
       if(!travelManager||!navigation)throw new Error('travelManager and navigation are required');
       this.travel=travelManager;this.navigation=navigation;
-      this.hooks={onApproach,onMount,onDeparture,onSceneTransition,onArrival,onDismount,onComplete,onError};
+      this.hooks={onApproach,onMount,onDeparture,onSceneTransition,onTransitScene,onArrival,onDismount,onComplete,onError};
       this.busy=false;this.context=null;
     }
     start(context){
@@ -49,8 +49,18 @@
     departed(){
       this.expect('departing');
       this.travel.departed();
-      const destination=this.travel.world.get(this.travel.session.destinationLocationId);
+      this.runTransitStage(0);
+    }
+    runTransitStage(index){
+      this.expect('in-transit');
       const plan=this.travel.session.plan;
+      const stages=plan.transitStages||[];
+      if(index<stages.length){
+        const stage=stages[index];
+        this.hooks.onTransitScene({stage,index,total:stages.length,plan,complete:()=>this.runTransitStage(index+1)});
+        return;
+      }
+      const destination=this.travel.world.get(this.travel.session.destinationLocationId);
       if(plan.sameScene){
         this.arrived();
         return;
