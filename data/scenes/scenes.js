@@ -130,7 +130,7 @@
       states:{
         bookcaseCabinet:{initial:"open",closedAsset:"assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png",animation:{type:"crossfade",durationMs:220},visual:"base-art-is-open"}
       },
-      depth:{scaleByFootY:[{y:350,scale:.70},{y:540,scale:.98}],layers:["background","behind-characters","characters","foreground"]}
+      depth:{scaleByFootY:[{y:350,scale:.70},{y:540,scale:.98}],actorScaleMultiplier:.90,layers:["background","behind-characters","characters","foreground"]}
     }
   ];
 })(window);
