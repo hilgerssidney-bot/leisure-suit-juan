@@ -1521,3 +1521,11 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Updated `patinete-preview.html` to use the canonical `RideAnimation.draw()` bottom anchor again, with height multiplier 685/724 to retain visual scale. Cache version v5. Tests and QA docs updated.
 - GitHub commits: preview `5c06e31775f64d0225c19189c34731a28363dd14`; tests `932a987df08d91c76153b810adafdb2d91daed0c`; QA `5e4d96be1ee91cc7bc1d7a65902750586b962b7c`; task list `4de4cc8aff9f4474cc8d751ee8bd3b4bee021de7`.
 - Pending user action: import v02 ZIP via Upload Manager to replace canonical binary assets. Then hard-refresh Patinette Preview and browser-test playback at several scales. No Cloudflare Worker deployment, playable runtime integration, route change or save-state change performed.
+
+## Patinette preview rollback — 20 Dec 2026
+- User rejected v02 normalized assets: first frame feet clipped and ride cycle appeared to jump more.
+- v02 package incorrectly reduced frame canvas from 724 to 685 px while applying vertical shifts, cropping source artwork.
+- Prepared `Juan_Patinette_Ride_Animation_v03_original_frames.zip` with exact original v01 PNGs/sheet/GIF; eight frames are 272×724.
+- Preview page restored to original full-height draw, removed 685/724 scale multiplier, cache v6-original. Re-import v03 via Upload Manager is still required to replace imported v02 assets.
+- Original artwork's wheel silhouette baseline is consistent near y=582–583, but Juan's torso pose intentionally changes height. Do not claim that padding alone resolves torso bob. Next art fix must preserve entire frame and align rider upper body relative to scooter, or revise sprite artwork.
+- No production Worker deployment and no playable runtime integration.
