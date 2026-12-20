@@ -20,6 +20,15 @@ Last reconciled: 2026-12-19
 - [ ] Recheck PRs #3, #5 and #6, current branch heads and Cloudflare deployment status before deciding merge/deployment steps.
 
 ## Juan's Garden — blockout v01
+- [x] User approved the proposed composition and walk-plane.
+- [x] Prepare 960×540 blockout background and JSON-free asset-only ZIP with exact `assets/scenes/scene-03-juans-garden/` path.
+- [ ] User imports `SC03_Juans_Garden_Blockout_assets_v01.zip` through Production Upload Manager.
+- [ ] After import confirmation, update canonical garden background asset path and verify asset delivery in browser.
+- [ ] Browser QA: Juan routes to house door, road gate, flower bed and flowerpot; Bóbi and Nigel roam independently without crossing obstacles or blocking interactions.
+- [ ] Integrate MariCarmen's gardening animation as a scene actor and verify placement/scale against the retained flowering shrub.
+- [ ] Review final scene art, hotspots and interaction states with user before marking scene complete.
+
+
 - [x] Prepare provisional 960×540 composition and walk-plane proposal: rear house facade, left-side house door, right-side road gate, central flower bed/shrub, foreground route, flowerpot find, and independent Nigel/Bóbi roaming zones.
 - [x] User approved the composition and walk-plane.
 - [x] Add Juan's Garden as a Scene Lab `draft` with 960×540 walk-plane, initial obstacle geometry, entry point, house-door/gate/flower-bed/MariCarmen/pot hotspots, and Bóbi/Nigel actor definitions. No exit destinations were invented.
