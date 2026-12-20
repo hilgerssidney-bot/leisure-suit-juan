@@ -1300,3 +1300,10 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added `js/scene/runtime-scene-state-layers.js` to resolve canonical Bedroom states to the same layer names used by Scene Lab. Playable runtime now loads the existing five layer paths through the Worker asset endpoint and draws active layers over the background.
 - Wired canonical OPEN/CLOSE states for dresser, wardrobe, window and bedroom door. Added the missing playable Wardrobe hotspot, mapped to canonical Scene Registry bounds. Bedroom door OPEN still respects the key lock; USE retains its existing transition behavior. Drawer remains logical-only as authored.
 - Added resolver tests and expanded hotspot mapping tests; Scene Lab CI workflow now includes the new test file/module. Browser QA and successful CI are still pending. No Cloudflare production deployment was requested or performed.
+
+
+## Scene catalog status correction — 20 Dec 2026
+
+- User clarified the intended Scene Lab catalog: four active scenes are Juan’s Bedroom (`bedroom`), Juan’s Living Room (`living-room`), Juan’s Garden (`juans-garden`) and Outside Juan’s Garden (`outside-juans-garden`).
+- El Pirata (`el-pirata`) is a draft and must not be offered as an active exit destination.
+- The Scene Bible catalog is the source used by the Worker to validate scene authoring and active exit destinations. Scene status does not create route connections or promote the legacy runtime.
