@@ -223,3 +223,20 @@ Last reconciled: 2026-12-19
 - [ ] Confirm latest Scene Lab CI and Pages deployment.
 - [ ] User imports/applies the ZIP via Production Upload Manager.
 - [ ] Browser QA: verify closed overlay loads, lockbox is hidden when closed, cupboard reopens, and transitions look clean on desktop/mobile.
+
+
+## MariCarmen NPC-004 full asset production — 20 Dec 2026
+
+- [x] Design master v02 approved; user GO received for full production.
+- [x] Inspect current Juan master canvas reference (360×540 PNG).
+- [x] Create 8 glamour walk-right transparent PNG frames at 360×540.
+- [x] Create 8 mirrored glamour walk-left PNG frames; mark as mirrored fallback pending review.
+- [x] Verify RGBA alpha, non-empty bounds, common canvas and foot baseline; create 180 ms preview GIFs, contact sheet and manifest.
+- [x] Upload asset-only ZIP MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip to Dropbox Deliverables and verify completion.
+- [ ] Create garden/bikini walk cycles and independently authored directional movement sets.
+- [ ] Create idle and talk/lipsync cycles for both outfits.
+- [ ] Create individual facial-expression portraits and in-game speaker portraits.
+- [ ] Create required static poses, turnarounds and interaction animations.
+- [ ] Complete per-file and animation QA; revise manifest and production package.
+- [ ] Import via Production Upload Manager; integrate and visually test in game.
+- [ ] Obtain user's in-game visual approval before marking MariCarmen game-ready.
