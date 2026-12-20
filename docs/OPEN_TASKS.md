@@ -576,3 +576,10 @@ Last reconciled: 2026-12-20
 - [ ] Obtain/record an explicitly approved second scooter departure location before authoring scooter route edges. Do not infer a placement at Juan's Garden.
 - [ ] Implement ride-card issue/trade and persistent Game State after the Living Room orange item and inventory interaction are in the playable runtime.
 - [ ] Integrate the tested travel infrastructure into the production runtime, then add authored ride-in/ride-out and dismount animation hooks.
+
+
+## User-confirmed world location inventory — 20 Dec 2026
+- [x] Record the user's indoor/outdoor location list in the Scene Bible and project handoff.
+- [ ] Design the eight planned locations individually before adding them to the canonical Scene Bible/Scene Registry: Supermercado Olandi; Ferri; Bar Luis, Avenida de la Constitución; Baraca, Plaza de Santiago; Castillo de la Atalaya; Plaza de Santiago; Teatro Chapí; Cabezo Redondo.
+- [ ] For each new location, confirm scene concept/art direction and gameplay purpose before authoring scene geometry, hotspots, entry points or exits.
+- [ ] Only after scene authoring, separately approve world-map placement, scooter presence and directed route connections. Do not infer these from outdoor classification.
