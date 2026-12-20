@@ -395,3 +395,14 @@ Last reconciled: 2026-12-19
 - [ ] Wire the selector to the Travel Manager from the canonical playable runtime after mount animation completes.
 - [ ] Integrate ride-out/ride-in/dismount animations, scene switching, Sergio card inventory state and persistent player save state.
 - [ ] Author world-location map coordinates and route connections only when each location/connection is approved; no guessed geography.
+
+
+## Canonical runtime hotspot geometry — 20 Dec 2026
+
+- [x] Add an explicit adapter mapping the current Bedroom and El Pirata interaction hotspots to canonical Scene Registry IDs.
+- [x] Use canonical bounds, LOOK text and authored approach points where available.
+- [x] Preserve legacy-only decorative hotspot rectangles and existing custom interaction handlers.
+- [x] Add adapter tests and include module/test in Scene Lab CI path filters and test command.
+- [ ] Verify the new CI run and inspect any failures before calling this slice complete.
+- [ ] Continue migration of gameplay actions/state into canonical scene data in small tested slices; do not remove legacy handlers until their behavior is represented and tested.
+- [ ] Keep playable scope limited to Bedroom and El Pirata until additional scenes and transitions are explicitly integrated and approved.
