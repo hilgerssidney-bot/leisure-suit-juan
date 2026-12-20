@@ -1171,3 +1171,14 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added and loaded the shared `js/scene/patinete-travel.js` contract. It exposes universal left-edge departure/arrival metadata and a travel-plan builder that validates a destination-local arrival anchor.
 - Added regression tests and wired them into the Scene Lab GitHub Actions validation workflow.
 - This does not implement a playable scooter journey. Mount/dismount animation, mounted navigation UI, Travel Manager, credit handling, scene transition choreography and authored route edges remain outstanding.
+
+
+## Scene connection validation foundation — 20 Dec 2026
+
+- Rechecked the latest `main` source before continuing the patinete work. Canonical scene definitions still have empty `exits` arrays; the legacy Bedroom-to-El Pirata adapter is not approved world connectivity.
+- Added `SceneRegistry.validateConnections()` to verify that each authored exit points to a registered destination scene and an entry-point ID actually authored by that destination.
+- The validator is deliberately non-authoring: it never creates exits, destinations or reverse links.
+- Added `tests/scene-connection-validation.test.mjs` and wired it into Scene Lab CI, including push path filters.
+- Deployment run `50619839882` completed successfully (GitHub Pages). No Cloudflare production deployment was performed.
+- Not yet verified: CI result for the new connection-validation commit series. Do not mark the tests as passed until the latest workflow run is checked.
+- Next: verify CI, then continue only with explicit user-approved route/entry authoring. Do not invent a Bedroom destination, route graph or Sergio return location.
