@@ -854,3 +854,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Created 180 ms looping preview GIFs, contact sheet and assets/characters/maricarmen/manifest.json recording completed and pending categories.
 - Asset-only ZIP: MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip; uploaded and verified at /Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip (2,005,832 bytes).
 - Batch status: technically packaged; not yet imported through Upload Manager or visually approved in game. Full NPC package remains in progress. Pending: garden walk, directional views, both outfit idle/talk cycles, individual expressions and speaker portraits, turnarounds, interaction poses, runtime integration and QA.
+
+
+## Scene lifecycle: planned, draft and active — 20 Dec 2026
+
+- Scene Bible entries now use four statuses: `planned` (catalogue only), `draft` (Scene Lab authoring), `active` (eligible playable scene and exit destination), and `archived` (hidden/blocked).
+- Scene Lab lists only `draft` and `active` entries that also have a full canonical definition in `data/scenes/scenes.js`. A catalog entry alone does not fabricate a scene definition.
+- Draft scenes without final artwork can point their background at `assets/scenes/scene-draft-placeholder.svg`. They still require valid geometry, walkable area and an entry point.
+- Worker cloud drafts are allowed for draft/active scenes. Exit destinations must be active. Planned and archived IDs cannot be used for cloud authoring.
+- Important limitation: changing a scene to `active` in the catalog is currently a GitHub catalog edit, not yet a one-click Publish action inside Scene Lab. Automated publish workflow remains open.
+- Commits: Worker status handling `862a7cb`, placeholder art `4f902ac`, Worker authoring guard `3087b65`, Scene Lab filter `07343c9`, tests `756ddee`.
