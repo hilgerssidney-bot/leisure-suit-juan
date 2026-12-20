@@ -38,6 +38,14 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
 
 
+## Juan's Garden — blockout art v01 prepared — 20 Dec 2026
+
+- User approved the proposed composition and walk-plane.
+- Created a 960×540 painted blockout background with the house door on the left, central flower bed and retained flowering shrub, terracotta pot/find location, right-side road gate and clear foreground walking area.
+- Asset package prepared: `SC03_Juans_Garden_Blockout_assets_v01.zip`; contains only `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png` (no JSON or README).
+- The image is not yet imported into the Cloudflare asset store. Keep the existing draft placeholder reference until the user confirms Upload Manager import; then switch the canonical background path and browser-test visual alignment.
+- This is blockout artwork, not final approved scene art. MariCarmen's in-game gardening actor integration and final prop/state overlays remain outstanding.
+
 ## Juan's Garden — blockout proposal v01 — 20 Dec 2026
 
 Status: proposed layout for user review; not approved canonical geometry.
