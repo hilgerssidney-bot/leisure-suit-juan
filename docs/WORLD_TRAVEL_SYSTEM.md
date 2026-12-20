@@ -209,3 +209,17 @@ A travel feature is not complete until:
 - User approved the concept: electric rental scooter/patinette at every outdoor location, destination chosen through scooter navigation, scene rolls out/in during travel, world scope is Villena and El Morrón.
 - This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, ride/mount/dismount animation assets, source code or deployment have been implemented.
 - Next dependency: establish the canonical location inventory and which scenes are outdoor/indoor before authoring routes or map markers.
+
+
+## 9. Canonical scene inventory — user confirmation, 2026-12-20
+
+Current canonical scene data contains two scenes:
+
+| Scene ID | Current display name | Environment classification | Scooter placement | Status |
+|---|---|---|---|---|
+| `bedroom` | Villena bedroom | Not yet confirmed by user | Not applicable unless reclassified as outdoor | Existing canonical scene; 13 hotspots |
+| `el-pirata` | El Pirata bar | **Outdoor** (user-confirmed) | **At the terrace** | Existing canonical scene; 12 hotspots |
+
+El Pirata is treated as an outdoor location for the world/travel inventory. Its electric rental scooter (*patinete eléctrico*) must be authored at the terrace, not inside the bar. This is a scene-inventory decision; the scooter object/hotspot and navigation behavior have not yet been implemented in Scene Lab. Do not infer the final world-map coordinates, route connections, or other location names from this classification.
+
+The Bedroom environment classification remains open and must be confirmed separately. The current legacy Bedroom ↔ El Pirata transition is not thereby approved as world-travel connectivity.
