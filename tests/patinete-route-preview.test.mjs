@@ -31,8 +31,8 @@ test('existing animation preview links to the expanded route test',async()=>{
 test('individual transit screen tests stop at their own exit edge',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
  assert.match(html,/if\(stopAfter===phase\)/);
- assert.match(html,/Transit screen 1 complete/);
- assert.match(html,/Transit screen 2 complete/);
+ assert.match(html,/stages=\[catalog\[which-1\]\]/);
+ assert.match(html,/stopAfter=1/);
 });
 
 test('route phase transition does not assign an undeclared phaseStarted variable',async()=>{
@@ -95,7 +95,7 @@ test('destination arrival always enters from left and clamps at scooter parking 
  assert.match(html,/function startArrivalFromLeft\(\)\{startPhase\(stages\.length\+1,-180\)/);
  assert.match(html,/Destination approach: entering from LEFT/);
  assert.match(html,/x=Math\.min\(target,x\+step\)/);
- assert.match(html,/Arrival complete: Juan entered from the LEFT, stopped at the parked patinette anchor/);
+ assert.match(html,/Arrival: Juan has reached the temporary Outside Juan’s Garden scooter approach anchor/);
  assert.match(html,/const backgrounds=Array\.from\(\{length:stages\.length\+2\}/);
 });
 
@@ -104,5 +104,5 @@ test('flow preview uses canonical world data and the dedicated scooter arrival e
  assert.match(html,/LSJSceneWorldIndex\.buildWorldRegistry\(sceneRegistry\)/);
  assert.match(html,/connection\.entryPointId==='patinete-arrival'/);
  assert.match(html,/arrivalAnchor=scene\.entryPoints\.find\(point=>point\.id==='patinete-arrival'\)/);
- assert.match(html,/p\.complete\(\),arrivalAnchor\.x/);
+ assert.match(html,/animate\('arrival',-160,1,p\.complete,arrivalAnchor\.x\)/);
 });
