@@ -843,3 +843,14 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - New scene procedure: add an active entry to `scene-bible.json` and a complete canonical scene definition to `data/scenes/scenes.js`. No Worker allowlist edit is needed. The catalog does not invent exits or approve world connectivity.
 - Commits: catalog `7f956c3`, Worker `1216d41`, Scene Lab selector `8f5a258` and ordering correction `92ce050`, cloud regression tests `f5bf36d`, Scene Bible docs `3799238`.
 - Remaining verification: automated CI, production Worker deployment, and live cloud GET/PUT checks against all three active scene IDs.
+
+
+## MariCarmen production — first animation batch — 20 Dec 2026
+
+- User said GO for full production. Master design v02 remains approved; garden bikini and glamour outfit are the two canonical appearance states. Pantyhose are part of the glamour look only.
+- Inspected current GitHub Juan asset assets/juan-idle-front.png: 360×540 PNG. Used this as the registered full-body canvas reference for the first MariCarmen batch; do not assume this proves every renderer path uses this source.
+- Generated an 8-frame glamour walk-right source strip, separated into eight individual PNG frames. Removed the generated checkerboard background and verified each PNG is RGBA, 360×540, with non-empty alpha bounds. Common foot baseline y=530.
+- Created 8 mirrored walk-left PNGs from the right-facing sequence. This is a technical mirrored fallback, not an independently authored left-facing animation; clutch/handedness should be reviewed before final approval.
+- Created 180 ms looping preview GIFs, contact sheet and assets/characters/maricarmen/manifest.json recording completed and pending categories.
+- Asset-only ZIP: MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip; uploaded and verified at /Leisure Suit Juan/Deliverables/MariCarmen_NPC-004_Production_Part01_GlamourWalk.zip (2,005,832 bytes).
+- Batch status: technically packaged; not yet imported through Upload Manager or visually approved in game. Full NPC package remains in progress. Pending: garden walk, directional views, both outfit idle/talk cycles, individual expressions and speaker portraits, turnarounds, interaction poses, runtime integration and QA.
