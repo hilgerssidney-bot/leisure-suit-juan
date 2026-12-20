@@ -467,3 +467,11 @@ Last reconciled: 2026-12-19
 - [x] Set Bedroom, Living Room, Juan’s Garden and Outside Juan’s Garden to `active` in the Scene Bible catalog.
 - [x] Set El Pirata to `draft`; it remains authorable in Scene Lab but is not eligible as an exit destination.
 - [ ] Verify the Scene Lab/Worker production deployment and test saving a draft for each active scene; confirm El Pirata is selectable for authoring but rejected as an exit destination.
+
+
+## Patinete automation — Scene Lab → World Registry
+- [x] Add a deterministic world-index builder that reads explicit canonical Scene Registry metadata and explicitly authored exits; never invent destinations or reciprocal routes.
+- [ ] Add Scene Lab controls/schema for per-scene world-location metadata, environment, scooter presence/access, map coordinates and exit travel metadata; preserve draft-vs-canonical separation.
+- [ ] Define how cloud Scene Lab drafts are reviewed/published into canonical scene data before they can feed the runtime world index.
+- [ ] Explicitly approve and author selectable outdoor destinations, scooter placements, route connections and target entry anchors. Sergio's card-issuing/return location remains unassigned.
+- [ ] Integrate the built World Registry with the runtime bridge, player travel state, authored animations and scene transitions; do not enable USE PATINETE before these dependencies exist.
