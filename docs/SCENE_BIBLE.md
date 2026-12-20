@@ -30,10 +30,10 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | ID | Name | Status | Region | Environment |
 |---|---|---|---|---|
 | `bedroom` | Juan’s Bedroom · Villena | active | Villena | indoor |
-| `el-pirata` | El Pirata · Costa Blanca | active | Costa Blanca | outdoor |
+| `el-pirata` | El Pirata · Costa Blanca | draft | Costa Blanca | outdoor |
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
-| `juans-garden` | Juan’s Garden · Villena | draft | Villena | outdoor |
-| `outside-juans-garden` | Outside Juan’s Garden · Villena | draft | Villena | outdoor |
+| `juans-garden` | Juan’s Garden · Villena | active | Villena | outdoor |
+| `outside-juans-garden` | Outside Juan’s Garden · Villena | active | Villena | outdoor |
 
 ## Important boundary
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
@@ -106,3 +106,10 @@ Approval gate: review and approve the composition and walk-plane before authorin
 - Scene definition now references the first idle, six walk and four talk frames at `assets/characters/sergio/`.
 - Sergio is stationary at spawn (x=675,y=470), facing Juan's arrival side. The scene uses a 190px authored character height as a first scale estimate; confirm visually in production.
 - Sprite frames were extracted from the generated first-pass sheet by removing its near-white background. They are a working sprite set, not a final pixel-perfect recreation of the Library master sheet. Inspect alpha edges, frame baselines and motion in Scene Lab after import.
+
+
+## Scene status update — 20 Dec 2026
+
+- User confirmed the four currently approved Scene Lab scenes should be active: Juan’s Bedroom, Juan’s Living Room, Juan’s Garden and Outside Juan’s Garden.
+- El Pirata is intentionally `draft`, not an active exit destination.
+- This changes Scene Bible availability/exit validation only. It does not by itself approve new exits, route connections, or playable-runtime integration.
