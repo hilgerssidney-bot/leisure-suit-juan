@@ -1388,3 +1388,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - No route edges, exits, Sergio return location or playable travel behavior were added. Existing exits are unchanged.
 - Commit: `352d73bf47f79c234d12a39bacd91ba41bbd1c3d`. Regression assertion added; CI verification pending.
 - Cloudflare draft save was not performed: this environment has no authenticated browser session or Upload Manager credential. Canonical GitHub data now contains the reviewed known values, so no user action is required to preserve this metadata.
+
+
+## Scene Lab transition simulator — 20 Dec 2026
+
+- User clarified they want to actually test scene transitions in Scene Lab, not only validate destination IDs.
+- Connection Tester now provides LOAD SOURCE SCENE, CHECK CONNECTION and TRAVEL THROUGH EXIT. Travel switches the Scene Lab canvas to the destination and places Juan at the exact authored target entry point (x/y/facing).
+- This is temporary Scene Lab test behavior only. It deliberately does not modify the existing playable runtime, player save data, Cloudflare drafts or canonical scene definitions.
+- Remaining QA: validate in the deployed Scene Lab browser that each authored exit visibly transitions and Juan appears at the correct entry point. This does not yet test clicking the exit rectangle in the scene itself.
