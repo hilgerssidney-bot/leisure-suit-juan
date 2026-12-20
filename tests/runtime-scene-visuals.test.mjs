@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const window={};
 vm.runInNewContext(fs.readFileSync(new URL('../js/scene/runtime-scene-visuals.js',import.meta.url),'utf8'),{window});
 const {RuntimeSceneVisuals}=window.LSJRuntimeSceneVisuals;
-class FakeImage{constructor(){this.complete=true;this.naturalWidth=960;this.src='';}}
-const makeScene=()=>({id:'room',size:{width:960,height:540},maps:{bump:'bump.png'},states:{cabinet:{initial:'closed',closedAsset:'closed.png',openAsset:'open.png'}}});
+class FakeImage{constructor(){this.complete=true;this.naturalWidth=960;this.naturalHeight=540;this.src='';}}
+const makeScene=()=>({id:'room',size:{width:960,height:540},background:{src:'background.png'},maps:{bump:'bump.png'},states:{cabinet:{initial:'closed',closedAsset:'closed.png',openAsset:'open.png'}}});
 const registry={get:id=>id==='room'?makeScene():null};
 test('runtime scene visuals resolve state overlays and bump maps from canonical scene data',()=>{
  const visuals=new RuntimeSceneVisuals({sceneRegistry:registry,assetUrl:path=>'/assets/'+path,ImageCtor:FakeImage});
