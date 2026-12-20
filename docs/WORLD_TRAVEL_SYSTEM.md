@@ -317,7 +317,7 @@ A fresh read of `data/scenes/scenes.js` on `main` confirms five canonical scene 
 | `outside-juans-garden` | Outside Juan's Garden · Villena | Outdoor street scene | Parked patinete is present; production scene approved by user on 2026-12-20 | Approved for production and included in the outdoor destination pool; explicit route connection, gate linkage and travel arrival/departure anchors remain to be authored |
 
 Rules from this audit:
-- The only explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in the draft Outside Juan's Garden scene. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
+- The explicitly recorded scooter placements in this inventory are El Pirata's terrace and the parked patinete in production-approved Outside Juan's Garden. Do not infer scooter placement at Juan's Garden or any other outdoor scene.
 - User approved Outside Juan's Garden for production on 2026-12-20; include it in the approved outdoor destination pool. Its parked patinete remains a scene object/interaction target and is not proof that the scooter travel runtime is implemented.
 - Indoor scenes are never patinete destinations. Outdoor classification alone does not guarantee that a location is a valid destination or has a scooter.
 - Outside Juan's Garden is now approved for production and inclusion in the outdoor destination pool. Do not publish its route edge or finalize map placement until its explicit connections and destination entry/departure anchors are authored.
