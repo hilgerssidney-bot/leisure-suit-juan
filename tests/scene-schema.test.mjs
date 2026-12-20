@@ -42,9 +42,15 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.ok(room.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
   const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
   for(const actor of room.characters)assert.ok(navigator.isWalkable(room,actor.spawn),actor.name+' spawn must be walkable');
-  assert.ok(navigator.findPath(room,room.entryPoints[0],{x:780,y:420}).length>0,'Juan should be able to route toward the garden doors');
-  assert.ok(room.hotspots.some(h=>h.id==='bathroom-door'));
+  assert.ok(navigator.findPath(room,room.entryPoints[0],{x:780,y:385}).length>0,'Juan should be able to route toward the garden doors');
+  assert.ok(navigator.findPath(room,room.entryPoints[0],{x:350,y:380}).length>0,'Juan should be able to pass behind the sofa toward the bedroom door');
+  assert.ok(room.hotspots.some(h=>h.id==='bedroom-door'));
   assert.ok(room.hotspots.some(h=>h.id==='garden-doors'));
+  assert.ok(room.hotspots.some(h=>h.id==='orange-bowl'&&h.verbs.includes('PICK UP')));
+  assert.ok(room.hotspots.some(h=>h.id==='lockbox'&&h.verbs.includes('OPEN')));
+  assert.ok(!room.hotspots.some(h=>h.id==='coffee-table'||h.id==='armchair'||h.id==='sideboard'));
+  assert.ok(!room.obstacles.some(o=>o.id==='coffee-table'||o.id==='armchair'||o.id==='sideboard'));
+  assert.equal(room.states.bookcaseCabinet.initial,'open');
   assert.ok(room.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
