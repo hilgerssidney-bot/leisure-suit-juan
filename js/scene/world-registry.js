@@ -48,6 +48,7 @@
       if(!source||!Number.isFinite(ridesRemaining)||ridesRemaining<=0)return [];
       const discovered=new Set(discoveredLocationIds);
       return (source.connections||[]).filter(connection=>{
+        if(connection.travelMode!=='scooter')return false;
         const target=this.get(connection.to);
         if(!target)return false;
         if(connection.requiresDiscovery!==false&&!discovered.has(target.id))return false;
