@@ -74,7 +74,10 @@ test('Exit Editor autosaves drafts independently per scene and restores them on 
   assert.match(source,/hasOwnProperty\.call\(this\.drafts,this\.scene\.id\)/);
   assert.match(source,/this\.persist\(\);this\.render\(\)/);
   assert.match(source,/this\.persist\(\);this\.renderStatus\(\);this\.paint\(\)/);
-  assert.match(source,/EXPORT PROJECT DATA/);
+  assert.match(source,/COPY PROJECT PATCH/);
+  assert.match(source,/DOWNLOAD BACKUP/);
+  assert.match(source,/projectPatch\(\)/);
+  assert.match(source,/clipboard\.writeText/);
   assert.match(source,/format:'lsj-scene-exit-patch-v1'/);
 });
 
