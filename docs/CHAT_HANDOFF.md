@@ -1214,6 +1214,6 @@ Implementation note: the current production `index.html` runtime is still a lega
 - It accepts a source location, dynamically supplied destination records and optional remaining ride count. It has no fixed destinations list.
 - Only authored normalized map coordinates (`x/y` from 0–100) become map markers. Missing/invalid/out-of-range coordinates leave a destination in the selectable text list rather than inventing a position.
 - Includes marker/list selection, confirm, cancel and Escape cancellation. Confirm callback returns the selected destination ID; Travel Manager must still validate it.
-- Added `tests/patinete-navigation.test.mjs`; wired it into Scene Lab CI and push filters.
+- Added `tests/patinete-navigation.test.mjs`; wired it into Scene Lab CI and push filters. Run #146 (`50621189179`), job `156198998079`, passed: 47 tests, 47 passed, 0 failed.
 - This is a reusable interface foundation, not a playable travel flow. The UI is loaded but not yet opened by the legacy runtime; no location records/routes, mount/ride/dismount animation or player inventory/save integration has been added.
 - Next: verify CI, then integrate the UI and Travel Manager with a canonical playable runtime and authored actor animations. Do not invent map coordinates or routes.
