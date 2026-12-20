@@ -65,7 +65,7 @@ try{
  bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({
   travelManager:new LSJTravelManager.TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation:nav,
   onApproach:complete=>{add('Juan walks from the garden gate to the parked patinette.');animate('approach',505,1,complete);},
-  onMountAnimation:({complete})=>{phase='mounted';x=scooterPosition.x;ride.reset();draw();add('Juan zit op de patinette. Navigatiesysteem opent over 3 seconden.');mountTimer=window.setTimeout(()=>{mountTimer=0;add('3 seconden voorbij. Navigatiesysteem opent.');complete();},3000);},
+  onMountAnimation:({complete})=>{phase='mounted';x=scooterPosition.x;ride.reset();draw();add('Juan zit op de patinette. Navigatiesysteem opent over 3 seconden.');mountTimer=window.setTimeout(()=>{mountTimer=0;add('2 seconden voorbij. Navigatiesysteem opent.');complete();},2000);},
   onMount:()=>{phase='mounted';x=scooterPosition.x;draw();add('CITY RIDES geopend.');},
   onDeparture:p=>{add('Departure from the parked position.');animate('departure',scooterPosition.x,-1,p.complete);},
   onTransitScene:transit,onArrival:arrival,onDismount:dismount,
