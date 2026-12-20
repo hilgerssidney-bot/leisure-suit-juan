@@ -14,7 +14,7 @@ const scenes=context.window.LSJSceneData;
 test('canonical scenes register and preserve reviewed Cloudflare exits and scale drafts',()=>{
   const registry=new SceneRegistry();
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
-  assert.deepEqual(registry.validateConnections(),[]);
+  assert.deepEqual(Array.from(registry.validateConnections()),[]);
   const byId=id=>registry.get(id);
   const exits=scene=>JSON.parse(JSON.stringify(byId(scene).exits));
   assert.deepEqual(exits('bedroom'),[{
