@@ -67,6 +67,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/travel-manager.js"></script>
 <script src="js/scene/patinete-navigation.js"></script>
 <script src="js/scene/patinete-runtime-bridge.js"></script>
+<script src="js/scene/runtime-scene-state.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
@@ -119,12 +120,13 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 const sceneIds=['bedroom','el-pirata'];
+const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
-function saveGame(){const data={scene,items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.')}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=d.scene||0;items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();say('Saved game loaded.')}catch(e){say('No saved game found.')}}
+function saveGame(){const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);items=Array.isArray(d.items)?d.items:[];x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;flags={...flags,...d.flags};path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 function setSpeaker(name){if(!portrait||!speakerName)return;const who=name==='BARMAN'?'BARMAN':'JUAN';speakerName.textContent=who;portrait.src=who==='BARMAN'?portraitBarman.src:portraitJuan.src;portrait.style.objectPosition=who==='BARMAN'?'76% 45%':'center center';portrait.style.objectFit='cover'}
