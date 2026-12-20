@@ -90,7 +90,7 @@ test('Worker provides authenticated per-scene draft GET and PUT with strict scen
   assert.match(worker,/Unknown scene/);
   assert.match(worker,/getSceneBible/);
   assert.match(worker,/sceneIds\.has\(sceneId\)/);
-  assert.match(worker,/sceneIds\.has\(exit\.destinationSceneId\)/);
+  assert.match(worker,/sceneIds\.get\(exit\.destinationSceneId\)!==\"active\"/);
   assert.doesNotMatch(worker,/\['bedroom','el-pirata','living-room'\]/);
   assert.doesNotMatch(worker,/\[\"bedroom\",\"el-pirata\",\"living-room\"\]/);
 });
