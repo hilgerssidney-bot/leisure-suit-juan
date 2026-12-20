@@ -102,25 +102,48 @@ async function getSceneBible(env,url){
     return entries;
   }catch{return null;}
 }
+function validSceneTravelMetadata(value){
+  if(value.worldLocation!==undefined&&value.worldLocation!==null){
+    const meta=value.worldLocation;
+    if(!meta||typeof meta!=="object"||Array.isArray(meta))return "World location must be an object or null.";
+    if(typeof meta.id!=="string"||! /^[a-z0-9-]{1,64}$/.test(meta.id))return "World location needs a valid ID.";
+    if(typeof meta.name!=="string"||!meta.name.trim()||meta.name.length>120)return "World location needs a short name.";
+    if(!["indoor","outdoor"].includes(meta.environment))return "World location environment must be indoor or outdoor.";
+    if(meta.scooterAccess!==undefined&&typeof meta.scooterAccess!=="boolean")return "Scooter access must be true or false.";
+    if(meta.map!==undefined&&meta.map!==null&&(!meta.map||!Number.isFinite(meta.map.x)||!Number.isFinite(meta.map.y)||meta.map.x<0||meta.map.x>100||meta.map.y<0||meta.map.y>100))return "Map coordinates must be between 0 and 100.";
+  }
+  if(value.scooter!==undefined&&value.scooter!==null){
+    const scooter=value.scooter;
+    if(!scooter||typeof scooter!=="object"||Array.isArray(scooter))return "Scooter metadata must be an object or null.";
+    if(scooter.present!==true||typeof scooter.id!=="string"||! /^[a-z0-9-]{1,64}$/.test(scooter.id))return "A present scooter needs a valid stable ID.";
+    for(const key of ["position","approach"]){const point=scooter[key];if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>960||point.y<0||point.y>540)return "Scooter "+key+" point must be inside the 960×540 scene.";}
+  }
+  if(value.worldLocation?.scooterAccess===true&&(value.worldLocation.environment!=="outdoor"||value.scooter?.present!==true))return "Scooter access requires an outdoor scene with a physically present scooter.";
+  return null;
+}
 async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
-  if(!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.exits))return "Expected an exits array.";
-  if(value.exits.length>100)return "Maximum 100 exits per scene.";
-  const ids=new Set();
-  for(const exit of value.exits){
-    if(!exit||typeof exit!=="object"||typeof exit.id!=="string"||!/^[-a-z0-9]{1,64}$/i.test(exit.id))return "Every exit needs a valid ID.";
-    if(ids.has(exit.id))return "Exit IDs must be unique within a scene.";ids.add(exit.id);
-    if(typeof exit.name!=="string"||exit.name.length>120)return "Every exit needs a short name.";
-    const b=exit.bounds;
-    if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
-    for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
-    if(exit.destinationSceneId&&sceneIds.get(exit.destinationSceneId)!=="active")return "Destination scene must be active.";
-    if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
-    if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
-    if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
+  if(!value||typeof value!=="object"||Array.isArray(value))return "Expected a scene draft object.";
+  if(!Array.isArray(value.exits)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits or travel metadata.";
+  if(value.exits!==undefined){
+    if(!Array.isArray(value.exits))return "Expected an exits array.";
+    if(value.exits.length>100)return "Maximum 100 exits per scene.";
+    const ids=new Set();
+    for(const exit of value.exits){
+      if(!exit||typeof exit!=="object"||typeof exit.id!=="string"||!/^[-a-z0-9]{1,64}$/i.test(exit.id))return "Every exit needs a valid ID.";
+      if(ids.has(exit.id))return "Exit IDs must be unique within a scene.";ids.add(exit.id);
+      if(typeof exit.name!=="string"||exit.name.length>120)return "Every exit needs a short name.";
+      const b=exit.bounds;
+      if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
+      for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
+      if(exit.destinationSceneId&&sceneIds.get(exit.destinationSceneId)!=="active")return "Destination scene must be active.";
+      if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
+      if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
+      if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
+    }
   }
-  return null;
+  return validSceneTravelMetadata(value);
 }
 async function sceneDraft(request,env,url,sceneId){
   const key="scene-exit-draft:v1:"+sceneId;
@@ -133,9 +156,19 @@ async function sceneDraft(request,env,url,sceneId){
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
     let body;try{const raw=await request.text();if(raw.length>65536)return sceneResponse({error:"Draft is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
     const problem=await validSceneDraft(sceneId,body,sceneIds);if(problem)return sceneResponse({error:problem},400,request);
-    const serialized=JSON.stringify({sceneId,exits:body.exits,updatedAt:new Date().toISOString(),format:"lsj-scene-exit-draft-v1"});
-    if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
-    try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,updatedAt:JSON.parse(serialized).updatedAt},200,request)}catch{return sceneResponse({error:"Could not save scene draft."},503,request)}
+    try{
+      const previousRaw=await env.ASSET_STORE.get(key);
+      let previous={};if(previousRaw){try{previous=JSON.parse(previousRaw)||{}}catch{return sceneResponse({error:"Stored scene draft is invalid JSON; export and repair it before saving."},503,request)}}
+      const merged={sceneId,...previous};
+      if(body.exits!==undefined)merged.exits=body.exits;
+      if(body.worldLocation!==undefined)merged.worldLocation=body.worldLocation;
+      if(body.scooter!==undefined)merged.scooter=body.scooter;
+      merged.updatedAt=new Date().toISOString();merged.format="lsj-scene-draft-v2";
+      const serialized=JSON.stringify(merged);
+      if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
+      await env.ASSET_STORE.put(key,serialized);
+      return sceneResponse({ok:true,sceneId,updatedAt:merged.updatedAt,format:merged.format},200,request);
+    }catch{return sceneResponse({error:"Could not save scene draft."},503,request)}
   }
   try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),draft:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not load scene draft."},503,request)}
 }
