@@ -12,3 +12,10 @@ test('patinette preview remains isolated and uses canonical scene and ride asset
  assert.match(html,/player saves/);
  assert.match(html,/Face left/);
 });
+
+test('patinette preview compensates scale against the scooter deck ground anchor', async()=>{
+ const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
+ assert.match(html,/const visualFootY=footY\+height\*0\.055/);
+ assert.match(html,/transparent lower margin/);
+ assert.match(html,/20261220-patinette-preview-v2/);
+});
