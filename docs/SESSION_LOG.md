@@ -138,3 +138,17 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Recorded the planned home group as Bedroom (existing, indoor), Living Room (new, indoor) and Garden (new, outdoor).
 - Interpreted “three locations in Villena” as the home/location grouping, not as classifying the garden as an indoor environment.
 - No scene IDs, assets, hotspots, exits, entry anchors, route links or code changes were made.
+
+
+## 2026-12-20 — Juan's Living Room Scene Lab integration
+
+- Inspected current GitHub `main`, Scene Lab, scene schema, navigation, rulebook, handoff and scene asset workflow before implementation.
+- Generated a clean living-room background plate without a baked interface, then built the SC02 v02 asset-only package at 960×540 with bump/normal, walkable, depth and hotspot-ID maps, annotated floorplan and manifest.
+- Uploaded and verified `/Leisure Suit Juan/Deliverables/SC02_LivingRoom_assets_v02.zip` in Dropbox (1,057,266 bytes). Production Upload Manager import remains a user action.
+- Added canonical `living-room` scene data with 13 hotspots, walkable/obstacle polygons, entry point, depth curve, and two local door hotspots. Bathroom and garden doors have no destination binding because those scenes and arrival anchors are not yet authored.
+- Added Bóbi and Nigel as active roaming actors with existing sprite assets and scene-specific spawn points.
+- Added the Living Room as Scene Lab's third selectable scene, background loading and bump image compositing, cache-busting and door feedback.
+- Extended scene-schema tests to assert three scenes, Living Room map references, NPC configuration, walkable spawn points and a route toward the garden doors.
+- Source commits: `a2653e22`, `51499f3c`, `8f52f7fb`, `a5169ec9`, `ff898568`, `d1ec2e34`.
+- GitHub Actions Scene Lab validation passed (run `50593066061`, commit `d1ec2e34`). Pages deployment run `50593066065` was in progress at last check. No browser QA, user visual approval or Worker Production deployment is claimed.
+- Next: verify Pages deployment; user imports the v02 ZIP through Production Upload Manager; then test Scene Lab visually and adjust the movement/hotspot geometry from observed results.
