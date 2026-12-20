@@ -203,3 +203,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Added tests/travel-manager.test.mjs, loaded the module from index.html, and added the new module/test to Scene Lab CI. Corrected the workflow push path filter to include world-registry.js and world-registry.test.mjs.
 - GitHub Actions Scene Lab run #141 (50620710784), job 156197492324, passed. No browser QA, playable UI integration, Cloudflare production deployment or actual travel animation integration is claimed.
 - Next: build the mounted illustrated destination selector as a reusable UI component, then integrate its callbacks with the Travel Manager and eventual canonical runtime. Do not populate destination records or route edges until explicitly authored/approved.
+
+
+### CI coverage correction — Travel Manager
+
+- Post-run audit found that run #141 was triggered by the workflow change but its test command did not yet include tests/travel-manager.test.mjs, and the push path filters still omitted World Registry paths.
+- Corrected both push path filters and the node --test command in .github/workflows/validate-scene-lab.yml (commit 9f73653337aea84e7f151122e21e8a0739478811).
+- New full validation run #142 (50620812097) is queued/in progress. Do not mark the Travel Manager test suite verified until this run completes successfully.
