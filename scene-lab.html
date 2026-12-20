@@ -61,7 +61,23 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 #lab-status{margin-left:auto;color:#d5c3a4;font:10px Georgia,serif;letter-spacing:1px}
 .lab-note{margin:0 0 8px;color:#cbb6d3;font:11px/1.45 Georgia,serif}
 @media(max-width:520px){#lab-status{width:100%;margin-left:0}}
-</style></style></head><body><main id="game">
+
+#exit-editor{margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,0 3px 8px #0008;color:#f3e4c4}
+#exit-editor .exit-head{display:flex;justify-content:space-between;color:#e8c879;font: bold 12px Georgia;letter-spacing:2px;margin-bottom:8px}
+#exit-editor .exit-actions{display:flex;flex-wrap:wrap;gap:6px}
+#exit-editor .exit-help{color:#cbb6d3;font:11px/1.45 Georgia;margin:9px 0}
+#exit-editor .exit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#exit-editor label{display:flex;flex-direction:column;gap:4px;color:#e8c879;font:10px Georgia;letter-spacing:1px}
+#exit-editor label.wide{grid-column:1/-1}
+#exit-editor input,#exit-editor select{width:100%;min-width:0;background:#160f20;color:#f3e4c4;border:1px solid #80613d;padding:7px;font:12px Georgia}
+#exit-editor input:disabled,#exit-editor select:disabled{opacity:.5}
+#exit-editor #exit-validation{margin-top:9px;padding:8px;background:#120d1b;border:1px solid #735438;color:#f1d58e;font:11px/1.4 Georgia}
+#exit-editor #exit-validation.ready{border-color:#438f70;color:#8ce0b9}
+#exit-editor #exit-validation.incomplete{border-color:#a17b48}
+#exit-editor .exit-chip{margin:0 6px 6px 0}
+#exit-editor .exit-chip.active{background:#f5df9e;color:#24172a}
+@media(max-width:520px){#exit-editor .exit-fields{grid-template-columns:1fr}}
+</style></head><body><main id="game">
 <div id="lab-tools"><label for="lab-scene">SCENE</label><select id="lab-scene"><option value="0">Juan’s Bedroom · Villena</option><option value="1">El Pirata · Costa Blanca</option></select><button id="lab-reset" type="button">RESET SCENE</button><span id="lab-status">SCENE LAB · TEST BUILD</span></div><p class="lab-note">Development test mode. Jump directly between available locations, inspect interactions, and reset the current scene. Story progress and normal save slots are kept separate.</p>
 <header><div><h1>LEISURE SUIT JUAN</h1><div class="tag">SCENE LAB&nbsp; · &nbsp;DEVELOPMENT TEST BUILD</div></div><div id="hud"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div></header>
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
@@ -69,6 +85,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and head to El Pirata.</div></div>
 </main>
 <script src="js/scene/scene-registry.js"></script>
+<script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
@@ -103,12 +120,13 @@ const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:fals
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
 const BOBI_WALK_FRAME_MS=135,BOBI_SPEED=1.65,BOBI_MIN_PAUSE=1100,BOBI_MAX_PAUSE=3600;
 const labSceneSelect=document.querySelector('#lab-scene');
-function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
+function resetLabScene(nextScene=scene){scene=Number(nextScene)===1?1:0;exitEditor.setScene(sceneIds[scene]);items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,barDoorOpen:false,roomkey:false,bar:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();if(scene===0){x=500;y=500}else{x=120;y=510}targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say(scene===0?'Scene reset: Juan’s Bedroom. Test the room from its initial state.':'Scene reset: El Pirata. Test the bar from its initial state.');labSceneSelect.value=String(scene);updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
+const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
 function createSceneLabHotspots(def){
  return def.hotspots.map(source=>{
   const b=source.bounds;

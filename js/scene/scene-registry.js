@@ -44,6 +44,40 @@
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
       });
+      const exitIds=new Set();
+      (s.exits||[]).forEach((x,i)=>{
+        const at='exits['+i+']';
+        if(!x.id||!x.name)e.push(at+' needs id and name');
+        if(x.id&&exitIds.has(x.id))e.push(at+' duplicates exit id '+x.id);
+        if(x.id)exitIds.add(x.id);
+        if(!validRect(x.bounds))e.push(at+' needs positive bounds {x,y,width,height}');
+        else if(s.size&&(x.bounds.x<0||x.bounds.y<0||x.bounds.x+x.bounds.width>s.size.width||x.bounds.y+x.bounds.height>s.size.height))e.push(at+' bounds must stay inside the scene');
+        else if(s.size&&(x.bounds.x<0||x.bounds.y<0||x.bounds.x+x.bounds.width>s.size.width||x.bounds.y+x.bounds.height>s.size.height))e.push(at+' bounds must stay inside the scene');
+        if(!x.destinationSceneId||typeof x.destinationSceneId!=='string')e.push(at+' needs an explicit destinationSceneId');
+        if(!x.targetEntryPointId||typeof x.targetEntryPointId!=='string')e.push(at+' needs an explicit targetEntryPointId');
+        if(!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(x.exitType))e.push(at+' has unsupported or missing exitType');
+        if(!['walk','scooter'].includes(x.travelMode))e.push(at+' has unsupported or missing travelMode');
+        if(!['one-way','two-way-explicit'].includes(x.directionality))e.push(at+' needs explicit directionality');
+        if(typeof x.availability!=='string')e.push(at+' needs availability text');
+        if(typeof x.unavailableFeedback!=='string'||!x.unavailableFeedback.trim())e.push(at+' needs unavailableFeedback');
+      });
+      const sceneIdsForExits=new Set();
+      (s.entryPoints||[]).forEach((p,i)=>{if(!p||!p.id)e.push('entryPoints['+i+'] needs an id')});
+      (s.exits||[]).forEach((x,i)=>{
+        const at='exits['+i+']';
+        if(!x.id||typeof x.id!=='string')e.push(at+' needs an id');
+        if(x.id&&sceneIdsForExits.has(x.id))e.push(at+' duplicates exit id '+x.id);
+        if(x.id)sceneIdsForExits.add(x.id);
+        if(!x.name||typeof x.name!=='string')e.push(at+' needs a name');
+        if(!validRect(x.bounds))e.push(at+' needs positive bounds {x,y,width,height}');
+        if(!x.destinationSceneId||typeof x.destinationSceneId!=='string')e.push(at+' needs destinationSceneId');
+        if(!x.targetEntryPointId||typeof x.targetEntryPointId!=='string')e.push(at+' needs targetEntryPointId');
+        if(!['walk','scooter'].includes(x.travelMode))e.push(at+' needs travelMode walk or scooter');
+        if(!['one-way','two-way-explicit'].includes(x.directionality))e.push(at+' needs explicit directionality');
+        if(!x.exitType||typeof x.exitType!=='string')e.push(at+' needs exitType');
+        if(typeof x.availability!=='string')e.push(at+' needs availability conditions');
+        if(!x.unavailableFeedback||typeof x.unavailableFeedback!=='string')e.push(at+' needs unavailableFeedback');
+      });
       Object.entries(s.states||{}).forEach(([key,state])=>{
         if(!state||!['open','closed'].includes(state.initial))e.push('states.'+key+' needs initial open or closed state');
         ['openAsset','closedAsset'].forEach(field=>{if(state&&state[field]!==undefined&&state[field]!==null&&typeof state[field]!=='string')e.push('states.'+key+'.'+field+' must be a path or null')});

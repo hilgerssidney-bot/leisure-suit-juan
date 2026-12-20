@@ -7,7 +7,11 @@ on:
       - "scene-lab.html"
       - "data/scenes/scenes.js"
       - "js/scene/scene-registry.js"
+      - "js/scene/exit-editor.js"
+      - "js/scene/exit-editor.js"
+      - "tests/scene-exit-editor.test.mjs"
       - "tests/scene-schema.test.mjs"
+      - "tests/scene-exit-editor.test.mjs"
       - "tests/scene-lab-hotspot-consumer.test.mjs"
       - ".github/workflows/validate-scene-lab.yml"
   push:
@@ -32,4 +36,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate scene schema and Scene Lab consumer
-        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs
+        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/scene-exit-editor.test.mjs

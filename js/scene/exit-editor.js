@@ -1,0 +1,136 @@
+/* Scene Lab exit authoring. Scene data remains canonical; exports are explicit JSON patches. */
+(function(root){
+  'use strict';
+  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  function rectFromPoints(a,b){
+    const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);
+    return {x:Math.round(x),y:Math.round(y),width:Math.round(Math.abs(b.x-a.x)),height:Math.round(Math.abs(b.y-a.y))};
+  }
+  function validExit(exit,sceneIds){
+    const errors=[];
+    if(!exit.id||!/^[-a-z0-9]+$/i.test(exit.id))errors.push('Exit ID is required (letters, numbers and hyphens).');
+    if(!exit.name||!exit.name.trim())errors.push('Name is required.');
+    const b=exit.bounds;
+    if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.width<2||b.height<2)errors.push('Draw a rectangle at least 2 × 2 pixels.');
+    if(!exit.destinationSceneId||!sceneIds.includes(exit.destinationSceneId))errors.push('Choose a destination scene.');
+    if(!exit.targetEntryPointId)errors.push('Choose a destination entry point.');
+    if(!['walk','scooter'].includes(exit.travelMode))errors.push('Choose a travel mode.');
+    if(!['one-way','two-way-explicit'].includes(exit.directionality))errors.push('Choose directionality.');
+    if(!exit.exitType)errors.push('Choose an exit type.');
+    if(typeof exit.availability!=='string')errors.push('Availability conditions must be text (use “always” when unconditional).');
+    if(!exit.unavailableFeedback||!exit.unavailableFeedback.trim())errors.push('Unavailable feedback is required.');
+    return errors;
+  }
+  class SceneExitEditor{
+    constructor({canvas,view,scenes,onStatus}){
+      this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
+      this.scene=null;this.selectedId=null;this.drawing=false;this.dragStart=null;this.dragEnd=null;this.enabled=false;
+      this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
+      this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
+      view.append(this.overlay);this.octx=this.overlay.getContext('2d');
+      this.panel=document.createElement('section');this.panel.id='exit-editor';this.panel.innerHTML=
+        '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
+        '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-export">EXPORT EXIT DATA</button></div>'+
+        '<p class="exit-help">Draw a rectangle over a physical exit. Then assign its destination and exact arrival point. Unassigned exits remain incomplete. No reverse link is created automatically.</p>'+
+        '<div class="exit-fields">'+
+        '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
+        '<label>DESTINATION SCENE<select id="exit-destination"><option value="">Choose scene…</option></select></label>'+
+        '<label>TARGET ENTRY POINT<select id="exit-entry"><option value="">Choose entry point…</option></select></label>'+
+        '<label>EXIT TYPE<select id="exit-type"><option value="">Choose type…</option><option value="door">Door</option><option value="gate">Gate</option><option value="stairs">Stairs</option><option value="window">Window</option><option value="passage">Passage</option><option value="scene-edge">Scene edge</option><option value="scooter">Scooter</option></select></label>'+
+        '<label>TRAVEL MODE<select id="exit-travel"><option value="">Choose mode…</option><option value="walk">Walk</option><option value="scooter">Scooter</option></select></label>'+
+        '<label>DIRECTIONALITY<select id="exit-direction"><option value="">Choose…</option><option value="one-way">One-way</option><option value="two-way-explicit">Two-way (both ends authored)</option></select></label>'+
+        '<label class="wide">AVAILABILITY CONDITIONS<input id="exit-availability" placeholder="e.g. always, or a story flag condition"></label>'+
+        '<label class="wide">UNAVAILABLE FEEDBACK<input id="exit-feedback" placeholder="What Juan says when this exit is unavailable"></label></div>'+
+        '<div id="exit-validation" role="status">Select DRAW EXIT to begin.</div>';
+      view.insertAdjacentElement('afterend',this.panel);
+      this.$=id=>this.panel.querySelector('#'+id);
+      this.scenes.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name;this.$('exit-destination').append(o)});
+      this.$('exit-draw').addEventListener('click',()=>{this.enabled=!this.enabled;this.$('exit-draw').classList.toggle('active',this.enabled);this.$('exit-draw').textContent=this.enabled?'CANCEL DRAW':'＋ DRAW EXIT';this.onStatus(this.enabled?'Exit drawing enabled. Drag over an exit on the scene.':'Exit drawing cancelled.');});
+      this.$('exit-delete').addEventListener('click',()=>this.removeSelected());
+      this.$('exit-export').addEventListener('click',()=>this.exportData());
+      ['id','name','destination','entry','type','travel','direction','availability','feedback'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
+      this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
+      this.canvas.addEventListener('pointerdown',e=>this.pointerDown(e),true);
+      this.canvas.addEventListener('pointermove',e=>this.pointerMove(e),true);
+      this.canvas.addEventListener('pointerup',e=>this.pointerUp(e),true);
+      this.canvas.addEventListener('click',e=>{if(this.enabled){e.preventDefault();e.stopImmediatePropagation()}},true);
+      this.setScene(scenes[0].id);
+    }
+    setScene(id){
+      this.scene=this.scenes.find(s=>s.id===id)||this.scenes[0];
+      if(!Array.isArray(this.scene.exits))this.scene.exits=[];
+      this.selectedId=null;this.enabled=false;this.dragStart=this.dragEnd=null;
+      this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
+      this.render();
+    }
+    point(e){
+      const r=this.canvas.getBoundingClientRect();
+      return {x:clamp((e.clientX-r.left)*960/r.width,0,959),y:clamp((e.clientY-r.top)*540/r.height,0,539)};
+    }
+    pointerDown(e){
+      if(!this.enabled||e.button!==0)return;
+      e.preventDefault();e.stopImmediatePropagation();this.drawing=true;this.dragStart=this.point(e);this.dragEnd=this.dragStart;
+      this.canvas.setPointerCapture?.(e.pointerId);this.paint();
+    }
+    pointerMove(e){if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.paint()}
+    pointerUp(e){
+      if(!this.drawing)return;e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.drawing=false;
+      const bounds=rectFromPoints(this.dragStart,this.dragEnd);
+      if(bounds.width>=2&&bounds.height>=2){
+        const n=this.scene.exits.length+1;
+        const id='exit-'+String(n).padStart(2,'0');
+        this.scene.exits.push({id,name:'New exit',bounds,destinationSceneId:'',targetEntryPointId:'',exitType:'',travelMode:'',directionality:'',availability:'',unavailableFeedback:''});
+        this.selectedId=id;this.enabled=false;this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';
+        this.render();this.onStatus('Exit rectangle created. Complete its destination and arrival-point fields.');
+      }else this.onStatus('Rectangle too small. Drag a larger area.');
+      this.dragStart=this.dragEnd=null;this.paint();
+    }
+    selected(){return this.scene.exits.find(x=>x.id===this.selectedId)||null}
+    select(id){this.selectedId=id;this.render()}
+    updateFromFields(){
+      const x=this.selected();if(!x)return;
+      x.id=this.$('exit-id').value.trim();x.name=this.$('exit-name').value.trim();
+      x.destinationSceneId=this.$('exit-destination').value;x.targetEntryPointId=this.$('exit-entry').value;
+      x.exitType=this.$('exit-type').value;x.travelMode=this.$('exit-travel').value;x.directionality=this.$('exit-direction').value;
+      x.availability=this.$('exit-availability').value;x.unavailableFeedback=this.$('exit-feedback').value;
+      this.renderStatus();this.paint();
+    }
+    populateEntries(){
+      const select=this.$('exit-entry'),dest=this.scenes.find(s=>s.id===this.$('exit-destination').value);
+      select.replaceChildren(new Option('Choose entry point…',''));
+      (dest?.entryPoints||[]).forEach(p=>{const o=new Option(p.id+' ('+p.x+', '+p.y+')',p.id);select.append(o)});
+    }
+    render(){
+      const x=this.selected(),fields=['id','name','destination','entry','type','travel','direction','availability','feedback'];
+      const values=x?{id:x.id,name:x.name,destination:x.destinationSceneId,entry:x.targetEntryPointId,type:x.exitType,travel:x.travelMode,direction:x.directionality,availability:x.availability,feedback:x.unavailableFeedback}:{};
+      fields.forEach(k=>{const el=this.$('exit-'+k);el.value=values[k]??'';el.disabled=!x});
+      this.$('exit-delete').disabled=!x;
+      this.$('exit-count').textContent=this.scene.exits.length+' exits';
+      this.populateEntries();if(x)this.$('exit-entry').value=x.targetEntryPointId||'';
+      const list=this.scene.exits.map(exit=>{const b=document.createElement('button');b.type='button';b.className='exit-chip'+(exit.id===this.selectedId?' active':'');b.textContent=exit.name||exit.id;b.addEventListener('click',()=>this.select(exit.id));return b});
+      this.panel.querySelectorAll('.exit-chip').forEach(n=>n.remove());list.forEach(n=>this.panel.querySelector('.exit-head').after(n));
+      this.renderStatus();this.paint();
+    }
+    renderStatus(){
+      const x=this.selected();const errors=x?validExit(x,this.scenes.map(s=>s.id)):[];
+      this.$('exit-validation').textContent=!x?'Draw or select an exit.':errors.length?'INCOMPLETE · '+errors.join(' '):'READY · Exit is fully assigned. Export to preserve this authored data.';
+      this.$('exit-validation').className=x&&!errors.length?'ready':'incomplete';
+    }
+    removeSelected(){
+      if(!this.selected())return;
+      this.scene.exits=this.scene.exits.filter(x=>x.id!==this.selectedId);this.selectedId=null;this.render();this.onStatus('Selected exit removed from the current editor session.');
+    }
+    paint(){
+      const c=this.octx;if(!c)return;c.clearRect(0,0,960,540);
+      this.scene.exits.forEach(x=>{const b=x.bounds,selected=x.id===this.selectedId;c.save();c.strokeStyle=selected?'#ffe36e':'#55e6c1';c.lineWidth=selected?3:2;c.setLineDash(selected?[]:[7,4]);c.fillStyle=selected?'#ffe36e22':'#55e6c122';c.fillRect(b.x,b.y,b.width,b.height);c.strokeRect(b.x,b.y,b.width,b.height);c.fillStyle=selected?'#ffe36e':'#55e6c1';c.font='bold 14px Georgia';c.fillText(x.name||x.id,b.x+3,Math.max(14,b.y-5));c.restore()});
+      if(this.drawing&&this.dragStart&&this.dragEnd){const b=rectFromPoints(this.dragStart,this.dragEnd);c.save();c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([5,3]);c.strokeRect(b.x,b.y,b.width,b.height);c.restore()}
+    }
+    exportData(){
+      const payload={sceneId:this.scene.id,exits:this.scene.exits};
+      const blob=new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=this.scene.id+'-exits.json';a.click();URL.revokeObjectURL(url);
+      this.onStatus('Exit data exported. It is not committed to canonical scene data until reviewed and merged into GitHub.');
+    }
+  }
+  root.LSJExitEditor={SceneExitEditor,validExit,rectFromPoints};
+})(window);
