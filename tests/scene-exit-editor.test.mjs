@@ -37,7 +37,7 @@ test('canonical scenes register and preserve reviewed Cloudflare exits and scale
     travelMode:'walk',directionality:'one-way',availability:'',
     unavailableFeedback:'No go amigo'
   }]);
-  assert.deepEqual(exits('el-pirata'),[]);
+  assert.equal(registry.get('el-pirata'),null,'El Pirata is not registered');
   assert.deepEqual(
     ['bedroom','juans-garden','outside-juans-garden'].map(id=>({
       id,actor:byId(id).depth.actorScaleMultiplier,npc:byId(id).depth.npcScaleMultiplier
@@ -54,7 +54,7 @@ test('drag rectangle normalizes reverse-direction pointer movement',()=>{
 test('exit is incomplete until destination, arrival and travel rules are explicit',()=>{
   const draft={id:'exit-01',name:'Bedroom door',bounds:{x:845,y:35,width:100,height:300},destinationSceneId:'',targetEntryPointId:'',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'always',unavailableFeedback:'The door is locked.'};
   assert.ok(validExit(draft,scenes.map(s=>s.id)).some(x=>x.includes('destination')));
-  draft.destinationSceneId='el-pirata';draft.targetEntryPointId='from-bedroom';
+  draft.destinationSceneId='living-room';draft.targetEntryPointId='start';
   assert.deepEqual(Array.from(validExit(draft,scenes.map(s=>s.id))),[]);
 });
 
@@ -67,7 +67,7 @@ test('scene registry rejects exits without an explicit destination and entry poi
 
 test('scene registry rejects exit rectangles outside the authored scene',()=>{
   const scene=JSON.parse(JSON.stringify(scenes[0]));
-  scene.exits=[{id:'bad-exit',name:'Bad exit',bounds:{x:950,y:10,width:40,height:40},destinationSceneId:'el-pirata',targetEntryPointId:'from-bedroom',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'always',unavailableFeedback:'Locked.'}];
+  scene.exits=[{id:'bad-exit',name:'Bad exit',bounds:{x:950,y:10,width:40,height:40},destinationSceneId:'living-room',targetEntryPointId:'start',exitType:'door',travelMode:'walk',directionality:'one-way',availability:'always',unavailableFeedback:'Locked.'}];
   assert.match(SceneRegistry.validate(scene).join(' '),/bounds must stay inside the scene/);
 });
 
