@@ -78,3 +78,12 @@ test('complete flow arrival stops at the scooter anchor and switches directly to
  assert.match(html,/dismounted:'JUAN IS BACK ON FOOT · PATINETTE PARKED'/);
  assert.doesNotMatch(html,/playReverse|REVERSE BOARDING|COMPLETE DISMOUNT/);
 });
+
+test('all five transit stages advance only after crossing their configured exit edge',async()=>{
+ const travel=await readFile(new URL('../js/scene/patinete-travel.js',import.meta.url),'utf8');
+ const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
+ for(const id of ['villena-street','villena-plaza','avenida-constitucion','campo','estadio-la-solana']) assert.ok(travel.includes("id:'"+id+"'"),`missing transit stage ${id}`);
+ assert.match(html,/x\+=sign\*pxPerMs\*dt;\s*const exited=sign<0\?x< -180:x>W\+180;/);
+ assert.match(html,/const nextStage=stages\[nextPhase-1\]/);
+ assert.match(html,/Transit '\+phase\+'\/5 complete/);
+});
