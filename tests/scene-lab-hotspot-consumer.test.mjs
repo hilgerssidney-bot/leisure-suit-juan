@@ -45,8 +45,12 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('verbs:[...(source.verbs'));
   assert.ok(html.includes('approach:Array.isArray(source.approach)'));
   assert.ok(html.includes('regions:Array.isArray(source.regions)'));
-  assert.ok(html.includes('SC02_Bookcase_Cabinet_Closed_Overlay.png'));
-  assert.ok(html.includes('bookcaseCabinetAlpha+=(targetAlpha-bookcaseCabinetAlpha)'));
+  assert.ok(html.includes('sceneVisuals.draw(ctx,sceneId,{get(id,key)'));
+  assert.ok(html.includes("bookcaseCabinet:flags.bookcaseCabinetOpen?'open':'closed'"));
+  assert.ok(!html.includes('bookcaseCabinetAlpha'));
+  assert.ok(!html.includes('bedroomStateLayers'));
+  assert.ok(sceneData.includes('SC02_Bookcase_Cabinet_Closed_Overlay.png'));
+  assert.ok(sceneData.includes('animation:{type:"crossfade",durationMs:220}'));
   assert.ok(html.includes('const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]'));
   assert.ok(html.includes('x=startPoint.x;y=startPoint.y;'));
   assert.ok(html.includes('CHARACTER SCALE'));
