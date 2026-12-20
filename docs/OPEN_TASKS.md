@@ -298,3 +298,14 @@ Last reconciled: 2026-12-19
 - [ ] Author each rental patinete placement explicitly in its scene; do not auto-place one in every outdoor scene.
 - [ ] Integrate rental-card availability with the World Registry/Travel Manager after those systems exist.
 
+
+
+## Outside Juan's Garden scene correction — 20 Dec 2026
+
+- [x] User clarified location is outside the garden gate, on the street side, not inside the garden.
+- [x] Reuse the exact existing garden gate design from the opposite viewing side; no alternate gate design.
+- [x] No rental signage, kiosk, booth or promotional display.
+- [x] Sergio stands casually by the wall smoking his cigar; business is discovered through player questions.
+- [ ] Produce a clean background-only scene and verify the gate against the canonical garden artwork.
+- [ ] Keep Sergio, Juan and the parked patinete as separate transparent/gameplay layers.
+- [ ] Author dialogue branches so questions reveal the rental business and later the 25-ride orange exchange.
