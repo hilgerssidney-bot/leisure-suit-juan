@@ -42,6 +42,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("if(wasMariConversation)resumeMaricarmen()"));
   assert.ok(html.includes("verbs:['LOOK','TALK']"));
   assert.ok(html.includes("MARICARMEN_FRAME_MS=180"));
+  assert.ok(html.includes('maricarmen.frame===5?5000:MARICARMEN_FRAME_MS'));
   assert.ok(html.includes("updateMaricarmen(now)"));
   assert.ok(html.includes('COPY SCALE PATCH'));
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
