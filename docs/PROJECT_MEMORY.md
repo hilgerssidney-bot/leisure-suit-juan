@@ -242,8 +242,10 @@ User-approved design:
 - Rental patinetes are stationed at multiple locations throughout the city. Presence remains an explicit per-scene authoring choice.
 - Sergio offers Juan an access card for 25 rides in exchange for one orange.
 - The orange is intended to be picked up from the orange bowl in Juan's Living Room. Verify the canonical item ID and cross-scene inventory persistence before implementation.
-- The card's 25 rides include 24 freely selectable journeys and one reserved final return journey. With one ride remaining, only the designated return location where Sergio is stationed may be selected; completing that return empties the card.
-- The canonical return location/arrival anchor, ride decrement timing, cancellation behavior and persistence remain to be designed.
+- Patinete travel is possible only while Juan owns Sergio's valid ride card with credits remaining; a scooter alone does not grant travel access.
+- The card's 25 rides cost one credit per journey: 24 freely selectable journeys plus one reserved final return journey. With one credit remaining, only the designated return location where Sergio issued the card may be selected; completing that return empties the card.
+- USE PATINETE plays Juan's mount animation first. Once mounted, a separate scooter-mounted navigation window opens. Confirming an unlocked outdoor destination closes the window and starts ride-out; the destination scene loads only after Juan exits the source frame. Arrival is ride-in, brake, reverse-mount dismount, then idle/input.
+- Cancelling destination selection before confirmation does not consume a credit. The completed-ride credit commit point, interrupted-transition handling, canonical return location/arrival anchor and save persistence remain to be designed.
 - This is approved story canon only; no rental card, trade implementation, citywide scooter registry or travel UI is claimed implemented.
 
 
