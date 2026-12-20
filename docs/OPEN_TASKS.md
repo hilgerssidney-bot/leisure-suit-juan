@@ -431,3 +431,13 @@ Last reconciled: 2026-12-19
 - [x] Use the canonical Bedroom door action ID for its existing locked-door gate without changing the legacy transition.
 - [x] Add schema/adapter regression coverage and trigger CI on `index.html` changes.
 - [ ] Migrate remaining verb dispatch and object-state handling in small tested slices; preserve existing gameplay and do not infer scene exits.
+
+
+### Canonical object-state migration — 20 Dec 2026
+
+- [x] Add reusable runtime scene object-state manager initialized from canonical scene definitions.
+- [x] Migrate Bedroom bedside drawer OPEN/USE, PULL, CLOSE and key visibility/hit-testing to canonical `bedroom.drawer` state.
+- [x] Persist canonical `objectStates` in new saves and migrate legacy `flags.drawer` saves.
+- [x] Validate hotspot state-key references and add regression tests.
+- [ ] Browser QA: verify drawer interaction, key pickup, save/load, and old-save compatibility in the playable build.
+- [ ] Select the next object state only after confirming its authored visual assets and exact interaction behavior.
