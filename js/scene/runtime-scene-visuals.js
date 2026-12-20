@@ -28,7 +28,7 @@
    (scene.characters||[]).filter(character=>character.enabled!==false&&character.spawn&&character.sprite&&character.sprite.idle).forEach(character=>{
     const image=this.image(character.sprite.idle);if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const footY=character.spawn.y;
-    const height=(character.scale&&character.scale.height||100)*scaleAt(footY)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
+    const height=(character.scale&&character.scale.height||100)*(character.scale&&character.scale.multiplier||1)*scaleAt(footY)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
     const width=height*image.naturalWidth/image.naturalHeight;
     ctx.save();if(character.spawn.facing==='left'){ctx.translate(character.spawn.x,footY);ctx.scale(-1,1);ctx.drawImage(image,-width/2,-height,width,height);}else ctx.drawImage(image,character.spawn.x-width/2,footY-height,width,height);ctx.restore();
    });
