@@ -1673,3 +1673,10 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Shared transit catalog now has five stages total: original Old Town left, original Plaza right, Avenida left, campo right, La Solana left. All are scenery-only, not walkable scenes.
 - Isolated `patinete-route-preview.html` now loads the source scene + five transit backgrounds + temporary destination, with separate test controls for each transit screen. Wheel baselines are provisionally 510 for all transit stages and need visual QA.
 - No playable runtime integration or Cloudflare Worker deployment. User should test the updated Pages route preview after publication; verify all five assets render and wheel contact before calling art/route QA complete.
+
+
+## Patinette transit visibility correction — 20 Dec 2026
+
+The user reported that departure and arrival looked correct, but Juan disappeared on the two intermediate scenery screens. Root cause was the draw-phase guard in `patinete-flow-preview.html`: the transit callback animated phase `transit`, but the ride renderer's phase allowlist omitted `transit`. The renderer now draws the canonical ride cycle during that phase. The selected stage's authored direction and entry edge continue to control orientation and entry position. Departure and arrival behavior were not changed; walking remains 100% and riding remains 140%.
+
+A regression assertion was added to `tests/patinete-route-preview.test.mjs`. GitHub Pages deployment run #1140 completed successfully for commit `77d1a3b2315007258cf23b08e35366a74153219b`. Browser visual confirmation of both transit plates remains the next QA item. This is still an isolated flow preview and does not enable patinette travel in the playable runtime or deploy the Cloudflare Worker.
