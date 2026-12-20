@@ -701,3 +701,15 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Implementation adds per-scene Worker KV draft endpoints using the existing Upload Manager admin password, exact GitHub Pages origin allow-list, bounded JSON payloads and server-side validation. Browser holds the password in tab memory only.
 - Cloud drafts are separate from player Game State and canonical scene definitions. The feature does not publish to GitHub; project patches remain explicitly reviewed and applied separately.
 - Worker changes require a manual Production deployment through `.github/workflows/deploy-worker.yml` with `deploy_production=true`. Do not claim cloud sync is live until deployment and browser verification succeed.
+
+## Scene Lab cloud draft sync — 20 Dec 2026
+
+- User said “Go” to proceed with the next Exit Editor task: secure cloud persistence.
+- Implemented in Worker `worker.js` and Scene Lab `js/scene/exit-editor.js` / `scene-lab.html`. Cloud drafts are keyed per canonical scene (`bedroom`, `el-pirata`) in the existing `ASSET_STORE` KV namespace under `scene-exit-draft:v1:`.
+- API uses existing `ASSET_ADMIN_PASSWORD` authentication. Scene Lab sends it only in the request header; the password field is cleared after connection and the value is held in tab memory only. Browser-local drafts remain available and are not player saves.
+- CORS allow-list is exact `https://hilgerssidney-bot.github.io` and scoped to the scene draft endpoint only. Worker validates scene IDs, payload size, unique exit IDs, 960×540 bounds and supported exit/travel/direction enums. No direct GitHub token is exposed to the browser.
+- Local drafts are preserved if present; cloud drafts restore when no local draft exists for that scene. Cloud saves are debounced.
+- Commits include Worker `f59d741`, editor `4f983cf`, UI `26cc89b`, tests `63c1ce4`, test syntax correction `1382609`, local/cloud conflict handling `667aae8`, CI path filter `12febcf`, password field cleanup `cc4d95d`, syntax fixes `2ebfdbd` and `be0f9f9`, CORS scope `09cc7c9`, and payload hardening `a5ef4d9`.
+- GitHub Actions Scene Lab validation succeeded for commit `a5ef4d9` (run `50588971047`). Upload Manager validation including Wrangler Worker bundle dry-run was still in progress at handoff (`50588971050`). Pages deployment and Worker Production deployment must be verified separately.
+- No Cloudflare Worker Production deployment has been run. The Worker workflow is manual-only; Production deploy requires explicit user approval with `deploy_production=true`.
+- Direct in-page GitHub publishing is intentionally not implemented: no GitHub token is exposed to browser code. The current review path is COPY PROJECT PATCH into project chat, review the complete exit data, then commit the canonical scene change separately. A dedicated publish integration remains a separate task.
