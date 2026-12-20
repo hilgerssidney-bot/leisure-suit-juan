@@ -15,9 +15,11 @@ There is no free-roaming open-world simulation and no magical point-to-point tel
 2. Juan walks to it and interacts with it.
 3. He activates its navigation interface (phone/display presentation is a visual implementation detail to be authored).
 4. The player chooses an available destination.
-5. The current scene rolls/slides out into a short travel transition.
-6. A route/travel interstitial may establish the journey.
-7. The destination scene rolls/slides in and Juan arrives at its authored arrival point.
+5. Juan rides the scooter out of the current scene and fully exits the frame.
+6. Only after Juan has left the frame does the scene transition/load occur.
+7. Juan rides into the destination scene from its authored entry edge/trajectory.
+8. He brakes, dismounts the scooter and settles into his normal standing/idle pose at the authored arrival point.
+9. Normal scene input is restored only after the dismount animation completes.
 
 The destination selector is an illustrated, game-styled map, not a generic modern map application. It can show the wider Villena–El Morrón area while making available destinations legible and selectable.
 
@@ -56,7 +58,7 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 - Spawn Juan at the destination's authored arrival point, with the correct facing and safe walkable position.
 - Restore normal scene input only after the arrival transition completes.
 
-The transition direction, duration, route vignette assets and sound are presentation tuning values, not yet fixed.
+The travel animation is the transition. Do not independently slide/roll the scene as the primary travel effect. Juan and the scooter are visibly animated in both scenes: mount → ride out → destination handoff → ride in → brake → dismount → idle. The destination's authored entry edge, ride-in trajectory, arrival point and facing must match the selected route. For reverse travel, use the corresponding opposite direction/entry setup. Exact frame timing, easing, sprite sheet layout and sound remain presentation tuning values to be authored.
 
 ## 4. System ownership
 
@@ -66,7 +68,8 @@ Scene Lab is authoritative for all scene-local content:
 - Scooter LOOK and interaction text/action identifier.
 - Scooter approach point(s) and navigation reachability.
 - Scene exit portals and transition triggers.
-- Arrival anchors/entry points, facing and safe spawn placement.
+- Travel departure position and ride-out direction/trajectory.
+- Arrival entry edge, ride-in trajectory, braking point, dismount position, facing and safe final standing position.
 - Outdoor/indoor classification for the scene.
 - Any scene-local travel presentation elements.
 
@@ -146,7 +149,7 @@ The example IDs and coordinates are placeholders, not approved locations or prod
 - World location/connection registry.
 - Scooter interaction in each outdoor scene that exists in the authored world.
 - Destination selection with current-location and unlock/discovery filtering.
-- Scene roll-out / destination roll-in transition.
+- Juan-and-scooter mount, ride-out, destination ride-in, brake and dismount animation sequence.
 - Authored arrival anchors.
 - Scene Lab test controls for travel testing without altering player saves.
 - Automated validation of world graph integrity and scene references.
@@ -169,12 +172,13 @@ A travel feature is not complete until:
 4. Only destinations valid from the current location and unlocked in player state can be selected.
 5. World graph edges reference existing location IDs and scene IDs.
 6. Every destination has a valid canonical scene and arrival anchor.
-7. Travel transitions cannot leave input stuck or duplicate scene instances.
-8. Juan arrives at a reachable, correctly faced position.
-9. Current location and discovery progress persist in player Game State, not scene definitions.
-10. Scene Lab travel tests do not read/write production player saves.
-11. Existing Bedroom and El Pirata interactions, inventory, dialogue, puzzles and scene transitions pass regression checks.
-12. Browser QA and user visual approval are recorded separately from automated tests and commits.
+7. Juan mounts the scooter before departure, rides fully out of the source frame, and the destination scene is not revealed prematurely.
+8. Juan rides into the destination from the correct edge, brakes, dismounts, and finishes at a reachable, correctly faced standing position.
+9. Input remains locked through the complete sequence and is restored after dismount; cancel/failure handling cannot leave input stuck or duplicate scene instances.
+10. Current location and discovery progress persist in player Game State, not scene definitions.
+11. Scene Lab travel tests do not read/write production player saves.
+12. Existing Bedroom and El Pirata interactions, inventory, dialogue, puzzles and scene transitions pass regression checks.
+13. Browser QA and user visual approval are recorded separately from automated tests and commits.
 
 ## 8. Implementation sequence
 
@@ -192,5 +196,5 @@ A travel feature is not complete until:
 ## 9. Current status
 
 - User approved the concept: electric rental scooter/patinette at every outdoor location, destination chosen through scooter navigation, scene rolls out/in during travel, world scope is Villena and El Morrón.
-- This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, source code, assets or deployment have been implemented.
+- This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, ride/mount/dismount animation assets, source code or deployment have been implemented.
 - Next dependency: establish the canonical location inventory and which scenes are outdoor/indoor before authoring routes or map markers.
