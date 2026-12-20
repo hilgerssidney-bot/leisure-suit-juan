@@ -282,3 +282,13 @@ Copy this section for each new NPC.
 
 
 - 2026-12-20: Assigned MariCarmen's planned first scene to Juan's Garden in Villena. She tends the flower bed; the flowering shrub in the existing gardening action is retained as a scene-prop/composition reference. Scene integration and character/prop layer separation remain pending.
+
+
+## Sergio behavior canon — 20 Dec 2026
+
+- Waiting state: cycle among the three approved idle/smoking poses, with varied pauses for a natural rhythm.
+- Conversation state: play the four-frame talk sequence; resume idle cycling after conversation.
+- Card handover: immediately after the access card is successfully transferred to Juan, trigger Interaction Manager event `SERGIO_WALKOFF`.
+- Walk-off: use the six walk frames while moving right until Sergio is fully outside the frame; then persist him as absent.
+- Return: Sergio reappears only after the final ride/credit is consumed and Juan returns to the location where Sergio issued the card.
+- These are design requirements, not implemented runtime behavior yet.
