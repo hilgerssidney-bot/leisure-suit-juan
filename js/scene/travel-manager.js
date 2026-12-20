@@ -15,7 +15,7 @@
       if(!source)throw new Error('Unknown source world location '+sourceLocationId);
       if(!source.scooterAccess||source.environment!=='outdoor')throw new Error('No authored scooter access at this location');
       if(!rideCard||rideCard.valid!==true||!Number.isInteger(rideCard.credits)||rideCard.credits<=0)throw new Error('A valid ride card with credits is required');
-      if(rideCard.credits===1&&(!returnLocationId||!source.connections?.some(c=>c.to===returnLocationId)))throw new Error('The reserved return destination is not connected from this location');
+      if(rideCard.credits===1&&(!returnLocationId||!source.connections?.some(c=>c.to===returnLocationId&&c.travelMode==='scooter')))throw new Error('The reserved return destination is not connected from this location');
       this.session={sourceLocationId,rideCard,discoveredLocationIds:[...discoveredLocationIds],storyFlags:{...storyFlags},returnLocationId,destinationLocationId:null,connection:null,plan:null};
       this.phase='approaching-scooter';return this.emit();
     }
