@@ -162,3 +162,5 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Updated tests/scene-schema.test.mjs with assertions for no coffee table/armchair/sideboard, open cupboard, orange/lockbox hotspots and navigation routes.
 - Commits: 4bdcde9982e46e7eee33afcf010c0fc99de2a4d8 (scene data), a89282f2688f293136885cf95aad18ba8273a757 (tests).
 - No browser test or Production code deployment has been completed. GitHub Actions validation and live asset serving must be verified next.
+
+- Follow-up verification: Scene Lab validation run 50595206634 completed successfully; GitHub Pages deployment run 50595206613 completed successfully. The automated schema/navigation assertions passed. No browser visual QA or independent Cloudflare asset-store inspection is claimed.
