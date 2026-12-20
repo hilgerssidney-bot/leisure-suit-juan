@@ -146,3 +146,10 @@ The first shared-schema slice is committed:
 - The scene selector/reset toolbar is moved out of the page header and placed immediately after the scene canvas.
 - The four collapsible authoring tools remain after that toolbar, keeping the order: scene view → scene toolbar → tool accordions.
 - This is a Scene Lab layout-only change; game controls, scene behavior, editor state, and save data are unchanged.
+
+## Game toolbar and accordion order — 20 Dec 2026
+
+- Clarification: the toolbar requested directly below the scene is the actual game control panel containing verbs (PICK UP, LOOK, WALK, TALK, USE, etc.) and inventory, not the Scene Lab scene-selector/reset strip.
+- DOM order is now scene canvas → game controls (verbs and inventory) → status/dialogue panel → four collapsed authoring accordions.
+- The Scene Lab scene selector/reset strip remains in its existing top utility position.
+- This is layout-only; game interactions, status behavior, scene data, and editor functionality are unchanged.
