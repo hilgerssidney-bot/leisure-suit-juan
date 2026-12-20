@@ -794,3 +794,13 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Dropbox asset ZIP `SC02_Bookcase_Cabinet_Animation_v01.zip` uploaded and verified in `/Leisure Suit Juan/Deliverables/` (49,646 bytes). User import/apply through Production Upload Manager remains required before runtime image requests resolve.
 - Commits: `a41176a` scene data; `2cdbea3` Scene Lab renderer; `8b4c7c2` schema tests; `0842af4` Scene Lab tests.
 - CI and Pages deployment pending verification. Browser QA pending after asset import.
+
+
+## Living Room Juan spawn correction — 20 Dec 2026
+
+- User reported Juan did not move and appeared standing on the sofa in Production Scene Lab.
+- Source audit found `resetLabScene()` hard-coded the Living Room start to `(500,505)`, inside the sofa obstacle polygon (`x=175..610`, `y=395..540`). This placed Juan inside a blocked region, preventing normal pathfinding.
+- Fixed Scene Lab reset to read the first canonical `entryPoints` record for the active scene, including its facing direction. The Living Room entry point is `(690,500)`, on the open floor to the right of the sofa.
+- Added regression checks that the Living Room entry point is walkable and that Scene Lab reset uses the canonical entry point rather than a scene-specific hard-coded coordinate.
+- Commits: Scene Lab `d3ecdd3`; schema test and consumer test commits recorded in GitHub history after this handoff update.
+- Automated validation and Pages deployment must be checked. Then hard-refresh Production Scene Lab, reset Living Room, and verify Juan starts on the floor and can walk to both the Bedroom door approach and garden-door approach. No browser QA or user visual approval is claimed yet.
