@@ -104,7 +104,7 @@ async function getSceneBible(env,url){
 }
 async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
-  if(!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return "Unknown scene.";
+  if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
   if(!value||typeof value!=="object"||Array.isArray(value)||!Array.isArray(value.exits))return "Expected an exits array.";
   if(value.exits.length>100)return "Maximum 100 exits per scene.";
   const ids=new Set();
@@ -127,7 +127,7 @@ async function sceneDraft(request,env,url,sceneId){
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
   if(!["GET","PUT"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
   const sceneIds=await getSceneBible(env,url);
-  if(!sceneIds||!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return sceneResponse({error:sceneIds?"Unknown scene.":"Scene catalog unavailable."},sceneIds?404:503,request);
+  if(!sceneIds||!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:sceneIds?"Scene is not available for authoring.":"Scene catalog unavailable."},sceneIds?404:503,request);
   if(request.method==="PUT"){
     if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
@@ -209,7 +209,7 @@ export default {
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname.startsWith("/__updates/api/scenes/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
-      const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId)||sceneIds.get(sceneId)==="archived")return sceneResponse({error:"Unknown scene."},404,request);
+      const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available for authoring."},404,request);
       if(request.method==="OPTIONS")return sceneDraft(request,env,url,sceneId);
       if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
