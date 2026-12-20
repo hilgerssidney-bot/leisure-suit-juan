@@ -1378,3 +1378,13 @@ Implementation note: the current production `index.html` runtime is still a lega
 - It tests individual authored exits and validates all canonical exit destinations/entry points, showing arrival coordinates and facing. It does not transition the live canvas scene or touch player saves.
 - Existing `index.html` and legacy Bedroom/El Pirata transition logic were not modified.
 - Commits: tester module `1be81d2`, Scene Lab integration `086a7d7`, tests `b22b6c1`. Browser QA and CI status pending.
+
+
+## Initial canonical travel metadata — 20 Dec 2026
+
+- Added explicit `worldLocation` IDs and environment classifications to all five canonical scene definitions.
+- Added Outside Juan's Garden's existing parked patinete to canonical travel metadata, reusing its authored position (790,465) and approach point (730,500). It is the only scene currently flagged for scooter departure access.
+- El Pirata is outdoor but not yet flagged for scooter access because the approved terrace placement is not yet a physical scooter record with authored coordinates. Map coordinates remain unset.
+- No route edges, exits, Sergio return location or playable travel behavior were added. Existing exits are unchanged.
+- Commit: `352d73bf47f79c234d12a39bacd91ba41bbd1c3d`. Regression assertion added; CI verification pending.
+- Cloudflare draft save was not performed: this environment has no authenticated browser session or Upload Manager credential. Canonical GitHub data now contains the reviewed known values, so no user action is required to preserve this metadata.
