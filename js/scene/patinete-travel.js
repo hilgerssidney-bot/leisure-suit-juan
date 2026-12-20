@@ -3,7 +3,10 @@
   'use strict';
   const TRANSIT_STAGES=Object.freeze([
     Object.freeze({id:'villena-street',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_01_Villena_Street.png',direction:'left',entryEdge:'right',exitEdge:'left'}),
-    Object.freeze({id:'villena-plaza',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_02_Villena_Plaza.png',direction:'right',entryEdge:'left',exitEdge:'right'})
+    Object.freeze({id:'villena-plaza',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_02_Villena_Plaza.png',direction:'right',entryEdge:'left',exitEdge:'right'}),
+    Object.freeze({id:'avenida-constitucion',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_03_Avenida_Constitucion.png',direction:'left',entryEdge:'right',exitEdge:'left'}),
+    Object.freeze({id:'campo',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_04_Campo.png',direction:'right',entryEdge:'left',exitEdge:'right'}),
+    Object.freeze({id:'estadio-la-solana',background:'assets/scenes/patinette-transit/LSJ_Patinette_Transit_05_Estadio_La_Solana.png',direction:'left',entryEdge:'right',exitEdge:'left'})
   ]);
   const SCREEN_DIRECTION=Object.freeze({
     departure:Object.freeze({edge:'left',direction:'left'}),
