@@ -14,11 +14,15 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 ## Catalog rules
 - `id` is a stable lowercase identifier, 1–64 characters, using letters, digits and hyphens.
 - `name` is the user-facing Scene Lab label.
-- `status: active` makes the scene selectable and cloud-authorable.
+- `status: planned` records a future location; it is not shown in Scene Lab and cannot receive cloud drafts.
+- `status: draft` makes a scene selectable in Scene Lab and cloud-authorable, but it is not part of the playable game.
+- `status: active` makes a scene selectable and cloud-authorable and marks it as an eligible exit destination.
 - `status: archived` keeps a scene out of the editor and cloud authoring.
 - Optional descriptive metadata includes region and environment.
 - Scene IDs must be unique.
-- Add a new scene to the catalog and its complete authored definition to `data/scenes/scenes.js`. The Scene Lab selector and Worker validation then discover it without another code allowlist change.
+- Add a new scene to the catalog and its authored definition to `data/scenes/scenes.js`. The Scene Lab selector and Worker validation then discover it without another code allowlist change.
+- A draft scene may use `assets/scenes/scene-draft-placeholder.svg` as its temporary background until final artwork is delivered. It still needs a valid 960×540 scene definition, walkable polygon and entry point to be selectable.
+- Only `active` scenes may be selected as exit destinations. Publishing means changing the catalog status to `active` after the scene has been reviewed.
 - Destination IDs on exits are validated against the same active catalog.
 - Cloud draft storage remains namespaced by scene ID as `scene-exit-draft:v1:<sceneId>`; existing scene draft keys are unchanged.
 
