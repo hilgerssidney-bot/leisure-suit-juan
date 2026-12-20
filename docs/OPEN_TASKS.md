@@ -671,3 +671,11 @@ Last reconciled: 2026-12-20
 - User feedback: the tree-side scooter appeared to float. Revised Outside Juan's Garden parking anchor to `(875,500)`, moving it closer to the right-side tree and lowering the wheel baseline to the scene ground line. Approach remains `(800,500)`; object anchor, interaction points and hotspot bounds/approaches updated.
 - Browser screenshot QA still required. Confirm both wheels contact the paving and the scooter reads as parked against the tree, not embedded in it.
 - Permanent scene-art requirement: every future scooter-enabled scene must reserve a dedicated parking footprint in the background composition, including ground contact, approach space and departure clearance. Add this to scene planning before backgrounds are finalized.
+
+
+## Walk-to-scooter cut test — 20 Dec 2026
+
+- Updated isolated `patinete-flow-preview.html`: Juan now walks from the Outside Juan's Garden entry area `(505,500)` to the parked scooter approach point `(800,500)` using the existing six Juan v2 walk frames. The parked scooter is rendered at `(875,500)`.
+- Mount animation is intentionally skipped in this test: when Juan reaches the approach point, the bridge's mount-animation callback completes immediately and the preview shows the first canonical ride frame at the parked scooter. Departure then rides away from `(875,500)`.
+- This is an isolated preview only. It does not activate `USE PATINETTE`, alter the playable runtime, change travel credits or deploy the Cloudflare Worker. Visual browser QA remains pending.
+- Added regression assertions to `tests/patinete-route-preview.test.mjs` and added the flow-preview file to Scene Lab validation workflow path filters.
