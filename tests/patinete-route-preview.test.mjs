@@ -14,8 +14,8 @@ test('route preview contains the complete four-phase patinette journey',async()=
 
 test('route preview uses canonical scenery paths and ride frames at the approved 140 percent default',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- assert.match(html,/LSJ_Patinette_Transit_01_Villena_Street\.png/);
- assert.match(html,/LSJ_Patinette_Transit_02_Villena_Plaza\.png/);
+ assert.match(html,/LSJPatineteTravel\.TRANSIT_STAGES/);
+ assert.match(html,/stages\[0\]\.background/);
  assert.match(html,/CANONICAL_FRAME_PATHS/);
  assert.match(html,/value="140"/);
  assert.match(html,/source\.scooter\.position/);
