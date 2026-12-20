@@ -30,6 +30,10 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("id=\"juan-scale\" type=\"range\""));
   assert.ok(html.includes("id=\"npc-scale\" type=\"range\""));
   assert.ok(html.includes('function sceneScale(kind)'));
+  assert.ok(html.includes('id="juan-scale" type="range" min="50" max="180"'));
+  assert.ok(html.includes('id="npc-scale" type="range" min="50" max="180"'));
+  assert.ok(html.includes('id="scale-patch-output" readonly'));
+  assert.ok(html.includes('Clipboard unavailable. The patch is shown and selected below.'));
   assert.ok(html.includes("sceneScale('npc')"));
   assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
   assert.ok(html.includes("assets/characters/maricarmen/gardening/frames/garden-water-"));
