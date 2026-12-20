@@ -3,8 +3,11 @@
 Last reconciled: 2026-12-20
 
 ## Active
+- [x] Add an isolated expanded route preview: departure → Villena Old Town (left) → Villena Plaza (right) → temporary Outside Juan's Garden arrival. Uses the canonical ride frames and approved 140% scale.
+- [ ] Import `LSJ_Villena_Patinette_Transit_Scenery_v01.zip` through Upload Manager to `assets/scenes/patinette-transit/`; then browser-test both transit plates, full route motion, screen-edge transitions and arrival.
+- [ ] After route preview QA, implement destination-specific arrival anchors and real dismount sequence in the runtime bridge. Keep `USE PATINETE` inactive until card/inventory prerequisites and all route prerequisites are verified.
 - [x] Add an isolated patinette animation preview page linked from Scene Lab. It reads the canonical Outside Juan's Garden scooter position/depth scale and the eight canonical ride frames; it does not activate runtime travel or touch player saves.
-- [ ] Import `Juan_Patinette_Ride_Animation_v02_normalized_assets.zip` through Upload Manager, replacing the eight canonical ride PNGs and the derived sheet/GIF. Then browser-test the ride cycle at 50%, 100% and 140%; confirm the scooter wheels stay planted. Source preview now expects 272×685 baseline-normalized frames (cache v5).
+- [x] Restore the original eight patinette ride frames (272×724) after v02 visual failure; user re-imported the v03 original-frame package and confirmed the 140% preview ground anchor is correct. Preview cache v7.
 - [x] Add direct on-scene selection, dragging to move, and edge/corner handles to resize existing Scene Lab exits. Persist edits to the per-scene browser/cloud draft. Automated source regression test added; live mouse/touch QA remains pending.
 - [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and other active scenes retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
 - [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
