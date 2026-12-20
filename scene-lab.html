@@ -221,6 +221,11 @@ wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
 wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
 wrapLabTool('scene-travel-editor','WORLD LOCATION & PATINETE');
 wrapLabTool('scene-connection-tester','CONNECTION TESTER · TEST SCENE TRANSITIONS');
+// Put the scene selector/reset toolbar directly beneath the scene canvas.
+// The authoring accordions already follow the canvas and therefore remain below it.
+const labToolbar=document.getElementById('lab-tools');
+if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
+
 
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
