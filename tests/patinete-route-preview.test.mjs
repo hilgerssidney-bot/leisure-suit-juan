@@ -43,7 +43,7 @@ test('route phase transition does not assign an undeclared phaseStarted variable
 
 test('route preview anchors visible scooter wheels to the per-phase road baseline',async()=>{
  const html=await readFile(new URL('../patinete-route-preview.html',import.meta.url),'utf8');
- assert.match(html,/TARGET_WHEEL_Y=\\[source\\.scooter\\.position\\.y,510,510,source\\.scooter\\.position\\.y\\]/);
+ assert.match(html,/TARGET_WHEEL_Y=\[source\.scooter\.position\.y,510,510,source\.scooter\.position\.y\]/);
  assert.match(html,/footY=TARGET_WHEEL_Y\[phase\]\+\(724-596\)\*\(height\/724\)/);
  assert.match(html,/visible wheel baseline/);
 });
@@ -55,7 +55,8 @@ test('complete flow preview walks Juan to the parked scooter and skips mounting 
  assert.match(html,/assets\/characters\/juan-v2\/juan-walk-0/);
  assert.match(html,/scooterPosition=\{x:875,y:500\},approachPosition=\{x:800,y:500\}/);
  assert.match(html,/onApproach:complete=>\{add\('Juan walks from the garden gate to the parked patinette\.'\);animate\('approach',505,1,complete\);\}/);
- assert.match(html,/Mount animation skipped: cut directly to the first canonical ride frame/);
+ assert.match(html,/onMountAnimation:\(\{complete\}\)=>\{phase='mounted';x=scooterPosition\.x;ride\.reset\(\);draw\(\);/);
+ assert.doesNotMatch(html,/boarding|dismount animation/i);
  assert.match(html,/animate\('departure',scooterPosition\.x,-1,p\.complete\)/);
  assert.doesNotMatch(html,/APPROACH THE SCOOTER.*CONTINUE/s);
 });
