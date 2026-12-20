@@ -343,3 +343,12 @@ Last reconciled: 2026-12-19
 - [x] Juan always rides left out of the source frame.
 - [x] Juan always rides in from the left edge when arriving at any destination.
 - [ ] For each destination, author the local ride-in trajectory, braking point, reverse-mount dismount position and final standing anchor while preserving the universal left-edge entry direction.
+
+
+## Patinete direction contract implementation — 20 Dec 2026
+
+- [x] Add shared `js/scene/patinete-travel.js` contract: depart leftward through the left edge; arrive from the left edge moving right.
+- [x] Validate and preserve the scene-specific arrival anchor in a generated travel plan.
+- [x] Load the shared contract from the game entry page.
+- [x] Add direction/anchor validation tests to the Scene Lab CI workflow.
+- [ ] Connect the contract to a future Travel Manager when the actual patinete runtime is implemented; do not treat this foundation as playable travel.
