@@ -688,3 +688,10 @@ Last reconciled: 2026-12-20
 - Matched the visible riding-Juan height to the existing walking sprite height: walking render height is `460 * 0.98 * 0.81 * scale`; ride canvas height compensates for its transparent lower padding using `724 / 596`, keeping the visible wheel baseline anchored. Both use the same scale control.
 - This is still isolated preview behavior, not a change to the playable game runtime. Visual browser QA is pending.
 - Regression assertions added to `tests/patinete-route-preview.test.mjs`.
+
+
+## Patinette arrival stop before dismount — 20 Dec 2026
+
+- Corrected the isolated flow preview: the arrival animation now uses an explicit endpoint at the original parked-scooter position `(875,500)` instead of the generic right-screen exit edge. Juan brakes and remains on-screen at the parking anchor before the dismount step begins.
+- The dismount step remains an explicit placeholder because the approved reversible boarding frames have not yet been authored. Once available, the exact boarding frames play in reverse at this stopped position.
+- Added a regression test for the arrival endpoint and dismount handoff. This changes only the preview/test/docs, not the playable runtime or Cloudflare Worker.
