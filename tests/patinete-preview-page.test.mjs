@@ -28,3 +28,11 @@ test('patinette preview crops each frame to its measured visible alpha bounds', 
  assert.match(html,/footY-cropHeight/);
  assert.match(html,/20261220-patinette-preview-v3/);
 });
+
+test('patinette preview uses one fixed crop and ignores stray alpha below the wheel baseline', async()=>{
+ const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
+ assert.match(html,/sourceX=0,sourceY=19,sourceWidth=272,sourceHeight=581/);
+ assert.match(html,/source row ~600/);
+ assert.doesNotMatch(html,/visibleBounds=\[/);
+ assert.match(html,/20261220-patinette-preview-v4/);
+});
