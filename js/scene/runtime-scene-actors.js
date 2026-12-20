@@ -53,7 +53,7 @@
   hitTest(sceneId,mx,my,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return null;
    const actors=this.load(sceneId).slice().reverse();
-   for(const actor of actors){const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8;if(mx>=actor.x-width/2&&mx<=actor.x+width/2&&my>=actor.y-height&&my<=actor.y)return actor.def;}
+   for(const actor of actors){const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8;if(mx>=actor.x-width/2&&mx<=actor.x+width/2&&my>=actor.y-height&&my<=actor.y)const height=(actor.def.scale&&actor.def.scale.height||100)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8;return {...actor.def,x:actor.x-width/2,y:actor.y-height,w:width,h:height,interactionPoints:[{x:actor.x-28,y:actor.y},{x:actor.x+28,y:actor.y}]};}
    return null;
   }
  }
