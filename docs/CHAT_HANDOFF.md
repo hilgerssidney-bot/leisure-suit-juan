@@ -804,3 +804,12 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Added regression checks that the Living Room entry point is walkable and that Scene Lab reset uses the canonical entry point rather than a scene-specific hard-coded coordinate.
 - Commits: Scene Lab `d3ecdd3`; schema test and consumer test commits recorded in GitHub history after this handoff update.
 - Automated validation and Pages deployment must be checked. Then hard-refresh Production Scene Lab, reset Living Room, and verify Juan starts on the floor and can walk to both the Bedroom door approach and garden-door approach. No browser QA or user visual approval is claimed yet.
+
+
+## Living Room Juan scale calibration — 20 Dec 2026
+
+- User approved Juan's corrected Living Room start position and requested Juan be reduced to 90% size for this scene only.
+- Added `depth.actorScaleMultiplier: 0.90` to the canonical Living Room scene. Scene Lab applies this multiplier to Juan's existing depth-based scale; Bedroom and El Pirata retain their existing scale. Bóbi and Nigel are unchanged.
+- Added a schema regression assertion for the Living Room multiplier and bumped the Scene Lab asset cache token.
+- Commits: scene data `ba36ec9`, Scene Lab renderer `82c86a8`, test and cache-token commits follow in GitHub history.
+- CI and Production Pages deployment must be verified. User visual check remains required to confirm the new apparent size in the actual scene.
