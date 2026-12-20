@@ -21,7 +21,7 @@
   class SceneTravelEditor{
     constructor({scenes,onStatus=()=>{}}={}){
       if(!Array.isArray(scenes)||!scenes.length)throw new Error('Scene definitions are required');
-      this.scenes=scenes;this.onStatus=onStatus;this.drafts=readDrafts();this.scene=null;
+      this.scenes=scenes;this.onStatus=onStatus;this.drafts=readDrafts();this.scene=null;this.cloudPassword='';this.cloudReady=false;
       this.panel=root.document.createElement('section');this.panel.id='scene-travel-editor';
       this.panel.innerHTML=
         '<div class="travel-head"><strong>WORLD LOCATION & PATINETE</strong><span id="travel-scene"></span></div>'+
@@ -39,13 +39,15 @@
         '<label>SCOOTER POSITION Y<input id="travel-scooter-y" type="number" min="0" max="540"></label>'+
         '<label>APPROACH POINT X<input id="travel-approach-x" type="number" min="0" max="960"></label>'+
         '<label>APPROACH POINT Y<input id="travel-approach-y" type="number" min="0" max="540"></label></div>'+
-        '<div class="travel-actions"><button type="button" id="travel-save">SAVE LOCAL DRAFT</button><button type="button" id="travel-copy">COPY PROJECT PATCH</button><button type="button" id="travel-export">DOWNLOAD BACKUP</button><button type="button" id="travel-clear">CLEAR METADATA</button></div>'+
+        '<div class="travel-cloud"><label for="travel-cloud-password">CLOUD DRAFT SYNC · Upload Manager password</label><input id="travel-cloud-password" type="password" autocomplete="current-password" placeholder="Connect to cloud drafts"><button type="button" id="travel-cloud-connect">CONNECT CLOUD SAVE</button><span id="travel-cloud-status">Browser draft active · cloud not connected</span></div>'+
+        '<div class="travel-actions"><button type="button" id="travel-save">SAVE DRAFT</button><button type="button" id="travel-copy">COPY PROJECT PATCH</button><button type="button" id="travel-export">DOWNLOAD BACKUP</button><button type="button" id="travel-clear">CLEAR METADATA</button></div>'+
         '<div id="travel-validation" role="status">No world-location metadata authored.</div>';
       const exitPanel=root.document.querySelector('#exit-editor');
       (exitPanel||root.document.querySelector('#game')).insertAdjacentElement('afterend',this.panel);
       this.$=id=>this.panel.querySelector('#'+id);
       this.panel.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>this.update()));
       this.$('travel-save').addEventListener('click',()=>this.save());
+      this.$('travel-cloud-connect').addEventListener('click',()=>this.connectCloud());
       this.$('travel-copy').addEventListener('click',()=>this.copy());
       this.$('travel-export').addEventListener('click',()=>this.export());
       this.$('travel-clear').addEventListener('click',()=>this.clear());
@@ -56,6 +58,7 @@
       const saved=this.drafts[this.scene.id];
       if(saved){if(saved.worldLocation)this.scene.worldLocation=clone(saved.worldLocation);else delete this.scene.worldLocation;if(saved.scooter)this.scene.scooter=clone(saved.scooter);else delete this.scene.scooter;}
       this.render();
+      if(this.cloudReady)this.restoreCloudScene();
     }
     update(){
       if(!this.scene)return;
@@ -92,8 +95,43 @@
     save(){
       const errors=validate(this.scene);if(errors.length){this.onStatus('Travel draft not saved · '+errors.join(' '));return false;}
       this.drafts[this.scene.id]={worldLocation:this.scene.worldLocation?clone(this.scene.worldLocation):null,scooter:this.scene.scooter?clone(this.scene.scooter):null};
-      try{root.localStorage.setItem(KEY,JSON.stringify(this.drafts));this.onStatus('World-location and scooter draft saved in this browser.');return true;}
+      try{root.localStorage.setItem(KEY,JSON.stringify(this.drafts));this.onStatus('World-location and scooter draft saved in this browser.');if(this.cloudReady)this.saveCloudScene();return true;}
       catch(error){this.onStatus('Travel draft save failed · '+error.message);return false;}
+    }
+    cloudStatus(message){this.$('travel-cloud-status').textContent=message;}
+    async cloudRequest(method){
+      const response=await root.fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/scenes/'+encodeURIComponent(this.scene.id),{method,headers:{'x-asset-admin-password':this.cloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({worldLocation:clone(this.scene.worldLocation||null),scooter:clone(this.scene.scooter||null)}):undefined});
+      let data={};try{data=await response.json()}catch{};return response.ok?{ok:true,...data}:{ok:false,error:data.error||('HTTP '+response.status)};
+    }
+    async connectCloud(){
+      const password=this.$('travel-cloud-password').value;
+      if(!password){this.cloudStatus('Enter your Upload Manager password first.');return;}
+      this.cloudPassword=password;this.$('travel-cloud-password').value='';
+      try{const result=await this.cloudRequest('GET');if(!result.ok)throw new Error(result.error);this.cloudReady=true;await this.restoreCloudScene();this.cloudStatus('Connected · '+this.scene.id);}
+      catch(error){this.cloudReady=false;this.cloudPassword='';this.cloudStatus('Cloud connection failed · '+error.message);}
+    }
+    async restoreCloudScene(){
+      const sceneId=this.scene.id;
+      try{
+        const result=await this.cloudRequest('GET');if(!result.ok)throw new Error(result.error);
+        if(this.scene.id!==sceneId)return;
+        const cloud=result.draft||{};
+        const hasLocal=Object.prototype.hasOwnProperty.call(this.drafts,sceneId);
+        if(hasLocal){this.saveCloudScene();this.cloudStatus('Local travel draft kept · '+sceneId);}
+        else if(cloud.worldLocation!==undefined||cloud.scooter!==undefined){
+          if(cloud.worldLocation)this.scene.worldLocation=clone(cloud.worldLocation);else delete this.scene.worldLocation;
+          if(cloud.scooter)this.scene.scooter=clone(cloud.scooter);else delete this.scene.scooter;
+          this.render();this.drafts[sceneId]={worldLocation:this.scene.worldLocation?clone(this.scene.worldLocation):null,scooter:this.scene.scooter?clone(this.scene.scooter):null};
+          try{root.localStorage.setItem(KEY,JSON.stringify(this.drafts));}catch{}
+          this.cloudStatus('Cloud travel draft restored · '+sceneId);
+        }else this.cloudStatus('Connected · no cloud travel draft for '+sceneId);
+      }catch(error){this.cloudStatus('Cloud restore failed · '+error.message);}
+    }
+    async saveCloudScene(){
+      if(!this.cloudReady)return;
+      const sceneId=this.scene.id;
+      try{const result=await this.cloudRequest('PUT');if(!result.ok)throw new Error(result.error);if(this.scene.id===sceneId)this.cloudStatus('Cloud saved · '+sceneId);}
+      catch(error){this.cloudStatus('Cloud save failed · '+error.message);}
     }
     async copy(){
       const payload=JSON.stringify(this.payload(),null,2);
