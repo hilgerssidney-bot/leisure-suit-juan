@@ -1,3 +1,11 @@
+## Canonical scene inventory audit for patinete planning — 20 Dec 2026
+
+- Re-read current `data/scenes/scenes.js` on `main`; it contains five canonical scene definitions: `bedroom`, `el-pirata`, `living-room`, `juans-garden` and `outside-juans-garden`.
+- Recorded environment/scooter distinctions in `docs/WORLD_TRAVEL_SYSTEM.md`: Bedroom and Living Room are indoor; El Pirata, Juan's Garden and Outside Juan's Garden are outdoor. El Pirata's terrace scooter placement is approved; the Outside Juan's Garden draft definition includes a parked patinete. No scooter placement is approved for Juan's Garden.
+- Outside Juan's Garden remains a draft, not an active playable destination. The current five scene definitions have no canonical authored exit connections; legacy transitions are not route approvals.
+- No route graph, map markers, scene exits, travel code or assets were changed. Next dependency: approve which outdoor locations are active/selectable travel destinations and explicitly author each connection/arrival anchor. Do not infer this from scene inventory or outdoor classification.
+- Source checked: `data/scenes/scenes.js`, blob `bb73ac6971d5aff6a4d47aface41649e82a8ac4c`; documentation update commit recorded in GitHub history.
+
 ## Scene Lab scale editor cloud save — 20 Dec 2026
 
 - Juan and NPC scale sliders support 50–180% in 5% increments.
