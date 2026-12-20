@@ -7,11 +7,11 @@ Canonical branch: `main`.
 
 ## 1. Player-facing concept
 
-The game world is the connected area of **Villena and El Morrón**. Juan travels between outdoor locations using an electric rental kick scooter (Spanish: *patinete eléctrico*).
+The game world is the connected area of **Villena and El Morrón**. Juan can travel between scenes by walking through physical exits or, at selected outdoor locations, by using an electric rental kick scooter (Spanish: *patinete eléctrico*).
 
 There is no free-roaming open-world simulation and no magical point-to-point teleport. The scooter is a diegetic travel interface:
 
-1. At every outdoor scene, a rentable electric scooter is present as a scene-authored object.
+1. A scooter is present only at outdoor scenes where the author explicitly places one. Not every outdoor location has a scooter.
 2. Juan walks to it and interacts with it.
 3. He activates its navigation interface (phone/display presentation is a visual implementation detail to be authored).
 4. The player chooses an available destination.
@@ -26,7 +26,7 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 ## 2. Design principles
 
 - **One coherent world:** all authored locations belong to the Villena–El Morrón game world.
-- **Physical transport:** scooter access is part of the scene and interaction fiction.
+- **Physical connections:** scenes connect through explicitly authored physical exits. Walking is a valid travel mode; scooter access exists only where explicitly authored.
 - **No teleport presentation:** travel is visible through a transition and optional route interstitial.
 - **Progress-aware destinations:** only discovered/unlocked destinations are selectable.
 - **Scene Lab leads:** Scene Lab authors the scooter placement, interaction hotspot, exit/arrival anchors and scene-specific presentation. The world registry owns only cross-scene connectivity and travel metadata.
@@ -36,11 +36,11 @@ The destination selector is an illustrated, game-styled map, not a generic moder
 ## 3. Player flow
 
 ### 3.1 Find and use a scooter
-- Every outdoor scene has one scooter instance, authored in that scene's canonical definition.
+- An outdoor scene may have a scooter instance, authored in that scene's canonical definition. Scooter presence is optional and must never be inferred from the outdoor classification.
 - The scooter has a stable object/hotspot ID and normal scene interaction support.
 - LOOK describes the scooter; USE/INTERACT opens the navigation flow.
 - Juan must be able to reach the scooter through the scene's walkable navigation and approach points.
-- Interior scenes do not automatically receive a scooter. Indoor-to-outdoor transitions remain authored scene exits.
+- Interior scenes do not automatically receive a scooter. Indoor-to-indoor and indoor-to-outdoor transitions are authored physical exits. Outdoor scenes may also connect by walking exits, including exits at the left or right edge of the scene.
 
 ### 3.2 Choose a destination
 - Open a full-screen or large overlay map, styled as an illustrated local tourist map.
@@ -63,13 +63,13 @@ The travel animation is the transition. Do not independently slide/roll the scen
 
 ### Scene Lab / canonical scene data
 Scene Lab is authoritative for all scene-local content:
-- Scooter presence, visual asset, placement, scale, depth/layer and hotspot geometry.
+- Optional scooter presence, visual asset, placement, scale, depth/layer and hotspot geometry.
 - Scooter LOOK and interaction text/action identifier.
 - Scooter approach point(s) and navigation reachability.
-- Every physical exit/portal (door, gate, staircase, window, passage, outdoor scooter point) as an individually authored exit record.
+- Every physical exit/portal (door, gate, staircase, window, passage, left/right scene edge, or scooter access point) as an individually authored exit record.
 - The explicit destination of each exit: target world-location ID and canonical target scene ID. No destination may be inferred from scene order, proximity, a legacy transition handler or a generic door action.
 - The exact target entry-point ID in the destination scene, plus arrival facing and any required approach/landing position.
-- Exit type and travel mode, directionality, availability conditions, locked/unavailable feedback and any authored transition trigger.
+- Exit type and travel mode (for example walking or scooter), directionality, availability conditions, locked/unavailable feedback and any authored transition trigger. Walking exits can lead directly to another scene without a scooter.
 - Travel departure position and ride-out direction/trajectory.
 - Arrival entry edge, ride-in trajectory, braking point, dismount position, facing and safe final standing position.
 - Outdoor/indoor classification for the scene.
@@ -91,7 +91,7 @@ A separate world-level data module owns cross-scene data:
 - Stable location ID and display name.
 - Reference to the canonical scene ID.
 - Map position/region placement in the illustrated map coordinate space.
-- Whether the location is outdoors and has a scooter access point.
+- Whether the location is indoors/outdoors and whether it has an explicitly authored scooter access point.
 - Connected destination IDs / route edges.
 - Optional authored route presentation metadata.
 - Discovery/unlock condition identifiers.
@@ -128,7 +128,7 @@ Illustrative shape only; this is not yet a committed runtime schema:
   sceneId: "canonical-scene-id",
   map: { x: 0, y: 0, regionId: "authored-region-id" },
   outdoor: true,
-  scooterAccess: true,
+  scooterAccess: false, // true only when a scooter is explicitly authored at this location
   destinations: [
     {
       to: "another-stable-location-id",
@@ -158,7 +158,7 @@ The example IDs and coordinates are placeholders, not approved locations or prod
 ### Included in the first playable slice
 - One world map covering the confirmed Villena and El Morrón scope.
 - World location/connection registry.
-- Scooter interaction in each outdoor scene that exists in the authored world.
+- Scooter interaction only at outdoor scenes where a scooter is explicitly authored.
 - Destination selection with current-location and unlock/discovery filtering.
 - Juan-and-scooter mount, ride-out, destination ride-in, brake and dismount animation sequence.
 - Authored arrival anchors.
@@ -177,19 +177,21 @@ The example IDs and coordinates are placeholders, not approved locations or prod
 ## 7. Validation and acceptance criteria
 
 A travel feature is not complete until:
-1. Every outdoor scene has exactly the intended scooter placement; no scooter is added to indoor scenes by assumption.
-2. Juan can pathfind to and interact with the scooter.
-3. The map opens from the scooter and can be cancelled safely.
-4. Only destinations valid from the current location and unlocked in player state can be selected.
-5. World graph edges reference existing location IDs and scene IDs.
-6. Every destination has a valid canonical scene and arrival anchor.
-7. Juan mounts the scooter before departure, rides fully out of the source frame, and the destination scene is not revealed prematurely.
-8. Juan rides into the destination from the correct edge, brakes, dismounts, and finishes at a reachable, correctly faced standing position.
-9. Input remains locked through the complete sequence and is restored after dismount; cancel/failure handling cannot leave input stuck or duplicate scene instances.
-10. Current location and discovery progress persist in player Game State, not scene definitions.
-11. Scene Lab travel tests do not read/write production player saves.
-12. Existing Bedroom and El Pirata interactions, inventory, dialogue, puzzles and scene transitions pass regression checks.
-13. Browser QA and user visual approval are recorded separately from automated tests and commits.
+1. Each scene has the correct authored indoor/outdoor classification; scooter presence is optional and validated independently. No scooter is added by assumption.
+2. Every physical exit has an explicit destination scene/location and target entry point, including left/right walking exits. No reverse exit is inferred.
+3. Juan can walk through authored walking exits and arrive at the specified entry point.
+4. Juan can pathfind to and interact with each explicitly authored scooter.
+5. The map opens from an authored scooter and can be cancelled safely.
+6. Only destinations valid from the current location and unlocked in player state can be selected.
+7. World graph edges reference existing location IDs and scene IDs.
+8. Every destination has a valid canonical scene and arrival anchor.
+9. For scooter journeys, Juan mounts the scooter before departure, rides fully out of the source frame, and the destination scene is not revealed prematurely.
+10. For scooter journeys, Juan rides into the destination from the correct edge, brakes, dismounts, and finishes at a reachable, correctly faced standing position.
+11. Input remains locked through each transition sequence and is restored only after arrival; cancel/failure handling cannot leave input stuck or duplicate scene instances.
+12. Current location and discovery progress persist in player Game State, not scene definitions.
+13. Scene Lab travel tests do not read/write production player saves.
+14. Existing Bedroom and El Pirata interactions, inventory, dialogue, puzzles and scene transitions pass regression checks.
+15. Browser QA and user visual approval are recorded separately from automated tests and commits.
 
 ## 8. Implementation sequence
 
@@ -206,7 +208,7 @@ A travel feature is not complete until:
 
 ## 9. Current status
 
-- User approved the concept: electric rental scooter/patinette at every outdoor location, destination chosen through scooter navigation, scene rolls out/in during travel, world scope is Villena and El Morrón.
+- User approved the world scope Villena and El Morrón, scooter travel at selected outdoor locations, and a visible mount/ride-out/ride-in/brake/dismount sequence for scooter journeys. Walking scene-to-scene exits are also valid.
 - This document records the design only. No World Registry, scooter scene object, navigation UI, Travel Manager, ride/mount/dismount animation assets, source code or deployment have been implemented.
 - Next dependency: establish the canonical location inventory and which scenes are outdoor/indoor before authoring routes or map markers.
 
@@ -223,3 +225,13 @@ Current canonical scene data contains two scenes:
 El Pirata is treated as an outdoor location for the world/travel inventory. Its electric rental scooter (*patinete eléctrico*) must be authored at the terrace, not inside the bar. This is a scene-inventory decision; the scooter object/hotspot and navigation behavior have not yet been implemented in Scene Lab. Do not infer the final world-map coordinates, route connections, or other location names from this classification.
 
 The Bedroom environment classification remains open and must be confirmed separately. The current legacy Bedroom ↔ El Pirata transition is not thereby approved as world-travel connectivity.
+
+
+## 10. Clarification: walking exits and optional scooters — user confirmation, 2026-12-20
+
+- Not every outdoor location has a scooter. Scooter presence is an explicit per-scene authoring choice, independent of indoor/outdoor classification.
+- Every indoor location connects through one or more authored exits to either another indoor location or an outdoor location.
+- Outdoor locations may also connect directly to another scene by walking. For example, Juan may walk out of the left or right edge of a scene and enter the connected scene at its authored entry point.
+- Each exit is individually authored with its destination scene/location, target entry point, directionality, conditions and travel mode. Walking exits do not require a scooter. Scooter travel is available only where a scooter is explicitly present and connected.
+- Reverse exits are never inferred. A left-edge exit in one scene does not automatically create a right-edge exit in the destination.
+- This clarification supersedes any earlier blanket wording that every outdoor location must contain a scooter.
