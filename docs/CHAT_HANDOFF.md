@@ -1192,4 +1192,5 @@ Implementation note: the current production `index.html` runtime is still a lega
 - Added the World Registry script to `index.html`. While doing so, corrected malformed adjacent script tags around `js/scene/navigation.js` and `js/scene/patinete-travel.js` so each external module loads as a separate script.
 - No current scene definitions, exits, destinations, map coordinates or route edges were changed. No World Registry location data has yet been populated.
 - This is not a playable travel feature: no mounted navigation UI, Travel Manager transition sequence, card inventory integration, mount/dismount animation or save-state integration exists yet.
-- Verify latest Scene Lab CI before marking this foundation validated. No Cloudflare production deployment has been performed.
+- Verified: Scene Lab CI run 50620476048 (run #140) completed successfully, including World Registry and existing scene/patinete tests. The preceding run #138 exposed one remaining cross-realm assertion; it was corrected before run #140.
+- GitHub Pages deploy run 50620476101 was cancelled during subsequent commits. No Cloudflare production deployment has been performed.
