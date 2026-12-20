@@ -143,7 +143,7 @@
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
-      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"from-juans-garden",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,position:{x:875,y:500},approach:{x:800,y:500}},
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,position:{x:875,y:500},approach:{x:800,y:500}},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
       walkable:[poly("outside-garden-street",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
@@ -153,7 +153,7 @@
       characters:[
         {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01.png",walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio-walk-0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+".png")},scale:{height:190}}
       ],
-      entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"}],
+      entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"},{id:"patinete-arrival",x:800,y:500,facing:"right"}],
       objects:[
         {id:"juans-garden-gate",name:"Juan's garden gate",anchor:{x:400,y:310},interactionPoints:[{x:475,y:410},{x:520,y:410}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
         {id:"sergio",name:"Sergio",anchor:{x:675,y:430},interactionPoints:[{x:540,y:470},{x:560,y:490}],layer:"characters",verbs:["LOOK","TALK","GIVE"]},
