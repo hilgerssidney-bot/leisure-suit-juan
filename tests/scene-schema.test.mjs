@@ -95,8 +95,8 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
   assert.equal(outside.scooter.position.x,875);
-  assert.equal(outside.scooter.position.y,465);
-  assert.equal(outside.scooter.approach.x,700);
+  assert.equal(outside.scooter.position.y,500);
+  assert.equal(outside.scooter.approach.x,800);
   assert.equal(outside.scooter.approach.y,500);
   for(const id of ['bedroom','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
 });
