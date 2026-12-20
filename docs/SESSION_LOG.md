@@ -218,5 +218,5 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Added reusable `js/scene/patinete-navigation.js` and `assets/css/patinete-navigation.css`, loaded by index.html. The UI receives dynamic source/destination data, renders authored map positions only, and keeps unpositioned destinations available in a list.
 - Added marker/list selection, confirm, cancel and Escape cancellation. Confirm returns the selected destination ID to its host callback; Travel Manager remains responsible for validation and travel state.
 - Visual style is parchment/compass adventure-game framing only. No fictional roads, landmarks, routes or map positions are introduced.
-- Added `tests/patinete-navigation.test.mjs` and included it in the Scene Lab CI test command and push/pull-request path filters. Full CI verification pending.
+- Added `tests/patinete-navigation.test.mjs` and included it in the Scene Lab CI test command and push/pull-request path filters. Scene Lab CI run #146 (`50621189179`), job `156198998079`, completed successfully: 47 tests passed, 0 failed. The separate Deploy Leisure Suit Juan workflow run #707 was cancelled during subsequent commits; no production deployment is claimed.
 - No route/location data, actor animation, player inventory/save integration or Cloudflare production deployment changed.
