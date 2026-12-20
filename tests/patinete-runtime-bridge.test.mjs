@@ -107,6 +107,7 @@ test('same-scene development loop skips scene reload but still rides in, dismoun
  const bridge=new PatineteRuntimeBridge({travelManager:new TravelManager({worldRegistry:world,sceneRegistry:scenes}),navigation,
   onApproach:done=>events.push(['approach',done]),
   onDeparture:payload=>events.push(['departure',payload]),
+  onTransitScene:payload=>events.push(['transit',payload]),
   onSceneTransition:payload=>events.push(['transition',payload]),
   onArrival:payload=>events.push(['arrival',payload]),
   onDismount:payload=>events.push(['dismount',payload]),
