@@ -29,7 +29,7 @@
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
       // Touch browsers otherwise interpret a drag on the scene as page scrolling.
       this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
-      this.scene=null;this.selectedId=null;this.drawing=false;this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.dragStart=null;this.dragEnd=null;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
+      this.scene=null;this.selectedId=null;this.drawing=false;this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.dragStart=null;this.dragEnd=null;this.suppressNextClick=false;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
@@ -62,7 +62,7 @@
       this.canvas.addEventListener('pointermove',e=>this.pointerMove(e),true);
       this.canvas.addEventListener('pointerup',e=>this.pointerUp(e),true);
       this.canvas.addEventListener('pointercancel',e=>this.pointerCancel(e),true);
-      this.canvas.addEventListener('click',e=>{if(this.enabled){e.preventDefault();e.stopImmediatePropagation()}},true);
+      this.canvas.addEventListener('click',e=>{if(this.enabled||this.suppressNextClick){this.suppressNextClick=false;e.preventDefault();e.stopImmediatePropagation()}},true);
       this.setScene(scenes[0].id);
     }
     persist(){
@@ -105,7 +105,7 @@
       if(!this.enabled){
         const point=this.point(e),hit=this.hitExit(point);
         if(!hit){if(this.selectedId){this.selectedId=null;this.render()}return;}
-        e.preventDefault();e.stopImmediatePropagation();this.selectedId=hit.exit.id;
+        e.preventDefault();e.stopImmediatePropagation();this.suppressNextClick=true;this.selectedId=hit.exit.id;
         this.editing=true;this.editMode=hit.handle||'move';this.editOrigin=point;this.editOriginalBounds={...hit.exit.bounds};
         try{this.canvas.setPointerCapture?.(e.pointerId)}catch{}
         this.render();return;
