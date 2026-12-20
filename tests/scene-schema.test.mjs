@@ -156,4 +156,6 @@ test('MariCarmen animation assets and timing variants are canonical scene data',
  assert.ok(mari.sprite.glamourIdle.endsWith('maricarmen-glamour-idle-front.png'));
  assert.equal(mari.sprite.gardeningPauseFrame,5);
  assert.equal(mari.sprite.gardeningPauseMs,5000);
+ assert.equal(mari.sprite.portraits.look,'assets/characters/maricarmen/portraits/maricarmen-look.png');
+ assert.equal(mari.sprite.portraits.talk,'assets/characters/maricarmen/portraits/maricarmen-talk.png');
 });
