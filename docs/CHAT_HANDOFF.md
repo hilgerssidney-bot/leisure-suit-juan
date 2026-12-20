@@ -1547,3 +1547,9 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Regression test `tests/patinete-route-preview.test.mjs` added to Scene Lab CI.
 - Transit plates are 960×540, indexed 256-color PNGs. Asset-only ZIP `LSJ_Villena_Patinette_Transit_Scenery_v01.zip` still requires Upload Manager import to `assets/scenes/patinette-transit/` before visual browser QA.
 - This remains a test harness. No production Worker deployment, no player-save change, no activation of playable scooter travel. The arrival test stops at the current same-location scooter anchor; dismount and destination-specific anchors remain future runtime work.
+
+## Route preview transition fix — 20 Dec 2026
+- User reported route test showed Juan leaving the source scene, then only scenery.
+- Root cause was strict-mode ReferenceError in `startPhase()`: stale assignment to undeclared `phaseStarted` stopped requestAnimationFrame at first phase transition.
+- Removed stale assignment; regression test added in `tests/patinete-route-preview.test.mjs`.
+- Retest at `patinete-route-preview.html`; no Cloudflare changes needed.
