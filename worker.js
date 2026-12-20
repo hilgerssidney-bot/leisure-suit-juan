@@ -99,7 +99,7 @@ function validSceneDraft(sceneId,value){
     const b=exit.bounds;
     if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<2||b.height<2||b.x+b.width>960||b.y+b.height>540)return "Exit rectangle is outside the 960×540 scene.";
     for(const key of ["destinationSceneId","targetEntryPointId","exitType","travelMode","directionality","availability","unavailableFeedback"]){if(typeof exit[key]!=="string"||exit[key].length>500)return "Invalid exit field: "+key;}
-    if(exit.destinationSceneId&&!['bedroom','el-pirata'].includes(exit.destinationSceneId))return "Unknown destination scene.";
+    if(exit.destinationSceneId&&!['bedroom','el-pirata','living-room'].includes(exit.destinationSceneId))return "Unknown destination scene.";
     if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
     if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
     if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
