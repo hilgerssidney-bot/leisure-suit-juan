@@ -11,7 +11,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,2);
+  assert.equal(scenes.length,3);
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
 
@@ -26,6 +26,22 @@ test('El Pirata hotspot definitions include current authored objects',()=>{
   const bar=scenes.find(scene=>scene.id==='el-pirata');
   assert.equal(bar.hotspots.length,12);
   assert.ok(bar.hotspots.some(h=>h.id==='barman'&&h.verbs.includes('TALK')));
+});
+
+test("Juan's Living Room includes its scene maps, two roaming NPCs, and both door hotspots",()=>{
+  const room=scenes.find(scene=>scene.id==='living-room');
+  assert.ok(room);
+  assert.equal(room.size.width,960);
+  assert.equal(room.size.height,540);
+  assert.ok(room.maps.bump.endsWith('SC02_Bump_Normal_Map.png'));
+  assert.ok(room.maps.walkable.endsWith('SC02_Walkable_Mask.png'));
+  assert.ok(room.maps.depth.endsWith('SC02_Depth_Map.png'));
+  assert.ok(room.maps.hotspotIds.endsWith('SC02_Hotspot_ID_Map.png'));
+  assert.ok(room.characters.some(ch=>ch.id==='bobi'&&ch.enabled&&ch.roaming.enabled));
+  assert.ok(room.characters.some(ch=>ch.id==='nigel'&&ch.enabled&&ch.roaming.enabled));
+  assert.ok(room.hotspots.some(h=>h.id==='bathroom-door'));
+  assert.ok(room.hotspots.some(h=>h.id==='garden-doors'));
+  assert.ok(room.hotspots.every(h=>h.bounds&&h.look&&h.verbs.includes('LOOK')));
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
