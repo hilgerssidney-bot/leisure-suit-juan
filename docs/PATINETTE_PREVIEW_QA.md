@@ -47,3 +47,13 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Updated the isolated preview to use the canonical `RideAnimation.draw()` foot anchor again, with a height adjustment of 685/724 to preserve the previous visual scale. Cache version: `20261220-patinette-preview-v5`.
 - Added source regression tests for normalized-frame preview rendering. Local asset validation confirms eight same-size RGBA frames and a 2176×685 sheet. Browser QA still requires the user to import the v02 asset ZIP through Upload Manager and inspect playback.
 - No production Worker deployment, runtime travel integration, player-save changes or route changes.
+
+## Rollback after v02 visual failure — 20 Dec 2026
+
+- User browser QA showed v02 clipped Juan's feet in the first frame and increased apparent vertical movement.
+- Root cause in the generated v02 package: output canvas was reduced from 724 px to 685 px while some source frames were shifted downward by as much as 86 px. This cropped original artwork. The earlier normalization assumption was invalid.
+- Prepared `Juan_Patinette_Ride_Animation_v03_original_frames.zip` by restoring the exact original v01 PNGs, spritesheet and GIF. All eight PNGs are 272×724 RGBA.
+- Restored preview rendering to full 724 px source height and removed the erroneous 685/724 scale multiplier. Cache version: `20261220-patinette-preview-v6-original`.
+- Inspection of original alpha rows shows the broad scooter-wheel silhouette ends around source row 582–583 in every frame. Alpha pixels below that are stray/isolated and should not be used as the wheel baseline.
+- Important: original artwork still contains intentional body-pose height changes between frames. The original sprite set restores full artwork and baseline, but does not by itself remove torso bob. A future fix must align the rider's upper body independently of the scooter, or revise the artwork, without cropping feet or scooter.
+- No Cloudflare Worker production deployment. User must re-import v03 original frames through Upload Manager to replace v02.
