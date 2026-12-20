@@ -474,3 +474,11 @@ Next: run the complete CI suite, then connect the mounted selector to the Travel
 - The current canonical data has four scenes and one explicitly authored scooter, at Outside Juan's Garden. There is no authored scooter route graph yet.
 - Sergio's final return location and exact arrival anchor are fixed as documented above. The remaining graph cannot be completed without another explicitly approved scooter departure location and its route/arrival metadata.
 - The Travel Manager, World Registry, navigation UI and runtime bridge are tested infrastructure only. They are not wired into the Bedroom-only production runtime; no ride card is yet issued or persisted in player Game State.
+
+
+## Patinete runtime bridge: dismount lifecycle — 20 Dec 2026
+
+- Corrected the bridge so the destination arrival callback completes the ride-in/braking phase and then explicitly invokes the injected `onDismount` animation hook.
+- The ride credit remains unchanged during ride-in and throughout the dismount animation. It is committed only when the dismount hook calls its completion callback, after which `onComplete` fires.
+- The bridge now explicitly closes the mounted navigation UI when a destination is confirmed, as well as on cancellation/failure.
+- Expanded bridge regression coverage for navigation closure, the separate dismount hook, and credit timing. This is still a host-injected orchestration layer; the playable runtime has not been wired to it and no new locations/routes/assets were created.
