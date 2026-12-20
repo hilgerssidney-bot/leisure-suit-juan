@@ -1440,3 +1440,11 @@ Implementation note: the current production `index.html` runtime is still a lega
 - `returnLocationId` for Sergio's last ride is `outside-juans-garden`.
 - User reconfirmed full El Pirata removal. It is removed from canonical scene definitions and therefore the Scene Lab's dynamic scene list. Runtime-state and scene-schema tests now assert its absence. Historical mentions in dated docs are retained as history only.
 - Patinete remains infrastructure, not yet playable; explicit source-to-return scooter route edges, card Game State, animations and runtime transition adapters remain outstanding.
+
+
+### Verification — El Pirata removal and Sergio return anchor — 20 Dec 2026
+
+- Scene Lab CI run #233 (`50635364914`) passed on commit `c23c650c7198c6fe72b1be34b18fbd41cc6ee92a`.
+- GitHub Pages deployment run #917 (`50635364946`) succeeded for the same commit.
+- Automated validation covers four canonical scenes, absence of El Pirata from Scene Lab data, the existing Sergio return entry point, and the runtime/exit-editor test updates.
+- Browser visual QA remains outstanding. The final-return route edges, ride-card Game State and playable patinete animation/transition sequence are still not implemented.
