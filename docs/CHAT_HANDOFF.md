@@ -1,5 +1,12 @@
 
 
+## Isolated patinette animation preview — 20 Dec 2026
+
+- Added `patinete-preview.html`, linked from the Scene Lab toolbar. It loads the canonical Outside Juan's Garden background and scooter position from `data/scenes/scenes.js`, and the eight canonical ride frames through `LSJPatineteRideAnimation`.
+- Preview supports play/pause, left/right mirroring and scale adjustment. Its foot anchor uses the scene's existing scooter position and depth scale; it does not author new coordinates.
+- This is a visual test page only. It does not activate `USE PATINETE`, modify the playable runtime, change routes, or access player saves. Ride-out/in lifecycle integration remains blocked on browser QA and later bridge wiring.
+- Added a source regression test and included it in Scene Lab CI. Browser confirmation of background/frame delivery, visual scale, facing and frame timing is still required.
+
 ## Stable runtime scene identity — 20 Dec 2026
 
 - Added `js/scene/runtime-scene-state.js` to give the legacy canvas runtime stable canonical scene IDs while retaining its current two-scene scope (`bedroom`, `el-pirata`). The adapter validates that IDs exist in Scene Registry and rejects unsupported scene IDs rather than silently loading the wrong scene.
