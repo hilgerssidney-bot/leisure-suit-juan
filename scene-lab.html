@@ -163,10 +163,7 @@ const bobiIdle=new Image();bobiIdle.alt='Bóbi standing idle';bobiIdle.src=asset
 const bobiWalkFrames=(LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='bobi'))?.characters.find(ch=>ch.id==='bobi')?.sprite.walkFrames||[]).map((src,i)=>{const image=new Image();image.alt='Bóbi walk frame '+(i+1);image.src=assetUrl(src);return image;});
  const nigelIdle=new Image();nigelIdle.alt='Nigel idle';nigelIdle.src=assetUrl('assets/characters/nigel/nigel-idle-01.png');
  const nigelWalkFrames=(LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='nigel'))?.characters.find(ch=>ch.id==='nigel')?.sprite.walkFrames||[]).map((src,i)=>{const image=new Image();image.alt='Nigel walk frame '+(i+1);image.src=assetUrl(src);return image;});
-const bedroomBumpMap=new Image();bedroomBumpMap.src=assetUrl('assets/scenes/scene-01-bedroom/SC01_Bump_Normal_Map.png');const livingRoomBumpMap=new Image();livingRoomBumpMap.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bump_Normal_Map.png');const bookcaseCabinetClosed=new Image();bookcaseCabinetClosed.src=assetUrl('assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png');let bookcaseCabinetAlpha=0,lastCabinetFrame=0;
-const bedroomStateLayers={dresserOpen:new Image(),wardrobeOpen:new Image(),windowOpen:new Image(),windowClosed:new Image(),bedroomDoorOpen:new Image()};
-const bedroomStatePaths={dresserOpen:'assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png',wardrobeOpen:'assets/scenes/scene-01-bedroom/SC01_Wardrobe_Open_Overlay.png',windowOpen:'assets/scenes/scene-01-bedroom/SC01_Window_Open_Overlay.png',windowClosed:'assets/scenes/scene-01-bedroom/SC01_Window_Closed_Overlay.png',bedroomDoorOpen:'assets/scenes/scene-01-bedroom/SC01_Door_Open_Overlay.png'};
-Object.entries(bedroomStatePaths).forEach(([key,src])=>{bedroomStateLayers[key].src=assetUrl(src)});
+
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false};
@@ -462,23 +459,8 @@ function bobiHotspot(){const h=104*characterScale(bobi.y)*sceneScale('npc'),w=h*
 function draw(now){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete&&bg[scene].naturalWidth>0)ctx.drawImage(bg[scene],0,0,960,540);else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='24px Georgia';ctx.fillText('LOADING SCENE ART…',340,270);}
-if(scene===2){
-  const targetAlpha=flags.bookcaseCabinetOpen?0:1;
-  const elapsed=lastCabinetFrame?Math.min(50,now-lastCabinetFrame):16;
-  bookcaseCabinetAlpha+=(targetAlpha-bookcaseCabinetAlpha)*Math.min(1,elapsed/220);
-  lastCabinetFrame=now;
-  if(bookcaseCabinetClosed.complete&&bookcaseCabinetClosed.naturalWidth>0&&bookcaseCabinetAlpha>0.001){ctx.save();ctx.globalAlpha=bookcaseCabinetAlpha;ctx.drawImage(bookcaseCabinetClosed,0,0,960,540);ctx.restore();}
- }
- if(scene===0){
-  const activeLayers=[];
-  // The supplied pack has no bedside-drawer overlay; the drawer/key remain logical gameplay state.
-  if(flags.dresserOpen)activeLayers.push('dresserOpen');
-  if(flags.wardrobeOpen)activeLayers.push('wardrobeOpen');
-  activeLayers.push(flags.windowOpen?'windowOpen':'windowClosed');
-  if(flags.bedroomDoorOpen)activeLayers.push('bedroomDoorOpen');
-  activeLayers.forEach(key=>{const layer=bedroomStateLayers[key];if(layer&&layer.complete&&layer.naturalWidth>0)ctx.drawImage(layer,0,0,960,540)});
-  if(bedroomBumpMap.complete&&bedroomBumpMap.naturalWidth>0){ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';ctx.drawImage(bedroomBumpMap,0,0,960,540);ctx.restore();}
- }else if(scene===2&&livingRoomBumpMap.complete&&livingRoomBumpMap.naturalWidth>0){ctx.save();ctx.globalAlpha=.10;ctx.globalCompositeOperation='soft-light';ctx.drawImage(livingRoomBumpMap,0,0,960,540);ctx.restore();}
+const sceneId=sceneIds[scene];
+sceneVisuals.draw(ctx,sceneId,{get(id,key){if(id!==sceneId)throw new Error('Scene Lab visual state requested for inactive scene');const values={drawer:flags.drawer?'open':'closed',dresser:flags.dresserOpen?'open':'closed',wardrobe:flags.wardrobeOpen?'open':'closed',window:flags.windowOpen?'open':'closed',bedroomDoor:flags.bedroomDoorOpen?'open':'closed',bookcaseCabinet:flags.bookcaseCabinetOpen?'open':'closed'};return values[key]??sceneRegistry.get(id).states[key].initial;}},now);
  if(scene===0&&flags.drawer&&!flags.keyTaken&&keyImg.complete&&keyImg.naturalWidth>0)ctx.drawImage(keyImg,38,382,54,36);
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d);x+=dx/d*step;y+=dy/d*step;}}else walking=false;
 // Update both actors before drawing, then depth-sort by their foot Y.
