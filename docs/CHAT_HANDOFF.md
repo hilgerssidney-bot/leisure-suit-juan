@@ -786,3 +786,11 @@ User requirement: when authoring a scene in Scene Lab, the author must be able t
 - Design status: approved; full production authorized. Do not call assets complete or game-ready until all individual files, dimensions, alpha, frame alignment, previews and manifest have passed QA. Game integration and in-game approval remain separate.
 - MariCarmen-specific wardrobe rule: sheer pantyhose are part of the glamour/night-out outfit; keep the garden bikini state as approved on master sheet v02.
 - Production must follow `docs/NPC_ASSET_PRODUCTION_STANDARD.md`; inspect actual Juan assets and renderer before locking canvases. No unrelated scene/code changes authorized.
+
+## Living Room bookcase cupboard open/close animation — 20 Dec 2026
+
+- Implemented a 220 ms smooth crossfade between the base artwork's open cupboard and a transparent closed-cupboard overlay. LOOK reports open/closed state; OPEN and CLOSE toggle it; Scene Lab reset returns it to open.
+- The closed overlay hides the father's lockbox while the doors are shut. This is a state crossfade, not a frame-by-frame hinge swing animation.
+- Dropbox asset ZIP `SC02_Bookcase_Cabinet_Animation_v01.zip` uploaded and verified in `/Leisure Suit Juan/Deliverables/` (49,646 bytes). User import/apply through Production Upload Manager remains required before runtime image requests resolve.
+- Commits: `a41176a` scene data; `2cdbea3` Scene Lab renderer; `8b4c7c2` schema tests; `0842af4` Scene Lab tests.
+- CI and Pages deployment pending verification. Browser QA pending after asset import.
