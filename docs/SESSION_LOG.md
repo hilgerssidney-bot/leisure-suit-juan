@@ -298,3 +298,12 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Workflow completed with `success`; Wrangler dry-run validation and Cloudflare Production deploy both completed successfully.
 - Production deployment is confirmed. Browser QA of Scene Lab Cloud Save restore/save and partial-update preservation remains outstanding.
 - Next: connect Cloud Save in Scene Lab using the Upload Manager password locally, restore a scene draft, save travel metadata, and verify exits remain intact (then test the inverse partial update).
+
+
+### Initial canonical travel metadata — 20 Dec 2026
+
+- Added stable world-location metadata to all five current scenes: Bedroom and Living Room indoor; Garden, Outside Juan's Garden and El Pirata outdoor.
+- Registered the existing parked patinete at Outside Juan's Garden with its canonical object ID and existing authored coordinates/approach point. No guessed map coordinates or routes were added.
+- El Pirata scooter access remains disabled pending explicit physical scooter object placement and coordinates, despite the approved terrace intent.
+- Added a regression test for the location inventory and scooter metadata. Commit `352d73bf47f79c234d12a39bacd91ba41bbd1c3d`.
+- Cloudflare Cloud Save was not used because no authenticated browser/password session is available here; canonical GitHub source was updated directly.
