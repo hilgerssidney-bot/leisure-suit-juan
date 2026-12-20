@@ -239,3 +239,10 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Expanded the adapter's explicit ID map: ten Bedroom targets and all twelve El Pirata targets now resolve to canonical Scene Registry hotspots. Remaining Bedroom legacy decorations are retained as fallback targets because no canonical equivalent exists.
 - Expanded adapter tests to assert all mapped targets resolve. No interaction handlers, route graph or scene scope changed.
 - Awaiting CI validation for this expansion; browser QA is still needed, particularly because canonical Bedroom geometry differs from the old hitboxes.
+
+
+### CI regression repair — 20 Dec 2026
+
+- CI run #156 failed in two places: an outdated adapter test still expected Bed to remain legacy-only after its canonical mapping was added, and Garden scene data unexpectedly contained Nigel despite the documented Bóbi-only Garden decision.
+- Corrected the Bed test to expect canonical bounds and removed only Nigel's Garden character record. Nigel's records in other scenes were not changed.
+- Awaiting the full CI rerun.
