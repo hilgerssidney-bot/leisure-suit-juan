@@ -18,6 +18,11 @@
    const footY=scooter.position.y,height=220*scaleAt(footY),width=height*image.naturalWidth/image.naturalHeight;
    ctx.drawImage(image,scooter.position.x-width/2,footY-height,width,height);
   }
+  drawForeground(ctx,sceneId){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   const background=this.image(scene.background&&scene.background.src);if(!background||!background.complete||!background.naturalWidth)return;
+   (scene.foregroundOcclusion||[]).forEach(region=>{if(!Array.isArray(region.points)||region.points.length<3)return;ctx.save();ctx.beginPath();region.points.forEach((point,index)=>index?ctx.lineTo(point.x,point.y):ctx.moveTo(point.x,point.y));ctx.closePath();ctx.clip();ctx.drawImage(background,0,0,scene.size.width,scene.size.height);ctx.restore();});
+  }
   drawCharacters(ctx,sceneId,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return;
    (scene.characters||[]).filter(character=>character.enabled!==false&&character.spawn&&character.sprite&&character.sprite.idle).forEach(character=>{
