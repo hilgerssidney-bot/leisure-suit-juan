@@ -59,5 +59,5 @@ test('connection validation never invents a reciprocal exit',()=>{
   registry.register(scene('source',[{id:'start',x:100,y:500}], [exit()]));
   registry.register(scene('destination'));
   assert.equal(registry.get('destination').exits.length,0);
-  assert.deepEqual(registry.validateConnections(),[]);
+  assert.equal(registry.validateConnections().length,0);
 });
