@@ -718,3 +718,12 @@ Last reconciled: 2026-12-20
 - [x] User approved the Outside Juan's Garden parked patinette position beside the right-side tree. Canonical anchor `(875,500)`, approach `(800,500)`; screenshot confirms grounded wheels and clear access.
 - [ ] For each planned scooter destination (Castillo de la Atalaya, Plaza de Santiago, Cabezo Redondo), design its scene composition with a dedicated parking footprint, approach room and clear departure lane before final background rendering. Exact placements must be scene-specific and approved; do not copy `(875,500)` across scenes.
 - [ ] Keep the single-patinette world rule: no destination has a second parked scooter while Juan is riding. Move the one scooter's world state to the arrival scene.
+
+
+## Five-screen patinette transit update — 20 Dec 2026
+
+- [x] User confirmed import of transit scenery v03 through Production Upload Manager.
+- [x] Added Avenida de la Constitución, Spanish campo and Estadio La Solana to `LSJPatineteTravel.TRANSIT_STAGES`, extending the existing Old Town and Plaza transit plates to five.
+- [x] Expanded isolated route preview with five transit stages and individual test buttons.
+- [ ] Browser QA: check all five assets load, then verify Juan's visible wheels against each road/paving baseline. All currently use provisional `Y=510`.
+- [ ] Keep transit scenery separate from playable scene catalog. No runtime activation or Worker deployment.
