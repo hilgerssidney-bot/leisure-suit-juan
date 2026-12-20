@@ -450,3 +450,14 @@ Last reconciled: 2026-12-19
 - [ ] Browser QA: drawer OPEN/CLOSE, key pickup, save/load and legacy-save migration.
 - [ ] Import/confirm Bedroom state overlay assets. Declared dresser, wardrobe, window and door overlays were checked and are missing at their current repository paths.
 - [ ] Implement/test canonical state overlay rendering before claiming visible open/closed object states or migrating another visual object.
+
+
+### Playable Bedroom state overlays — 20 Dec 2026
+
+- [x] Reuse Scene Lab's existing Bedroom overlay paths via the Cloudflare Worker asset store in playable runtime.
+- [x] Render canonical dresser, wardrobe, window and bedroom-door states from the shared layer resolver.
+- [x] Wire OPEN/CLOSE to canonical state for those four objects and preserve the bedroom door key gate.
+- [x] Add the playable Wardrobe hotspot and canonical mapping.
+- [x] Add overlay-layer resolver regression tests and include them in Scene Lab CI.
+- [ ] Verify CI result and browser-test each visual state plus save/load.
+- [ ] Bedroom drawer remains logical-only; its lack of a visual overlay is unchanged.
