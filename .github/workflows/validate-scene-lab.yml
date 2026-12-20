@@ -52,6 +52,8 @@ on:
       - "js/scene/patinete-travel.js"
       - "js/scene/world-registry.js"
       - "js/scene/scene-world-index.js"
+      - "tests/scene-travel-editor.test.mjs"
+      - "js/scene/scene-travel-editor.js"
       - "js/scene/travel-manager.js"
       - "js/scene/patinete-navigation.js"
       - "assets/css/patinete-navigation.css"
@@ -81,4 +83,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate scene schema and Scene Lab consumer
-        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs tests/scene-connection-validation.test.mjs tests/world-registry.test.mjs tests/scene-world-index.test.mjs tests/travel-manager.test.mjs tests/patinete-navigation.test.mjs tests/patinete-runtime-bridge.test.mjs tests/runtime-scene-state.test.mjs tests/runtime-scene-object-state.test.mjs tests/runtime-scene-state-layers.test.mjs tests/runtime-hotspot-adapter.test.mjs
+        run: node --test tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs tests/scene-connection-validation.test.mjs tests/world-registry.test.mjs tests/scene-world-index.test.mjs tests/scene-travel-editor.test.mjs tests/travel-manager.test.mjs tests/patinete-navigation.test.mjs tests/patinete-runtime-bridge.test.mjs tests/runtime-scene-state.test.mjs tests/runtime-scene-object-state.test.mjs tests/runtime-scene-state-layers.test.mjs tests/runtime-hotspot-adapter.test.mjs
