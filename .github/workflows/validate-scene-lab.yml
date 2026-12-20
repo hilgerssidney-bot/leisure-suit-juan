@@ -27,6 +27,7 @@ on:
       - "tests/patinete-ride-animation.test.mjs"
       - "patinete-preview.html"
       - "patinete-route-preview.html"
+      - "patinete-flow-preview.html"
       - "tests/patinete-route-preview.test.mjs"
       - "tests/patinete-preview-page.test.mjs"
       - "js/scene/runtime-scene-state.js"
