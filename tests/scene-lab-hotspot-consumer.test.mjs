@@ -62,7 +62,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”'));
   assert.ok(html.includes('greeting.textContent=\'“Hola, Juan! Even een pauze van het tuinieren.”\''));
   assert.ok(html.includes("updateMaricarmen(now)"));
-  assert.ok(html.includes('COPY SCALE PATCH'));
+  assert.ok(html.includes('SHOW SAVE PATCH'));
   assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
