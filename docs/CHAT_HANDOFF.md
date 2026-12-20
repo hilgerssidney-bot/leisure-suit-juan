@@ -1,3 +1,14 @@
+
+
+## Runtime orchestration bridge foundation — 20 Dec 2026
+
+- Added `js/scene/patinete-runtime-bridge.js`, a host-injected coordinator around the existing World Registry, Travel Manager and Mounted Navigation UI.
+- The bridge sequences explicit host callbacks for scooter approach, mount completion, destination selection, ride-out, scene transition, arrival and dismount. It exposes the confirmed travel plan and destination to the host; it does not invent animation assets or scene-rendering behaviour.
+- Ride credits remain committed by Travel Manager only after the host reports completed dismount. Cancelling mounted destination selection closes the navigation UI and consumes no credit.
+- Added lifecycle, cancellation, callback-order and credit-commit regression tests. Loaded the bridge from `index.html` and added the new source/test to Scene Lab CI path filters and test command.
+- Important limitation: this is orchestration infrastructure, not a playable travel implementation. The legacy canvas runtime still has no actor animation adapter, no canonical world-location records or route edges, no ride-card Game State/inventory adapter, and no persistent player travel state. No production scene or route data was changed.
+- Next: migrate the playable runtime to canonical Scene Registry/World Registry and provide real actor animation, scene transition and save-state adapters. Do not enable USE PATINETE until Sergio's card state, source location, explicit connections and arrival anchors are authored.
+
 ## Canonical scene inventory audit for patinete planning — 20 Dec 2026
 
 - Re-read current `data/scenes/scenes.js` on `main`; it contains five canonical scene definitions: `bedroom`, `el-pirata`, `living-room`, `juans-garden` and `outside-juans-garden`.
