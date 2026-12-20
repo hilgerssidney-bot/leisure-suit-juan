@@ -1274,3 +1274,13 @@ Implementation note: the current production `index.html` runtime is still a lega
 - The playable runtime now resolves the bedroom-door lock gate using canonical action ID `bedroom-door-transition`; the existing Barman dialogue, bedside drawer PULL, and legacy `use()` handlers remain intact. Canonical IDs are also preserved for `open-bedside-drawer`, `barman-dialogue`, and `bar-door-transition`.
 - Added schema and adapter tests. CI path filters now include `index.html`, so changes to the playable interaction dispatcher trigger Scene Lab validation.
 - Scope remains deliberately narrow: this does not migrate all legacy verb branches, object-state persistence, inventory logic or scene transitions. The legacy Bedroom/El Pirata prototype transition remains unapproved world canon and must not be used as a travel connection.
+
+
+### Canonical Bedroom drawer state — 20 Dec 2026
+
+- Added `js/scene/runtime-scene-object-state.js`. It initializes logical object states from each registered scene's canonical `states` definitions, validates transitions, and serializes/restores per-scene values.
+- The playable Bedroom runtime now uses canonical `bedroom.drawer` for OPEN/USE, PULL, CLOSE, key visibility and key hit-testing. The old `flags.drawer` value is retained only as a compatibility mirror for existing code and legacy saves; it is no longer the state authority.
+- New saves include `objectStates`. Loading older saves without that field migrates the former boolean `flags.drawer` into the canonical open/closed state. If both are present, the canonical saved value wins. `keyTaken` remains a separate player puzzle flag/inventory state.
+- Scene Registry now validates that hotspot `stateKey` references exist in the scene's declared `states`. Tests cover initial values, transitions, serialization, legacy migration and invalid references.
+- Scope is limited to the logical Bedroom drawer state. Other Bedroom object states/assets (dresser, wardrobe, window, shutters, door) are not migrated or visually wired by this slice.
+- No production deployment or browser QA is claimed. Next: verify CI, then migrate another object state only after its visual open/closed assets and interaction semantics are checked.
