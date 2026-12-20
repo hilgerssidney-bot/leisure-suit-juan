@@ -484,3 +484,14 @@ Last reconciled: 2026-12-19
 - [ ] Add review/import workflow to promote approved travel metadata from drafts into canonical `data/scenes/scenes.js`.
 - [ ] Explicitly approve and author destination locations, scooter instances, route connections and entry anchors. Do not infer routes or assign Sergio's return location.
 - [ ] Connect World Registry builder to runtime travel bridge only after approved route data and animation/transition integration are ready.
+
+
+## Cloudflare scene draft import — 20 Dec 2026
+
+- [x] Export all five Cloudflare scene drafts and review the returned exits/scaling.
+- [x] Publish reviewed Bedroom, Living Room, Garden and Outside Juan's Garden exits into canonical scene data; preserve El Pirata as draft with no exits.
+- [x] Publish cloud scaling where present and preserve canonical scaling when the export has no scale draft.
+- [x] Add regression coverage for all imported exit lists, destination/entry-point validity and scaling multipliers.
+- [ ] Verify latest GitHub Actions validation and intended production deployment; do not infer Cloudflare Worker production status from the GitHub Pages workflow.
+- [ ] Browser QA each exit rectangle and test traversal/arrival in Scene Lab. Confirm one-way behavior is intentional; do not auto-create reciprocal exits without authored geometry.
+- [ ] Consider a reviewed publish workflow so future cloud drafts can be promoted to canonical GitHub data without manual file editing.
