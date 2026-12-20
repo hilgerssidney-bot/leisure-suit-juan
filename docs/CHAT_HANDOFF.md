@@ -1589,3 +1589,9 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 - Commits: `415248bc4fa8fa8b64a356e6b38ccfaf0adf692c` renderer; `e828a66327552324dff495f5adc17ce548fefc11` regression test.
 - Pages workflow run `50665590048` was queued at handoff; check its result before browser testing. No visual browser QA is claimed yet. No Cloudflare Worker deployment, playable runtime integration, or `USE PATINETTE` activation was performed.
 - Next: after Pages deployment completes, reload Scene Lab (hard refresh), select Outside Juan's Garden, inspect parked scooter size, wheel baseline, and depth overlap with Juan/Sergio. Ask user for screenshot feedback before further changes.
+
+
+## Handoff — scooter placement and single-vehicle rule (20 Dec 2026)
+
+- User asked to make the parked patinette easier to reach. Outside Juan's Garden temporary placement changed to `(755,465)`; approach point `(700,500)`. Object anchor, interaction points, hotspot bounds and hotspot approach points were updated together. Sergio remains unchanged at `(675,470)`.
+- User established a permanent world rule: there is exactly one patinette. When Juan rides away, it is no longer left behind; at arrival it is parked at the destination. Scooter destinations must not contain a second pre-placed vehicle. This must guide future location-specific scooter state and runtime work.
