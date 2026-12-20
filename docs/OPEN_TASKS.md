@@ -129,13 +129,15 @@ Last reconciled: 2026-12-19
 
 ## World Map & Patinete Travel System — approved design, 20 Dec 2026
 
-- [x] Record user-approved direction: the world is Villena and El Morrón; selected outdoor locations may have an electric rental scooter/patinete; Juan can also walk through authored physical exits between scenes. Scooter journeys use the mount, ride-out, ride-in, brake and dismount sequence.
+- [x] Record user-approved direction: the world is Villena and El Morrón; explicitly selected outdoor locations may have a scooter; Juan can also walk through authored physical exits. Patinete travel requires Sergio's valid ride card, uses one credit per journey, mounts Juan before opening the scooter's separate navigation window, then ride-out, ride-in, brake and reverse-mount dismount.
 - [x] Define system ownership, scene/world data boundary, player-state separation, travel flow, acceptance criteria and implementation sequence in `docs/WORLD_TRAVEL_SYSTEM.md`. Commit: `22442228dd7ef106d52fc334448fc5d891e46bd0`.
 - [x] Inventory current canonical scenes and record El Pirata as outdoor, with its rental scooter placed at the terrace (user-confirmed 20 Dec 2026). Bedroom is user-confirmed indoor; its exit destination remains unassigned.
 - [ ] Agree the first approved location list and route graph for Villena and El Morrón, including walking links and optional scooter links.
 - [x] Record user clarification: scooters are optional per outdoor scene; indoor scenes connect to another indoor or outdoor scene; outdoor scenes may connect by walking exits at the left/right scene edge. Every exit and destination entry point is explicitly authored; no reverse links are inferred.
 - [ ] Extend Scene Lab canonical schema/editor for scooter objects and explicit exit destinations (Leads to location/scene + target entry point), conditions, directionality and arrival anchors. No implicit/default destinations; verify legacy Bedroom → El Pirata wiring is not treated as canon.
-- [ ] Implement and validate World Registry, scooter navigation UI, Travel Manager and Juan/scooter mount → ride-out → ride-in → brake → dismount animation flow.
+- [ ] Implement and validate World Registry, mandatory ride-card/credit gate, mounted scooter navigation window, Travel Manager and Juan/scooter mount → ride-out → ride-in → brake → reverse-mount dismount flow.
+- [ ] Enforce destination filtering: with 2+ credits show all otherwise valid unlocked outdoor destinations; with exactly 1 credit show only Sergio's designated return location; with 0 credits or no valid card block travel.
+- [ ] Define and test credit consumption on completed journeys, safe cancellation before destination confirmation, interrupted-transition handling and save persistence.
 - [ ] Add isolated Scene Lab travel testing; migrate Game Runtime; regression-test existing scenes.
 - [ ] Browser QA and user visual approval. No implementation, asset creation or deployment has occurred as part of the design decision.
 
@@ -291,7 +293,7 @@ Last reconciled: 2026-12-19
 - [x] Story decision: Sergio offers Juan an access card for 25 rides in exchange for one orange.
 - [ ] Verify the Living Room orange pickup's canonical item ID and inventory persistence across scenes.
 - [ ] Author Sergio's LOOK/TALK dialogue and the GIVE orange trade response.
-- [x] Story rule: 25 rides comprise 24 freely selectable journeys and one reserved final return journey; with one ride left, only Sergio's designated return location is selectable.
+- [x] Story rule: the valid card is mandatory; each journey costs one credit; 25 credits comprise 24 freely selectable journeys and one reserved final return journey. With one credit left, only Sergio's designated return location is selectable.
 - [ ] Assign Sergio's return location a canonical scene/location ID and arrival anchor.
 - [ ] Define ride decrement timing, cancellation/refund behavior, card UI/state and save persistence; empty card cannot start another journey.
 - [ ] Implement and test the trade as a deterministic offline game action; do not let AI dialogue directly grant the card.
