@@ -80,7 +80,7 @@
     const sprite=this.walkFrames.length?this.walkFrames[Math.floor((root.performance?.now?.()||0)/140)%this.walkFrames.length]:null;
     if(sprite?.complete&&sprite.naturalWidth){const h=460*.98*.81,w=h*sprite.naturalWidth/sprite.naturalHeight;c.drawImage(sprite,this.x-w/2,this.y-h,w,h);}
    }else if(['mounted','departure','transit','arrival'].includes(this.phase)){
-    const h=460*.98*.81;
+    const h=460*.98*.81*.85;
     if(this.phase==='departure'||(this.phase==='transit'&&this.stage?.direction==='left')){c.save();c.translate(this.x*2,0);c.scale(-1,1);this.ride.draw(c,{centerX:this.x,footY:this.y+((434-425)*(h/434)),height:h});c.restore();}
     else this.ride.draw(c,{centerX:this.x,footY:this.y+((434-425)*(h/434)),height:h});
    }
