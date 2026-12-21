@@ -1747,3 +1747,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Current GitHub source showed an oversized Living Room `foregroundOcclusion` quadrilateral spanning x=355..960 and y=365..455. `RuntimeSceneVisuals.drawForeground()` redraws the entire background clipped to each occlusion polygon after the actor render, so this region covered Juan/NPCs and any scene content in its area. Removed this broad region from `data/scenes/scenes.js`.
 - Kept Living Room walkable/obstacle geometry and the authored start point unchanged. Existing automated scene-schema checks already assert a walkable start and routes toward both the garden doors and bedroom side; added a regression assertion that the broad occlusion region stays absent.
 - Pending: run validation, deploy the Cloudflare Worker through its actual workflow, then browser-test movement and visibility across the full Living Room. Do not report the live issue resolved until those checks pass.
+
+
+## Playable Living Room ↔ Garden door wiring — 21 Dec 2026
+
+- Corrected the stale runtime-scope statement: current index.html builds sceneIds from all canonical LSJSceneData records, so Living Room and Garden are loaded into the playable runtime.
+- The actual missing behavior was exit dispatch. Hotspot USE/OPEN did not resolve the canonical scene.exits entry, so the Garden doors only produced generic feedback.
+- Added js/scene/runtime-scene-exit-adapter.js and wired it into index.html. Once Juan reaches the hotspot approach point, the adapter resolves the overlapping authored exit and calls the existing transitionToScene.
+- Both authored directions are wired: Living Room garden doors → Garden start; Garden house door → Living Room start.
+- Added tests/runtime-scene-exit-adapter.test.mjs and added it to the Scene Lab CI workflow.
+- Commits: c7317d6, 0114b8e, 75af58b, 7a61df6.
+- Still pending: GitHub Actions validation, GitHub Pages deployment, and actual browser QA in the playable game. No live gameplay verification is claimed yet.
