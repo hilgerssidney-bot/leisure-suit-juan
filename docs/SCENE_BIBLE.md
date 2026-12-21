@@ -44,7 +44,7 @@ The catalog does not invent or approve new locations, exits, destinations, story
 - Created a 960×540 painted blockout background with the house door on the left, central flower bed and retained flowering shrub, terracotta pot/find location, right-side road gate and clear foreground walking area.
 - Asset package prepared: `SC03_Juans_Garden_Blockout_assets_v01.zip`; contains only `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png` (no JSON or README).
 - User confirmed the ZIP has been imported through Production Upload Manager. Canonical Garden background now points to `assets/scenes/scene-03-juans-garden/SC03_Juans_Garden_Base.png`; browser visual QA remains pending.
-- This is blockout artwork, not final approved scene art. Scene Lab now loads MariCarmen's ten gardening frames at the flower bed; LOOK pauses briefly and TALK holds her on the current frame until the conversation is ended. Browser QA, final art, playable-runtime integration and final prop/state overlays remain outstanding. Bóbi is the only roaming pet; Nigel is not configured in this scene.
+- This is blockout artwork, not final approved scene art. Scene Lab now loads MariCarmen's ten gardening frames at the flower bed; LOOK pauses briefly and TALK holds her on the current frame until the conversation is ended. Browser QA, final art, playable-runtime integration and final prop/state overlays remain outstanding. Bóbi and Nigel are both configured as roaming pets in this scene.
 
 ## Juan's Garden — blockout proposal v01 — 20 Dec 2026
 
@@ -54,7 +54,7 @@ Status: proposed layout for user review; not approved canonical geometry.
 - Composition proposal: house facade across the rear edge; one house door toward the left; one road gate toward the right; flower bed and MariCarmen's retained flowering shrub between them.
 - Walk plane: broad foreground garden floor, approximately y=360..540, with a continuous unobstructed route connecting the house door approach and road gate approach. Keep the flower bed and garden-wall structures outside this main route.
 - Find placement: terracotta flowerpot beside the flower bed, slightly offset from level; the small metal key fob is partly concealed beneath it. Keep the pot and nearby shrub readable as separate interaction targets.
-- Actor staging: MariCarmen remains at the flower bed using her approved gardening action; Juan enters on the foreground floor; Bóbi receives the sole pet spawn/roaming zone. Nigel is excluded from this scene.
+- Actor staging: MariCarmen remains at the flower bed using her approved gardening action; Juan enters on the foreground floor; Bóbi and Nigel both receive pet spawn/roaming zones.
 - Provisional coordinate zones only: house door x=100..220; flower bed x=270..650; road gate x=760..900; primary walk plane y=360..540. These are layout guides, not authored hotspot rectangles, collision polygons or entry anchors.
 - No exit destination, arrival anchor, key-fob purpose, or additional garden object has been approved or assigned.
 
@@ -63,7 +63,7 @@ Approval gate: review and approve the composition and walk-plane before authorin
 ## Juan's Garden — planned scene
 - Environment: Spanish/Mediterranean garden in Villena.
 - Required composition: a flower bed where MariCarmen gardens; retain the flowering shrub from her existing gardening animation as a scene prop/composition reference; one door to the house; one gate to the road.
-- Scene cast: MariCarmen works at the flower bed; Bóbi is the only roaming pet. Nigel is deliberately not present in this garden to keep the scene visually calm.
+- Scene cast: MariCarmen works at the flower bed; Bóbi and Nigel are both present and may roam the foreground garden floor.
 - Hidden find (user-approved): an old metal key fob is partly concealed beneath a slightly uneven terracotta flowerpot beside the flower bed. LOOK hints that the pot is not sitting flat; moving/lifting the pot reveals the find. Keep the pot, metal glint and nearby flowers visually readable as separate hotspot targets where practical. The find's eventual puzzle/story purpose is deliberately unassigned.
 - Exit destinations and entry anchors are not assigned yet.
 - Scene is now `draft`: the approved first-pass geometry and interaction hotspots are available in Scene Lab. It is not a playable destination and has no authored exits. Final art, MariCarmen runtime sprite integration, browser QA and user visual approval remain outstanding. Bóbi is the only roaming pet in the garden; Nigel is excluded.
@@ -194,3 +194,10 @@ For every scooter-enabled location, reserve a dedicated visible parking footprin
 - Future scooter-enabled scene artwork must reserve a comparable dedicated footprint before the background is finalized: believable ground contact, room for Juan to approach, and a clear riding departure lane. Match the scooter's visual scale to the scene depth plane rather than copying the same pixel coordinates between scenes.
 - Scooter locations approved in principle remain Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo. Their scene backgrounds, parking coordinates, approach points and routes are not authored yet. Do not invent or publish those values until each scene composition is designed and approved.
 - The world still contains exactly one patinette. A destination must not show a second pre-placed scooter while Juan is riding; the scooter relocates with him and is parked only at his current location.
+
+
+## Juan's Garden — Nigel added to roaming cast — 21 Dec 2026
+
+- User approved Nigel roaming in Juan's Garden alongside Bóbi. Nigel is configured with his existing idle, six walk frames and speaker portrait, at a separate foreground spawn (x=720, y=485).
+- Nigel uses the garden's existing walk plane and flower-bed / facade / wall obstacle polygons; roaming is constrained by the scene navigator and a 28px collision radius.
+- This supersedes earlier notes that Nigel is excluded or that Bóbi is the only roaming pet in the garden.
