@@ -1796,3 +1796,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Pixel inspection confirmed a real alpha channel and transparent outer corners. A light-background composite was inspected; the previous dark vignette/white-checkerboard failure is not present in this candidate.
 - The candidate still requires explicit visual comparison/approval against the canonical Library stylesheet and Juan's approved current art direction. Do not mark the asset approved, game-ready or in-game approved yet.
 - Next gate: user review of this single representative frame. After approval, define its registered production canvas/anchor and create the rest of the approved outfit's individual frames. Preserve the generated original and all legacy Sergio source files.
+
+
+### Sergio representative idle visual approval — 21 Dec 2026
+
+- User approved the representative Sergio idle candidate visually ("Perfect"). This approves the visual direction of the red-shirt standard-outfit idle candidate only; it does not approve the complete animation package or runtime integration.
+- Candidate: 1024 × 1536 RGBA. Technical follow-up found the non-transparent alpha bounds touch the left canvas edge (x=0). Inspect for stray edge pixels/clipping and add registered transparent padding without scaling or changing the approved character artwork before designating a final source frame.
+- Next: complete the alpha-edge/canvas registration check, then produce the remaining applicable individual idle/talk/walk frames and other required assets under `docs/NPC_ASSET_PRODUCTION_STANDARD.md`. Keep all originals untouched. No game asset replacement until full package QA passes.
+- Status: representative visual direction approved; production package still in progress; not yet game-ready or in-game approved.
