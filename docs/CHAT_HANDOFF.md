@@ -2114,3 +2114,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 
 - Follow-up scale adjustment: user clarified that only the moving Juan + patinete animation should be 85%. Runtime and regression assertion updated; parked scooter and walking scale are untouched. Commit: 8b8db97d.
+
+
+## Patinette duplicate parked scooter correction — 21 Dec 2026
+
+- Root cause found in `PatineteGameRuntime.draw()`: the parked scooter asset was still drawn during the `mounted` phase, behind the combined Juan + moving scooter ride frames.
+- Changed parked-scooter rendering to `approach` and `dismounted` only. It disappears as soon as Juan mounts; the moving ride animation remains the only scooter shown during departure, transit and arrival. Walking and parked-scooter scale are unchanged.
+- Added regression assertions for the parked-scooter phase condition.
+- Commits: runtime `7eefee6bdb38e78be9154552f1ace2e3bc6fdb45`, test `6cad9bf94d30434678e3a47325bb8a24e3054f0a`.
+- Deployment and in-game visual verification still pending.
