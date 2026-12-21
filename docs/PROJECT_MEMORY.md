@@ -276,3 +276,13 @@ The user supplied the planned world list. Indoor: Juan's Bedroom (existing), Jua
 ## Scooter locations — user selection, 2026-12-20
 
 The user selected items 2, 3 and 5 from the outdoor location list as patinete locations: Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo. Juan's Garden and Teatro Chapí are not selected by this decision. Outside Juan's Garden remains a separate existing canonical scene with its already-authored parked scooter. The three newly selected places are still planned scenes: this approves scooter presence in principle only, not scene creation, exact scooter placement/approach points, map coordinates, route edges or runtime integration.
+
+
+## Dialogue UI and engine decision — 2026-12-21
+
+- Approved dialogue layout: compact semi-transparent purple/gold overlay over the top of the scenery; do not resize the scene canvas.
+- Lower speaker/status panel remains dedicated to cues, clues and all game information.
+- Shared turn-based Dialogue Engine is integrated in the playable runtime. NPC line appears first, then contextual choices; choosing one shows Juan's reply, and Continue reveals the next NPC node. Conditional choices use live game flags; End conversation is always available.
+- Sergio is the first migrated conversation using existing authored content. Other NPCs still need their authored dialogue data connected; do not claim all NPC dialogue is migrated.
+- Commits: b8fea87e engine, 40f7a63a tests, b4829385 initial integration, cfad4ea3 newline correction, e93be917 input guards.
+- Automated test execution, browser QA and deployment remain unverified.
