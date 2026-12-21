@@ -162,3 +162,10 @@ The first shared-schema slice is committed:
 - Actor hit testing and the conditional brass-key pickup remain separate runtime layers; this slice changes only static scene-hotspot geometry selection.
 - Regression tests cover both shutter sub-regions, the window area between them, empty-space misses and nested hotspot priority. GitHub Actions validation and deployment are pending; no browser QA is claimed.
 - Commits: `43b7404` (adapter), `2fcaa8e` (runtime consumer), `4b4b60c` (tests).
+
+
+### Validation follow-up — 21 Dec 2026
+
+- First validation run #367 exposed two test assertion issues, not a runtime syntax failure: the new miss-test coordinate was actually inside the Bedroom chair hotspot, and an existing VM cross-realm fixture comparison in the scene-schema suite used strict deep equality on foreign-realm objects.
+- Corrected the miss coordinate to an actual off-scene point and normalized the fixture object through JSON before comparison. The adapter's region-selection logic itself passed the targeted shutter/window assertions before the miss assertion.
+- Run #368 was still validating the earlier test commit and therefore did not include both final test corrections. The latest correction commit is 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d; a fresh green CI run is still required. Deployment run #1269 was cancelled during the rapid commit sequence.
