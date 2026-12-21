@@ -1945,3 +1945,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User requested removing item names from the inventory to save space, with names available on hover.
 - Both `index.html` and `scene-lab.html` inventory renderers now omit visible text labels. Existing `title` and `aria-label` retain the item name for hover tooltip and accessibility. Inventory icons use more of the slot area.
 - Commits: main game `e39fec8158e0937e94a0654f7835bfd20dd7ee43`; Scene Lab `0f1987bbd26a00d03d9cffe2b294f0d64b8b542b`. Deployment/browser verification pending.
+
+
+## Inventory icon sizing — 21 Dec 2026
+- User requested inventory images at 80% because the previous 94% sizing exceeded the container.
+- Set `.item-btn img` width and height to 80% in both `index.html` and `scene-lab.html`. Existing icon-only layout and hover labels remain unchanged.
+- Commits: `17fd2e5392fd06ae33de4a2034c4a2007a951502` and `1442014e6c007ec698ec1c54cc8ae6dc0d8203b1`.
