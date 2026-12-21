@@ -10,7 +10,7 @@
 
 # World Map & Patinete Travel System
 
-Status: approved design; reusable test runtime built; first player-card state adapter integrated into the main runtime; scooter interaction and full ride lifecycle still pending.
+Status: approved design; reusable demo flow connected to the playable runtime for the authored Outside Juan's Garden scooter; browser QA and deployment verification pending.
 Decision date: 2026-12-20.
 Project: Leisure Suit Juan.
 Canonical branch: `main`.
@@ -560,3 +560,13 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Wired the adapter into the main runtime and added CI coverage for missing/invalid cards, exact one-credit commits and the zero-credit state.
 - Commits: adapter `63b15cc6`, tests `a4d3de24`, main runtime `a0272c95`, CI `41e9f2a2`.
 - This is the first production integration slice, not yet activation of scooter travel. The main runtime still needs the actual scooter hotspot action, approach/mount/departure/transit/arrival/dismount hooks, navigation callbacks and scene transition handling. Do not mark the full patinete system as live.
+
+
+## Production patinete demo integration — 21 Dec 2026
+
+- Added `js/scene/patinete-game-runtime.js` as the production host for the already-approved demo presentation. It uses canonical scene/world data, the existing ride animation frames, the same two randomly selected transit screens, 140% riding scale, destination selector and same-scene arrival.
+- Wired `USE` on the authored `rental-patinete` hotspot in the main game. The feature starts only where canonical scene data explicitly provides a scooter and a connected world location.
+- The runtime validates Sergio's actual inventory card and saved `patineteCredits`; it commits exactly one credit only after the ride lifecycle completes. With one credit left, the existing World Registry rule limits the player to the authored return connection. Cancel before destination confirmation uses no credit.
+- The navigation overlay is layered over the playable scene. Main controls are locked while riding and restored on completion/cancel/error. Remaining credits are shown in the card's hover label; the artwork itself remains text-free in the inventory slot.
+- The player-state adapter now accepts the final 1-to-0 credit decrement so the last ride can be recorded correctly.
+- Automated source-level integration test added. Live browser QA, actual asset delivery confirmation, and successful deployment are not yet verified.
