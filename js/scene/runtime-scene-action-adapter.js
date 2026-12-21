@@ -8,7 +8,7 @@
     if(key.endsWith('Open')&&scene.states&&Object.prototype.hasOwnProperty.call(scene.states,key.slice(0,-4)))return key.slice(0,-4);
     return null;
   }
-  function format(template,name){return String(template||'').replace(/\\{name\\}/g,name||'object');}
+  function format(template,name){return String(template||'').replace(/\{name\}/g,name||'object');}
   class RuntimeSceneActionAdapter{
     constructor({sceneRegistry}={}){
       if(!sceneRegistry)throw new Error('SceneRegistry is required');
@@ -19,6 +19,10 @@
       if(!definition)return {handled:false,reason:'unknown-action'};
       if(typeof say!=='function')throw new Error('say callback is required');
       if(definition.type==='say'){say(definition.message||'');return {handled:true,type:'say'};}
+      if(definition.type==='flag-gated'){
+        if(!flags[definition.requiredFlag]){say(definition.blockedMessage||'That is locked.');return {handled:true,blocked:true};}
+        return {handled:false,reason:'flag-satisfied'};
+      }
       if(definition.type!=='set-object-state')return {handled:false,reason:'unsupported-action-type'};
       const stateKey=resolveStateKey(scene,hit,definition);
       if(!stateKey||typeof isOpen!=='function'||typeof setOpen!=='function')return {handled:false,reason:'missing-state-context'};
