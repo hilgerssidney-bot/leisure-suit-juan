@@ -102,3 +102,13 @@ Automated source regression is added and will run in Scene Lab CI. Browser visua
 - Expanded `patinete-route-preview.html` to load and sequence all five transit backgrounds, with individual test controls and per-stage direction. Juan remains a separate canonical ride sprite. Transit scenes remain scenery-only and are not walkable destinations.
 - Transit wheel baseline currently uses `Y=510` for all five plates as an initial preview anchor. Visual browser QA is still required to verify each background's road contact and fine-tune individual baselines if needed.
 - No playable runtime activation or Cloudflare Worker deployment was performed. Asset import confirmation came from the user; individual asset HTTP delivery and visual browser rendering still require QA.
+
+
+## Approved Juan ride animation v05 — 21 Dec 2026
+
+- User visually reviewed the v05 ride cycle in Patinette Preview and approved it for integration.
+- Canonical eight PNG paths remain unchanged under `assets/patinette/juan-patinete-ride-01.png` through `-08.png`; the v05 package supplies 321×434 RGBA frames with binary alpha.
+- Inspection of all eight package frames confirms a shared visible lower wheel/deck baseline at source row 425 on the 434 px canvas.
+- Updated the production `PatineteGameRuntime` anchor from the old 724/596 geometry to `(434-425)/434`, retaining the existing 140% riding scale and travel lifecycle.
+- Updated the isolated ride and route previews to use the same v05 baseline and bumped their asset cache versions.
+- No route, credit, save-state, navigation, or scooter gameplay rules were changed. Runtime source is committed; production deployment and live in-game browser QA must still be confirmed before calling the asset fully live.
