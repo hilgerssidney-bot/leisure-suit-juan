@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../js/scene/patinete-game-runtime.js',import.meta.url),'utf8');
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+test('production runtime loads the canonical patinete host and world index',()=>{
+ const window={};
+ assert.doesNotThrow(()=>vm.runInNewContext(source,{window}));
+ assert.equal(typeof window.LSJPatineteGameRuntime.PatineteGameRuntime,'function');
+ assert.match(html,/<script src="js\/scene\/scene-world-index\.js"><\/script>/);
+ assert.match(html,/<script src="js\/scene\/patinete-game-runtime\.js"><\/script>/);
+});
+test('USE on the authored rental patinete starts the real card-backed journey',()=>{
+ assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/);
+ assert.match(html,/patineteGameRuntime\.start\(\)/);
+ assert.match(source,/createTravelCard\(\)/);
+ assert.match(source,/commitCompletedRide\(this\.travelCard\)/);
+ assert.match(source,/discoveredLocationIds:\[location\.id\]/);
+ assert.match(source,/returnLocationId/);
+});
+test('production journey retains the demo transit stages and 140 percent riding scale',()=>{
+ assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
+ assert.match(source,/1\.4/);
+ assert.match(source,/onTransitScene:p=>this\.transit\(p\)/);
+ assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
+});
