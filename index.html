@@ -212,7 +212,7 @@ function performAction(hit,isKey){
   say('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
- if(verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),hit.id==='sergio'?'SERGIO':'JUAN');return}
+ if(verb==='LOOK'){const isSergio=hit.id==='sergio'||String(hit.name||'').trim().toLowerCase()==='sergio';const speaker=isSergio?'SERGIO':'JUAN';setSpeaker(speaker);say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker);return}
  if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”',hit.id==='sergio'?'SERGIO':'JUAN')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
