@@ -1865,3 +1865,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Export: `sergio_talk_02_rgba_candidate.png`, 1024 × 1536 RGBA, alpha 0–255, visible bounds x=63..859, y=24..1443. Light and dark composite previews inspected.
 - This is a technical candidate only. It has not yet been accepted as a final animation frame or integrated into the game. Compare with talk 01 and the approved Sergio master for identity, scale and edge consistency before approval.
 - Confirmed status: idle master 01 approved; talk 01 candidate pending; talk 02 candidate pending; other required frames outstanding. No complete animation package or ZIP yet.
+
+
+### Sergio talk 03 candidate — 21 Dec 2026
+
+- Generated a single full-body teaching/lecturing pose: right index finger raised, left palm open, mouth open around cigar. This is a distinct pose, not a combined sheet.
+- Exported `sergio_talk_03_rgba_candidate.png`, 1024 × 1536 RGBA. Retained the generated alpha channel and antialiased edge values; removed only isolated alpha<=1 noise. Alpha bounds (threshold >1): x=125..877, y=18..1444. Canvas outer edges are transparent (maximum alpha 0 top/bottom/right, 1 left).
+- Light and dark compositing previews were created for edge inspection. Candidate is not yet user-approved and has not been integrated into the game.
+- Talk candidates now: talk 01 and talk 02 pending review, talk 03 pending review. Remaining talk frame 04 and all walk frames plus idle completion remain outstanding. Full package and PNG/GIF-only ZIP are not complete.
