@@ -73,3 +73,16 @@ test('runtime hit testing prefers the smallest overlapping canonical hotspot',()
  assert.equal(adapter.hitTest(hotspots,25,25).id,'child');
  assert.equal(adapter.hitTest(hotspots,5,5).id,'parent');
 });
+
+
+test('runtime approach resolution prefers Scene Lab-authored points and uses geometry only as a generic fallback',()=>{
+ const bedroom=scenes.find(s=>s.id==='bedroom');
+ const hotspots=adapter.buildRuntimeHotspots('bedroom',bedroom);
+ const door=hotspots.find(h=>h.id==='bedroom-door');
+ assert.deepEqual(JSON.parse(JSON.stringify(adapter.approachPoints(door))),[{x:780,y:470},{x:780,y:510}]);
+ const key=bedroom.pickups.find(item=>item.id==='brass-key');
+ assert.deepEqual(JSON.parse(JSON.stringify(adapter.approachPoints({x:key.position.x,y:key.position.y,w:key.size.width,h:key.size.height,approach:key.approach}))),[{x:185,y:470},{x:190,y:505}]);
+ const generic=adapter.approachPoints({x:10,y:20,w:30,h:40});
+ assert.deepEqual(JSON.parse(JSON.stringify(generic)),[{x:-14,y:40},{x:64,y:40},{x:25,y:-4},{x:25,y:84}]);
+ assert.deepEqual(adapter.approachPoints({name:'Actor without authored bounds'}),[]);
+});
