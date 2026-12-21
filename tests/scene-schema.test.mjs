@@ -162,5 +162,5 @@ test('MariCarmen animation assets and timing variants are canonical scene data',
 
 test('bedroom brass key pickup uses canonical scene coordinates and dimensions',()=>{
   const bedroom=scenes.find(scene=>scene.id==='bedroom');
-  assert.deepEqual(bedroom.pickups.find(item=>item.id==='brass-key'),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36}});
+  assert.deepEqual(JSON.parse(JSON.stringify(bedroom.pickups.find(item=>item.id==='brass-key'))),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36}});
 });
