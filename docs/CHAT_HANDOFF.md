@@ -1780,3 +1780,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Sergio's approved Library stylesheet remains the visual authority. Preserve the NPC Bible's approved character details and five outfit states; do not redesign him or invent variants.
 - Next production gate: create one representative high-quality full-body idle frame for user approval. Only then produce the complete applicable animation set as individual RGBA PNGs. Do not crop production frames from the generated contact sheet/sprite board. Do not integrate or overwrite live assets until per-frame QA and in-game scale verification pass.
 - Status: production authorized and underway; representative frame not yet approved; full asset package not complete; not game-ready or in-game approved.
+
+
+### Sergio representative-frame render check — 21 Dec 2026
+
+- A generated full-body concept was reviewed as a visual exploration only. The output included a checkerboard pattern in the RGB image rather than a clean alpha channel, so it is **not** a production sprite and must not be uploaded or integrated.
+- The earlier generated portrait/sprite board is also presentation material only. Do not crop it into individual animation assets.
+- The Library stylesheet `NPC-004 Sergio - Stylesheet.png` was located and is the authoritative approved character reference. Use its five outfit states and expression/pose information; do not rely on the generated concept to redefine Sergio.
+- The representative idle production frame remains pending. It must pass actual RGBA/alpha inspection and match the approved stylesheet and Juan's current visual direction before the user is asked to approve it.
