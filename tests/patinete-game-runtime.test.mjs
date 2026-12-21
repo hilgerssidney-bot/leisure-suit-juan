@@ -23,6 +23,8 @@ test('production journey retains transit stages, 85 percent ride scale and 110 p
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
  assert.match(source,/const h=460\*\.98\*\.81\*\.85;/);
  assert.match(source,/const TRAVEL_SPEED=\.374;/);
+ assert.match(source,/if\(this\.phase==='approach'\|\|this\.phase==='dismounted'\)\{/);
+ assert.doesNotMatch(source,/this\.phase==='approach'\|\|this\.phase==='mounted'\|\|this\.phase==='dismounted'/);
  assert.match(source,/waitForImage\(image\)/);
  assert.match(source,/Promise\.all\(\[\.\.\.this\.backgrounds,this\.parked,\.\.\.this\.walkFrames,\.\.\.this\.ride\.images\]/);
  assert.match(source,/onTransitScene:p=>this\.transit\(p\)/);
