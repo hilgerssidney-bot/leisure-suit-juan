@@ -153,3 +153,12 @@ The first shared-schema slice is committed:
 - DOM order is now scene canvas → game controls (verbs and inventory) → status/dialogue panel → four collapsed authoring accordions.
 - The Scene Lab scene selector/reset strip remains in its existing top utility position.
 - This is layout-only; game interactions, status behavior, scene data, and editor functionality are unchanged.
+
+
+## Runtime canonical hotspot geometry — 21 Dec 2026
+
+- Game Runtime now delegates hotspot hit selection to `LSJRuntimeHotspotAdapter.hitTest()`, rather than maintaining its own inline rectangle filter.
+- The adapter respects canonical hotspot `regions` when present, falling back to the authored bounding rectangle only when no sub-regions exist. This fixes the shutter hotspot intercepting clicks across the empty centre of its broad bounding box, while preserving smallest-target-first overlap priority.
+- Actor hit testing and the conditional brass-key pickup remain separate runtime layers; this slice changes only static scene-hotspot geometry selection.
+- Regression tests cover both shutter sub-regions, the window area between them, empty-space misses and nested hotspot priority. GitHub Actions validation and deployment are pending; no browser QA is claimed.
+- Commits: `43b7404` (adapter), `2fcaa8e` (runtime consumer), `4b4b60c` (tests).
