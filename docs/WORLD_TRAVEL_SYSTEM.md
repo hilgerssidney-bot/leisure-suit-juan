@@ -10,7 +10,7 @@
 
 # World Map & Patinete Travel System
 
-Status: approved design; shared patinete screen-direction contract implemented; full travel runtime not started.
+Status: approved design; reusable test runtime built; first player-card state adapter integrated into the main runtime; scooter interaction and full ride lifecycle still pending.
 Decision date: 2026-12-20.
 Project: Leisure Suit Juan.
 Canonical branch: `main`.
