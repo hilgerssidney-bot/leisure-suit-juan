@@ -30,6 +30,7 @@ test("Juan's Living Room includes its scene maps, two roaming NPCs, and both doo
   assert.equal(room.size.width,960);
   assert.equal(room.size.height,540);
   assert.equal(room.depth.actorScaleMultiplier,.90,'Juan is 90% scale in the Living Room');
+  assert.equal(room.foregroundOcclusion,undefined,'Living Room must not redraw a broad background rectangle over Juan and scene objects');
   assert.equal(room.depth.npcScaleMultiplier??1,1,'Living Room NPC scale defaults to 100%');
   assert.ok(room.maps.bump.endsWith('SC02_Bump_Normal_Map.png'));
   assert.ok(room.maps.walkable.endsWith('SC02_Walkable_Mask.png'));
