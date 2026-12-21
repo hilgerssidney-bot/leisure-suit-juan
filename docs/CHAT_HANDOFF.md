@@ -2105,9 +2105,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 ## Patinette runtime corrections — 21 Dec 2026
 
 - Fixed first-use disappearance by preloading the source/transit backgrounds, parked scooter, walking frames and all eight ride frames before the runtime locks the scene or mounts its overlay. Failed asset loading now aborts cleanly and reports the error.
-- Reduced Juan's riding sprite scale from 140% to 100%; walking remains 100%.
+- Reduced Juan's riding animation scale from 100% to 85%; this applies only to the combined Juan + moving patinete frames. The parked scooter and walking sprite remain unchanged.
 - Increased movement speed from 0.34 to 0.374 logical pixels per millisecond, exactly 110% of the previous speed. This applies consistently to approach/departure, transit and destination arrival.
 - Hardened repeated-use cleanup: remove any stale patinete overlay before mounting, close and release navigation, remove the canvas, clear animation/image references and reset animation handles on finish.
 - Updated the main-game USE handler for asynchronous startup and expanded runtime regression assertions.
 - Source commits: runtime `86b30ecc`, main-game handler `f49362db`, tests `207d3cdc`, test formatting correction `02fa6527`.
 - Automated CI and in-game browser verification are still pending. In particular, repeat the first-use and second-use sequence in the live game to confirm Juan stays visible and no duplicate scooter remains.
+
+
+- Follow-up scale adjustment: user clarified that only the moving Juan + patinete animation should be 85%. Runtime and regression assertion updated; parked scooter and walking scale are untouched. Commit: 8b8db97d.
