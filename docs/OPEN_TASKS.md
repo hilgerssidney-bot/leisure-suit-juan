@@ -808,3 +808,14 @@ Last reconciled: 2026-12-20
 - [x] Validation run #397 passed: 154/154 tests.
 - [x] GitHub Pages deployment run #1325 succeeded for commit 83ac1a0c62be906e6e570734683095e9d129dbfa.
 - [ ] Browser-test the deployed Bedroom drawer/door puzzle and Living Room bookcase cupboard in both Scene Lab and Game Runtime.
+
+
+## 21 Dec 2026 — canonical LOOK and PICK UP migration
+
+- [x] Move state-dependent hotspot LOOK text into canonical lookState metadata and shared description resolution.
+- [x] Move character LOOK copy into canonical character interaction definitions.
+- [x] Move Brass Key, orange and bedside pickup outcomes into shared canonical actions.
+- [x] Validate pickup action IDs and availability-state references.
+- [x] Remove Scene Lab name-based LOOK/PICK UP outcomes and use canonical actor IDs and shared approach points.
+- [ ] Browser-test Bedroom drawer/key pickup and Living Room orange pickup in both Game Runtime and Scene Lab.
+- [ ] Continue remaining name-based non-LOOK/non-PICK UP interaction outcomes after parity QA.
