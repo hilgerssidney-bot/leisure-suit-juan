@@ -46,5 +46,20 @@
       };
     });
   }
-  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots};
+  function contains(rect,x,y){
+    return !!rect&&x>=rect.x&&x<=rect.x+(rect.w??rect.width)&&y>=rect.y&&y<=rect.y+(rect.h??rect.height);
+  }
+  function hitTest(hotspots,x,y){
+    if(!Array.isArray(hotspots))return null;
+    return hotspots.filter(hotspot=>{
+      const regions=Array.isArray(hotspot.regions)&&hotspot.regions.length?hotspot.regions:null;
+      return regions?regions.some(region=>contains(region,x,y)):contains({x:hotspot.x,y:hotspot.y,w:hotspot.w,h:hotspot.h},x,y);
+    }).sort((a,b)=>{
+      const area=hotspot=>Array.isArray(hotspot.regions)&&hotspot.regions.length
+        ?hotspot.regions.reduce((sum,region)=>sum+region.w*region.h,0)
+        :hotspot.w*hotspot.h;
+      return area(a)-area(b);
+    })[0]||null;
+  }
+  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots,hitTest};
 })(window);
