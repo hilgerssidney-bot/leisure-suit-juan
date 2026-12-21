@@ -81,7 +81,8 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/patinete-navigation.js"></script>
 <script src="js/scene/patinete-runtime-bridge.js"></script>
 <script src="js/scene/patinete-player-state.js"></script>
-<script src="js/scene/patinete-game-runtime.js"></script>\n<script src="js/scene/dialogue-engine.js"></script>
+<script src="js/scene/patinete-game-runtime.js"></script>
+<script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/gameplay-state.js"></script>
 <script src="js/scene/runtime-gameplay-state-adapter.js"></script>
 <script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script><script src="js/scene/runtime-scene-state-layers.js"></script>
@@ -161,7 +162,8 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.objectFit='cover';
 }
 function say(s,speaker='JUAN',portraitPath=null){status.textContent=s;setSpeaker(speaker,portraitPath)}
-const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path)});\nconst contextMenu=document.querySelector('#context-menu');
+const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path)});
+const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
  const options=isKey?['LOOK','USE','PICK UP']:(hit.verbs||['LOOK']).filter(action=>action!=='WALK');
@@ -258,7 +260,8 @@ function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
- if(patineteInputLocked)return;\n if(dialogueEngine.active){say('Finish the conversation before choosing another action.');return;}
+ if(patineteInputLocked)return;
+ if(dialogueEngine.active){say('Finish the conversation before choosing another action.');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
   try{patineteGameRuntime.start();}catch(error){say(error.message||'Juan cannot use the patinette right now.');}
   return;
