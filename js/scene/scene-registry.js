@@ -104,10 +104,11 @@
       Object.entries(s.actions||{}).forEach(([id,action])=>{
         const at='actions.'+id;
         if(!id.trim())e.push('scene action needs a non-empty ID');
-        if(!action||!['say','flag-gated','set-object-state'].includes(action.type))e.push(at+' has unsupported action type');
+        if(!action||!['say','flag-gated','set-object-state','transition'].includes(action.type))e.push(at+' has unsupported action type');
         else if(action.type==='say'&&(typeof action.message!=='string'||!action.message.trim()))e.push(at+' needs a message');
         else if(action.type==='flag-gated'&&(typeof action.requiredFlag!=='string'||!action.requiredFlag.trim()))e.push(at+' needs a requiredFlag');
         else if(action.type==='set-object-state'&&!['open','closed'].includes(action.value))e.push(at+' needs value open or closed');
+        else if(action.type==='transition'&&(!action.requiredItem||!action.destinationSceneId||!action.targetEntryPointId))e.push(at+' needs requiredItem, destinationSceneId and targetEntryPointId');
         if(action&&action.stateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey)&&!(action.stateKey.endsWith('Open')&&Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+action.stateKey);
       });
       Object.entries(s.states||{}).forEach(([key,state])=>{
