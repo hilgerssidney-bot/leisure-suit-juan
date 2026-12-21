@@ -131,6 +131,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/runtime-scene-visuals.js"></script>
+<script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
@@ -191,6 +192,9 @@ const SERGIO_FRAME_MS=sergioDef?.sprite.frameMs||170,SERGIO_IDLE_MIN=sergioDef?.
 const labSceneSelect=document.querySelector('#lab-scene');
 const maricarmenWalkTest=document.querySelector('#maricarmen-walk-test');
 maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
+function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}
+function isLabSceneObjectOpen(sceneId,stateKey){return !!flags[labStateFlagKey(stateKey)]}
+function setLabSceneObjectOpen(sceneId,stateKey,open){flags[labStateFlagKey(stateKey)]=!!open;return !!open}
 function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.glamour=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;sergio.x=675;sergio.y=470;sergio.facing='left';sergio.mode='idle';sergio.frame=0;sergio.lastFrameAt=performance.now();sergio.idleUntil=performance.now()+1200;sergio.visible=true;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
@@ -198,6 +202,7 @@ function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(s
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
+const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
 const travelEditor=new LSJSceneTravelEditor.SceneTravelEditor({scenes:LSJSceneData,onStatus:message=>say(message)});
 const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scenes:LSJSceneData,registry:sceneRegistry,onStatus:message=>say(message),onNavigate:(sceneId,arrival)=>{const index=sceneIds.indexOf(sceneId);if(index<0)return false;resetLabScene(index,arrival);return true;}});
@@ -314,7 +319,7 @@ function createSceneLabHotspots(def){
    look:source.look,verbs:[...(source.verbs||['LOOK'])],
    approach:Array.isArray(source.approach)?source.approach.map(p=>({x:p.x,y:p.y})):undefined,
    regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
-   stateKey:source.stateKey,actions:source.actions
+   stateKey:source.stateKey,actions:source.actions,itemActions:source.itemActions
   };
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
@@ -588,42 +593,35 @@ function performAction(hit,isKey){
   say(hit.look+(stateText[hit.name]?' '+stateText[hit.name]:''));return
  }
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'){if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
+ const actionId=hit?.actions?.[verb]||null;
+ if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,say});
+  if(result.handled)return;
+ }
+ if(verb==='USE'){if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
   if(hit&&hit.name==='Small metal lockbox'){say('The lockbox is firmly locked. Juan recognises it as his father’s. The keyhole looks too new for such an old box. He should keep it in mind.');return}
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Bedroom door':'bedroomDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
-  if(!stateKey){say('Juan cannot find anything on '+hit.name+' that opens.');return}
-  if(hit.name==='Bedroom door'&&scene===0&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}
-  if(flags[stateKey]){say(hit.name+' is already open.');return}
-  flags[stateKey]=true;
-  if(hit.name==='Bedside table'||hit.name==='Bedside drawer')say('Juan opens the bedside drawer. Inside lies a small brass key.');
-  else say('Juan opens the '+hit.name.toLowerCase()+'.');
-  return
+  say('Juan cannot find anything on '+hit.name+' that opens.');return
  }
- if(verb==='CLOSE'){
-  const stateKey={'Bedside table':'drawer','Bedside drawer':'drawer','Dresser':'dresserOpen','Dresser drawers':'dresserOpen','Wardrobe':'wardrobeOpen','Window':'windowOpen','Balcony shutters':'shuttersOpen','Bedroom door':'bedroomDoorOpen','Bookcase cupboard':'bookcaseCabinetOpen'}[hit.name];
-  if(!stateKey){say('Juan cannot find anything here that closes.');return}
-  if(!flags[stateKey]){say(hit.name+' is already closed.');return}
-  flags[stateKey]=false;
-  if(hit.name==='Bedside table'||hit.name==='Bedside drawer')say('Juan closes the bedside drawer with a quiet click.');
-  else say('Juan closes the '+hit.name.toLowerCase()+'.');
-  return;
- }
+ if(verb==='CLOSE'){say('Juan cannot find anything here that closes.');return}
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
- if(verb==='PUSH'){if(hit.name==='Bedroom door'||hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){if(hit.name==='Bedside table'||hit.name==='Bedside drawer'){say('Juan gives the drawer a pull. '+(flags.drawer?'It is already open.':'It slides open.'));flags.drawer=true;}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='PUSH'){if(hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PULL'){say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+}
+function transitionToScene(destinationSceneId,targetEntryPointId){
+ const destination=sceneRegistry.get(destinationSceneId),entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId),nextIndex=sceneIds.indexOf(destinationSceneId);
+ if(!destination||!entry||nextIndex<0)return false;
+ scene=nextIndex;exitEditor.setScene(destinationSceneId);travelEditor.setScene(destinationSceneId);
+ x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ selectedItem=null;renderInventory();updateHud();
+ return true;
 }
 function useInventoryItem(item,hit){
- const pair=item+'|'+hit.name;
- const combinations={
-  'Brass key|Bedroom door':()=>{
-   if(scene!==0){say('The brass key does not fit anything here.');return}
-   flags.roomkey=true;selectedItem=null;renderInventory();
-   scene=1;exitEditor.setScene(sceneIds[scene]);x=120;y=510;targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
-   say('The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket.');
-  }
- };
- if(combinations[pair]){combinations[pair]();return}
+ const actionId=hit?.itemActions?.[item]||null;
+ if(actionId){
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
+  if(result.handled)return;
+ }
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
