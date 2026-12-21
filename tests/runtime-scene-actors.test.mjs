@@ -65,3 +65,15 @@ test('runtime roaming samples canonical walkable polygons and enforces minimum t
  assert.ok(actor.path.length>1);
  assert.ok(actor.facing==='left'||actor.facing==='right');
 });
+
+
+test('roaming actors pass their authored collision radius to navigation',()=>{
+ scene.characters[0].roaming.enabled=true;
+ scene.characters[0].roaming.collisionRadius=23;
+ let checkedRadius=null,pathOptions=null;
+ const nav={isWalkable:(s,p,r)=>{checkedRadius=r;return true;},findPath:(s,a,b,options)=>{pathOptions=options;return [{x:(a.x+b.x)/2,y:(a.y+b.y)/2},b];}};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
+ actors.update('room',1000,nav);
+ assert.equal(checkedRadius,23);
+ assert.equal(pathOptions.actorRadius,23);
+});
