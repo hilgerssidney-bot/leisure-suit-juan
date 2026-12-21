@@ -1731,3 +1731,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Scene Lab destination arrival now uses canonical entry-point coordinates and resets NPCs to their authored destination spawns.
 - Validation run #397 passed all 154 tests. GitHub Pages deployment run #1325 succeeded for commit `83ac1a0c62be906e6e570734683095e9d129dbfa`.
 - Browser interaction QA is still needed. Next verify the Bedroom puzzle and Living Room bookcase state in both published surfaces, then continue removing remaining name-based PICK UP/LOOK outcomes.
+
+
+## Handoff — canonical LOOK and PICK UP migration (21 Dec 2026)
+
+- Shared action adapter resolves authored LOOK state suffixes and executes pickup actions.
+- Canonical scene data owns character LOOK text, Bedroom state descriptions, Brass Key pickup availability/effects, orange pickup and flowerpot pickup refusal.
+- Both Scene Lab and Game Runtime consume the same adapter methods. Pickup state, inventory, score and puzzle flags are supplied through callbacks so Scene Lab remains isolated from player saves.
+- Scene Lab actor LOOK and approach routing now use canonical IDs and the shared hotspot adapter. Automated validation run #414 passed. Browser interaction QA remains outstanding.
