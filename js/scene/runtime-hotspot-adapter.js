@@ -61,5 +61,17 @@
       return area(a)-area(b);
     })[0]||null;
   }
-  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots,hitTest};
+  function approachPoints(hit){
+    if(Array.isArray(hit?.interactionPoints)&&hit.interactionPoints.length)return hit.interactionPoints;
+    if(Array.isArray(hit?.approach)&&hit.approach.length)return hit.approach;
+    if(!hit||![hit.x,hit.y,hit.w,hit.h].every(Number.isFinite))return [];
+    const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2,offset=24;
+    return [
+      {x:hit.x-offset,y:cy},
+      {x:hit.x+hit.w+offset,y:cy},
+      {x:cx,y:hit.y-offset},
+      {x:cx,y:hit.y+hit.h+offset}
+    ];
+  }
+  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots,hitTest,approachPoints};
 })(window);
