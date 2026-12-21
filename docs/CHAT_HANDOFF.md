@@ -2151,3 +2151,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 
 - Position correction after visual feedback: inventory strip moved down to `top: 13%` while retaining the original `height: 62%`. Item size remains 75%, gap remains 3%. Commit: `7943b49223322c213438df144bada84919f264dd`.
+
+
+## Inventory dimensions clarified — 21 Dec 2026
+
+- Restored the inventory bar itself to the exact pre-redesign geometry: `top: 8%` and `height: 62%` (not a taller/shorter bar).
+- Set each inventory item button to `height: 75%` of the original item height. Item artwork remains 75% within the item button; horizontal gap remains 3%; continuous scroll strip remains.
+- GitHub commit: `d15a4df1f2cca85e63163251f0502c3b4d72175e`.
