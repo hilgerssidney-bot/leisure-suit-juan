@@ -102,3 +102,17 @@ Each scene definition owns:
 - Added regression tests for both door mappings and unrelated hotspots, and included the adapter/test in Scene Lab CI.
 - Source commits: adapter c7317d6, runtime integration 0114b8e, tests 75af58b, CI 7a61df6.
 - Deployment and in-browser gameplay verification are still pending. Test the actual playable game by selecting USE and clicking each door; verify Juan walks to the approach point, transitions, and appears at the destination entry point. Do not mark this as browser-verified until confirmed.
+
+
+## NPC roaming collision clearance — 21 Dec 2026
+
+- Runtime NPC roaming now passes each character's authored roaming.collisionRadius through both walkability checks and A* path generation. Previously the field existed in scene data but the shared navigator's default radius was always used, so the authored dog-specific clearance was ignored.
+- Increased the authored dog clearances consistently: Bóbi 18 px and Nigel 22 px. This is a conservative first tightening; verify against the actual scene art and watch for routes becoming unreachable around narrow floor corridors.
+- Added regression coverage for radius-aware walkability, A* obstacle clearance, and the runtime actor passing its authored radius to the navigator.
+- Source commits: d52b6e5, e08188e, f83fa53, eff9384, a68f15e, 0ba3bcb, 6547c09, 5daae11.
+- CI and deployment for the final commit are pending. Browser QA still required.
+
+## Sergio sprite cleanup — pending source inspection
+
+- The Sergio source package is present in Dropbox as Sergio_NPC_Assets_v01.zip. The current playable scene references assets/characters/sergio/sergio-idle-01.png and matching walk/talk frames.
+- The reported low resolution and white halo need inspection of the original PNG dimensions and alpha edge before changing the sprite. Do not apply a generic CSS/canvas filter or upscale the existing sprite as a supposed quality fix. Obtain/inspect the actual idle and animation PNGs, then clean premultiplied/white matte pixels if present and re-export with true transparency at the intended game resolution.
