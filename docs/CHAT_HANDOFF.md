@@ -2034,3 +2034,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Portrait assets remain the existing scene-configured assets; no new portraits were created.
 - Source commit: `58620bcb96a748baa6f3831758211eb3f641738c`.
 - GitHub Actions run association and browser QA are not yet available; do not claim deployed or visually verified.
+
+
+## NPC TALK interaction and spacing fix — 21 Dec 2026
+
+- Fixed TALK to read the canonical dialogue from `hit.interaction.talk` when the actor hit-test returns a scene character definition. Previously the branch checked only top-level `hit.talk`, so canonical NPC TALK text was missed.
+- Increased actor interaction points from 28 px to 90 px left/right of the NPC anchor so Juan stops with a clear conversational gap instead of nearly overlapping the character.
+- Added a runtime actor test asserting the 90 px interaction spacing.
+- Commits: `8f757e15` (TALK dialogue), `10a358e0` (spacing), `93e75cbb` (test).
+- Automated workflow validation and in-browser QA remain pending.
