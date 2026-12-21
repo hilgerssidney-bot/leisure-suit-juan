@@ -2174,3 +2174,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Adjusted inventory overlay geometry to `top: 18%`, `height: 48%` within `#controls`, aligning the strip to the arrow zone rather than the previous oversized 62% region.
 - Item button height remains 75%, image fills the item button, horizontal gap remains 3%. Continuous flat scroll strip retained.
 - GitHub commit: `b863b6ee3bf0887ee96caf1483ab1765d2c3ba60`. Awaiting live visual confirmation.
+
+
+## Inventory arrow scrolling — 21 Dec 2026
+
+- User approved clickable left/right gold arrow controls.
+- Added transparent hit areas over the existing gold triangle artwork; left/right buttons scroll the inventory horizontally by 72% of its visible width with smooth motion.
+- Removed the CSS fill from the inventory viewport so the underlying interface artwork shows through; items remain individually clickable. Existing item dimensions and 3% gap unchanged.
+- GitHub commit: `dbe88284c3545d629c47fcb0112e7a6680ea56f2`. Verify arrow hit targets against live screenshot and test with overflow content.
