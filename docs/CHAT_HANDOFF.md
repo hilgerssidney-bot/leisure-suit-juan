@@ -1920,3 +1920,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Fixed the legacy runtime inventory renderer so the `Orange` item displays `assets/orange-inventory.png`, alongside the existing Brass Key icon mapping.
 - Added a new transparent 256×256 pixel-art orange icon. The Upload Manager package is `Orange_Inventory_Icon_v01.zip` and contains only `assets/orange-inventory.png`.
 - Runtime source change committed in `index.html` at `fe5a538c2e2906169cd1f09093180c7d9e70e695`. Asset import and live browser verification remain pending until the ZIP is applied through Upload Manager.
+
+
+## Orange inventory icon follow-up — 21 Dec 2026
+- User reported the orange name appeared but its icon still did not render after asset import and the first runtime mapping.
+- Root cause addressed: inventory icon images were assigned relative paths directly, bypassing the runtime asset URL helper used for Worker-served assets. Inventory icon `src` now uses `assetUrl(inventoryIcon)`.
+- Fix committed in `index.html` at `23bdddfc219d46ba245b49b0c96cc68fa16f3ca4`. Live deployment and browser verification are pending.
