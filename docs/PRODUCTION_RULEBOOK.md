@@ -565,3 +565,16 @@ This section is mandatory for every chat in the Leisure Suit Juan project. It su
 - Canonical scene definitions and World Registry data remain authored data and must never be mutated to store test or player progress. SceneLab test state must remain isolated from player saves.
 - QA for each gameplay mechanic must cover its relevant state boundaries, unavailable/locked states, success and failure paths, cancellation/reset behaviour, and persistence expectations. Automated tests, browser QA and user visual approval must be reported separately.
 - This principle is an approved production requirement, not evidence that complete SceneLab/Game Runtime parity or any particular test-fixture UI has already been implemented. Track implementation status separately and migrate shared consumers in tested slices without removing legacy behaviour before regression parity is demonstrated.
+
+
+## 9. NPC sprite production quality (mandatory)
+
+All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDARD.md`, including its native-detail, clean-alpha, per-frame and approval requirements.
+
+- A reference/style sheet is for design approval only. It is never a production sprite source and its miniatures must never be cropped into game assets.
+- Every production pose and animation frame is an individual RGBA PNG on its registered canvas. Combined sheets and GIFs are previews only.
+- Transparent edges must be clean against both light and dark backgrounds. No baked white/coloured matte, checkerboard, unwanted halo or scene shadow is permitted.
+- Do not fake resolution by enlarging, sharpening or smoothing a low-resolution sprite. When source detail is inadequate, faithfully re-render from the approved character design and label it as a new render.
+- Preserve the approved character identity, proportions, outfit states, accessories and visual language across all frames. Do not silently redesign a character while improving asset quality.
+- Before a full batch, approve one representative production frame when a quality re-render is required. Keep originals untouched and replacements separate until the complete set passes QA.
+- Never call an NPC asset set complete or game-ready based only on a contact sheet or generated sprite board. Inspect every individual frame and test the actual in-game scale before integration.
