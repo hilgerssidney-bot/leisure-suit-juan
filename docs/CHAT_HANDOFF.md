@@ -1804,3 +1804,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Candidate: 1024 × 1536 RGBA. Technical follow-up found the non-transparent alpha bounds touch the left canvas edge (x=0). Inspect for stray edge pixels/clipping and add registered transparent padding without scaling or changing the approved character artwork before designating a final source frame.
 - Next: complete the alpha-edge/canvas registration check, then produce the remaining applicable individual idle/talk/walk frames and other required assets under `docs/NPC_ASSET_PRODUCTION_STANDARD.md`. Keep all originals untouched. No game asset replacement until full package QA passes.
 - Status: representative visual direction approved; production package still in progress; not yet game-ready or in-game approved.
+
+
+### Sergio full-set production attempt — 21 Dec 2026
+
+- Continued production after the user's GO. Several full-set visual boards were generated to explore idle, talk and walk continuity.
+- These boards contain multiple poses/frames on one background/layout. They are **reference previews only**, not individual production PNGs. They must not be cropped and presented as final frames.
+- The latest board shows the intended three idle, four talk and six walk concepts, but the frames have not been independently rendered, registered, alpha-cleaned or checked for frame-to-frame consistency.
+- No production assets have been added to the repository and no live game asset has been replaced.
+- Next valid production step: render individual source frames against the approved Sergio master, one frame per output, then verify RGBA alpha, transparent bounds, canvas registration, scale and continuity. Only after each frame passes QA may a preview sheet/GIF be assembled from those approved source PNGs.
+- Status remains: visual direction approved; full production authorized and underway; production frame package incomplete; not game-ready or integrated.
