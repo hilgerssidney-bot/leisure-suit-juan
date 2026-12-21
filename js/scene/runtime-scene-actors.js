@@ -29,13 +29,14 @@
     }else if(cfg.enabled&&now>=actor.nextAt){
      let best=null;
      for(let attempt=0;attempt<36&&!best;attempt++){
+      const actorRadius=Number.isFinite(cfg.collisionRadius)?cfg.collisionRadius:navigator.actorRadius;
       const polygons=scene.walkable||[];
       if(!polygons.length)break;
       const polygon=polygons[Math.floor(this.random()*polygons.length)];
       const xs=polygon.points.map(point=>point.x),ys=polygon.points.map(point=>point.y);
       const target={x:Math.min(...xs)+this.random()*(Math.max(...xs)-Math.min(...xs)),y:Math.min(...ys)+this.random()*(Math.max(...ys)-Math.min(...ys))};
-      if(!navigator.isWalkable(scene,target))continue;
-      const path=navigator.findPath(scene,{x:actor.x,y:actor.y},target);
+      if(!navigator.isWalkable(scene,target,actorRadius))continue;
+      const path=navigator.findPath(scene,{x:actor.x,y:actor.y},target,{actorRadius});
       const distance=path.reduce((total,point,index)=>total+(index?Math.hypot(point.x-path[index-1].x,point.y-path[index-1].y):Math.hypot(point.x-actor.x,point.y-actor.y)),0);
       if(path.length>1&&distance>=(cfg.minTravel||40))best=path;
      }
