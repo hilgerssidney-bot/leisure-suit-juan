@@ -91,3 +91,14 @@ Each scene definition owns:
 - Removed the broad rectangular `foregroundOcclusion` region from the canonical Living Room scene. It covered a large lower-right area and `RuntimeSceneVisuals.drawForeground()` redrew the full background inside that polygon after Juan and NPCs were rendered, hiding actors and making scene elements appear to vanish behind an invisible layer.
 - Kept the authored walkable floor polygon, furniture obstacles, entry point and depth scaling unchanged. Existing scene-schema tests already verify the Living Room entry point and routes toward both the garden doors and bedroom side; the test now also guards against reintroducing the broad occlusion region.
 - Browser verification of the deployed Cloudflare game remains required. Do not claim the walkability/visual issue is fully resolved until Juan is moved around the whole Living Room in the live game.
+
+
+## Playable Living Room ↔ Garden exits — 21 Dec 2026
+
+- The playable index.html already registers every canonical scene in LSJSceneData; the older handoff note describing a Bedroom/El Pirata-only runtime was stale.
+- The missing piece was exit dispatch: the game handled hotspot verbs and item-based transitions, but never resolved a clicked USE/OPEN hotspot to its authored scene.exits record.
+- Added js/scene/runtime-scene-exit-adapter.js. It matches a hotspot's rectangle to the overlapping canonical exit bounds and returns the authored destination and entry-point record. The playable runtime now invokes it for USE/OPEN after Juan reaches the hotspot's approach point, then uses the existing transitionToScene function.
+- This wires both directions already authored in canonical data: Living Room garden doors → Garden start, and Garden house door → Living Room start. No reciprocal exits or coordinates were invented.
+- Added regression tests for both door mappings and unrelated hotspots, and included the adapter/test in Scene Lab CI.
+- Source commits: adapter c7317d6, runtime integration 0114b8e, tests 75af58b, CI 7a61df6.
+- Deployment and in-browser gameplay verification are still pending. Test the actual playable game by selecting USE and clicking each door; verify Juan walks to the approach point, transitions, and appears at the destination entry point. Do not mark this as browser-verified until confirmed.
