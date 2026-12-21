@@ -292,3 +292,15 @@ Copy this section for each new NPC.
 - Walk-off: use the six walk frames while moving right until Sergio is fully outside the frame; then persist him as absent.
 - Return: Sergio reappears only after the final ride/credit is consumed and Juan returns to the location where Sergio issued the card.
 - These are design requirements, not implemented runtime behavior yet.
+
+
+## Production update — Sergio (21 December 2026)
+
+- Existing character design remains approved. The approved Library stylesheet `NPC-004 Sergio - Stylesheet.png` remains the sole visual authority; do not redesign Sergio.
+- The user explicitly authorized full production with GO on 21 December 2026.
+- Production status: **Full production authorized / quality re-production in progress**. This does not mean asset production is complete, game-ready or in-game approved.
+- The legacy `Sergio_NPC_Assets_v01.zip` contains 13 PNG frames: 3 idle, 4 talk and 6 walk. The legacy frames are low resolution and show light edge contamination. Keep them as untouched source/reference material.
+- Re-render the first full-body idle frame as the quality approval sample. Preserve Sergio's approved identity and details, and use the five outfit states already listed in this NPC record. Do not add outfits or story states.
+- Only after the user approves the representative production frame, produce the complete applicable set as separate RGBA PNG frames, with clean alpha, consistent registered canvases, stable alignment, manifest and per-frame QA.
+- Do not overwrite or integrate the existing live Sergio assets until the complete replacement package passes asset QA and in-game scale verification.
+- Apply the project-wide `docs/NPC_ASSET_PRODUCTION_STANDARD.md` to Sergio and every future NPC.
