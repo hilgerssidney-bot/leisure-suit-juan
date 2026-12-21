@@ -4,22 +4,22 @@
   const {pointInPolygon}=root.LSJSceneRegistry;
   class SceneNavigator {
     constructor({cellSize=12,actorRadius=10,maxExpanded=12000}={}){this.cellSize=cellSize;this.actorRadius=actorRadius;this.maxExpanded=maxExpanded;}
-    isWalkable(scene,p){
-      const r=this.actorRadius;
+    isWalkable(scene,p,radius=this.actorRadius){
+      const r=radius;
       const samples=[[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]];
       return samples.every(([dx,dy])=>{
         const q={x:p.x+dx,y:p.y+dy};
         return scene.walkable.some(poly=>pointInPolygon(q,poly.points))&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
       });
     }
-    findPath(scene,start,destination){
-      if(!scene||!this.isWalkable(scene,start))return [];
+    findPath(scene,start,destination,{actorRadius=this.actorRadius}={}){
+      if(!scene||!this.isWalkable(scene,start,actorRadius))return [];
       const cell=this.cellSize,w=Math.ceil(scene.size.width/cell),h=Math.ceil(scene.size.height/cell);
       const toCell=p=>({x:Math.max(0,Math.min(w-1,Math.floor(p.x/cell))),y:Math.max(0,Math.min(h-1,Math.floor(p.y/cell)))});
       const center=n=>({x:n.x*cell+cell/2,y:n.y*cell+cell/2});
       const a=toCell(start),raw=toCell(destination),valid=(n)=>this.isWalkable(scene,center(n));
       let goal=raw;
-      const destinationIsWalkable=this.isWalkable(scene,destination);
+      const destinationIsWalkable=this.isWalkable(scene,destination,actorRadius);
       if(!destinationIsWalkable){
         let nearest=null,dist=Infinity;
         for(let radius=1;radius<Math.max(w,h)&&!nearest;radius++)for(let y=Math.max(0,raw.y-radius);y<=Math.min(h-1,raw.y+radius);y++)for(let x=Math.max(0,raw.x-radius);x<=Math.min(w-1,raw.x+radius);x++){
@@ -34,14 +34,14 @@
       let expanded=0;
       while(open.length&&expanded++<this.maxExpanded){
         open.sort((u,v)=>u.f-v.f);const n=open.shift(),k=key(n);if(closed.has(k))continue;closed.add(k);
-        if(k===goalKey){const out=[];let cur=n;while(cur.parent!==null){out.push(center(cur));cur=nodes.get(cur.parent);}out.reverse();if(out.length&&destinationIsWalkable){const last=out[out.length-1];if(this.isWalkable(scene,destination)){out[out.length-1]={x:destination.x,y:destination.y};}else{out[out.length-1]=last;}}return out;}
+        if(k===goalKey){const out=[];let cur=n;while(cur.parent!==null){out.push(center(cur));cur=nodes.get(cur.parent);}out.reverse();if(out.length&&destinationIsWalkable){const last=out[out.length-1];if(this.isWalkable(scene,destination,actorRadius)){out[out.length-1]={x:destination.x,y:destination.y};}else{out[out.length-1]=last;}}return out;}
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
           if(!dx&&!dy)continue;const q={x:n.x+dx,y:n.y+dy};if(q.x<0||q.y<0||q.x>=w||q.y>=h||!valid(q))continue;
           if(dx&&dy&&(!valid({x:n.x+dx,y:n.y})||!valid({x:n.x,y:n.y+dy})))continue;
           // Check the whole transition, not only its endpoint cells, so the actor's
           // collision radius cannot clip a furniture corner between grid centres.
           const from=center(n),to=center(q),steps=Math.max(2,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/(cell/3)));
-          let clear=true;for(let i=1;i<steps;i++){const t=i/steps;if(!this.isWalkable(scene,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t})){clear=false;break;}}
+          let clear=true;for(let i=1;i<steps;i++){const t=i/steps;if(!this.isWalkable(scene,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t},actorRadius)){clear=false;break;}}
           if(!clear)continue;
           const qk=key(q),g=n.g+(dx&&dy?Math.SQRT2:1);if(closed.has(qk)||g>=(scores.get(qk)??Infinity))continue;
           const hCost=Math.hypot(goal.x-q.x,goal.y-q.y),node={...q,g,f:g+hCost,parent:k};scores.set(qk,g);nodes.set(qk,node);open.push(node);
