@@ -26,3 +26,8 @@ test('production journey retains the demo transit stages and 140 percent riding 
  assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
  assert.match(source,/setPlayer\(\{x:r\.plan\.arrival\.anchor\.x-55,y:r\.plan\.arrival\.anchor\.y,facing:'right'\}\)/);
 });
+
+test('production ride renderer anchors the approved v05 frames to their shared wheel baseline',()=>{
+ assert.match(source,/\(\(434-425\)\*\(h\/434\)\)/);
+ assert.doesNotMatch(source,/\(\(724-596\)\*\(h\/724\)\)/);
+});
