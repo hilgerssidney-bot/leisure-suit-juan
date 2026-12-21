@@ -2092,7 +2092,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 ## Compact dialogue overlay and shared engine — 21 Dec 2026
 
 - User approved the compact in-scene dialogue mockup and clarified that the lower speaker/status panel must remain: it is reserved for cues, clues and all game information.
-- Added js/scene/dialogue-engine.js, a reusable data-driven turn-based dialogue controller. Each node displays an NPC line and its contextual choices; selecting a choice shows Juan's reply first, then an explicit Continue reveals the next NPC node. Conditional choices evaluate current game flags. End conversation is always available.
+- Added js/scene/dialogue-engine.js, a reusable data-driven turn-based dialogue controller. Each node displays an NPC line and its contextual choices; selecting a choice immediately advances to the next NPC node; no extra confirmation click is required. Conditional choices evaluate current game flags. End conversation is always available.
 - Integrated the compact purple/gold overlay into the playable index.html, over the top of the scenery without resizing the 960×540 canvas. The lower information panel and speaker portrait remain in place.
 - Migrated the existing Sergio conversation into node data without adding new story facts. Sergio is the first integrated conversation; other NPCs need their authored dialogue data connected to this shared engine before their conversations use branching choices.
 - While dialogue is active, scene clicks, verb changes and save/load are blocked. Inventory selection is also guarded.
