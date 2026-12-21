@@ -63,3 +63,12 @@ test('unknown actions are safely left unhandled',()=>{
  const adapter=new Adapter({sceneRegistry:registry});
  assert.equal(adapter.execute('bedroom','missing-action',{say:()=>{}}).handled,false);
 });
+
+test('canonical item action rejects missing transition targets and scene definitions reject undeclared item actions',()=>{
+ const adapter=new Adapter({sceneRegistry:registry});
+ const result=adapter.execute('bedroom','bedroom-door-transition',{item:'Brass key',flags:{roomkey:true},say:()=>{},transition:()=>false});
+ assert.equal(result.handled,false);
+ const broken=JSON.parse(JSON.stringify(window.LSJSceneData.find(scene=>scene.id==='bedroom')));
+ broken.hotspots.find(h=>h.id==='bedroom-door').itemActions['Brass key']='missing-item-action';
+ assert.match(window.LSJSceneRegistry.SceneRegistry.validate(broken).join(' '),/references undeclared action missing-item-action/);
+});
