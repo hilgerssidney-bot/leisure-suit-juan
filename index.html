@@ -118,9 +118,22 @@ function saveGame(){const objectStates=runtimeObjectState.serialize();const game
 function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
-const portraitSergio=new Image();portraitSergio.src=assetUrl('assets/characters/sergio/sergio-speaker-portrait.png');
-function setSpeaker(name='JUAN'){if(!portrait||!speakerName)return;const isSergio=name==='SERGIO';speakerName.textContent=isSergio?'SERGIO':'JUAN';portrait.src=isSergio?portraitSergio.src:portraitJuan.src;portrait.style.objectPosition=isSergio?'50% 50%':'center center';portrait.style.objectFit='cover'}
-function say(s,speaker='JUAN'){status.textContent=s;setSpeaker(speaker)}
+const speakerPortraits=new Map();
+function setSpeaker(name='JUAN',portraitPath=null){
+ if(!portrait||!speakerName)return;
+ const isJuan=!portraitPath&&String(name).toUpperCase()==='JUAN';
+ const label=isJuan?'JUAN':String(name||'JUAN').toUpperCase();
+ let image=portraitJuan;
+ if(portraitPath){
+  if(!speakerPortraits.has(portraitPath)){const portraitImage=new Image();portraitImage.src=assetUrl(portraitPath);speakerPortraits.set(portraitPath,portraitImage);}
+  image=speakerPortraits.get(portraitPath);
+ }
+ speakerName.textContent=label;
+ portrait.src=image.src||portraitJuan.src;
+ portrait.style.objectPosition='50% 50%';
+ portrait.style.objectFit='cover';
+}
+function say(s,speaker='JUAN',portraitPath=null){status.textContent=s;setSpeaker(speaker,portraitPath)}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren()}
 function showContextMenu(hit,isKey,clientX,clientY){
@@ -212,8 +225,8 @@ function performAction(hit,isKey){
   say('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
- if(verb==='LOOK'){const isSergio=hit.id==='sergio'||String(hit.name||'').trim().toLowerCase()==='sergio';const speaker=isSergio?'SERGIO':'JUAN';setSpeaker(speaker);say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker);return}
- if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”',hit.id==='sergio'?'SERGIO':'JUAN')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='LOOK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker,portraitPath);return}
+ if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(typeof hit.talk==='function'){setSpeaker(speaker,portraitPath);hit.talk()}else if(typeof hit.talk==='string'&&hit.talk){say(hit.talk,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
