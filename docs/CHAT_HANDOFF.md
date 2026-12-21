@@ -2077,3 +2077,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 
 - Final CI/deploy checkpoint: commit `b5740a9836712ce2fe4d212210c361f9ac88b7f7` passed Validate Scene Lab (run 468) and deployed successfully through Deploy Leisure Suit Juan (run 1482). The previous test failures were resolved with focused test corrections. The live game now contains the production patinete integration; visual/browser QA and an actual player journey still need confirmation.
+
+
+## Juan patinette ride animation v05 integrated in source — 21 Dec 2026
+
+- User reviewed the v05 ride cycle in Patinette Preview and approved it for processing into the game.
+- The eight canonical asset filenames remain unchanged. The v05 frames are 321×434 RGBA with binary transparency; inspection confirms the shared visible wheel/deck baseline at row 425.
+- Updated `js/scene/patinete-game-runtime.js` to anchor the approved v05 frames using `(434-425)/434`, preserving the existing 140% ride scale and travel flow.
+- Updated `patinete-preview.html` and `patinete-route-preview.html` to use the same v05 baseline and new cache versions.
+- Source commits: `cda8f35c` (production runtime), `1eea7429` (ride preview), `e4fc52e0` (route preview).
+- Automated regression coverage for the production v05 anchor has been added. Deployment and in-game browser QA remain to be verified. No changes were made to card credits, route rules, saves, or transit stages.
