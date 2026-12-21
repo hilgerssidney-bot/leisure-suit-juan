@@ -1905,3 +1905,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Record the Upload Manager step as user-reported completed. The assistant has not independently verified the per-file Cloudflare asset delivery, the live runtime references, or in-game playback.
 - The package was prepared with six separate walk PNGs under `assets/characters/sergio/`; the user's confirmation does not by itself establish that the game is using them.
 - Next: verify the uploaded asset paths and browser playback in the game before marking Sergio's walk animation integrated. Keep existing idle/talk approval and staging caveats intact.
+
+
+## Sergio uploaded animation paths wired to runtime — 21 Dec 2026
+
+- User confirmed the interim idle/talk package and the walk-cycle package have been imported through Upload Manager.
+- Re-read the exact ZIP entry paths. Idle/talk package provides two idle candidates (`sergio-idle-01-candidate.png`, `sergio-idle-02-candidate.png`) and four talk candidates (`sergio-talk-01-candidate.png` through `-04-candidate.png`). Walk package provides six files named `sergio_walk_01.png` through `sergio_walk_06.png`.
+- Updated the canonical Sergio sprite definition in `data/scenes/scenes.js` to reference those exact uploaded filenames. Runtime now uses two idle frames, four talk frames and six walk frames. Existing actor renderer already consumes these arrays and uses the configured frame timing; no renderer rewrite was needed.
+- Commit: `7418d71e8935d4002548679387505849e2500ff7`.
+- User-reported Upload Manager import is recorded; Cloudflare KV per-file delivery and live browser playback have not been independently verified. Next: verify all twelve asset requests resolve and visually test idle/talk/walk in Outside Juan's Garden. Do not mark in-game approved until browser QA.
