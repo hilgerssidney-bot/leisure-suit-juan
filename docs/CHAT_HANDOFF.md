@@ -1897,3 +1897,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User confirmed completion after being given the corrected ZIP `Sergio_Interim_Assets_PNG_ONLY_assets_paths.zip`, whose entries use `assets/characters/sergio/` paths and PNG-only contents.
 - Record as user-reported Upload Manager step completed. The assistant has not independently inspected the Upload Manager per-file result or verified runtime delivery; do not claim those checkpoints as independently confirmed.
 - Next: proceed with the six distinct Sergio walk frames, keeping the approved identity/master and separate-frame RGBA QA. Prepare a final PNG/GIF-only ZIP with canonical `assets/characters/sergio/` paths after all required frames pass checks.
+
+
+### Sergio walk-cycle package — user reports Done, 21 Dec 2026
+
+- User confirmed completion after receiving `Sergio_Walk_Cycle_PNG_ONLY.zip` for the Upload Manager.
+- Record the Upload Manager step as user-reported completed. The assistant has not independently verified the per-file Cloudflare asset delivery, the live runtime references, or in-game playback.
+- The package was prepared with six separate walk PNGs under `assets/characters/sergio/`; the user's confirmation does not by itself establish that the game is using them.
+- Next: verify the uploaded asset paths and browser playback in the game before marking Sergio's walk animation integrated. Keep existing idle/talk approval and staging caveats intact.
