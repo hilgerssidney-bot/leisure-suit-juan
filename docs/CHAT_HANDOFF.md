@@ -2131,3 +2131,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The inventory already references this exact asset path. Updated the per-card cache token to `20261221-sergio-card-v2` so the replacement is fetched rather than the old transparent/incorrect cached image.
 - Packaged the PNG and exact target path in `Sergio_Patinete_Card_Upload.zip` for Upload Manager. The Cloudflare asset itself is not uploaded yet; it must be applied at the exact path above before the icon can appear in the live game.
 - GitHub commit: 89e219255eb5de20344ce76cc7572f2640c9a141.
+
+
+## Inventory strip redesign — 21 Dec 2026
+
+- Replaced the visually compartmentalized inventory presentation with one continuous, horizontally scrollable purple bar. An opaque bar surface covers the vertical separators baked into the interface background in the inventory region.
+- Reduced item button width from 22% to 17%, item height to 78%, image size from 80% to 68%, and inter-item gap to 1.5%. Items remain individually clickable and selectable.
+- Scroll direction remains horizontal; no inventory data or item behaviour changed.
+- GitHub commit: `3fb76c7d8b9e7d68de2fc76a36501b35ddd72b23`.
+- Requires live visual QA at desktop and mobile widths; no deployment or visual verification claimed yet.
