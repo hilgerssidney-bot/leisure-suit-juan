@@ -1959,3 +1959,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - In Juan's Bedroom and Juan's Living Room, increased Bóbi's roaming collision radius from 18px to 24px and Nigel's from 22px to 28px so their path clearance around authored furniture obstacles is more conservative. Existing furniture obstacle polygons and Juan's navigation are unchanged.
 - Scene Bible updated to supersede the earlier Nigel-excluded garden instruction.
 - Automated syntax/scene validation and live visual roaming QA still required; do not mark as visually verified until tested in the game.
+
+
+## 2026-12-21 · Sergio speaker portrait
+- Sergio was the only NPC missing a dedicated LOOK/TALK speaker portrait; the other NPC portraits remain unchanged.
+- Added `assets/characters/sergio/sergio-speaker-portrait.png` to Sergio's scene character sprite config. Scene Lab and the main game speaker panel now select Sergio's portrait during LOOK/TALK and restore Juan on return.
+- Portrait asset is prepared separately for Upload Manager import as a PNG-only ZIP. Runtime display still requires the user to import the ZIP; visual QA is pending.
