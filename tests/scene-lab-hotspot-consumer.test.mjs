@@ -138,3 +138,8 @@ test('Scene Lab actor and approach routing use canonical IDs and shared authored
  assert.ok(html.includes("hit.id==='bobi'||hit.id==='nigel'"));
  assert.ok(!html.includes("hit.name==='Bóbi'||hit.name==='Nigel'"));
 });
+
+test('Scene Lab character hotspot LOOK text is sourced from canonical character interaction data',()=>{
+ assert.ok(html.includes("const character=(def.characters||[]).find(actor=>actor.id===source.id)"));
+ assert.ok(html.includes("if(character?.interaction?.look)hit.look=character.interaction.look"));
+});
