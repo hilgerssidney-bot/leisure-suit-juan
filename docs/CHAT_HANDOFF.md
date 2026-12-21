@@ -1690,3 +1690,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added regression coverage for left/right shutter regions, the intervening window area, misses and nested target priority.
 - Commits: `43b7404c9c7af84f99d5fc61b62100f90116da1d`, `2fcaa8e41e12eb69cb53cbba6acef9145b8e1bab`, `4b4b60c864b7cc793b74f3f1218a064af8615b02`.
 - GitHub Actions validation run #367 and deployment run #1269 were queued at handoff. Do not claim browser verification or full runtime parity until those complete and the deployed Bedroom interaction is visually tested.
+
+
+## Validation correction — 21 Dec 2026
+
+- Validation run #367 reported two assertion failures: the new miss-test point (900,500) was actually inside the Bedroom chair hotspot, and the existing Brass Key fixture assertion compared a VM-created object directly with a host-realm object.
+- Corrected the hotspot test to use an off-scene coordinate and normalized the fixture with JSON round-tripping. Run #368 was for the earlier commit and did not include both corrections.
+- Latest test correction commit: 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d. Fresh CI confirmation is pending. The deployment run was cancelled during rapid successive commits; no live deployment or browser QA is claimed.
