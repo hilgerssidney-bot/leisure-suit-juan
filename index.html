@@ -152,7 +152,7 @@ ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
-const keyPickup=playerScenePickup('bedroom','brass-key');if(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
+const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
 const playerScene=sceneRegistry.get(sceneIds[scene]),playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
@@ -171,7 +171,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
-function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”')}}}const keyPickup=playerScenePickup('bedroom','brass-key');if(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:'A small brass key tucked inside the bedside drawer.',verbs:['LOOK','PICK UP'],approach:keyPickup.approach};return LSJRuntimeHotspotAdapter.hitTest(runtimeHotspots[scene],mx,my)}
+function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”')}}}const keyPickup=playerScenePickup('bedroom','brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:keyPickup.look,verbs:['LOOK','PICK UP'],approach:keyPickup.approach,pickupActionId:keyPickup.actionId};return LSJRuntimeHotspotAdapter.hitTest(runtimeHotspots[scene],mx,my)}
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
@@ -181,14 +181,12 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(isKey){flags.keyTaken=true;flags.roomkey=true;add('Brass key');score+=10;updateHud();say('Juan pockets the brass key. At last, a drawer with a practical purpose.')}
-  else if(hit&&hit.name==='Bedside table'&&!isSceneObjectOpen('bedroom','drawer'))say('The drawer is shut. Juan should open it first.');
-  else if(hit&&hit.name==='Bedside table'&&flags.keyTaken)say('Nothing left to pick up. Juan checks anyway.');
-  else say('Juan: “I’m not carrying home the furniture.”');
-  return;
+  const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
+  if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),say});if(result.handled)return;}
+  say('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
- if(verb==='LOOK'){say(hit.look||'Juan takes a closer look at '+hit.name+'.');return}
+ if(verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}));return}
  if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,say});
@@ -231,7 +229,7 @@ c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
  e.preventDefault();
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
- const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
+ const keyPickup=playerScenePickup(sceneIds[scene],'brass-key'),keyHit=!!(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
  const hit=hitAt(mx,my);
  if(hit||keyHit)showContextMenu(hit?{...hit,verbs:hit.verbs||['LOOK','TALK']}:{name:'Brass key'},keyHit,e.clientX,e.clientY);
 });
