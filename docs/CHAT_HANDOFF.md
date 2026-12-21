@@ -1951,3 +1951,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User requested inventory images at 80% because the previous 94% sizing exceeded the container.
 - Set `.item-btn img` width and height to 80% in both `index.html` and `scene-lab.html`. Existing icon-only layout and hover labels remain unchanged.
 - Commits: `17fd2e5392fd06ae33de4a2034c4a2007a951502` and `1442014e6c007ec698ec1c54cc8ae6dc0d8203b1`.
+
+
+## Nigel added to Juan's Garden and pet collision margins — 21 Dec 2026
+
+- User confirmed Nigel should also roam in Juan's Garden. Added Nigel as a garden NPC using the existing canonical Nigel idle, six walk-frame and speaker-portrait paths; spawn x=720, y=485, facing left. Roaming is enabled with the garden's existing walkable polygon and obstacle polygons, using a 28px collision radius.
+- In Juan's Bedroom and Juan's Living Room, increased Bóbi's roaming collision radius from 18px to 24px and Nigel's from 22px to 28px so their path clearance around authored furniture obstacles is more conservative. Existing furniture obstacle polygons and Juan's navigation are unchanged.
+- Scene Bible updated to supersede the earlier Nigel-excluded garden instruction.
+- Automated syntax/scene validation and live visual roaming QA still required; do not mark as visually verified until tested in the game.
