@@ -1977,3 +1977,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User confirmed Upload Manager import of `Sergio_Speaker_Portrait_v03_PURPLE_MATTE.zip` is done.
 - v03 replaces v02 at the existing asset path `assets/characters/sergio/sergio-speaker-portrait.png`. The portrait edge pixels were matted against the dark-purple speaker-panel background before the outer background was made transparent, reducing visible fringe pixels against the panel.
 - Main game and Scene Lab already point to this asset path. User import confirmed; visual browser QA of the final matte is still pending.
+
+
+## 2026-12-21 · Sergio patinete-card quest authored
+- Authored the first Sergio quest in `docs/NPC_BIBLE.md`: repeatable neighbourly smalltalk, several player responses, indirect hunger/fruit clue, Orange trade, 25-credit card reward, Sergio's post-trade departure and scooter unlock.
+- Expanded `docs/WORLD_TRAVEL_SYSTEM.md` with the trade, credit, reserved final return ride, persistence and implementation boundaries.
+- Existing Living Room pickup currently adds display item `Orange`; canonical inventory ID and GIVE adapter still need verification. Existing scooter/travel systems are not yet connected to this quest in the playable runtime. This is authored design/documentation, not a completed playable implementation.
