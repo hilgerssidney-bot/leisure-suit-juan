@@ -169,7 +169,7 @@
         poly("right-shade-tree",[{x:900,y:0},{x:960,y:0},{x:960,y:440},{x:920,y:440}])
       ],
       characters:[
-        {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01.png",idleFrames:Array.from({length:3},(_,i)=>"assets/characters/sergio/sergio-idle-0"+(i+1)+".png"),idleFrameMinMs:900,idleFrameMaxMs:2600,frameMs:170,walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio-walk-0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+".png")},interaction:{verbs:["LOOK","TALK"],look:"Sergio, cigar in hand, looks pleased to see Juan.",talk:"Sergio: “Buenas tardes, Juan. What brings you out here?”"},scale:{height:190}}
+        {id:"sergio",name:"Sergio",enabled:true,spawn:{x:675,y:470,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/sergio/sergio-idle-01-candidate.png",idleFrames:["assets/characters/sergio/sergio-idle-01-candidate.png","assets/characters/sergio/sergio-idle-02-candidate.png"],idleFrameMinMs:900,idleFrameMaxMs:2600,frameMs:170,walkFrames:Array.from({length:6},(_,i)=>"assets/characters/sergio/sergio_walk_0"+(i+1)+".png"),talkFrames:Array.from({length:4},(_,i)=>"assets/characters/sergio/sergio-talk-0"+(i+1)+"-candidate.png")},interaction:{verbs:["LOOK","TALK"],look:"Sergio, cigar in hand, looks pleased to see Juan.",talk:"Sergio: “Buenas tardes, Juan. What brings you out here?”"},scale:{height:190}}
       ],
       entryPoints:[{id:"from-juans-garden",x:505,y:500,facing:"down"},{id:"patinete-arrival",x:800,y:500,facing:"right"}],
       objects:[
