@@ -20,11 +20,11 @@
       if(typeof say!=='function')throw new Error('say callback is required');
       if(definition.type==='say'){say(definition.message||'');return {handled:true,type:'say'};}
       if(definition.type==='transition'){
-        if(item!==definition.requiredItem)return {handled:false,reason:'wrong-item'};
         if(definition.requiresFlag&&!flags[definition.requiresFlag]){
           say(definition.lockedMessage||'That is locked.');
           return {handled:true,blocked:true};
         }
+        if(item!==definition.requiredItem)return {handled:false,reason:'wrong-item'};
         if(typeof transition!=='function'||!transition(definition.destinationSceneId,definition.targetEntryPointId))return {handled:false,reason:'invalid-destination'};
         say(definition.successMessage||'You move to the next scene.');
         return {handled:true,transitioned:true,destinationSceneId:definition.destinationSceneId,targetEntryPointId:definition.targetEntryPointId};
