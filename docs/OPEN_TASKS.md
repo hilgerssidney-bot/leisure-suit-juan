@@ -773,3 +773,13 @@ Last reconciled: 2026-12-20
 ### Final CI result — 21 Dec 2026
 - [x] Latest corrected migration/test commit 7f136c9 passed Scene Lab validation run #370.
 - [ ] Browser-test the deployed Bedroom shutter/window targeting and existing interaction set. Deployment run #1275 was cancelled; do not mark the visual migration verified until the hosted build is checked.
+
+
+## Runtime canonical approach-point migration — 21 Dec 2026
+- [x] Remove name-based approach-point branches from Game Runtime.
+- [x] Resolve authored actor interaction points and canonical hotspot/pickup approach points through the shared runtime adapter.
+- [x] Add canonical approach points to the Bedroom Brass Key pickup.
+- [x] Add regression coverage for authored points, generic bounds fallback and missing bounds.
+- [x] Scene Lab validation run #375 passed for commit ad72254da75748a1229863bc2d05319299d0e21a.
+- [ ] Confirm deployment run #1287 and browser-test Bedroom interactions after publication.
+- [ ] Continue migration of action outcomes and puzzle transitions into ID-based action adapters; preserve current save and gameplay behavior.
