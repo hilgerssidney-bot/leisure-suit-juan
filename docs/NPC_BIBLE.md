@@ -114,14 +114,35 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Clothing: Preserve the five outfit states shown in the approved sheet: standard red shirt and dark trousers; relaxed post-drink state; flamenco performance outfit; indoor shirt state; casual sleeveless state. Do not invent additional outfit states.
 - Lifestyle: Flamenco, music, food, drink, cigars and sociability. His new business places rental patinetes at locations throughout the city.
 
-**Gameplay**
-- Important NPC for information, contacts, trade and possible puzzle assignments.
-- New business: Sergio has started a citywide electric patinete rental service. Rental patinetes are stationed at multiple locations around the city.
-- First gameplay offer: Sergio offers Juan an access card for 25 rides in exchange for one orange. This is a specific inventory trade and story beat approved by the user.
-- Intended item source: an orange can be picked up from the orange bowl in Juan's Living Room (the canonical scene already has an orange pickup hotspot). The exact inventory item ID and cross-scene persistence must be verified/implemented in code before wiring the trade.
-- Trade outcome: access card with 25 rides. The final ride is reserved: when one ride remains, Juan can only travel back to the designated return location where Sergio is stationed. After completing that return journey, the card is empty. The canonical return scene/location ID, arrival anchor, ride decrement timing, cancellation behavior and save persistence remain to be authored.
-- First scene placement: Outside Juan's Garden, Villena, as the neighbour Juan can talk to. The scene placement is user-confirmed; dialogue content and quest dependencies remain unassigned until authored.
-- Dialogue must use the existing Sergio expressions and outfit-state continuity. No dialogue lines, inventory trades or puzzle solutions are inferred from the stylesheet.
+**Gameplay and first quest — Sergio's patinete card**
+
+- Quest premise: Sergio has started a citywide electric patinete rental service. Juan asks for an access card; Sergio agrees, but wants something in return because he is hungry.
+- Tone: relaxed neighbourly banter, warm Spanish-colour smalltalk. Sergio is loud, sociable, charming and a little theatrical. Keep the exchange playful, not transactional from the first line.
+- Opening smalltalk:
+  1. Juan: “Buenas, Sergio. You look like a man with plans.”
+  2. Sergio: “¡Juan! Plans? I have a business now, amigo. A proper business!”
+  3. Juan: “Since when?”
+  4. Sergio: “Since I realised Villena is full of people with places to be and no patience for walking there.”
+  5. Juan: “What are you selling, then?”
+  6. Sergio: “Not selling. Renting! Electric patinetes. You take one, ride across town, leave it at one of my stations. Modern life!”
+- Follow-up choices (repeatable until the card is issued):
+  - “A scooter rental business?” Sergio explains the rental network in broad terms: scooters are stationed around town and the card unlocks rides.
+  - “Sounds expensive.” Sergio jokes that walking is free, but slow and sweaty. A ride card makes it easy.
+  - “Could I get one of those cards?” Sergio: “For you, Juan? Claro. I can arrange that. But a man cannot run a business on smiles alone. I want something in return.”
+  - “What do you want?” Sergio hints that he is hungry and craving something fresh, sweet and juicy. Do not name the orange or tell Juan where it is. Let the player connect the clue to the bowl of oranges in Juan's Living Room.
+  - “I'll see what I can find.” Sergio: “That's the spirit. Bring me something with a bit of sunshine in it.”
+  - “Maybe later.” Sergio lets Juan go; the conversation can be reopened and the same branches remain available.
+- LOOK response before trade: Sergio stands outside with his cigar, looking pleased with himself and eager to talk about his new venture.
+- GIVE / item reaction:
+  - Giving Orange before asking about the card: Sergio recognises it, gets visibly delighted, and offers the deal. The orange is consumed and the card is issued immediately; this avoids requiring the player to replay dialogue in a particular order.
+  - Giving any other item: Sergio politely refuses with a humorous line: “No, no, amigo. I need something fresh. Something juicy. You understand?”
+  - After the orange trade: Sergio: “¡Una naranja valenciana! Now that's what I call a deal. Here, take this. Twenty-five rides. And don't spend them all in one afternoon!” Juan: “Twenty-five? You drive a hard bargain.” Sergio: “I am a businessman now!”
+- Reward: one ride card with 25 credits. Add it to inventory as a distinct item with a clear 25-credit visual/label. The card's remaining-credit value must update as rides are completed; do not make the number a static icon-only fact.
+- Post-trade: consume exactly one Orange; add the 25-credit card; set the quest-complete/card-issued state; Sergio finishes the exchange, pockets his cigar, gives Juan a satisfied nod, then walks out of the scene. Sergio is no longer available as a standing conversation target in this scene state. Do not make the parked patinete disappear.
+- Scooter availability: the parked patinete outside Juan's Garden becomes usable only after the card is issued. Without the card, USE returns a short Sergio-style reminder that a ride card is needed. With a valid card, USE starts the already specified patinete mounting/navigation flow.
+- Persistence: orange consumption, card issuance, credit count and Sergio's departure must survive save/load and scene re-entry without duplicating the card or re-consuming an orange.
+- Proposed logical state keys (names are design suggestions, not yet implemented canonical IDs): `sergioCardIssued`, `sergioDeparted`, `patineteCredits`. The orange pickup currently adds display-name item `Orange`; verify the canonical item ID before wiring the GIVE action.
+- Implementation boundary: the existing Living Room orange pickup, Sergio actor and parked scooter are authored in scene data. The 25-ride trade and ride-card gating are now authored story design, but are not yet implemented in the playable runtime. The patinete travel infrastructure still needs the inventory/state adapter and save persistence before scooter activation.
 
 **Visual production**
 - Canonical reference: Library file `NPC-004 Sergio - Stylesheet.png`.
