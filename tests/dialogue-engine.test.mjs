@@ -18,15 +18,13 @@ test('dialogue starts with NPC line and only then exposes its contextual choices
  assert.equal(host.children[0].children[2].children.length,2);
  assert.equal(speakers[0][0],'Sergio');
 });
-test('player reply is shown before the next NPC statement',()=>{
+test('selecting a response immediately advances to the next NPC statement without confirmation',()=>{
  const {engine,host,speakers}=harness();
  engine.start({speaker:'Sergio',start:'a',nodes:{a:{text:'Hello',choices:[{label:'Ask',text:'What business?',next:'b'}]},b:{text:'Scooters!',choices:[]}}});
  host.children[0].children[2].children[0].click();
- assert.equal(host.children[0].children[1].textContent,'What business?');
- assert.equal(speakers.at(-1)[0],'JUAN');
- host.children[0].children[2].children[0].click();
  assert.equal(host.children[0].children[1].textContent,'Scooters!');
  assert.equal(speakers.at(-1)[0],'Sergio');
+ assert.equal(host.children[0].children[2].children[0].textContent,'End conversation');
 });
 test('conditions are evaluated against live game flags and conversation can always end',()=>{
  const {engine,host}=harness(),flags={card:false};
