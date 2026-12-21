@@ -1814,3 +1814,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - No production assets have been added to the repository and no live game asset has been replaced.
 - Next valid production step: render individual source frames against the approved Sergio master, one frame per output, then verify RGBA alpha, transparent bounds, canvas registration, scale and continuity. Only after each frame passes QA may a preview sheet/GIF be assembled from those approved source PNGs.
 - Status remains: visual direction approved; full production authorized and underway; production frame package incomplete; not game-ready or integrated.
+
+
+### Sergio individual-frame extraction gate — 21 Dec 2026
+
+- Further visual generation attempts again returned combined sprite sheets/boards rather than one isolated production frame per image.
+- These outputs are rejected for production. Their background, layout and frame-to-frame inconsistencies mean they cannot be cropped into game assets under the approved standard.
+- No new Sergio PNG has been integrated or uploaded to the game's asset paths. The approved idle master and legacy ZIP remain untouched.
+- Do not continue generating combined boards as a substitute for individual source frames. Resume only with a workflow that can reliably create one isolated full-body frame per output (or a manually authored/edited frame), then inspect actual RGBA alpha, transparent bounds and registered canvas before advancing to the next frame.
+- Current status: visual master approved; animation concepts explored; individual production frames not yet delivered; no game integration.
