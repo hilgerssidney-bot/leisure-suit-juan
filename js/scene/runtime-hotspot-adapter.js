@@ -24,7 +24,7 @@
           verbs:[...(source.verbs||['LOOK'])],
           approach:Array.isArray(source.approach)?source.approach.map(p=>({x:p.x,y:p.y})):undefined,
           regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
-          stateKey:source.stateKey,actions:{...(source.actions||{})},itemActions:{...(source.itemActions||{})},source:'scene-registry',canonicalId:source.id};
+          stateKey:source.stateKey,lookState:source.lookState,actions:{...(source.actions||{})},itemActions:{...(source.itemActions||{})},source:'scene-registry',canonicalId:source.id};
       });
     }
     if(!Array.isArray(legacyHotspots))throw new Error("Legacy hotspot descriptors must be an array");
@@ -41,7 +41,7 @@
       return {
         ...legacy,
         ...(bounds?{x:bounds.x,y:bounds.y,w:bounds.width,h:bounds.height}:{}),
-        ...(canonical?{canonicalId:canonical.id,look:canonical.look,actions:{...(canonical.actions||{})},itemActions:{...(canonical.itemActions||{})},stateKey:canonical.stateKey,approach:Array.isArray(canonical.approach)?canonical.approach.map(p=>({x:p.x,y:p.y})):legacy.approach}:{}),
+        ...(canonical?{canonicalId:canonical.id,look:canonical.look,actions:{...(canonical.actions||{})},itemActions:{...(canonical.itemActions||{})},stateKey:canonical.stateKey,lookState:canonical.lookState,approach:Array.isArray(canonical.approach)?canonical.approach.map(p=>({x:p.x,y:p.y})):legacy.approach}:{}),
         source:canonical?"scene-registry":"legacy-runtime"
       };
     });
