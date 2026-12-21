@@ -38,7 +38,7 @@ small{display:block;margin-top:10px;color:#cbb6d3}
 'use strict';
 const canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const ASSET_VERSION='20261220-patinette-preview-v7-wheel-anchor';
+const ASSET_VERSION='20261221-patinette-preview-v05-alpha-anchor';
 const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;
 const scene=LSJSceneData.find(item=>item.id==='outside-juans-garden');
 if(!scene||!scene.scooter){status.textContent='ERROR: Outside Juan\'s Garden scooter definition is missing.';return;}
@@ -59,11 +59,8 @@ function draw(now=0){
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,960,540);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('LOADING OUTSIDE JUAN’S GARDEN…',280,270);}
  const {position}=scene.scooter,footY=position.y,centerX=position.x;
  const height=460*depthScale(footY)*.81*(Number(scale.value)/100);
- // Original 272x724 artwork has ~596 px of visible content from the top;
- // the remaining 128 px is transparent bottom padding. Anchor the visible
- // wheel baseline, not the bottom edge of the transparent canvas.
- const wheelBaselineY=596;
- const anchoredFootY=footY+(724-wheelBaselineY)*(height/724);
+ // v05 frames are 321x434; the shared visible wheel baseline is row 425.
+ const anchoredFootY=footY+(434-425)*(height/434);
  if(flip.checked){ctx.save();ctx.translate(centerX*2,0);ctx.scale(-1,1);animation.draw(ctx,{centerX,footY:anchoredFootY,height});ctx.restore();}
  else animation.draw(ctx,{centerX,footY:anchoredFootY,height});
  if(running){const delta=lastTime?Math.min(100,now-lastTime):0;animation.update(delta);lastTime=now;raf=requestAnimationFrame(draw);}
