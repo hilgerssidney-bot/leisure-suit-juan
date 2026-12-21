@@ -2123,3 +2123,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added regression assertions for the parked-scooter phase condition.
 - Commits: runtime `7eefee6bdb38e78be9154552f1ace2e3bc6fdb45`, test `6cad9bf94d30434678e3a47325bb8a24e3054f0a`.
 - Deployment and in-game visual verification still pending.
+
+
+## Sergio patinete inventory card asset — 21 Dec 2026
+
+- Created a new 256×256 RGBA transparent inventory icon at `assets/characters/sergio/sergio-patinete-card.png`.
+- The inventory already references this exact asset path. Updated the per-card cache token to `20261221-sergio-card-v2` so the replacement is fetched rather than the old transparent/incorrect cached image.
+- Packaged the PNG and exact target path in `Sergio_Patinete_Card_Upload.zip` for Upload Manager. The Cloudflare asset itself is not uploaded yet; it must be applied at the exact path above before the icon can appear in the live game.
+- GitHub commit: 89e219255eb5de20344ce76cc7572f2640c9a141.
