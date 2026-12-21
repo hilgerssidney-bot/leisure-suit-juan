@@ -35,6 +35,7 @@ test('canonical action IDs survive runtime hotspot adaptation',()=>{
  const door=adapter.buildRuntimeHotspots('bedroom',bedroom,[{name:'Bedroom door'}])[0];
  const drawer=adapter.buildRuntimeHotspots('bedroom',bedroom,[{name:'Bedside drawer'}])[0];
  assert.equal(door.actions.USE,'bedroom-door-transition');
+ assert.equal(door.itemActions['Brass key'],'bedroom-door-transition');
  assert.equal(drawer.actions.OPEN,'open-bedside-drawer');
  assert.equal(drawer.actions.PULL,'open-bedside-drawer');
 });
