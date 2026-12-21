@@ -23,5 +23,6 @@ test('production journey retains the demo transit stages and 140 percent riding 
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
  assert.match(source,/1\.4/);
  assert.match(source,/onTransitScene:p=>this\.transit\(p\)/);
- assert.match(source,/onArrival:p=>this\.arrival\(p\)/);\n assert.match(source,/setPlayer\(\{x:r\.plan\.arrival\.anchor\.x-55,y:r\.plan\.arrival\.anchor\.y,facing:'right'\}\)/);
+ assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
+ assert.match(source,/setPlayer\(\{x:r\.plan\.arrival\.anchor\.x-55,y:r\.plan\.arrival\.anchor\.y,facing:'right'\}\)/);
 });
