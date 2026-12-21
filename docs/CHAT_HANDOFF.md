@@ -2182,3 +2182,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added transparent hit areas over the existing gold triangle artwork; left/right buttons scroll the inventory horizontally by 72% of its visible width with smooth motion.
 - Removed the CSS fill from the inventory viewport so the underlying interface artwork shows through; items remain individually clickable. Existing item dimensions and 3% gap unchanged.
 - GitHub commit: `dbe88284c3545d629c47fcb0112e7a6680ea56f2`. Verify arrow hit targets against live screenshot and test with overflow content.
+
+
+## Inventory arrows conditional visibility — 21 Dec 2026
+
+- Left/right arrow hit areas are hidden and disabled while all inventory items fit in the visible strip.
+- They become visible and active only when `scrollWidth` exceeds `clientWidth`; overflow state is recalculated after inventory rendering and browser resize.
+- Existing smooth scroll action and item dimensions remain unchanged.
+- GitHub commit: `b8d34180ffda53249571f7f36acf1e9dfd81b9d4`.
