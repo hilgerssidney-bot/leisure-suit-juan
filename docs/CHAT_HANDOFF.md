@@ -2158,3 +2158,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Restored the inventory bar itself to the exact pre-redesign geometry: `top: 8%` and `height: 62%` (not a taller/shorter bar).
 - Set each inventory item button to `height: 75%` of the original item height. Item artwork remains 75% within the item button; horizontal gap remains 3%; continuous scroll strip remains.
 - GitHub commit: `d15a4df1f2cca85e63163251f0502c3b4d72175e`.
+
+
+## Inventory visual refinement after screenshot — 21 Dec 2026
+
+- Kept the inventory container at original geometry (`top: 8%`, `height: 62%`) and item buttons at 75% height, with 3% gap.
+- Removed the conspicuous dark-blue gradient panel, gold top/bottom borders and shadow from the scroll strip. Replaced with a flat purple fill to blend into the existing interface while masking baked-in vertical dividers.
+- Fixed double scaling: inventory image now fills its 75%-height item button (`100%` of button), rather than being scaled to 75% a second time.
+- GitHub commit: `d4afcb068dc674cafb115539550997548207153b`. Awaiting live visual QA.
