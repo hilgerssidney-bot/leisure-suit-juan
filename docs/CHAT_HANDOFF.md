@@ -2004,3 +2004,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Sergio is configured at 1500 ms per talk pose across four frames (6000 ms total); walking cadence remains unchanged. The talk duration is configurable per character via `talkDurationMs`.
 - Added/updated runtime timing coverage to verify the first pose holds through 1.5 seconds and advances afterward. Validation workflow still needs to be checked after these commits; no live visual QA claimed.
 - Commits: runtime `3768690edb3f96c43e7f119e8c8f217bb1a82acb`, Sergio config `ac9bbe227c77775907d70e5c97576f078210b769`, test `b273247cbcc31d0083f1675865763f0e0d1e3002`.
+
+
+## 2026-12-21 · Patinete card inventory artwork
+- Corrected the temporary text-only inventory treatment. Main game and Scene Lab now map `Patinete card` to `assets/characters/sergio/sergio-patinete-card.png`; the visible inventory renderer creates an image only, with the item name retained as hover/accessibility text.
+- Created `Sergio_Patinete_Card_v01.zip` containing exactly one transparent PNG at the canonical asset path. User must import it through Upload Manager before the icon can render in the live game.
+- The card artwork depicts Sergio's Patinete Rental card with 25 rides. Dynamic remaining-credit display/update still needs implementation when ride credits are connected to Travel Manager.
+- Code commits: main game `40323256a7b7555e1777ebd9dac7587843ef17f2`; Scene Lab `c1b60ca774a0aded167d076d17ac1199344f2bb7`.
