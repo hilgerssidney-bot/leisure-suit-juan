@@ -58,7 +58,11 @@
         if(typeof h.look!=='string'||!h.look.trim())e.push(at+' needs a non-empty LOOK response');
         if(!Array.isArray(h.verbs)||!h.verbs.includes('LOOK'))e.push(at+' must include LOOK in verbs');
         (h.verbs||[]).forEach(v=>{if(!allowedVerbs.has(v))e.push(at+' has unsupported verb '+v)});
-        Object.entries(h.actions||{}).forEach(([verb,actionId])=>{if(!(h.verbs||[]).includes(verb))e.push(at+' action '+verb+' must be an allowed hotspot verb');if(typeof actionId!=='string'||!actionId.trim())e.push(at+' action '+verb+' needs a non-empty action ID')});
+        Object.entries(h.actions||{}).forEach(([verb,actionId])=>{
+          if(!(h.verbs||[]).includes(verb))e.push(at+' action '+verb+' must be an allowed hotspot verb');
+          if(typeof actionId!=='string'||!actionId.trim())e.push(at+' action '+verb+' needs a non-empty action ID');
+          else if(s.actions&&!Object.prototype.hasOwnProperty.call(s.actions,actionId))e.push(at+' action '+verb+' references undeclared action '+actionId);
+        });
         if(h.stateKey&&!(s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey))&&!(h.stateKey.endsWith('Open')&&s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+h.stateKey);
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
@@ -96,6 +100,15 @@
         if(!x.exitType||typeof x.exitType!=='string')e.push(at+' needs exitType');
         if(typeof x.availability!=='string')e.push(at+' needs availability conditions');
         if(!x.unavailableFeedback||typeof x.unavailableFeedback!=='string')e.push(at+' needs unavailableFeedback');
+      });
+      Object.entries(s.actions||{}).forEach(([id,action])=>{
+        const at='actions.'+id;
+        if(!id.trim())e.push('scene action needs a non-empty ID');
+        if(!action||!['say','flag-gated','set-object-state'].includes(action.type))e.push(at+' has unsupported action type');
+        else if(action.type==='say'&&(typeof action.message!=='string'||!action.message.trim()))e.push(at+' needs a message');
+        else if(action.type==='flag-gated'&&(typeof action.requiredFlag!=='string'||!action.requiredFlag.trim()))e.push(at+' needs a requiredFlag');
+        else if(action.type==='set-object-state'&&!['open','closed'].includes(action.value))e.push(at+' needs value open or closed');
+        if(action&&action.stateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey)&&!(action.stateKey.endsWith('Open')&&Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+action.stateKey);
       });
       Object.entries(s.states||{}).forEach(([key,state])=>{
         if(!state||!['open','closed'].includes(state.initial))e.push('states.'+key+' needs initial open or closed state');
