@@ -54,7 +54,8 @@
         "close-scene-object":{type:"set-object-state",value:"closed",alreadyMessage:"The {name} is already closed.",successMessage:"Juan closes the {name}."},
         "open-bedside-drawer":{type:"set-object-state",stateKey:"drawer",value:"open",alreadyMessage:"The drawer is already open. The brass key is inside.",successMessage:"The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”."},
         "open-bedroom-door":{type:"set-object-state",stateKey:"bedroomDoor",value:"open",requiresFlag:"roomkey",lockedMessage:"The bedroom door is locked. Juan needs a key.",alreadyMessage:"Bedroom door is already open.",successMessage:"Juan opens the bedroom door."},
-        "push-bedroom-door":{type:"say",message:"Juan gives the door a push. It does not budge. Perhaps there is another way."}
+        "push-bedroom-door":{type:"say",message:"Juan gives the door a push. It does not budge. Perhaps there is another way."},
+        "bedroom-door-transition":{type:"flag-gated",requiredFlag:"roomkey",blockedMessage:"The door is locked. The handle turns, but the lock holds."}
       },
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
