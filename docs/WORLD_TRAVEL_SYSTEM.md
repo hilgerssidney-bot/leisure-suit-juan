@@ -10,7 +10,7 @@
 
 # World Map & Patinete Travel System
 
-Status: approved design; reusable demo flow connected to the playable runtime for the authored Outside Juan's Garden scooter; browser QA and deployment verification pending.
+Status: approved design; reusable demo flow connected to the playable runtime for the authored Outside Juan's Garden scooter; deployment succeeded; in-game browser QA still pending.
 Decision date: 2026-12-20.
 Project: Leisure Suit Juan.
 Canonical branch: `main`.
@@ -570,3 +570,11 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - The navigation overlay is layered over the playable scene. Main controls are locked while riding and restored on completion/cancel/error. Remaining credits are shown in the card's hover label; the artwork itself remains text-free in the inventory slot.
 - The player-state adapter now accepts the final 1-to-0 credit decrement so the last ride can be recorded correctly.
 - Automated source-level integration test added. Live browser QA, actual asset delivery confirmation, and successful deployment are not yet verified.
+
+
+## Validation and deployment checkpoint — 21 Dec 2026
+
+- Scene Lab validation passed on commit `b5740a9836712ce2fe4d212210c361f9ac88b7f7` (workflow run 468).
+- GitHub Pages deployment completed successfully for the same commit (workflow run 1482).
+- The two stale regression assertions encountered during integration were corrected: the actor timing test now uses the dedicated talk cadence/duration, and the Scene Lab sprite-path audit permits the dedicated Sergio inventory-card icon while continuing to reject hardcoded character sprite paths.
+- The production patinete flow is deployed. In-game browser QA of asset loading, ride presentation, cancellation and credit persistence remains to be performed.
