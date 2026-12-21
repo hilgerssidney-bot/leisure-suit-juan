@@ -186,3 +186,15 @@ The first shared-schema slice is committed:
 - Added adapter tests for canonical points, pickup points, generic bounds fallback and missing bounds. Updated the scene-schema pickup assertion.
 - Validation run #375 passed for commit ad72254da75748a1229863bc2d05319299d0e21a. Deployment run #1287 was triggered; hosted browser QA is still separate.
 - This removes name-based approach routing, but does not yet complete migration of action outcomes, puzzle rules, or all runtime scene transitions.
+
+
+## Runtime canonical action and inventory-transition migration — 21 Dec 2026
+
+- Added `js/scene/runtime-scene-action-adapter.js`. Game Runtime now resolves hotspot action IDs against each canonical scene's `actions` definitions for OPEN, CLOSE, USE, PULL and PUSH.
+- Bedroom object-state actions no longer branch on `scene===0` or hardcoded state-key/name lists. The shared adapter resolves the hotspot's canonical state key, including the Living Room `bookcaseCabinetOpen` legacy alias.
+- The Bedroom drawer's specific open/already-open dialogue, the locked bedroom door, and the door push response are authored as scene action definitions.
+- Inventory combinations now use canonical hotspot `itemActions`. The Brass key maps to `bedroom-door-transition`, whose definition names the destination scene ID and target entry-point ID. Runtime resolves that entry point by ID; the old `'Brass key|Bedroom door'` name-pair and fixed scene index transition were removed.
+- Runtime hotspot adaptation carries `itemActions`. Scene Registry validation now rejects undeclared action IDs, invalid action definitions and undeclared item-action references.
+- Added regression coverage for state changes, locked-door behavior, action message preservation, item matching, destination/entry-point resolution and action schema validation.
+- Scene Lab validation run #390 passed: 153 tests, 153 passed, 0 failed. GitHub Pages deployment run #1315 succeeded for commit `40df72fee597362b25b079b0501cc5f07523738e`.
+- This migrates the playable runtime's action execution. Scene Lab still has its own preview interaction handlers; shared execution between the preview and playable runtime remains a follow-up. No live browser interaction QA is claimed.
