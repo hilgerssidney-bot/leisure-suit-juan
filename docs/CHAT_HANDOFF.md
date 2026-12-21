@@ -2140,3 +2140,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Scroll direction remains horizontal; no inventory data or item behaviour changed.
 - GitHub commit: `3fb76c7d8b9e7d68de2fc76a36501b35ddd72b23`.
 - Requires live visual QA at desktop and mobile widths; no deployment or visual verification claimed yet.
+
+
+## Inventory sizing refinement — 21 Dec 2026
+
+- Restored the inventory bar geometry to its prior placement and height (`top: 8%`, `height: 62%`).
+- Set item image dimensions to 75% of each item button. Item buttons again fill the bar height; item width remains 17%.
+- Set horizontal gap to 3% as requested.
+- GitHub commit: `a2415c9f137f000ed567a2174b0dc99d6577ada5`. Visual verification remains pending.
