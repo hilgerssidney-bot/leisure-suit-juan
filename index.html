@@ -200,17 +200,21 @@ function performAction(hit,isKey){
  if(verb==='PUSH'){say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
+function transitionToScene(destinationSceneId,targetEntryPointId){
+ const destination=sceneRegistry.get(destinationSceneId);
+ const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
+ const nextIndex=sceneIds.indexOf(destinationSceneId);
+ if(!destination||!entry||nextIndex<0)return false;
+ scene=nextIndex;x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ selectedItem=null;renderInventory();updateHud();
+ return true;
+}
 function useInventoryItem(item,hit){
- const pair=item+'|'+hit.name;
- const combinations={
-  'Brass key|Bedroom door':()=>{
-   if(scene!==0){say('The brass key does not fit anything here.');return}
-   flags.roomkey=true;selectedItem=null;renderInventory();
-   scene=1;const arrival=sceneRegistry.get(sceneIds[scene]).entryPoints[0];x=arrival.x;y=arrival.y;facing=arrival.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
-   say('The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket.');
-  }
- };
- if(combinations[pair]){combinations[pair]();return}
+ const actionId=hit?.itemActions?.[item]||null;
+ if(actionId){
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
+  if(result.handled)return;
+ }
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
