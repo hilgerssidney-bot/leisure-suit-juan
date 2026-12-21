@@ -836,3 +836,14 @@ Last reconciled: 2026-12-20
 - [x] Make roaming NPC navigation honor each character's authored collisionRadius. Increased Bóbi to 18 px and Nigel to 22 px; added navigation/runtime regression tests. Automated validation and deployment pending; visual route QA remains open.
 - [ ] Verify Bóbi and Nigel stay on the floor plane and clear all furniture in Living Room and Garden. Adjust walk polygons only against the actual background art if collision-radius tightening is insufficient.
 - [ ] Inspect Sergio_NPC_Assets_v01.zip source frames, identify the low-resolution/white-alpha fringe cause, and prepare clean transparent exports at game resolution. Do not replace source artwork until reviewed.
+
+
+## Dialogue Engine rollout — 21 Dec 2026
+- [x] Add reusable data-driven turn-based Dialogue Engine with contextual choices, Juan reply stage, explicit Continue, live flag conditions and End conversation.
+- [x] Add compact purple/gold dialogue overlay over the existing scenery without changing the 960×540 scene canvas.
+- [x] Preserve the lower speaker/status panel for cues, clues and game information.
+- [x] Migrate existing Sergio conversation into dialogue node data without inventing new story facts.
+- [x] Add dialogue engine unit tests for node rendering, turn order, conditions and conversation ending.
+- [ ] Run dialogue engine tests in CI and resolve any failures.
+- [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
+- [ ] Connect authored branching dialogue data for each NPC. Engine is shared; other NPC dialogue content is not yet migrated.
