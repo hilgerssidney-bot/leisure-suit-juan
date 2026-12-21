@@ -1983,3 +1983,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Authored the first Sergio quest in `docs/NPC_BIBLE.md`: repeatable neighbourly smalltalk, several player responses, indirect hunger/fruit clue, Orange trade, 25-credit card reward, Sergio's post-trade departure and scooter unlock.
 - Expanded `docs/WORLD_TRAVEL_SYSTEM.md` with the trade, credit, reserved final return ride, persistence and implementation boundaries.
 - Existing Living Room pickup currently adds display item `Orange`; canonical inventory ID and GIVE adapter still need verification. Existing scooter/travel systems are not yet connected to this quest in the playable runtime. This is authored design/documentation, not a completed playable implementation.
+
+
+## 2026-12-21 · Sergio orange-for-card quest runtime slice
+- Main `index.html` now includes repeatable Sergio smalltalk choices, the indirect fresh/juicy fruit clue, and GIVE Orange trade. Orange is consumed, `Patinete card` is added with 25 credits, and other items are refused without consumption.
+- Quest flags (`sergioCardIssued`, `sergioDeparted`, `patineteCredits`, optional `sergioAskedCard`) are stored through the existing gameplay-state save snapshot. The inventory card currently uses a text `25 CREDITS` treatment, not final card artwork.
+- `js/scene/runtime-scene-actors.js` adds scripted rightward walk-off plus hidden actor support; the departed flag restores Sergio as hidden on save/load and scene re-entry.
+- Commits: runtime actor support `37ae552cae2667ff0bdfd79e6728cbcb5828e535`; main game integration `1563041b7504b6045bed3ace9b179d55454054d0`.
+- Not done: scooter USE gate, Travel Manager adapter using the saved credits, decrement/save synchronization, final reserved return ride and Sergio reappearance. Validation workflows were queued; browser visual/gameplay QA remains outstanding.
