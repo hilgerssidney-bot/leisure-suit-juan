@@ -2059,3 +2059,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - CI run `50834532807` executed 169 tests: 165 passed, 4 failed. Two failures were in the new player-state tests because Node strict deep equality compared objects crossing the VM realm; assertions now compare the returned fields directly (commit `8ba83436`).
 - Two other failures in that same run are pre-existing/outside this slice: runtime actor talk-frame timing expected frame 1 but got frame 2, and Scene Lab canonical hotspot test reported hardcoded NPC/player art paths. These remain unresolved and validation is not green.
 - Deployment run `50834532887` was cancelled after validation failure. No live patinete integration is claimed.
+
+
+## Production patinete demo integration — 21 Dec 2026
+
+- User approved the existing patinete demo as the production presentation. Do not redesign its visuals or substitute another travel flow.
+- Added a production host module, `js/scene/patinete-game-runtime.js`, and connected it to the main game `USE` action for the canonical `rental-patinete` hotspot. It uses the actual scene/world registry, Sergio card inventory + saved credits, existing navigation overlay, eight ride frames, two transit screens and 140% riding scale.
+- The normal point-and-click approach walk brings Juan to the authored scooter approach point; the demo-style mounted sequence then opens CITY RIDES. Confirmed travel runs ride-out, two transit scenes and the authored same-scene ride-in. Cancelled destination selection consumes no credit.
+- Credit decrement is committed after completed travel only. Fixed the card adapter so the final credit can be decremented to zero. Inventory remains image-only; hover text reports the remaining credits.
+- Added `tests/patinete-game-runtime.test.mjs` and included the module/test in Scene Lab CI filters and test command.
+- Commits: `f804011a` (runtime host), `7c723098` (main-game wiring), `58e5bbbb` (overlay/ride-out tuning), `7f7286ce` (asset cache + hover credits), `e5beb611` (CI), `e8577197` (integration test), `750f7280` (final-credit persistence).
+- Still required before calling this done: inspect CI results, run browser QA in the deployed game, confirm all demo images load, verify cancel and 25-to-0 persistence, and confirm the deployment. No deployment or browser QA is claimed here.
