@@ -1703,3 +1703,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 - Scene Lab validation run #370 passed for corrected source/test commit 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d.
 - Deployment run #1275 was cancelled during the rapid commit sequence. The code and documentation are committed on main, but no live deployment or browser QA is claimed.
+
+
+## Runtime approach-point migration — 21 Dec 2026
+
+- Removed the runtime's hardcoded approach-point choices based on hotspot names and scene-specific labels.
+- Shared adapter now prioritizes actor interactionPoints, then canonical approach data, and only then computes generic candidates from target bounds.
+- Added the Bedroom Brass Key's approach points to its canonical pickup record.
+- Added regression coverage; Scene Lab validation run #375 passed on ad72254da75748a1229863bc2d05319299d0e21a.
+- Deployment run #1287 was triggered automatically. Browser QA remains outstanding.
+- Next: migrate action outcomes from scene===0, object-name and state-key branches into explicit canonical action IDs and small runtime action adapters.
