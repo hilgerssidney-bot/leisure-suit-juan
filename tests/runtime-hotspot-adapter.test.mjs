@@ -84,5 +84,5 @@ test('runtime approach resolution prefers Scene Lab-authored points and uses geo
  assert.deepEqual(JSON.parse(JSON.stringify(adapter.approachPoints({x:key.position.x,y:key.position.y,w:key.size.width,h:key.size.height,approach:key.approach}))),[{x:185,y:470},{x:190,y:505}]);
  const generic=adapter.approachPoints({x:10,y:20,w:30,h:40});
  assert.deepEqual(JSON.parse(JSON.stringify(generic)),[{x:-14,y:40},{x:64,y:40},{x:25,y:-4},{x:25,y:84}]);
- assert.deepEqual(adapter.approachPoints({name:'Actor without authored bounds'}),[]);
+ assert.equal(adapter.approachPoints({name:'Actor without authored bounds'}).length,0);
 });
