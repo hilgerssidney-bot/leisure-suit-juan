@@ -578,3 +578,14 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Preserve the approved character identity, proportions, outfit states, accessories and visual language across all frames. Do not silently redesign a character while improving asset quality.
 - Before a full batch, approve one representative production frame when a quality re-render is required. Keep originals untouched and replacements separate until the complete set passes QA.
 - Never call an NPC asset set complete or game-ready based only on a contact sheet or generated sprite board. Inspect every individual frame and test the actual in-game scale before integration.
+
+
+## 11. In-scene dialogue overlay — approved 21 Dec 2026
+
+- Active dialogue is rendered as a compact, semi-opaque purple panel with an antique-gold border, positioned over the upper part of the scenery. The scene canvas keeps its original dimensions; dialogue must not resize or replace the scene.
+- The panel shows the current speaker name and their line. Juan's response choices appear only after the NPC line, and only choices authored for the current dialogue node and game state are shown.
+- Selecting a response first displays Juan's line. The player explicitly continues to reveal the NPC's next line and its next set of contextual responses.
+- Every dialogue node offers an End conversation action. While a conversation is active, scene clicks, action changes, save/load and inventory selection are blocked to prevent accidental actions behind the overlay.
+- The lower speaker/status area remains reserved for cues, clues, observations, hints, game information and action feedback. It is not replaced by the dialogue overlay.
+- Dialogue content is data-driven through the shared Dialogue Engine. NPC-specific dialogue still requires authored content; never invent missing story branches or character facts.
+- QA must cover narrow mobile viewports, long NPC lines, 1–3 choices, conditional choices, player-response/continue sequencing, end conversation and no accidental scene interaction.
