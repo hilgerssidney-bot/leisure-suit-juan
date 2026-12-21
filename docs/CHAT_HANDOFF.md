@@ -1758,3 +1758,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added tests/runtime-scene-exit-adapter.test.mjs and added it to the Scene Lab CI workflow.
 - Commits: c7317d6, 0114b8e, 75af58b, 7a61df6.
 - Still pending: GitHub Actions validation, GitHub Pages deployment, and actual browser QA in the playable game. No live gameplay verification is claimed yet.
+
+
+## NPC roaming clearance and Sergio sprite quality — 21 Dec 2026
+
+- Found a runtime bug: character roaming.collisionRadius was authored in scene data but ignored. RuntimeSceneActors called the shared navigator without passing the actor's radius, so all roaming NPCs used the navigator default.
+- Updated SceneNavigator.isWalkable/findPath to accept actorRadius options and updated RuntimeSceneActors to pass each character's authored collisionRadius. Bóbi is now authored at 18 px and Nigel at 22 px in all scene definitions.
+- Added tests/navigation.test.mjs and an actor-runtime regression test; included navigation tests in Scene Lab CI.
+- Commits: d52b6e5, e08188e, f83fa53, eff9384, a68f15e, 0ba3bcb, 6547c09, 5daae11.
+- GitHub Actions validation and deployment for the final source commit are pending; visual gameplay QA remains outstanding.
+- Sergio source package located in Dropbox: /Leisure Suit Juan/Deliverables/Sergio_NPC_Assets_v01.zip. Current runtime references the idle PNG plus walk/talk frames. The low resolution and white halo are not yet fixed: inspect the actual PNG dimensions/alpha edges before editing or replacing any frames. Avoid a blur/sharpen filter or canvas halo mask as a blind workaround.
