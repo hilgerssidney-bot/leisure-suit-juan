@@ -1841,3 +1841,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Deliver one ZIP containing only PNG and GIF files. No JSON, TXT, README, metadata files or other formats in the ZIP.
 - Required base-outfit frames: idle 3, talk 4, walk 6. Individual PNGs are authoritative; optional GIF previews must be built from those approved individual PNGs.
 - Do not claim completion until all 13 frames exist as separate files, have real alpha, identical registered canvases per animation, frame continuity/registration QA and the ZIP has been inspected to confirm only PNG/GIF entries.
+
+
+### Sergio controlled pose-production attempt — 21 Dec 2026
+
+- User approved proceeding with a controlled pose workflow based on the approved Sergio idle master, rather than accepting repeated independent re-generations as animation frames.
+- Preserve the approved master as the identity/design source. Each new pose must be a distinct pose, not a near-duplicate idle. Keep the existing live assets untouched.
+- The next practical test is one isolated talk pose derived from the approved master. Inspect silhouette, face, outfit, hands and alpha before counting it as a production frame.
+- Only proceed to the remaining talk and walk poses after a genuinely distinct, consistent pose is obtained. Full 13-frame package and PNG/GIF-only ZIP remain incomplete.
