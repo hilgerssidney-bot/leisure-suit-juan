@@ -131,6 +131,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 </main>
 <script src="js/scene/scene-registry.js"></script>
 <script src="js/scene/runtime-scene-visuals.js"></script>
+<script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/scene-travel-editor.js"></script>
@@ -591,7 +592,7 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(maricarmen.interaction)resumeMaricarmen();
- if(hit&&hit.name==='Bóbi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}else{bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+1400;}if(hit&&hit.name==='Nigel'){nigel.paused=true;nigel.interaction=true;nigel.walking=false;nigel.path=[];}else{nigel.paused=false;nigel.interaction=false;nigel.nextAt=performance.now()+1800;}
+ if(hit?.id==='bobi'){bobi.paused=true;bobi.interaction=true;bobi.walking=false;bobi.path=[];}else{bobi.paused=false;bobi.interaction=false;bobi.nextAt=performance.now()+1400;}if(hit?.id==='nigel'){nigel.paused=true;nigel.interaction=true;nigel.walking=false;nigel.path=[];}else{nigel.paused=false;nigel.interaction=false;nigel.nextAt=performance.now()+1800;}
  const spots=approachPoints(hit,isKey);let best=null;
  for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
  if(!best){if(hit&&hit.name==='Bóbi'){bobi.paused=false;bobi.interaction=false;}if(hit&&hit.name==='Nigel'){nigel.paused=false;nigel.interaction=false;}say('Juan cannot find a clear way to get close enough.');return}
