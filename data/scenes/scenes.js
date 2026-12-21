@@ -55,7 +55,7 @@
         "open-bedside-drawer":{type:"set-object-state",stateKey:"drawer",value:"open",alreadyMessage:"The drawer is already open. The brass key is inside.",successMessage:"The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”."},
         "open-bedroom-door":{type:"set-object-state",stateKey:"bedroomDoor",value:"open",requiresFlag:"roomkey",lockedMessage:"The bedroom door is locked. Juan needs a key.",alreadyMessage:"Bedroom door is already open.",successMessage:"Juan opens the bedroom door."},
         "push-bedroom-door":{type:"say",message:"Juan gives the door a push. It does not budge. Perhaps there is another way."},
-        "bedroom-door-transition":{type:"transition",requiredItem:"Brass key",requiresFlag:"roomkey",destinationSceneId:"living-room",targetEntryPointId:"start",successMessage:"The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket."}
+        "bedroom-door-transition":{type:"transition",requiredItem:"Brass key",requiresFlag:"roomkey",lockedMessage:"The brass key is needed to unlock this door.",destinationSceneId:"living-room",targetEntryPointId:"start",successMessage:"The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket."}
       },
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
