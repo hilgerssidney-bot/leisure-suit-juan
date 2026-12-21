@@ -2,9 +2,9 @@
 (function(root){
  'use strict';
  class PatineteGameRuntime{
-  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
+  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
-   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
+   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
   load(path){const image=new Image();image.src=this.assetUrl(path);return image;}
   start(){
@@ -29,7 +29,7 @@
     onTransitScene:p=>this.transit(p),
     onArrival:p=>this.arrival(p),
     onDismount:p=>{this.phase='dismounted';this.x=scooter.approach.x-55;this.y=scooter.approach.y;this.draw();p.complete();},
-    onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
+    onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.setPlayer({x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y,facing:'right'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
     onError:e=>this.fail(e)
    });
    try{
@@ -41,7 +41,7 @@
   }
   mountLayer(){
    const canvas=this.document.createElement('canvas');canvas.width=960;canvas.height=540;canvas.className='patinete-game-layer';canvas.setAttribute('aria-label','Patinete journey animation');
-   this.host.append(canvas);this.layer=canvas;this.ctx=canvas.getContext('2d');this.layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:auto;image-rendering:pixelated;';
+   this.host.append(canvas);this.layer=canvas;this.ctx=canvas.getContext('2d');this.ctx.imageSmoothingEnabled=false;this.layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:auto;image-rendering:pixelated;';
   }
   animateTo(targetX,targetY,complete){
    this.phase=this.phase==='departure'?'departure':'approach';this.last=0;this.ride?.reset();
