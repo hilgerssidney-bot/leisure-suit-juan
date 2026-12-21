@@ -54,7 +54,7 @@ small{display:block;margin-top:9px;color:#cbb6d3;line-height:1.4}
 'use strict';
 const W=960,H=540,canvas=document.querySelector('#preview'),ctx=canvas.getContext('2d'),status=document.querySelector('#status'),log=document.querySelector('#log');
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
-const VERSION='20261220-patinette-route-test-v7-wait-for-assets';
+const VERSION='20261221-patinette-route-v05-alpha-anchor';
 const url=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+VERSION;
 const source=LSJSceneData.find(s=>s.id==='outside-juans-garden');
 if(!source||!source.scooter){status.textContent='ERROR: canonical Outside Juan’s Garden scooter anchor missing.';return;}
@@ -93,9 +93,9 @@ function draw(){
  if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
  else{ctx.fillStyle='#21172b';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f1d58e';ctx.font='20px Georgia';ctx.fillText('WAITING FOR SCENERY ASSETS…',300,270);}
  const height=460*depthScale(source.scooter.position.y)*.81*(Number(controls.scale.value)/100);
- // Ride PNGs are 724px tall but the visible wheel baseline is around source y=596.
- // Anchor that visible baseline to each scene's road line, not the transparent canvas bottom.
- const footY=TARGET_WHEEL_Y[phase]+(724-596)*(height/724);
+ // v05 ride PNGs are 434px tall; their shared visible wheel baseline is row 425.
+ // Anchor that baseline to each scene's road line, not the transparent canvas bottom.
+ const footY=TARGET_WHEEL_Y[phase]+(434-425)*(height/434);
  const facingLeft=phase===0||(phase>0&&phase<=stages.length&&stages[phase-1].direction==='left');
  if(facingLeft){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);ride.draw(ctx,{centerX:x,footY,height});ctx.restore();}
  else ride.draw(ctx,{centerX:x,footY,height});
