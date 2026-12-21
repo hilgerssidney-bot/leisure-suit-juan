@@ -132,3 +132,9 @@ test('Scene Lab uses shared canonical LOOK descriptions and pickup actions inste
  assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes('hit?.pickupActionId||hit?.actions?.[verb]'));
  assert.ok(!html.includes("hit.name==='Bowl of oranges'"));assert.ok(!html.includes("'Bookcase cupboard':flags.bookcaseCabinetOpen"));assert.ok(!html.includes("hit.name==='Bedside table'&&!flags.drawer"));
 });
+
+test('Scene Lab actor and approach routing use canonical IDs and shared authored approach points',()=>{
+ assert.ok(html.includes('LSJRuntimeHotspotAdapter.approachPoints(hit)'));
+ assert.ok(html.includes("hit.id==='bobi'||hit.id==='nigel'"));
+ assert.ok(!html.includes("hit.name==='Bóbi'||hit.name==='Nigel'"));
+});
