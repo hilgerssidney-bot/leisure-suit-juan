@@ -124,6 +124,18 @@ test('canonical hotspot action IDs must map to declared verbs and non-empty IDs'
   assert.match(SceneRegistry.validate(invalidId).join(' '),/needs a non-empty action ID/);
 });
 
+test('canonical hotspot action IDs must resolve to declared scene action definitions',()=>{
+ const bedroom=scenes.find(scene=>scene.id==='bedroom');
+ const livingRoom=scenes.find(scene=>scene.id==='living-room');
+ assert.ok(bedroom.actions['open-bedside-drawer']);
+ assert.ok(bedroom.actions['bedroom-door-transition']);
+ assert.ok(livingRoom.actions['open-scene-object']);
+ assert.equal(SceneRegistry.validate(bedroom).length,0);
+ assert.equal(SceneRegistry.validate(livingRoom).length,0);
+ const invalid=JSON.parse(JSON.stringify(bedroom));
+ invalid.hotspots.find(h=>h.id==='bedroom-door').actions.OPEN='missing-action';
+ assert.match(SceneRegistry.validate(invalid).join(' '),/references undeclared action missing-action/);
+});
 test('canonical hotspot state keys must reference declared scene states',()=>{
   const bedroom=scenes.find(scene=>scene.id==='bedroom');
   assert.equal(bedroom.hotspots.find(h=>h.id==='bedside-drawer').stateKey,'drawer');
