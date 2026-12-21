@@ -36,7 +36,7 @@
         rect("dresser","Dresser",465,205,235,160,"A broad wooden dresser with brass handles and a large mirror.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430},{x:735,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object",USE:"open-scene-object"}}),
         rect("dresser-drawers","Dresser drawers",485,255,100,100,"Three small drawers, each with a brass pull.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object",USE:"open-scene-object"}}),
         rect("wardrobe","Wardrobe",650,20,180,345,"A tall double-door wardrobe. The doors conceal Juan’s holiday wardrobe and a few mysteries.",["LOOK","OPEN","CLOSE"],{stateKey:"wardrobe",approach:[{x:620,y:430},{x:750,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object"}}),
-        rect("bedroom-door","Bedroom door",845,35,115,335,"The heavy wooden bedroom door. The handle is on the room side; the lock looks sturdy.",["LOOK","OPEN","CLOSE","USE","PUSH"],{stateKey:"bedroomDoor",approach:[{x:780,y:470},{x:780,y:510}],actions:{OPEN:"open-bedroom-door",CLOSE:"close-scene-object",USE:"bedroom-door-transition",PUSH:"push-bedroom-door"}}),
+        rect("bedroom-door","Bedroom door",845,35,115,335,"The heavy wooden bedroom door. The handle is on the room side; the lock looks sturdy.",["LOOK","OPEN","CLOSE","USE","PUSH"],{stateKey:"bedroomDoor",approach:[{x:780,y:470},{x:780,y:510}],actions:{OPEN:"open-bedroom-door",CLOSE:"close-scene-object",USE:"bedroom-door-transition",PUSH:"push-bedroom-door"},itemActions:{"Brass key":"bedroom-door-transition"}}),
         rect("bedroom-chair","Bedroom chair",805,335,155,205,"A woven wooden chair, currently guarding the corner.",["LOOK","USE"],{approach:[{x:760,y:470},{x:760,y:510}]}),
         rect("bedroom-rug","Bedroom rug",270,375,470,165,"A richly patterned rug. It softens the sound of Juan’s footsteps."),
         rect("wall-portrait","Wall portrait",115,40,75,150,"A rather confident holiday portrait. The subject seems to be enjoying the sunshine."),
@@ -55,7 +55,7 @@
         "open-bedside-drawer":{type:"set-object-state",stateKey:"drawer",value:"open",alreadyMessage:"The drawer is already open. The brass key is inside.",successMessage:"The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”."},
         "open-bedroom-door":{type:"set-object-state",stateKey:"bedroomDoor",value:"open",requiresFlag:"roomkey",lockedMessage:"The bedroom door is locked. Juan needs a key.",alreadyMessage:"Bedroom door is already open.",successMessage:"Juan opens the bedroom door."},
         "push-bedroom-door":{type:"say",message:"Juan gives the door a push. It does not budge. Perhaps there is another way."},
-        "bedroom-door-transition":{type:"flag-gated",requiredFlag:"roomkey",blockedMessage:"The door is locked. The handle turns, but the lock holds."}
+        "bedroom-door-transition":{type:"transition",requiredItem:"Brass key",requiresFlag:"roomkey",destinationSceneId:"living-room",targetEntryPointId:"start",successMessage:"The brass key turns. The bedroom door swings open, and Juan steps through. The key stays safely in his pocket."}
       },
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
