@@ -754,3 +754,11 @@ Last reconciled: 2026-12-20
 - [x] Add a regression assertion that the flow preview includes the transit phase in its ride-render condition and invokes the transit animation.
 - [x] GitHub Pages deployment run #1140 succeeded for commit `77d1a3b`.
 - [ ] Browser-check the published complete flow and confirm Juan remains visibly riding across both selected transit scenery plates, including wheel/road contact. This is still isolated preview QA, not playable-runtime integration.
+
+
+## Runtime hotspot region migration — 21 Dec 2026
+- [x] Route playable Game Runtime static hotspot selection through `LSJRuntimeHotspotAdapter.hitTest()`.
+- [x] Honor canonical hotspot sub-regions (including the two balcony-shutter regions) instead of treating every hotspot as its full bounding rectangle.
+- [x] Preserve smallest-target-first priority and add regression tests for sub-regions, window/shutter separation, empty-space misses and overlapping hotspots.
+- [ ] Verify GitHub Actions run #367 and deployment run #1269; browser-test Bedroom shutter/window targeting and the existing interaction set before marking the migration slice visually verified.
+- [ ] Continue moving scene-specific interaction outcomes and approach-point selection out of legacy name/scene-index branches and into canonical scene data/action adapters, preserving existing puzzle and save behaviour.
