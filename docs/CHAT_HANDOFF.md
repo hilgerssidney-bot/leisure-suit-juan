@@ -1738,4 +1738,4 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Shared action adapter resolves authored LOOK state suffixes and executes pickup actions.
 - Canonical scene data owns character LOOK text, Bedroom state descriptions, Brass Key pickup availability/effects, orange pickup and flowerpot pickup refusal.
 - Both Scene Lab and Game Runtime consume the same adapter methods. Pickup state, inventory, score and puzzle flags are supplied through callbacks so Scene Lab remains isolated from player saves.
-- Scene Lab actor LOOK and approach routing now use canonical IDs and the shared hotspot adapter. Automated validation run #414 passed. Browser interaction QA remains outstanding.
+- Scene Lab actor LOOK and approach routing now use canonical IDs and the shared hotspot adapter. Automated validation run #416 passed (160 tests, 160 passed, 0 failed). GitHub Pages deployment run #1352 completed successfully. Browser interaction QA remains outstanding.
