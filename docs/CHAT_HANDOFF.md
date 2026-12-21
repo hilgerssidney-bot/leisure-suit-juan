@@ -2043,3 +2043,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added a runtime actor test asserting the 90 px interaction spacing.
 - Commits: `8f757e15` (TALK dialogue), `10a358e0` (spacing), `93e75cbb` (test).
 - Automated workflow validation and in-browser QA remain pending.
+
+
+## Patinete production integration — first player-state slice — 21 Dec 2026
+
+- Rechecked the canonical main branch before implementation. The active runtime registers all canonical scenes from `LSJSceneData`; Outside Juan's Garden and its explicitly authored same-scene scooter return connection are present. The prior handoff note describing a two-scene runtime was stale and is superseded by current source.
+- Added `PatinetePlayerState`, which validates Sergio's card against inventory + saved flags and commits exactly one credit only after a completed trip. The final zero-credit state is persisted and surfaced to the host callback.
+- Loaded and instantiated the adapter in the main game runtime. Added its test file to the Scene Lab validation workflow and documented the implementation status in `WORLD_TRAVEL_SYSTEM.md`.
+- Commits: `63b15cc6`, `a4d3de24`, `a0272c95`, `41e9f2a2`, docs `6674f2b3` / status correction `6379d687`.
+- Remaining production work: connect the authored garden scooter hotspot to the bridge, implement actual approach/mount/ride-out/two transit stages/arrival/dismount hooks in the main renderer, connect navigation callbacks and scene transitions, then verify credit persistence and the reserved final return ride in browser QA.
