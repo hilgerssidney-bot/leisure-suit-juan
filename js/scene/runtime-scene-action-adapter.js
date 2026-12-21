@@ -14,11 +14,14 @@
       if(!sceneRegistry)throw new Error('SceneRegistry is required');
       this.sceneRegistry=sceneRegistry;
     }
-    execute(sceneId,actionId,{hit,item,flags={},isOpen,setOpen,say,transition}={}){
+    isPickupAvailable(sceneId,pickup,{flags={},isOpen}={}){if(!pickup)return false;if(pickup.requiresFlag&&!flags[pickup.requiresFlag])return false;if(pickup.hiddenWhenFlag&&flags[pickup.hiddenWhenFlag])return false;if(pickup.requiresStateKey&&typeof isOpen==='function'&&isOpen(sceneId,pickup.requiresStateKey)!==(pickup.requiresStateValue==='open'))return false;return true;}
+    describe(sceneId,hit,{isOpen}={}){if(!hit)return '';let description=hit.look||('Juan takes a closer look at '+(hit.name||'the object')+'.');const state=hit.lookState;if(state&&state.stateKey&&typeof isOpen==='function')description+=' '+(isOpen(sceneId,state.stateKey)?state.open:state.closed||'');return description.trim();}
+    execute(sceneId,actionId,{hit,item,flags={},isOpen,setOpen,say,transition,hasItem,addItem,addScore,setFlags}={}){
       const scene=this.sceneRegistry.get(sceneId),definition=scene?.actions?.[actionId];
       if(!definition)return {handled:false,reason:'unknown-action'};
       if(typeof say!=='function')throw new Error('say callback is required');
       if(definition.type==='say'){say(definition.message||'');return {handled:true,type:'say'};}
+      if(definition.type==='pickup'){if(definition.requiresStateKey&&typeof isOpen==='function'&&isOpen(sceneId,definition.requiresStateKey)!==(definition.requiresStateValue==='open')){say(definition.blockedMessage||'There is nothing to pick up yet.');return {handled:true,blocked:true};}if(definition.alreadyFlag&&flags[definition.alreadyFlag]){say(definition.alreadyMessage||'Nothing left to pick up.');return {handled:true,unchanged:true};}if(definition.item&&typeof hasItem==='function'&&hasItem(definition.item)){say(definition.alreadyMessage||'Juan already has that.');return {handled:true,unchanged:true};}if(!definition.item){say(definition.unavailableMessage||'Juan is not carrying the furniture.');return {handled:true,unavailable:true};}if(typeof addItem!=='function')return {handled:false,reason:'missing-inventory-context'};addItem(definition.item);if(typeof addScore==='function'&&Number.isFinite(definition.score))addScore(definition.score);if(definition.flagsOnPickup&&typeof setFlags==='function')setFlags(definition.flagsOnPickup);say(format(definition.successMessage,hit?.name||definition.item));return {handled:true,pickedUp:true,item:definition.item,score:definition.score||0};}
       if(definition.type==='transition'){
         if(definition.requiresFlag&&!flags[definition.requiresFlag]){
           say(definition.lockedMessage||'That is locked.');
