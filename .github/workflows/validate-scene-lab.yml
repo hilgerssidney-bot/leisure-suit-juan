@@ -110,6 +110,8 @@ on:
       - "tests/patinete-runtime-bridge.test.mjs"
       - "tests/runtime-scene-state.test.mjs"
       - "tests/runtime-hotspot-adapter.test.mjs"
+      - "js/scene/runtime-scene-action-adapter.js"
+      - "tests/runtime-scene-action-adapter.test.mjs"
       - "tests/scene-exit-editor.test.mjs"
       - "tests/scene-schema.test.mjs"
       - "tests/scene-lab-hotspot-consumer.test.mjs"
