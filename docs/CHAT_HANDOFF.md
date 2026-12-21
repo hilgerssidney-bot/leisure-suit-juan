@@ -2190,3 +2190,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - They become visible and active only when `scrollWidth` exceeds `clientWidth`; overflow state is recalculated after inventory rendering and browser resize.
 - Existing smooth scroll action and item dimensions remain unchanged.
 - GitHub commit: `b8d34180ffda53249571f7f36acf1e9dfd81b9d4`.
+
+
+## Compact HUD relocation — 21 Dec 2026
+
+- Removed the top title/score/action header from the game layout.
+- Moved SCORE and ACTION into two stacked compact blocks in the former left portrait area of `interface-panel.png`, overlaying the portrait. The verbs remain in their existing grid to the right.
+- Kept the scene/location ribbon above the game view.
+- HUD element IDs (`score-value`, `current-action`) are unchanged, preserving `updateHud()` behavior.
+- GitHub commit: `6c958dadf9c3d4a7376966fdb73fe9485dcbe49d`.
+- Note: the portrait is visually covered by the new HUD overlay; the underlying PNG is not yet destructively edited. Inventory artwork cleanup remains a separate asset task.
