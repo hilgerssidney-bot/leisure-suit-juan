@@ -2087,3 +2087,16 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Updated `patinete-preview.html` and `patinete-route-preview.html` to use the same v05 baseline and new cache versions.
 - Source commits: `cda8f35c` (production runtime), `1eea7429` (ride preview), `e4fc52e0` (route preview).
 - Automated regression coverage for the production v05 anchor has been added. Deployment and in-game browser QA remain to be verified. No changes were made to card credits, route rules, saves, or transit stages.
+
+
+## Compact dialogue overlay and shared engine — 21 Dec 2026
+
+- User approved the compact in-scene dialogue mockup and clarified that the lower speaker/status panel must remain: it is reserved for cues, clues and all game information.
+- Added js/scene/dialogue-engine.js, a reusable data-driven turn-based dialogue controller. Each node displays an NPC line and its contextual choices; selecting a choice shows Juan's reply first, then an explicit Continue reveals the next NPC node. Conditional choices evaluate current game flags. End conversation is always available.
+- Integrated the compact purple/gold overlay into the playable index.html, over the top of the scenery without resizing the 960×540 canvas. The lower information panel and speaker portrait remain in place.
+- Migrated the existing Sergio conversation into node data without adding new story facts. Sergio is the first integrated conversation; other NPCs need their authored dialogue data connected to this shared engine before their conversations use branching choices.
+- While dialogue is active, scene clicks, verb changes and save/load are blocked. Inventory selection is also guarded.
+- Added tests/dialogue-engine.test.mjs for initial NPC line/choice rendering, Juan reply then NPC continuation, live flag conditions and conversation ending.
+- Commits: engine b8fea87e, tests 40f7a63a, initial runtime integration b4829385, newline correction cfad4ea3, input lock e93be917.
+- Source checks confirm the overlay CSS, script load, engine initialization, Sergio engine entry and input guards are present. Automated test execution and browser/mobile visual QA have not yet been confirmed. No deployment was performed.
+- Next: execute the dialogue tests in CI, verify mobile/desktop in browser, then connect authored NPC dialogue data one character at a time. Do not imply all NPC scripts are already authored.
