@@ -1849,3 +1849,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Preserve the approved master as the identity/design source. Each new pose must be a distinct pose, not a near-duplicate idle. Keep the existing live assets untouched.
 - The next practical test is one isolated talk pose derived from the approved master. Inspect silhouette, face, outfit, hands and alpha before counting it as a production frame.
 - Only proceed to the remaining talk and walk poses after a genuinely distinct, consistent pose is obtained. Full 13-frame package and PNG/GIF-only ZIP remain incomplete.
+
+
+### Sergio controlled talk-frame candidate — 21 Dec 2026
+
+- Produced one isolated talk-pose candidate (right hand raised, left hand in pocket, mouth open) rather than a combined sheet.
+- Exported as `sergio_talk_01_rgba_candidate.png`, 1024 × 1536 RGBA. Alpha extrema 0–255; non-empty bounds (130,48)–(893,1472). The white source matte was removed using edge-connected near-white background extraction; the exported image has real transparency and was composited for light/dark preview checks.
+- This is a technical candidate, not yet a final approved animation frame. Review silhouette and edge quality before counting it toward the final package. Keep it separate from live game assets.
+- Current confirmed package count remains 1 approved idle master plus 1 talk candidate pending review. Remaining idle, talk and walk frames are still outstanding. Do not claim all 13 are complete.
