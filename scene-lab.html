@@ -611,7 +611,7 @@ function performAction(hit,isKey){
 function transitionToScene(destinationSceneId,targetEntryPointId){
  const destination=sceneRegistry.get(destinationSceneId),entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId),nextIndex=sceneIds.indexOf(destinationSceneId);
  if(!destination||!entry||nextIndex<0)return false;
- scene=nextIndex;exitEditor.setScene(destinationSceneId);travelEditor.setScene(destinationSceneId);
+ scene=nextIndex;exitEditor.setScene(destinationSceneId);travelEditor.setScene(destinationSceneId);placeBobiForScene();placeNigelForScene();
  x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
  selectedItem=null;renderInventory();updateHud();
  return true;
