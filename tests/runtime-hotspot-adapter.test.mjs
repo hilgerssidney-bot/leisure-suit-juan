@@ -52,3 +52,24 @@ test('runtime consumes canonical hotspots for every registered scene',()=>{
   });
  }
 });
+
+
+test('runtime hit testing respects canonical sub-regions and smallest-target priority',()=>{
+ const bedroom=scenes.find(s=>s.id==='bedroom');
+ const hotspots=adapter.buildRuntimeHotspots('bedroom',bedroom);
+ const shutters=hotspots.find(h=>h.id==='balcony-shutters');
+ assert.deepEqual(shutters.regions,[{x:185,y:18,w:52,h:230},{x:415,y:18,w:55,h:230}]);
+ assert.equal(adapter.hitTest(hotspots,210,100).id,'balcony-shutters','left shutter region should be interactive');
+ assert.equal(adapter.hitTest(hotspots,440,100).id,'balcony-shutters','right shutter region should be interactive');
+ assert.equal(adapter.hitTest(hotspots,300,100).id,'window','the empty centre of the shutter bounding box must not intercept the window');
+ assert.equal(adapter.hitTest(hotspots,900,500),null,'points outside all authored hotspot geometry must miss');
+});
+
+test('runtime hit testing prefers the smallest overlapping canonical hotspot',()=>{
+ const hotspots=[
+  {id:'parent',x:0,y:0,w:100,h:100},
+  {id:'child',x:20,y:20,w:20,h:20}
+ ];
+ assert.equal(adapter.hitTest(hotspots,25,25).id,'child');
+ assert.equal(adapter.hitTest(hotspots,5,5).id,'parent');
+});
