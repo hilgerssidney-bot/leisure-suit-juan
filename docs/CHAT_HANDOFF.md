@@ -1768,3 +1768,15 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Commits: d52b6e5, e08188e, f83fa53, eff9384, a68f15e, 0ba3bcb, 6547c09, 5daae11.
 - GitHub Actions validation and deployment for the final source commit are pending; visual gameplay QA remains outstanding.
 - Sergio source package located in Dropbox: /Leisure Suit Juan/Deliverables/Sergio_NPC_Assets_v01.zip. Current runtime references the idle PNG plus walk/talk frames. The low resolution and white halo are not yet fixed: inspect the actual PNG dimensions/alpha edges before editing or replacing any frames. Avoid a blur/sharpen filter or canvas halo mask as a blind workaround.
+
+
+## NPC asset quality standard and Sergio production GO — 21 Dec 2026
+
+- Re-read the current GitHub NPC production standard, Production Rulebook and NPC Bible before continuing.
+- The existing `docs/NPC_ASSET_PRODUCTION_STANDARD.md` is the canonical workflow. It already defines staged design approval, explicit GO, Juan calibration, separate transparent source frames, registered canvases, animation groups, manifests and QA. Do not create a competing standard.
+- Added mandatory quality requirements for genuine clean RGBA alpha, no baked matte/halo, no fake upscaling, visual consistency, frame-by-frame inspection against light and dark backgrounds, and separation of source assets from replacements.
+- Added the same project-wide rule to `docs/PRODUCTION_RULEBOOK.md`.
+- Sergio: existing design is approved; the user explicitly gave GO for full production on 21 Dec 2026. The ZIP source set contains 13 legacy PNGs (3 idle, 4 talk, 6 walk), but these are not approved replacement production assets. Keep them untouched.
+- Sergio's approved Library stylesheet remains the visual authority. Preserve the NPC Bible's approved character details and five outfit states; do not redesign him or invent variants.
+- Next production gate: create one representative high-quality full-body idle frame for user approval. Only then produce the complete applicable animation set as individual RGBA PNGs. Do not crop production frames from the generated contact sheet/sprite board. Do not integrate or overwrite live assets until per-frame QA and in-game scale verification pass.
+- Status: production authorized and underway; representative frame not yet approved; full asset package not complete; not game-ready or in-game approved.
