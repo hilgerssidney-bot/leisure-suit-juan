@@ -2052,3 +2052,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Loaded and instantiated the adapter in the main game runtime. Added its test file to the Scene Lab validation workflow and documented the implementation status in `WORLD_TRAVEL_SYSTEM.md`.
 - Commits: `63b15cc6`, `a4d3de24`, `a0272c95`, `41e9f2a2`, docs `6674f2b3` / status correction `6379d687`.
 - Remaining production work: connect the authored garden scooter hotspot to the bridge, implement actual approach/mount/ride-out/two transit stages/arrival/dismount hooks in the main renderer, connect navigation callbacks and scene transitions, then verify credit persistence and the reserved final return ride in browser QA.
+
+
+## Patinete player-state test follow-up — 21 Dec 2026
+
+- CI run `50834532807` executed 169 tests: 165 passed, 4 failed. Two failures were in the new player-state tests because Node strict deep equality compared objects crossing the VM realm; assertions now compare the returned fields directly (commit `8ba83436`).
+- Two other failures in that same run are pre-existing/outside this slice: runtime actor talk-frame timing expected frame 1 but got frame 2, and Scene Lab canonical hotspot test reported hardcoded NPC/player art paths. These remain unresolved and validation is not green.
+- Deployment run `50834532887` was cancelled after validation failure. No live patinete integration is claimed.
