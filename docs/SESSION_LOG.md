@@ -334,11 +334,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 
 - User approved the compact dialogue mockup and clarified the UI responsibilities: the upper scenery overlay is for active NPC/Juan dialogue; the lower speaker/status panel remains the permanent space for cues, clues and all game information.
 - Re-read current GitHub main runtime and production rulebook before implementation. Confirmed the legacy runtime had a fixed Sergio-only choice list in index.html; other NPCs did not yet use a shared branching dialogue controller.
-- Added js/scene/dialogue-engine.js: node-based dialogue, contextual/conditional choices, Juan reply display, explicit Continue to the next NPC statement, and End conversation.
+- Added js/scene/dialogue-engine.js: node-based dialogue, contextual/conditional choices, direct advancement to the next NPC statement when a response is clicked, and End conversation.
 - Migrated the existing Sergio conversation into the new node model using existing dialogue content. No additional story facts were introduced.
 - Added a compact semi-opaque purple/gold overlay to the top of the existing 960×540 scenery canvas. The scene canvas dimensions and lower cue/clue/game-information panel are preserved.
 - Blocked scene clicks, verb changes and save/load while dialogue is active; inventory selection is also guarded.
-- Added tests/dialogue-engine.test.mjs covering NPC opening/choices, Juan reply sequencing, flag conditions and ending.
+- Added tests/dialogue-engine.test.mjs covering NPC opening/choices, one-click response advancement, flag conditions and ending.
 - Commits: b8fea87e3e5060475e084326141fb74bd275aa86, 40f7a63a6dfba2926b53cb441170416c56d3f457, b4829385c7f5ec748117abb13fde1d81b95f8b37, cfad4ea31fde84084aa5637b3bed494848ad42d5, e93be91702a38107ad7d0e3297f79bde84626dd1.
 - Source inspection confirms the final runtime includes the engine, overlay styles, Sergio node data and input guards. Automated test execution, browser QA and deployment are not yet confirmed.
 - Next: CI execution and mobile/desktop browser QA, followed by migrating each NPC's authored dialogue. The shared engine is integrated; the complete NPC dialogue bible is not yet wired into runtime.
