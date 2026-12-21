@@ -105,6 +105,7 @@ const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAda
 const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAdapter({sceneRegistry});
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+if(flags.sergioDeparted)runtimeSceneActors.setHidden('outside-juans-garden','sergio',true);
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
@@ -114,7 +115,7 @@ function makePath(tx,ty){
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
 function saveGame(){const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
-function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
+function loadGame(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);x=d.x||470;y=d.y||440;targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 const portraitSergio=new Image();portraitSergio.src=assetUrl('assets/characters/sergio/sergio-speaker-portrait.png');
@@ -129,11 +130,33 @@ function showContextMenu(hit,isKey,clientX,clientY){
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
  const vr=view.getBoundingClientRect();contextMenu.style.left=Math.max(4,Math.min(vr.width-contextMenu.offsetWidth-6,clientX-vr.left))+'px';contextMenu.style.top=Math.max(4,Math.min(vr.height-contextMenu.offsetHeight-6,clientY-vr.top))+'px';contextMenu.hidden=false;
 }
+function showSergioChoices(choices){
+ contextMenu.replaceChildren();const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='SERGIO · CONVERSATION';contextMenu.append(heading);
+ choices.forEach(choice=>{const b=document.createElement('button');b.type='button';b.textContent=choice.label;b.addEventListener('click',()=>{closeContextMenu();choice.run();});contextMenu.append(b);});
+ contextMenu.style.left='12px';contextMenu.style.top='12px';contextMenu.hidden=false;
+}
+function sergioChoices(){
+ return [
+  {label:'“What kind of business?”',run:()=>{say('Sergio: “Electric patinetes, amigo! Little stations all around Villena. Take one, ride across town, leave it at another station. Beautiful, no?”','SERGIO');showSergioChoices(sergioChoices());}},
+  {label:'“A scooter rental business?”',run:()=>{say('Sergio: “¡Exactamente! People want freedom. They want wheels. And I provide the wheels. Well, technically the batteries.”','SERGIO');showSergioChoices(sergioChoices());}},
+  {label:'“Could I get one of those cards?”',run:()=>{flags.sergioAskedCard=true;say('Sergio: “For you, Juan? Claro. I can arrange that. But a man cannot run a business on smiles alone. I want something in return.”','SERGIO');showSergioChoices(sergioChoices());}},
+  {label:'“What do you want?”',run:()=>{say('Sergio: “I have a hunger, Juan. A serious hunger. Something fresh, sweet, juicy… a little sunshine in the hand. You know what I mean.”','SERGIO');showSergioChoices(sergioChoices());}},
+  {label:'“Sounds expensive.”',run:()=>{say('Sergio: “Walking is free, amigo. But slow! And sweaty. My service is practically a public health initiative.”','SERGIO');showSergioChoices(sergioChoices());}},
+  {label:'“I’ll see what I can find.”',run:()=>say('Juan: “I’ll see what I can find.” Sergio: “That’s the spirit. Bring me something with a bit of sunshine in it.”','SERGIO')},
+  {label:'“Maybe later.”',run:()=>say('Juan: “Maybe later, Sergio.” Sergio: “Whenever you are ready, amigo.”','SERGIO')}
+ ];
+}
+function startSergioConversation(){
+ if(flags.sergioCardIssued){say('Sergio has already given Juan the card.','SERGIO');return;}
+ runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
+ say('Sergio: “¡Juan! My neighbour, my amigo! You catch me at a very important moment. I am now a businessman!”','SERGIO');
+ showSergioChoices(sergioChoices());
+}
 function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=(sceneRegistry.get(sceneIds[scene])?.name||'UNKNOWN LOCATION').toUpperCase();if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
- items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon);im.alt='';b.append(im)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon);im.alt='';b.append(im)}else if(item==='Patinete card'){b.classList.add('patinete-card-item');const label=document.createElement('span');label.textContent=(flags.patineteCredits??25)+' CREDITS';b.append(label)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
 }
 function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
 const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
@@ -174,7 +197,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
-function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”',actor.id==='sergio'?'SERGIO':'JUAN')}}}const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:keyPickup.look,verbs:['LOOK','PICK UP'],approach:keyPickup.approach,pickupActionId:keyPickup.actionId};return LSJRuntimeHotspotAdapter.hitTest(runtimeHotspots[scene],mx,my)}
+function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){if(actor.id==='sergio'){startSergioConversation();return;}runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”',actor.id==='sergio'?'SERGIO':'JUAN')}}}const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:keyPickup.look,verbs:['LOOK','PICK UP'],approach:keyPickup.approach,pickupActionId:keyPickup.actionId};return LSJRuntimeHotspotAdapter.hitTest(runtimeHotspots[scene],mx,my)}
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
@@ -220,6 +243,18 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  return true;
 }
 function useInventoryItem(item,hit){
+ if(hit?.id==='sergio'){
+  if(flags.sergioCardIssued){say('Sergio has already handed over the patinete card.','SERGIO');return;}
+  if(item==='Orange'){
+   const index=items.indexOf('Orange');if(index<0){say('Juan is not carrying an orange.');return;}
+   items.splice(index,1);selectedItem=null;flags.sergioCardIssued=true;flags.sergioDeparted=true;flags.patineteCredits=25;flags.sergioAskedCard=!!flags.sergioAskedCard;add('Patinete card');renderInventory();updateHud();
+   say('Sergio: “¡Una naranja valenciana! Now that is a deal! Here, take this. Twenty-five rides. And don’t spend them all in one afternoon!”','SERGIO');
+   runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
+   setTimeout(()=>runtimeSceneActors.walkOff('outside-juans-garden','sergio',performance.now()),1250);
+   return;
+  }
+  say('Sergio: “No, no, amigo. I need something fresh. Something juicy. You understand?”','SERGIO');return;
+ }
  const actionId=hit?.itemActions?.[item]||null;
  if(actionId){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
