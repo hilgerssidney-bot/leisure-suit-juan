@@ -37,6 +37,14 @@ test('Game verbs and inventory sit directly below the scene, with lab accordions
   assert.ok(html.includes("document.getElementById('controls')"));
   assert.ok(html.includes("document.getElementById('status-wrap')"));
 });
+test('Scene Lab loads and routes canonical scene actions and inventory mappings',()=>{
+ const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.ok(html.includes('js/scene/runtime-scene-action-adapter.js'));
+ assert.ok(html.includes('itemActions:source.itemActions'));
+ assert.ok(html.includes('runtimeSceneActions.execute(sceneIds[scene],actionId'));
+ assert.ok(html.includes('hit?.itemActions?.[item]'));
+ assert.ok(!html.includes("'Brass key|Bedroom door'"));
+});
 test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('const hotspots=LSJSceneData.map(createSceneLabHotspots)'));
   assert.ok(html.includes('const sceneRegistry=new LSJSceneRegistry.SceneRegistry()'));
