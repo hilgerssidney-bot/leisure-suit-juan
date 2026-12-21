@@ -1680,3 +1680,13 @@ User means outdoor-list items 2, 3 and 5: **Castillo de la Atalaya**, **Plaza de
 The user reported that departure and arrival looked correct, but Juan disappeared on the two intermediate scenery screens. Root cause was the draw-phase guard in `patinete-flow-preview.html`: the transit callback animated phase `transit`, but the ride renderer's phase allowlist omitted `transit`. The renderer now draws the canonical ride cycle during that phase. The selected stage's authored direction and entry edge continue to control orientation and entry position. Departure and arrival behavior were not changed; walking remains 100% and riding remains 140%.
 
 A regression assertion was added to `tests/patinete-route-preview.test.mjs`. GitHub Pages deployment run #1140 completed successfully for commit `77d1a3b2315007258cf23b08e35366a74153219b`. Browser visual confirmation of both transit plates remains the next QA item. This is still an isolated flow preview and does not enable patinette travel in the playable runtime or deploy the Cloudflare Worker.
+
+
+## Canonical hotspot hit-test migration — 21 Dec 2026
+
+- Read the current Scene Lab architecture, production rulebook, open tasks, canonical scene data, runtime consumers and existing hotspot adapter/tests before changing code.
+- Migrated the playable runtime's static hotspot selection to the shared runtime adapter. Canonical `regions` now define the actual clickable areas when supplied; ordinary hotspots continue to use their canonical bounds. The smallest matching target still wins.
+- This specifically prevents the Balcony Shutters bounding rectangle from stealing clicks over the centre Window hotspot. Actor hit testing and the conditional Brass Key pickup remain unchanged.
+- Added regression coverage for left/right shutter regions, the intervening window area, misses and nested target priority.
+- Commits: `43b7404c9c7af84f99d5fc61b62100f90116da1d`, `2fcaa8e41e12eb69cb53cbba6acef9145b8e1bab`, `4b4b60c864b7cc793b74f3f1218a064af8615b02`.
+- GitHub Actions validation run #367 and deployment run #1269 were queued at handoff. Do not claim browser verification or full runtime parity until those complete and the deployed Bedroom interaction is visually tested.
