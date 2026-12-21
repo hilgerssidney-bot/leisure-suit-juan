@@ -762,3 +762,9 @@ Last reconciled: 2026-12-20
 - [x] Preserve smallest-target-first priority and add regression tests for sub-regions, window/shutter separation, empty-space misses and overlapping hotspots.
 - [ ] Verify GitHub Actions run #367 and deployment run #1269; browser-test Bedroom shutter/window targeting and the existing interaction set before marking the migration slice visually verified.
 - [ ] Continue moving scene-specific interaction outcomes and approach-point selection out of legacy name/scene-index branches and into canonical scene data/action adapters, preserving existing puzzle and save behaviour.
+
+
+### Validation follow-up — 21 Dec 2026
+- [x] Correct the hotspot miss-test coordinate after CI showed (900,500) is inside the canonical Bedroom chair bounds; the test now uses an off-scene point.
+- [x] Normalize the existing brass-key scene-schema fixture comparison across the VM realm.
+- [ ] Obtain a fresh green validation run for latest commit 7f136c9. Run #367 failed on the two test assertions above; run #368 tested an earlier commit before both corrections were present. Deployment run #1269 was cancelled during the commit sequence.
