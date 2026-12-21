@@ -175,3 +175,14 @@ The first shared-schema slice is committed:
 
 - Latest corrected source/test commit 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d passed Scene Lab validation run #370. The full workflow command completed successfully.
 - Deployment run #1275 was cancelled during the rapid commit sequence. No live deployment or browser QA is claimed.
+
+
+## Runtime canonical approach-point migration — 21 Dec 2026
+
+- Game Runtime no longer chooses interaction destinations through object-name branches such as Bedroom door, Window, Dresser, Menu board or Counter.
+- LSJRuntimeHotspotAdapter.approachPoints() now resolves authored interactionPoints or canonical hotspot/pickup approach points first. Only when a scene object has no authored points does it use a generic candidate set derived from that object's bounds.
+- The Bedroom Brass Key pickup now owns its approach points in data/scenes/scenes.js; its hit target, placement and approach data therefore travel together.
+- Actor-specific approach points remain authored on the actor hit result and continue to take precedence.
+- Added adapter tests for canonical points, pickup points, generic bounds fallback and missing bounds. Updated the scene-schema pickup assertion.
+- Validation run #375 passed for commit ad72254da75748a1229863bc2d05319299d0e21a. Deployment run #1287 was triggered; hosted browser QA is still separate.
+- This removes name-based approach routing, but does not yet complete migration of action outcomes, puzzle rules, or all runtime scene transitions.
