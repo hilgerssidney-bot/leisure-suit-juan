@@ -73,7 +73,7 @@
   draw(){
    if(!this.ctx)return;const c=this.ctx,bg=this.backgrounds[this.backgroundIndex];c.clearRect(0,0,960,540);
    if(bg?.complete&&bg.naturalWidth)c.drawImage(bg,0,0,960,540);
-   if(this.phase==='approach'||this.phase==='mounted'||this.phase==='dismounted'){
+   if(this.phase==='approach'||this.phase==='dismounted'){
     if(this.parked?.complete&&this.parked.naturalWidth){const h=220*.98,w=h*this.parked.naturalWidth/this.parked.naturalHeight;c.drawImage(this.parked,this.scooter.position.x-w/2,this.scooter.position.y-h,w,h);}
    }
    if(this.phase==='approach'||this.phase==='dismounted'){
