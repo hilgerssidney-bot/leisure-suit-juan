@@ -75,6 +75,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/runtime-scene-actors.js"></script>
+<script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
@@ -99,6 +100,7 @@ const sceneIds=LSJSceneData.map(def=>def.id);
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 const runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
+const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
@@ -188,16 +190,15 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(hit.look||'Juan takes a closer look at '+hit.name+'.');return}
  if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
- if(verb==='USE'||verb==='OPEN'){if(scene===0&&hit.stateKey==='bedroomDoor'&&verb==='OPEN'&&!flags.roomkey){say('The bedroom door is locked. Juan needs a key.');return}if(actionId==='bedroom-door-transition'&&scene===0&&!flags.roomkey){say('The door is locked. The handle turns, but the lock holds.');return}if(scene===0&&hit.stateKey==='drawer'){if(isSceneObjectOpen('bedroom','drawer'))say('The drawer is already open. The brass key is inside.');else{setSceneObjectOpen('bedroom','drawer',true);say('The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”.')}return}if(scene===0&&['dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key))say(hit.name+' is already open.');else{setSceneObjectOpen('bedroom',key,true);say('Juan opens the '+hit.name.toLowerCase()+'.')}return}if(hit.use)hit.use();else say('That does not seem to open.');return}
- if(verb==='CLOSE'){
-  if(scene===0&&hit.stateKey&&['drawer','dresser','wardrobe','window','bedroomDoor'].includes(hit.stateKey)){const key=hit.stateKey;if(isSceneObjectOpen('bedroom',key)){setSceneObjectOpen('bedroom',key,false);say('Juan closes the '+hit.name.toLowerCase()+'.')}else say('The '+hit.name.toLowerCase()+' is already closed.')}
-  
-  else say('Juan cannot see anything here that needs closing.');
-  return;
+ if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,say});
+  if(result.handled)return;
  }
+ if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
+ if(verb==='CLOSE'){say('Juan cannot see anything here that needs closing.');return}
  if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
- if(verb==='PUSH'){if(hit.name==='Bedroom door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){if(scene===0&&hit.stateKey==='drawer'){const alreadyOpen=isSceneObjectOpen('bedroom','drawer');setSceneObjectOpen('bedroom','drawer',true);say('Juan gives the drawer a pull. '+(alreadyOpen?'It is already open.':'It slides open.'));}else say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='PUSH'){say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PULL'){say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function useInventoryItem(item,hit){
  const pair=item+'|'+hit.name;
