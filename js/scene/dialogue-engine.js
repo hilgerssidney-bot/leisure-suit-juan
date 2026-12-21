@@ -22,19 +22,18 @@
    if(!choice)return false;
    if(choice.setFlags)Object.assign(this.flags,choice.setFlags);
    if(choice.end){this.end();return true;}
-   this.stage='player';this.onSpeaker('JUAN',null);
-   this.render('JUAN',choice.text||'…',[],true,()=>{this.nodeId=choice.next;this.renderNode();});
+   if(!choice.next||!this.dialogue.nodes[choice.next]){this.end();return true;}
+   this.nodeId=choice.next;this.renderNode();
    return true;
   }
-  render(speaker,text,choices,showContinue,onContinue){
+  render(speaker,text,choices){
    if(!this.panel){this.panel=this.document.createElement('section');this.panel.id='dialogue-overlay';this.panel.className='dialogue-overlay';this.panel.setAttribute('role','dialog');this.panel.setAttribute('aria-live','polite');this.host.append(this.panel);}
    this.panel.replaceChildren();
    const heading=this.document.createElement('div');heading.className='dialogue-speaker';heading.textContent=String(speaker).toUpperCase();
    const line=this.document.createElement('p');line.className='dialogue-line';line.textContent=text;
    const actions=this.document.createElement('div');actions.className='dialogue-choices';
-   if(showContinue){const next=this.makeButton('Continue',onContinue,'dialogue-continue');actions.append(next);}
-   else choices.forEach((choice,index)=>actions.append(this.makeButton(choice.label,()=>this.choose(index),'dialogue-choice')));
-   if(!showContinue)actions.append(this.makeButton('End conversation',()=>this.end(),'dialogue-end'));
+   choices.forEach((choice,index)=>actions.append(this.makeButton(choice.label,()=>this.choose(index),'dialogue-choice')));
+   actions.append(this.makeButton('End conversation',()=>this.end(),'dialogue-end'));
    this.panel.append(heading,line,actions);this.panel.hidden=false;
   }
   makeButton(label,action,className){const button=this.document.createElement('button');button.type='button';button.className=className;button.textContent=label;button.addEventListener('click',action);return button;}
