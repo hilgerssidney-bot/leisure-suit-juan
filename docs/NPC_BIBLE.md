@@ -312,3 +312,12 @@ Copy this section for each new NPC.
 - Status: **representative design/render approved; full asset production authorized and in progress**. This approval applies to the visual direction of the representative idle candidate, not to the complete animation package or game integration.
 - Technical export QA remains open. The 1024 × 1536 RGBA candidate has a genuine alpha channel and transparent corner pixels, but its alpha bounding box reaches the left canvas edge. Check for edge clipping/stray pixels and register a production canvas with safe transparent padding before treating it as a final source frame.
 - Preserve the approved candidate as the visual master for the red-shirt standard outfit. Produce individual frames and all other required assets in line with the NPC Asset Production Standard. Do not mark the complete package game-ready until all frame and in-game checks pass.
+
+
+## Sergio idle master export — 21 December 2026
+
+- The visually approved idle master was processed into an individual RGBA PNG candidate with a 32 px transparent registration margin on all sides. Artwork was not scaled or redrawn.
+- Removed only alpha=1 stray speckles; all alpha values >=2, including antialiased edge pixels, were preserved.
+- Export: 1088 × 1600 RGBA PNG. Verified visible alpha bounds (threshold >1): x=203..888, y=50..1535. The outermost canvas border is fully transparent.
+- This is the cleaned, padded idle master candidate for the approved red-shirt outfit. It is not yet a registered runtime asset; runtime scale/anchor and in-game QA remain open.
+- No talk or walk frames are approved by this export. The complete animation set remains in production.
