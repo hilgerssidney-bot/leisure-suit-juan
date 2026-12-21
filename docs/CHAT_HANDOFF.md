@@ -2166,3 +2166,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Removed the conspicuous dark-blue gradient panel, gold top/bottom borders and shadow from the scroll strip. Replaced with a flat purple fill to blend into the existing interface while masking baked-in vertical dividers.
 - Fixed double scaling: inventory image now fills its 75%-height item button (`100%` of button), rather than being scaled to 75% a second time.
 - GitHub commit: `d4afcb068dc674cafb115539550997548207153b`. Awaiting live visual QA.
+
+
+## Inventory strip vertical fit correction — 21 Dec 2026
+
+- User confirmed the scroll strip should match the vertical height of the gold triangular side scroll controls and must not overlap SAVE/LOAD.
+- Adjusted inventory overlay geometry to `top: 18%`, `height: 48%` within `#controls`, aligning the strip to the arrow zone rather than the previous oversized 62% region.
+- Item button height remains 75%, image fills the item button, horizontal gap remains 3%. Continuous flat scroll strip retained.
+- GitHub commit: `b863b6ee3bf0887ee96caf1483ab1765d2c3ba60`. Awaiting live visual confirmation.
