@@ -63,6 +63,11 @@
           if(typeof actionId!=='string'||!actionId.trim())e.push(at+' action '+verb+' needs a non-empty action ID');
           else if(s.actions&&!Object.prototype.hasOwnProperty.call(s.actions,actionId))e.push(at+' action '+verb+' references undeclared action '+actionId);
         });
+        Object.entries(h.itemActions||{}).forEach(([item,actionId])=>{
+          if(!item.trim())e.push(at+' item action needs a non-empty item name');
+          if(typeof actionId!=='string'||!actionId.trim())e.push(at+' item action '+item+' needs a non-empty action ID');
+          else if(s.actions&&!Object.prototype.hasOwnProperty.call(s.actions,actionId))e.push(at+' item action '+item+' references undeclared action '+actionId);
+        });
         if(h.stateKey&&!(s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey))&&!(h.stateKey.endsWith('Open')&&s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+h.stateKey);
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
