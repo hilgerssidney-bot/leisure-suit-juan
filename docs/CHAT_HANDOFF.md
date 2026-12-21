@@ -2011,3 +2011,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Created `Sergio_Patinete_Card_v01.zip` containing exactly one transparent PNG at the canonical asset path. User must import it through Upload Manager before the icon can render in the live game.
 - The card artwork depicts Sergio's Patinete Rental card with 25 rides. Dynamic remaining-credit display/update still needs implementation when ride credits are connected to Travel Manager.
 - Code commits: main game `40323256a7b7555e1777ebd9dac7587843ef17f2`; Scene Lab `c1b60ca774a0aded167d076d17ac1199344f2bb7`.
+
+
+## 2026-12-21 · Sergio LOOK speaker portrait fix
+- User confirmed Sergio's existing speaker portrait already appears during TALK but not LOOK. No new portrait asset is needed.
+- Updated the main runtime LOOK branch to explicitly set the active speaker to Sergio before and after rendering the LOOK response, matching the existing TALK behavior. The condition accepts either Sergio's canonical actor ID or display name.
+- Commit: `faa9b2fe86c297cac04fc33c2ff49d10702cd381`. Browser verification and deployment remain pending.
