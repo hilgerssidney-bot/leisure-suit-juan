@@ -226,7 +226,7 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(verb==='LOOK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker,portraitPath);return}
- if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(typeof hit.talk==='function'){setSpeaker(speaker,portraitPath);hit.talk()}else if(typeof hit.talk==='string'&&hit.talk){say(hit.talk,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;const dialogue=hit.talk??hit.interaction?.talk;if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(typeof dialogue==='function'){setSpeaker(speaker,portraitPath);dialogue()}else if(typeof dialogue==='string'&&dialogue){say(dialogue,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
