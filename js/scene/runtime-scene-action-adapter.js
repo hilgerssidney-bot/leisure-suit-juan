@@ -14,7 +14,7 @@
       if(!sceneRegistry)throw new Error('SceneRegistry is required');
       this.sceneRegistry=sceneRegistry;
     }
-    execute(sceneId,actionId,{hit,flags={},isOpen,setOpen,say}={}){
+    execute(sceneId,actionId,{hit,item,flags={},isOpen,setOpen,say,transition}={}){
       const scene=this.sceneRegistry.get(sceneId),definition=scene?.actions?.[actionId];
       if(!definition)return {handled:false,reason:'unknown-action'};
       if(typeof say!=='function')throw new Error('say callback is required');
