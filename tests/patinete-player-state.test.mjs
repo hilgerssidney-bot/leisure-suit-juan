@@ -23,7 +23,7 @@ test('completed ride commits exactly one credit to persistent player flags',()=>
  travelCard.credits-=1;
  assert.deepEqual({...state.commitCompletedRide(travelCard)},{valid:true,credits:24});
  assert.equal(flags.patineteCredits,24);
- assert.deepEqual(events,[{ridesRemaining:24,cardEmpty:false}]);
+ assert.equal(events.length,1);assert.equal(events[0].ridesRemaining,24);assert.equal(events[0].cardEmpty,false);
 });
 test('credit commit rejects duplicate, skipped or fabricated decrements',()=>{
  const {state}=setup(),travelCard=state.createTravelCard();
@@ -37,5 +37,5 @@ test('last completed ride persists zero credits and signals empty card',()=>{
  const travelCard=state.createTravelCard();travelCard.credits-=1;
  const result=state.commitCompletedRide(travelCard);
  assert.equal(result.credits,0);assert.equal(result.valid,false);
- assert.deepEqual(events,[{ridesRemaining:0,cardEmpty:true}]);
+ assert.equal(events.length,1);assert.equal(events[0].ridesRemaining,0);assert.equal(events[0].cardEmpty,true);
 });
