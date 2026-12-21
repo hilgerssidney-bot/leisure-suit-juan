@@ -19,11 +19,11 @@ test('USE on the authored rental patinete starts the real card-backed journey',(
  assert.match(source,/discoveredLocationIds:\[location\.id\]/);
  assert.match(source,/returnLocationId/);
 });
-test('production journey retains the demo transit stages and 140 percent riding scale',()=>{
+test('production journey retains transit stages, 100 percent ride scale and 110 percent speed',()=>{
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
- assert.match(source,/1\.4/);
+ assert.match(source,/const RIDE_SCALE=1;/);\n assert.match(source,/const TRAVEL_SPEED=\.374;/);\n assert.match(source,/waitForImage\(image\)/);\n assert.match(source,/Promise\.all\(\[\.\.\.this\.backgrounds,this\.parked,\.\.\.this\.walkFrames,\.\.\.this\.ride\.images\]/);
  assert.match(source,/onTransitScene:p=>this\.transit\(p\)/);
- assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
+ assert.match(source,/onArrival:p=>this\.arrival\(p\)/);\n assert.match(source,/querySelectorAll\?\.\('\.patinete-game-layer'\)/);\n assert.match(source,/this\.ride=null;this\.parked=null/);
  assert.match(source,/setPlayer\(\{x:r\.plan\.arrival\.anchor\.x-55,y:r\.plan\.arrival\.anchor\.y,facing:'right'\}\)/);
 });
 
