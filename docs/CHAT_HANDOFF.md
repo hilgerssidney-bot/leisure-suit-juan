@@ -2202,3 +2202,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Note: the portrait is visually covered by the new HUD overlay; the underlying PNG is not yet destructively edited. Inventory artwork cleanup remains a separate asset task.
 
 - Follow-up visual masking: added a dedicated opaque purple `#portrait-mask` across the full former portrait area (preserving the lower gold frame) so no part of Juan's old portrait remains visible around the SCORE/ACTION blocks. Commit: `f02b890b88f99fb8c23f6941765b6b5959beaabd`.
+
+
+## Speaker portrait simplified — 21 Dec 2026
+
+- Removed the separate border, panel gradient and drop shadow around Juan's speaker portrait in the lower status area.
+- The portrait now sits directly on the existing status-bar background, using contain sizing and bottom alignment; the speaker name remains directly beneath it.
+- No speaker/status element IDs, dialogue behavior, or outer status-panel geometry changed.
+- GitHub commit: `67dab3c2df40a5c314e84c5ece796071483a9531`.
+- Browser/visual verification remains pending.
