@@ -23,7 +23,7 @@
     if(actor.hidden)continue;
     const cfg=actor.def.roaming||{};
     if(actor.walkingOff){actor.x+=3.2;if(now-actor.lastFrameAt>=(actor.def.sprite.frameMs||170)){actor.frame=(actor.frame+1)%Math.max(1,actor.walk.length);actor.lastFrameAt=now;}const width=actor.idle&&actor.idle.naturalHeight?((actor.def.scale?.height||100)*actor.idle.naturalWidth/actor.idle.naturalHeight):80;if(actor.x-width/2>scene.size.width){actor.hidden=true;actor.walkingOff=false;}continue;}
-    if(now<actor.talkUntil){if(actor.talk.length&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame=(actor.frame+1)%actor.talk.length;actor.lastFrameAt=now;}continue;}
+    if(now<actor.talkUntil){if(actor.talk.length&&now-actor.lastFrameAt>=(actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)){actor.frame=(actor.frame+1)%actor.talk.length;actor.lastFrameAt=now;}continue;}
     if(actor.walking&&actor.path.length){
      const point=actor.path[0],dx=point.x-actor.x,dy=point.y-actor.y,distance=Math.hypot(dx,dy);
      if(distance<3.5){actor.x=point.x;actor.y=point.y;actor.path.shift();if(!actor.path.length){actor.walking=false;actor.nextAt=now+(cfg.minPauseMs||1800)+this.random()*((cfg.maxPauseMs||4200)-(cfg.minPauseMs||1800));}}
@@ -50,7 +50,7 @@
   }
   setHidden(sceneId,actorId,hidden=true){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.hidden=!!hidden;return true;}
   walkOff(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden)return false;actor.walkingOff=true;actor.walking=true;actor.path=[];actor.facing='right';actor.frame=0;actor.lastFrameAt=now;actor.talkUntil=0;return true;}
-  talk(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.talkUntil=now+1200;actor.frame=0;actor.lastFrameAt=now;actor.path=[];actor.walking=false;actor.nextIdleFrameAt=actor.talkUntil;return true;}
+  talk(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.talkUntil=now+(actor.def.sprite.talkDurationMs||((actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)*Math.max(1,actor.talk.length)));actor.frame=0;actor.lastFrameAt=now;actor.path=[];actor.walking=false;actor.nextIdleFrameAt=actor.talkUntil;return true;}
   draw(ctx,sceneId,scaleAt=()=>1,now=0){
    const scene=this.registry.get(sceneId);if(!scene)return;
    const actors=this.load(sceneId).filter(actor=>!actor.hidden).slice().sort((a,b)=>a.y-b.y);
