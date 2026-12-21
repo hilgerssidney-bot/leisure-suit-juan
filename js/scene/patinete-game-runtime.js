@@ -41,11 +41,11 @@
   }
   mountLayer(){
    const canvas=this.document.createElement('canvas');canvas.width=960;canvas.height=540;canvas.className='patinete-game-layer';canvas.setAttribute('aria-label','Patinete journey animation');
-   this.host.append(canvas);this.layer=canvas;this.ctx=canvas.getContext('2d');this.layer.style.display='block';
+   this.host.append(canvas);this.layer=canvas;this.ctx=canvas.getContext('2d');this.layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:auto;image-rendering:pixelated;';
   }
   animateTo(targetX,targetY,complete){
    this.phase=this.phase==='departure'?'departure':'approach';this.last=0;this.ride?.reset();
-   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;const dx=targetX-this.x,dy=targetY-this.y,d=Math.hypot(dx,dy),step=.34*dt;if(d<=Math.max(3,step)){this.x=targetX;this.y=targetY;this.draw();this.last=0;complete();return;}this.x+=dx/d*step;this.y+=dy/d*step;this.draw();this.raf=root.requestAnimationFrame(tick);};
+   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;if(this.phase==='departure')this.ride.update(dt);const dx=targetX-this.x,dy=targetY-this.y,d=Math.hypot(dx,dy),step=.34*dt;if(d<=Math.max(3,step)){this.x=targetX;this.y=targetY;this.draw();this.last=0;complete();return;}this.x+=dx/d*step;this.y+=dy/d*step;this.draw();this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
   transit(p){
