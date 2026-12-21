@@ -819,3 +819,9 @@ Last reconciled: 2026-12-20
 - [x] Remove Scene Lab name-based LOOK/PICK UP outcomes and use canonical actor IDs and shared approach points.
 - [ ] Browser-test Bedroom drawer/key pickup and Living Room orange pickup in both Game Runtime and Scene Lab.
 - [ ] Continue remaining name-based non-LOOK/non-PICK UP interaction outcomes after parity QA.
+
+
+## Living Room foreground visibility correction — 21 Dec 2026
+- [x] Remove the oversized foreground-occlusion rectangle that redrew the Living Room background over Juan and other scene content.
+- [x] Add a regression assertion preventing that broad occlusion region from returning.
+- [ ] Browser-test Juan walking across the full Living Room, including the route around the sofa, and confirm furniture/NPCs remain visible in front/behind the correct layers.
