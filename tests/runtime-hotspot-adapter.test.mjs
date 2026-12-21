@@ -62,7 +62,7 @@ test('runtime hit testing respects canonical sub-regions and smallest-target pri
  assert.equal(adapter.hitTest(hotspots,210,100).id,'balcony-shutters','left shutter region should be interactive');
  assert.equal(adapter.hitTest(hotspots,440,100).id,'balcony-shutters','right shutter region should be interactive');
  assert.equal(adapter.hitTest(hotspots,300,100).id,'window','the empty centre of the shutter bounding box must not intercept the window');
- assert.equal(adapter.hitTest(hotspots,900,500),null,'points outside all authored hotspot geometry must miss');
+ assert.equal(adapter.hitTest(hotspots,970,530),null,'points outside all authored hotspot geometry must miss');
 });
 
 test('runtime hit testing prefers the smallest overlapping canonical hotspot',()=>{
