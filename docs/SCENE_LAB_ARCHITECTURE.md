@@ -209,3 +209,13 @@ The first shared-schema slice is committed:
 - Scene Lab now places Bóbi and Nigel at the destination scene's authored spawns after the canonical transition.
 - Validation run #397 passed: 154 tests, 154 passed, 0 failed. GitHub Pages deployment run #1325 succeeded for commit `83ac1a0c62be906e6e570734683095e9d129dbfa`.
 - Browser-based interaction QA remains outstanding. The shared action definitions and automated coverage are in place, but the Bedroom puzzle and Living Room cupboard still need visual/manual testing in the deployed pages.
+
+
+## Shared canonical LOOK and PICK UP execution — 21 Dec 2026
+
+- Scene-authored hotspot lookState metadata supplies state-dependent LOOK suffixes through the shared action adapter. Bedroom furniture and the Living Room cupboard no longer need per-consumer name-to-state lookup tables.
+- Character LOOK descriptions are authored on canonical character interaction records and consumed by the actor hit results in Game Runtime and Scene Lab.
+- Pickup definitions identify their action IDs and availability conditions. The Brass Key is visible only while its drawer is open and before it has been collected; its inventory, score and puzzle flags are applied by the shared pickup action.
+- The Living Room orange bowl pickup and Garden flowerpot pickup refusal are canonical actions. Bedside furniture pickup feedback is authored as an action rather than branching on display names.
+- Scene Registry validates pickup action references, pickup geometry and state references. Automated tests cover pickup idempotency, state availability and state-aware LOOK descriptions.
+- Scene Lab also uses the shared hotspot adapter for authored approach points and actor routing. Browser interaction QA remains required; no visual/manual approval is implied.
