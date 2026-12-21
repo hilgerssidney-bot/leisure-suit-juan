@@ -114,6 +114,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
  getSceneId:()=>sceneIds[scene],
  getPlayer:()=>({x,y}),
+ setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;pendingInteraction=null;},
  onLock:()=>{patineteInputLocked=true;walking=false;path=[];pendingInteraction=null;document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
  onComplete:()=>{renderInventory();updateHud();say('Journey complete. '+flags.patineteCredits+' rides remaining.');},
