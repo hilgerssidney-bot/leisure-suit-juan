@@ -825,3 +825,8 @@ Last reconciled: 2026-12-20
 - [x] Remove the oversized foreground-occlusion rectangle that redrew the Living Room background over Juan and other scene content.
 - [x] Add a regression assertion preventing that broad occlusion region from returning.
 - [ ] Browser-test Juan walking across the full Living Room, including the route around the sofa, and confirm furniture/NPCs remain visible in front/behind the correct layers.
+
+
+## Playable scene transitions
+- [x] Wire canonical scene exits into the playable runtime. USE/OPEN on a hotspot overlapping an authored exit now walks Juan to the hotspot approach point and transitions to the authored destination entry point. Living Room ↔ Garden is covered in both directions. Automated regression tests and CI wiring added.
+- [ ] Verify Living Room → Garden and Garden → Living Room in the deployed playable game, including Juan's walk-up, scene change, entry position, and no collision/path failure. Source commits: c7317d6, 0114b8e, 75af58b, 7a61df6.
