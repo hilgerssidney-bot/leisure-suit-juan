@@ -58,7 +58,7 @@ test('runtime hit testing respects canonical sub-regions and smallest-target pri
  const bedroom=scenes.find(s=>s.id==='bedroom');
  const hotspots=adapter.buildRuntimeHotspots('bedroom',bedroom);
  const shutters=hotspots.find(h=>h.id==='balcony-shutters');
- assert.deepEqual(shutters.regions,[{x:185,y:18,w:52,h:230},{x:415,y:18,w:55,h:230}]);
+ assert.deepEqual(JSON.parse(JSON.stringify(shutters.regions)),[{x:185,y:18,w:52,h:230},{x:415,y:18,w:55,h:230}]);
  assert.equal(adapter.hitTest(hotspots,210,100).id,'balcony-shutters','left shutter region should be interactive');
  assert.equal(adapter.hitTest(hotspots,440,100).id,'balcony-shutters','right shutter region should be interactive');
  assert.equal(adapter.hitTest(hotspots,300,100).id,'window','the empty centre of the shutter bounding box must not intercept the window');
