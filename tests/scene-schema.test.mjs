@@ -174,7 +174,7 @@ test('MariCarmen animation assets and timing variants are canonical scene data',
 
 test('bedroom brass key pickup uses canonical scene coordinates and dimensions',()=>{
   const bedroom=scenes.find(scene=>scene.id==='bedroom');
-  assert.deepEqual(JSON.parse(JSON.stringify(bedroom.pickups.find(item=>item.id==='brass-key'))),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36},approach:[{x:185,y:470},{x:190,y:505}]});
+  assert.deepEqual(JSON.parse(JSON.stringify(bedroom.pickups.find(item=>item.id==='brass-key'))),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36},approach:[{x:185,y:470},{x:190,y:505}],actionId:'pick-up-brass-key',look:'A small brass key tucked inside the bedside drawer.',requiresStateKey:'drawer',requiresStateValue:'open',hiddenWhenFlag:'keyTaken'});
 });
 
 test('canonical pickup records and LOOK state descriptions reference declared scene actions and states',()=>{
