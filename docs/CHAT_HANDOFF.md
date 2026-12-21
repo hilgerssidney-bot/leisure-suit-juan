@@ -1722,3 +1722,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Scene Registry validates action IDs and item action references. Runtime hotspot adapter preserves itemActions.
 - Validation run #390 passed all 153 tests. GitHub Pages deployment run #1315 succeeded for commit `40df72fee597362b25b079b0501cc5f07523738e`.
 - No browser interaction QA is claimed yet. Next align Scene Lab's preview action handlers with the same shared adapter, then visually test the Bedroom puzzle and Living Room cupboard.
+
+
+## Shared Scene Lab and Game Runtime action adapter — 21 Dec 2026
+
+- Scene Lab and playable Game Runtime now execute the same canonical OPEN/CLOSE/USE/PULL/PUSH action definitions.
+- Scene Lab preserves canonical itemActions and uses the same Brass key transition to the Living Room's authored `start` entry point. Its preview-only legacy drawer/door callbacks and name-based state lookup were removed.
+- Scene Lab destination arrival now uses canonical entry-point coordinates and resets NPCs to their authored destination spawns.
+- Validation run #397 passed all 154 tests. GitHub Pages deployment run #1325 succeeded for commit `83ac1a0c62be906e6e570734683095e9d129dbfa`.
+- Browser interaction QA is still needed. Next verify the Bedroom puzzle and Living Room bookcase state in both published surfaces, then continue removing remaining name-based PICK UP/LOOK outcomes.
