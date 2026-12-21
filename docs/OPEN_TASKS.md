@@ -830,3 +830,9 @@ Last reconciled: 2026-12-20
 ## Playable scene transitions
 - [x] Wire canonical scene exits into the playable runtime. USE/OPEN on a hotspot overlapping an authored exit now walks Juan to the hotspot approach point and transitions to the authored destination entry point. Living Room ↔ Garden is covered in both directions. Automated regression tests and CI wiring added.
 - [ ] Verify Living Room → Garden and Garden → Living Room in the deployed playable game, including Juan's walk-up, scene change, entry position, and no collision/path failure. Source commits: c7317d6, 0114b8e, 75af58b, 7a61df6.
+
+
+## NPC movement and sprite polish
+- [x] Make roaming NPC navigation honor each character's authored collisionRadius. Increased Bóbi to 18 px and Nigel to 22 px; added navigation/runtime regression tests. Automated validation and deployment pending; visual route QA remains open.
+- [ ] Verify Bóbi and Nigel stay on the floor plane and clear all furniture in Living Room and Garden. Adjust walk polygons only against the actual background art if collision-radius tightening is insufficient.
+- [ ] Inspect Sergio_NPC_Assets_v01.zip source frames, identify the low-resolution/white-alpha fringe cause, and prepare clean transparent exports at game resolution. Do not replace source artwork until reviewed.
