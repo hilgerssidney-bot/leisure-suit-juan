@@ -19,6 +19,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-010 | Leo | Bon vivant; drinks, music and fiesta; friend of Juan and Sergio | To be documented | Concept sheet created; canon entry added |
 | NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
 | NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
+| NPC-013 | Begoña | Existing character; details to be transcribed from Library stylesheet | To be documented | Existing stylesheet found; register entry added |
 
 ### NPC-001 — Nigel
 
@@ -284,6 +285,25 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - The stylesheet is a concept/reference only, not a production-ready sprite package.
 
 
+
+---
+
+### NPC-013 — Begoña
+
+**Core identity**
+- Name: Begoña.
+- NPC ID in the current canonical register: NPC-013.
+- Age: 55 (from the Library stylesheet).
+- Role in the story: To be documented from the approved stylesheet and existing story material.
+- First appearance / scene: To be documented.
+- Status: Existing Library character stylesheet found; detailed record and gameplay role not yet transcribed.
+
+**Visual production**
+- Reference: Library file `NPC-005 Begona - Stylesheet.png`.
+- The filename carries the legacy label NPC-005. This conflicts with the current NPC Bible, which already assigns NPC-005 to Sergio. Preserve Sergio's established ID and use NPC-013 for Begoña in the canonical register; do not rename or renumber existing NPCs.
+- The Library stylesheet is the visual reference. Do not invent missing personality, relationships, occupation, outfits or gameplay details.
+
+
 ## ID and status conventions
 
 - Assign IDs sequentially: `NPC-001`, `NPC-002`, and so on. Never recycle an ID.
@@ -425,3 +445,5 @@ Copy this section for each new NPC.
 
 - 2026-12-21: Added Leo (NPC-010), Nico (NPC-011) and Bimba (NPC-012) to the confirmed cast register based on the user's explicit instruction. Recorded the established friend group (Juan, Sergio, Leo and Nico), character traits and Bimba's corrected brindle coat/no-white-muzzle design. Their generated sheets are concept references only; production assets and runtime integration are not implied.
 - 2026-12-21: Updated Leo's occupation to electrician at the user's direction. Electrical-repair, power, lighting or access-puzzle uses are recorded only as storyline possibilities, not approved plot canon.
+
+- 2026-12-21: Added Begoña after locating the existing Library stylesheet `NPC-005 Begona - Stylesheet.png` (age 55). The sheet's legacy NPC-005 label conflicts with Sergio's established NPC-005 ID in this Bible, so Begoña is registered as NPC-013 without renumbering existing characters. Her detailed traits and story role remain to be transcribed/confirmed.
