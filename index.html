@@ -76,6 +76,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/runtime-scene-actors.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
+<script src="js/scene/runtime-scene-exit-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
 <script>
 (()=>{
@@ -101,6 +102,7 @@ const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistr
 const runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
+const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAdapter({sceneRegistry});
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
@@ -188,6 +190,15 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}));return}
  if(verb==='TALK'){if(hit.talk)hit.talk();else if(hit.id&&hit.sprite){runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());say(hit.name+': “Good to see you, Juan.”')}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(['USE','OPEN'].includes(verb)){
+  const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
+  if(exit){
+   if(exit.travelMode!=='walk'){say(exit.unavailableFeedback||'That route cannot be travelled on foot.');return}
+   if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId)){say('Juan cannot get through that exit right now.');return}
+   say('Juan goes through '+exit.name+'.');
+   return;
+  }
+ }
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,say});
   if(result.handled)return;
