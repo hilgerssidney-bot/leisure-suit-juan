@@ -2200,3 +2200,5 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - HUD element IDs (`score-value`, `current-action`) are unchanged, preserving `updateHud()` behavior.
 - GitHub commit: `6c958dadf9c3d4a7376966fdb73fe9485dcbe49d`.
 - Note: the portrait is visually covered by the new HUD overlay; the underlying PNG is not yet destructively edited. Inventory artwork cleanup remains a separate asset task.
+
+- Follow-up visual masking: added a dedicated opaque purple `#portrait-mask` across the full former portrait area (preserving the lower gold frame) so no part of Juan's old portrait remains visible around the SCORE/ACTION blocks. Commit: `f02b890b88f99fb8c23f6941765b6b5959beaabd`.
