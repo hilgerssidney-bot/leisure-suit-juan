@@ -282,7 +282,7 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 
 - Approved dialogue layout: compact semi-transparent purple/gold overlay over the top of the scenery; do not resize the scene canvas.
 - Lower speaker/status panel remains dedicated to cues, clues and all game information.
-- Shared turn-based Dialogue Engine is integrated in the playable runtime. NPC line appears first, then contextual choices; choosing one shows Juan's reply, and Continue reveals the next NPC node. Conditional choices use live game flags; End conversation is always available.
+- Shared turn-based Dialogue Engine is integrated in the playable runtime. NPC line appears first, then contextual choices; choosing one immediately reveals the next NPC node without a second confirmation. Conditional choices use live game flags; End conversation is always available.
 - Sergio is the first migrated conversation using existing authored content. Other NPCs still need their authored dialogue data connected; do not claim all NPC dialogue is migrated.
 - Commits: b8fea87e engine, 40f7a63a tests, b4829385 initial integration, cfad4ea3 newline correction, e93be917 input guards.
 - Automated test execution, browser QA and deployment remain unverified.
