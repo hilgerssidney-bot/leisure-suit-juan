@@ -44,11 +44,20 @@ test('state aliases ending in Open resolve to the underlying canonical state def
  assert.equal(result.changed,true);
  assert.equal(states.bookcaseCabinet,'open');
 });
-test('door transition remains flag-gated while inventory combination handles actual travel',()=>{
+test('canonical item action transitions to the authored destination and entry point',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),messages=[],transitions=[];
+ const result=adapter.execute('bedroom','bedroom-door-transition',{item:'Brass key',flags:{roomkey:true},say:m=>messages.push(m),transition:(sceneId,entryId)=>{transitions.push([sceneId,entryId]);return true;}});
+ assert.equal(result.handled,true);
+ assert.deepEqual(transitions,[['living-room','start']]);
+ assert.match(messages[0],/swings open/);
+});
+test('canonical item action rejects the wrong item and preserves the locked response',()=>{
  const adapter=new Adapter({sceneRegistry:registry}),messages=[];
- assert.equal(adapter.execute('bedroom','bedroom-door-transition',{flags:{},say:m=>messages.push(m)}).blocked,true);
- assert.match(messages[0],/locked/);
- assert.equal(adapter.execute('bedroom','bedroom-door-transition',{flags:{roomkey:true},say:m=>messages.push(m)}).handled,false);
+ const wrong=adapter.execute('bedroom','bedroom-door-transition',{item:'Orange',flags:{roomkey:true},say:m=>messages.push(m),transition:()=>true});
+ assert.equal(wrong.handled,false);
+ const locked=adapter.execute('bedroom','bedroom-door-transition',{item:'Brass key',flags:{},say:m=>messages.push(m),transition:()=>true});
+ assert.equal(locked.blocked,true);
+ assert.match(messages.at(-1),/locked/);
 });
 test('unknown actions are safely left unhandled',()=>{
  const adapter=new Adapter({sceneRegistry:registry});
