@@ -1,0 +1,44 @@
+/* Data-driven, turn-based dialogue UI for Leisure Suit Juan. */
+(function(root){
+ 'use strict';
+ class DialogueEngine{
+  constructor({host,document:doc,onSpeaker=()=>{},onEnd=()=>{}}={}){
+   if(!host||!doc)throw new Error('DialogueEngine requires a host and document');
+   this.host=host;this.document=doc;this.onSpeaker=onSpeaker;this.onEnd=onEnd;this.active=false;this.dialogue=null;this.nodeId=null;this.stage='npc';this.panel=null;this.flags={};
+  }
+  start(dialogue,{flags={}}={}){
+   if(!dialogue||!dialogue.start||!dialogue.nodes?.[dialogue.start])throw new Error('Dialogue requires a valid start node');
+   this.flags=flags;this.dialogue=dialogue;this.active=true;this.nodeId=dialogue.start;this.stage='npc';this.renderNode();return true;
+  }
+  available(choice){return typeof choice.when!=='function'||!!choice.when(this.flags);}
+  renderNode(){
+   const node=this.dialogue.nodes[this.nodeId];if(!node)throw new Error('Unknown dialogue node: '+this.nodeId);
+   this.stage='npc';this.onSpeaker(node.speaker||this.dialogue.speaker||'NPC',node.portrait||this.dialogue.portrait||null);
+   this.render(node.speaker||this.dialogue.speaker||'NPC',node.text,(node.choices||[]).filter(c=>this.available(c)),false);
+  }
+  choose(index){
+   if(!this.active||this.stage!=='npc')return false;
+   const node=this.dialogue.nodes[this.nodeId],choices=(node.choices||[]).filter(c=>this.available(c)),choice=choices[index];
+   if(!choice)return false;
+   if(choice.setFlags)Object.assign(this.flags,choice.setFlags);
+   if(choice.end){this.end();return true;}
+   this.stage='player';this.onSpeaker('JUAN',null);
+   this.render('JUAN',choice.text||'…',[],true,()=>{this.nodeId=choice.next;this.renderNode();});
+   return true;
+  }
+  render(speaker,text,choices,showContinue,onContinue){
+   if(!this.panel){this.panel=this.document.createElement('section');this.panel.id='dialogue-overlay';this.panel.className='dialogue-overlay';this.panel.setAttribute('role','dialog');this.panel.setAttribute('aria-live','polite');this.host.append(this.panel);}
+   this.panel.replaceChildren();
+   const heading=this.document.createElement('div');heading.className='dialogue-speaker';heading.textContent=String(speaker).toUpperCase();
+   const line=this.document.createElement('p');line.className='dialogue-line';line.textContent=text;
+   const actions=this.document.createElement('div');actions.className='dialogue-choices';
+   if(showContinue){const next=this.makeButton('Continue',onContinue,'dialogue-continue');actions.append(next);}
+   else choices.forEach((choice,index)=>actions.append(this.makeButton(choice.label,()=>this.choose(index),'dialogue-choice')));
+   if(!showContinue)actions.append(this.makeButton('End conversation',()=>this.end(),'dialogue-end'));
+   this.panel.append(heading,line,actions);this.panel.hidden=false;
+  }
+  makeButton(label,action,className){const button=this.document.createElement('button');button.type='button';button.className=className;button.textContent=label;button.addEventListener('click',action);return button;}
+  end(){if(!this.active)return;this.active=false;if(this.panel){this.panel.hidden=true;this.panel.replaceChildren();}this.onSpeaker('JUAN',null);this.onEnd();}
+ }
+ root.LSJDialogueEngine=Object.freeze({DialogueEngine});
+})(typeof window!=='undefined'?window:globalThis);
