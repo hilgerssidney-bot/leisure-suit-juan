@@ -1788,3 +1788,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The earlier generated portrait/sprite board is also presentation material only. Do not crop it into individual animation assets.
 - The Library stylesheet `NPC-004 Sergio - Stylesheet.png` was located and is the authoritative approved character reference. Use its five outfit states and expression/pose information; do not rely on the generated concept to redefine Sergio.
 - The representative idle production frame remains pending. It must pass actual RGBA/alpha inspection and match the approved stylesheet and Juan's current visual direction before the user is asked to approve it.
+
+
+### Sergio idle representative candidate — 21 Dec 2026
+
+- Generated a new full-body idle candidate at 1024 × 1536 RGBA. This is a review candidate only, not a registered production canvas and not integrated into the game.
+- Pixel inspection confirmed a real alpha channel and transparent outer corners. A light-background composite was inspected; the previous dark vignette/white-checkerboard failure is not present in this candidate.
+- The candidate still requires explicit visual comparison/approval against the canonical Library stylesheet and Juan's approved current art direction. Do not mark the asset approved, game-ready or in-game approved yet.
+- Next gate: user review of this single representative frame. After approval, define its registered production canvas/anchor and create the rest of the approved outfit's individual frames. Preserve the generated original and all legacy Sergio source files.
