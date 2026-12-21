@@ -2148,3 +2148,6 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Set item image dimensions to 75% of each item button. Item buttons again fill the bar height; item width remains 17%.
 - Set horizontal gap to 3% as requested.
 - GitHub commit: `a2415c9f137f000ed567a2174b0dc99d6577ada5`. Visual verification remains pending.
+
+
+- Position correction after visual feedback: inventory strip moved down to `top: 13%` while retaining the original `height: 62%`. Item size remains 75%, gap remains 3%. Commit: `7943b49223322c213438df144bada84919f264dd`.
