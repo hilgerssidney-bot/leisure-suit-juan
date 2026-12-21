@@ -322,6 +322,8 @@ function createSceneLabHotspots(def){
    regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
    stateKey:source.stateKey,lookState:source.lookState,actions:source.actions,itemActions:source.itemActions
   };
+  const character=(def.characters||[]).find(actor=>actor.id===source.id);
+  if(character?.interaction?.look)hit.look=character.interaction.look;
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
 
