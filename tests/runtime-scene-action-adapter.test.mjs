@@ -72,3 +72,17 @@ test('canonical item action rejects missing transition targets and scene definit
  broken.hotspots.find(h=>h.id==='bedroom-door').itemActions['Brass key']='missing-item-action';
  assert.match(window.LSJSceneRegistry.SceneRegistry.validate(broken).join(' '),/references undeclared action missing-item-action/);
 });
+
+test('canonical pickup action adds inventory, score and puzzle flags exactly once',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),messages=[],inventory=[],flags={};
+ const pickup=adapter.execute('bedroom','pick-up-brass-key',{hit:{name:'Brass key'},flags,isOpen:()=>true,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),addScore:value=>{flags.score=(flags.score||0)+value;},setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
+ assert.equal(pickup.pickedUp,true);assert.deepEqual(inventory,['Brass key']);assert.equal(flags.score,10);assert.equal(flags.roomkey,true);assert.equal(flags.keyTaken,true);
+ const repeated=adapter.execute('bedroom','pick-up-brass-key',{hit:{name:'Brass key'},flags,isOpen:()=>true,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),say:m=>messages.push(m)});
+ assert.equal(repeated.unchanged,true);assert.equal(inventory.length,1);
+});
+test('canonical pickup availability and state-aware LOOK descriptions use authored state metadata',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),pickup=registry.get('bedroom').pickups[0];
+ assert.equal(adapter.isPickupAvailable('bedroom',pickup,{flags:{},isOpen:()=>false}),false);assert.equal(adapter.isPickupAvailable('bedroom',pickup,{flags:{},isOpen:()=>true}),true);
+ const drawer=registry.get('bedroom').hotspots.find(hit=>hit.id==='bedside-drawer');
+ assert.match(adapter.describe('bedroom',drawer,{isOpen:()=>true}),/drawer is open/);assert.match(adapter.describe('bedroom',drawer,{isOpen:()=>false}),/drawer is closed/);
+});
