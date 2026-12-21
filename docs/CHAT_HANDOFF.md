@@ -1881,3 +1881,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Export: `sergio_talk_04_rgba_candidate.png`, 1024 × 1536 RGBA. Kept the generated alpha channel and removed only alpha values <=10 to clear very faint background residue; antialiased edge alpha above 10 retained. Light and dark composite previews exported.
 - Candidate remains pending visual approval and comparative consistency QA. No game integration.
 - Talk set now has four distinct candidate frames, but none of talk 01–04 should be treated as final approved until visual review/registration. Idle 01 remains the only approved master. Walk cycle still outstanding. Full 13-frame ZIP is not complete.
+
+
+### Sergio interim upload package — 21 Dec 2026
+
+- Prepared `Sergio_Interim_Assets_PNG_ONLY.zip` for the user's interim Upload Manager upload before continuing the walk cycle.
+- ZIP was inspected after creation: exactly six entries, all PNG, no JSON/TXT/README/metadata or other file types.
+- Included: `sergio_idle_01_rgba_candidate.png` (1088×1600 RGBA), `sergio_idle_02_rgba_candidate.png` (1088×1600 RGBA), and `sergio_talk_01_rgba_candidate.png` through `sergio_talk_04_rgba_candidate.png` (each 1024×1536 RGBA).
+- Package is explicitly interim/staging only. Talk frames and idle 02 remain candidates; canvas sizes differ between idle and talk groups. Do not treat this ZIP as a complete animation set or integrate it as final runtime assets without the Upload Manager's staging semantics and later registration/QA.
+- Next: user uploads this six-PNG package to Upload Manager; then produce six walk frames as individual PNGs, align/QA registered canvases and prepare the final PNG/GIF-only package.
