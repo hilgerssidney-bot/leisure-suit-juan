@@ -1997,3 +1997,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - First `Validate Scene Lab` run on quest integration commit `1563041b7504b6045bed3ace9b179d55454054d0` failed at an unrelated stale assertion in `tests/scene-schema.test.mjs`: it expected only Bóbi to roam in Juan's Garden and asserted Nigel was absent, contradicting the already-approved change that Nigel also roams there.
 - Updated that regression test to expect both Bóbi and Nigel as roaming Garden pets (test-only correction, no scene behavior changed). Test correction commit: `dc927a66a4b1063005a0cabab1e8386b2f541dec`.
 - The validation workflow has not yet been observed passing on the corrected head. The deploy workflow for the original quest commit was cancelled after validation failure. Do not claim live deployment or browser QA.
+
+
+## 2026-12-21 · Sergio talk animation slowed
+- User reported Sergio's talk poses changing too rapidly. Runtime now reads a dedicated `talkFrameMs` cadence, separate from walking's `frameMs`.
+- Sergio is configured at 1500 ms per talk pose across four frames (6000 ms total); walking cadence remains unchanged. The talk duration is configurable per character via `talkDurationMs`.
+- Added/updated runtime timing coverage to verify the first pose holds through 1.5 seconds and advances afterward. Validation workflow still needs to be checked after these commits; no live visual QA claimed.
+- Commits: runtime `3768690edb3f96c43e7f119e8c8f217bb1a82acb`, Sergio config `ac9bbe227c77775907d70e5c97576f078210b769`, test `b273247cbcc31d0083f1675865763f0e0d1e3002`.
