@@ -1914,3 +1914,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Updated the canonical Sergio sprite definition in `data/scenes/scenes.js` to reference those exact uploaded filenames. Runtime now uses two idle frames, four talk frames and six walk frames. Existing actor renderer already consumes these arrays and uses the configured frame timing; no renderer rewrite was needed.
 - Commit: `7418d71e8935d4002548679387505849e2500ff7`.
 - User-reported Upload Manager import is recorded; Cloudflare KV per-file delivery and live browser playback have not been independently verified. Next: verify all twelve asset requests resolve and visually test idle/talk/walk in Outside Juan's Garden. Do not mark in-game approved until browser QA.
+
+
+## Orange inventory icon — 21 Dec 2026
+- Fixed the legacy runtime inventory renderer so the `Orange` item displays `assets/orange-inventory.png`, alongside the existing Brass Key icon mapping.
+- Added a new transparent 256×256 pixel-art orange icon. The Upload Manager package is `Orange_Inventory_Icon_v01.zip` and contains only `assets/orange-inventory.png`.
+- Runtime source change committed in `index.html` at `fe5a538c2e2906169cd1f09093180c7d9e70e695`. Asset import and live browser verification remain pending until the ZIP is applied through Upload Manager.
