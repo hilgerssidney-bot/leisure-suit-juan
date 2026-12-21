@@ -198,3 +198,14 @@ The first shared-schema slice is committed:
 - Added regression coverage for state changes, locked-door behavior, action message preservation, item matching, destination/entry-point resolution and action schema validation.
 - Scene Lab validation run #390 passed: 153 tests, 153 passed, 0 failed. GitHub Pages deployment run #1315 succeeded for commit `40df72fee597362b25b079b0501cc5f07523738e`.
 - This migrates the playable runtime's action execution. Scene Lab still has its own preview interaction handlers; shared execution between the preview and playable runtime remains a follow-up. No live browser interaction QA is claimed.
+
+
+## Shared Scene Lab and Game Runtime action execution — 21 Dec 2026
+
+- Scene Lab now loads the same `runtime-scene-action-adapter.js` as Game Runtime and dispatches canonical hotspot action IDs through it.
+- Scene Lab bridges its isolated preview flags to canonical object-state keys, including the Living Room bookcase state alias. The preview remains isolated from player save storage.
+- Scene Lab now carries canonical `itemActions` into its hotspot objects and uses the same Brass key transition action as Game Runtime. Both resolve the destination scene and entry point by stable IDs.
+- Removed Scene Lab's legacy bedside-drawer and bedroom-door `hit.use` callbacks and its name-based OPEN/CLOSE state mapping. The Bedroom door no longer has a hardcoded preview-only transition position.
+- Scene Lab now places Bóbi and Nigel at the destination scene's authored spawns after the canonical transition.
+- Validation run #397 passed: 154 tests, 154 passed, 0 failed. GitHub Pages deployment run #1325 succeeded for commit `83ac1a0c62be906e6e570734683095e9d129dbfa`.
+- Browser-based interaction QA remains outstanding. The shared action definitions and automated coverage are in place, but the Bedroom puzzle and Living Room cupboard still need visual/manual testing in the deployed pages.
