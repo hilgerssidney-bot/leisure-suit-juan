@@ -2074,3 +2074,6 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 - Follow-up: after ride completion, the production host now writes Juan's walking position to the authored arrival anchor (offset to the same standing position used by the demo) before removing the overlay. Main-game asset cache version was bumped. Commits: `78fe357e`, `6878f157`, `1be6b46b`.
 - Latest CI for main-game wiring commit `6878f157`: new patinete integration tests pass; overall Validate Scene Lab remains failed at 170/172 because of two unrelated existing assertions: runtime actor idle/talk frame expectation (test 76) and Scene Lab hardcoded NPC/player art path audit (test 135). Deploy job was cancelled by the validation gate. Do not claim production deployment or browser QA.
+
+
+- Final CI/deploy checkpoint: commit `b5740a9836712ce2fe4d212210c361f9ac88b7f7` passed Validate Scene Lab (run 468) and deployed successfully through Deploy Leisure Suit Juan (run 1482). The previous test failures were resolved with focused test corrections. The live game now contains the production patinete integration; visual/browser QA and an actual player journey still need confirmation.
