@@ -42,7 +42,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:cro
 #inventory::-webkit-scrollbar-track{background:#21132b}
 #inventory::-webkit-scrollbar-thumb{background:#b58a4d;border-radius:4px}
 #inventory .empty-slot{display:none}
- .inventory-arrow{position:absolute;top:18%;height:48%;width:5.5%;padding:0;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;z-index:110;cursor:pointer;touch-action:manipulation}.inventory-arrow:hover{filter:brightness(1.15)}.inventory-arrow:active{transform:none!important}#inventory-prev{left:62.5%}#inventory-next{right:1.5%}
+ .inventory-arrow{display:none;position:absolute;top:18%;height:48%;width:5.5%;padding:0;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;z-index:110;cursor:pointer;touch-action:manipulation}.inventory-arrow:hover{filter:brightness(1.15)}.inventory-arrow:active{transform:none!important}#inventory-prev{left:62.5%}#inventory-next{right:1.5%}#controls.has-inventory-overflow .inventory-arrow{display:block}
 button{appearance:none;position:relative;background:linear-gradient(180deg,#665075 0,#3b294a 48%,#25192f 100%);color:#f5e8ca;border:1px solid #b18b55;border-radius:2px;padding:7px 10px;margin:0;font:11px Georgia,serif;letter-spacing:.5px;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px 0 #fff3,inset 0 -2px 0 #100a17,0 2px 3px #0008;cursor:pointer;transition:filter .12s,transform .12s}
 button:hover{filter:brightness(1.25);border-color:#f0d48b}
 button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}#verbs .verb-button:active{transform:none!important}
@@ -148,6 +148,8 @@ function loadGame(){if(dialogueEngine.active)return;try{const d=JSON.parse(local
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
  const scrollInventory=direction=>{const step=Math.max(100,inventory.clientWidth*.72);inventory.scrollBy({left:direction*step,behavior:'smooth'});};
  inventoryPrev.addEventListener('click',()=>scrollInventory(-1));inventoryNext.addEventListener('click',()=>scrollInventory(1));
+ const updateInventoryScrollControls=()=>{const hasOverflow=inventory.scrollWidth>inventory.clientWidth+2;document.querySelector('#controls').classList.toggle('has-inventory-overflow',hasOverflow);inventoryPrev.disabled=!hasOverflow;inventoryNext.disabled=!hasOverflow;};
+ window.addEventListener('resize',updateInventoryScrollControls);
  document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 const speakerPortraits=new Map();
@@ -220,6 +222,7 @@ function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
  items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;const cardSuffix=item==='Patinete card'&&Number.isInteger(flags.patineteCredits)?' · '+flags.patineteCredits+' rides remaining':'';b.setAttribute('aria-label',item+cardSuffix);b.title=item+cardSuffix;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':item==='Patinete card'?'assets/characters/sergio/sergio-patinete-card.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-sergio-card-v2':'');im.alt='';b.append(im)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(dialogueEngine.active)return;selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+ requestAnimationFrame(updateInventoryScrollControls);
 }
 function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
 const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
