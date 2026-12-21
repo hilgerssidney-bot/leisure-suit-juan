@@ -1965,3 +1965,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Sergio was the only NPC missing a dedicated LOOK/TALK speaker portrait; the other NPC portraits remain unchanged.
 - Added `assets/characters/sergio/sergio-speaker-portrait.png` to Sergio's scene character sprite config. Scene Lab and the main game speaker panel now select Sergio's portrait during LOOK/TALK and restore Juan on return.
 - Portrait asset is prepared separately for Upload Manager import as a PNG-only ZIP. Runtime display still requires the user to import the ZIP; visual QA is pending.
+
+
+## 2026-12-21 · Sergio portrait visual correction
+- The first generated Sergio portrait did not follow the approved Library stylesheet and was rejected by the user. Do not use/import that version.
+- Recreated the portrait using Sergio's approved standard outfit: red shirt with black-and-gold flamenco embroidery, gold chain/medallion, thick moustache and goatee, slick dark hair, cigar, and heavyset face/build.
+- Replacement file keeps the already-wired runtime path `assets/characters/sergio/sergio-speaker-portrait.png`; no code change is needed for this asset replacement. PNG-only Upload Manager package: `Sergio_Speaker_Portrait_v02.zip`. Await user import and visual QA.
