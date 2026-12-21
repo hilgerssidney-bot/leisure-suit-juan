@@ -19,9 +19,8 @@
   }
   commitCompletedRide(travelCard){
    if(!travelCard||travelCard.valid!==true||!Number.isInteger(travelCard.credits))throw new Error('A completed travel card is required');
-   const current=this.readRideCard();
-   if(!current.valid||travelCard.credits!==current.credits-1)throw new Error('Ride credit state changed or was not decremented exactly once');
-   const flags=this.getFlags();
+   const current=this.readRideCard(),inventory=this.getInventory(),flags=this.getFlags();
+   if(!Array.isArray(inventory)||!inventory.includes('Patinete card')||flags?.sergioCardIssued!==true||current.credits<1||travelCard.credits!==current.credits-1||travelCard.credits<0)throw new Error('Ride credit state changed or was not decremented exactly once');
    flags.patineteCredits=travelCard.credits;
    this.onChange({ridesRemaining:travelCard.credits,cardEmpty:travelCard.credits===0});
    return this.readRideCard();
