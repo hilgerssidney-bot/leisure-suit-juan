@@ -20,9 +20,13 @@ on:
       - "js/scene/travel-manager.js"
       - "js/scene/patinete-navigation.js"
       - "js/scene/patinete-runtime-bridge.js"
+      - "js/scene/patinete-player-state.js"
+      - "tests/patinete-player-state.test.mjs"
       - "js/scene/patinete-boarding-animation.js"
       - "tests/patinete-boarding-animation.test.mjs"
       - "js/scene/patinete-actor-renderer.js"
+      - "js/scene/patinete-player-state.js"
+      - "tests/patinete-player-state.test.mjs"
       - "tests/patinete-actor-renderer.test.mjs"
       - "tests/patinete-ride-animation.test.mjs"
       - "patinete-preview.html"
@@ -141,4 +145,4 @@ jobs:
         with:
           node-version: 22
       - name: Validate scene schema and Scene Lab consumer
-        run: node --test tests/scene-connection-tester.test.mjs tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs tests/scene-connection-validation.test.mjs tests/world-registry.test.mjs tests/scene-world-index.test.mjs tests/scene-travel-editor.test.mjs tests/travel-manager.test.mjs tests/patinete-navigation.test.mjs tests/patinete-runtime-bridge.test.mjs tests/patinete-boarding-animation.test.mjs tests/patinete-actor-renderer.test.mjs tests/patinete-ride-animation.test.mjs tests/patinete-preview-page.test.mjs tests/patinete-route-preview.test.mjs tests/gameplay-state.test.mjs tests/runtime-gameplay-state-adapter.test.mjs tests/runtime-scene-state.test.mjs tests/runtime-scene-object-state.test.mjs tests/runtime-scene-state-layers.test.mjs tests/runtime-scene-visuals.test.mjs tests/runtime-scene-actors.test.mjs tests/runtime-hotspot-adapter.test.mjs tests/runtime-scene-action-adapter.test.mjs tests/runtime-scene-exit-adapter.test.mjs
+        run: node --test tests/scene-connection-tester.test.mjs tests/scene-schema.test.mjs tests/scene-lab-hotspot-consumer.test.mjs tests/scene-exit-editor.test.mjs tests/patinete-travel.test.mjs tests/scene-connection-validation.test.mjs tests/world-registry.test.mjs tests/scene-world-index.test.mjs tests/scene-travel-editor.test.mjs tests/travel-manager.test.mjs tests/patinete-navigation.test.mjs tests/patinete-runtime-bridge.test.mjs tests/patinete-player-state.test.mjs tests/patinete-boarding-animation.test.mjs tests/patinete-actor-renderer.test.mjs tests/patinete-ride-animation.test.mjs tests/patinete-preview-page.test.mjs tests/patinete-route-preview.test.mjs tests/gameplay-state.test.mjs tests/runtime-gameplay-state-adapter.test.mjs tests/runtime-scene-state.test.mjs tests/runtime-scene-object-state.test.mjs tests/runtime-scene-state-layers.test.mjs tests/runtime-scene-visuals.test.mjs tests/runtime-scene-actors.test.mjs tests/runtime-hotspot-adapter.test.mjs tests/runtime-scene-action-adapter.test.mjs tests/runtime-scene-exit-adapter.test.mjs
