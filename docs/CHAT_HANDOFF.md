@@ -1713,3 +1713,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added regression coverage; Scene Lab validation run #375 passed on ad72254da75748a1229863bc2d05319299d0e21a.
 - Deployment run #1287 was triggered automatically. Browser QA remains outstanding.
 - Next: migrate action outcomes from scene===0, object-name and state-key branches into explicit canonical action IDs and small runtime action adapters.
+
+
+## Canonical runtime action and inventory transition migration — 21 Dec 2026
+
+- Game Runtime now executes OPEN, CLOSE, USE, PULL and PUSH through scene-authored action IDs and definitions in `data/scenes/scenes.js`.
+- The Brass key combination is authored on the Bedroom door as an item action. Its transition targets `living-room` and entry point `start` by stable IDs, not by object-name pair or fixed scene index.
+- Scene Registry validates action IDs and item action references. Runtime hotspot adapter preserves itemActions.
+- Validation run #390 passed all 153 tests. GitHub Pages deployment run #1315 succeeded for commit `40df72fee597362b25b079b0501cc5f07523738e`.
+- No browser interaction QA is claimed yet. Next align Scene Lab's preview action handlers with the same shared adapter, then visually test the Bedroom puzzle and Living Room cupboard.
