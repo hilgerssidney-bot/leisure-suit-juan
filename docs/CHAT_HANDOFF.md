@@ -2017,3 +2017,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User confirmed Sergio's existing speaker portrait already appears during TALK but not LOOK. No new portrait asset is needed.
 - Updated the main runtime LOOK branch to explicitly set the active speaker to Sergio before and after rendering the LOOK response, matching the existing TALK behavior. The condition accepts either Sergio's canonical actor ID or display name.
 - Commit: `faa9b2fe86c297cac04fc33c2ff49d10702cd381`. Browser verification and deployment remain pending.
+
+
+## Patinete card inventory visibility fix — 21 Dec 2026
+
+- Inspected the user's uploaded `Sergio_Patinete_Card_v01.zip`: it contains exactly one PNG at the canonical path `assets/characters/sergio/sergio-patinete-card.png`. The image is 384×303 RGBA and its opaque artwork bounds nearly fill the canvas, so excessive transparent padding is not the cause of the one-pixel display.
+- The inventory renderer already gives icons 80% of the slot. The card URL was using the same long-lived asset query version as before the user imported the PNG, so a previously cached missing/old response is a plausible cause.
+- Added a card-only cache-busting query parameter to the image URL in both `index.html` and `scene-lab.html`; no shared icon sizing was changed.
+- Commits: `4068a7de` (main game), `2feaf2c8` (Scene Lab). Deployment and browser verification remain pending.
