@@ -2025,3 +2025,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The inventory renderer already gives icons 80% of the slot. The card URL was using the same long-lived asset query version as before the user imported the PNG, so a previously cached missing/old response is a plausible cause.
 - Added a card-only cache-busting query parameter to the image URL in both `index.html` and `scene-lab.html`; no shared icon sizing was changed.
 - Commits: `4068a7de` (main game), `2feaf2c8` (Scene Lab). Deployment and browser verification remain pending.
+
+
+## NPC speaker portraits on LOOK and TALK — 21 Dec 2026
+
+- Fixed the main game speaker panel to use each targeted character's configured `sprite.portrait` for LOOK and TALK, rather than a hard-coded Juan/Sergio switch.
+- TALK now checks whether a custom `hit.talk` is actually a function; actor dialogue text is handled as text, while the runtime actor talk animation is started for character actors.
+- Portrait assets remain the existing scene-configured assets; no new portraits were created.
+- Source commit: `58620bcb96a748baa6f3831758211eb3f641738c`.
+- GitHub Actions run association and browser QA are not yet available; do not claim deployed or visually verified.
