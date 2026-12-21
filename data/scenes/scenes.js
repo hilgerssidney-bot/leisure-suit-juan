@@ -29,14 +29,14 @@
       ],
       hotspots:[
         rect("bed","Bed",0,175,420,285,"A broad wooden bed with crisp white pillows and a deep blue cover. The mattress looks far too inviting."),
-        rect("bedside-table-hotspot","Bedside table",0,270,125,195,"A compact bedside cabinet. Its drawers have old brass pulls.",["LOOK","OPEN","CLOSE","USE","PICK UP"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}]}),
-        rect("bedside-drawer","Bedside drawer",8,365,105,75,"A brass-handled bedside drawer. Something small could easily be tucked inside.",["LOOK","OPEN","CLOSE","USE","PICK UP","PULL"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}],actions:{OPEN:"open-bedside-drawer",PULL:"open-bedside-drawer"}}),
-        rect("window","Window",237,32,178,215,"The blue shutters frame the unmistakable castle of Villena. Sunlight pours into the room.",["LOOK","OPEN","CLOSE"],{stateKey:"window",approach:[{x:440,y:425},{x:450,y:425}]}),
-        rect("balcony-shutters","Balcony shutters",185,18,285,245,"Blue wooden shutters stand open against the bright morning sky.",["LOOK","OPEN","CLOSE"],{regions:[{x:185,y:18,width:52,height:230},{x:415,y:18,width:55,height:230}],stateKey:"shutters",approach:[{x:440,y:425},{x:450,y:425}]}),
-        rect("dresser","Dresser",465,205,235,160,"A broad wooden dresser with brass handles and a large mirror.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430},{x:735,y:430}]}),
-        rect("dresser-drawers","Dresser drawers",485,255,100,100,"Three small drawers, each with a brass pull.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430}]}),
-        rect("wardrobe","Wardrobe",650,20,180,345,"A tall double-door wardrobe. The doors conceal Juan’s holiday wardrobe and a few mysteries.",["LOOK","OPEN","CLOSE"],{stateKey:"wardrobe",approach:[{x:620,y:430},{x:750,y:430}]}),
-        rect("bedroom-door","Bedroom door",845,35,115,335,"The heavy wooden bedroom door. The handle is on the room side; the lock looks sturdy.",["LOOK","OPEN","CLOSE","USE","PUSH"],{stateKey:"bedroomDoor",approach:[{x:780,y:470},{x:780,y:510}],actions:{USE:"bedroom-door-transition"}}),
+        rect("bedside-table-hotspot","Bedside table",0,270,125,195,"A compact bedside cabinet. Its drawers have old brass pulls.",["LOOK","OPEN","CLOSE","USE","PICK UP"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}],actions:{OPEN:"open-bedside-drawer",CLOSE:"close-scene-object",USE:"open-bedside-drawer"}}),
+        rect("bedside-drawer","Bedside drawer",8,365,105,75,"A brass-handled bedside drawer. Something small could easily be tucked inside.",["LOOK","OPEN","CLOSE","USE","PICK UP","PULL"],{stateKey:"drawer",approach:[{x:185,y:470},{x:190,y:505}],actions:{OPEN:"open-bedside-drawer",PULL:"open-bedside-drawer",USE:"open-bedside-drawer",CLOSE:"close-scene-object"}}),
+        rect("window","Window",237,32,178,215,"The blue shutters frame the unmistakable castle of Villena. Sunlight pours into the room.",["LOOK","OPEN","CLOSE"],{stateKey:"window",approach:[{x:440,y:425},{x:450,y:425}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object"}}),
+        rect("balcony-shutters","Balcony shutters",185,18,285,245,"Blue wooden shutters stand open against the bright morning sky.",["LOOK","OPEN","CLOSE"],{regions:[{x:185,y:18,width:52,height:230},{x:415,y:18,width:55,height:230}],stateKey:"shutters",approach:[{x:440,y:425},{x:450,y:425}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object"}}),
+        rect("dresser","Dresser",465,205,235,160,"A broad wooden dresser with brass handles and a large mirror.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430},{x:735,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object",USE:"open-scene-object"}}),
+        rect("dresser-drawers","Dresser drawers",485,255,100,100,"Three small drawers, each with a brass pull.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"dresser",approach:[{x:445,y:470},{x:520,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object",USE:"open-scene-object"}}),
+        rect("wardrobe","Wardrobe",650,20,180,345,"A tall double-door wardrobe. The doors conceal Juan’s holiday wardrobe and a few mysteries.",["LOOK","OPEN","CLOSE"],{stateKey:"wardrobe",approach:[{x:620,y:430},{x:750,y:430}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object"}}),
+        rect("bedroom-door","Bedroom door",845,35,115,335,"The heavy wooden bedroom door. The handle is on the room side; the lock looks sturdy.",["LOOK","OPEN","CLOSE","USE","PUSH"],{stateKey:"bedroomDoor",approach:[{x:780,y:470},{x:780,y:510}],actions:{OPEN:"open-bedroom-door",CLOSE:"close-scene-object",USE:"bedroom-door-transition",PUSH:"push-bedroom-door"}}),
         rect("bedroom-chair","Bedroom chair",805,335,155,205,"A woven wooden chair, currently guarding the corner.",["LOOK","USE"],{approach:[{x:760,y:470},{x:760,y:510}]}),
         rect("bedroom-rug","Bedroom rug",270,375,470,165,"A richly patterned rug. It softens the sound of Juan’s footsteps."),
         rect("wall-portrait","Wall portrait",115,40,75,150,"A rather confident holiday portrait. The subject seems to be enjoying the sunshine."),
@@ -49,6 +49,13 @@
         unavailableFeedback:"No go amigo"
       }],
       depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]},
+      actions:{
+        "open-scene-object":{type:"set-object-state",value:"open",alreadyMessage:"{name} is already open.",successMessage:"Juan opens the {name}."},
+        "close-scene-object":{type:"set-object-state",value:"closed",alreadyMessage:"The {name} is already closed.",successMessage:"Juan closes the {name}."},
+        "open-bedside-drawer":{type:"set-object-state",stateKey:"drawer",value:"open",alreadyMessage:"The drawer is already open. The brass key is inside.",successMessage:"The drawer slides open. Inside lies a small brass key. Someone has labelled it “NOT THE MINIBAR”."},
+        "open-bedroom-door":{type:"set-object-state",stateKey:"bedroomDoor",value:"open",requiresFlag:"roomkey",lockedMessage:"The bedroom door is locked. Juan needs a key.",alreadyMessage:"Bedroom door is already open.",successMessage:"Juan opens the bedroom door."},
+        "push-bedroom-door":{type:"say",message:"Juan gives the door a push. It does not budge. Perhaps there is another way."}
+      },
       states:{
         drawer:{initial:"closed",openAsset:null,visual:"logical-only"},
         dresser:{initial:"closed",openAsset:"assets/scenes/scene-01-bedroom/SC01_Dresser_Drawers_Open_Overlay.png"},
@@ -90,7 +97,7 @@
         rect("television","Television",35,220,105,145,"An old CRT television. It looks ready for a night of questionable programming."),
         rect("tv-cabinet","TV cabinet",0,330,180,145,"A sturdy wooden cabinet full of tapes and old electronics.",["LOOK","OPEN","CLOSE"]),
         rect("bookcase","Bookcase",390,125,255,235,"A crowded bookcase with novels, travel guides and a few suspiciously glossy magazines."),
-        rect("bookcase-cabinet","Bookcase cupboard",390,245,255,115,"The lower bookcase cupboard.",["LOOK","OPEN","CLOSE"],{stateKey:"bookcaseCabinetOpen",approach:[{x:650,y:380},{x:660,y:390}]}),
+        rect("bookcase-cabinet","Bookcase cupboard",390,245,255,115,"The lower bookcase cupboard.",["LOOK","OPEN","CLOSE"],{stateKey:"bookcaseCabinetOpen",approach:[{x:650,y:380},{x:660,y:390}],actions:{OPEN:"open-scene-object",CLOSE:"close-scene-object"}}),
         rect("lockbox","Small metal lockbox",495,285,50,38,"A small metal lockbox sits inside the open cupboard. Its brass keyhole is unusually clean. It belonged to Juan's father, but the lock will not yield.",["LOOK","OPEN","USE"],{approach:[{x:650,y:380},{x:660,y:390}]}),
         rect("castle-picture","Castle picture",870,60,90,165,"A framed view of Villena's castle, proudly watching over the room."),
         rect("potted-plant","Potted plants",0,150,185,215,"Several leafy plants soften the corners of the room."),
@@ -102,6 +109,10 @@
         {id:"exit-01",name:"Tuin",bounds:{x:682,y:110,width:130,height:207},destinationSceneId:"juans-garden",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"},
         {id:"exit-02",name:"Bedroom",bounds:{x:200,y:97,width:75,height:237},destinationSceneId:"bedroom",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"}
       ],
+      actions:{
+        "open-scene-object":{type:"set-object-state",value:"open",alreadyMessage:"{name} is already open.",successMessage:"Juan opens the {name}."},
+        "close-scene-object":{type:"set-object-state",value:"closed",alreadyMessage:"The {name} is already closed.",successMessage:"Juan closes the {name}."}
+      },
       states:{
         bookcaseCabinet:{initial:"closed",closedAsset:"assets/scenes/scene-02-living-room/SC02_Bookcase_Cabinet_Closed_Overlay.png",animation:{type:"crossfade",durationMs:220},visual:"base-art-is-open"}
       },
