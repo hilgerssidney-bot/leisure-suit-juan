@@ -768,3 +768,8 @@ Last reconciled: 2026-12-20
 - [x] Correct the hotspot miss-test coordinate after CI showed (900,500) is inside the canonical Bedroom chair bounds; the test now uses an off-scene point.
 - [x] Normalize the existing brass-key scene-schema fixture comparison across the VM realm.
 - [ ] Obtain a fresh green validation run for latest commit 7f136c9. Run #367 failed on the two test assertions above; run #368 tested an earlier commit before both corrections were present. Deployment run #1269 was cancelled during the commit sequence.
+
+
+### Final CI result — 21 Dec 2026
+- [x] Latest corrected migration/test commit 7f136c9 passed Scene Lab validation run #370.
+- [ ] Browser-test the deployed Bedroom shutter/window targeting and existing interaction set. Deployment run #1275 was cancelled; do not mark the visual migration verified until the hosted build is checked.
