@@ -47,6 +47,7 @@
       (s.walkable||[]).forEach((p,i)=>{if(!Array.isArray(p.points)||p.points.length<3)e.push('walkable['+i+'] needs at least 3 points')});
       (s.obstacles||[]).forEach((o,i)=>{if(!Array.isArray(o.points)||o.points.length<3)e.push('obstacles['+i+'] needs at least 3 points')});
       (s.objects||[]).forEach((o,i)=>{if(!o.id||!o.name)e.push('objects['+i+'] needs id and name');if(!o.anchor)e.push('objects['+i+'] needs an anchor');});
+      const pickupIds=new Set();(s.pickups||[]).forEach((pickup,i)=>{const at='pickups['+i+']';if(!pickup.id||!pickup.name)e.push(at+' needs id and name');if(pickup.id&&pickupIds.has(pickup.id))e.push(at+' duplicates pickup id '+pickup.id);if(pickup.id)pickupIds.add(pickup.id);if(!validRect(pickup.position&&{x:pickup.position.x,y:pickup.position.y,width:pickup.size?.width,height:pickup.size?.height}))e.push(at+' needs positive position and size');if(!pickup.actionId||!Object.prototype.hasOwnProperty.call(s.actions||{},pickup.actionId))e.push(at+' references undeclared action '+(pickup.actionId||''));if(pickup.requiresStateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},pickup.requiresStateKey))e.push(at+' references unknown state '+pickup.requiresStateKey);});
       const hotspotIds=new Set();
       const allowedVerbs=new Set(['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE']);
       (s.hotspots||[]).forEach((h,i)=>{
@@ -69,6 +70,7 @@
           else if(s.actions&&!Object.prototype.hasOwnProperty.call(s.actions,actionId))e.push(at+' item action '+item+' references undeclared action '+actionId);
         });
         if(h.stateKey&&!(s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey))&&!(h.stateKey.endsWith('Open')&&s.states&&Object.prototype.hasOwnProperty.call(s.states,h.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+h.stateKey);
+        if(h.lookState&&(!h.lookState.stateKey||!Object.prototype.hasOwnProperty.call(s.states||{},h.lookState.stateKey)||typeof h.lookState.open!=='string'||typeof h.lookState.closed!=='string'))e.push(at+' has invalid lookState metadata');
         (h.regions||[]).forEach((region,j)=>{if(!validRect(region))e.push(at+' region '+j+' needs positive bounds')});
         (h.approach||[]).forEach((p,j)=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))e.push(at+' approach '+j+' needs finite x and y')});
       });
@@ -109,11 +111,13 @@
       Object.entries(s.actions||{}).forEach(([id,action])=>{
         const at='actions.'+id;
         if(!id.trim())e.push('scene action needs a non-empty ID');
-        if(!action||!['say','flag-gated','set-object-state','transition'].includes(action.type))e.push(at+' has unsupported action type');
+        if(!action||!['say','flag-gated','set-object-state','transition','pickup'].includes(action.type))e.push(at+' has unsupported action type');
         else if(action.type==='say'&&(typeof action.message!=='string'||!action.message.trim()))e.push(at+' needs a message');
         else if(action.type==='flag-gated'&&(typeof action.requiredFlag!=='string'||!action.requiredFlag.trim()))e.push(at+' needs a requiredFlag');
         else if(action.type==='set-object-state'&&!['open','closed'].includes(action.value))e.push(at+' needs value open or closed');
         else if(action.type==='transition'&&(!action.requiredItem||!action.destinationSceneId||!action.targetEntryPointId))e.push(at+' needs requiredItem, destinationSceneId and targetEntryPointId');
+        else if(action.type==='pickup'&&action.item!==undefined&&typeof action.item!=='string')e.push(at+' item must be a string');
+        else if(action.type==='pickup'&&action.requiresStateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},action.requiresStateKey))e.push(at+' references unknown pickup state '+action.requiresStateKey);
         if(action&&action.stateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey)&&!(action.stateKey.endsWith('Open')&&Object.prototype.hasOwnProperty.call(s.states||{},action.stateKey.slice(0,-4))))e.push(at+' references unknown stateKey '+action.stateKey);
       });
       Object.entries(s.states||{}).forEach(([key,state])=>{
