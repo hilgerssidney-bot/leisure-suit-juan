@@ -1926,3 +1926,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User reported the orange name appeared but its icon still did not render after asset import and the first runtime mapping.
 - Root cause addressed: inventory icon images were assigned relative paths directly, bypassing the runtime asset URL helper used for Worker-served assets. Inventory icon `src` now uses `assetUrl(inventoryIcon)`.
 - Fix committed in `index.html` at `23bdddfc219d46ba245b49b0c96cc68fa16f3ca4`. Live deployment and browser verification are pending.
+
+
+## Sergio idle-frame registration correction — 21 Dec 2026
+- User clarified the two supplied garden screenshots show the two alternating idle frames, not idle versus talk.
+- Inspected the actual source PNGs from the current interim package. Both canvases are 1088×1600, but alpha bounds differed: idle 01 = (203,50)-(889,1536), idle 02 = (194,143)-(893,1568). This produced a 61 px visible-height difference and a 32 px foot-baseline difference.
+- Prepared `Sergio_Idle_Frames_Registered_v02.zip`: both frames remain 1088×1600, transparent RGBA, with matched visible height and common bottom/foot anchor. Idle 02 artwork was enlarged by 4.28% using nearest-neighbour scaling to match idle 01; idle 01 was repositioned without resampling. ZIP contains only the two PNGs under `assets/characters/sergio/`.
+- No runtime code or per-scene scale settings changed. Upload Manager import and in-game idle-cycle verification remain pending.
