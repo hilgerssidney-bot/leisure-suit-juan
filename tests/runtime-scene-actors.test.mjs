@@ -79,3 +79,12 @@ test('roaming actors pass their authored collision radius to navigation',()=>{
  assert.equal(checkedRadius,23);
  assert.equal(pathOptions.actorRadius,23);
 });
+
+test('NPC interaction points keep a comfortable conversation distance',()=>{
+ scene.characters[0].roaming.enabled=false;
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const hit=actors.hitTest('room',50,40,()=>1);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.x),[-40,140]);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.y),[50,50]);
+ scene.characters[0].roaming.enabled=true;
+});
