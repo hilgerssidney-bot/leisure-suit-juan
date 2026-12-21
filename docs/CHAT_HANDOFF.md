@@ -1697,3 +1697,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Validation run #367 reported two assertion failures: the new miss-test point (900,500) was actually inside the Bedroom chair hotspot, and the existing Brass Key fixture assertion compared a VM-created object directly with a host-realm object.
 - Corrected the hotspot test to use an off-scene coordinate and normalized the fixture with JSON round-tripping. Run #368 was for the earlier commit and did not include both corrections.
 - Latest test correction commit: 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d. Fresh CI confirmation is pending. The deployment run was cancelled during rapid successive commits; no live deployment or browser QA is claimed.
+
+
+## Final validation result — 21 Dec 2026
+
+- Scene Lab validation run #370 passed for corrected source/test commit 7f136c9b20a1f8a296f77f2c89a446ee6e9fed7d.
+- Deployment run #1275 was cancelled during the rapid commit sequence. The code and documentation are committed on main, but no live deployment or browser QA is claimed.
