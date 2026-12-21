@@ -1823,3 +1823,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - No new Sergio PNG has been integrated or uploaded to the game's asset paths. The approved idle master and legacy ZIP remain untouched.
 - Do not continue generating combined boards as a substitute for individual source frames. Resume only with a workflow that can reliably create one isolated full-body frame per output (or a manually authored/edited frame), then inspect actual RGBA alpha, transparent bounds and registered canvas before advancing to the next frame.
 - Current status: visual master approved; animation concepts explored; individual production frames not yet delivered; no game integration.
+
+
+### Sergio idle master cleaned export — 21 Dec 2026
+
+- Took the user-approved full-body idle artwork and exported an individual RGBA PNG with 32 px transparent safety padding on every side. No artwork scaling or redraw was applied.
+- Removed only alpha=1 stray speckles; retained all alpha >=2 for antialiased silhouette edges.
+- Verified export: 1088 × 1600 RGBA; alpha bounds above threshold 1 are x=203..888, y=50..1535; all four outer canvas edges are fully transparent.
+- This is the cleaned/padded idle master candidate, not yet a registered runtime asset. Anchor, intended in-game scale and actual scene QA remain outstanding.
+- Further generated single-character images so far repeat essentially the same idle pose; they are not accepted as talk frames. Do not count them as animation progress.
+- No live asset replacement. Talk and walk source frames still need genuine distinct poses and per-frame RGBA QA.
