@@ -84,3 +84,10 @@ Each scene definition owns:
 - Cloudflare Worker reads the same catalog through the static asset binding for both source-scene and destination-scene validation. Hard-coded scene allowlists were removed.
 - To add a future scene, add its catalog record and full canonical scene definition. Its per-scene cloud draft key is automatically `scene-exit-draft:v1:<sceneId>`. Existing keys are preserved.
 - This catalog does not create scene geometry or approve routes; those still require authored data and explicit project decisions.
+
+
+## Living Room foreground visibility correction — 21 Dec 2026
+
+- Removed the broad rectangular `foregroundOcclusion` region from the canonical Living Room scene. It covered a large lower-right area and `RuntimeSceneVisuals.drawForeground()` redrew the full background inside that polygon after Juan and NPCs were rendered, hiding actors and making scene elements appear to vanish behind an invisible layer.
+- Kept the authored walkable floor polygon, furniture obstacles, entry point and depth scaling unchanged. Existing scene-schema tests already verify the Living Room entry point and routes toward both the garden doors and bedroom side; the test now also guards against reintroducing the broad occlusion region.
+- Browser verification of the deployed Cloudflare game remains required. Do not claim the walkability/visual issue is fully resolved until Juan is moved around the whole Living Room in the live game.
