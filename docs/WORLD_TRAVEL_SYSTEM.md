@@ -540,3 +540,13 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - **Credits:** each completed scooter journey costs one credit, committed only after the ride and dismount complete. Cancelling destination selection consumes none. At 1 credit only the authored return location where Sergio issued the card is selectable. The 25th ride completes that return; the card then has 0 credits and is invalid.
 - **Persistence:** orange consumption, one-time card issuance, Sergio's departure and remaining credits must persist through save/load and scene re-entry. Never duplicate the card or trade.
 - **Implementation boundary:** narrative and intended state transitions are authored. The existing Living Room pickup uses display item name `Orange`, but its canonical inventory ID and GIVE adapter must be verified before wiring. Existing Travel Manager/Runtime Bridge are infrastructure only; the playable runtime still needs the inventory/card adapter, scooter-use gate and persistent state integration. Do not claim the quest is playable until these are implemented and tested.
+
+
+## Runtime implementation checkpoint — Sergio card quest (21 Dec 2026)
+
+- Main game `index.html` now opens a multi-choice Sergio conversation with repeatable smalltalk branches and the fruit clue.
+- Selecting Orange in inventory and clicking Sergio performs the one-time trade: removes `Orange`, adds `Patinete card`, stores `sergioCardIssued`, `sergioDeparted` and `patineteCredits=25` in the existing gameplay state/save snapshot, and triggers Sergio's walk-off.
+- The inventory currently displays the card as a text-labelled `25 CREDITS` item; dedicated card artwork is not yet authored.
+- `js/scene/runtime-scene-actors.js` now supports scripted walk-off and hidden actor state. Sergio remains hidden after save/load and scene re-entry when `sergioDeparted` is set.
+- **Not yet implemented:** scooter `USE` gating, passing the persistent card object into Travel Manager, synchronizing remaining credits back into gameplay state and inventory display, reserved last-ride return enforcement in the live game, and final ride return/reappearance behavior. Existing Travel Manager infrastructure is not yet wired to this player quest.
+- Validation workflows were queued for commit `1563041b7504b6045bed3ace9b179d55454054d0`; browser gameplay QA and user confirmation are still required.
