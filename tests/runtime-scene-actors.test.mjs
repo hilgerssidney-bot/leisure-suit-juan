@@ -44,6 +44,8 @@ test('runtime actor idle and talk animation timing comes from canonical sprite d
  const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
  actors.draw(ctx,'room',()=>1,1900);assert.equal(calls[0][0].src,'/idle-2.png');
  actors.talk('room','dog',2000);actors.update('room',2170,navigator);calls.length=0;actors.draw(ctx,'room',()=>1,2170);
+ assert.equal(calls[0][0].src,'/talk-1.png');
+ actors.update('room',3500,navigator);calls.length=0;actors.draw(ctx,'room',()=>1,3500);
  assert.equal(calls[0][0].src,'/talk-2.png');
  scene.characters[0].roaming.enabled=true;actors.update('room',4000,navigator);assert.equal(actors.load('room')[0].walking,true);
 });
