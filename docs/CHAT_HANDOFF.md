@@ -1890,3 +1890,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Included: `sergio_idle_01_rgba_candidate.png` (1088×1600 RGBA), `sergio_idle_02_rgba_candidate.png` (1088×1600 RGBA), and `sergio_talk_01_rgba_candidate.png` through `sergio_talk_04_rgba_candidate.png` (each 1024×1536 RGBA).
 - Package is explicitly interim/staging only. Talk frames and idle 02 remain candidates; canvas sizes differ between idle and talk groups. Do not treat this ZIP as a complete animation set or integrate it as final runtime assets without the Upload Manager's staging semantics and later registration/QA.
 - Next: user uploads this six-PNG package to Upload Manager; then produce six walk frames as individual PNGs, align/QA registered canvases and prepare the final PNG/GIF-only package.
+
+
+### Sergio interim package handoff — user reports Done, 21 Dec 2026
+
+- User confirmed completion after being given the corrected ZIP `Sergio_Interim_Assets_PNG_ONLY_assets_paths.zip`, whose entries use `assets/characters/sergio/` paths and PNG-only contents.
+- Record as user-reported Upload Manager step completed. The assistant has not independently inspected the Upload Manager per-file result or verified runtime delivery; do not claim those checkpoints as independently confirmed.
+- Next: proceed with the six distinct Sergio walk frames, keeping the approved identity/master and separate-frame RGBA QA. Prepare a final PNG/GIF-only ZIP with canonical `assets/characters/sergio/` paths after all required frames pass checks.
