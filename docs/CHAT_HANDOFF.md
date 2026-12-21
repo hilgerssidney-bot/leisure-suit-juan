@@ -1833,3 +1833,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - This is the cleaned/padded idle master candidate, not yet a registered runtime asset. Anchor, intended in-game scale and actual scene QA remain outstanding.
 - Further generated single-character images so far repeat essentially the same idle pose; they are not accepted as talk frames. Do not count them as animation progress.
 - No live asset replacement. Talk and walk source frames still need genuine distinct poses and per-frame RGBA QA.
+
+
+### Sergio animation completion request — 21 Dec 2026
+
+- User requested that the full Sergio animation package be completed before further handoff.
+- Deliver one ZIP containing only PNG and GIF files. No JSON, TXT, README, metadata files or other formats in the ZIP.
+- Required base-outfit frames: idle 3, talk 4, walk 6. Individual PNGs are authoritative; optional GIF previews must be built from those approved individual PNGs.
+- Do not claim completion until all 13 frames exist as separate files, have real alpha, identical registered canvases per animation, frame continuity/registration QA and the ZIP has been inspected to confirm only PNG/GIF entries.
