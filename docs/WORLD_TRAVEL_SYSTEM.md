@@ -550,3 +550,13 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - `js/scene/runtime-scene-actors.js` now supports scripted walk-off and hidden actor state. Sergio remains hidden after save/load and scene re-entry when `sergioDeparted` is set.
 - **Not yet implemented:** scooter `USE` gating, passing the persistent card object into Travel Manager, synchronizing remaining credits back into gameplay state and inventory display, reserved last-ride return enforcement in the live game, and final ride return/reappearance behavior. Existing Travel Manager infrastructure is not yet wired to this player quest.
 - Validation workflows were queued for commit `1563041b7504b6045bed3ace9b179d55454054d0`; browser gameplay QA and user confirmation are still required.
+
+
+## Player card state adapter — 21 Dec 2026
+
+- Added `js/scene/patinete-player-state.js` as the single bridge between Sergio's inventory card + saved gameplay flags and the reusable Travel Manager card contract.
+- A ride card is valid only when the inventory contains `Patinete card`, `sergioCardIssued` is true and `patineteCredits` is a positive integer.
+- A travel session receives a detached card value. Only a completed trip can be committed back; the adapter rejects duplicate, skipped or fabricated decrements and persists the new count to player flags.
+- Wired the adapter into the main runtime and added CI coverage for missing/invalid cards, exact one-credit commits and the zero-credit state.
+- Commits: adapter `63b15cc6`, tests `a4d3de24`, main runtime `a0272c95`, CI `41e9f2a2`.
+- This is the first production integration slice, not yet activation of scooter travel. The main runtime still needs the actual scooter hotspot action, approach/mount/departure/transit/arrival/dismount hooks, navigation callbacks and scene transition handling. Do not mark the full patinete system as live.
