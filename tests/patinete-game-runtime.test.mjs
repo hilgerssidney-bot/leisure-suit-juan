@@ -19,9 +19,9 @@ test('USE on the authored rental patinete starts the real card-backed journey',(
  assert.match(source,/discoveredLocationIds:\[location\.id\]/);
  assert.match(source,/returnLocationId/);
 });
-test('production journey retains transit stages, 100 percent ride scale and 110 percent speed',()=>{
+test('production journey retains transit stages, 85 percent ride scale and 110 percent speed',()=>{
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
- assert.match(source,/const RIDE_SCALE=1;/);
+ assert.match(source,/const h=460\*\.98\*\.81\*\.85;/);
  assert.match(source,/const TRAVEL_SPEED=\.374;/);
  assert.match(source,/waitForImage\(image\)/);
  assert.match(source,/Promise\.all\(\[\.\.\.this\.backgrounds,this\.parked,\.\.\.this\.walkFrames,\.\.\.this\.ride\.images\]/);
