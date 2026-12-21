@@ -2100,3 +2100,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Commits: engine b8fea87e, tests 40f7a63a, initial runtime integration b4829385, newline correction cfad4ea3, input lock e93be917.
 - Source checks confirm the overlay CSS, script load, engine initialization, Sergio engine entry and input guards are present. Automated test execution and browser/mobile visual QA have not yet been confirmed. No deployment was performed.
 - Next: execute the dialogue tests in CI, verify mobile/desktop in browser, then connect authored NPC dialogue data one character at a time. Do not imply all NPC scripts are already authored.
+
+
+## Patinette runtime corrections — 21 Dec 2026
+
+- Fixed first-use disappearance by preloading the source/transit backgrounds, parked scooter, walking frames and all eight ride frames before the runtime locks the scene or mounts its overlay. Failed asset loading now aborts cleanly and reports the error.
+- Reduced Juan's riding sprite scale from 140% to 100%; walking remains 100%.
+- Increased movement speed from 0.34 to 0.374 logical pixels per millisecond, exactly 110% of the previous speed. This applies consistently to approach/departure, transit and destination arrival.
+- Hardened repeated-use cleanup: remove any stale patinete overlay before mounting, close and release navigation, remove the canvas, clear animation/image references and reset animation handles on finish.
+- Updated the main-game USE handler for asynchronous startup and expanded runtime regression assertions.
+- Source commits: runtime `86b30ecc`, main-game handler `f49362db`, tests `207d3cdc`, test formatting correction `02fa6527`.
+- Automated CI and in-game browser verification are still pending. In particular, repeat the first-use and second-use sequence in the live game to confirm Juan stays visible and no duplicate scooter remains.
