@@ -1933,3 +1933,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Inspected the actual source PNGs from the current interim package. Both canvases are 1088×1600, but alpha bounds differed: idle 01 = (203,50)-(889,1536), idle 02 = (194,143)-(893,1568). This produced a 61 px visible-height difference and a 32 px foot-baseline difference.
 - Prepared `Sergio_Idle_Frames_Registered_v02.zip`: both frames remain 1088×1600, transparent RGBA, with matched visible height and common bottom/foot anchor. Idle 02 artwork was enlarged by 4.28% using nearest-neighbour scaling to match idle 01; idle 01 was repositioned without resampling. ZIP contains only the two PNGs under `assets/characters/sergio/`.
 - No runtime code or per-scene scale settings changed. Upload Manager import and in-game idle-cycle verification remain pending.
+
+
+## Orange inventory icon: Scene Lab renderer fix — 21 Dec 2026
+- User confirmed the orange still had no image after the legacy game renderer fix. Inspection found the user was testing Scene Lab, which has its own independent `renderInventory()` implementation in `scene-lab.html`.
+- Root cause: Scene Lab rendered an icon only for `Brass key`; there was no `Orange` mapping. Added `assets/orange-inventory.png` through the existing Worker `assetUrl()` helper.
+- Change committed in `scene-lab.html` at `fd18020179e8cbce4b392c58c2e800842b381780`. Main game inventory mapping remains in place. Need verify the Pages deployment and then test orange pickup in Scene Lab.
