@@ -4,21 +4,31 @@
  class PatineteGameRuntime{
   constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
-   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
+   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
   load(path){const image=new Image();image.src=this.assetUrl(path);return image;}
-  start(){
-   if(this.active)throw new Error('Patinete journey is already active');
+  waitForImage(image){
+   if(image.complete)return image.naturalWidth?Promise.resolve(image):Promise.reject(new Error('Patinete image failed to load: '+image.src));
+   return new Promise((resolve,reject)=>{image.addEventListener('load',()=>resolve(image),{once:true});image.addEventListener('error',()=>reject(new Error('Patinete image failed to load: '+image.src)),{once:true});});
+  }
+  async start(){
+   if(this.active||this.starting)throw new Error('Patinete journey is already active');
    const sceneId=this.getSceneId(),scene=this.scenes.get(sceneId),location=this.world.locations?.get?.(scene?.worldLocation?.id);
    if(!scene?.scooter?.present||!location||!location.scooterAccess)throw new Error('There is no authored patinete at this location');
    const card=this.card.createTravelCard();
    const scooter=scene.scooter,player=this.getPlayer();
+   this.starting=true;
    this.sceneId=sceneId;this.scene=scene;this.location=location;this.scooter=scooter;this.savedPlayer={...player};this.travelCard=card;
-   this.active=true;this.onLock();this.mountLayer();
-   this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background)),this.load(scene.background.src)];
-   this.parked=this.load(scooter.asset);
-   this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
-   this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path))});
+   try{
+    this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background)),this.load(scene.background.src)];
+    this.parked=this.load(scooter.asset);
+    this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
+    this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path))});
+    await Promise.all([...this.backgrounds,this.parked,...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
+   }catch(error){this.starting=false;this.onError(error);this.onStatus(error.message||String(error));throw error;}
+   this.starting=false;this.active=true;this.onLock();
+   this.host.querySelectorAll?.('.patinete-game-layer').forEach(layer=>layer.remove());
+   this.mountLayer();
    this.x=player.x;this.y=player.y;this.baseY=scooter.position.y;this.backgroundIndex=0;this.phase='approach';
    this.navigation=new LSJPatineteNavigation.MountedNavigation({document:this.document,onConfirm:id=>this.bridge.confirm(id),onCancel:()=>this.cancel()});
    this.bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({travelManager:new LSJTravelManager.TravelManager({worldRegistry:this.world,sceneRegistry:this.scenes}),navigation:this.navigation,
@@ -45,19 +55,19 @@
   }
   animateTo(targetX,targetY,complete){
    this.phase=this.phase==='departure'?'departure':'approach';this.last=0;this.ride?.reset();
-   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;if(this.phase==='departure')this.ride.update(dt);const dx=targetX-this.x,dy=targetY-this.y,d=Math.hypot(dx,dy),step=.34*dt;if(d<=Math.max(3,step)){this.x=targetX;this.y=targetY;this.draw();this.last=0;complete();return;}this.x+=dx/d*step;this.y+=dy/d*step;this.draw();this.raf=root.requestAnimationFrame(tick);};
+   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;if(this.phase==='departure')this.ride.update(dt);const dx=targetX-this.x,dy=targetY-this.y,d=Math.hypot(dx,dy),step=.374*dt;if(d<=Math.max(3,step)){this.x=targetX;this.y=targetY;this.draw();this.last=0;complete();return;}this.x+=dx/d*step;this.y+=dy/d*step;this.draw();this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
   transit(p){
    this.phase='transit';this.stage=p.stage;this.backgroundIndex=1+LSJPatineteTravel.TRANSIT_STAGES.findIndex(s=>s.id===p.stage.id);this.x=p.stage.entryEdge==='right'?1120:-160;this.y=510;this.last=0;this.ride.reset();
    const direction=p.stage.direction==='left'?-1:1;
-   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=direction*.34*dt;this.draw();if((direction<0&&this.x<-180)||(direction>0&&this.x>1140)){this.last=0;p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
+   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=direction*.374*dt;this.draw();if((direction<0&&this.x<-180)||(direction>0&&this.x>1140)){this.last=0;p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
   arrival(p){
    this.phase='arrival';this.stage=null;this.backgroundIndex=this.backgrounds.length-1;this.x=-160;this.y=p.plan.arrival.anchor.y;this.last=0;this.ride.reset();
    const target=p.plan.arrival.anchor.x;
-   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=.34*dt;this.draw();if(this.x>=target){this.x=target;this.last=0;this.draw();p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
+   const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=.374*dt;this.draw();if(this.x>=target){this.x=target;this.last=0;this.draw();p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
   draw(){
@@ -70,7 +80,7 @@
     const sprite=this.walkFrames.length?this.walkFrames[Math.floor((root.performance?.now?.()||0)/140)%this.walkFrames.length]:null;
     if(sprite?.complete&&sprite.naturalWidth){const h=460*.98*.81,w=h*sprite.naturalWidth/sprite.naturalHeight;c.drawImage(sprite,this.x-w/2,this.y-h,w,h);}
    }else if(['mounted','departure','transit','arrival'].includes(this.phase)){
-    const h=460*.98*.81*1.4;
+    const h=460*.98*.81;
     if(this.phase==='departure'||(this.phase==='transit'&&this.stage?.direction==='left')){c.save();c.translate(this.x*2,0);c.scale(-1,1);this.ride.draw(c,{centerX:this.x,footY:this.y+((434-425)*(h/434)),height:h});c.restore();}
     else this.ride.draw(c,{centerX:this.x,footY:this.y+((434-425)*(h/434)),height:h});
    }
@@ -79,7 +89,7 @@
    if(!this.active)return;const cancelled=this.bridge?.cancel();if(cancelled){this.x=this.savedPlayer.x;this.y=this.savedPlayer.y;this.finish();this.onStatus('Ride cancelled. No credit used.');}
   }
   finish(){
-   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.layer?.remove();this.layer=null;this.active=false;this.phase='idle';this.onUnlock();
+   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.navigation=null;this.layer?.remove();this.layer=null;this.ctx=null;this.ride=null;this.parked=null;this.walkFrames=[];this.backgrounds=[];this.bridge=null;this.active=false;this.starting=false;this.phase='idle';this.stage=null;this.raf=0;this.last=0;this.onUnlock();
   }
   fail(error){this.finish();this.onError(error);this.onStatus(error.message||String(error));}
  }
