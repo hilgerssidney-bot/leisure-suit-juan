@@ -224,7 +224,8 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Personality: Sociable, convivial and pleasure-loving; enjoys drinks and fiestas.
 - Style: Spanish character with a subtle gitano influence, as requested by the user.
 - Relationships: Friends with Juan and Sergio; also friends with Nico.
-- Other background, occupation and motivations: To be documented. Do not infer a specific profession from the concept sheet.
+- Occupation: Electrician.
+- Storyline potential: His electrical trade could make him useful in a future repair, power, lighting or access puzzle. These are possibilities only; no specific quest or scene dependency is canon yet.
 
 **Visual production**
 - Reference: Generated Leo character stylesheet concept, NPC-010.
@@ -423,3 +424,4 @@ Copy this section for each new NPC.
 - No talk or walk frames are approved by this export. The complete animation set remains in production.
 
 - 2026-12-21: Added Leo (NPC-010), Nico (NPC-011) and Bimba (NPC-012) to the confirmed cast register based on the user's explicit instruction. Recorded the established friend group (Juan, Sergio, Leo and Nico), character traits and Bimba's corrected brindle coat/no-white-muzzle design. Their generated sheets are concept references only; production assets and runtime integration are not implied.
+- 2026-12-21: Updated Leo's occupation to electrician at the user's direction. Electrical-repair, power, lighting or access-puzzle uses are recorded only as storyline possibilities, not approved plot canon.
