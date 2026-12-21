@@ -263,7 +263,7 @@ function performAction(hit,isKey){
  if(patineteInputLocked)return;
  if(dialogueEngine.active){say('Finish the conversation before choosing another action.');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
-  try{patineteGameRuntime.start();}catch(error){say(error.message||'Juan cannot use the patinette right now.');}
+  patineteGameRuntime.start().catch(error=>say(error.message||'Juan cannot use the patinette right now.'));
   return;
  }
  setSpeaker();
