@@ -839,7 +839,7 @@ Last reconciled: 2026-12-20
 
 
 ## Dialogue Engine rollout — 21 Dec 2026
-- [x] Add reusable data-driven turn-based Dialogue Engine with contextual choices, Juan reply stage, explicit Continue, live flag conditions and End conversation.
+- [x] Add reusable data-driven turn-based Dialogue Engine with contextual choices, one-click response advancement, live flag conditions and End conversation.
 - [x] Add compact purple/gold dialogue overlay over the existing scenery without changing the 960×540 scene canvas.
 - [x] Preserve the lower speaker/status panel for cues, clues and game information.
 - [x] Migrate existing Sergio conversation into dialogue node data without inventing new story facts.
