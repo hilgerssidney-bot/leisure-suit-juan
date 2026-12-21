@@ -2070,3 +2070,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added `tests/patinete-game-runtime.test.mjs` and included the module/test in Scene Lab CI filters and test command.
 - Commits: `f804011a` (runtime host), `7c723098` (main-game wiring), `58e5bbbb` (overlay/ride-out tuning), `7f7286ce` (asset cache + hover credits), `e5beb611` (CI), `e8577197` (integration test), `750f7280` (final-credit persistence).
 - Still required before calling this done: inspect CI results, run browser QA in the deployed game, confirm all demo images load, verify cancel and 25-to-0 persistence, and confirm the deployment. No deployment or browser QA is claimed here.
+
+
+- Follow-up: after ride completion, the production host now writes Juan's walking position to the authored arrival anchor (offset to the same standing position used by the demo) before removing the overlay. Main-game asset cache version was bumped. Commits: `78fe357e`, `6878f157`, `1be6b46b`.
+- Latest CI for main-game wiring commit `6878f157`: new patinete integration tests pass; overall Validate Scene Lab remains failed at 170/172 because of two unrelated existing assertions: runtime actor idle/talk frame expectation (test 76) and Scene Lab hardcoded NPC/player art path audit (test 135). Deploy job was cancelled by the validation gate. Do not claim production deployment or browser QA.
