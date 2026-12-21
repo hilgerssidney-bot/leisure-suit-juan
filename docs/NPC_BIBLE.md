@@ -304,3 +304,11 @@ Copy this section for each new NPC.
 - Only after the user approves the representative production frame, produce the complete applicable set as separate RGBA PNG frames, with clean alpha, consistent registered canvases, stable alignment, manifest and per-frame QA.
 - Do not overwrite or integrate the existing live Sergio assets until the complete replacement package passes asset QA and in-game scale verification.
 - Apply the project-wide `docs/NPC_ASSET_PRODUCTION_STANDARD.md` to Sergio and every future NPC.
+
+
+## Sergio production approval update — 21 December 2026
+
+- The user approved the representative Sergio idle candidate visually ("Perfect").
+- Status: **representative design/render approved; full asset production authorized and in progress**. This approval applies to the visual direction of the representative idle candidate, not to the complete animation package or game integration.
+- Technical export QA remains open. The 1024 × 1536 RGBA candidate has a genuine alpha channel and transparent corner pixels, but its alpha bounding box reaches the left canvas edge. Check for edge clipping/stray pixels and register a production canvas with safe transparent padding before treating it as a final source frame.
+- Preserve the approved candidate as the visual master for the red-shirt standard outfit. Produce individual frames and all other required assets in line with the NPC Asset Production Standard. Do not mark the complete package game-ready until all frame and in-game checks pass.
