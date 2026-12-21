@@ -1739,3 +1739,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Canonical scene data owns character LOOK text, Bedroom state descriptions, Brass Key pickup availability/effects, orange pickup and flowerpot pickup refusal.
 - Both Scene Lab and Game Runtime consume the same adapter methods. Pickup state, inventory, score and puzzle flags are supplied through callbacks so Scene Lab remains isolated from player saves.
 - Scene Lab actor LOOK and approach routing now use canonical IDs and the shared hotspot adapter. Automated validation run #416 passed (160 tests, 160 passed, 0 failed). GitHub Pages deployment run #1352 completed successfully. Browser interaction QA remains outstanding.
+
+
+## Living Room foreground visibility bug — 21 Dec 2026
+
+- User reported that Juan could not visibly walk in scenes beyond the Bedroom and that a large part of the Living Room was masked, with objects disappearing behind it.
+- Current GitHub source showed an oversized Living Room `foregroundOcclusion` quadrilateral spanning x=355..960 and y=365..455. `RuntimeSceneVisuals.drawForeground()` redraws the entire background clipped to each occlusion polygon after the actor render, so this region covered Juan/NPCs and any scene content in its area. Removed this broad region from `data/scenes/scenes.js`.
+- Kept Living Room walkable/obstacle geometry and the authored start point unchanged. Existing automated scene-schema checks already assert a walkable start and routes toward both the garden doors and bedroom side; added a regression assertion that the broad occlusion region stays absent.
+- Pending: run validation, deploy the Cloudflare Worker through its actual workflow, then browser-test movement and visibility across the full Living Room. Do not report the live issue resolved until those checks pass.
