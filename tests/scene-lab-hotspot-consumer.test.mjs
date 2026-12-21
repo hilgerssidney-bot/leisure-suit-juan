@@ -114,7 +114,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”'));
   assert.ok(html.includes('greeting.textContent=\'“Hola, Juan! Even een pauze van het tuinieren.”\''));
   assert.ok(html.includes("updateMaricarmen(now)"));
-  assert.ok(html.includes("'Bookcase cupboard':'bookcaseCabinetOpen'"));
+  assert.ok(html.includes("function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}"));
+  assert.ok(html.includes('runtimeSceneActions.execute(sceneIds[scene],actionId'));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
   assert.ok(!sceneData.includes('id:"el-pirata"'),'El Pirata must not be registered in Scene Lab');
