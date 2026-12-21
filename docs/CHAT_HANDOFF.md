@@ -1991,3 +1991,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - `js/scene/runtime-scene-actors.js` adds scripted rightward walk-off plus hidden actor support; the departed flag restores Sergio as hidden on save/load and scene re-entry.
 - Commits: runtime actor support `37ae552cae2667ff0bdfd79e6728cbcb5828e535`; main game integration `1563041b7504b6045bed3ace9b179d55454054d0`.
 - Not done: scooter USE gate, Travel Manager adapter using the saved credits, decrement/save synchronization, final reserved return ride and Sergio reappearance. Validation workflows were queued; browser visual/gameplay QA remains outstanding.
+
+
+## 2026-12-21 · Sergio quest validation follow-up
+- First `Validate Scene Lab` run on quest integration commit `1563041b7504b6045bed3ace9b179d55454054d0` failed at an unrelated stale assertion in `tests/scene-schema.test.mjs`: it expected only Bóbi to roam in Juan's Garden and asserted Nigel was absent, contradicting the already-approved change that Nigel also roams there.
+- Updated that regression test to expect both Bóbi and Nigel as roaming Garden pets (test-only correction, no scene behavior changed). Test correction commit: `dc927a66a4b1063005a0cabab1e8386b2f541dec`.
+- The validation workflow has not yet been observed passing on the corrected head. The deploy workflow for the original quest commit was cancelled after validation failure. Do not claim live deployment or browser QA.
