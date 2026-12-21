@@ -176,3 +176,10 @@ test('bedroom brass key pickup uses canonical scene coordinates and dimensions',
   const bedroom=scenes.find(scene=>scene.id==='bedroom');
   assert.deepEqual(JSON.parse(JSON.stringify(bedroom.pickups.find(item=>item.id==='brass-key'))),{id:'brass-key',name:'Brass key',position:{x:38,y:382},size:{width:54,height:36},approach:[{x:185,y:470},{x:190,y:505}]});
 });
+
+test('canonical pickup records and LOOK state descriptions reference declared scene actions and states',()=>{
+ const bedroom=scenes.find(scene=>scene.id==='bedroom');
+ assert.equal(bedroom.pickups[0].actionId,'pick-up-brass-key');assert.equal(bedroom.hotspots.find(h=>h.id==='bedside-drawer').actions['PICK UP'],'pick-up-bedside-furniture');assert.equal(bedroom.hotspots.find(h=>h.id==='bedside-drawer').lookState.stateKey,'drawer');
+ const living=scenes.find(scene=>scene.id==='living-room');assert.equal(living.hotspots.find(h=>h.id==='orange-bowl').actions['PICK UP'],'pick-up-orange');
+ const invalid=JSON.parse(JSON.stringify(bedroom));invalid.pickups[0].actionId='missing-pickup-action';assert.match(SceneRegistry.validate(invalid).join(' '),/references undeclared action/);
+});
