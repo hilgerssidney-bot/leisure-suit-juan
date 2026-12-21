@@ -110,7 +110,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('maricarmenSprite.gardeningPauseMs||5000'));
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
   assert.ok(html.includes("activeSpeaker=name;const isBobi="));
-  assert.ok(html.includes("then returns to her work shortly.','MARICARMEN'"));
+  assert.ok(sceneData.includes('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.'));
   assert.ok(html.includes('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”'));
   assert.ok(html.includes('greeting.textContent=\'“Hola, Juan! Even een pauze van het tuinieren.”\''));
   assert.ok(html.includes("updateMaricarmen(now)"));
