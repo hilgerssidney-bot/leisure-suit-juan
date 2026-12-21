@@ -1971,3 +1971,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The first generated Sergio portrait did not follow the approved Library stylesheet and was rejected by the user. Do not use/import that version.
 - Recreated the portrait using Sergio's approved standard outfit: red shirt with black-and-gold flamenco embroidery, gold chain/medallion, thick moustache and goatee, slick dark hair, cigar, and heavyset face/build.
 - Replacement file keeps the already-wired runtime path `assets/characters/sergio/sergio-speaker-portrait.png`; no code change is needed for this asset replacement. PNG-only Upload Manager package: `Sergio_Speaker_Portrait_v02.zip`. Await user import and visual QA.
+
+
+## 2026-12-21 · Sergio speaker portrait v03 imported
+- User confirmed Upload Manager import of `Sergio_Speaker_Portrait_v03_PURPLE_MATTE.zip` is done.
+- v03 replaces v02 at the existing asset path `assets/characters/sergio/sergio-speaker-portrait.png`. The portrait edge pixels were matted against the dark-purple speaker-panel background before the outer background was made transparent, reducing visible fringe pixels against the panel.
+- Main game and Scene Lab already point to this asset path. User import confirmed; visual browser QA of the final matte is still pending.
