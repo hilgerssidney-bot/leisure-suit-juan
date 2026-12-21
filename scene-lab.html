@@ -323,8 +323,7 @@ function createSceneLabHotspots(def){
   };
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
-  if(source.id==='bedside-drawer')hit.use=()=>{if(!flags.drawer){flags.drawer=true;say('The drawer slides open. Inside lies a small brass key.')}else say('The drawer is already open. The brass key is still inside.')};
-  if(source.id==='bedroom-door')hit.use=()=>{if(flags.roomkey){say('The bedroom door is unlocked. Its destination is not yet assigned in the playable runtime.')}else say('The bedroom door is locked. Juan needs a key.')};
+
   if(source.id==='sergio')hit.talk=()=>openSergioConversation();
   if(source.id==='bathroom-door')hit.use=()=>say('The bathroom is behind this door. Its interior will be authored as a separate scene.');
   if(source.id==='garden-doors')hit.use=()=>say('The garden is just outside. Its scene and arrival point are not connected yet.');
