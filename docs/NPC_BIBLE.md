@@ -1,6 +1,6 @@
 # Leisure Suit Juan — NPC Bible
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Purpose
 
@@ -16,6 +16,9 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-002 | Bóbi | Energie, slapstick en impulsieve ideeën | Scene 1 — slaapkamer (ambient roaming requirement) | Design approved |
 | NPC-003 | Clara | Verhaal-, puzzel- en romantisch personage | To be documented | Design approved |
 | NPC-004 | MariCarmen | Juan's friend with benefits | Juan's Garden · Villena | Design approved; full production authorized |
+| NPC-010 | Leo | Bon vivant; drinks, music and fiesta; friend of Juan and Sergio | To be documented | Concept sheet created; canon entry added |
+| NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
+| NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
 
 ### NPC-001 — Nigel
 
@@ -204,6 +207,82 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
+
+---
+
+### NPC-010 — Leo
+
+**Core identity**
+- Name: Leo.
+- NPC ID: NPC-010.
+- Age: 45.
+- Role in the story: Bon vivant; Juan and Sergio's friend. A companion for drinks, music and fiesta.
+- First appearance / scene: To be documented.
+- Status: Character concept and stylesheet created; production assets and in-game integration not started.
+
+**Character**
+- Personality: Sociable, convivial and pleasure-loving; enjoys drinks and fiestas.
+- Style: Spanish character with a subtle gitano influence, as requested by the user.
+- Relationships: Friends with Juan and Sergio; also friends with Nico.
+- Other background, occupation and motivations: To be documented. Do not infer a specific profession from the concept sheet.
+
+**Visual production**
+- Reference: Generated Leo character stylesheet concept, NPC-010.
+- Visual continuity: Clean-shaven; no beard and no moustache. Preserve this explicit user correction.
+- The stylesheet is a concept/reference only, not a production-ready sprite package.
+
+---
+
+### NPC-011 — Nico
+
+**Core identity**
+- Name: Nico.
+- NPC ID: NPC-011.
+- Age: 50.
+- Role in the story: Friend of Juan and Sergio; recurring social character.
+- First appearance / scene: To be documented.
+- Status: Character concept and stylesheet created; production assets and in-game integration not started.
+
+**Character**
+- Appearance: Bald, sun-tanned, with a small belly and a visible gap between his front teeth.
+- Behaviour: Often slightly tipsy.
+- Relationships: Friends with Juan and Sergio; also friends with Leo.
+- Personality, occupation and further background: To be documented.
+
+**Visual production**
+- Reference: Generated Nico character stylesheet concept, NPC-011.
+- Preserve the bald head, sun-tanned complexion, belly and distinctive gap between the front teeth.
+- The stylesheet is a concept/reference only, not a production-ready sprite package.
+
+---
+
+### NPC-012 — Bimba
+
+**Core identity**
+- Name: Bimba.
+- NPC ID: NPC-012.
+- Species: Galgo (Spanish sighthound).
+- Sex: Female.
+- Owner: Sergio.
+- First appearance / scene: Sergio's surroundings; exact first scene to be documented.
+- Status: Character concept and stylesheet created; production assets and in-game integration not started.
+
+**Character**
+- Appearance: Slender, athletic galga with a dark- and light-brown mottled/brindled coat. No white marking on the nose or muzzle.
+- Personality and behaviour: Always looking for an opportunity to run away. Curious, quick and difficult to keep contained.
+- Relationships: Sergio's dog; friendly/playful around Juan.
+- Age: Not specified.
+
+**Gameplay and interactions**
+- Recurring behaviour: Bimba is persistently looking for ways to escape. This is a potential recurring gameplay element, not yet a defined or implemented quest.
+- Specific triggers, locations, interactions and puzzle dependencies: To be documented.
+
+**Visual production**
+- Reference: Generated Bimba character stylesheet concept, NPC-012.
+- Canonical coat correction: dark- and light-brown mottled/brindled coat; no white around the nose/muzzle. This supersedes earlier lighter-brown/white-muzzle concepts.
+- The stylesheet is a concept/reference only, not a production-ready sprite package.
+
+
 ## ID and status conventions
 
 - Assign IDs sequentially: `NPC-001`, `NPC-002`, and so on. Never recycle an ID.
@@ -342,3 +421,5 @@ Copy this section for each new NPC.
 - Export: 1088 × 1600 RGBA PNG. Verified visible alpha bounds (threshold >1): x=203..888, y=50..1535. The outermost canvas border is fully transparent.
 - This is the cleaned, padded idle master candidate for the approved red-shirt outfit. It is not yet a registered runtime asset; runtime scale/anchor and in-game QA remain open.
 - No talk or walk frames are approved by this export. The complete animation set remains in production.
+
+- 2026-12-21: Added Leo (NPC-010), Nico (NPC-011) and Bimba (NPC-012) to the confirmed cast register based on the user's explicit instruction. Recorded the established friend group (Juan, Sergio, Leo and Nico), character traits and Bimba's corrected brindle coat/no-white-muzzle design. Their generated sheets are concept references only; production assets and runtime integration are not implied.
