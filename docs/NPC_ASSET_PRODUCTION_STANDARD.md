@@ -361,3 +361,50 @@ The phrase **“Akkoord op deze NPC”**, or an unambiguous equivalent, triggers
 The user does not need to repeat the asset checklist. Start with the approved character master, establish/verify the exact canvas dimensions against Juan and the current renderer, then produce and QA the complete applicable asset package.
 
 A style-sheet approval is not permission to change unrelated game code, replace Juan's approved assets, publish a deployment or alter story canon. Those actions retain their own approval requirements.
+
+
+## 8. Production quality gate: clean alpha, native detail and frame integrity
+
+This section is mandatory for every NPC production package and supplements the existing canvas, animation and QA rules.
+
+### 8.1 Source and rendering fidelity
+- Inspect the original source files and the current game renderer before creating replacement assets.
+- Preserve the approved character design. Improve rendering quality without changing identity, age, silhouette, body proportions, facial features, outfit, accessories or established story states.
+- Match the project's approved late-1990s illustrated adventure-game rendering direction and calibrate against the current Juan production assets. Do not substitute generic pixel art, photorealism, vector art or a materially different illustration style.
+- Do not describe an enlarged or sharpened low-resolution source as native high resolution. If source detail is insufficient, create a faithful new production rendering from the approved design reference and clearly record that it is a re-render, not a restoration of missing original pixels.
+- Never use a contact sheet, presentation sheet or generated multi-frame board as a source to crop production frames from.
+
+### 8.2 Alpha and edge quality
+- Every production sprite must be an RGBA PNG with genuine transparency outside the character.
+- No baked white, grey, coloured or scene-coloured matte may remain around the silhouette.
+- No checkerboard, presentation background, glow, drop shadow or halo may be baked into the transparent region. Character-intrinsic effects (for example cigar smoke) are allowed only when part of the approved design and must themselves have clean alpha.
+- Inspect RGB values along semi-transparent and boundary pixels against both light and dark test backgrounds. Remove matte contamination without erasing legitimate highlights, pale clothing, skin highlights or fine accessories.
+- Prefer clean anti-aliased alpha edges where consistent with the approved art treatment. Do not force binary transparency if it creates visible jagged edges.
+- Alpha QA must include a light-background preview and a dark-background preview at native size and intended in-game scale.
+
+### 8.3 Frame-by-frame production integrity
+- Generate and deliver every frame as an independent PNG at the registered canvas size. A sprite sheet or contact sheet is preview-only.
+- Maintain exact identity, outfit, accessories, body proportions, camera angle, lighting direction, outline treatment and relative scale across all frames.
+- For walk cycles, verify planted-foot contact, alternating gait, body bob, frame registration and loop seam. Do not accept duplicated or near-identical frames as a substitute for meaningful motion.
+- For idle and talk cycles, motion must be subtle and coherent. Keep mouth movement and gestures consistent with the approved face and body.
+- Re-open and inspect every exported frame. Verify dimensions, RGBA mode, alpha bounds, no clipping, no accidental background pixels and stable alignment.
+- Produce a manifest listing every frame filename, dimensions, animation group, frame order, duration, loop behaviour and QA status.
+
+### 8.4 Approval and integration gates
+1. Inspect source assets and record their dimensions, alpha mode and visible bounds.
+2. Produce one representative full-resolution frame for visual approval before rendering the complete batch when a substantial quality re-render is required.
+3. After approval, create the full set of individual frames and variants required by the approved brief.
+4. Run frame, alpha, registration and visual consistency QA.
+5. Keep original assets untouched. Store replacements in a separate versioned production folder until approved.
+6. Integrate only after the complete asset package passes QA; then test at actual game scale and against both light and dark scene regions.
+7. Do not call assets game-ready or in-game approved until the relevant technical checks and user visual approval have occurred.
+
+### 8.5 Sergio as the first quality-control case
+Sergio's existing ZIP package is a legacy source set containing 13 PNG frames (3 idle, 4 talk and 6 walk). Its low-resolution source frames and baked light edge contamination are the motivating example for this quality gate. Treat the approved Sergio stylesheet in the Library as the character-design authority; the ZIP is an existing animation/source package, not permission to redesign him.
+
+For Sergio's re-production:
+- Preserve his approved identity, heavyset build, face, moustache/goatee, cigar, jewellery and the five approved outfit states recorded in the NPC Bible. Do not invent new outfits or states.
+- Re-render from the approved stylesheet rather than merely enlarging the legacy PNGs.
+- Treat the first full-body idle frame as the representative quality approval frame.
+- After that frame is approved, produce the complete applicable animation set as separate transparent PNGs, not a single combined sheet.
+- Do not replace the live Sergio assets until all required frames, alpha checks, manifest and in-game scale QA are complete.
