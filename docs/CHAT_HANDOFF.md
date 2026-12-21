@@ -1939,3 +1939,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - User confirmed the orange still had no image after the legacy game renderer fix. Inspection found the user was testing Scene Lab, which has its own independent `renderInventory()` implementation in `scene-lab.html`.
 - Root cause: Scene Lab rendered an icon only for `Brass key`; there was no `Orange` mapping. Added `assets/orange-inventory.png` through the existing Worker `assetUrl()` helper.
 - Change committed in `scene-lab.html` at `fd18020179e8cbce4b392c58c2e800842b381780`. Main game inventory mapping remains in place. Need verify the Pages deployment and then test orange pickup in Scene Lab.
+
+
+## Inventory compact icon-only layout — 21 Dec 2026
+- User requested removing item names from the inventory to save space, with names available on hover.
+- Both `index.html` and `scene-lab.html` inventory renderers now omit visible text labels. Existing `title` and `aria-label` retain the item name for hover tooltip and accessibility. Inventory icons use more of the slot area.
+- Commits: main game `e39fec8158e0937e94a0654f7835bfd20dd7ee43`; Scene Lab `0f1987bbd26a00d03d9cffe2b294f0d64b8b542b`. Deployment/browser verification pending.
