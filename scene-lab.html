@@ -624,7 +624,7 @@ beginInteraction(hit,false);
 function loop(now){updateHud();draw(now);}
 idle.onerror=()=>{say('ASSET ERROR: Juan idle sprite failed to load. '+idle.src)};
 walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk frame '+(index+1)+' failed to load.');image.onload=()=>{if(image.naturalWidth<1||image.naturalHeight<1)say('ASSET ERROR: Juan walk frame '+(index+1)+' has invalid dimensions.')}});
-[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBobi,portraitNigel,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenFrames,...maricarmenGlamourWalk.right,...maricarmenGlamourWalk.left,...maricarmenBikiniWalk.right,...maricarmenBikiniWalk.left,maricarmenGlamourIdle,...sergioIdleFrames,...sergioWalkFrames,...sergioTalkFrames].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBobi,portraitNigel,portraitSergio,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenFrames,...maricarmenGlamourWalk.right,...maricarmenGlamourWalk.left,...maricarmenBikiniWalk.right,...maricarmenBikiniWalk.left,maricarmenGlamourIdle,...sergioIdleFrames,...sergioWalkFrames,...sergioTalkFrames].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
