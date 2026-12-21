@@ -36,7 +36,7 @@ test('runtime actor idle and talk animation timing comes from canonical sprite d
  scene.characters[0].roaming.enabled=false;
  scene.characters[0].sprite.idleFrames=['idle-1.png','idle-2.png'];
  scene.characters[0].sprite.idleFrameMinMs=900;scene.characters[0].sprite.idleFrameMaxMs=900;
- scene.characters[0].sprite.talkFrames=['talk-1.png','talk-2.png'];scene.characters[0].sprite.frameMs=170;
+ scene.characters[0].sprite.talkFrames=['talk-1.png','talk-2.png'];scene.characters[0].sprite.frameMs=170;scene.characters[0].sprite.talkFrameMs=170;
  const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage,random:()=>0});
  actors.update('room',1000,navigator);
  assert.equal(actors.load('room')[0].frame,0);
