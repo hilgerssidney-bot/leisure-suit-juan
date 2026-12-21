@@ -783,3 +783,16 @@ Last reconciled: 2026-12-20
 - [x] Scene Lab validation run #375 passed for commit ad72254da75748a1229863bc2d05319299d0e21a.
 - [ ] Confirm deployment run #1287 and browser-test Bedroom interactions after publication.
 - [ ] Continue migration of action outcomes and puzzle transitions into ID-based action adapters; preserve current save and gameplay behavior.
+
+
+## Runtime canonical action and item-transition migration — 21 Dec 2026
+- [x] Add shared runtime action adapter for canonical scene action IDs.
+- [x] Move bedroom drawer, window, shutters, dresser, wardrobe, bedroom door and Living Room bookcase cupboard OPEN/CLOSE behavior to scene action definitions.
+- [x] Move bedroom door PUSH response to canonical action data.
+- [x] Move Brass key + Bedroom door puzzle mapping to canonical hotspot itemActions.
+- [x] Resolve puzzle destination by scene ID and target entry-point ID rather than fixed runtime scene index.
+- [x] Validate declared action IDs, item action references and action definition shapes.
+- [x] Validation run #390: 153/153 tests passed.
+- [x] GitHub Pages deployment run #1315 succeeded for commit 40df72fee597362b25b079b0501cc5f07523738e.
+- [ ] Browser-test the deployed Bedroom drawer/door puzzle and Living Room bookcase state changes.
+- [ ] Move Scene Lab preview interaction handlers onto the same shared action adapter so the authoring preview and playable runtime execute identical action definitions.
