@@ -1857,3 +1857,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Exported as `sergio_talk_01_rgba_candidate.png`, 1024 × 1536 RGBA. Alpha extrema 0–255; non-empty bounds (130,48)–(893,1472). The white source matte was removed using edge-connected near-white background extraction; the exported image has real transparency and was composited for light/dark preview checks.
 - This is a technical candidate, not yet a final approved animation frame. Review silhouette and edge quality before counting it toward the final package. Keep it separate from live game assets.
 - Current confirmed package count remains 1 approved idle master plus 1 talk candidate pending review. Remaining idle, talk and walk frames are still outstanding. Do not claim all 13 are complete.
+
+
+### Sergio talk 02 candidate — 21 Dec 2026
+
+- Generated a distinct full-body two-handed explanatory gesture as a single image, then removed the baked checkerboard using edge-connected neutral-background segmentation.
+- Export: `sergio_talk_02_rgba_candidate.png`, 1024 × 1536 RGBA, alpha 0–255, visible bounds x=63..859, y=24..1443. Light and dark composite previews inspected.
+- This is a technical candidate only. It has not yet been accepted as a final animation frame or integrated into the game. Compare with talk 01 and the approved Sergio master for identity, scale and edge consistency before approval.
+- Confirmed status: idle master 01 approved; talk 01 candidate pending; talk 02 candidate pending; other required frames outstanding. No complete animation package or ZIP yet.
