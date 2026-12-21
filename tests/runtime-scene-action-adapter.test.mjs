@@ -47,7 +47,7 @@ test('state aliases ending in Open resolve to the underlying canonical state def
 test('door transition remains flag-gated while inventory combination handles actual travel',()=>{
  const adapter=new Adapter({sceneRegistry:registry}),messages=[];
  assert.equal(adapter.execute('bedroom','bedroom-door-transition',{flags:{},say:m=>messages.push(m)}).blocked,true);
- assert.match(messages[0],/needs a key/);
+ assert.match(messages[0],/locked/);
  assert.equal(adapter.execute('bedroom','bedroom-door-transition',{flags:{roomkey:true},say:m=>messages.push(m)}).handled,false);
 });
 test('unknown actions are safely left unhandled',()=>{
