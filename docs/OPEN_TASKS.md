@@ -796,3 +796,15 @@ Last reconciled: 2026-12-20
 - [x] GitHub Pages deployment run #1315 succeeded for commit 40df72fee597362b25b079b0501cc5f07523738e.
 - [ ] Browser-test the deployed Bedroom drawer/door puzzle and Living Room bookcase state changes.
 - [ ] Move Scene Lab preview interaction handlers onto the same shared action adapter so the authoring preview and playable runtime execute identical action definitions.
+
+
+## Shared Scene Lab and Game Runtime action execution — 21 Dec 2026
+- [x] Load the shared runtime scene action adapter in Scene Lab.
+- [x] Route Scene Lab OPEN, CLOSE, USE, PULL and PUSH through canonical action IDs.
+- [x] Preserve canonical itemActions in Scene Lab hotspot objects.
+- [x] Use the same Brass key transition definition and destination entry point as Game Runtime.
+- [x] Remove legacy Scene Lab bedside-drawer and bedroom-door callbacks and name-based object-state lookup.
+- [x] Restore NPCs to canonical destination spawns after a Scene Lab transition.
+- [x] Validation run #397 passed: 154/154 tests.
+- [x] GitHub Pages deployment run #1325 succeeded for commit 83ac1a0c62be906e6e570734683095e9d129dbfa.
+- [ ] Browser-test the deployed Bedroom drawer/door puzzle and Living Room bookcase cupboard in both Scene Lab and Game Runtime.
