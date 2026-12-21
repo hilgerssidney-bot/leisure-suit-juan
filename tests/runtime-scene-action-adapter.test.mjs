@@ -57,7 +57,7 @@ test('canonical item action rejects the wrong item and preserves the locked resp
  assert.equal(wrong.handled,false);
  const locked=adapter.execute('bedroom','bedroom-door-transition',{item:'Brass key',flags:{},say:m=>messages.push(m),transition:()=>true});
  assert.equal(locked.blocked,true);
- assert.match(messages.at(-1),/locked/);
+ assert.match(messages.at(-1),/unlock/);
 });
 test('unknown actions are safely left unhandled',()=>{
  const adapter=new Adapter({sceneRegistry:registry});
