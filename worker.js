@@ -186,6 +186,11 @@ async function sceneDraft(request,env,url,sceneId){
 async function publishSceneGameplay(request,env,url,sceneId){
  const key="scene-gameplay:v1:"+sceneId;
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
+ if(request.method==="GET"){
+  const sceneIds=await getSceneBible(env,url);
+  if(!sceneIds||!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available."},404,request);
+  try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),published:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not read published gameplay scene."},503,request)}
+ }
  if(request.method!=="POST")return sceneResponse({error:"Method not allowed."},405,request);
  if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
  const sceneIds=await getSceneBible(env,url);
