@@ -1,3 +1,13 @@
+## 2026-12-27 — Ferri scooter arrival mapped to entrance threshold
+
+- User reported Juan dismounting at Ferri, walking past the entrance, then transitioning to the interior.
+- Source audit found a hardcoded automatic walk target `(245,430)`, while the authored entrance exit bounds are `{x:175,y:140,width:130,height:225}`; the old target was 65px below the door's bottom edge.
+- Changed runtime to derive the approach from the exit bounds: centre X and 22px outside the bottom threshold, currently `(240,387)`. The interior transition is queued only when a valid path exists.
+- Aligned Ferri entrance object interaction and hotspot approach points to `(240,387)` and `(300,387)`.
+- Regression tests cover the derived anchor, matching interaction points, walkability and complete route. Workflow #628 passed 212 tests, 0 failures.
+- Commits: runtime `6a76430c`, scene data `6b237334`, tests `57fc7d03`, `177cdadf`, `8da79d67`.
+- Pages deployment #1803 succeeded for the runtime and scene-data changes. No live visual browser test was performed; verify Juan's feet at the actual artwork threshold before marking visual QA complete.
+
 ## 2026-12-27 — Runtime published-scene startup synchronization gate
 
 - Found a startup race: Game Runtime began accepting player input while published-scene GET requests and walkability-mask loads were still pending.
