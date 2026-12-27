@@ -45,3 +45,19 @@ test('transparent mask pixels are blocked and scenes without masks retain polygo
  assert.equal(navigator.isWalkable(scene,{x:15,y:15},0),false);
  assert.equal(navigator.isWalkable({...scene,id:'fallback-scene'},{x:15,y:15},0),true);
 });
+
+test('Bedroom bedside table is a hard navigation obstacle',async()=>{
+ const fs=await import('node:fs');
+ const vm=await import('node:vm');
+ const sceneContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),sceneContext);
+ const dataContext={window:sceneContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const bedroom=dataContext.window.LSJSceneData.find(item=>item.id==='bedroom');
+ assert.ok(bedroom.obstacles.some(item=>item.id==='bedside-table-footprint'));
+ const navigator=new SceneNavigator({cellSize:10,actorRadius:12});
+ assert.equal(navigator.isWalkable(bedroom,{x:62,y:450},12),false);
+ const path=navigator.findPath(bedroom,{x:500,y:500},{x:62,y:450});
+ assert.ok(path.length>0);
+ assert.ok(path.every(point=>navigator.isWalkable(bedroom,point,12)));
+});
