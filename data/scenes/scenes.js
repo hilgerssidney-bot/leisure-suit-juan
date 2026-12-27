@@ -133,6 +133,7 @@
         poly("garden-flower-bed",[{x:270,y:220},{x:665,y:220},{x:665,y:355},{x:270,y:355}]),
         poly("house-facade",[{x:0,y:0},{x:960,y:0},{x:960,y:115},{x:0,y:115}]),
         poly("left-garden-wall",[{x:0,y:115},{x:70,y:115},{x:70,y:360},{x:0,y:360}]),
+        poly("raised-tiled-planter",[{x:75,y:330},{x:245,y:330},{x:275,y:365},{x:275,y:485},{x:85,y:485},{x:65,y:455}]),
         poly("right-garden-wall",[{x:890,y:115},{x:960,y:115},{x:960,y:360},{x:890,y:360}])
       ],
       characters:[
