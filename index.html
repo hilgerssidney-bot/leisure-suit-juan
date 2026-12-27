@@ -277,6 +277,7 @@ function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
+runtimeSceneActors.setHidden("ferri-interior","jose",!!flags.ferriJoseDistractionUsed);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
