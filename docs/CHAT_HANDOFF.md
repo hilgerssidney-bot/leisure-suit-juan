@@ -2966,3 +2966,8 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Speaker portraits now use object-fit: contain, not cover, so José's full-body transparent master artwork is not cropped out of the small lower-left speaker frame.
 - Source commit: ecf2accf7b0b660bc980ad0446428c41edfb5ead; regression test commit: 9ae01df90bbc538e673f084334222c5e7b5daf34.
 - Deployment and live browser QA are still pending. Verify José LOOK text in the lower description strip with José's portrait visible; verify José TALK text only in the upper floating overlay with José's portrait visible; verify Juan reaches the customer-side position directly in front of José. Do not mark the fix complete until those three checks pass in the live Worker.
+
+
+## Correction: José approach target clarified — 27 Dec 2026
+
+The immediately preceding handoff note had the wrong staging instruction. The user's explicit requirement is that Juan walks to the CUSTOMER SIDE OF THE CASH REGISTER when he LOOKs at or TALKs to José. The target is now (600,432), matching the authored cash-register interaction point, not directly in front of José and not (430,435). Both LOOK and TALK use the same character approach selection in beginInteraction. LOOK remains in the lower description strip; TALK is routed through say() to the upper floating dialogue overlay. Both pass José's portrait path into setSpeaker. Source commit: 1a9d59a4feeacab45ffb8e567bc6bf685347cd69. Regression assertion commit: 1ec2db042d693ef97cefd4803bed44c7be13f21f. Validation, Cloudflare production deployment and visual QA remain outstanding.
