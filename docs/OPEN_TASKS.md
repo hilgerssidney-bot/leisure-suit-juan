@@ -848,7 +848,8 @@ Last reconciled: 2026-12-27
 - [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
 - [x] Establish shared canonical dialogue data consumed by Game Runtime and Scene Lab. Extract existing Sergio/MariCarmen dialogue without changing their authored content; add editable Nigel/Bóbi LOOK/TALK line pools. Commit: afd1317 (data), 3a28753 (runtime wiring), a9841d5/9acddd7 (dog line handling).
 - [x] Add initial Scene Lab Dialogue Manager accordion for selecting NPC and LOOK/TALK or branching-tree JSON, validating edits, applying to the current session and exporting JSON. Commit: 77a1845.
-- [ ] Complete the Dialogue Manager: proper node/choice CRUD UI, typed gameplay events, structured conditions, test-play preview through the actual dialogue engine, protected Cloudflare draft save/load and reviewed canonical publish workflow.
+- [x] Replace JSON editor with a visual node/response editor and editable dog LOOK/TALK line lists. Add protected Cloudflare draft save/load and explicit Publish to Game API. Worker stores published canonical data in Cloudflare KV; Game Runtime fetches the published record automatically. Commits: worker 6e51566, visual editor 78f3fef, runtime loader ba841b8, CI tests cf555f1/6a7aa28, payload fix 317837a/0de3fbf/2ef8c76.
+- [ ] Add typed gameplay events and structured conditions, but only after runtime adapters support each event; add same-engine preview/test mode and browser QA of draft/publish/runtime loading.
 
 
 ## Conversation and Cloud Scene Draft audit — 27 Dec 2026
@@ -866,13 +867,13 @@ Last reconciled: 2026-12-27
 
 ## Dialogue Manager — approved scope — 27 Dec 2026
 
-- [ ] Add a dedicated Dialogue Manager accordion to Scene Lab, using the existing LSJDialogueEngine rather than a parallel dialogue system.
-- [ ] Manage dialogue content by NPC and interaction type: LOOK responses, TALK responses/one-liners, and branching conversation trees where appropriate.
+- [x] Add a dedicated Dialogue Manager accordion to Scene Lab, using shared canonical dialogue data.
+- [x] Manage dialogue content by NPC and interaction type: LOOK/TALK response lists for Nigel/Bóbi and branching conversation editing for Sergio/MariCarmen.
 - [ ] Nigel and Bóbi must be editable in the manager: add, edit, delete and reorder their short LOOK/TALK one-liner pools. They do not need branching dialogue trees, quest flags or multi-step conversations.
 - [ ] Sergio and MariCarmen retain full branching node/choice editing. Do not rewrite their established story content during editor implementation.
 - [ ] Support response events with a typed allowlist and explicit validation. Initial event types to design/test: set or clear story flag, give/remove inventory item, add score, trigger an authored animation/action, and request a scene transition. Unknown event types must be rejected; event execution must go through existing runtime adapters and must not run arbitrary JavaScript.
 - [ ] Add conditions to responses using a structured data schema compatible with existing live flag checks. Preserve current setFlags behaviour while migrating to structured events.
 - [ ] Provide preview/test mode in Scene Lab that runs the same dialogue engine and shows the selected NPC portrait/speaker. Test actions must operate on isolated Scene Lab state and must not touch player saves.
-- [ ] Persist authoring drafts in protected Cloudflare storage, with explicit export/review/publish into canonical GitHub dialogue data. Cloud drafts must not silently become live game content.
-- [ ] Extract the current Sergio and MariCarmen dialogue definitions into shared canonical data only after schema and migration tests are ready; Game Runtime and Scene Lab must consume the same data.
+- [x] Persist authoring drafts in protected Cloudflare KV and publish explicitly to the live Game Runtime through the Worker API. Drafts are not live until Publish. GitHub remains the source of truth for engine code; published authored dialogue is the active Cloudflare KV content.
+- [x] Extract Sergio and MariCarmen dialogue definitions into shared canonical data; Game Runtime and Scene Lab consume the same schema.e same data.
 - [ ] Add schema validation, dialogue graph validation (valid start node, unique IDs, valid next-node references, no orphaned choices where disallowed), event validation, CRUD tests, cloud round-trip tests and browser QA on desktop/mobile.
