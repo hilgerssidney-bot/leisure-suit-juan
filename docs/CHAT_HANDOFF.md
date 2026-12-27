@@ -2725,8 +2725,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 
 ## Ferri first-tool test clarification — 27 Dec 2026
-- Scope is deliberately narrow: one fake request sends José to the stockroom once, creating a single test pickup opportunity for the adjustable wrench.
-- This is not a repeatable distraction system and must not be generalized across all Ferri merchandise.
-- The one-time opportunity is persistent across scene revisits and save/load.
-- The unpaid wrench must be returned before Juan can exit Ferri. The exit rule must not reset the distraction or make the wrench stealable again.
+- Juan chooses any one Ferri tool as his target, then one fake customer request sends José to the stockroom. There is only one distraction opportunity across all tools.
+- It is not a per-tool or repeatable distraction system. The one-time opportunity persists across scene revisits and save/load.
+- The unpaid chosen tool must be returned before Juan can exit Ferri. Returning it does not reset the distraction or permit another attempt.
 - Other Ferri tools remain governed by the approved ingredient-for-tool barter quest.
