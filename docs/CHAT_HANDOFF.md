@@ -2849,3 +2849,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 3. Reconcile stale OPEN_TASKS/NPC_BIBLE lines that still say José is not integrated, preserving historical entries.
 4. Investigate validation failures only after reading current CI logs and source.
 5. Keep docs/handoff current after substantive changes.
+
+
+## Empty-scene click defaults to walking — 27 Dec 2026
+
+- Updated the gameplay canvas click handler: when a click lands outside every hotspot and pickup, the active verb switches to WALK TO and Juan attempts to pathfind to the clicked floor position. This works even if LOOK, TALK, USE or another verb was selected.
+- The WALK TO button state and HUD are synchronized without showing a “WALK selected” dialogue line on every empty-space click. Changing to WALK clears any selected inventory item, matching the existing manual verb-switch behavior.
+- Hotspot and pickup clicks retain their existing interaction routing. If the clicked point has no valid route, the existing “Juan cannot find a clear route there” feedback is shown.
+- Runtime source commit: 2649a2ef9faa37457e2be60965ae6d9dca8eeddb.
+- Automated validation has not yet been confirmed for this commit. Live browser QA remains outstanding.
