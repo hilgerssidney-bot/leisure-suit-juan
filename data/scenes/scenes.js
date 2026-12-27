@@ -246,7 +246,7 @@
         rect("ferri-stockroom-door","Stockroom door",625,145,150,240,"A narrow doorway leads to the stockroom. José probably keeps the larger supplies back there.",["LOOK"])
       ],
       exits:[
-        {id:"exit-ferri-exterior",name:"Exit Ferri",bounds:{x:150,y:105,width:105,height:300},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way",availability:"",unavailableFeedback:""}
+        {id:"exit-ferri-exterior",name:"Exit Ferri",bounds:{x:150,y:105,width:105,height:300},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
       states:{},
       depth:{scaleByFootY:[{y:390,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
