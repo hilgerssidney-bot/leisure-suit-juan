@@ -376,3 +376,39 @@ For each major story beat, record:
 ### Interaction reliability note — 27 December 2026
 
 The bedroom Brass key interaction has two distinct supported paths: OPEN the door after the `roomkey` flag is acquired, or USE the Brass key on the door to execute `bedroom-door-transition`. The latter requires both the exact Brass key item and `roomkey`; neither path bypasses the puzzle gate. Runtime approach routing now expands beyond authored interaction points when blocked, with nearest-walkable target and start recovery. Implementation deployed; browser QA pending.
+
+
+### PZ-002 — Clara's special cocktail: first named ingredient — 27 Dec 2026
+
+**Newly approved story detail**
+- The first named ingredient José asks Juan to find for Clara's special love-potion cocktail is **Rosewater**.
+- José offers one legitimate Ferri tool for each ingredient Juan delivers. Rosewater therefore earns one tool when handed to José.
+- Rosewater's acquisition scene, source object/NPC, exact inventory art and remaining cocktail ingredients are not yet authored. Keep its source TBD; do not place it arbitrarily.
+- The cocktail is not complete after Rosewater alone. Clara's transformation remains gated on the full authored ingredient chain and preparation.
+
+**Ferri theft-to-barter beat**
+- Juan has no money and eyes the Ferri stock.
+- At the counter he can make one fake customer request. The request is randomly selected from ten deliberately impossible/misnamed tools; José goes to look in the stockroom.
+- While José is away, Juan may take exactly one real merchandise item. It enters inventory as unpaid stock.
+- When Juan attempts to leave Ferri, José calls him back, confiscates the unpaid item and removes it from inventory. The distraction and theft opportunity remain spent.
+- José then explains the Clara cocktail barter: bring him Rosewater, one ingredient for the special drink, and he will trade Juan a proper tool. One ingredient earns one tool.
+- This remains one theft attempt total, not one attempt per fake request or merchandise item.
+
+**Ten randomized fake requests**
+1. Left-handed Phillips screwdriver.
+2. Metric skyhook, size seventeen.
+3. Non-returning spirit level.
+4. Self-tightening loose screw.
+5. Glass-hammer replacement bulb.
+6. Unbent spiral nail, extra curly.
+7. Wireless extension cable.
+8. Reverse-threaded paintbrush.
+9. Waterproof chalk that dissolves in water.
+10. Invisible spirit level.
+
+**Implementation references**
+- `data/scenes/scenes.js`: Ferri action `fake-request-jose`, ten randomized request lines and one-shot flag.
+- `js/scene/runtime-scene-action-adapter.js`: random request selection and once-flag enforcement.
+- `index.html`: passes action flags into the adapter; Ferri exit confiscation and José's Rosewater barter dialogue.
+- `js/scene/ferri-shop-ledger.js`: unpaid merchandise removal.
+- Validation and live visual QA pending.
