@@ -396,13 +396,6 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
   try{const result=await scaleCloudRequest('GET');if(currentSceneDefinition()?.id!==sceneId)return;if(result.exists&&result.draft?.depth){const depth=result.draft.depth;const def=currentSceneDefinition();def.depth=def.depth||{};def.depth.actorScaleMultiplier=depth.actorScaleMultiplier;def.depth.npcScaleMultiplier=depth.npcScaleMultiplier;renderScaleEditor();scaleCloudStatus('Cloud scale loaded · '+sceneId+'.');}else scaleCloudStatus('No cloud scale saved for '+sceneId+'. Current scene values are unchanged.');}
   catch(error){scaleCloudStatus('Load failed · '+error.message);}
  }
- async function publishScaleGameplay(){
-  scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;
-  if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
-  scaleCloudStatus('Saving scale and publishing scene to gameplay…');
-  try{await scaleCloudRequest('PUT');const def=currentSceneDefinition();const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'POST',headers:{'x-asset-admin-password':scaleCloudPassword,'content-type':'application/json'},body:JSON.stringify({})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Publish failed');scaleCloudStatus('Saved to Gameplay · '+def.id+' · '+new Date(data.publishedAt).toLocaleString());}
-  catch(error){scaleCloudStatus('Gameplay save failed · '+error.message);}
- }
  async function saveScaleCloud(){
   if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
   scaleCloudStatus('Saving scale to Cloudflare…');
