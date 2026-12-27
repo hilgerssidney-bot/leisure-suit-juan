@@ -183,6 +183,21 @@ async function sceneDraft(request,env,url,sceneId){
   }
   try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),draft:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not load scene draft."},503,request)}
 }
+async function publishSceneGameplay(request,env,url,sceneId){
+ const key="scene-gameplay:v1:"+sceneId;
+ if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
+ if(request.method!=="POST")return sceneResponse({error:"Method not allowed."},405,request);
+ if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
+ const sceneIds=await getSceneBible(env,url);
+ if(!sceneIds||!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available for publishing."},404,request);
+ let payload;try{payload=await request.json()}catch{return sceneResponse({error:"Invalid publish request."},400,request)}
+ const draftRaw=await env.ASSET_STORE.get("scene-exit-draft:v1:"+sceneId);
+ const scaleRaw=await env.ASSET_STORE.get("scene-scale-draft:v1:"+sceneId);
+ let draft={},scale={};try{draft=draftRaw?JSON.parse(draftRaw):{};scale=scaleRaw?JSON.parse(scaleRaw):{}}catch{return sceneResponse({error:"A saved scene draft is invalid."},503,request)}
+ const published={format:"lsj-gameplay-scene-v1",sceneId,exits:draft.exits??null,obstacles:draft.obstacles??null,depth:scale.depth??null,worldLocation:draft.worldLocation??null,scooter:draft.scooter??null,publishedAt:new Date().toISOString()};
+ const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
+ try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null)},200,request)}catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
+}
 async function scaleDraft(request,env,url,sceneId){
   const key="scene-scale-draft:v1:"+sceneId;
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
@@ -313,6 +328,13 @@ export default {
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
     if (url.pathname === "/__updates/api/dialogues/draft" || url.pathname === "/__updates/api/dialogues/publish" || url.pathname === "/api/dialogues/published") return dialogueApi(request,env,url);
 
+    if (url.pathname.startsWith("/__updates/api/scenes/") && url.pathname.endsWith("/publish")) {
+      const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length,-"/publish".length));
+      if(request.method==="OPTIONS")return publishSceneGameplay(request,env,url,sceneId);
+      if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
+      if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
+      return publishSceneGameplay(request,env,url,sceneId);
+    }
     if (url.pathname.startsWith("/__updates/api/scales/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scales/".length));
       if(request.method==="OPTIONS")return scaleDraft(request,env,url,sceneId);
