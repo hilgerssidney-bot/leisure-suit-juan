@@ -2556,3 +2556,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 
 - Added the approved art-direction rule to `docs/PRODUCTION_RULEBOOK.md`: the castle is not a mandatory background element in every scene. Choose distant landmarks per scene viewpoint; some scenes show the castle, others a different relevant landmark or no prominent landmark. Record approved scene-specific views; do not infer geography/routes from background imagery.
 - Rulebook commit: `836dd7f80ec1f1115e5ea5460a5ca5e4c156667e`.
+
+
+## Sergio departed-character hotspot cleanup — 27 Dec 2026
+
+- Root cause: the animated Sergio actor was correctly hidden after his walk-off, but the Garden's separate canonical scene hotspot (`sergio`) remained in the static runtime hotspot array. Once the actor disappeared, clicks still hit that stale rectangle.
+- Runtime hotspot hit testing now supports excluding IDs; `hitAt()` excludes only Sergio's static hotspot in Juan's Garden when persistent flag `sergioDeparted` is true. Other Garden hotspots and Sergio's normal pre-departure interaction remain unchanged. The flag is already restored on save/load.
+- Added regression coverage for excluded character hotspots while preserving canonical scene data.
+- Code/test commits: pending CI and deployment.
