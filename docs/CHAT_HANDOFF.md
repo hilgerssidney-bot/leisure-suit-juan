@@ -2710,3 +2710,15 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Moved the exterior Ferri entrance hotspot, object anchor/approaches and `exit-ferri-interior` bounds to the central double-door artwork. Door bounds `(480,135,410,290)`; approach points `(650,455)` and `(730,455)`.
 - Updated `tests/navigation.test.mjs` to assert the authored entry is on the pavement in front of the door and reachable via the scene navigator.
 - Source commit `4fe8e8f0`; regression test commit `2118e7fd`. Validation workflow #658 and Pages deployment #1876 were queued at handoff. Verify both before claiming deployment. Browser visual QA remains required.
+
+
+## José's Ferri stock / Clara drink barter — 27 Dec 2026
+
+- User clarified that the six Ferri pickups are shop stock, not free starter tools. If Juan tries to leave with unpaid stock, José stops him, tells him to return the goods and they are removed from inventory.
+- User also established José's quest: he knows a magic drink that makes Clara a wild romantic beast; Juan must bring José the ingredients, and José rewards one tool per ingredient. Exact ingredients, source scenes and tool mapping are intentionally TBD, not invented.
+- Added js/scene/ferri-shop-ledger.js with the six Ferri merchandise entries and an idempotent unpaid-stock confiscation helper. Confiscation resets the pickup flag so the item can be found again. Paid tools are protected by per-item flags named ferriPaid_<pickupFlag>.
+- Updated index.html to load the ledger, show text labels for inventory items without dedicated icon art, and run José's confiscation dialogue before the Ferri exit transition.
+- Added tests/ferri-shop-ledger.test.mjs covering unpaid confiscation, paid-item retention, repeat attempts and pickup reavailability.
+- Updated PUZZLE_PLOT_BIBLE.md (PZ-002), NPC_BIBLE.md (José), SCENE_BIBLE.md, OPEN_TASKS.md and PROJECT_MEMORY.md.
+- Validation workflow #659 passed: 218 tests, 0 failures. Deployment #1888 was in progress at handoff; verify completion before claiming live.
+- Remaining: José's visible production actor and full conversation, exact ingredient list and source scenes, one-tool-per-ingredient reward exchange and paid flags, item-on-NPC GIVE, drink crafting and Clara state activation.
