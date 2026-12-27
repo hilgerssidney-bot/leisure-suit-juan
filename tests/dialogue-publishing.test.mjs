@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker.js';
+const origin='https://hilgerssidney-bot.github.io';
+function payload(){return {format:'lsj-dialogue-data-v1',dialogues:{sergio:{start:'start',nodes:{start:{text:'Hello',choices:[{label:'Bye',end:true}]}}},mariCarmen:{start:'start',nodes:{start:{text:'Hola',choices:[{label:'Bye',end:true}]}}},ambient:{nigel:{look:['Look'],talk:['Talk']},bobi:{look:['Look'],talk:['Talk']}}}}}
+function setup(){const values=new Map();const env={ASSET_ADMIN_PASSWORD:'secret',ASSET_STORE:{get:async key=>values.get(key)||null,put:async(key,value)=>values.set(key,value),delete:async key=>values.delete(key)},ASSETS:{fetch:async()=>new Response('{}',{status:404})}};return {env,values};}
+function req(path,method='GET',body=null,password='secret'){return new Request('https://leisure-suit-juan.hilgerssidney.workers.dev'+path,{method,headers:{origin,'x-asset-admin-password':password,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});}
+test('dialogue drafts are protected and publish becomes the public runtime record',async()=>{const {env,values}=setup();let response=await worker.fetch(req('/api/dialogues/published'),env);assert.equal(response.status,200);assert.equal((await response.json()).published,false);
+ response=await worker.fetch(req('/__updates/api/dialogues/draft','PUT',payload()),env);assert.equal(response.status,200);assert.ok(values.has('dialogue-data:draft:v1'));
+ response=await worker.fetch(req('/__updates/api/dialogues/publish','POST',payload()),env);assert.equal(response.status,200);assert.ok(values.has('dialogue-data:published:v1'));assert.equal(values.has('dialogue-data:draft:v1'),false);
+ response=await worker.fetch(req('/api/dialogues/published'),env);const result=await response.json();assert.equal(result.published,true);assert.equal(result.data.data.sergio.nodes.start.text,'Hello');});
+test('dialogue publishing rejects unauthorized, malformed and dangling-branch writes',async()=>{const {env}=setup();let response=await worker.fetch(req('/__updates/api/dialogues/draft','PUT',payload(),'wrong'),env);assert.equal(response.status,401);
+ const bad=payload();bad.dialogues.sergio.nodes.start.choices[0].next='missing';response=await worker.fetch(req('/__updates/api/dialogues/draft','PUT',bad),env);assert.equal(response.status,400);});
+test('Scene Lab uses visual controls and runtime fetches the published record',async()=>{const fs=await import('node:fs');const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.ok(lab.includes('dialogue-save-draft'));assert.ok(lab.includes('dialogue-publish'));assert.ok(!lab.includes('dialogue-content'));assert.ok(game.includes('/api/dialogues/published'));assert.ok(game.includes('await dialogueDataReady'));});
