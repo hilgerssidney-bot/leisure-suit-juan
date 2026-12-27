@@ -515,3 +515,12 @@ Copy this section for each new NPC.
 - Underappreciated member of the Vicentes band; has eyes for Clara. Music is character/backstory content, not shop décor. No guitar in Ferri interior.
 - User requested two animations: guitar playing (performed as a character animation in an appropriate context, not inside the shop) and walking behind the counter. José remains separate from the background art.
 - Current scene work adds only the Ferri location blockout. José sprite, portrait, dialogue and runtime interactions are not yet integrated.
+
+
+## NPC-014 José — revised stylesheet v3 candidate — 27 Dec 2026
+
+- New visual candidate sheet generated after the user requested Ferri be promoted to production and work continue on José.
+- Target traits retained: age 45; broad, sturdy shoulders/build; buzzcut; thick stubble; distinctive pointed nose with a relatively horizontal bridge; Ferri white-and-red workwear.
+- Sheet includes front/three-quarter/side/back turnarounds, five facial expressions, counter pose, side-view walk-cycle reference and a guitar-performance reference explicitly marked off-site only.
+- The guitar pose is character/backstory reference only. No guitar or musical instruments belong in Ferri shop scenery.
+- This is a combined visual stylesheet candidate, not approved transparent production sprite frames. User approval is still required before frame extraction/animation production. Preserve stable foot anchors and registered canvas dimensions when producing individual RGBA frames.
