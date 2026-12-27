@@ -1039,3 +1039,17 @@ Last reconciled: 2026-12-27
 - [x] Add navigation regression for the return entry and reachable approach.
 - [ ] Verify validation workflow #658 and Pages deployment #1876.
 - [ ] Manually test leaving Ferri Interior and confirm Juan appears centered in front of the exterior double doors without clipping into the storefront or standing too far away.
+
+
+## José / Clara special drink and Ferri barter quest — 27 Dec 2026
+
+- [x] Make inventory items without dedicated icon art visible by rendering their names in the inventory slots.
+- [x] Add a Ferri merchandise ledger for the six shop pickups.
+- [x] On attempted exit, have José object to unpaid stock, remove it from inventory and restore its pickup availability.
+- [ ] Add José as a visible scene actor with approved production sprite, talk/idle/walk animation and portraits.
+- [ ] Author José's branching conversation explaining the special drink and the ingredient-for-tool barter.
+- [ ] Decide and document the exact drink ingredient list and source scene for each ingredient.
+- [ ] Map one specific tool reward to each ingredient and implement one-time handovers, paid flags and inventory feedback.
+- [ ] Implement item-on-José GIVE interactions with contextual wrong-item feedback.
+- [ ] Implement drink crafting/preparation and Clara's state activation only after the complete recipe is assembled and delivered.
+- [ ] Test confiscation, paid-tool persistence, repeat handovers, save/load, wrong ingredients and softlock safety.
