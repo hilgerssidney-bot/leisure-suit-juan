@@ -2550,3 +2550,9 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Garden pot ambiguity remains unresolved. Current audit says the pot only gives a LOOK clue and blocks PICK UP; no pot-lift, Crowbar use, Ring reveal or pickup logic is implemented in canonical scene data/runtime.
 - No gameplay code changed. Browser QA and save/load verification remain outstanding where stated.
 - Bible commit: `e96ac26b3afaeb96c980289bdb7a4d68a5c42424`.
+
+
+## Scenic landmark variety rule — 27 Dec 2026
+
+- Added the approved art-direction rule to `docs/PRODUCTION_RULEBOOK.md`: the castle is not a mandatory background element in every scene. Choose distant landmarks per scene viewpoint; some scenes show the castle, others a different relevant landmark or no prominent landmark. Record approved scene-specific views; do not infer geography/routes from background imagery.
+- Rulebook commit: `836dd7f80ec1f1115e5ea5460a5ca5e4c156667e`.
