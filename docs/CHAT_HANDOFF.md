@@ -2751,3 +2751,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Still TBD: ticket source, washing location/method, sources for the four remaining materials, exact crafting interactions and IDs, final assembly, dialogue/clues and parade mission payoff.
 - Do not add separate buttons/thread/scissors/etc. as inventory items. Keep this quest separate from José's Clara-drink barter.
 - Superseded: knight helmet, Ferri bucket and hammer are not part of this costume quest.
+
+
+## José v3 production checkpoint — 27 Dec 2026
+
+- User approved José v3 visual design and explicitly authorised production (`agreed`, then `go`).
+- Re-checked current `main` and the production standard. Project art direction is polished, hand-painted late-1990s point-and-click artwork, not pixel art. Juan front-idle reference is 360×540; this is a calibration reference, not a forced NPC canvas.
+- Produced a standalone José full-body master pose as RGBA PNG. Source render 1024×1536; visible alpha bounds `(179,12)-(802,1525)`. Registered output `jose-idle-master-v01.png` is 720×1560, preserves source pixels 1:1, with 12px bottom margin and centred silhouette. Light/dark QA previews and manifest are included in `Jose_v3_master_pose_package.zip` supplied in chat.
+- The master has clean transparent alpha and passed basic dimensions/alpha-bounds inspection. This is one static pose only, not a completed idle loop or animation package.
+- Rejected generated multi-frame boards: backgrounds/labels/edge contamination and inconsistent frames make them unsuitable as production sprites. Do not crop them.
+- Next: produce individual idle/talk frames, walking cycles needed by Ferri movement, counter/work interaction and speaker portrait. Each needs fixed canvas, stable foot anchor, genuine RGBA, frame-by-frame inspection and manifest. Integrate José into Ferri only after assets pass QA and inspect current actor/scene definitions again.
+- No game runtime code changed and nothing deployed. Ferri currently has no José actor in `scene.characters`.
