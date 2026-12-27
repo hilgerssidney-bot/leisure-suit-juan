@@ -279,3 +279,18 @@ test('published scene gameplay is loaded by runtime and save notices are system-
  assert.match(game,/say\('Saved game loaded\.',\x27SYSTEM\x27\)/);
  assert.match(game,/speakerName\.textContent=isSystem\?'GAME SYSTEM'/);
 });
+
+test('Scene Lab has one unified scene publisher for exits, avoid polygons and scale with cloud draft autosave',()=>{
+ const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+ assert.match(html,/PUBLISH ALL SCENE CHANGES/);
+ assert.match(html,/JSON\.stringify\(exitEditor\.scene\?\.exits\|\|\[\]\)/);
+ assert.match(html,/JSON\.stringify\(avoidEditor\.items\(\)\)/);
+ assert.match(html,/actorScaleMultiplier:sceneScale\('juan'\),npcScaleMultiplier:sceneScale\('npc'\)/);
+ assert.match(html,/function scheduleSceneDraftAutosave\(\)/);
+ assert.match(html,/__updates\/api\/scales\//);
+ assert.doesNotMatch(html,/id="(?:exit|avoid|scale)-publish-game"/);
+ assert.match(worker,/payload\.depth!==undefined/);
+ assert.match(worker,/scene-scale-draft:v1:/);
+ assert.match(worker,/obstacleCount:Array\.isArray\(published\.obstacles\)/);
+});
