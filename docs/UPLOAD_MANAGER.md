@@ -80,22 +80,26 @@ The Upload Manager is exclusively the binary-asset/file transfer path in the agr
 
 ### Standard preparation and handoff before Upload Manager
 
-1. The assistant creates a dedicated directory/package containing only the intended asset deliverables.
-2. Validate filenames, canonical destination paths, supported formats, dimensions, transparency/alpha where relevant, completeness and consistency with the consuming game code.
-3. Create an asset-only ZIP, preserving project-relative paths (normally `assets/...`). Do not include HTML, JavaScript, Worker code, configuration or other source code.
-4. Place the ZIP in Dropbox at `/Leisure Suit Juan/Deliverables`.
-5. Tell the user the exact ZIP filename and what it contains/is intended to update.
-6. The user opens the relevant Upload Manager environment, imports the ZIP, reviews the listed files and destination paths, and explicitly confirms applying the update.
-7. Verify/report the per-file result separately. Dropbox placement is not the same as Upload Manager import; import is not the same as browser/runtime verification; Preview is not Production.
+1. The assistant creates a dedicated package containing only the intended image deliverables.
+2. Validate filenames, canonical destination paths, image formats, dimensions, transparency/alpha where relevant, completeness and consistency with the consuming game code.
+3. Create an **image-only ZIP** when a ZIP is requested or is the most convenient handoff. Preserve project-relative paths (normally `assets/...`). The archive must contain image files only. No README, TXT, Markdown, JSON, manifest, notes, source code, scripts or other non-image files.
+4. Inspect the finished archive itself and verify every file member is an image. Check the expected image count, filenames, paths, dimensions and alpha channel where required. Rebuild if any non-image file is present.
+5. Give the user a direct download link in this chat. This is an approved delivery method. Dropbox `/Leisure Suit Juan/Deliverables` is optional, not mandatory.
+6. The user opens the relevant Upload Manager environment, imports the downloaded ZIP or individual image files, reviews the listed files and destination paths, and explicitly confirms applying the update.
+7. Verify/report the per-file result separately. Downloading a package is not the same as Upload Manager import; import is not the same as asset URL or browser/runtime verification; Preview is not Production.
 
-Individual files may be handed off instead of a ZIP when that is the better fit, but the same validation, Dropbox destination, explicit user confirmation and truthful status reporting apply.
+Individual image files may be handed off instead of a ZIP when that is the better fit, with the same validation, explicit user confirmation and truthful status reporting.
 
-1. The assistant prepares the asset-only ZIP and places it in the project's Dropbox deliverables folder.
+1. The assistant prepares and validates the image-only ZIP, then provides the direct chat download link. Dropbox may be used if useful, but is optional.
 2. The user selects/imports that ZIP through the central Upload Manager and reviews/confirms the displayed changes.
 3. The assistant makes all HTML, JavaScript, gameplay and other source-code changes directly in GitHub.
-4. The assistant tests the code and integration separately. Uploading assets does not imply that code has been changed or that visual QA is complete.
+4. The assistant tests the code and integration separately. Downloading or importing images does not imply that code has been changed or that visual QA is complete.
 
-Never route source code through Upload Manager. Never ask the user to upload code. Never state that an asset package is in Dropbox or applied until verified.
+Never route source code through Upload Manager. Never ask the user to upload code. Never claim an asset package is imported or live until that exact stage has been verified.
+
+### Image-only ZIP rule
+
+For game artwork deliveries, a ZIP means image files only. Use individual transparent PNGs for production sprites/animation frames unless another image format is explicitly approved. Do not include a JSON manifest or any explanatory/readme file inside the archive. Keep manifests and production notes in GitHub documentation, outside the ZIP.
 
 
 
