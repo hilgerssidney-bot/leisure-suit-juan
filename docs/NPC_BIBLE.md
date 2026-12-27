@@ -584,3 +584,10 @@ Copy this section for each new NPC.
 - After Juan has taken one item, José refuses any request to check storage again.
 - When Juan tries to leave with the unpaid item, José calls him back, retrieves it and the item is removed from inventory. Only after this confrontation does Juan explain that he wanted a tool because he is trying to do something special for Clara.
 - José then responds with the Rosewater barter. The order and speaker ownership are canonical in `docs/PUZZLE_PLOT_BIBLE.md`.
+
+### NPC-014 — José: four-ingredient note and barter rewards (27 Dec 2026)
+
+- After the Ferri exit bust, and only after Juan explains his plan involving Clara, José gives Juan a note containing four cryptically described ingredients.
+- Juan brings the four ingredients to José individually. Each accepted ingredient earns one tool: **Crowbar, Rope, Scissors, Carving tool**, in that order.
+- The exact clue wording, ingredient identities and locations are still to be designed. Do not invent them.
+- This replaces the earlier draft in which José simply requested Rosewater for one tool. Rosewater is not confirmed as one of the four until explicitly authored.
