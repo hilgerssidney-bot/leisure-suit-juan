@@ -2798,3 +2798,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - If source-referenced generation cannot maintain identity, stop and use a controlled manual pose/paint-over workflow or request a layered source. Never pass off a similar-looking replacement as the same NPC.
 - José's idle master remains the only approved production sprite. Walk animation is still pending and no generated walk frame is approved or integrated.
 - User's preferred economical animation spec remains: static idle, brief mirrored idle variation if visually acceptable, one side-facing walk cycle mirrored for the opposite direction, no talk animation. Mirroring may reverse shirt lettering, accepted by user because the patch is too small to read at game scale.
+
+
+## Interaction reachability and bedroom key correction — 27 Dec 2026
+
+- `index.html` interaction routing now tries authored approach points, then generated positions around the target at increasing offsets (24–90 scene units). It chooses the lowest-cost reachable route.
+- `makePath` now searches a larger 120-unit radius for a walkable target. If Juan's current foot position is marginally outside walkable space, it attempts recovery to a nearby walkable start (up to 72 units) before pathfinding.
+- Brass key use on the bedroom door now has an explicit fallback dispatch to the canonical `bedroom-door-transition` action. The transition still requires the exact Brass key and `roomkey` flag.
+- Bedroom door OPEN remains separately gated by `roomkey` and updates the `bedroomDoor` object state. No lock bypass was introduced.
+- Regression coverage added for canonical bedroom door OPEN/key metadata and navigation fallback expectations.
+- Commits: `084d77cf` (approach routing), `604de78a` (key action fallback), `c879ace4` (door metadata test), `f553e91e` (navigation test expectation).
+- Deployment workflow for `f553e91e` succeeded. Validation suite remains red on two unrelated existing tests: patinete ride-animation foot-anchor expectation and Ferri hardware-store pickup/stockroom state test. The changed interaction-specific tests pass within that run; manual browser QA is still required.
