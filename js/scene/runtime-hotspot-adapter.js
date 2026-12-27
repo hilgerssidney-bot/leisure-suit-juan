@@ -63,7 +63,7 @@
         source:canonical?"scene-registry":"legacy-runtime"
       };
     });
-    return syncExitBounds(sceneDefinition,result);
+    return useExitBounds?syncExitBounds(sceneDefinition,result):result;
   }
   function contains(rect,x,y){
     return !!rect&&x>=rect.x&&x<=rect.x+(rect.w??rect.width)&&y>=rect.y&&y<=rect.y+(rect.h??rect.height);
