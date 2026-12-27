@@ -289,3 +289,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Juan uses the Crowbar, earned from José for the first love-potion ingredient, to lift the pot and reveal the Ring.
 - This resolves the prior documentation conflict that described an old metal key fob under the pot. The key-fob version is superseded and must not be used as the current scene/puzzle design.
 - The Carving tool, earned for the fourth love-potion ingredient, is used on the Kayak Paddle to turn it into the Moros Spoon. Exact transformation implementation and the spoon's subsequent purpose remain TBD.
+
+## Planned saltwater collection interaction — 27 Dec 2026
+
+- The Bucket and Rope have an approved future combined use: Juan uses the rope to lower the bucket into a water source and retrieve saltwater.
+- The water source might be an aquarium, but the user has explicitly deferred the exact location and implementation. Keep the hotspot, scene and source TBD; do not assume the aquarium is final.
+- The collected ingredient is saltwater, not dry sea salt.
