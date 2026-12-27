@@ -181,7 +181,7 @@ function showContextMenu(hit,isKey,clientX,clientY){
 }
 let sergioDialogue=LSJDialogueData.sergio;
 let mariCarmenDialogue=LSJDialogueData.mariCarmen;
-const dialogueDataReady=fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/api/dialogues/published',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(result=>{const data=result?.data?.data;if(data&&data.sergio&&data.mariCarmen&&data.ambient){LSJDialogueData.sergio=data.sergio;LSJDialogueData.mariCarmen=data.mariCarmen;LSJDialogueData.ambient=data.ambient;sergioDialogue=data.sergio;mariCarmenDialogue=data.mariCarmen;return true;}return false;}).catch(()=>false);
+const dialogueDataReady=fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/api/dialogues/published',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(result=>{const payload=result?.data?.data,data=payload?.dialogues;if(data&&data.sergio&&data.mariCarmen&&data.ambient){LSJDialogueData.sergio=data.sergio;LSJDialogueData.mariCarmen=data.mariCarmen;LSJDialogueData.ambient=data.ambient;sergioDialogue=data.sergio;mariCarmenDialogue=data.mariCarmen;return true;}return false;}).catch(()=>false);
 async function startMariCarmenDialogue(){await dialogueDataReady;dialogueEngine.start(mariCarmenDialogue,{flags});}
 async function startSergioConversation(){await dialogueDataReady;
  if(flags.sergioCardIssued){say('Sergio has already given Juan the card.','SERGIO');return;}
