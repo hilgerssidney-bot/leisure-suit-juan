@@ -1,3 +1,11 @@
+## Dialogue Manager automatic publishing — 27 Dec 2026
+
+- Implemented protected Cloudflare KV draft and publish endpoints with schema validation.
+- Replaced JSON textarea editor with visual node/response editing for Sergio and MariCarmen and line-list editing for Nigel/Bóbi.
+- Game Runtime fetches published dialogue data automatically, with bundled canonical data as fallback.
+- User workflow: LOAD LATEST → edit → SAVE DRAFT → PUBLISH TO GAME. No JSON export/import or Upload Manager file handling.
+- Initial validation run #525 exposed a response envelope mismatch; fixed in runtime, Scene Lab and API test. Revalidation and deploy still pending at time of this log entry.
+
 ## Dialogue Manager implementation — 27 Dec 2026
 
 - Added canonical shared dialogue file data/dialogue/dialogues.js; Game Runtime now consumes the extracted Sergio and MariCarmen definitions. Existing text/branch structure retained.
