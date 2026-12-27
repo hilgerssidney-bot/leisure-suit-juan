@@ -127,7 +127,7 @@ test('published exit remains clickable when its authored rectangle no longer ove
  const exitHotspot=hotspots.find(h=>h.id==='authored-exit-ferri-exterior');
  assert.ok(exitHotspot,'an independent actionable hotspot must be generated from the exit rectangle');
  assert.deepEqual([exitHotspot.x,exitHotspot.y,exitHotspot.w,exitHotspot.h],[330,90,95,230]);
- assert.deepEqual(exitHotspot.verbs,['LOOK','USE']);
+ assert.deepEqual(JSON.parse(JSON.stringify(exitHotspot.verbs)),['LOOK','USE']);
  assert.equal(adapter.hitTest(hotspots,370,180).id,'authored-exit-ferri-exterior');
  assert.equal(adapter.hitTest(hotspots,70,180).id,'ferri-interior-exit','the canonical doorway remains a separate target');
 });
