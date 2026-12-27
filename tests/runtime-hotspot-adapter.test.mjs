@@ -98,3 +98,14 @@ test('departed character hotspots can be excluded while other scene hotspots rem
  const other=hotspots.find(h=>h.id!=='sergio'&&h.x<=675&&h.x+h.w>=675&&h.y<=400&&h.y+h.h>=400);
  if(other)assert.equal(adapter.hitTest(hotspots,675,400,{excludeIds:['sergio']})?.id,other.id);
 });
+
+test('published Exit Editor rectangles become the exact clickable hotspot geometry',()=>{
+ const interior=scenes.find(s=>s.id==='ferri-interior');
+ const published=JSON.parse(JSON.stringify(interior));
+ published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
+ const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published);
+ const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
+ assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[145,105,118,286]);
+ assert.equal(adapter.hitTest(hotspots,200,200).id,'ferri-interior-exit');
+ assert.equal(adapter.hitTest(hotspots,280,200),null,'the stale canonical rectangle must no longer remain clickable');
+});
