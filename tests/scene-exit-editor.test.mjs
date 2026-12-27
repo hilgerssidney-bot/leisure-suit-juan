@@ -306,3 +306,29 @@ test('unified scene publisher does not bind removed per-editor scale publish but
  assert.doesNotMatch(html,/querySelector\(['"]#scale-publish-game['"]\)\.addEventListener/);
  assert.match(html,/scene-publish-now/);
 });
+
+test('Ferri interior has a high-detail walkable shop floor and an explicit visible entrance exit hotspot',()=>{
+ const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const interior=scenes.slice(scenes.indexOf('id:"ferri-interior"'));
+ assert.match(interior,/ferri-interior-shop-floor/);
+ assert.match(interior,/\{x:0,y:415\}/);
+ assert.match(interior,/ferri-interior-exit/);
+ assert.match(interior,/Open shop entrance/);
+ assert.match(interior,/approach:\[\{x:270,y:430\}\]/);
+ assert.match(interior,/name:"Exit through Ferri entrance"/);
+ assert.match(interior,/destinationSceneId:"ferri-exterior"/);
+ assert.match(interior,/targetEntryPointId:"from-interior"/);
+});
+test('Ferri scooter arrival automatically walks Juan to the entrance and enters the shop',()=>{
+ const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(game,/destinationScene\.id==='ferri-exterior'/);
+ assert.match(game,/path=makePath\(entrance\.x,entrance\.y\)/);
+ assert.match(game,/pendingInteraction=\(\)=>transitionToScene\('ferri-interior','from-exterior'\)/);
+});
+test('player movement uses the same walkability masks and collision checks as pathfinding',()=>{
+ const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(game,/navigator\.findNearestWalkable\(def,\{x:tx,y:ty\},\{actorRadius:12\}\)/);
+ assert.match(game,/navigator\.isWalkable\(sceneRegistry\.get\(sceneId\),\{x:nextX,y:nextY\},12\)/);
+ assert.match(game,/navigator\.findNearestWalkable\(destination,\{x:entry\.x,y:entry\.y\},\{actorRadius:12\}\)/);
+ assert.doesNotMatch(game,/sceneRegistry\.isWalkable\(sceneId,\{x:nextX,y:nextY\},12\)/);
+});
