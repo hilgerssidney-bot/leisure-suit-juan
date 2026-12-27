@@ -87,3 +87,14 @@ test('runtime approach resolution prefers Scene Lab-authored points and uses geo
  assert.deepEqual(JSON.parse(JSON.stringify(generic)),[{x:-14,y:40},{x:64,y:40},{x:25,y:-4},{x:25,y:84}]);
  assert.equal(adapter.approachPoints({name:'Actor without authored bounds'}).length,0);
 });
+
+test('departed character hotspots can be excluded while other scene hotspots remain active',()=>{
+ const garden=scenes.find(s=>s.id==='outside-juans-garden');
+ const hotspots=adapter.buildRuntimeHotspots('outside-juans-garden',garden);
+ const sergio=hotspots.find(h=>h.id==='sergio');
+ assert.ok(sergio,'Garden must retain Sergio hotspot in canonical scene data');
+ assert.equal(adapter.hitTest(hotspots,675,400).id,'sergio');
+ assert.equal(adapter.hitTest(hotspots,675,400,{excludeIds:['sergio']}),null,'departed Sergio must no longer intercept clicks');
+ const other=hotspots.find(h=>h.id!=='sergio'&&h.x<=675&&h.x+h.w>=675&&h.y<=400&&h.y+h.h>=400);
+ if(other)assert.equal(adapter.hitTest(hotspots,675,400,{excludeIds:['sergio']})?.id,other.id);
+});
