@@ -1,3 +1,13 @@
+## Sergio dialogue quality pass — 27 Dec 2026
+
+- Reworked the Sergio conversation in `index.html` to give the neighbour relationship more warmth and banter before introducing the patinete business.
+- Expanded the player-led branches around the rental network, how the access card works, the cost, Sergio's self-important new-entrepreneur persona, and the request for a card.
+- The orange clue now escalates in two steps: first fresh/sweet/juicy/sunshine, then a clearer Valencian-fruit hint. Sergio still does not name the orange or tell Juan where to find it; the Living Room bowl remains the intended environmental deduction.
+- Preserved the existing `sergioAskedCard` flag, repeatable conversation entry, and ability to trade an Orange even if Juan has not asked for the card first. Card reward and walk-off logic were not changed.
+- Source commit: `3a29588c762234004a0410da70ec86602bdef58e`.
+- GitHub Actions validation run #506 (ID `52083902455`) and deploy run #1564 (ID `52083902555`) were queued when checked. Do not claim CI passed or production is updated until those runs are rechecked.
+- Browser dialogue QA remains required, including top-of-scene overlay placement, all choice branches, clue clarity without naming the orange, repeat conversation and direct Orange handover.
+
 
 
 ## Patinette flow preview correction — 20 Dec 2026
