@@ -131,7 +131,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Broad-shouldered, robust build.
 - Very short buzzcut hair.
 - Thick, rugged stubble.
-- Large, more horizontal nose, not a sharply downward-pointing nose.
+- Large nose with a broad, more horizontal bridge and a clearly defined pointed tip. Keep the nose prominent in side/three-quarter views.
 - Preserve these traits as the defining silhouette and facial identifiers in future portraits and sprites.
 - Further details such as hair, clothing, height and exact facial styling remain unspecified until approved.
 
@@ -505,3 +505,5 @@ Copy this section for each new NPC.
 - 2026-12-27: Added José (NPC-014) to the confirmed cast from the user's character brief: age 45, broad shoulders, stubble, large pointed nose, Ferri shopkeeper and underappreciated member of the Vicentes band. Recorded his interest in Clara and the proposed earned/borrowed crowbar story as planned content, not completed gameplay. Unspecified band role and visual details remain open.
 
 - 2026-12-27: Revised José's character stylesheet to v2 at the user's direction: buzzcut, thicker stubble and a more horizontal nose. This replaces the initial visual concept as the current reference. Separate Library storage is not yet verified.
+
+- 2026-12-27: User clarified the latest José mockup should retain a more distinctly pointed nose. Current target: buzzcut, thick stubble, broad horizontal bridge with a sharper pointed tip.
