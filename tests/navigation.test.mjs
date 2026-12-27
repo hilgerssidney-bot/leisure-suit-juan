@@ -62,3 +62,21 @@ test('Bedroom bedside table is a hard navigation obstacle',async()=>{
  assert.ok(path.length>0);
  assert.ok(path.every(point=>navigator.isWalkable(bedroom,point,12)));
 });
+
+test('Outside Garden high clicks resolve to street floor, never the wall',async()=>{
+ const fs=await import('node:fs');
+ const vm=await import('node:vm');
+ const registryContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),registryContext);
+ const dataContext={window:registryContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const outside=dataContext.window.LSJSceneData.find(item=>item.id==='outside-juans-garden');
+ const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
+ assert.equal(navigator.isWalkable(outside,{x:480,y:350},12),false);
+ assert.equal(navigator.isWalkable(outside,{x:480,y:385},12),false);
+ const safe=navigator.findNearestWalkable(outside,{x:480,y:120},{actorRadius:12});
+ assert.ok(safe&&safe.y>=397);
+ const path=navigator.findPath(outside,{x:505,y:500},{x:480,y:120},{actorRadius:12});
+ assert.ok(path.length>0);
+ assert.ok(path.every(point=>navigator.isWalkable(outside,point,12)));
+});
