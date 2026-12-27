@@ -2762,3 +2762,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Rejected generated multi-frame boards: backgrounds/labels/edge contamination and inconsistent frames make them unsuitable as production sprites. Do not crop them.
 - Next: produce individual idle/talk frames, walking cycles needed by Ferri movement, counter/work interaction and speaker portrait. Each needs fixed canvas, stable foot anchor, genuine RGBA, frame-by-frame inspection and manifest. Integrate José into Ferri only after assets pass QA and inspect current actor/scene definitions again.
 - No game runtime code changed and nothing deployed. Ferri currently has no José actor in `scene.characters`.
+
+
+## José first Ferri runtime integration — 27 Dec 2026
+
+- Added José as a stationary NPC in Ferri Interior, using the confirmed Upload Manager destination path for his approved static master pose.
+- Added actor clipping so the visible upper body appears behind the counter and the clickable region follows the clipped area.
+- The existing `ferriJoseDistractionUsed` flag now hides José, preserving the existing one-time stock access gate.
+- GitHub commits: scene `3b16564f`, actor clipping `6c41d236`, runtime visibility `1a4c1287`.
+- Static integration only. The Upload Manager KV asset itself has not been independently read back, and live browser rendering is not yet verified. Idle/talk/walk animation, portrait, stockroom walk path/return, and authored dialogue remain next steps.
