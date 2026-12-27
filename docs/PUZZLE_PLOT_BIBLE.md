@@ -445,3 +445,17 @@ The authoritative approach position for both LOOK at José and TALK to José is 
 **Speaker ownership:** Each turn must be shown as its own dialogue line with the matching speaker name and portrait. Juan explains the Clara plan; José responds with the Rosewater offer. Never attribute Juan's plan to José.
 
 **State gates:** `ferriJoseDistractionUsed` prevents a second initial distraction; `ferriToolAttempted` blocks another stockroom trip and marks unpaid merchandise for the exit bust. The bust must be completed before the Clara dialogue node is unlocked.
+
+### PZ-002 addendum — José's four-ingredient note and tool rewards (27 Dec 2026)
+
+**This addendum supersedes the earlier one-ingredient Rosewater barter draft.** After the exit bust and Juan's explanation of his plan for Clara, José gives Juan a note. The note contains four ingredients, each described cryptically rather than named plainly. Juan must identify and bring each ingredient to José. Each accepted ingredient earns exactly one tool:
+
+| Ingredient | Reward |
+|---|---|
+| Cryptic ingredient clue 1 | Crowbar |
+| Cryptic ingredient clue 2 | Rope |
+| Cryptic ingredient clue 3 | Scissors |
+| Cryptic ingredient clue 4 | Carving tool |
+
+The four literal clue texts, ingredient identities and their world locations have **not yet been authored**. Do not invent them or treat Rosewater as a confirmed ingredient. Keep the note as four distinct entries with independent completion/reward state. Each ingredient is rewarded once, and the corresponding tool is granted once. The note is given only after José catches Juan, retrieves the unpaid merchandise, and hears Juan explain the Clara plan.
+
