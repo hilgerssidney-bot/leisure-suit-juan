@@ -1,3 +1,11 @@
+## 2026-12-27 — Nigel and Bóbi dialogue scope
+
+- User clarified Nigel and Bóbi only need a handful of short one-liners, not full conversations.
+- Defined voice direction: Nigel dry/lazy/fussy; Bóbi playful/bouncy/goofy.
+- Excluded branching trees, Dialogue Manager integration, quest flags and multi-step conversations for both.
+- Updated NPC Bible and Open Tasks; no gameplay code changed.
+- Commits: NPC Bible `41fc9c29`, Open Tasks `58552f3a`, Handoff pending this entry.
+
 ## 2026-12-20 — Patinete interaction, navigation and ride-card rules clarified
 
 - User confirmed the exact interaction order: choose USE PATINETE; Juan walks to the scooter and plays the mount animation; only after he is mounted does a separate navigation window open, visually presented as the scooter's own navigation system.
