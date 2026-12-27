@@ -86,6 +86,125 @@ Keep the complete chain of story logic coherent as the game grows: clues, prereq
 - **Impact:** Item identity, prerequisite, inventory chain and story payoff are ambiguous.
 - **Resolution:** Pending explicit confirmation and source audit. Until resolved, preserve both records and do not change implementation.
 
+
+
+### PZ-003 — Sergio's orange-for-ride-card quest
+
+**Status:** Authored quest/dialogue and reward flow documented; runtime integration exists in source according to the 27 Dec session audit. Browser and save/load QA remain outstanding.
+
+**Premise**
+- Sergio, Juan's neighbour, has started a citywide electric patinete rental service in Villena.
+- Juan asks Sergio for an access card. Sergio agrees in principle but wants something in return because he is hungry.
+- Sergio hints at something fresh, sweet, juicy and full of sunshine. He does not name the orange or tell Juan where it is. The intended player deduction is the bowl of oranges in Juan's Living Room.
+
+**Dialogue and player knowledge**
+- Sergio's opening conversation introduces the rental business and explains that scooters are stationed around town and the card unlocks rides.
+- Repeatable questions cover the business, cost, asking for a card, what Sergio wants, and postponing the exchange.
+- The player can leave and return; the branches remain available until the card is issued.
+- Giving the Orange works even if Juan has not first completed the dialogue in a particular order. This avoids an unnecessary conversation-order softlock.
+- Giving any other item produces a humorous refusal.
+- The Orange is consumed and the card is issued immediately when the correct item is given.
+
+**Reward and consequences**
+- Reward: one distinct Sergio ride card with 25 credits. Its remaining-credit value must update dynamically; it must not be a static 25-only icon.
+- After the trade, Sergio pockets his cigar, gives Juan a satisfied nod and walks out of the scene. He is no longer a standing conversation target in this scene state.
+- The parked patinete remains present.
+- Patinete use is unavailable before card issuance and returns authored reminder feedback.
+- After card issuance, USE PATINETE may start the approved mount/navigation/travel flow.
+- Orange consumption, card issuance, remaining credits and Sergio's departure must persist across save/load and scene re-entry without duplicate rewards or repeated consumption.
+
+**Travel-card rules linked to this quest**
+- The 25-credit card provides 24 freely selectable rides plus one reserved final return to the designated location where Sergio issued the card.
+- With two or more credits remaining, otherwise valid and unlocked outdoor destinations may be selected.
+- With exactly one credit remaining, only the designated Sergio return location is selectable. Completing that return empties the card.
+- Zero credits means no further scooter travel.
+- Cancelling the destination selector before confirming a destination does not consume a credit.
+- The precise credit commit point for completed travel, interrupted-transition handling and player-save persistence are implementation details that still require final verification.
+- Do not invent the exact return-location ID, route graph or map coordinates until authored in the world data.
+
+**Sources**
+- `docs/NPC_BIBLE.md`, Sergio entry and first quest.
+- `docs/WORLD_TRAVEL_SYSTEM.md`.
+- `docs/SESSION_LOG.md`, 27 Dec runtime audit.
+
+### PZ-004 — Juan's Bedroom locked door / Brass key gate
+
+**Status:** Key-gated interaction is documented; exact acquisition chain and intended destination remain TBD. A runtime bypass was identified and recorded as an open fix.
+
+**Confirmed**
+- The Bedroom door has locked feedback and is intended to be gated by a Brass key.
+- The 27 Dec session audit found that the scene exit overlaps the door hotspot and generic exit handling could transition before the Brass-key-gated door action. This is a known bypass bug, not an intended alternate solution.
+- The current project rule is that the physical destination of a door must be explicitly authored. The legacy Bedroom-to-El Pirata transition is not approved canon and must not be used as a default destination.
+
+**Unknown**
+- Where/how the Brass key is acquired, its exact inventory ID, whether it is consumed, the door's intended destination and any story content beyond it.
+- Do not invent these details or route the door to a scene by assumption.
+
+## World and travel continuity
+
+### SYS-001 — Villena / El Morrón world structure and patinete travel
+
+**Status:** Approved design; travel lifecycle and demo flow have been built in stages. Full in-game browser QA and player-save verification remain outstanding.
+
+**World premise and scope**
+- The game world is the connected area of Villena and El Morrón.
+- It is a discrete point-and-click world made of authored scenes connected by physical exits and selected outdoor patinete points. It is not a continuous free-roaming open world.
+- No magical point-to-point teleport: scooter travel is shown through mounting, navigation selection, ride-out, destination ride-in, braking and dismounting.
+- No destination, route, landmark, travel time or business is canon merely because it would be geographically plausible. It must be authored/approved.
+
+**Player travel sequence**
+1. A scooter exists only where a scene explicitly authors one.
+2. USE PATINETE requires Sergio's valid card with at least one credit.
+3. Juan walks to the scooter and mounts.
+4. Only after mounting does the scooter navigation UI open.
+5. The destination list contains only discovered/unlocked outdoor destinations valid from the current location.
+6. Cancelling before confirming returns to the scene without spending a credit.
+7. After confirmation, Juan rides fully out of the source scene before the destination scene loads.
+8. Juan rides into the destination, brakes, dismounts using the reverse of the mount movement, and settles at the authored arrival point.
+9. Normal input returns only after dismount completes.
+
+**Scene authoring and continuity**
+- Scooter presence is optional and explicit, not inferred from a scene being outdoors.
+- Every physical exit and each direction of travel must be explicitly authored with a destination and target entry point. Never infer reciprocal exits.
+- Player discovery/unlock/story flags belong to player Game State, not canonical scene definitions.
+- Scene Lab test state must not alter player saves.
+- Current canonical Scene Bible lists Bedroom, Living Room, Garden and Outside Juan's Garden. Other user-supplied locations remain planned unless current catalog/source says otherwise.
+- User-supplied intended locations: indoor Juan's Bedroom, Juan's Living Room, Supermercado Olandi, Ferri, Bar Luis (Avenida de la Constitución), Baraca (Plaza de Santiago); outdoor Juan's Garden, Castillo de la Atalaya, Plaza de Santiago, Teatro Chapí, Cabezo Redondo.
+- User selected Castillo de la Atalaya, Plaza de Santiago and Cabezo Redondo as future patinete locations. This approves scooter presence in principle only, not scene creation, exact placement, map coordinates or route edges.
+- Outside Juan's Garden is the current documented scooter departure point; it is separate from the three future selected locations.
+
+**Continuity gates**
+- The Sergio orange trade must happen before the card-dependent scooter travel.
+- Ride credits are a finite resource and the reserved final return rule must not be bypassed by presenting ordinary destinations when one credit remains.
+- A cancelled navigation choice is not a completed ride and must not spend a credit.
+- Travel completion and resource deduction must not duplicate if a transition is interrupted or save/load occurs.
+
+## Plot and cast continuity notes
+
+- **Nigel and Bóbi:** established as best friends. Nigel is a recurring sidekick/commentator who can provide humour and hints. Bóbi is energetic, playful and impulsive. Their presence and roaming are scene-specific; do not assume they appear in every location.
+- **Clara:** her special-drink state change is PZ-002. Preserve the same recognizable base character across states; her exact puzzle chain is not yet documented.
+- **MariCarmen:** her Ring-gift commitment beat is PZ-001. Do not equate it with marriage or engagement.
+- **Sergio:** neighbour and patinete-business owner; PZ-003 is the first quest chain documented here. His orange hint must lead the player to infer the Living Room orange bowl, not directly reveal it.
+- **José:** Ferri shopkeeper and underappreciated member of the Vicentes band. Ferri is planned; no shop puzzle or Brass-key acquisition chain is established yet.
+- **Leo and Nico:** friends of Juan and Sergio; bon vivant/music/fiesta and sociable-local roles respectively. No specific puzzle dependencies are established.
+- **Bimba:** Sergio's female brown galgo and recurring escape artist. Her escape-artist identity is established, but no concrete puzzle chain, trigger or item dependency is yet documented.
+- **Begoña:** an existing character with an existing stylesheet; detailed story role and puzzle dependencies are not yet transcribed into the project bible.
+
+## Known inventory and state references
+
+| Item / state | What is established | What remains unknown |
+|---|---|---|
+| Ring | Given to MariCarmen; consumed on gift | Exact internal item ID; whether it is the Garden pot find |
+| Crowbar | Historical Garden Ring-under-pot chain says it is required and comes from Ferri | Acquisition puzzle, exact ID, whether this chain remains canon |
+| Old metal key fob | Current Scene Bible says it is under the Garden pot and revealed by moving/lifting it | Purpose, item ID and relation to Ring |
+| Orange | Given to Sergio to obtain ride card; consumed | Exact inventory ID and any other use |
+| Sergio ride card | Reward is 25 credits; dynamic remaining count | Exact item/flag schema and persistence QA |
+| Brass key | Required gate for Bedroom locked door | Acquisition, exact item ID, consumption and door destination |
+| `mariCarmenRingGiven` | Persistent flag set after Ring gift | Save/load test evidence and any downstream gates |
+
+Do not treat names in this table as exact code identifiers unless explicitly shown in backticks.
+
+
 ## Puzzle record template
 
 Copy this section for each new puzzle.
