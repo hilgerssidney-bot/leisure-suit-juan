@@ -1,8 +1,20 @@
 # Leisure Suit Juan — Project Memory
 
-Last reconciled: 2026-12-19
+Last reconciled: 2026-12-27
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Default branch: main
+
+## Current audited technical state — 2026-12-27
+
+- Current main head before this documentation update: `c10e9f389965119f08ed0403c1d8220b914f3bab`.
+- Unified Scene Lab publisher is implemented in source. It collects exits, avoid polygons, Juan/NPC depth multipliers and scene travel metadata into one validated `lsj-gameplay-scene-v1` snapshot. Cloud draft autosave is debounced at 900ms for scene-canvas edits and scale-slider changes when the central publisher password is present.
+- Removed remaining per-editor `SAVE TO GAMEPLAY` actions from Exit and Collision editors and removed the orphaned scale publish handler. Per-editor cloud draft controls remain separate from gameplay publishing.
+- Scene Lab validation workflow `52102492455`: SUCCESS, 202 tests passed, 0 failed. Pages deployment workflow `52102492417`: SUCCESS.
+- Cloudflare Worker production deployment is NOT confirmed. The Worker deployment workflow is manual-only and requires `deploy_production=true`. Do not infer Worker deployment from Pages success or dry-run validation.
+- Live endpoint access, published Garden KV readback and visual browser QA remain unverified. The user's authored Garden collision polygons must be preserved exactly; no guessed geometry.
+- Next gate: explicit approval for Worker production deployment, then draft/publish/readback verification for `juans-garden`, runtime parity and browser collision/foot-anchor QA. Add version history/rollback after core synchronization is proven.
+- The previous project snapshot below is historical; re-check current branch, workflows and deployed runtime every session.
+
 
 ## Purpose
 Durable, cross-chat index of current project truth. This file is not a replacement for the detailed bibles, rulebook, source code or session log.
