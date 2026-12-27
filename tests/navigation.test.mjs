@@ -80,3 +80,18 @@ test('Outside Garden high clicks resolve to street floor, never the wall',async(
  assert.ok(path.length>0);
  assert.ok(path.every(point=>navigator.isWalkable(outside,point,12)));
 });
+
+test('Garden path keeps the full actor footprint outside flowerbed and walls',async()=>{
+ const fs=await import('node:fs');const vm=await import('node:vm');
+ const registryContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),registryContext);
+ const dataContext={window:registryContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const garden=dataContext.window.LSJSceneData.find(item=>item.id==='juans-garden');
+ const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
+ const path=navigator.findPath(garden,{x:480,y:500},{x:480,y:200},{actorRadius:12});
+ assert.ok(path.length>0);
+ assert.ok(path.every(point=>navigator.isWalkable(garden,point,12)));
+ assert.equal(navigator.isWalkable(garden,{x:480,y:350},12),false);
+ assert.equal(navigator.isWalkable(garden,{x:35,y:450},12),false);
+});
