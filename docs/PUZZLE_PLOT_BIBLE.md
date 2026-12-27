@@ -273,3 +273,36 @@ For each major story beat, record:
 ## Change log
 
 - 2026-12-27: Initial bible created from current project documentation. Garden flowerpot item conflict explicitly preserved for resolution; no missing puzzle details inferred.
+
+
+### PZ-002 — Clara's special drink (José's ingredient-for-tools quest)
+
+**Status:** Story expansion approved by user on 27 Dec 2026. Runtime implementation: Ferri unpaid-stock confiscation and inventory label rendering implemented. Ingredient acquisition, José's full dialogue, reward handovers and drink crafting remain to be implemented.
+
+**Confirmed story**
+- José, Ferri's shopkeeper, knows of a special/magic drink that makes Clara become a wild, romantic, uninhibited version of herself.
+- José wants Juan to find the drink's ingredients and bring them to him.
+- José offers one hardware tool for each ingredient delivered. This is the intended fair-payment/barter route for tools Juan cannot afford.
+- Juan cannot simply walk out of Ferri with unpaid shop stock. If he tries, José calls him out and takes the unpaid merchandise back out of inventory.
+- The six current Ferri stock pickups are merchandise, not free starter inventory. They are subject to confiscation until explicitly marked paid/earned.
+
+**Current merchandise ledger**
+- Adjustable Wrench (ferriWrenchTaken)
+- Pliers (ferriPliersTaken)
+- Screwdriver (ferriScrewdriverTaken)
+- Red Paint (ferriPaintTaken)
+- Metal Bucket (ferriBucketTaken)
+- Utility Rope (ferriRopeTaken)
+
+**Reward design**
+- One ingredient delivered to José earns one tool.
+- The exact ingredient list, their sources/scenes, which tool is earned for each, and whether any ingredients are combined into the drink are not yet established. Do not invent these as canon.
+- Each handover must consume the delivered ingredient exactly once, add the corresponding tool as paid/earned, set a persistent reward flag and have a unique José response.
+- A tool earned through the quest must be marked paid so José does not confiscate it when Juan leaves.
+- The drink itself should be prepared/assembled only after the ingredient chain is authored. The drink activation on Clara remains gated by the completed drink and must not happen merely because ingredients were collected.
+
+**Implementation note**
+- js/scene/ferri-shop-ledger.js owns the current unpaid merchandise list and confiscation rules.
+- index.html renders text labels for inventory items without dedicated icon artwork, and invokes the ledger when Juan uses the Ferri interior exit.
+- Ingredient sourcing, José's sprite/actor presence and branching dialogue, item reward exchange, item combination and Clara's drink activation remain open.
+
