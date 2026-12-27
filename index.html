@@ -179,10 +179,11 @@ function showContextMenu(hit,isKey,clientX,clientY){
  options.forEach(action=>{const b=document.createElement('button');b.type='button';b.role='menuitem';b.textContent=action==='LOOK'?'Look at':action==='TALK'?'Talk to':action==='PICK UP'?'Pick up':action[0]+action.slice(1).toLowerCase();b.addEventListener('click',()=>{closeContextMenu();setVerb(action);beginInteraction(hit,isKey)});contextMenu.append(b)});
  const vr=view.getBoundingClientRect();contextMenu.style.left=Math.max(4,Math.min(vr.width-contextMenu.offsetWidth-6,clientX-vr.left))+'px';contextMenu.style.top=Math.max(4,Math.min(vr.height-contextMenu.offsetHeight-6,clientY-vr.top))+'px';contextMenu.hidden=false;
 }
-const sergioDialogue=LSJDialogueData.sergio;
-const mariCarmenDialogue=LSJDialogueData.mariCarmen;
-function startMariCarmenDialogue(){dialogueEngine.start(mariCarmenDialogue,{flags});}
-function startSergioConversation(){
+let sergioDialogue=LSJDialogueData.sergio;
+let mariCarmenDialogue=LSJDialogueData.mariCarmen;
+const dialogueDataReady=fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/api/dialogues/published',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(result=>{const data=result?.data?.data;if(data&&data.sergio&&data.mariCarmen&&data.ambient){LSJDialogueData.sergio=data.sergio;LSJDialogueData.mariCarmen=data.mariCarmen;LSJDialogueData.ambient=data.ambient;sergioDialogue=data.sergio;mariCarmenDialogue=data.mariCarmen;return true;}return false;}).catch(()=>false);
+async function startMariCarmenDialogue(){await dialogueDataReady;dialogueEngine.start(mariCarmenDialogue,{flags});}
+async function startSergioConversation(){await dialogueDataReady;
  if(flags.sergioCardIssued){say('Sergio has already given Juan the card.','SERGIO');return;}
  runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
  dialogueEngine.start(sergioDialogue,{flags});
