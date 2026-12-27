@@ -2809,3 +2809,43 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Regression coverage added for canonical bedroom door OPEN/key metadata and navigation fallback expectations.
 - Commits: `084d77cf` (approach routing), `604de78a` (key action fallback), `c879ace4` (door metadata test), `f553e91e` (navigation test expectation).
 - Deployment workflow for `f553e91e` succeeded. Validation suite remains red on two unrelated existing tests: patinete ride-animation foot-anchor expectation and Ferri hardware-store pickup/stockroom state test. The changed interaction-specific tests pass within that run; manual browser QA is still required.
+
+
+## New-chat handoff — José animation + interaction fixes — 27 Dec 2026
+
+### Current user-confirmed status
+- User confirmed the bedroom Brass-key interaction is fixed.
+- User requested animation status and a handoff to a new chat. Before technical edits, inspect current GitHub main and relevant docs. GitHub is source of truth.
+
+### José animation: current truth
+- Approved José idle master: assets/characters/jose/jose-idle-master-clean-alpha-v02.png. User confirmed Upload Manager processing. KV readback was not independently verified earlier.
+- Master is 720×1560 RGBA. User agreed future character assets should target about 180% of average rendered display size, applied intelligently after auditing each character.
+- Preferred economical animation: exact idle master for idle; optional brief horizontal mirror of idle every few seconds; one side-facing walk cycle mirrored for opposite direction; no talk animation. Mirrored shirt patch lettering is acceptable at game scale.
+- Previous generated walk sets were rejected because they depicted a different person. Do not use/upload/integrate them. Text-only prompts do not lock identity.
+- User proposed compositing the approved idle head over animated body frames. This is the preferred first experiment if camera angle/neck/collar compatibility permits.
+- Shared actor renderer has generic head-overlay compositing support in js/scene/runtime-scene-actors.js. Body is drawn first; optional sprite.headOverlay then crops from source:'idle' (or separately loaded image) using sourceRect and places using destRect. Coordinates are native source/body-frame pixels and scaled to actor render size.
+- Regression test added in tests/runtime-scene-actors.test.mjs for body-first, approved-idle-head-second compositing.
+- Renderer capability only. José scene definition does NOT yet configure headOverlay; no actual José head crop/anchor calibration or body-only walk frames exist. No animation has been visually approved, deployed or integrated.
+- Previous manual composite tests were poor and are not production assets. Keep them out of the game.
+- Next: derive clean head crop with alpha from actual approved master and document crop bounds; prepare genuinely headless body walk-pose via source-referenced/controlled paint-over; configure one test headOverlay with calibrated sourceRect/destRect; render in shared runtime and inspect seam/identity at actual game scale; show one composite proof. If angle/neck cannot fit exact idle head, stop and request suitable layered source rather than forcing it. Only after user approval create remaining frames and integrate.
+- Never alter approved idle master. Idle first/last frame must be exact original file if used as endpoints.
+
+### Shared rendering quality
+- Game and Scene Lab canvas use browser image smoothing and imageSmoothingQuality='high'; CSS uses image-rendering:auto. User confirmed it looks much better.
+- Benefits Juan, José, Nigel, Bóbi and all characters on shared canvas. Changes resampling only, not sprite dimensions/world scale.
+- Future character assets target approx. 180% of average on-screen height; audit existing assets before replacing. Avoid excessive source-to-display downscaling.
+
+### Recent interaction bug fix
+- User reported repeated 'Juan cannot find a clear way to get close enough' and wrong Brass key response on Bedroom door.
+- Approach routing in index.html tries authored points, then generated surrounding points at offsets; target search radius 120; recover slightly invalid player start using nearest walkable position up to radius 72.
+- Brass key dispatch recognizes bedroom door by runtime id, canonical id or exact name. Commit 3d89b5bd. User confirmed fixed.
+- Earlier approach change 084d77cf; tests c879ace4 and f553e91e.
+- Latest interaction deployment run #52147031031 succeeded. User verified key interaction manually.
+- Validation run #52147031132 failed. Earlier known failures: patinete ride-animation foot-anchor expectation and Ferri hardware-store pickup/stockroom state test. Read current logs before attributing failures.
+
+### Important open work
+1. Continue José animation using locked-head compositing proof. No approved walk frames exist.
+2. Finish José runtime behavior: static counter actor currently; animate walk into stockroom when distraction flag fires, hide only after reaching stockroom, define return behavior if required. Portrait and conversation remain outstanding.
+3. Reconcile stale OPEN_TASKS/NPC_BIBLE lines that still say José is not integrated, preserving historical entries.
+4. Investigate validation failures only after reading current CI logs and source.
+5. Keep docs/handoff current after substantive changes.
