@@ -507,3 +507,11 @@ Copy this section for each new NPC.
 - 2026-12-27: Revised José's character stylesheet to v2 at the user's direction: buzzcut, thicker stubble and a more horizontal nose. This replaces the initial visual concept as the current reference. Separate Library storage is not yet verified.
 
 - 2026-12-27: User clarified the latest José mockup should retain a more distinctly pointed nose. Current target: buzzcut, thick stubble, broad horizontal bridge with a sharper pointed tip.
+
+
+## NPC-014 José — Ferri scene implementation notes
+
+- Ferri NPC, age 45, broad shoulders, buzzcut, thick stubble, prominent pointed nose with a relatively horizontal bridge. Outfit: original Ferri white-and-red workwear.
+- Underappreciated member of the Vicentes band; has eyes for Clara. Music is character/backstory content, not shop décor. No guitar in Ferri interior.
+- User requested two animations: guitar playing (performed as a character animation in an appropriate context, not inside the shop) and walking behind the counter. José remains separate from the background art.
+- Current scene work adds only the Ferri location blockout. José sprite, portrait, dialogue and runtime interactions are not yet integrated.
