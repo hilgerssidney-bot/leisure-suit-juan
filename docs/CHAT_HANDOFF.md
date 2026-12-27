@@ -2971,3 +2971,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 ## Correction: José approach target clarified — 27 Dec 2026
 
 The immediately preceding handoff note had the wrong staging instruction. The user's explicit requirement is that Juan walks to the CUSTOMER SIDE OF THE CASH REGISTER when he LOOKs at or TALKs to José. The target is now (600,432), matching the authored cash-register interaction point, not directly in front of José and not (430,435). Both LOOK and TALK use the same character approach selection in beginInteraction. LOOK remains in the lower description strip; TALK is routed through say() to the upper floating dialogue overlay. Both pass José's portrait path into setSpeaker. Source commit: 1a9d59a4feeacab45ffb8e567bc6bf685347cd69. Regression assertion commit: 1ec2db042d693ef97cefd4803bed44c7be13f21f. Validation, Cloudflare production deployment and visual QA remain outstanding.
+
+
+## Consolidated fix and validation — 27 Dec 2026
+
+- Corrected the José Ferri LOOK/TALK staging to the customer-side cash-register approach point (600,432), matching the authored cash-register interaction point. The earlier (430,435) position directly in front of José was incorrect and is superseded.
+- LOOK at José keeps the description in the lower status strip and sets José's speaker portrait. TALK to José passes the authored José dialogue and portrait through say(), which displays speech in the upper floating dialogue overlay. say() now clears the lower status strip before opening the floating panel so TALK text cannot remain in the bottom container.
+- Speaker portraits use contain so the supplied portrait artwork is not cropped.
+- Restored MariCarmen's canonical gardening pause to 5000 ms, matching the scene schema regression expectation.
+- Corrected stale regression fixtures: the Ferri pickup test now models José having been distracted before merchandise can be taken, and checks the one-attempt block on a repeat pickup. The bedroom pickup test remains independent of Ferri flags. The patinete ride renderer test now verifies its authored 90% height scale and source aspect ratio rather than old full-height coordinates. Dialogue tests now match the current speaker renderer and portrait fit.
+- Latest GitHub validation run 52156176960 completed successfully: 229 tests passed, 0 failed. Source head tested: 2b90ae13d0707f06397b54bd7d6ba43489a4b825.
+- Cloudflare Production deployment and visual in-game QA are still pending. Do not mark the live game fixed until the user approves deployment and confirms the live José interaction staging, speaker portrait, lower LOOK text and upper TALK panel.
