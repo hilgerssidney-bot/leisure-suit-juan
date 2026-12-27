@@ -274,3 +274,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Tools earned from José by delivering Clara-drink ingredients must be marked as paid/earned and must remain in inventory when Juan exits.
 - Inventory items without dedicated icon art must still display their item name in the inventory slot.
 - José's full actor/sprite integration and ingredient handover dialogue remain future work.
+
+
+## Ferri Interior — José counter-to-stockroom staging rule — 27 Dec 2026
+
+- José works behind the shop counter. When the distraction sequence sends him to the stockroom, his route must begin from behind the counter and pass through the staff-side access/doorway. He must not walk across the customer side of the counter or appear to pass through the counter.
+- The counter is a foreground occluder for this action: as José moves behind/through the stockroom access, render him fully behind the counter/doorway geometry or hide him once he is properly occluded. Never leave him half-visible, sliced by an arbitrary rectangular sprite clip, or visibly walking through solid counter artwork.
+- The sequence must show a coherent path from his normal behind-counter position to the stockroom, a pause inside, then a return to his original behind-counter position. Keep the existing five-second wait unless the user changes it.
+- Validate the complete movement against the actual Ferri interior background and depth/occlusion layers. A scripted walk that merely bypasses clipping is not acceptable visual completion.
