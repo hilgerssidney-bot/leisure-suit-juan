@@ -236,13 +236,30 @@ Record the separate statuses `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MAN
 
 ## 11. Current case: José
 
-- Character design candidate: José stylesheet v3, described in the current handoff.
-- The previous generated walk set was rejected for identity drift. It is not a source and must not be reused as an approved animation.
-- The actual approved idle master must be located and verified before proceeding.
-- The renderer's automated head-overlay test passed in commit `58bad8b21b759cd1d81d672a87868be0f308069f`; it verifies draw order and crop placement with test fixtures. It does **not** prove a visual composite with José's actual artwork.
-- A four-frame face-swapped walking set and local ZIP were produced in the previous session and the user approved the proof. The ZIP is only a local artifact; it has not been delivered to Dropbox or imported into the game's Cloudflare asset store.
-- Current delivery status: `PACKAGE_CREATED`; `DROPBOX_DELIVERED` not verified; `UPLOAD_MANAGER_IMPORTED` not done; `ASSET_URL_VERIFIED` not done; `IN_GAME_QA_PASSED` not done.
-- Current GitHub scene definition still references only José's idle master. No walk-frame runtime mapping is present.
-- Next: deliver the ZIP to Dropbox Deliverables, then user imports it through Upload Manager; only then add and test the runtime mapping.
+### Confirmed production and integration state — 27 Dec 2026
 
-José is the first full case through this standardized pipeline. After the process is validated, reuse the same gates and manifest for every subsequent NPC animation.
+- José's approved idle master remains `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`.
+- The four walking PNGs are delivered in `Jose_Walk_Animation_v01_IMAGES_ONLY.zip`. The user has now confirmed that the images were uploaded through the Upload Manager.
+- The ZIP packaging rule was verified: exactly four PNG files, no README, TXT, JSON, manifest or other non-image files. Archive paths:
+  - `assets/characters/jose/walk/right/jose-walk-right-01.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-02.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-03.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-04.png`
+- Current GitHub `main` scene definition has since been re-checked. Ferri Interior José now declares the four paths in `sprite.walkFrames` and `frameMs:180`. The earlier statement that the scene definition had no walk-frame mapping is stale and superseded.
+- The shared actor renderer already supports `walkFrames` and uses the configured frame timing. No renderer change was required for this mapping.
+- User confirmation establishes Upload Manager import, but an independent readback of all four live asset URLs and visual in-game animation QA have not yet been recorded. Do not claim those gates passed until checked.
+- José's roaming remains disabled. This configuration makes the frames available when the actor is walking; it does not by itself author a stockroom walk route, trigger, or return choreography.
+- Next verification: request/read the four exact asset URLs from the live Production asset path, then test José walking in Ferri at actual game scale. Check frame order, 180 ms timing, transparency, foot contact, scale and left-facing mirror behaviour. Only then mark asset URL verification and in-game QA complete.
+
+### Current gate status
+
+- `SOURCE_VERIFIED`: approved idle master is recorded; original source bytes/readback should still be confirmed before deriving further poses.
+- `PROOF_APPROVED`: user approved the four-frame walking result.
+- `BATCH_PRODUCED`: four individual PNG frames packaged.
+- `PACKAGE_CREATED`: verified image-only ZIP.
+- `UPLOAD_MANAGER_IMPORTED`: user confirmed upload.
+- `ASSET_URL_VERIFIED`: pending independent live URL/readback.
+- `RUNTIME_CONFIGURED`: scene definition on GitHub `main` references all four walk frames at 180 ms.
+- `IN_GAME_QA_PASSED`: pending visual browser test.
+
+José remains the first full case through this standardized pipeline. After the live asset and in-game checks pass, reuse the same gates and handoff discipline for every subsequent NPC animation.
