@@ -308,10 +308,10 @@ For each major story beat, record:
 
 
 
-### PZ-002 clarification — one-time distraction and single test tool (27 Dec 2026)
-- The stockroom distraction is a single, one-time opportunity, not a repeatable mechanic.
-- José can be sent into the stockroom only once. Persist a dedicated flag so the opportunity cannot be reset by leaving/re-entering the scene or loading a save from after it was used.
-- The distraction is specifically for the first tool pickup test: the adjustable wrench. Do not build a repetitive distraction loop for every item on the tool wall.
-- Juan cannot leave Ferri while carrying the wrench unpaid. At the shop exit José requires Juan to return it; the wrench is removed from inventory and its pickup becomes unavailable/used as appropriate. Do not allow the same stockroom trick to be repeated to reclaim it.
-- The remaining Ferri stock stays unavailable as free pickups unless separately designed and explicitly approved. The ingredient-for-tool barter quest remains the intended route for earning tools.
-- Exact fake request wording and José's stockroom sprite/animation are implementation details still to be authored. The precise one-time flag name should be chosen consistently in implementation and documented there.
+### PZ-002 clarification — one-time stockroom distraction (27 Dec 2026)
+- Juan may choose **any one** of the available Ferri tools as the target of his attempt.
+- He uses one fake customer request to send José into the stockroom. José can be distracted this way exactly once, regardless of which tool Juan chooses.
+- While José is away, Juan may attempt to take the chosen tool. The distraction opportunity is then permanently spent; it cannot be reset by leaving/re-entering Ferri or loading a save made after the distraction.
+- Juan cannot leave Ferri with the unpaid tool. At the shop exit José makes him return it, removing it from inventory. Returning the tool does not restore the distraction opportunity.
+- This is one optional attempt across the whole stock selection, not one attempt per tool. The remaining tools are not available through repeat distractions. The ingredient-for-tool barter quest remains the intended route for acquiring tools.
+- Exact fake request wording and José's stockroom sprite/animation remain to be authored. The implementation must use one persistent distraction-used flag.
