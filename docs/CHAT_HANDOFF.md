@@ -5,7 +5,7 @@
 - The orange clue now escalates in two steps: first fresh/sweet/juicy/sunshine, then a clearer Valencian-fruit hint. Sergio still does not name the orange or tell Juan where to find it; the Living Room bowl remains the intended environmental deduction.
 - Preserved the existing `sergioAskedCard` flag, repeatable conversation entry, and ability to trade an Orange even if Juan has not asked for the card first. Card reward and walk-off logic were not changed.
 - Source commit: `3a29588c762234004a0410da70ec86602bdef58e`.
-- GitHub Actions validation run #506 (ID `52083902455`) and deploy run #1564 (ID `52083902555`) were queued when checked. Do not claim CI passed or production is updated until those runs are rechecked.
+- GitHub Actions validation run #506 (ID `52083902455`) completed **failed**: 169/174 tests passed; five unrelated existing patinette/MariCarmen assertions failed (tests 13, 22, 23, 34 and 82). Deploy run #1564 (ID `52083902555`) was cancelled. No deployment or live verification is confirmed.
 - Browser dialogue QA remains required, including top-of-scene overlay placement, all choice branches, clue clarity without naming the orange, repeat conversation and direct Orange handover.
 
 
