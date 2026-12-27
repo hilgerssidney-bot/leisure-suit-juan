@@ -2779,3 +2779,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Scene Lab now updates and draws José using canonical `characters`, `spawn`, `sprite`, `scale` and `clip` data from `data/scenes/scenes.js`. The temporary standalone José image/draw code has been removed.
 - Commits: runtime filter `ad0c61a2`; regression test `6fbb9332`; Scene Lab integration `8c73a779`.
 - Validation workflow #52140492466 / #52140486124 and Pages deployment #52140499899 were queued/in progress at handoff. Do not claim passing or deployed until checked. Browser visual QA remains required.
+
+## Smooth character rendering correction — 27 Dec 2026
+
+- Enabled Canvas 2D image smoothing and `imageSmoothingQuality='high'` in the playable game and Scene Lab.
+- Changed the game and Scene Lab canvas CSS from `image-rendering:pixelated` to `image-rendering:auto`. This avoids nearest-neighbour scaling of the complete painted scene when the 960×540 canvas is resized by the browser.
+- Scene Lab's foreground overlay canvas uses the same high-quality smoothing settings.
+- Added `tests/canvas-rendering-quality.test.mjs` to guard the main game canvas CSS and 2D context settings.
+- Commits: test `dec70716`; game runtime `3b6a634f`; Scene Lab `d8444bcf`.
+- This changes resampling only. It does not change character dimensions, world scale, foot anchors, collision geometry or source assets. Visual browser QA is still required on Juan and José after deployment.
