@@ -206,19 +206,19 @@
         poly("ferri-left-planter",[{x:0,y:280},{x:65,y:280},{x:65,y:420},{x:0,y:420}]),
         poly("ferri-right-tree",[{x:900,y:0},{x:960,y:0},{x:960,y:460},{x:925,y:460}])
       ],
-      entryPoints:[{id:"patinete-arrival",x:790,y:475,facing:"left"},{id:"from-interior",x:245,y:455,facing:"up"}],
+      entryPoints:[{id:"patinete-arrival",x:790,y:475,facing:"left"},{id:"from-interior",x:690,y:455,facing:"up"}],
       objects:[
-        {id:"ferri-entrance",name:"Ferri entrance",anchor:{x:245,y:270},interactionPoints:[{x:240,y:455},{x:300,y:455}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"ferri-entrance",name:"Ferri entrance",anchor:{x:685,y:285},interactionPoints:[{x:650,y:455},{x:730,y:455}],layer:"background",verbs:["LOOK","USE"]},
         {id:"ferri-storefront",name:"Ferri",anchor:{x:480,y:220},interactionPoints:[{x:380,y:400},{x:450,y:400}],layer:"background",verbs:["LOOK"]},
         {id:"rental-patinete",name:"Parked patinete",anchor:{x:850,y:475},interactionPoints:[{x:790,y:475},{x:900,y:475}],layer:"characters",verbs:["LOOK","USE"]}
       ],
       hotspots:[
-        rect("ferri-entrance","Ferri entrance",165,125,155,250,"The entrance to Ferri. A bell above the door gives a cheerful ring as customers come and go.",["LOOK","USE"],{approach:[{x:240,y:455},{x:300,y:455}]}),
+        rect("ferri-entrance","Ferri entrance",470,125,430,305,"The open double doors lead into Ferri. A bell above the entrance gives a cheerful ring as customers come and go.",["LOOK","USE"],{approach:[{x:650,y:455},{x:730,y:455}]}),
         rect("ferri-storefront","Ferri hardware store",120,20,700,345,"Ferri. A proper ferretería, with tools, paint and everything a practical person could need.",["LOOK"]),
         rect("rental-patinete","Parked patinete",785,365,160,150,"Juan's parked patinete, ready for the next ride.",["LOOK","USE"],{approach:[{x:790,y:475},{x:900,y:475}]})
       ],
       exits:[
-        {id:"exit-ferri-interior",name:"Enter Ferri",bounds:{x:175,y:140,width:130,height:225},destinationSceneId:"ferri-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
+        {id:"exit-ferri-interior",name:"Enter Ferri",bounds:{x:480,y:135,width:410,height:290},destinationSceneId:"ferri-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
       states:{},
       depth:{scaleByFootY:[{y:365,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
