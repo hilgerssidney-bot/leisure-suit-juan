@@ -1,6 +1,6 @@
 # Leisure Suit Juan — Open Tasks
 
-Last reconciled: 2026-12-20
+Last reconciled: 2026-12-27
 
 ## Active
 - [x] Separate character scale in the patinette flow preview: walking/standing Juan is fixed at 100%; the mounted ride animation defaults to 140% and has its own scale control. Commit: `7bba23c4`; deployment and visual browser verification pending.
@@ -847,3 +847,16 @@ Last reconciled: 2026-12-20
 - [ ] Run dialogue engine tests in CI and resolve any failures.
 - [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
 - [ ] Connect authored branching dialogue data for each NPC. Engine is shared; other NPC dialogue content is not yet migrated.
+
+
+## Conversation and Cloud Scene Draft audit — 27 Dec 2026
+
+- [ ] Author full dialogue trees for Nigel and Bóbi; current playable scene data contains only short TALK lines for them.
+- [ ] Expand MariCarmen's dialogue beyond the current pre-Ring commitment line and short post-Ring branch. Add authored LOOK and item/story-state reactions when story scope is approved.
+- [ ] Browser QA Sergio's current choice branches, Orange clue, direct Orange handover, card award, walk-off, USE PATINETE, ride-credit decrement and save/load persistence.
+- [ ] Browser QA MariCarmen's Ring handover, portrait, 760 ms glamour walk, post-gift choices and save/load persistence.
+- [ ] Implement the approved Ring/Crowbar flowerpot puzzle when the Ferri scene and Crowbar item are ready. Current canonical Garden data only LOOKs the pot and blocks PICK UP; no Crowbar item reaction or Ring reveal/pickup action is present in `data/scenes/scenes.js` or `index.html`.
+- [ ] Decide and document the publishing path for Cloudflare scene-scale drafts. Cloud scale drafts are stored separately under `scene-scale-draft:v1:<sceneId>`; the playable runtime reads scale values from canonical GitHub `scenes.js`, not directly from Cloudflare draft storage.
+- [ ] Resolve the export/canonical scaling differences before publishing: Garden export actor multiplier 0.8 vs canonical depth actor multiplier 1.0; Outside Garden export actor multiplier 0.9 vs canonical 0.95; Living Room export has no scale draft while canonical depth has actor 0.90 and no explicit NPC multiplier.
+- [ ] Confirm the Bedroom cloud exit's destination and door interaction agree. The cloud exit draft points to Living Room, while canonical Bedroom transition logic also routes to Living Room but requires the Brass key; test that the cloud exit does not bypass the lock.
+- [ ] Validate that each exit rectangle aligns with the corresponding visible door/gate and does not create a second path around a locked interaction.
