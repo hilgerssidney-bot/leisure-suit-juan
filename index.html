@@ -138,7 +138,7 @@ const gameplaySceneReadyPromise=Promise.all([gameplaySceneDataLoad,walkabilityMa
 const sceneIds=LSJSceneData.map(def=>def.id);
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 let runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));
-gameplaySceneDataLoad.then(()=>{runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));});
+gameplaySceneDataLoad.then(publishedIds=>{const published=new Set(publishedIds);runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),undefined,{syncExitBounds:published.has(id)}));});
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAdapter({sceneRegistry});
