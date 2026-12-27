@@ -111,7 +111,7 @@
       Object.entries(s.actions||{}).forEach(([id,action])=>{
         const at='actions.'+id;
         if(!id.trim())e.push('scene action needs a non-empty ID');
-        if(!action||!['say','flag-gated','set-object-state','transition','pickup'].includes(action.type))e.push(at+' has unsupported action type');
+        if(!action||!['say','flag-gated','set-object-state','transition','pickup','actor-sequence'].includes(action.type))e.push(at+' has unsupported action type');
         else if(action.type==='say'&&(typeof action.message!=='string'||!action.message.trim()))e.push(at+' needs a message');
         else if(action.type==='flag-gated'&&(typeof action.requiredFlag!=='string'||!action.requiredFlag.trim()))e.push(at+' needs a requiredFlag');
         else if(action.type==='set-object-state'&&!['open','closed'].includes(action.value))e.push(at+' needs value open or closed');
