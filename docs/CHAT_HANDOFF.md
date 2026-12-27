@@ -1,3 +1,12 @@
+## All NPC speech uses separate dialogue overlay — 27 Dec 2026
+
+- Expanded the MariCarmen correction to cover every named NPC speech path, not only ambient pools and branching dialogue.
+- `say()` routes any non-JUAN speaker through `DialogueEngine.showLine()`; generic actor fallback now passes the actual actor name rather than incorrectly labelling the line JUAN.
+- Sergio and MariCarmen branching trees remain on the same overlay. Ambient Nigel/Bóbi lines, LOOK/TALK one-liners and special MariCarmen lines now consistently use the separate overlay. Juan/system feedback remains in the lower status panel.
+- Fixed a regression-test bug: the single-line overlay test now uses the shared VM harness and verifies Continue dismisses the overlay and restores JUAN speaker state.
+- Added runtime source regression coverage for named NPC fallback routing.
+- Commits: `0a01b32` dialogue engine; `388caa5` routing; `4f54b0e` test harness; `62f0cf1` generic NPC speaker routing; `b47f40f` runtime regression test. Latest deployment pending.
+
 ## NPC speech overlay consistency — 27 Dec 2026
 
 - User noticed MariCarmen's short TALK line was still rendered in the lower status panel, contrary to the agreed separate dialogue overlay.
