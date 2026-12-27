@@ -3045,3 +3045,7 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Four clue texts, ingredient identities and locations remain undefined. Do not invent them.
 - This supersedes the earlier Rosewater-for-one-tool draft. Rosewater is not confirmed as one of the four ingredients.
 - Plot/NPC bibles updated. Implementation of note UI, clue content, ingredient pickups/turn-ins and individual reward flags remains pending until the four clues and ingredient identities are authored.
+
+## Story canon update — Clara love potion / José payoff — 27 Dec 2026
+
+User approved the love-potion story direction. Juan gathers four ingredients to make a potion intended to make Clara passionately interested in him. Current ingredient concepts: orange-blossom essence (“tears of a bitter sun”), aged wine vinegar (“the blood of a grape that has grown old”), coarse sea salt (“the bones of the sleeping sea”), honey (“the golden sweat of a thousand workers”). José accepts them individually and rewards them in order with Crowbar, Rope, Scissors and Carving tool. Payoff: Clara unexpectedly turns her enthusiastic romantic attention toward José in a cheeky, non-explicit slapstick cutscene while Juan watches. José has secretly retained a little of the ingredients for a second serving; recipient/purpose remains open. Exact pickup locations, puzzle solutions, inventory IDs, crafting location, dialogue and cutscene choreography remain TBD. This supersedes the Rosewater-only barter draft. Story approval is not implementation or visual QA.
