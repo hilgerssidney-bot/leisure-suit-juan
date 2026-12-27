@@ -126,3 +126,22 @@ test('Garden path keeps the full actor footprint outside flowerbed and walls',as
  assert.equal(navigator.isWalkable(garden,{x:35,y:250},12),false);
 });
 
+
+
+test('Ferri Interior entrance and stockroom approaches are reachable without crossing fixtures',async()=>{
+ const fs=await import('node:fs');const vm=await import('node:vm');
+ const registryContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),registryContext);
+ const dataContext={window:registryContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const ferri=dataContext.window.LSJSceneData.find(item=>item.id==='ferri-interior');
+ const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
+ const entry=ferri.entryPoints[0];
+ for(const target of [{x:220,y:445},{x:700,y:425},{x:480,y:430},{x:760,y:440}]){
+  const path=navigator.findPath(ferri,entry,target,{actorRadius:12});
+  assert.ok(path.length>0,'Juan can reach '+target.x+','+target.y);
+  assert.ok(path.every(point=>navigator.isWalkable(ferri,point,12)),'route stays on the shop floor');
+ }
+ assert.equal(navigator.isWalkable(ferri,{x:430,y:350},12),false,'counter front remains solid');
+ assert.equal(navigator.isWalkable(ferri,{x:850,y:350},12),false,'right shelving remains solid');
+});
