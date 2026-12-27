@@ -467,3 +467,9 @@ The four literal clue texts, ingredient identities and their world locations hav
 - After Juan prepares and gives Clara the potion, the intended comedic cutscene has Clara unexpectedly focus her enthusiastic romantic attention on José and physically take charge of him in a cheeky, non-explicit slapstick sequence. Juan witnesses the unexpected result.
 - Juan secretly skims a little of each of the four ingredients and keeps the combined remainder for a second serving. José does not retain the ingredients. The intended recipient and any later consequence of that second serving remain uncommitted.
 - Cutscene staging, exact dialogue, ingredient locations, acquisition puzzles, crafting/preparation location, inventory IDs, flags and persistence rules remain to be authored. Do not treat this story approval as implementation or visual QA.
+
+## Tool-to-puzzle links confirmed — 27 Dec 2026
+
+- **Crowbar:** Juan uses it to lift the heavy flowerpot in Juan's Garden and reveal the Ring hidden underneath. This resolves the Garden object conflict: the hidden object is the Ring, not an old metal key fob. Remove/supersede the key-fob alternative in current scene documentation and implementation planning.
+- **Carving tool:** Juan uses it to transform the Kayak Paddle into the Moros Spoon. The exact item ID, transformation interaction text, and downstream use of the Moros Spoon remain to be authored unless already present in source.
+- These are explicit tool uses, not merely thematic associations. Preserve them in inventory/item-use design and regression coverage.
