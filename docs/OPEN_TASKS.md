@@ -1053,3 +1053,11 @@ Last reconciled: 2026-12-27
 - [ ] Implement item-on-José GIVE interactions with contextual wrong-item feedback.
 - [ ] Implement drink crafting/preparation and Clara's state activation only after the complete recipe is assembled and delivered.
 - [ ] Test confiscation, paid-tool persistence, repeat handovers, save/load, wrong ingredients and softlock safety.
+
+
+## Ferri first-tool distraction clarification — 27 Dec 2026
+- [ ] Implement exactly one stockroom distraction opportunity, usable once only, to test stealing the adjustable wrench.
+- [ ] Have José physically walk into the stockroom and be absent while Juan can attempt the wrench pickup; persist the used flag across scene revisits and save/load.
+- [ ] Enforce the shop exit rule: Juan must return the unpaid wrench before leaving. The stockroom distraction cannot be replayed to steal it again.
+- [ ] Keep the other five Ferri stock pickups from becoming repeatable free theft opportunities. Their eventual acquisition follows the authored ingredient-for-tool barter, not repeated distractions.
+- [ ] Test first-use success, second-use refusal, leaving with the wrench, returning/re-entering, and save/load around the one-time opportunity.
