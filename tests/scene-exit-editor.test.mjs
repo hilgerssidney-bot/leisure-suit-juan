@@ -314,7 +314,7 @@ test('Ferri interior has a high-detail walkable shop floor and an explicit visib
  assert.match(interior,/\{x:0,y:405\}/);
  assert.match(interior,/ferri-interior-exit/);
  assert.match(interior,/Open shop entrance/);
- assert.match(interior,/approach:\[\{x:220,y:445\}\]/);
+ assert.match(interior,/approach:\[\{x:228,y:444\}\]/);
  assert.match(interior,/name:"Exit through Ferri entrance"/);
  assert.match(interior,/destinationSceneId:"ferri-exterior"/);
  assert.match(interior,/targetEntryPointId:"from-interior"/);
