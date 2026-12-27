@@ -116,3 +116,15 @@ Each scene definition owns:
 
 - The Sergio source package is present in Dropbox as Sergio_NPC_Assets_v01.zip. The current playable scene references assets/characters/sergio/sergio-idle-01.png and matching walk/talk frames.
 - The reported low resolution and white halo need inspection of the original PNG dimensions and alpha edge before changing the sprite. Do not apply a generic CSS/canvas filter or upscale the existing sprite as a supposed quality fix. Obtain/inspect the actual idle and animation PNGs, then clean premultiplied/white matte pixels if present and re-export with true transparency at the intended game resolution.
+
+## Walkable-mask collision integration — 27 Dec 2026
+
+- `js/scene/navigation.js` now supports scene-specific walkable-mask pixel data. When a mask is loaded it is authoritative for the actor-footprint samples; the older authored walkable/obstacle polygons are used only when that scene has no usable mask.
+- Mask interpretation: opaque pixels with average RGB luminance >= 128 are walkable; transparent or darker pixels are blocked. The mask is sampled in scene-relative coordinates and scaled to the mask's actual dimensions.
+- `index.html` and `scene-lab.html` preload each scene's declared `maps.walkable` asset into the shared navigator. Failed/missing map loads are logged and fall back to the existing polygons.
+- Worker-served assets now include the allowed Scene Lab/Game origin CORS headers so browser canvas pixel reads can work.
+- Saved player positions are checked against the current scene's walkability before restoring; invalid positions are moved to that scene's first authored entry point.
+- The current Bedroom and Living Room definitions declare walkable masks. Juan's Garden and Outside Juan's Garden do not yet declare mask assets, so they continue to use their existing polygon walk planes. No missing masks were invented.
+- Bump/normal maps remain visual-only. They are never used as collision masks. The current renderer applies the declared bump map as a subtle visual material overlay.
+- Tests added for mask authority, blocked/transparent pixels and polygon fallback. Browser verification of actual uploaded mask pixel convention and all route edges remains required; if a supplied mask uses the opposite convention, do not silently invert it without visual inspection.
+- Commits: navigation mask `3d2d9ea` / authority correction `03702bd`; runtime loader/save guard `2644560`; Scene Lab loader `0846b23`; Worker asset CORS `c9552bc`; tests `3f14a09`; CI wiring `89d426b`.
