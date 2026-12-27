@@ -225,6 +225,7 @@ function interactionApproachCandidates(hit){
   if(seen.has(key))return false;seen.add(key);return true;
  });
 }
+function characterApproachCandidates(hit){const gap=[64,76,88,100];const left=hit.x, right=hit.x+hit.w, cy=hit.y+hit.h*.88;return gap.flatMap(d=>[{x:left-d,y:cy,side:'left'},{x:right+d,y:cy,side:'right'}]);}
 function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
 function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
@@ -253,7 +254,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.objectPosition=isJuan?'50% 8%':'50% 50%';
  portrait.style.objectFit='cover';
 }
-function say(s,speaker='JUAN',portraitPath=null){if(String(speaker||'JUAN').toUpperCase()==='SYSTEM'){status.textContent=s;setSpeaker('SYSTEM');return}if(String(speaker||'JUAN').toUpperCase()!=='JUAN'&&typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(speaker,s,{portrait:portraitPath});return}status.textContent=s;setSpeaker(speaker,portraitPath)}
+function say(s,speaker='JUAN',portraitPath=null){const label=String(speaker||'JUAN').toUpperCase()==='SYSTEM'?'GAME SYSTEM':String(speaker||'JUAN');setSpeaker(label,portraitPath);if(typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(label,s,{portrait:portraitPath});return;}status.textContent='';}
 const dialogueLineCounters=new Map();
 const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path)});
 const contextMenu=document.querySelector('#context-menu');
@@ -300,7 +301,7 @@ function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
-runtimeSceneActors.setHidden("ferri-interior","jose",!!flags.ferriJoseDistractionUsed);
+runtimeSceneActors.setHidden("ferri-interior","jose",false);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
@@ -417,7 +418,7 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
- const spots=interactionApproachCandidates(hit);let best=null;
+ const isCharacter=!!(hit?.id&&hit?.sprite);const spots=isCharacter?characterApproachCandidates(hit):interactionApproachCandidates(hit);let best=null;
  for(const p of spots){
   const route=makePath(p.x,p.y);
   if(!route.length&&Math.hypot(p.x-x,p.y-y)>22)continue;
