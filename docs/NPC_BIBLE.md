@@ -524,3 +524,13 @@ Copy this section for each new NPC.
 - Sheet includes front/three-quarter/side/back turnarounds, five facial expressions, counter pose, side-view walk-cycle reference and a guitar-performance reference explicitly marked off-site only.
 - The guitar pose is character/backstory reference only. No guitar or musical instruments belong in Ferri shop scenery.
 - This is a combined visual stylesheet candidate, not approved transparent production sprite frames. User approval is still required before frame extraction/animation production. Preserve stable foot anchors and registered canvas dimensions when producing individual RGBA frames.
+
+
+## NPC-014 José — story expansion: Clara's special drink quest
+
+- **Confirmed by user, 2026-12-27:** José knows of a magic/special drink that turns Clara into a wild romantic beast (the uninhibited second Clara state already established in the character bible).
+- José asks Juan to find and bring him the drink's ingredients.
+- José pays Juan one hardware tool per ingredient. This is the story's barter route for tools Juan cannot afford.
+- José also protects Ferri stock: if Juan tries to leave with unpaid merchandise, José tells him to return it and the goods are removed from Juan's inventory.
+- Exact ingredient list, individual tool-to-ingredient rewards, item sources, drink preparation and dialogue branches are not yet specified. Do not improvise those as canon.
+- Runtime currently implements the exit confiscation beat and inventory text labels. José's visible NPC sprite/actor and full conversation are still outstanding.
