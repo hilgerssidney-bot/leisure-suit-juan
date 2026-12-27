@@ -145,7 +145,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
 // Bump this token whenever Scene Lab assets or rendering change. It defeats stale browser/CDN copies.
-const ASSET_VERSION='20261220-parked-patinette-render-v1';
+const ASSET_VERSION='20261227-jose-scene-lab-render-v1';
 // Scene Lab is hosted on GitHub Pages, while uploaded scene assets live in the
 // Cloudflare Worker KV asset store. Route every game asset through that Worker.
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev';
@@ -193,6 +193,8 @@ const sergioIdleFrames=(sergioDef?.sprite.idleFrames||[sergioDef?.sprite.idle].f
 const sergioWalkFrames=loadActorFrames(sergioDef?.sprite.walkFrames,'Sergio walk');
 const sergioTalkFrames=loadActorFrames(sergioDef?.sprite.talkFrames,'Sergio talk');
 const SERGIO_FRAME_MS=sergioDef?.sprite.frameMs||170,SERGIO_IDLE_MIN=sergioDef?.sprite.idleFrameMinMs||900,SERGIO_IDLE_MAX=sergioDef?.sprite.idleFrameMaxMs||2600,SERGIO_HEIGHT=sergioDef?.scale?.height||190,SERGIO_SCALE_MULTIPLIER=sergioDef?.scale?.multiplier||1;
+const joseDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='jose'))?.characters.find(ch=>ch.id==='jose');
+const joseIdle=new Image();joseIdle.alt='José behind the Ferri counter';joseIdle.src=assetUrl(joseDef?.sprite.idle||'');
 const labSceneSelect=document.querySelector('#lab-scene');
 const maricarmenWalkTest=document.querySelector('#maricarmen-walk-test');
 maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
@@ -659,6 +661,10 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
     ctx.restore();
    }});
   }
+ }
+ if(sceneId==='ferri-interior'&&joseDef?.enabled!==false&&joseIdle.complete&&joseIdle.naturalWidth>0){
+  const joseX=joseDef.spawn?.x??430,joseY=joseDef.spawn?.y??415,joseHeight=(joseDef.scale?.height||260)*(joseDef.scale?.multiplier||1)*characterScale(joseY)*sceneScale('npc'),joseWidth=joseHeight*(joseIdle.naturalWidth/joseIdle.naturalHeight),clip=joseDef.clip||{x:215,y:0,width:430,height:265};
+  actors.push({footY:joseY,draw(){ctx.save();ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();ctx.drawImage(joseIdle,joseX-joseWidth/2,joseY-joseHeight,joseWidth,joseHeight);ctx.restore();}});
  }
  if(sergioActive()){
   const frames=sergio.mode==='walkoff'?sergioWalkFrames:sergio.mode==='talk'?sergioTalkFrames:sergioIdleFrames;
