@@ -1,3 +1,12 @@
+## NPC speech overlay consistency — 27 Dec 2026
+
+- User noticed MariCarmen's short TALK line was still rendered in the lower status panel, contrary to the agreed separate dialogue overlay.
+- Root cause: branching conversations used `DialogueEngine` overlay, while simple NPC `say(text,speaker,portrait)` calls wrote directly to `#status`.
+- Added `DialogueEngine.showLine()` for single-line NPC speech with speaker heading, line and Continue button in the same separate overlay.
+- Updated runtime `say()` routing so non-JUAN speakers use the overlay. Lower status panel remains for game status and Juan/system feedback. Branching dialogue behavior remains unchanged.
+- Regression test added for overlay creation, speaker/text rendering and dismissal.
+- Commits: `0a01b32` dialogue engine, `388caa5` runtime routing, `ebd38cb` test. CI/deployment pending.
+
 ## Garden obstacle path enforcement — 27 Dec 2026
 
 - User reports Juan can still walk over avoid areas in Juan's Garden.
