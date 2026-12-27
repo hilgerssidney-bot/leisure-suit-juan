@@ -2,15 +2,15 @@
 (function(root){
  'use strict';
  class RuntimeSceneActors{
-  constructor({sceneRegistry,assetUrl,ImageCtor,random=Math.random}={}){
+  constructor({sceneRegistry,assetUrl,ImageCtor,random=Math.random,actorFilter=()=>true}={}){
    if(!sceneRegistry||typeof sceneRegistry.get!=='function')throw new Error('SceneRegistry is required');
    if(typeof assetUrl!=='function')throw new Error('assetUrl is required');
-   this.registry=sceneRegistry;this.assetUrl=assetUrl;this.ImageCtor=ImageCtor||Image;this.random=random;this.scenes=new Map();
+   this.registry=sceneRegistry;this.assetUrl=assetUrl;this.ImageCtor=ImageCtor||Image;this.random=random;this.actorFilter=actorFilter;this.scenes=new Map();
   }
   load(sceneId){
    if(this.scenes.has(sceneId))return this.scenes.get(sceneId);
    const scene=this.registry.get(sceneId);if(!scene)return [];
-   const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite).map(def=>({
+   const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite&&this.actorFilter(def,sceneId)).map(def=>({
     def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,nextIdleFrameAt:0,hidden:false,walkingOff:false,glamourWalk:null,
     idle:this.image(def.sprite.idle),idleFrames:(def.sprite.idleFrames||[]).map(path=>this.image(path)),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path)),talk:(def.sprite.talkFrames||[]).map(path=>this.image(path))
    }));
