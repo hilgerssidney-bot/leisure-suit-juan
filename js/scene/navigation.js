@@ -13,7 +13,7 @@
       const samples=[[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]];
       return samples.every(([dx,dy])=>{
         const q={x:p.x+dx,y:p.y+dy};
-        const mask=this.maskAllows(scene,q);const inside=mask===null?scene.walkable.some(poly=>pointInPolygon(q,poly.points)):mask;return inside&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
+        const mask=this.maskAllows(scene,q);if(mask!==null)return mask;return scene.walkable.some(poly=>pointInPolygon(q,poly.points))&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
       });
     }
     findPath(scene,start,destination,{actorRadius=this.actorRadius}={}){
