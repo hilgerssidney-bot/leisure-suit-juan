@@ -11,7 +11,7 @@
    if(this.scenes.has(sceneId))return this.scenes.get(sceneId);
    const scene=this.registry.get(sceneId);if(!scene)return [];
    const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite&&this.actorFilter(def,sceneId)).map(def=>({
-    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,nextIdleFrameAt:0,hidden:false,walkingOff:false,glamourWalk:null,
+    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,nextIdleFrameAt:0,hidden:false,walkingOff:false,glamourWalk:null,scriptedSequence:null,nextFacingAt:0,
     idle:this.image(def.sprite.idle),idleFrames:(def.sprite.idleFrames||[]).map(path=>this.image(path)),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path)),talk:(def.sprite.talkFrames||[]).map(path=>this.image(path)),headOverlayImage:def.sprite.headOverlay?.source&&def.sprite.headOverlay.source!=='idle'?this.image(def.sprite.headOverlay.source):null
    }));
    this.scenes.set(sceneId,actors);return actors;
@@ -39,14 +39,17 @@
     // Keep every actor's foot anchor on the authored floor, even if a stale spawn or saved scene draft places it on scenery.
     if(!navigator.isWalkable(scene,{x:actor.x,y:actor.y},Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius)){const safe=navigator.findNearestWalkable(scene,{x:actor.x,y:actor.y},{actorRadius:Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius});if(safe){actor.x=safe.x;actor.y=safe.y;actor.path=[];actor.walking=false;actor.glamourWalk=null;}}
     if(now<actor.talkUntil){if(actor.talk.length&&now-actor.lastFrameAt>=(actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)){actor.frame=(actor.frame+1)%actor.talk.length;actor.lastFrameAt=now;}continue;}
+    const facingInterval=Number(actor.def.sprite.idleFacingIntervalMs)||0;
+    if(!actor.walking&&!actor.scriptedSequence&&facingInterval>0){if(!actor.nextFacingAt)actor.nextFacingAt=now+facingInterval;else if(now>=actor.nextFacingAt){actor.facing=actor.facing==='left'?'right':'left';actor.nextFacingAt=now+facingInterval;}}
     if(actor.glamourWalk){
      const motion=actor.glamourWalk,progress=Math.min(1,Math.max(0,(now-motion.startedAt)/motion.durationMs));
      actor.x=motion.fromX+(motion.toX-motion.fromX)*progress;actor.y=motion.fromY+(motion.toY-motion.fromY)*progress;
      if(progress>=1){actor.x=motion.toX;actor.y=motion.toY;actor.glamourWalk=null;actor.path=[];actor.walking=false;actor.nextAt=now+(cfg.minPauseMs||1800);}
     }else if(actor.walking&&actor.path.length){
      const point=actor.path[0],dx=point.x-actor.x,dy=point.y-actor.y,distance=Math.hypot(dx,dy);
-     if(distance<3.5){actor.x=point.x;actor.y=point.y;actor.path.shift();if(!actor.path.length){actor.walking=false;actor.nextAt=now+(cfg.minPauseMs||1800)+this.random()*((cfg.maxPauseMs||4200)-(cfg.minPauseMs||1800));}}
-     else{if(Math.abs(dx)>Math.abs(dy))actor.facing=dx<0?'left':'right';const step=Math.min(cfg.speed||1,distance);actor.x+=dx/distance*step;actor.y+=dy/distance*step;}
+     if(distance<3.5){actor.x=point.x;actor.y=point.y;actor.path.shift();if(!actor.path.length){actor.walking=false;if(actor.scriptedSequence){if(actor.scriptedSequence.phase==='outbound'){actor.scriptedSequence.phase='wait';actor.scriptedSequence.waitUntil=now+actor.scriptedSequence.waitMs;actor.facing='left';}else if(actor.scriptedSequence.phase==='return'){actor.x=actor.scriptedSequence.returnX;actor.y=actor.scriptedSequence.returnY;actor.facing=actor.scriptedSequence.returnFacing;actor.scriptedSequence=null;actor.nextFacingAt=now+(Number(actor.def.sprite.idleFacingIntervalMs)||3000);}}else actor.nextAt=now+(cfg.minPauseMs||1800)+this.random()*((cfg.maxPauseMs||4200)-(cfg.minPauseMs||1800));}}
+     else{if(Math.abs(dx)>Math.abs(dy))actor.facing=dx<0?'left':'right';const step=Math.min(actor.scriptedSequence?(actor.def.sprite.scriptedWalkSpeed||2.8):(cfg.speed||1),distance);actor.x+=dx/distance*step;actor.y+=dy/distance*step;}
+    }else if(actor.scriptedSequence&&actor.scriptedSequence.phase==='wait'&&now>=actor.scriptedSequence.waitUntil){actor.scriptedSequence.phase='return';actor.path=[{x:actor.scriptedSequence.returnX,y:actor.scriptedSequence.returnY}];actor.walking=true;actor.frame=0;actor.lastFrameAt=now;actor.facing=actor.scriptedSequence.returnX<actor.x?'left':'right';
     }else if(cfg.enabled&&now>=actor.nextAt){
      let best=null;
      for(let attempt=0;attempt<36&&!best;attempt++){
@@ -67,6 +70,7 @@
     if(actor.walking&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame++;actor.lastFrameAt=now;}else if(!actor.walking&&actor.idleFrames.length){const sprite=actor.def.sprite||{},min=sprite.idleFrameMinMs||sprite.frameMs||180,max=sprite.idleFrameMaxMs||min,pauseIndex=Number.isInteger(sprite.gardeningPauseFrame)?sprite.gardeningPauseFrame-1:-1,pauseMs=Number.isFinite(sprite.gardeningPauseMs)?sprite.gardeningPauseMs:0;if(!actor.nextIdleFrameAt)actor.nextIdleFrameAt=now+min+this.random()*(max-min);else if(now>=actor.nextIdleFrameAt){actor.frame=(actor.frame+1)%actor.idleFrames.length;actor.lastFrameAt=now;actor.nextIdleFrameAt=now+(actor.frame===pauseIndex&&pauseMs>0?pauseMs:min+this.random()*(max-min));}}
    }
   }
+  roundTrip(sceneId,actorId,now=0,destination={x:700,y:425},waitMs=5000){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden||actor.scriptedSequence||actor.walking)return false;actor.scriptedSequence={phase:'outbound',returnX:actor.x,returnY:actor.y,returnFacing:actor.facing,waitMs:Math.max(0,waitMs),waitUntil:0};actor.path=[{x:Number(destination.x),y:Number(destination.y)}];actor.walking=true;actor.frame=0;actor.lastFrameAt=now;actor.facing=destination.x<actor.x?'left':'right';actor.talkUntil=0;actor.nextFacingAt=0;return true;}
   setHidden(sceneId,actorId,hidden=true){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.hidden=!!hidden;return true;}
   walkOff(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden)return false;actor.walkingOff=true;actor.walking=true;actor.path=[];actor.facing='right';actor.frame=0;actor.lastFrameAt=now;actor.talkUntil=0;return true;}
   glamourWalk(sceneId,actorId,now=0,durationMs=760,targetX=null){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden)return false;const sprite=actor.def.sprite||{};if(!sprite.glamourWalkFrames?.right?.length||!sprite.glamourIdle)return false;actor.walk={right:sprite.glamourWalkFrames.right.map(path=>this.image(path)),left:(sprite.glamourWalkFrames.left||[]).map(path=>this.image(path))};actor.walkRight=actor.walk.right;actor.walkLeft=actor.walk.left;actor.idle=this.image(sprite.glamourIdle);actor.idleFrames=[];const destination=Number.isFinite(targetX)?targetX:actor.x+(actor.facing==='left'?-180:180);actor.facing=destination<actor.x?'left':'right';actor.glamourWalk={startedAt:now,durationMs:Math.max(1,durationMs),fromX:actor.x,fromY:actor.y,toX:destination,toY:actor.y};actor.path=[];actor.walking=true;actor.walkingOff=false;actor.frame=0;actor.lastFrameAt=now;actor.talkUntil=0;actor.nextAt=now+Math.max(1,durationMs);return true;}
@@ -94,7 +98,7 @@
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
     const width=height*image.naturalWidth/image.naturalHeight;
-    ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
+    ctx.save();if(actor.def.clip&&!actor.scriptedSequence){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
   drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp){
