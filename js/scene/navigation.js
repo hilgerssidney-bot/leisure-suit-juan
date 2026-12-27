@@ -22,7 +22,7 @@
       const cell=this.cellSize,w=Math.ceil(scene.size.width/cell),h=Math.ceil(scene.size.height/cell);
       const toCell=p=>({x:Math.max(0,Math.min(w-1,Math.floor(p.x/cell))),y:Math.max(0,Math.min(h-1,Math.floor(p.y/cell)))});
       const center=n=>({x:n.x*cell+cell/2,y:n.y*cell+cell/2});
-      const a=toCell(start),raw=toCell(destination),valid=(n)=>this.isWalkable(scene,center(n));
+      const a=toCell(start),raw=toCell(destination),valid=(n)=>this.isWalkable(scene,center(n),actorRadius);
       let goal=raw;
       const destinationIsWalkable=this.isWalkable(scene,destination,actorRadius);
       if(!destinationIsWalkable){
@@ -43,6 +43,8 @@
         for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
           if(!dx&&!dy)continue;const q={x:n.x+dx,y:n.y+dy};if(q.x<0||q.y<0||q.x>=w||q.y>=h||!valid(q))continue;
           if(dx&&dy&&(!valid({x:n.x+dx,y:n.y})||!valid({x:n.x,y:n.y+dy})))continue;
+          // Reject any transition whose actor footprint intersects an obstacle, including diagonal corner cuts.
+          const fromPoint=center(n),toPoint=center(q),transitionSteps=Math.max(2,Math.ceil(Math.hypot(toPoint.x-fromPoint.x,toPoint.y-fromPoint.y)/(Math.max(2,actorRadius*.5))));let transitionClear=true;for(let step=1;step<transitionSteps;step++){const t=step/transitionSteps;if(!this.isWalkable(scene,{x:fromPoint.x+(toPoint.x-fromPoint.x)*t,y:fromPoint.y+(toPoint.y-fromPoint.y)*t},actorRadius)){transitionClear=false;break;}}if(!transitionClear)continue;
           // Check the whole transition, not only its endpoint cells, so the actor's
           // collision radius cannot clip a furniture corner between grid centres.
           const from=center(n),to=center(q),steps=Math.max(2,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/(cell/3)));
