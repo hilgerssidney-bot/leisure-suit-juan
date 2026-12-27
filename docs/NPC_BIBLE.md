@@ -557,3 +557,13 @@ Copy this section for each new NPC.
 - José is hidden when the existing one-time `ferriJoseDistractionUsed` flag is set. This preserves the existing stock-pickup gate.
 - This is a static first integration only. Idle/talk/walk animation, speaker portrait, scripted walk into the stockroom and return, dialogue tree, and browser visual QA remain outstanding.
 - Asset delivery is not independently verified from this code change. The runtime path matches the Upload Manager destination the user confirmed.
+
+
+### NPC-014 — José: animation production note
+
+- The approved Ferri idle master is the sole identity reference and remains unchanged.
+- The first generated walk frames were rejected as a different person. Do not use, upload or integrate those frames.
+- Any future walk pose must be created from the actual approved idle master as the image reference, changing limb pose only while preserving face, expression, head shape, build, uniform details and accessories.
+- Produce one identity-match test pose first and obtain user approval before creating the complete cycle.
+- Current animation plan: static idle; optional brief mirrored idle variation; one side-facing walk cycle mirrored for the opposite direction; no talk animation. Mirrored shirt patch lettering is acceptable at its small in-game size.
+- Status: idle master approved; walking animation not yet approved or integrated.
