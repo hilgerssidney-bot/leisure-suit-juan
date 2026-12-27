@@ -47,6 +47,11 @@ test('production scooter ride transitions from the final transit scene into the 
  assert.match(source,/onDismount:p=>\{this\.phase='dismounted';const destinationScene=this\.scenes\.get\(p\.destination\.sceneId\)/);
  assert.doesNotMatch(source,/\.\.\.LSJPatineteTravel\.TRANSIT_STAGES\.map\(s=>this\.load\(s\.background\)\),this\.load\(scene\.background\.src\)/);
 });
+test('Ferri automatic arrival derives its walking target from the authored entrance exit bounds',()=>{
+ assert.match(html,/destinationScene\.exits\?\.find\(exit=>exit\.id==='exit-ferri-interior'\)/);
+ assert.match(html,/x:bounds\.x\+bounds\.width\/2,y:bounds\.y\+bounds\.height\+22/);
+ assert.doesNotMatch(html,/const entrance=\{x:245,y:430\}/);
+});
 test('completed scooter journey activates destination scene and uses its authored parking position',()=>{
  const completion=html.slice(html.indexOf('const patineteGameRuntime='),html.indexOf('const runtimeSceneVisuals='));
  assert.match(completion,/patineteWorldBuild\.world\.get\(result\.destinationLocationId\)/);
