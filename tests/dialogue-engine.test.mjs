@@ -54,6 +54,7 @@ test('runtime routes every named NPC fallback through NPC speaker identity',asyn
  const fs=await import('node:fs');
  const runtime=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(runtime,/function say\(s,speaker='JUAN',portraitPath=null\).*dialogueEngine\.showLine/s);
+ assert.match(runtime,/function say\(s,speaker='JUAN',portraitPath=null\).*status\.textContent='';.*dialogueEngine\.showLine/s);
  assert.match(runtime,/actor\.id==='sergio'\?'SERGIO':\(actor\.name\|\|actor\.id\|\|'NPC'\)/);
  assert.match(runtime,/say\(lines\[next\],speaker,portraitPath\)/);
 });
