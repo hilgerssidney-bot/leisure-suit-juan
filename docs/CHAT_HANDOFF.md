@@ -3037,3 +3037,11 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Main game exit confiscation now routes José visibly to Juan before starting a turn-based dialogue sequence: José catches him and takes the item; Juan explains his Clara plan; José then offers the Rosewater barter. Each line uses the matching speaker identity/portrait.
 - Shared actor runtime `roundTrip` supports `onArrive` and `onComplete` callbacks so retrieval dialogue can begin when José reaches Juan. Commits: Scene Lab `d0798b24`, actor callbacks `5a9e6e1e` and `9334fffe`, main game sequence `e4ab747d`, tests `62497366` and `f232a102`, plot bible `5fb5e165`, NPC bible `bc495b39`.
 - CI, deployment and visual QA remain outstanding. Verify José physically reaches Juan at the exit and Clara dialogue remains gated until then.
+
+## José's four-ingredient note and tool rewards — 27 Dec 2026
+
+- User established that after the bust and Juan's Clara explanation, José gives Juan a note listing four ingredients described cryptically.
+- Each ingredient is delivered separately and earns one tool, in this order: Crowbar, Rope, Scissors, Carving tool.
+- Four clue texts, ingredient identities and locations remain undefined. Do not invent them.
+- This supersedes the earlier Rosewater-for-one-tool draft. Rosewater is not confirmed as one of the four ingredients.
+- Plot/NPC bibles updated. Implementation of note UI, clue content, ingredient pickups/turn-ins and individual reward flags remains pending until the four clues and ingredient identities are authored.
