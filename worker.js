@@ -1,3 +1,4 @@
+// Unified scene publish snapshots include exits, collision polygons and character depth scaling.
 import { handleDropbox } from "./dropbox-integration.js";
 
 const ALLOWED = new Set(["juan-idle-front.png", "juan-walk.gif", "juan-walk.png"]);
