@@ -407,7 +407,8 @@ function useInventoryItem(item,hit){
   }
   say('Sergio: “No, no, amigo. I need something fresh. Something juicy. You understand?”','SERGIO');return;
  }
- const actionId=hit?.itemActions?.[item]||(sceneIds[scene]==='bedroom'&&hit?.id==='bedroom-door'&&item==='Brass key'?'bedroom-door-transition':null);
+ const isBedroomDoor=sceneIds[scene]==='bedroom'&&(hit?.id==='bedroom-door'||hit?.canonicalId==='bedroom-door'||hit?.name==='Bedroom door');
+ const actionId=(isBedroomDoor&&item==='Brass key'?'bedroom-door-transition':null)||hit?.itemActions?.[item]||null;
  if(actionId){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
   if(result.handled)return;
