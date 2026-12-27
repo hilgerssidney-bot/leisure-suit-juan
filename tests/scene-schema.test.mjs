@@ -200,7 +200,9 @@ test('Ferri Interior hotspots follow the visible shop layout and expose a proper
  const ferri=scenes.find(scene=>scene.id==='ferri-interior');
  assert.equal(SceneRegistry.validate(ferri).length,0);
  const byId=id=>ferri.hotspots.find(h=>h.id===id);
- assert.deepEqual([byId('ferri-interior-exit').bounds.x,byId('ferri-interior-exit').bounds.y,byId('ferri-interior-exit').bounds.width,byId('ferri-interior-exit').bounds.height],[0,95,158,320]);
+ const entrance=ferri.hotspots.find(h=>h.name==='Open shop entrance');
+ assert.ok(entrance,'the front entrance is a canonical hotspot');
+ assert.deepEqual([entrance.bounds.x,entrance.bounds.y,entrance.bounds.width,entrance.bounds.height],[0,95,158,320]);
  assert.deepEqual([byId('ferri-stockroom-door').bounds.x,byId('ferri-stockroom-door').bounds.y,byId('ferri-stockroom-door').bounds.width,byId('ferri-stockroom-door').bounds.height],[650,105,105,300]);
  for(const id of ['ferri-adjustable-wrench','ferri-pliers','ferri-screwdrivers','ferri-paint-tin','ferri-bucket','ferri-rope']){
   const hit=byId(id);assert.ok(hit, id+' hotspot exists');assert.ok(hit.verbs.includes('PICK UP'),id+' can be picked up');assert.ok(hit.actions['PICK UP'],id+' has a pickup action');
