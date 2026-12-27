@@ -591,3 +591,12 @@ Copy this section for each new NPC.
 - Juan brings the four ingredients to José individually. Each accepted ingredient earns one tool: **Crowbar, Rope, Scissors, Carving tool**, in that order.
 - The exact clue wording, ingredient identities and locations are still to be designed. Do not invent them.
 - This replaces the earlier draft in which José simply requested Rosewater for one tool. Rosewater is not confirmed as one of the four until explicitly authored.
+
+## José / Clara love-potion quest approval — 27 Dec 2026
+
+- The approved Ferri quest is about Juan gathering four ingredients for a love potion intended to make Clara passionately interested in him.
+- Current ingredient concepts: orange-blossom essence, aged wine vinegar, coarse sea salt and honey. José describes them cryptically in his note. Exact clue wording and pickup locations still need puzzle design.
+- José rewards each ingredient individually, in order, with Crowbar, Rope, Scissors and Carving tool respectively.
+- The payoff is a cheeky, non-explicit slapstick cutscene: Clara unexpectedly directs her enthusiastic romantic attention toward José and takes charge; Juan witnesses the result.
+- José secretly retains a little of the ingredients for a possible second serving. Who that second serving is intended for remains deliberately open.
+- This supersedes the earlier Rosewater-only barter draft. Rosewater is not part of the approved four-ingredient list.
