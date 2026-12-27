@@ -14,6 +14,12 @@
       if(!sceneRegistry)throw new Error('SceneRegistry is required');
       this.sceneRegistry=sceneRegistry;
     }
+    isAvailable(exit,flags={}){
+      if(!exit)return false;
+      if(exit.requiresFlag&&!flags[exit.requiresFlag])return false;
+      if(Array.isArray(exit.requiresFlags)&&!exit.requiresFlags.every(flag=>!!flags[flag]))return false;
+      return true;
+    }
     findForHotspot(sceneId,hit){
       const scene=this.sceneRegistry.get(sceneId);
       if(!scene||!hit)return null;
