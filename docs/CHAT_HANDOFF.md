@@ -1,3 +1,12 @@
+## Ferri scene work — 27 Dec 2026
+
+- User approved proceeding with Ferri scenes first, then revising José's stylesheet. Ignore the unrelated Open/Close button issue for now.
+- Added draft scene definitions `ferri-exterior` and `ferri-interior` in `data/scenes/scenes.js` and draft catalog records in `data/scenes/scene-bible.json`.
+- Ferri is registered as world location `ferri`, outdoor with scooter access. `outside-juans-garden` now has a scooter connection to Ferri; Ferri has a reciprocal return connection. Destination arrival entry is `patinete-arrival` on the right side. Entrance is on the left. The two scenes connect by a walk exit.
+- Exterior and interior backgrounds are separate 960×540 blockout PNGs packaged at `Ferri_Scene_Blockout_v01_Upload.zip` with canonical asset paths. Interior excludes José so he can be rendered as an independent NPC. No guitar/music props in shop.
+- Initial geometry is provisional and must be reviewed/adjusted in Scene Lab. The scenes remain `draft`, not live/active. User must upload the ZIP via the asset manager before those paths resolve in runtime.
+- Next: verify JS syntax and scene/world registry tests; inspect actual Scene Lab selection; revise José stylesheet v2 (buzzcut, thick stubble, pointed nose with horizontal bridge, broad shoulders, Ferri white/red uniform); then create separate transparent sprites and animation frames only after stylesheet approval.
+
 ## Repository audit and unified publisher cleanup — 27 Dec 2026
 
 - Re-audited the current `main` branch. Current code now has the single Scene Publish panel and one `PUBLISH ALL SCENE CHANGES` action. Removed the remaining per-editor `SAVE TO GAMEPLAY` button/listener/method from Exit Editor and Avoid/Collision Editor, and removed the orphaned scale publisher function. Per-editor Cloud draft connect/load/save controls remain; they are draft controls, not gameplay publish actions.
