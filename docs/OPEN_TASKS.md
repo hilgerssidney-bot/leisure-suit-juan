@@ -25,6 +25,7 @@ Last reconciled: 2026-12-27
 - [ ] Verify the new high-resolution Ferri interior and scooter-free exterior assets are served by the live asset store and render at the expected quality.
 
 ## Active
+- [ ] Correct LOOK and conversation UI placement: LOOK feedback belongs in the text area below the scene; conversations/dialogue should appear in the upper floating dialogue panel. Verify both on desktop and mobile.
 - [x] Separate character scale in the patinette flow preview: walking/standing Juan is fixed at 100%; the mounted ride animation defaults to 140% and has its own scale control. Commit: `7bba23c4`; deployment and visual browser verification pending.
 - [x] Correct patinette flow-preview scene rendering: each of the two randomly selected transit stages now displays its own catalog background and authored travel direction; the destination arrival now draws on the canonical destination background while Juan rides in from the left to the `patinete-arrival` anchor before switching to walking. Commit: `c7788309` (flow preview cache version); browser verification still pending.
 - [x] Integrate the temporary same-location patinete loop in canonical scene data: Outside Juan's Garden routes back to itself through the dedicated `patinete-arrival` entry point at the scooter approach anchor `(800,500)`. The flow preview now builds its world from the canonical Scene Registry/World Index instead of a hard-coded mock. This is a development/test loop only; playable `USE PATINETE` remains inactive pending runtime adapters, card/inventory gating and browser QA.
