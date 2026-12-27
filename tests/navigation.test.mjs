@@ -93,5 +93,5 @@ test('Garden path keeps the full actor footprint outside flowerbed and walls',as
  assert.ok(path.length>0);
  assert.ok(path.every(point=>navigator.isWalkable(garden,point,12)));
  assert.equal(navigator.isWalkable(garden,{x:480,y:350},12),false);
- assert.equal(navigator.isWalkable(garden,{x:35,y:450},12),false);
+ assert.equal(navigator.isWalkable(garden,{x:35,y:250},12),false);
 });
