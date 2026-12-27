@@ -1,7 +1,7 @@
 # Leisure Suit Juan — Scene Bible
 
 Status: canonical scene catalog, active.
-Updated: 2026-12-20.
+Updated: 2026-12-27.
 
 ## Purpose
 Central catalog of recognized game scenes. Scene Lab and the Cloudflare Worker use it to decide which scene IDs are valid for authoring and cloud exit drafts. It replaces hard-coded scene allowlists in the Worker.
@@ -33,6 +33,15 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | `living-room` | Juan’s Living Room · Villena | active | Villena | indoor |
 | `juans-garden` | Juan’s Garden · Villena | active | Villena | outdoor |
 | `outside-juans-garden` | Outside Juan’s Garden · Villena | active | Villena | outdoor |
+| `ferri-exterior` | Ferri · Exterior | active | Villena | outdoor |
+| `ferri-interior` | Ferri · Interior | active | Villena | indoor |
+
+
+## Ferri — promoted to active scenes — 27 Dec 2026
+
+- `ferri-exterior` and `ferri-interior` are active catalog entries with matching authored definitions in `data/scenes/scenes.js`.
+- The exterior has a walk exit into the interior and a reciprocal interior exit back to the exterior. The exterior also has scooter access and an authored patinete arrival point.
+- Active catalog status makes the scenes selectable/eligible in the project workflow; it does not certify Cloudflare asset delivery, published gameplay geometry, or visual browser QA. Those checks remain separate.
 
 ## Important boundary
 The catalog does not invent or approve new locations, exits, destinations, story connections or travel routes. New scene content still requires an authored scene definition and project approval. This catalog is metadata and discovery, not player progress or save-game state.
