@@ -7,7 +7,7 @@ const scenes = readFileSync(new URL('../data/scenes/scenes.js', import.meta.url)
 
 test('Scene Lab routes José LOOK and TALK through canonical speaker presentation', () => {
   assert.match(lab, /id="jose-dialogue"/);
-  assert.match(lab, /function sayJoseDialogue\(s\)/);
+  assert.match(lab, /function sayJoseDialogue\(s,speaker='JOSE'\)/);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
   assert.match(lab, /openJoseConversation\\(joseDef\\?\\.interaction\\?\\.talk\\|\\|/);
