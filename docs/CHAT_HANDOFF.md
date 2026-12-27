@@ -1,3 +1,11 @@
+## Freeform polygon collision authoring — 27 Dec 2026
+
+- Extended Scene Lab Avoid / Collision Editor with `DRAW POLYGON` alongside `DRAW RECTANGLE`.
+- Polygon workflow: click successive vertices on the scene, preview the outline and numbered points, use UNDO POINT, then FINISH SHAPE (minimum 3 points). Escape or CANCEL POLYGON discards the in-progress shape. The polygon is stored as the same `obstacles[].points` geometry consumed by runtime navigation.
+- Existing polygon collision areas remain selectable, movable, resizable by bounding-box handles, renameable and deletable. Cloudflare draft save/load persists the full point arrays.
+- Pointer/click capture prevents polygon authoring clicks from triggering scene movement or interactions.
+- Tests updated. CI and Pages deployment pending.
+
 ## Visual avoid / collision editor — 27 Dec 2026
 
 - Added `js/scene/avoid-editor.js` and integrated it into Scene Lab beside the existing Exit Editor.
