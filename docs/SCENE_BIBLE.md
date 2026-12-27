@@ -201,3 +201,13 @@ For every scooter-enabled location, reserve a dedicated visible parking footprin
 - User approved Nigel roaming in Juan's Garden alongside Bóbi. Nigel is configured with his existing idle, six walk frames and speaker portrait, at a separate foreground spawn (x=720, y=485).
 - Nigel uses the garden's existing walk plane and flower-bed / facade / wall obstacle polygons; roaming is constrained by the scene navigator and a 28px collision radius.
 - This supersedes earlier notes that Nigel is excluded or that Bóbi is the only roaming pet in the garden.
+
+
+## Ferri — two-scene blockout v01 — 27 Dec 2026
+
+- Added `ferri-exterior` and `ferri-interior` as `draft` catalog entries. They are selectable for authoring but are not yet approved active gameplay destinations.
+- Exterior: 960×540, entrance on the left, scooter parking/arrival on the right, Villena skyline/castle. The exterior world location is `ferri`, outdoor with scooter access.
+- Interior: 960×540, compact ferretería with central counter, tool wall and stockroom. José is intentionally not baked into the background; he will be a separate NPC sprite. No guitar or musical instruments in the shop.
+- Scooter network: Outside Juan’s Garden now has a scooter connection to `ferri`; Ferri has a reciprocal scooter connection back to `outside-juans-garden`. Ferri arrival entry point is `patinete-arrival` at the right-side parking area. Walking transition connects exterior and interior.
+- Initial walkable/obstacle polygons and hotspots are blockout geometry only and require visual review in Scene Lab against the uploaded backgrounds. Do not mark scenes active until the geometry, asset upload and in-game travel are tested.
+- Background blockout package: `Ferri_Scene_Blockout_v01_Upload.zip`; expected asset paths `assets/scenes/ferri-exterior/Ferri_Exterior_Base.png` and `assets/scenes/ferri-interior/Ferri_Interior_Base.png`. Generated art is a first composition pass, not final pixel-level polish.
