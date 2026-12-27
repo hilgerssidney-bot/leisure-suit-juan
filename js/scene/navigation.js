@@ -3,13 +3,17 @@
   'use strict';
   const {pointInPolygon}=root.LSJSceneRegistry;
   class SceneNavigator {
-    constructor({cellSize=12,actorRadius=10,maxExpanded=12000}={}){this.cellSize=cellSize;this.actorRadius=actorRadius;this.maxExpanded=maxExpanded;}
+    constructor({cellSize=12,actorRadius=10,maxExpanded=12000,walkableThreshold=128}={}){this.cellSize=cellSize;this.actorRadius=actorRadius;this.maxExpanded=maxExpanded;this.walkableThreshold=walkableThreshold;this.masks=new Map();}
+    setWalkabilityMask(sceneId,{width,height,data,threshold=this.walkableThreshold}={}){if(!sceneId||!Number.isInteger(width)||!Number.isInteger(height)||!data||data.length<width*height*4)throw new Error('Invalid walkability mask data');this.masks.set(sceneId,{width,height,data,threshold});return true;}
+    clearWalkabilityMask(sceneId){this.masks.delete(sceneId);}
+    loadWalkabilityMask(sceneId,url,{assetUrl=value=>value,ImageCtor=Image,canvasFactory=()=>document.createElement('canvas')}={}){return new Promise((resolve,reject)=>{const image=new ImageCtor();image.crossOrigin='anonymous';image.onload=()=>{try{const canvas=canvasFactory();canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const context=canvas.getContext('2d',{willReadFrequently:true});context.drawImage(image,0,0);const pixels=context.getImageData(0,0,canvas.width,canvas.height);this.setWalkabilityMask(sceneId,{width:canvas.width,height:canvas.height,data:pixels.data});resolve({sceneId,width:canvas.width,height:canvas.height});}catch(error){reject(error);}};image.onerror=()=>reject(new Error('Could not load walkability mask for '+sceneId));image.src=assetUrl(url);});}
+    maskAllows(scene,p){const mask=this.masks.get(scene.id);if(!mask)return null;if(p.x<0||p.y<0||p.x>=scene.size.width||p.y>=scene.size.height)return false;const mx=Math.min(mask.width-1,Math.floor(p.x/scene.size.width*mask.width)),my=Math.min(mask.height-1,Math.floor(p.y/scene.size.height*mask.height)),i=(my*mask.width+mx)*4,r=mask.data[i],g=mask.data[i+1],b=mask.data[i+2],a=mask.data[i+3];if(a<16)return false;return (r+g+b)/3>=mask.threshold;}
     isWalkable(scene,p,radius=this.actorRadius){
       const r=radius;
       const samples=[[0,0],[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7]];
       return samples.every(([dx,dy])=>{
         const q={x:p.x+dx,y:p.y+dy};
-        return scene.walkable.some(poly=>pointInPolygon(q,poly.points))&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
+        const mask=this.maskAllows(scene,q);const inside=mask===null?scene.walkable.some(poly=>pointInPolygon(q,poly.points)):mask;return inside&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));
       });
     }
     findPath(scene,start,destination,{actorRadius=this.actorRadius}={}){
