@@ -1,3 +1,12 @@
+## Latest repository audit — 27 Dec 2026
+
+- Audited current `main`: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`.
+- Latest Pages workflow #1780 succeeded on that commit. Scene Lab validation workflow #617 succeeded on commit `cbbc507f` with 209 tests passed and 0 failed.
+- Scene Lab central publisher, draft autosave, Worker snapshot publisher/read endpoint and Game Runtime published-scene reader are implemented in source. Their end-to-end Cloudflare Production behavior is NOT verified.
+- No Worker deployment run was found in the current Actions history. Production deployment remains gated by explicit user approval and `deploy_production=true`.
+- Ferri scenes are active. Runtime source currently targets exterior approach `(245,430)` after scooter arrival, then transitions to Interior. User-reported entrance overshoot remains open until checked against the actual artwork in a live browser.
+- Highest-priority next task: deploy the Worker only after explicit approval, then verify Garden autosave → publish → KV readback → runtime parity and browser collision QA. Do not alter the user's authored avoid polygons.
+
 
 
 ## Ferri promoted to production + José stylesheet v3 candidate — 27 Dec 2026
