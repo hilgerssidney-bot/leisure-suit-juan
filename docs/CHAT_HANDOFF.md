@@ -1,3 +1,11 @@
+## Juan speaker portrait face framing — 27 Dec 2026
+
+- Clarified user report: speaker portrait was showing Juan's crotch/torso instead of his face. This is separate from the full-body scene sprite and not a Juan/Juan Jr. identity issue.
+- Root cause in `setSpeaker()`: all portraits used `object-fit:cover` with `object-position:50% 50%`. Juan's default portrait source is a full-body sprite (`assets/characters/juan-v2/juan-idle-front.png`), so the centre crop selected the torso/crotch.
+- Updated Juan-only framing to `object-position:50% 8%` while retaining `cover`; NPC portrait assets remain centred at `50% 50%`. Full-body scene rendering is unchanged.
+- Added regression assertion for Juan-specific top framing and unchanged NPC centring.
+- Commit: `f9c4a90` runtime; `c00b1fe` test. CI/deployment pending.
+
 ## Published gameplay runtime integration and save speaker clarity — 27 Dec 2026
 
 - Added public read-only GET to `GET /__updates/api/scenes/:sceneId/publish`; writes remain authenticated POST with Scene Lab origin allowlist.
