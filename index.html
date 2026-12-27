@@ -162,8 +162,8 @@ function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
  return navigator.findPath(def,{x,y},{x:tx,y:ty});
 }
-function saveGame(){if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.');}
-function loadGame(){if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.')}catch(e){say('No saved game found: '+e.message);}}
+function saveGame(){if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
+function loadGame(){if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
  const scrollInventory=direction=>{const step=Math.max(100,inventory.clientWidth*.72);inventory.scrollBy({left:direction*step,behavior:'smooth'});};
  inventoryPrev.addEventListener('click',()=>scrollInventory(-1));inventoryNext.addEventListener('click',()=>scrollInventory(1));
@@ -174,6 +174,10 @@ document.querySelector('#load').addEventListener('click',loadGame);
 const speakerPortraits=new Map();
 function setSpeaker(name='JUAN',portraitPath=null){
  if(!portrait||!speakerName)return;
+ const isSystem=String(name||'').toUpperCase()==='SYSTEM';
+ portrait.hidden=isSystem;
+ speakerName.textContent=isSystem?'GAME SYSTEM':String(name||'JUAN').toUpperCase();
+ if(isSystem)return;
  const isJuan=!portraitPath&&String(name).toUpperCase()==='JUAN';
  const label=isJuan?'JUAN':String(name||'JUAN').toUpperCase();
  let image=portraitJuan;
@@ -186,7 +190,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.objectPosition='50% 50%';
  portrait.style.objectFit='cover';
 }
-function say(s,speaker='JUAN',portraitPath=null){if(String(speaker||'JUAN').toUpperCase()!=='JUAN'&&typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(speaker,s,{portrait:portraitPath});return}status.textContent=s;setSpeaker(speaker,portraitPath)}
+function say(s,speaker='JUAN',portraitPath=null){if(String(speaker||'JUAN').toUpperCase()==='SYSTEM'){status.textContent=s;setSpeaker('SYSTEM');return}if(String(speaker||'JUAN').toUpperCase()!=='JUAN'&&typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(speaker,s,{portrait:portraitPath});return}status.textContent=s;setSpeaker(speaker,portraitPath)}
 const dialogueLineCounters=new Map();
 const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path)});
 const contextMenu=document.querySelector('#context-menu');
