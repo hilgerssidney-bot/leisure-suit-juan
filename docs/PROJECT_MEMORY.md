@@ -306,3 +306,12 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Initial entries record the MariCarmen Ring/flowerpot thread and Clara's special drink concept using existing bible facts only. Unknown details remain TBD.
 - Important unresolved conflict: project history describes a Ring under the Garden pot requiring a Crowbar from Ferri; current `SCENE_BIBLE.md` describes an old metal key fob revealed by moving/lifting the pot and says its purpose is unassigned. This is recorded as C-001. Do not silently reconcile or implement assumptions.
 - Add every newly approved puzzle/plot decision to this bible and update affected scene/NPC docs and handoff as needed.
+
+
+## Expanded puzzle/plot continuity ledger — 2026-12-27
+
+- `docs/PUZZLE_PLOT_BIBLE.md` now contains the established MariCarmen Ring beat, Clara's special drink concept, Sergio's Orange-for-25-ride-card quest, Bedroom Brass-key door gate, and approved patinete travel rules.
+- It also records cast continuity notes, current/planned location inventory, item/state references and unknowns. No unapproved item IDs, routes, outcomes or puzzle solutions were invented.
+- Garden pot conflict remains open: historical Ring + Ferri Crowbar sequence versus current Scene Bible's old metal key fob with purpose unassigned. Garden flowerpot currently only provides a LOOK clue and blocks PICK UP; no pot-lifting/Crowbar/Ring reveal logic exists in canonical runtime according to the 27 Dec audit.
+- Sergio card quest is documented from NPC Bible and World Travel System. Runtime source integration is recorded in session log; browser/save-load QA remains outstanding.
+- Commit for expanded bible: `e96ac26b3afaeb96c980289bdb7a4d68a5c42424`.
