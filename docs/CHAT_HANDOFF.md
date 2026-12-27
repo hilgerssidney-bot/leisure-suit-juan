@@ -1,3 +1,16 @@
+## Conversation and Cloud Scene Draft audit — 27 Dec 2026
+
+- Audited current `index.html`, `data/scenes/scenes.js`, `data/scenes/scene-bible.json`, `js/scene/runtime-scene-exit-adapter.js`, `worker.js`, `scene-lab.html`, `docs/NPC_BIBLE.md`, `docs/WORLD_TRAVEL_SYSTEM.md` and `docs/OPEN_TASKS.md`.
+- Current playable authored dialogue trees are Sergio's branching conversation and MariCarmen's short post-Ring conversation. Bóbi and Nigel currently have short static TALK lines in scene data, not full choice-based conversations. Other cast members do not yet have playable dialogue authored in this runtime. Browser QA of dialogue remains outstanding.
+- Sergio's current runtime is further along than the old NPC Bible status claimed: the current code handles Orange trade, card issue, Orange consumption, Sergio walk-off/guard, USE PATINETE handoff to `PatineteGameRuntime.start()`, and remaining-credit display. This is source-level evidence only; full browser and save/load QA remains open. NPC Bible updated to reflect this.
+- MariCarmen's current runtime supports the pre-Ring commitment response, Ring handover, `mariCarmenRingGiven`, glamour walk and a short four-node post-gift conversation. This is not a complete dialogue bible; broader LOOK/item/story-state reactions and browser/save QA remain open.
+- Confirmed gameplay gap: the Garden flowerpot LOOK clue mentions the ring, but canonical scene data currently has no Crowbar item reaction, no pot-lifting action, and no Ring reveal/pickup action. The Crowbar/Ring puzzle remains a planned follow-up for when Ferri/Crowbar content is authored.
+- Confirmed Bedroom lock bypass in current source: the Bedroom exit rectangle overlaps the Bedroom door hotspot. The exit adapter resolves the overlap and the generic USE/OPEN handler transitions before the hotspot's Brass-key-gated `open-bedroom-door` action. This can bypass the intended locked-door requirement. Added a specific fix/regression task to `docs/OPEN_TASKS.md`; no gameplay code changed in this audit.
+- Cloud scene exits and scale drafts are separate KV records. `worker.js` stores exits under `scene-exit-draft:v1:<sceneId>` and scale under `scene-scale-draft:v1:<sceneId>`. Scene Lab applies the scale draft to its in-memory scene definition, but the playable game reads canonical GitHub `scenes.js`; Cloudflare drafts are not automatically published into the game runtime.
+- The supplied Cloudflare export differs from canonical GitHub depth values: Bedroom actor 0.95 vs 1.0; Garden actor 0.8/NPC 1.0 vs 1.0/1.1; Outside Garden actor 0.9 vs 0.95; Living Room cloud scale absent while canonical actor multiplier is 0.90 (NPC multiplier unspecified). These remain draft-vs-canonical differences, not automatically a live-game defect.
+- NPC Bible cleanup commits: `a021daeb` (runtime/dialogue status reconciliation) and `33d9371c` (clarify MariCarmen section structure). Open Tasks commit: `ed0079a8` (audit tasks) and `46e13ac` (confirmed lock bypass).
+- No gameplay code, Cloudflare KV data, exits or scale values were changed. No deployment or browser QA was performed as part of this audit.
+
 ## Validation repair — 27 Dec 2026
 
 - Resolved all five failures from validation run #506.
