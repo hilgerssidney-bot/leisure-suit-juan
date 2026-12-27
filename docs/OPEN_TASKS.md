@@ -890,3 +890,10 @@ Last reconciled: 2026-12-27
 - [ ] Run the repository's manual Cloudflare Worker production deployment workflow (deploy-worker.yml, deploy_production=true), then verify the published API, draft save/load and live runtime in browser. The Worker has not yet been deployed for this change.
 - [x] Extract Sergio and MariCarmen dialogue definitions into shared canonical data; Game Runtime and Scene Lab consume the same schema.e same data.
 - [ ] Add schema validation, dialogue graph validation (valid start node, unique IDs, valid next-node references, no orphaned choices where disallowed), event validation, CRUD tests, cloud round-trip tests and browser QA on desktop/mobile.
+
+## Sergio walk-off regression — 27 Dec 2026
+
+- [x] Fix screen-edge twitch caused by normal NPC walkable-floor correction snapping Sergio back while his scripted walk-off intentionally leaves the floor polygon.
+- [x] Add regression coverage for leaving the screen, becoming hidden, and no longer rendering or responding to hit-tests.
+- [ ] Confirm the Scene Lab validation workflow passes on the latest `main` commits.
+- [ ] Browser QA: give Sergio the Orange, verify he walks fully off the right edge without twitching, then confirm he remains absent after the scene continues and after save/load.
