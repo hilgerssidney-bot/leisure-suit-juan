@@ -134,6 +134,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="js/scene/exit-editor.js"></script>
+<script src="js/scene/avoid-editor.js"></script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/navigation.js"></script>
@@ -197,7 +198,7 @@ maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-gar
 function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}
 function isLabSceneObjectOpen(sceneId,stateKey){return !!flags[labStateFlagKey(stateKey)]}
 function setLabSceneObjectOpen(sceneId,stateKey,open){flags[labStateFlagKey(stateKey)]=!!open;return !!open}
-function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.glamour=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;sergio.x=675;sergio.y=470;sergio.facing='left';sergio.mode='idle';sergio.frame=0;sergio.lastFrameAt=performance.now();sergio.idleUntil=performance.now()+1200;sergio.visible=true;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
+function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.frame=0;maricarmen.lastFrameAt=performance.now();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.glamour=false;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;sergio.x=675;sergio.y=470;sergio.facing='left';sergio.mode='idle';sergio.frame=0;sergio.lastFrameAt=performance.now();sergio.idleUntil=performance.now()+1200;sergio.visible=true;nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
@@ -206,6 +207,7 @@ const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
+const avoidEditor=new LSJSceneAvoidEditor.SceneAvoidEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
 const travelEditor=new LSJSceneTravelEditor.SceneTravelEditor({scenes:LSJSceneData,onStatus:message=>say(message)});
 const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scenes:LSJSceneData,registry:sceneRegistry,onStatus:message=>say(message),onNavigate:(sceneId,arrival)=>{const index=sceneIds.indexOf(sceneId);if(index<0)return false;resetLabScene(index,arrival);return true;}});
  const scaleEditor=document.createElement('section');scaleEditor.id='character-scale-editor';scaleEditor.innerHTML=
@@ -233,6 +235,7 @@ function wrapLabTool(id,title){
  content.append(panel);
 }
 wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
+wrapLabTool('avoid-editor','AVOID / COLLISION EDITOR · BLOCK SOLID SCENERY');
 wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
 
 
@@ -312,7 +315,7 @@ const statusPanel=document.getElementById('status-wrap');
 if(gameControls&&view)view.insertAdjacentElement('afterend',gameControls);
 if(statusPanel&&gameControls)gameControls.insertAdjacentElement('afterend',statusPanel);
 if(statusPanel){
- ['exit-editor','character-scale-editor','scene-travel-editor','scene-connection-tester'].forEach(id=>{
+ ['exit-editor','avoid-editor','character-scale-editor','scene-travel-editor','scene-connection-tester'].forEach(id=>{
   const panel=document.getElementById(id);
   const accordion=panel?.closest('.lab-accordion');
   if(accordion)statusPanel.insertAdjacentElement('afterend',accordion);
