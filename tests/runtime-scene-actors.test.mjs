@@ -176,7 +176,7 @@ test('scripted NPC round trip walks to storage, waits five seconds, and returns 
  assert.equal(actor.x,700);assert.equal(actor.y,425);
  const waitUntil=actor.scriptedSequence.waitUntil;
  actors.update('ferri',waitUntil-1,nav);assert.equal(actor.scriptedSequence.phase,'wait');
- actors.update('ferri',waitUntil,nav);assert.equal(actor.scriptedSequence.phase,'return');
+ actors.update('ferri',waitUntil,nav);assert.equal(actor.scriptedSequence.phase,'return');now=waitUntil;
  for(let i=0;i<120&&actor.scriptedSequence;i++){now+=16;actors.update('ferri',now,nav);}
  assert.equal(actor.scriptedSequence,null);
  assert.equal(actor.walking,false);
