@@ -846,7 +846,9 @@ Last reconciled: 2026-12-27
 - [x] Add dialogue engine unit tests for node rendering, turn order, conditions and conversation ending.
 - [ ] Run dialogue engine tests in CI and resolve any failures.
 - [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
-- [ ] Build the Scene Lab Dialogue Manager on the existing dialogue engine and shared authored data. Support full branching conversations for NPCs such as Sergio and MariCarmen, plus editable LOOK/TALK one-liner pools for Nigel and Bóbi. The dogs do not need branching trees, quest flags or multi-step conversations.
+- [x] Establish shared canonical dialogue data consumed by Game Runtime and Scene Lab. Extract existing Sergio/MariCarmen dialogue without changing their authored content; add editable Nigel/Bóbi LOOK/TALK line pools. Commit: afd1317 (data), 3a28753 (runtime wiring), a9841d5/9acddd7 (dog line handling).
+- [x] Add initial Scene Lab Dialogue Manager accordion for selecting NPC and LOOK/TALK or branching-tree JSON, validating edits, applying to the current session and exporting JSON. Commit: 77a1845.
+- [ ] Complete the Dialogue Manager: proper node/choice CRUD UI, typed gameplay events, structured conditions, test-play preview through the actual dialogue engine, protected Cloudflare draft save/load and reviewed canonical publish workflow.
 
 
 ## Conversation and Cloud Scene Draft audit — 27 Dec 2026
