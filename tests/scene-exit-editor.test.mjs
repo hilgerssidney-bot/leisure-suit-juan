@@ -18,9 +18,10 @@ test('canonical scenes register and preserve reviewed Cloudflare exits and scale
   const byId=id=>registry.get(id);
   const exits=scene=>JSON.parse(JSON.stringify(byId(scene).exits));
   assert.deepEqual(exits('bedroom'),[{
-    id:'exit-01',name:'New exit',bounds:{x:842,y:111,width:103,height:251},
+    id:'exit-01',name:'Bedroom door',bounds:{x:842,y:111,width:103,height:251},
     destinationSceneId:'living-room',targetEntryPointId:'start',exitType:'door',
-    travelMode:'walk',directionality:'one-way',availability:'Always',
+    travelMode:'walk',directionality:'one-way',availability:'Requires the bedroom key',
+    requiresFlag:'roomkey',lockedFeedback:'The bedroom door is locked. Juan needs the brass key.',
     unavailableFeedback:'No go amigo'
   }]);
   assert.deepEqual(exits('living-room'),[
