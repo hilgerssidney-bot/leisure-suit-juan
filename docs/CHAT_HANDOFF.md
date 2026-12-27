@@ -3029,3 +3029,11 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Added regression coverage for scripted movement despite the ordinary walkability check rejecting the actor's current position, and a Scene Lab assertion for the authored off-screen route.
 - Commits: runtime d1b27ce0, scene route eed7b524, actor regression 9a304216, Scene Lab regression 80eaaa12.
 - This correction still needs CI and Scene Lab visual QA before it can be called finished.
+
+## Ferri narrative order and delayed Clara reveal — 27 Dec 2026
+
+- User approved strict sequence: Juan's private narration says he has no money and must keep José from seeing him take a tool; Juan can ask José to check storage for an exotic tool; José walks away; Juan takes exactly one merchandise item; José refuses a second storage trip; when Juan tries to leave, José calls him back and retrieves the item; only then does Juan explain that he wanted a tool for a plan involving Clara; José then makes the Rosewater barter offer.
+- Clara, cocktail and Rosewater are removed from the pre-theft Scene Lab conversation. Scene Lab opens with Juan's no-money narration, José's greeting and only the exotic-stockroom request or leave option. If `ferriToolAttempted` is set, José refuses another trip.
+- Main game exit confiscation now routes José visibly to Juan before starting a turn-based dialogue sequence: José catches him and takes the item; Juan explains his Clara plan; José then offers the Rosewater barter. Each line uses the matching speaker identity/portrait.
+- Shared actor runtime `roundTrip` supports `onArrive` and `onComplete` callbacks so retrieval dialogue can begin when José reaches Juan. Commits: Scene Lab `d0798b24`, actor callbacks `5a9e6e1e` and `9334fffe`, main game sequence `e4ab747d`, tests `62497366` and `f232a102`, plot bible `5fb5e165`, NPC bible `bc495b39`.
+- CI, deployment and visual QA remain outstanding. Verify José physically reaches Juan at the exit and Clara dialogue remains gated until then.
