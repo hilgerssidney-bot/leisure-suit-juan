@@ -357,6 +357,10 @@ For each major story beat, record:
 - Dirty black outfit -> washing process -> clean, wearable black outfit.
 - Final costume combines the clean black outfit, gola, cape and white spoon.
 
+**Creative leads (not yet canon / placement TBD)**
+- After handing over his black outfit, Reyes may need replacement clothing. A possible comic follow-up is for Juan to sneakily obtain a piece of lingerie for Reyes to wear. Treat this as a playful lead only: exact garment, source, owner, scene, method of acquisition and whether Reyes actually requests it are undecided. Do not implement theft or assign a source yet.
+- For the oversized white parade spoon, consider a kayak paddle or similarly long-handled oversized wooden implement as the base object. It could be cut/reshaped or simply repainted white. This is an alternative sourcing/design lead, not a final item decision; compare silhouette and recognisability before locking it.
+ 
 **Still undecided**
 - Source of the scratch lottery tickets.
 - Where/how Juan washes the outfit.
