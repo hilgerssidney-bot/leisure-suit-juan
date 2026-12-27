@@ -2670,3 +2670,17 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Regression initially exposed that a moved Ferri exit rectangle could overlap an adjacent Tool Wall hotspot and incorrectly resize that unrelated hotspot. Matching now requires the exit rectangle's centre to lie inside the candidate hotspot, not merely any overlap.
 - If no containing hotspot exists, runtime generates a separate `authored-<exitId>` hotspot from the exact published exit bounds with `LOOK` and `USE` verbs. This keeps the exit reachable without hijacking neighbouring hotspots.
 - Final runtime adapter commit: `9c08a7a61863ffde6eea116734884b25200f7bf7`. Deployment #1840 pending at handoff. Visual artwork alignment for Ferri Interior remains blocked on access to its actual base image/screenshot.
+
+
+## Ferri Interior artwork alignment and interaction pass — 27 Dec 2026
+
+- Used the user-supplied full-resolution Ferri Interior screenshot as the visual coordinate reference (1099×622, mapped to the 960×540 scene canvas).
+- Replaced provisional Ferri interior geometry with a floor plane beginning at y=405, collision footprints aligned to the left/right shelving and front counter, and a clear walkable aisle to the stockroom doorway. Juan's entry and interaction approaches are placed on grid-aligned reachable floor points.
+- Repositioned the front entrance hotspot to the actual left-hand open doorway and added an explicit `hotspotId` binding from `exit-ferri-exterior` to `ferri-interior-exit`. Runtime exit sync now only resizes an explicitly bound hotspot. If the authored exit rectangle is elsewhere, it receives its own independent clickable hotspot instead of hijacking a nearby fixture.
+- Aligned the stockroom doorway hotspot to the visible door and added OPEN/CLOSE state actions.
+- Added LOOK/USE hotspots for the counter, cash register, tool wall, shelving, Villena calendar, Los Vicentes poster, fire extinguisher and ceiling lights.
+- Added six pick-ups to the Ferri inventory: Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket and Utility Rope. Each pickup has its own action, score and one-time flag.
+- Added regression coverage for geometry, walkable approaches, independent exits, inventory pickup and stockroom door state.
+- Current implementation commits include scene data `4d819e8a59cb43ed44a5355cab9d2382f5100987`, hotspot adapter `a5619c0b8b49d9d343f2e645722bad1fc74a1ce2`, and current test changes through `116fe0b22ee9d9358430d6631bb54c94c7b8de44`.
+- Validation workflow #655 and deployment #1859 are queued/running at handoff. Do not claim final live status until those complete and browser QA confirms that the exit and pickups work in-game.
+- Future puzzle continuity: these six items are available inventory ingredients, but no larger Ferri puzzle chain or story dependency is declared yet. Do not invent puzzle solutions without adding them deliberately to the story/puzzle bible.
