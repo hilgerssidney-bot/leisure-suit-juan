@@ -399,3 +399,12 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Goose eggs, dummies/mannequins/decoys and other oddities are approved ideation prompts only, not canon placements or recipes.
 - Ferri's wrench, pliers, screwdriver, red paint, bucket and rope pickups are implemented but still lack assigned canonical puzzle uses.
 - Next phase: scene interaction audit, canonical item registry, first complete multi-step puzzle design, then a source audit and implementation plan for generic item combination support. Do not invent solutions for existing unresolved story threads.
+
+
+## Ferri exterior return entry aligned to updated artwork — 27 Dec 2026
+
+- User supplied updated Ferri exterior artwork and requested Juan to appear in front of the entrance when exiting the interior.
+- Canonical exterior `from-interior` entry moved to `(690,455)`, facing up, on the forecourt directly before the central double doors.
+- Exterior Ferri entrance hotspot/object approaches moved to `(650,455)` and `(730,455)`. `exit-ferri-interior` bounds now `(480,135,410,290)` to match the visible double-door opening.
+- Storefront collision remains solid above the forecourt. Regression test added for the entry point, exit bounds and reachable approach.
+- Commits: scene `4fe8e8f0`, test `2118e7fd`. Workflow #658 and deployment #1876 pending at handoff; live visual QA is not yet complete.
