@@ -257,6 +257,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.objectPosition=isJuan?'50% 8%':'50% 50%';
  portrait.style.objectFit='contain';
 }
+// Spoken lines always use the upper floating dialogue overlay; LOOK descriptions use the lower status strip.
 function say(s,speaker='JUAN',portraitPath=null){const label=String(speaker||'JUAN').toUpperCase()==='SYSTEM'?'GAME SYSTEM':String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent='';if(typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(label,s,{portrait:portraitPath});return;}}
 function sayLook(s,speaker='JUAN',portraitPath=null){if(dialogueEngine?.active)dialogueEngine.end();const label=String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent=String(s||'');}
 const dialogueLineCounters=new Map();
