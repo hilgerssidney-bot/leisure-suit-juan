@@ -169,7 +169,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.objectPosition='50% 50%';
  portrait.style.objectFit='cover';
 }
-function say(s,speaker='JUAN',portraitPath=null){status.textContent=s;setSpeaker(speaker,portraitPath)}
+function say(s,speaker='JUAN',portraitPath=null){if(String(speaker||'JUAN').toUpperCase()!=='JUAN'&&typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(speaker,s,{portrait:portraitPath});return}status.textContent=s;setSpeaker(speaker,portraitPath)}
 const dialogueLineCounters=new Map();
 const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path)});
 const contextMenu=document.querySelector('#context-menu');
