@@ -16,6 +16,18 @@
 
 # Leisure Suit Juan — Session Log
 
+## 2026-12-27 — Conversation and Cloud Scene Draft audit
+
+- Reviewed the current NPC dialogue code, canonical scene definitions, scene catalog, Cloudflare Worker draft endpoints, Scene Lab scale handling, exit adapter and project bibles.
+- Found that only Sergio and MariCarmen currently have authored branching dialogue in the playable runtime. Bóbi and Nigel have short static TALK lines; other registered cast members do not yet have playable dialogue in this runtime.
+- Reconciled stale NPC Bible implementation notes: Sergio's current card flow is connected in source to USE PATINETE and credit display; MariCarmen's Ring handover and short post-gift dialogue are implemented in source. Browser and save/load QA remain outstanding.
+- Confirmed the Garden flowerpot currently only provides the LOOK clue and blocks PICK UP. No Crowbar use, pot-lifting, Ring reveal or Ring pickup logic exists in canonical scene data/game runtime yet.
+- Confirmed a Bedroom locked-door bypass: the scene exit overlaps the door hotspot and generic exit handling transitions before the Brass-key-gated door action. Added a dedicated fix/regression task; did not alter gameplay code.
+- Confirmed Cloudflare exit drafts and scale drafts are separate KV records and are not automatically applied to the playable game. Scene Lab loads scale drafts into its editor state; the game uses canonical GitHub scene data. Recorded the supplied export's scale differences against canonical scene depth.
+- Updated `docs/NPC_BIBLE.md`, `docs/OPEN_TASKS.md` and `docs/CHAT_HANDOFF.md`. No gameplay code, Cloudflare data or deployment changed.
+- Commits: NPC Bible `a021daeb`, structure cleanup `33d9371c`, Open Tasks `ed0079a8` and `46e13ac`, Handoff pending this entry.
+
+
 Append-only chronology. New entries go at the top, below this instruction.
 
 ## 2026-12-19 — Scene 1 bedroom base integration and interaction layout
