@@ -369,7 +369,7 @@ function performAction(hit,isKey){
   }
  }
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,say});
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say});
   if(result.handled)return;
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
