@@ -1,3 +1,10 @@
+## José Ferri stockroom route visual requirement — 27 Dec 2026
+
+- User clarification: José must leave from behind the counter to enter the stockroom. His scripted route must use the staff-side access, not cross the customer side or pass through the counter.
+- He must be fully occluded by the counter/doorway when the artwork says he is behind it. Never show a half-visible/clipped sprite. Do not treat bypassing the counter clip as a finished solution.
+- Choreography: start behind counter → move through staff-side stockroom entrance → fully disappear behind the counter/doorway → wait five seconds inside → return via the same staff-side route to original position.
+- Scene Bible updated. Runtime visual implementation and in-game QA remain outstanding.
+
 ## Interaction presentation fixes — 27 Dec 2026
 
 - User's standing requirements: Juan must stand beside an NPC with a clear gap for LOOK/TALK, never directly in front; all spoken text must appear in the floating top dialogue panel, never the lower status strip; lower-left speaker panel must show the active speaker portrait. These rules apply to every character and every future scene.
