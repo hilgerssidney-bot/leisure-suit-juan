@@ -267,3 +267,15 @@ test('Exit, collision and scale editors expose Save to Gameplay',()=>{
  assert.match(worker,/publishSceneGameplay/);
  assert.match(worker,/scene-gameplay:v1:/);
 });
+
+test('published scene gameplay is loaded by runtime and save notices are system-labelled',()=>{
+ const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+ assert.match(worker,/if\(request\.method==="GET"\)[\s\S]*published:saved\?JSON\.parse\(saved\):null/);
+ assert.match(game,/\/__updates\/api\/scenes\/\x27\+encodeURIComponent\(def\.id\)\+\x27\/publish/);
+ assert.match(game,/live\.obstacles=published\.obstacles/);
+ assert.match(game,/live\.exits=published\.exits/);
+ assert.match(game,/live\.depth=\{\.\.\.\(live\.depth\|\|\{\}\),\.\.\.published\.depth\}/);
+ assert.match(game,/say\('Saved game loaded\.',\x27SYSTEM\x27\)/);
+ assert.match(game,/speakerName\.textContent=isSystem\?'GAME SYSTEM'/);
+});
