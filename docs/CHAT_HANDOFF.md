@@ -18,6 +18,14 @@
 
 ## Latest repository audit — 27 Dec 2026
 
+## José walking animation approved and runtime-configured — 27 Dec 2026
+- User approved the four-frame face-swapped José walking proof.
+- Created `Jose_Walk_Animation_v01_Upload.zip` with four separate transparent 360×430 RGBA PNG frames under `assets/characters/jose/walk/right/`.
+- Updated `data/scenes/scenes.js` so NPC-014 José declares the four `walkFrames` at 180ms per frame. Existing `RuntimeSceneActors` already selects walk frames while the actor is walking and mirrors the right-facing cycle for leftward movement; no renderer code change was needed.
+- Runtime configuration commit: `d4da0a5c6f6ac79d40dd8aebcec1a6efd8956641`.
+- Remaining gate: upload the ZIP through the game's Upload Manager / asset store, preserving the exact paths. Then verify asset URL availability and browser rendering. José's roaming remains disabled and no stockroom walk choreography was added. Do not claim live animation until the upload and browser QA pass.
+
+
 - Initial source-audit baseline: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`; subsequent runtime and documentation commits are recorded above.
 - Pages workflow #1792 succeeded on runtime-fix commit `95c8c82e`. Latest Scene Lab validation workflow #623 passed 210 tests with 0 failures.
 - Scene Lab central publisher, draft autosave, Worker snapshot publisher/read endpoint and Game Runtime published-scene reader are implemented in source. Their end-to-end Cloudflare Production behavior is NOT verified.
