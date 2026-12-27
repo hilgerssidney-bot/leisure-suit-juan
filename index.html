@@ -157,6 +157,14 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
    if(destinationScene.scooter?.present&&destinationScene.scooter.approach){
     x=destinationScene.scooter.approach.x-55;y=destinationScene.scooter.approach.y;
     targetX=x;targetY=y;facing='left';path=[];walking=false;
+    if(destinationScene.id==='ferri-exterior'){
+     const entrance={x:245,y:430};
+     path=makePath(entrance.x,entrance.y);
+     pendingInteraction=()=>transitionToScene('ferri-interior','from-exterior');
+     walking=path.length>0;
+     if(!walking){pendingInteraction();pendingInteraction=null;}
+     say('Juan parks his patinete and heads into Ferri.','SYSTEM');
+    }
    }
   }else{
    say('The ride finished, but the destination scene could not be activated.','SYSTEM');
@@ -174,7 +182,10 @@ function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
- return navigator.findPath(def,{x,y},{x:tx,y:ty});
+ if(!def)return [];
+ const destination=navigator.findNearestWalkable(def,{x:tx,y:ty},{actorRadius:12});
+ if(!destination)return [];
+ return navigator.findPath(def,{x,y},destination,{actorRadius:12});
 }
 function saveGame(){if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
 function loadGame(){if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
@@ -267,7 +278,7 @@ runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,
  });
 },()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale));
 runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!navigator.isWalkable(sceneRegistry.get(sceneId),{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
@@ -320,7 +331,9 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
  const nextIndex=sceneIds.indexOf(destinationSceneId);
  if(!destination||!entry||nextIndex<0)return false;
- scene=nextIndex;x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12});
+ if(!safeEntry)return false;
+ scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
  selectedItem=null;renderInventory();updateHud();
  return true;
 }
