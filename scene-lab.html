@@ -529,7 +529,8 @@ function showJoseChoices(){
     const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
     const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say:()=>{}});
     if(result.requestDialogue){
-     appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\\s*/,'' )||'I will check the stockroom.');
+     appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
+     appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'' )||'I will check the stockroom.');
      const note=document.createElement('div');note.className='dialogue-choices';const done=document.createElement('button');done.type='button';done.textContent='Continue';done.addEventListener('click',()=>{note.remove();joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});note.append(done);joseDialogue.append(note);
     }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');}
     else appendJoseTurn('JOSE','I will check the stockroom.');
@@ -545,7 +546,7 @@ function showJoseChoices(){
 function openJoseConversation(message='Buenas, Juan. What can I do for you?'){
  if(!joseDialogue)return;
  joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
- appendJoseTurn('JOSE',message.replace(/^José:\\s*/,'' ));
+ appendJoseTurn('JOSE',message.replace(/^José:\s*/,'' ));
  showJoseChoices();
 }
 
