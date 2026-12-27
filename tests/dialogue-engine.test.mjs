@@ -47,6 +47,7 @@ test('single-line NPC speech uses the separate dialogue overlay and can be dismi
  assert.equal(host.child.children[1].textContent,'Hola, Juan!');
  assert.equal(host.child.hidden,false);
  const continueButton=host.child.children[2].children[0];
- continueButton.click?.();
- assert.equal(engine.stage,'line');
+ continueButton.click();
+ assert.equal(engine.active,false);
+ assert.equal(host.child.hidden,true);
 });
