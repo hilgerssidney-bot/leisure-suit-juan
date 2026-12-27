@@ -221,13 +221,28 @@ in_game_approval:
 notes: []
 ```
 
-## 10. Current case: José
+## 10. Binary asset delivery is mandatory for every NPC
+
+Creating a ZIP or giving the user a sandbox link is only local artifact delivery. It does not place files in the game asset folder. Follow the project-wide route in `docs/UPLOAD_MANAGER.md`:
+
+1. Validate the asset-only package and canonical `assets/...` paths.
+2. Upload the package to Dropbox `/Leisure Suit Juan/Deliverables/` using the connected Dropbox upload action.
+3. Confirm Dropbox returned a completed file record and report its exact path.
+4. Have the user import it through the Production Upload Manager at `https://leisure-suit-juan.hilgerssidney.workers.dev/__updates`, inspect the destination list and explicitly apply it.
+5. Verify the per-file import result, then fetch/check the resulting production asset URL.
+6. Only after asset availability is confirmed, configure the GitHub runtime mapping, test, deploy and perform in-game visual QA.
+
+Record the separate statuses `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MANAGER_IMPORTED`, `ASSET_URL_VERIFIED`, and `IN_GAME_QA_PASSED`. Never describe one stage as another. Never leave the user with only a sandbox ZIP when the documented Dropbox handoff is available. If Dropbox upload cannot be performed, state the blocker and do not imply the package is in Deliverables or the game.
+
+## 11. Current case: José
 
 - Character design candidate: José stylesheet v3, described in the current handoff.
 - The previous generated walk set was rejected for identity drift. It is not a source and must not be reused as an approved animation.
 - The actual approved idle master must be located and verified before proceeding.
 - The renderer's automated head-overlay test passed in commit `58bad8b21b759cd1d81d672a87868be0f308069f`; it verifies draw order and crop placement with test fixtures. It does **not** prove a visual composite with José's actual artwork.
-- Current status: `SOURCE_NEEDED`. No José proof composite has been visually approved.
-- Next: verify the approved idle master, calibrate the actual head crop and body canvas, make the labelled proof package, and stop for user approval before any remaining walk frames.
+- A four-frame face-swapped walking set and local ZIP were produced in the previous session and the user approved the proof. The ZIP is only a local artifact; it has not been delivered to Dropbox or imported into the game's Cloudflare asset store.
+- Current delivery status: `PACKAGE_CREATED`; `DROPBOX_DELIVERED` not verified; `UPLOAD_MANAGER_IMPORTED` not done; `ASSET_URL_VERIFIED` not done; `IN_GAME_QA_PASSED` not done.
+- Current GitHub scene definition still references only José's idle master. No walk-frame runtime mapping is present.
+- Next: deliver the ZIP to Dropbox Deliverables, then user imports it through Upload Manager; only then add and test the runtime mapping.
 
 José is the first full case through this standardized pipeline. After the process is validated, reuse the same gates and manifest for every subsequent NPC animation.
