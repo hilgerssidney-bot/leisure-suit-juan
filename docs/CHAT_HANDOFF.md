@@ -2530,3 +2530,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Logged a continuity conflict (C-001): older project history says Ring under the Garden pot with Crowbar prerequisite; current Scene Bible says key fob under the pot, purpose unassigned. No assumption made and no implementation changed.
 - Commit: `a67281d61b1269c42e8e0d56789a93316046e3e1`.
 - Going forward, record every approved puzzle/plot decision in this bible and cross-update affected scene/NPC docs, OPEN_TASKS and handoff. This is documentation only, not a gameplay code change.
+
+
+## Puzzle & Plot Bible expanded — 27 Dec 2026
+
+- Expanded `docs/PUZZLE_PLOT_BIBLE.md` using current NPC Bible, Scene Bible, World Travel System and 27 Dec session audit.
+- Added PZ-003 Sergio's Orange-for-25-ride-card quest, the full travel-card constraints, PZ-004 Bedroom Brass-key gate, SYS-001 world/patinete continuity, cast notes and inventory/state reference table.
+- Recorded Sergio's hint chain: he describes something fresh/sweet/juicy without naming the orange or its Living Room location; the player should infer the orange bowl. Giving the Orange consumes it and issues the card; other items are refused. Card issuance/departure and credit count must persist.
+- Recorded the Bedroom door's Brass-key gate and the known exit/hotspot bypass bug as a defect, not an intended solution. Door destination and Brass-key acquisition remain TBD.
+- Garden pot ambiguity remains unresolved. Current audit says the pot only gives a LOOK clue and blocks PICK UP; no pot-lift, Crowbar use, Ring reveal or pickup logic is implemented in canonical scene data/runtime.
+- No gameplay code changed. Browser QA and save/load verification remain outstanding where stated.
+- Bible commit: `e96ac26b3afaeb96c980289bdb7a4d68a5c42424`.
