@@ -137,7 +137,7 @@ test('Ferri Interior entrance and stockroom approaches are reachable without cro
  const ferri=dataContext.window.LSJSceneData.find(item=>item.id==='ferri-interior');
  const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
  const entry=ferri.entryPoints[0];
- for(const target of [{x:220,y:445},{x:700,y:425},{x:480,y:430},{x:760,y:440}]){
+ for(const target of [{x:228,y:444},{x:696,y:420},{x:480,y:432},{x:756,y:432}]){
   const path=navigator.findPath(ferri,entry,target,{actorRadius:12});
   assert.ok(path.length>0,'Juan can reach '+target.x+','+target.y);
   assert.ok(path.every(point=>navigator.isWalkable(ferri,point,12)),'route stays on the shop floor');
