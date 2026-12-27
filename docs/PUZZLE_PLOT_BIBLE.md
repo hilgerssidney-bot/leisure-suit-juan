@@ -459,3 +459,11 @@ The authoritative approach position for both LOOK at José and TALK to José is 
 
 The four literal clue texts, ingredient identities and their world locations have **not yet been authored**. Do not invent them or treat Rosewater as a confirmed ingredient. Keep the note as four distinct entries with independent completion/reward state. Each ingredient is rewarded once, and the corresponding tool is granted once. The note is given only after José catches Juan, retrieves the unpaid merchandise, and hears Juan explain the Clara plan.
 
+## PZ-002 story approval: love-potion payoff — 27 Dec 2026
+
+- User approved the Clara love-potion direction: Juan gathers four ingredients to prepare a potion intended to make Clara passionately interested in him and “rock his world.”
+- Ingredient concepts approved as the current design direction, subject to puzzle/location authoring: orange-blossom essence (“tears of a bitter sun”); aged wine vinegar (“the blood of a grape that has grown old”); coarse sea salt (“the bones of the sleeping sea”); honey (“the golden sweat of a thousand workers”). These are the four ingredient concepts, not yet verified inventory IDs or authored pickup placements.
+- Each ingredient is handed to José individually and earns exactly one tool, in this fixed order: orange-blossom essence → Crowbar; aged wine vinegar → Rope; coarse sea salt → Scissors; honey → Carving tool.
+- After Juan prepares and gives Clara the potion, the intended comedic cutscene has Clara unexpectedly focus her enthusiastic romantic attention on José and physically take charge of him in a cheeky, non-explicit slapstick sequence. Juan witnesses the unexpected result.
+- José has secretly retained a little of the ingredients for a second serving, establishing a final cheeky sequel hook. The intended recipient and any later consequence of that second serving remain uncommitted.
+- Cutscene staging, exact dialogue, ingredient locations, acquisition puzzles, crafting/preparation location, inventory IDs, flags and persistence rules remain to be authored. Do not treat this story approval as implementation or visual QA.
