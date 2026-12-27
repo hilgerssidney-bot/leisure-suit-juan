@@ -1,3 +1,9 @@
+## Dialogue Manager verification update — 27 Dec 2026
+
+- Validation workflow #529 passed after correcting the published response envelope in Game Runtime, Scene Lab and the Worker API test.
+- GitHub Pages deployment #1621 succeeded. The Scene Lab visual editor is deployed to Pages.
+- Cloudflare Worker production deployment has NOT yet been run. The repository's deploy-worker.yml is deliberately workflow_dispatch-only and requires deploy_production=true. Therefore the protected draft/publish API and runtime published-data endpoint are implemented and tested in source, but are not yet confirmed live on the Worker.
+- Live browser QA remains outstanding. Do not ask the user to use Save Draft/Publish until the Worker deployment has succeeded and the API has been checked.
 ## Dialogue Manager automatic publishing — 27 Dec 2026
 
 - Implemented protected Cloudflare KV draft and publish endpoints with schema validation.
