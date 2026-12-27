@@ -923,3 +923,10 @@ Last reconciled: 2026-12-27
 - [ ] Revise and approve José stylesheet v2 (buzzcut, thick stubble, pointed nose with horizontal bridge, broad shoulders, Ferri white/red uniform); produce transparent animation frames only after approval.
 - [ ] Add José as a separate NPC in Ferri interior. No guitar or music props in shop scenery.
 - [ ] Design José/Clara multi-stage dialogue and crowbar exchange; do not make crowbar immediately available.
+
+
+## Sergio stale hotspot after departure
+
+- [x] Root cause identified: static canonical `sergio` hotspot survives actor walk-off.
+- [x] Runtime hit testing now excludes `sergio` while `sergioDeparted` is true in Juan's Garden.
+- [ ] CI and deployed browser QA.
