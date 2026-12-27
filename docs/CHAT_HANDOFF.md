@@ -2521,3 +2521,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Only hotspots with a declared `stateKey` use this resolution; unrelated actions and objects remain unchanged.
 - Commits: main runtime `1993298d126e24d16ad219d4d523430d02f27815`; Scene Lab `b49bdd5e3778c22129677c6058912b40610b7add`.
 - Automated validation and live interaction QA pending. Test both directions on the bedroom drawer, window/shutters, dresser and wardrobe, and confirm locked bedroom door still reports its locked feedback when OPEN is requested.
+
+
+## Puzzle & Plot Bible created — 27 Dec 2026
+
+- Added `docs/PUZZLE_PLOT_BIBLE.md` as the canonical continuity ledger for puzzle dependencies, clues, inventory chains, object states, persistent flags, NPC knowledge, dialogue gates, consequences and plot chronology.
+- Seeded it only from current documented facts: MariCarmen's Ring commitment beat and Clara's special drink state change. Unknown ingredients, item IDs, chronology and outcomes remain explicitly TBD.
+- Logged a continuity conflict (C-001): older project history says Ring under the Garden pot with Crowbar prerequisite; current Scene Bible says key fob under the pot, purpose unassigned. No assumption made and no implementation changed.
+- Commit: `a67281d61b1269c42e8e0d56789a93316046e3e1`.
+- Going forward, record every approved puzzle/plot decision in this bible and cross-update affected scene/NPC docs, OPEN_TASKS and handoff. This is documentation only, not a gameplay code change.
