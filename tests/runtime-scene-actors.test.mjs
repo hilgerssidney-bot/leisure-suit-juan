@@ -151,3 +151,34 @@ test('MariCarmen gardening cycle pauses three seconds on the standing frame then
  actors.update('garden-pause',4001,navigator);
  assert.equal(actor.frame,5,'watering animation resumes on the next frame');
 });
+
+
+test('José-style idle sprite flips facing on its configured three-second interval',()=>{
+ const idleScene={id:'ferri',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:405},{x:960,y:405},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'jose',enabled:true,spawn:{x:430,y:415,facing:'right'},roaming:{enabled:false},sprite:{idle:'jose-idle.png',idleFacingIntervalMs:3000},scale:{height:260}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='ferri'?idleScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const actor=actors.load('ferri')[0];
+ actors.update('ferri',1000,navigator);assert.equal(actor.facing,'right');
+ actors.update('ferri',3999,navigator);assert.equal(actor.facing,'right');
+ actors.update('ferri',4000,navigator);assert.equal(actor.facing,'left');
+ actors.update('ferri',7000,navigator);assert.equal(actor.facing,'right');
+});
+
+test('scripted NPC round trip walks to storage, waits five seconds, and returns to its spawn',()=>{
+ const ferri={id:'ferri',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:405},{x:960,y:405},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'jose',enabled:true,spawn:{x:430,y:415,facing:'right'},roaming:{enabled:false},sprite:{idle:'jose-idle.png',walkFrames:['walk-1.png','walk-2.png'],frameMs:180,scriptedWalkSpeed:2.8},scale:{height:260},clip:{x:215,y:0,width:430,height:265}}]};
+ const nav={actorRadius:12,isWalkable:()=>true,findNearestWalkable:()=>({x:430,y:415})};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='ferri'?ferri:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const actor=actors.load('ferri')[0];
+ assert.equal(actors.roundTrip('ferri','jose',1000,{x:700,y:425},5000),true);
+ assert.equal(actor.walking,true);
+ let now=1000;
+ for(let i=0;i<120&&actor.scriptedSequence?.phase==='outbound';i++){now+=16;actors.update('ferri',now,nav);}
+ assert.equal(actor.scriptedSequence.phase,'wait');
+ assert.equal(actor.x,700);assert.equal(actor.y,425);
+ const waitUntil=actor.scriptedSequence.waitUntil;
+ actors.update('ferri',waitUntil-1,nav);assert.equal(actor.scriptedSequence.phase,'wait');
+ actors.update('ferri',waitUntil,nav);assert.equal(actor.scriptedSequence.phase,'return');
+ for(let i=0;i<120&&actor.scriptedSequence;i++){now+=16;actors.update('ferri',now,nav);}
+ assert.equal(actor.scriptedSequence,null);
+ assert.equal(actor.walking,false);
+ assert.equal(actor.x,430);assert.equal(actor.y,415);
+});
