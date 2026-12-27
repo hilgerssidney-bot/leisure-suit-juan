@@ -203,9 +203,18 @@ async function publishSceneGameplay(request,env,url,sceneId){
  // over a separate KV read so Save to Gameplay cannot publish a stale obstacle draft.
  if(payload.obstacles!==undefined){const problem=await validSceneDraft(sceneId,{obstacles:payload.obstacles},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.obstacles=payload.obstacles;}
  if(payload.exits!==undefined){const problem=await validSceneDraft(sceneId,{exits:payload.exits},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.exits=payload.exits;}
- const published={format:"lsj-gameplay-scene-v1",sceneId,exits:draft.exits??null,obstacles:draft.obstacles??null,depth:scale.depth??null,worldLocation:draft.worldLocation??null,scooter:draft.scooter??null,publishedAt:new Date().toISOString()};
+ if(payload.depth!==undefined){const depth=payload.depth;if(!depth||typeof depth!=="object"||Array.isArray(depth)||!Number.isFinite(depth.actorScaleMultiplier)||!Number.isFinite(depth.npcScaleMultiplier)||depth.actorScaleMultiplier<0.5||depth.actorScaleMultiplier>1.8||depth.npcScaleMultiplier<0.5||depth.npcScaleMultiplier>1.8)return sceneResponse({error:"Both character scale multipliers must be between 0.5 and 1.8."},400,request);scale.depth={actorScaleMultiplier:depth.actorScaleMultiplier,npcScaleMultiplier:depth.npcScaleMultiplier};}
+ const published={format:"lsj-gameplay-scene-v1",sceneId,exits:payload.exits??draft.exits??null,obstacles:payload.obstacles??draft.obstacles??null,depth:payload.depth??scale.depth??null,worldLocation:payload.worldLocation??draft.worldLocation??null,scooter:payload.scooter??draft.scooter??null,publishedAt:new Date().toISOString()};
  const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
- try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null),obstacleCount:Array.isArray(published.obstacles)?published.obstacles.length:0},200,request)}catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
+ try{
+  // Persist the same validated snapshot as the latest cloud drafts before exposing it to runtime.
+  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,updatedAt:published.publishedAt};
+  const scaleDraft={sceneId,depth:published.depth??undefined,updatedAt:published.publishedAt,format:"lsj-scene-scale-draft-v1"};
+  await env.ASSET_STORE.put("scene-exit-draft:v1:"+sceneId,JSON.stringify(exitDraft));
+  if(published.depth)await env.ASSET_STORE.put("scene-scale-draft:v1:"+sceneId,JSON.stringify(scaleDraft));
+  await env.ASSET_STORE.put(key,serialized);
+  return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null),obstacleCount:Array.isArray(published.obstacles)?published.obstacles.length:0,exitCount:Array.isArray(published.exits)?published.exits.length:0,scalePublished:Boolean(published.depth)},200,request)
+ }catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
 }
 async function scaleDraft(request,env,url,sceneId){
   const key="scene-scale-draft:v1:"+sceneId;
