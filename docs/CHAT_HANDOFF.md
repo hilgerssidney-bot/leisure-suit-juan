@@ -2740,10 +2740,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Validation/deployment workflow was triggered for commit `717ecb6fb0594f3296be9c67dd2aeda456e1c134`; check latest run status before claiming it passed. Later `index.html` update `59cc8e7703040ca0a366174d2bd4ceb6a4eefe4e` may have triggered a newer run.
 
 
-## New separate quest task — Moros y Cristianos knight outfit (27 Dec 2026)
+## PZ-005 handoff — Estudiantes-inspired parade outfit (27 Dec 2026)
 
-- User redirected the costume idea to a knight's outfit for the Moros y Cristianos parade. Juan needs to assemble it to participate in the parade and complete a mission.
-- Approved Ferri items are limited to exactly two: the Metal Bucket, repurposed as a helmet blank, and a Hammer, used to beat/shape the bucket into a helmet.
-- All remaining costume components/materials must be foraged or discovered throughout Villena. Their identities, sources and scene placements are not yet decided.
-- This is a separate quest thread. Do not merge it with José's ingredient barter or Clara's special drink chain. The Hammer's addition to Ferri stock and acquisition method still need design against existing shop rules.
-- Detailed outfit design, item list, crafting recipes, clue chain, assembly location, costume artwork and parade mission payoff remain open. See PZ-005 in docs/PUZZLE_PLOT_BIBLE.md.
+- Current approved costume: black outfit, large white gola, black cape and oversized white wooden spoon painted white. This replaces the earlier knight/bucket/hammer concept.
+- Reyes owns the black outfit and wants scratch lottery tickets in exchange because he is feeling lucky.
+- On receiving the tickets, Reyes immediately gives Juan the outfit. It is dirty: Juan may carry it but cannot wear it until it has been washed.
+- Compact remaining requirements: white fabric for the gola, black fabric for the cape, large wooden spoon and white paint.
+- Crafting: white fabric -> gola; black fabric -> cape; wooden spoon + white paint -> white spoon. Dirty outfit -> washing -> clean wearable outfit.
+- Still TBD: ticket source, washing location/method, sources for the four remaining materials, exact crafting interactions and IDs, final assembly, dialogue/clues and parade mission payoff.
+- Do not add separate buttons/thread/scissors/etc. as inventory items. Keep this quest separate from José's Clara-drink barter.
+- Superseded: knight helmet, Ferri bucket and hammer are not part of this costume quest.
