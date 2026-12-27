@@ -33,14 +33,14 @@
     {
       "id": "ferri-exterior",
       "name": "Ferri · Exterior",
-      "status": "draft",
+      "status": "active",
       "region": "Villena",
       "environment": "outdoor"
     },
     {
       "id": "ferri-interior",
       "name": "Ferri · Interior",
-      "status": "draft",
+      "status": "active",
       "region": "Villena",
       "environment": "indoor"
     }
