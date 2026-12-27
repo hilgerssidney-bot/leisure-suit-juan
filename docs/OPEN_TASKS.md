@@ -846,12 +846,12 @@ Last reconciled: 2026-12-27
 - [x] Add dialogue engine unit tests for node rendering, turn order, conditions and conversation ending.
 - [ ] Run dialogue engine tests in CI and resolve any failures.
 - [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
-- [ ] Connect authored branching dialogue data only for NPCs whose conversations genuinely require it. Nigel and Bóbi are explicitly excluded: use short one-liners, not dialogue trees.
+- [ ] Build the Scene Lab Dialogue Manager on the existing dialogue engine and shared authored data. Support full branching conversations for NPCs such as Sergio and MariCarmen, plus editable LOOK/TALK one-liner pools for Nigel and Bóbi. The dogs do not need branching trees, quest flags or multi-step conversations.
 
 
 ## Conversation and Cloud Scene Draft audit — 27 Dec 2026
 
-- [ ] Add a small pool of varied Nigel and Bóbi one-liners for LOOK/TALK, matching their established personalities. Keep these as lightweight ambient character reactions: no branching dialogue trees, dialogue-manager integration, quest flags or multi-step conversations.
+- [ ] Add a small pool of varied Nigel and Bóbi one-liners for LOOK/TALK, matching their established personalities. Manage these as lightweight response lists in the Dialogue Manager; no branching trees or multi-step conversations are required.
 - [ ] Expand MariCarmen's dialogue beyond the current pre-Ring commitment line and short post-Ring branch. Add authored LOOK and item/story-state reactions when story scope is approved.
 - [ ] Browser QA Sergio's current choice branches, Orange clue, direct Orange handover, card award, walk-off, USE PATINETE, ride-credit decrement and save/load persistence.
 - [ ] Browser QA MariCarmen's Ring handover, portrait, 760 ms glamour walk, post-gift choices and save/load persistence.
@@ -860,3 +860,17 @@ Last reconciled: 2026-12-27
 - [ ] Resolve the export/canonical scaling differences before publishing: Garden export actor multiplier 0.8 vs canonical depth actor multiplier 1.0; Outside Garden export actor multiplier 0.9 vs canonical 0.95; Living Room export has no scale draft while canonical depth has actor 0.90 and no explicit NPC multiplier.
 - [ ] Fix and regression-test the Bedroom locked-door exit. Confirmed source issue: the Bedroom exit rectangle overlaps the Bedroom door hotspot; `RuntimeSceneExitAdapter.findForHotspot()` resolves that overlap, and `index.html` transitions through the exit before the hotspot's `open-bedroom-door` / Brass-key gate can run. The current exit can therefore bypass the intended lock. Preserve the approved destination and entry point while making the lock authoritative.
 - [ ] Validate that each exit rectangle aligns with the corresponding visible door/gate and does not create a second path around a locked interaction.
+
+
+## Dialogue Manager — approved scope — 27 Dec 2026
+
+- [ ] Add a dedicated Dialogue Manager accordion to Scene Lab, using the existing LSJDialogueEngine rather than a parallel dialogue system.
+- [ ] Manage dialogue content by NPC and interaction type: LOOK responses, TALK responses/one-liners, and branching conversation trees where appropriate.
+- [ ] Nigel and Bóbi must be editable in the manager: add, edit, delete and reorder their short LOOK/TALK one-liner pools. They do not need branching dialogue trees, quest flags or multi-step conversations.
+- [ ] Sergio and MariCarmen retain full branching node/choice editing. Do not rewrite their established story content during editor implementation.
+- [ ] Support response events with a typed allowlist and explicit validation. Initial event types to design/test: set or clear story flag, give/remove inventory item, add score, trigger an authored animation/action, and request a scene transition. Unknown event types must be rejected; event execution must go through existing runtime adapters and must not run arbitrary JavaScript.
+- [ ] Add conditions to responses using a structured data schema compatible with existing live flag checks. Preserve current setFlags behaviour while migrating to structured events.
+- [ ] Provide preview/test mode in Scene Lab that runs the same dialogue engine and shows the selected NPC portrait/speaker. Test actions must operate on isolated Scene Lab state and must not touch player saves.
+- [ ] Persist authoring drafts in protected Cloudflare storage, with explicit export/review/publish into canonical GitHub dialogue data. Cloud drafts must not silently become live game content.
+- [ ] Extract the current Sergio and MariCarmen dialogue definitions into shared canonical data only after schema and migration tests are ready; Game Runtime and Scene Lab must consume the same data.
+- [ ] Add schema validation, dialogue graph validation (valid start node, unique IDs, valid next-node references, no orphaned choices where disallowed), event validation, CRUD tests, cloud round-trip tests and browser QA on desktop/mobile.
