@@ -432,3 +432,8 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Worker production deployment was not initiated. Its workflow is manual-only and requires `deploy_production=true`; production API availability is not proven by Pages deployment.
 - Could not independently fetch the live Pages/Worker endpoints in this session. Garden published-record readback, autosave/publish round trip and visual Game Runtime collision QA remain open.
 - No authored scene collision coordinates, character IDs, dialogue branches or NPC bible decisions were changed.
+
+
+### 27 Dec 2026 · Sergio stale hotspot
+
+Found that Sergio's rendered actor hid correctly after the Orange-for-card handover, but the separate static Garden hotspot remained clickable. Added an exclusion path keyed to the persisted `sergioDeparted` flag, scoped to Sergio's hotspot in Juan's Garden only. Added a regression test for excluded hotspots. CI/browser verification pending.
