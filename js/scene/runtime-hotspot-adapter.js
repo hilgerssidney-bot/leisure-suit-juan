@@ -15,10 +15,27 @@
       "Wardrobe":"wardrobe"
     }
   };
+  function syncExitBounds(sceneDefinition,hotspots){
+    const used=new Set();
+    (sceneDefinition.exits||[]).forEach(exit=>{
+      const b=exit.bounds;if(!b||![b.x,b.y,b.width,b.height].every(Number.isFinite))return;
+      const matches=hotspots.map(hotspot=>{
+        const hb={x:hotspot.x,y:hotspot.y,width:hotspot.w,height:hotspot.h};
+        const width=Math.max(0,Math.min(b.x+b.width,hb.x+hb.width)-Math.max(b.x,hb.x));
+        const height=Math.max(0,Math.min(b.y+b.height,hb.y+hb.height)-Math.max(b.y,hb.y));
+        return {hotspot,area:width*height};
+      }).filter(match=>match.area>0&&!used.has(match.hotspot.id)).sort((x,y)=>y.area-x.area);
+      const match=matches[0];if(!match)return;
+      used.add(match.hotspot.id);
+      Object.assign(match.hotspot,{x:b.x,y:b.y,w:b.width,h:b.height});
+      delete match.hotspot.regions;
+    });
+    return hotspots;
+  }
   function buildRuntimeHotspots(sceneId,sceneDefinition,legacyHotspots){
     if(!sceneId||!sceneDefinition||sceneDefinition.id!==sceneId)throw new Error("A matching canonical scene definition is required");
     if(legacyHotspots===undefined){
-      return (sceneDefinition.hotspots||[]).map(source=>{
+      const result=(sceneDefinition.hotspots||[]).map(source=>{
         const b=source.bounds;
         return {id:source.id,name:source.name,x:b.x,y:b.y,w:b.width,h:b.height,look:source.look,
           verbs:[...(source.verbs||['LOOK'])],
@@ -26,12 +43,13 @@
           regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
           stateKey:source.stateKey,lookState:source.lookState,actions:{...(source.actions||{})},itemActions:{...(source.itemActions||{})},source:'scene-registry',canonicalId:source.id};
       });
+      return syncExitBounds(sceneDefinition,result);
     }
     if(!Array.isArray(legacyHotspots))throw new Error("Legacy hotspot descriptors must be an array");
     const canonicalById=new Map((sceneDefinition.hotspots||[]).map(h=>[h.id,h]));
     const mapping=MAP[sceneId]||{};
     const used=new Set();
-    return legacyHotspots.map(legacy=>{
+    const result=legacyHotspots.map(legacy=>{
       const canonicalId=mapping[legacy.name];
       const canonical=canonicalId?canonicalById.get(canonicalId):null;
       if(canonicalId&&!canonical)throw new Error(sceneId+" maps "+legacy.name+" to missing canonical hotspot "+canonicalId);
@@ -45,6 +63,7 @@
         source:canonical?"scene-registry":"legacy-runtime"
       };
     });
+    return syncExitBounds(sceneDefinition,result);
   }
   function contains(rect,x,y){
     return !!rect&&x>=rect.x&&x<=rect.x+(rect.w??rect.width)&&y>=rect.y&&y<=rect.y+(rect.h??rect.height);
@@ -75,5 +94,5 @@
       {x:cx,y:hit.y+hit.h+offset}
     ];
   }
-  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots,hitTest,approachPoints};
+  root.LSJRuntimeHotspotAdapter={buildRuntimeHotspots,hitTest,approachPoints,syncExitBounds};
 })(window);
