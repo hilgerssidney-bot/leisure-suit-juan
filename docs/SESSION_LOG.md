@@ -354,3 +354,11 @@ Append-only chronology. New entries go at the top, below this instruction.
 - CI run #506 and deploy run #1564 were queued at the time of inspection; results and live browser QA remain pending.
 
 - Follow-up verification: validation run #506 completed with 169/174 tests passing; five unrelated existing assertions failed in patinette preview/runtime and MariCarmen glamour-walk coverage (tests 13, 22, 23, 34, 82). Deploy run #1564 was cancelled. No live deployment/browser verification is claimed.
+
+
+## 2026-12-27 — Validation repairs
+
+- Reconciled stale patinete assertions with the canonical v05 321×434 transparent ride frames and wheel baseline row 425; current runtime speed is implemented as .374 px/ms.
+- Fixed MariCarmen glamour walk: fourth argument is now duration in ms (760), with timed interpolation and deterministic completion into glamour idle.
+- Validation run #512: success. Deploy run #1574: success. Browser QA remains pending.
+- User proposed a Scene Lab Dialogue Manager for editing, adding and removing responses and attaching events to responses. Recorded as next planned tool, implementation deferred until validation repair is accepted.
