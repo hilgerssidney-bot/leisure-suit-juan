@@ -151,7 +151,7 @@
         rect("garden-road-gate","Road gate",785,110,145,245,"The garden gate opens onto the road outside.",["LOOK","USE","OPEN","CLOSE"],{approach:[{x:810,y:420},{x:790,y:445}]}),
         rect("garden-flower-bed","Flower bed",265,215,405,145,"A colourful flower bed, carefully tended. The flowering shrub gives the garden its centrepiece.",["LOOK"],{approach:[{x:470,y:385},{x:520,y:390}]}),
         rect("maricarmen-gardening","MariCarmen",365,235,150,145,"MariCarmen is busy tending the flowers. The watering can is making short work of the thirsty blooms.",["LOOK","TALK"],{approach:[{x:480,y:405},{x:530,y:405}]}),
-        rect("terracotta-pot","Terracotta flowerpot",555,325,95,75,"A heavy terracotta pot sits slightly unevenly beside the flower bed. Juan can just make out a ring tucked beneath its base.",["LOOK","PICK UP","USE"],{approach:[{x:575,y:420},{x:625,y:420}],actions:{"PICK UP":"decline-flowerpot-pickup"}})
+        rect("terracotta-pot","Terracotta flowerpot",555,325,95,75,"A heavy terracotta pot sits slightly unevenly beside the flower bed. There is definitely a ring trapped beneath its base. Juan can see the band and a glint from its setting, but there is not enough room to reach it. The pot barely shifts when he nudges it. He will need something sturdy and narrow to use as a lever.",["LOOK","PICK UP","USE"],{approach:[{x:575,y:420},{x:625,y:420}],actions:{"PICK UP":"decline-flowerpot-pickup"}})
       ],
       exits:[
         {id:"exit-01",name:"Huiskamer",bounds:{x:99,y:115,width:95,height:211},destinationSceneId:"living-room",targetEntryPointId:"start",exitType:"door",travelMode:"walk",directionality:"one-way",availability:"",unavailableFeedback:"No go amigo"},
