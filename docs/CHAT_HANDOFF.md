@@ -2957,3 +2957,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - If Juan has already taken an item and tries to distract José again, José only says he has no time for another stockroom trip. He does **not** say “put that back” at the counter.
 - The “put them back” confiscation dialogue remains tied to Juan's attempt to leave Ferri with unpaid merchandise.
 - Implementation is committed to `main`; automated tests, deployment and in-game visual QA still need confirmation.
+
+
+## José Ferri LOOK/TALK presentation correction — 27 Dec 2026
+
+- Latest user QA found the previous fixed customer-side staging was still not the requested position. Superseding the earlier (635,435) cash-register point, José LOOK/TALK now targets (430,435), directly in front of José across the counter.
+- José TALK now explicitly routes his authored interaction line through say(speaker, portraitPath), which opens the floating dialogue overlay and keeps the José portrait identity attached. This avoids the actor hit-test callback shadowing the authored TALK string and dropping the portrait argument.
+- Speaker portraits now use object-fit: contain, not cover, so José's full-body transparent master artwork is not cropped out of the small lower-left speaker frame.
+- Source commit: ecf2accf7b0b660bc980ad0446428c41edfb5ead; regression test commit: 9ae01df90bbc538e673f084334222c5e7b5daf34.
+- Deployment and live browser QA are still pending. Verify José LOOK text in the lower description strip with José's portrait visible; verify José TALK text only in the upper floating overlay with José's portrait visible; verify Juan reaches the customer-side position directly in front of José. Do not mark the fix complete until those three checks pass in the live Worker.
