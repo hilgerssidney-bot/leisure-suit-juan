@@ -424,3 +424,8 @@ The bedroom Brass key interaction has two distinct supported paths: OPEN the doo
 - When Juan LOOKs at or TALKs to José in Ferri Interior, his interaction approach is fixed at scene position `(635,435)`, directly in front of the cash register on the customer side. This overrides generated side-approach candidates for José only; other characters retain normal approach routing.
 - If Juan has already taken merchandise and tries the counter distraction again, José refuses another stockroom trip without telling Juan to put the item back.
 - José's explicit “put it/them back” confiscation dialogue is reserved for the Ferri exit attempt, where unpaid merchandise is actually removed from inventory.
+
+
+## Ferri José interaction staging correction — 27 Dec 2026
+
+The authoritative approach position for both LOOK at José and TALK to José is the customer-side cash-register interaction point at scene coordinates (600,432). Juan must walk to that point before either interaction. Earlier notes specifying (635,435), (430,435), or a position directly in front of José are superseded and must not be used. LOOK descriptions remain in the lower status strip with José's speaker portrait. TALK lines must appear in the upper floating dialogue overlay with José's speaker portrait; the lower status strip is cleared when speech begins. This staging does not change José's separate scripted route to the stockroom.
