@@ -2738,3 +2738,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - `js/scene/patinete-ride-animation.js`: ride render height is multiplied by 0.9; normal walking renderer is untouched.
 - Artwork generated in this work session is a José + six Ferri tools concept sheet. It is not yet split into transparent production assets or wired into the runtime. José's visible sprite/animation remains an explicit follow-up, not a completed feature.
 - Validation/deployment workflow was triggered for commit `717ecb6fb0594f3296be9c67dd2aeda456e1c134`; check latest run status before claiming it passed. Later `index.html` update `59cc8e7703040ca0a366174d2bd4ceb6a4eefe4e` may have triggered a newer run.
+
+
+## New separate quest task — Moros y Cristianos knight outfit (27 Dec 2026)
+
+- User redirected the costume idea to a knight's outfit for the Moros y Cristianos parade. Juan needs to assemble it to participate in the parade and complete a mission.
+- Approved Ferri items are limited to exactly two: the Metal Bucket, repurposed as a helmet blank, and a Hammer, used to beat/shape the bucket into a helmet.
+- All remaining costume components/materials must be foraged or discovered throughout Villena. Their identities, sources and scene placements are not yet decided.
+- This is a separate quest thread. Do not merge it with José's ingredient barter or Clara's special drink chain. The Hammer's addition to Ferri stock and acquisition method still need design against existing shop rules.
+- Detailed outfit design, item list, crafting recipes, clue chain, assembly location, costume artwork and parade mission payoff remain open. See PZ-005 in docs/PUZZLE_PLOT_BIBLE.md.
