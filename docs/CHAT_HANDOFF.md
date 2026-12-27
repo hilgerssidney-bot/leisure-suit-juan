@@ -2788,3 +2788,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added `tests/canvas-rendering-quality.test.mjs` to guard the main game canvas CSS and 2D context settings.
 - Commits: test `dec70716`; game runtime `3b6a634f`; Scene Lab `d8444bcf`.
 - This changes resampling only. It does not change character dimensions, world scale, foot anchors, collision geometry or source assets. Visual browser QA is still required on Juan and José after deployment.
+
+
+## José animation source-lock lesson — 27 Dec 2026
+
+- User explicitly rejected the first walking frames: they depicted a different person from the approved idle master. Face, expression, head shape and body proportions drifted. Do not use either generated walk set; do not upload or integrate them.
+- Root cause: generating a character from a written description, even with repeated costume/appearance details, does not preserve exact identity. The actual approved idle master must be the image reference/source for pose changes.
+- Future method: keep the idle master untouched; create one walking-pose proof using the actual master as image input; compare side-by-side at equal display height; obtain user approval; only then make the remaining individual frames.
+- If source-referenced generation cannot maintain identity, stop and use a controlled manual pose/paint-over workflow or request a layered source. Never pass off a similar-looking replacement as the same NPC.
+- José's idle master remains the only approved production sprite. Walk animation is still pending and no generated walk frame is approved or integrated.
+- User's preferred economical animation spec remains: static idle, brief mirrored idle variation if visually acceptable, one side-facing walk cycle mirrored for the opposite direction, no talk animation. Mirroring may reverse shirt lettering, accepted by user because the patch is too small to read at game scale.
