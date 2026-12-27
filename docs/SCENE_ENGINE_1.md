@@ -128,3 +128,12 @@ Each scene definition owns:
 - Bump/normal maps remain visual-only. They are never used as collision masks. The current renderer applies the declared bump map as a subtle visual material overlay.
 - Tests added for mask authority, blocked/transparent pixels and polygon fallback. Browser verification of actual uploaded mask pixel convention and all route edges remains required; if a supplied mask uses the opposite convention, do not silently invert it without visual inspection.
 - Commits: navigation mask `3d2d9ea` / authority correction `03702bd`; runtime loader/save guard `2644560`; Scene Lab loader `0846b23`; Worker asset CORS `c9552bc`; tests `3f14a09`; CI wiring `89d426b`.
+
+## Ground-plane / foot-anchor correction — 27 Dec 2026
+
+- Follow-up to the user's screenshot showing Juan standing on the raised garden wall after clicking high in the scene.
+- Navigation now requires BOTH the authored floor polygon and, when loaded, a walkable-mask pixel. A white mask pixel cannot make a wall or background region walkable when it lies outside the authored floor polygon; obstacles remain excluded by the polygon data.
+- Added `findNearestWalkable()` to resolve an invalid requested point to the nearest safe floor cell. A high click therefore routes Juan to the nearest valid floor position instead of setting a destination on the wall/background.
+- Runtime NPC actors validate their foot anchor before movement/update and are relocated to the nearest safe floor point if a spawn/draft puts them outside the floor. Roaming targets already validate against the same navigator.
+- Garden and Outside Garden's authored floor plane starts at y=365; their walls/flower-bed scenery are explicitly outside it. This prevents actors walking up the wall even if a future mask marks those pixels bright.
+- Added regression coverage for mask+polygon intersection and nearest-safe-floor resolution. CI run pending at time of note. Browser visual QA still required.
