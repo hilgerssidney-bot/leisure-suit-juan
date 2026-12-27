@@ -408,3 +408,13 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Exterior Ferri entrance hotspot/object approaches moved to `(650,455)` and `(730,455)`. `exit-ferri-interior` bounds now `(480,135,410,290)` to match the visible double-door opening.
 - Storefront collision remains solid above the forecourt. Regression test added for the entry point, exit bounds and reachable approach.
 - Commits: scene `4fe8e8f0`, test `2118e7fd`. Workflow #658 and deployment #1876 pending at handoff; live visual QA is not yet complete.
+
+
+## José's Ferri barter and Clara drink quest — 27 Dec 2026
+
+- User established that José knows of a magic drink that makes Clara become a wild romantic beast. Juan must find and bring José its ingredients; José rewards one tool per ingredient.
+- This is the intended way for Juan to earn tools he cannot afford. Ferri's six current pickups are unpaid shop merchandise, not free inventory.
+- User also specified that if Juan tries to leave Ferri with unpaid goods, José tells him to return them and the goods are removed from inventory.
+- Implemented: js/scene/ferri-shop-ledger.js tracks Ferri merchandise and confiscates unpaid items at the interior exit; it resets pickup flags so goods can be taken again. index.html now renders a text label for inventory items without dedicated icon art.
+- Not yet implemented: José's visible actor/sprite and full conversation, exact drink ingredients and their source scenes, one-tool-per-ingredient reward mapping, item handovers, crafting the drink and Clara's state activation.
+- Do not invent ingredient names or tool reward mapping without user approval/design work recorded in the Puzzle & Plot Bible.
