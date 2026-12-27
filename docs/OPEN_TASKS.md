@@ -1082,6 +1082,8 @@ Last reconciled: 2026-12-27
 - The outfit is received dirty. Juan can carry it but cannot wear it until it has been washed. Washing is a separate puzzle step, not a condition of the trade.
 - Compact remaining material requirements: white fabric (gola), black fabric (cape), large wooden spoon and white paint (spoon). Do not add small sewing notions or tools as separate inventory items.
 - Dirty outfit becomes a clean, wearable outfit after the washing interaction.
+- [ ] Creative lead: Reyes may need replacement clothing after handing over his black outfit. Explore a comic lingerie acquisition for him, but do not assume the exact garment/source or implement theft until approved.
+- [ ] Creative lead: investigate a kayak paddle or similar oversized long-handled object as the base for the giant white spoon. Not yet a final choice.
 - [ ] Decide where scratch lottery tickets are found.
 - [ ] Decide where/how Juan washes the outfit.
 - [ ] Assign fair, clue-supported Villena sources for white fabric, black fabric, wooden spoon and white paint.
