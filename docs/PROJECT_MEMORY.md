@@ -418,3 +418,11 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Implemented: js/scene/ferri-shop-ledger.js tracks Ferri merchandise and confiscates unpaid items at the interior exit; it resets pickup flags so goods can be taken again. index.html now renders a text label for inventory items without dedicated icon art.
 - Not yet implemented: José's visible actor/sprite and full conversation, exact drink ingredients and their source scenes, one-tool-per-ingredient reward mapping, item handovers, crafting the drink and Clara's state activation.
 - Do not invent ingredient names or tool reward mapping without user approval/design work recorded in the Puzzle & Plot Bible.
+
+
+## Ferri one-shot distraction + patinete scale — 27 Dec 2026
+- Implemented a single counter-triggered fake request that sets persistent José distraction flags.
+- The player can choose any one of the six Ferri merchandise tools. The first successful pickup consumes the global attempt; another item cannot be taken and the counter cannot be used again.
+- Unpaid merchandise is confiscated at the shop exit. The one-time flags survive because they are part of gameplay flags/save state.
+- Patinete riding animation is rendered at 90% height. Walking animation is unchanged.
+- José artwork concept generated, but production sprite slicing/integration and visible walk-to-stockroom animation are not complete. Inventory icon assets are still pending.
