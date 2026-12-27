@@ -70,5 +70,5 @@
   nigel:{look:['Nigel gives Juan a long, unimpressed look.','Nigel seems to be guarding his nap.','Nigel looks as though he has seen this all before.'],talk:['Must we really go through all this?','I had a perfectly good nap planned.','Bóbi, please. Try to behave like a civilised dog.']},
   bobi:{look:['Bóbi tilts his head and wags his tail.','Bóbi sniffs around, curious about everything.','Bóbi looks ready for whatever happens next.'],talk:['Woof! What is happening?','I found something! I think. Maybe.','Juan! Juan! Look what I can do!']}
  };
- root.LSJDialogueData=Object.freeze({sergio,mariCarmen,ambient});
+ root.LSJDialogueData={sergio,mariCarmen,ambient};
 })(typeof window!=='undefined'?window:globalThis);
