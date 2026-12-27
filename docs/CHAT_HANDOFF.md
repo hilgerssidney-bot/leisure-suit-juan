@@ -2949,3 +2949,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Frame size: 543×724 RGBA; alpha transparency retained. The source sheet is a newly rerendered sequence, not a pixel-perfect edit of the prior v02 faces.
 - Existing Ferri scene mapping already points at these four paths and uses `frameMs:180`. Normal horizontal mirroring remains enabled.
 - Status: package created and validated locally. Not yet imported through Upload Manager; live asset URL readback, deployed runtime and in-game visual QA remain outstanding. The new idle master is not yet integrated.
+
+
+## José interaction position and exit-only confiscation line — 27 Dec 2026
+
+- Ferri José LOOK/TALK now uses one fixed customer-side approach point `(635,435)`, directly in front of the cash register. This is intentionally José-specific and bypasses generated approach candidates.
+- If Juan has already taken an item and tries to distract José again, José only says he has no time for another stockroom trip. He does **not** say “put that back” at the counter.
+- The “put them back” confiscation dialogue remains tied to Juan's attempt to leave Ferri with unpaid merchandise.
+- Implementation is committed to `main`; automated tests, deployment and in-game visual QA still need confirmation.
