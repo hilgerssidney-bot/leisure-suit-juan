@@ -1,3 +1,13 @@
+## Ferri theft and Clara cocktail barter — 27 Dec 2026
+
+- Juan has no money. USE on the Ferri counter triggers one randomly selected fake request from a list of ten impossible tools. José walks to the stockroom; the request is one-shot and persisted in `ferriJoseDistractionUsed`.
+- While José is away, Juan may PICK UP exactly one of the six real merchandise items. The pickup enters inventory as unpaid stock and sets `ferriToolAttempted`.
+- On attempting to leave Ferri, the shop ledger removes unpaid merchandise from inventory and José calls Juan back. The one-shot distraction is not restored.
+- José explains the Clara barter: bring him **Rosewater**, the first named ingredient for the special love-potion cocktail, and he will trade one proper tool per ingredient. Rosewater source and remaining ingredients are TBD, not to be invented.
+- Critical bug fixed: the action adapter previously received no `setFlags` callback from the main interaction path, so `flagsOnStart` never reached runtime gameplay flags. `index.html` now passes it. This was a likely reason the distraction/pickup gate appeared unchanged.
+- Commits: randomized adapter `ba1550c9`, ten requests `6c9ac837`, action flag callback/dialogue `3928fc2d`, one-shot enforcement `df56f1b3` / `3d06bf2b`, plot bible `9317ef85`.
+- Tests and deployment pending. Verify in browser: counter USE starts José sequence; request is one of ten; exactly one pickup succeeds; second pickup and second distraction fail; exit confiscates item and shows Rosewater barter; earned tools later must be marked paid.
+
 ## NPC interaction and José stockroom test build — 27 Dec 2026
 
 - Character approach candidates now use left/right positions with 104–140px separation at the NPC foot anchor. The existing pathfinder still chooses among reachable side positions; no front/back candidates are offered for NPCs.
