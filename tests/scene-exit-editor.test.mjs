@@ -327,7 +327,7 @@ test('Ferri scooter arrival automatically walks Juan to the entrance and enters 
 });
 test('player movement uses the same walkability masks and collision checks as pathfinding',()=>{
  const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(game,/navigator\.findNearestWalkable\(def,\{x:tx,y:ty\},\{actorRadius:12\}\)/);
+ assert.match(game,/navigator\.findNearestWalkable\(def,\{x:tx,y:ty\},\{actorRadius:12,maxRadius:120\}\)/);
  assert.match(game,/navigator\.isWalkable\(sceneRegistry\.get\(sceneId\),\{x:nextX,y:nextY\},12\)/);
  assert.match(game,/navigator\.findNearestWalkable\(destination,\{x:entry\.x,y:entry\.y\},\{actorRadius:12\}\)/);
  assert.doesNotMatch(game,/sceneRegistry\.isWalkable\(sceneId,\{x:nextX,y:nextY\},12\)/);
