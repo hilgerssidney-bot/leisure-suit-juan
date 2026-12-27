@@ -262,7 +262,7 @@
         rect("ferri-ceiling-lights","Fluorescent lights",285,25,520,55,"The fluorescent tubes buzz overhead, illuminating every last tin and screw.",["LOOK"])
       ],
       exits:[
-        {id:"exit-ferri-exterior",name:"Exit through Ferri entrance",bounds:{x:0,y:95,width:158,height:320},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
+        {id:"exit-ferri-exterior",name:"Exit through Ferri entrance",hotspotId:"ferri-interior-exit",bounds:{x:0,y:95,width:158,height:320},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
       states:{stockroomDoor:{initial:"closed"}},
       actions:{
