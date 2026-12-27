@@ -1,3 +1,13 @@
+## 2026-12-27 — Main repository, deployment and scene-sync audit
+
+- Re-read the current project memory, handoff, open tasks, Scene Bible and NPC Bible; audited GitHub main, recent commits, Pages/validation workflows, Worker workflow, canonical scene definitions, Scene Lab publisher, Worker endpoints and Game Runtime reader.
+- Latest main HEAD at audit start: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`. Pages workflow #1780 succeeded on that commit. Scene Lab validation workflow #617 passed 209/209 tests on `cbbc507f`.
+- Confirmed in source: one Scene Lab `PUBLISH ALL SCENE CHANGES` action; debounced Cloudflare draft writes for exits/obstacles and scale; Worker validation and per-scene `lsj-gameplay-scene-v1` publication; public read-only published-scene GET; Game Runtime startup fetch/merge with canonical fallback.
+- No Worker deployment run was found in the current Actions history. Production Worker deployment, live Cloudflare KV readback, end-to-end autosave/publish/runtime parity and live browser QA remain unverified. No claim of live synchronization is made.
+- Confirmed Ferri Exterior and Interior are active in the machine-readable scene catalog and authored in canonical scene data. Current arrival route targets `(245,430)` before entering Interior; the user's report that Juan passes the entrance remains an open visual alignment task.
+- Found and corrected documentation drift: the Markdown Scene Bible catalog omitted the two active Ferri scenes; Open Tasks now records the outstanding entrance QA; Project Memory and Chat Handoff now reflect the latest audited commit and deployment evidence.
+- No gameplay source, Cloudflare data, assets or deployments were changed in this audit. Worker Production deployment still requires explicit user approval.
+
 ## Dialogue Manager verification update — 27 Dec 2026
 
 - Validation workflow #529 passed after correcting the published response envelope in Game Runtime, Scene Lab and the Worker API test.
