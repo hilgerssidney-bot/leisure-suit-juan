@@ -480,3 +480,10 @@ The four literal clue texts, ingredient identities and their world locations hav
 - The source may be an aquarium or another suitable location; exact scene, hotspot, source and interaction sequence are deliberately TBD.
 - Treat the collected ingredient as saltwater, not dry salt. Do not assign a location or implement the puzzle until the user decides.
 - The existing tool reward order remains unchanged: Crowbar, Rope, Scissors, Carving tool.
+
+## Correction: seawater collection and salt extraction — 27 Dec 2026
+
+- The ingredient required by the love-potion recipe is **salt**, not seawater or saltwater.
+- Juan uses the Bucket and Rope together to collect **seawater** from a source/location still TBD (an aquarium was only an example, not a decision).
+- Seawater is an intermediate material. Juan must then extract/produce the salt from that seawater before he has the actual recipe ingredient.
+- The salt-extraction method, equipment, scene and interaction are all TBD. Do not treat collecting seawater as completing the salt ingredient, and do not invent an evaporation setup or other process until designed.
