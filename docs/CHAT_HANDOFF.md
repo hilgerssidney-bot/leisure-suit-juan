@@ -1,3 +1,12 @@
+## Ferri automatic entrance approach corrected — 27 Dec 2026
+
+- Replaced the hardcoded post-scooter destination `(245,430)`, which was below the entrance, with a target derived from the authored `exit-ferri-interior` bounds: horizontal centre and 22px beyond the bottom threshold. Current derived point: `(240,387)`.
+- Aligned the Ferri entrance object's interaction point and hotspot approach points to `(240,387)` and `(300,387)`.
+- The automatic route now only queues the interior transition when a valid path exists. If the entrance bounds are missing or blocked, it reports a system status instead of silently transitioning from the wrong location.
+- Source commits: runtime `6a76430c`; scene approach `6b237334`. Regression commits: `57fc7d03`, `177cdadf`, `8da79d67`.
+- Validation workflow #628 passed 212/212 tests. Pages deployment #1803 succeeded on commit `177cdadf` (includes the runtime and scene-data changes); test-only follow-up does not alter runtime code.
+- Automated geometry/path regression is green. Live visual browser QA of Juan's feet against the entrance artwork remains outstanding.
+
 ## Runtime scene synchronization startup gate — 27 Dec 2026
 
 - Found that published-scene GET requests and walkability-mask loads ran asynchronously while gameplay input was already enabled.
