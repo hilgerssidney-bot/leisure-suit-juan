@@ -1,3 +1,9 @@
+## Bedroom bottom-left bedside-table footprint — 27 Dec 2026
+
+- User correctly noted the bottom-left Bedroom table still appeared unmapped. The previous obstacle only covered y=270..465, while the floor polygon continued to the bottom edge, allowing Juan's feet/sprite footprint to overlap the front edge/legs of the table.
+- Expanded `bedside-table-footprint` to x=0..145, y=255..540 so the full visible table footprint and its foreground apron/legs are blocked. Existing bedside drawer pickup interaction remains approached from x≈185 and is outside this footprint.
+- Extended navigation regression test to check both the upper tabletop and lower/front footprint. CI and deployment pending.
+
 ## Bedroom bedside-table collision correction — 27 Dec 2026
 
 - User screenshot confirmed Juan could stand on top of the bedside table despite the earlier global floor-anchor correction.
