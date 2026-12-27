@@ -156,8 +156,10 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Post-trade: consume exactly one Orange; add the 25-credit card; set the quest-complete/card-issued state; Sergio finishes the exchange, pockets his cigar, gives Juan a satisfied nod, then walks out of the scene. Sergio is no longer available as a standing conversation target in this scene state. Do not make the parked patinete disappear.
 - Scooter availability: the parked patinete outside Juan's Garden becomes usable only after the card is issued. Without the card, USE returns a short Sergio-style reminder that a ride card is needed. With a valid card, USE starts the already specified patinete mounting/navigation flow.
 - Persistence: orange consumption, card issuance, credit count and Sergio's departure must survive save/load and scene re-entry without duplicating the card or re-consuming an orange.
-- Proposed logical state keys (names are design suggestions, not yet implemented canonical IDs): `sergioCardIssued`, `sergioDeparted`, `patineteCredits`. The orange pickup currently adds display-name item `Orange`; verify the canonical item ID before wiring the GIVE action.
-- Implementation status (21 Dec 2026): the main game runtime now supports Sergio's repeatable smalltalk choice menu, GIVE Orange, refusal of other items, one-time 25-credit Patinete card award, Orange consumption, persistent quest flags/inventory via the existing save snapshot, and Sergio's scripted walk-off/hidden state. The card now uses a dedicated transparent PNG inventory illustration rather than a text label. The artwork carries the initial 25-ride value; dynamic remaining-credit updates still need to be wired when travel credits are integrated. The card is not yet connected to USE PATINETE or Travel Manager credit decrement; scooter activation, live credit updates and browser QA remain outstanding.
+- Implemented state keys in the current game runtime: `sergioCardIssued`, `sergioDeparted` and `patineteCredits`. The orange is the inventory item `Orange`.
+- Current implementation in `index.html`: repeatable smalltalk choice menu; GIVE Orange (including before requesting the card); refusal of other items; one-time 25-credit Patinete card award; Orange consumption; flags and inventory included in the save snapshot; Sergio's scripted walk-off; and a post-issue conversation guard.
+- Current runtime connects USE on the parked patinete to `PatineteGameRuntime.start()`. The runtime receives the ride-card state and updates the inventory label with remaining credits. This is source-level integration only; live browser QA and save/load verification of the full card-to-journey flow remain outstanding.
+- The current `sergioDialogue` opening and branches are implemented in `index.html`; the older six-line opening dialogue above is a design-history reference, not the exact current script.
 
 **Visual production**
 - Canonical reference: Library file `NPC-004 Sergio - Stylesheet.png`.
@@ -190,15 +192,12 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Character boundaries and continuity notes: Keep depictions non-explicit. Both outfit states belong to the same adult character and should be recognisably consistent.
 
 **Dialogue**
-- First greeting: To be authored.
-- LOOK response: To be authored.
-- TALK opening: To be authored.
-- Conversation branches and player choices: To be authored.
-- Reactions to relevant inventory items: To be authored.
-- Reactions to story/puzzle states: To be authored.
+- Current playable Garden dialogue: before the Ring, TALK returns the commitment request; giving the Ring consumes it, sets `mariCarmenRingGiven`, starts the glamour walk and opens the authored post-gift choice dialogue.
+- Post-gift dialogue nodes currently present in `index.html`: `ring`, `commitment`, `special` and `glamour`.
+- Broader greeting, LOOK prose and reactions to other inventory items/story states remain incomplete or generic; do not treat the short post-gift branch as a complete dialogue bible.
 
 **Gameplay and interactions**
-- Hotspot and interaction target: Gardening position at the flower bed in Juan's Garden. Scene Lab loads the ten-frame gardening action; LOOK briefly pauses it and TALK holds the current frame until End conversation. Playable game-runtime integration remains outstanding.
+- Hotspot and interaction target: MariCarmen in Juan's Garden. The current playable runtime handles LOOK/TALK and the Ring handover; the ten-frame gardening action and glamour walk are wired in scene data/runtime. Browser visual QA and save/load persistence verification remain outstanding.
 - Available actions: LOOK and TALK at minimum; other actions to be designed.
 - State changes or puzzle dependencies: To be defined.
 - Required test cases: Both outfit states, consistent identity, speaker portrait, hotspot and adult non-explicit presentation.
