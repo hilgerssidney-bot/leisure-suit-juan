@@ -31,3 +31,23 @@ test('unrelated hotspots do not activate scene exits',()=>{
   assert.equal(adapter.findForHotspot('living-room',{x:10,y:10,w:100,h:100}),null);
   assert.equal(adapter.findForHotspot('missing-scene',{x:600,y:90,w:225,h:260}),null);
 });
+
+
+test('Bedroom exit stays locked until the Brass-key quest flag is set',()=>{
+  const bedroom={exits:[{id:'bedroom-door',name:'Bedroom door',bounds:{x:842,y:111,width:103,height:251},destinationSceneId:'living-room',targetEntryPointId:'start',travelMode:'walk',requiresFlag:'roomkey',lockedFeedback:'The bedroom door is locked.'}]};
+  const lockedRegistry={get:id=>id==='bedroom'?bedroom:null};
+  const lockedAdapter=new RuntimeSceneExitAdapter({sceneRegistry:lockedRegistry});
+  const exit=lockedAdapter.findForHotspot('bedroom',{x:845,y:35,w:115,h:335});
+  assert.equal(exit.id,'bedroom-door');
+  assert.equal(lockedAdapter.isAvailable(exit,{}),false);
+  assert.equal(lockedAdapter.isAvailable(exit,{roomkey:false}),false);
+  assert.equal(lockedAdapter.isAvailable(exit,{roomkey:true}),true);
+});
+
+test('Scene exits support multiple required flags without weakening single-flag gates',()=>{
+  const exit={requiresFlags:['roomkey','gardenGateOpen']};
+  assert.equal(adapter.isAvailable(exit,{roomkey:true}),false);
+  assert.equal(adapter.isAvailable(exit,{roomkey:true,gardenGateOpen:true}),true);
+  assert.equal(adapter.isAvailable({requiresFlag:'roomkey'},{}),false);
+  assert.equal(adapter.isAvailable({requiresFlag:'roomkey'},{roomkey:true}),true);
+});
