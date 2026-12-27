@@ -1,3 +1,11 @@
+## 2026-12-27 — Runtime published-scene startup synchronization gate
+
+- Found a startup race: Game Runtime began accepting player input while published-scene GET requests and walkability-mask loads were still pending.
+- Added a readiness gate so canvas clicks, context actions, scene interactions and save/load remain blocked until both load groups settle. Existing fallback behavior remains: unavailable published snapshots use canonical GitHub scene data; unavailable masks leave polygon navigation active.
+- Routed the loading message through the GAME SYSTEM speaker/status path rather than Juan's dialogue presentation.
+- Commits: runtime `e9a3d1f73172a71acc4e7319b68a830af2f26353`; regression test `95c8c82ef06887bdd3d43c3412c2ab09d68acbef`.
+- GitHub Actions validation workflow #623 passed 210 tests, 0 failed. Pages deployment is checked independently. Cloudflare Worker Production deployment and live KV/runtime parity remain unverified.
+
 ## 2026-12-27 — Main repository, deployment and scene-sync audit
 
 - Re-read the current project memory, handoff, open tasks, Scene Bible and NPC Bible; audited GitHub main, recent commits, Pages/validation workflows, Worker workflow, canonical scene definitions, Scene Lab publisher, Worker endpoints and Game Runtime reader.
