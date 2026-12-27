@@ -1,3 +1,14 @@
+## Validation repair — 27 Dec 2026
+
+- Resolved all five failures from validation run #506.
+- Updated patinete runtime test expectation to match the current implemented `.374 px/ms` travel step (110% speed), rather than an obsolete `TRAVEL_SPEED` constant.
+- Updated preview and route-preview assertions to match the approved v05 transparent 321×434 ride frames and their shared visible wheel baseline at row 425. Production artwork/rendering was not changed to satisfy stale tests.
+- Fixed a real MariCarmen glamour-walk timing bug: the runtime now treats the fourth argument as the authored duration (760 ms), interpolates the actor to a short presentation target, then returns her to glamour idle. Previously the value 760 was incorrectly treated as an absolute x-coordinate and the generic one-pixel-per-update movement did not complete deterministically.
+- Relevant commits: `5257643`, `28da200`, `315e0f7`, `9c56143`, `03d4a01`, `596218f`.
+- Validation run #512 (ID `52084310034`) completed **successfully**. Deployment run #1574 (ID `52084310029`) also completed **successfully**.
+- Browser QA is still separate and has not been performed in this pass.
+- Next: perform live browser QA for MariCarmen's 760 ms glamour walk and patinete visuals. Dialogue Manager is a planned Scene Lab tool: edit/add/remove responses and attach events to a selected response. Do not start implementation until this validation repair is accepted and a separate scoped design pass is made.
+
 ## Sergio dialogue quality pass — 27 Dec 2026
 
 - Reworked the Sergio conversation in `index.html` to give the neighbour relationship more warmth and banter before introducing the patinete business.
