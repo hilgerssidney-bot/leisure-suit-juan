@@ -21,10 +21,23 @@
    const scene=this.registry.get(sceneId);if(!scene)return;
    for(const actor of this.load(sceneId)){
     if(actor.hidden)continue;
+    const cfg=actor.def.roaming||{};
+    // A scripted walk-off intentionally leaves the authored walkable floor. Keep it
+    // outside normal NPC collision correction or the actor snaps back at the screen edge.
+    if(actor.walkingOff){
+     actor.x+=3.2;
+     if(now-actor.lastFrameAt>=(actor.def.sprite.frameMs||170)){
+      actor.frame=(actor.frame+1)%Math.max(1,actor.walk.length);
+      actor.lastFrameAt=now;
+     }
+     const width=actor.idle&&actor.idle.naturalHeight?((actor.def.scale?.height||100)*actor.idle.naturalWidth/actor.idle.naturalHeight):80;
+     if(actor.x-width/2>scene.size.width){
+      actor.hidden=true;actor.walkingOff=false;actor.walking=false;actor.path=[];actor.glamourWalk=null;
+     }
+     continue;
+    }
     // Keep every actor's foot anchor on the authored floor, even if a stale spawn or saved scene draft places it on scenery.
     if(!navigator.isWalkable(scene,{x:actor.x,y:actor.y},Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius)){const safe=navigator.findNearestWalkable(scene,{x:actor.x,y:actor.y},{actorRadius:Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius});if(safe){actor.x=safe.x;actor.y=safe.y;actor.path=[];actor.walking=false;actor.glamourWalk=null;}}
-    const cfg=actor.def.roaming||{};
-    if(actor.walkingOff){actor.x+=3.2;if(now-actor.lastFrameAt>=(actor.def.sprite.frameMs||170)){actor.frame=(actor.frame+1)%Math.max(1,actor.walk.length);actor.lastFrameAt=now;}const width=actor.idle&&actor.idle.naturalHeight?((actor.def.scale?.height||100)*actor.idle.naturalWidth/actor.idle.naturalHeight):80;if(actor.x-width/2>scene.size.width){actor.hidden=true;actor.walkingOff=false;}continue;}
     if(now<actor.talkUntil){if(actor.talk.length&&now-actor.lastFrameAt>=(actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)){actor.frame=(actor.frame+1)%actor.talk.length;actor.lastFrameAt=now;}continue;}
     if(actor.glamourWalk){
      const motion=actor.glamourWalk,progress=Math.min(1,Math.max(0,(now-motion.startedAt)/motion.durationMs));
