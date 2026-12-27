@@ -208,12 +208,12 @@
       ],
       entryPoints:[{id:"patinete-arrival",x:790,y:475,facing:"left"},{id:"from-interior",x:245,y:455,facing:"up"}],
       objects:[
-        {id:"ferri-entrance",name:"Ferri entrance",anchor:{x:245,y:270},interactionPoints:[{x:245,y:430},{x:300,y:430}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"ferri-entrance",name:"Ferri entrance",anchor:{x:245,y:270},interactionPoints:[{x:240,y:387},{x:300,y:387}],layer:"background",verbs:["LOOK","USE"]},
         {id:"ferri-storefront",name:"Ferri",anchor:{x:480,y:220},interactionPoints:[{x:380,y:400},{x:450,y:400}],layer:"background",verbs:["LOOK"]},
         {id:"rental-patinete",name:"Parked patinete",anchor:{x:850,y:475},interactionPoints:[{x:790,y:475},{x:900,y:475}],layer:"characters",verbs:["LOOK","USE"]}
       ],
       hotspots:[
-        rect("ferri-entrance","Ferri entrance",165,125,155,250,"The entrance to Ferri. A bell above the door gives a cheerful ring as customers come and go.",["LOOK","USE"],{approach:[{x:245,y:430},{x:300,y:430}]}),
+        rect("ferri-entrance","Ferri entrance",165,125,155,250,"The entrance to Ferri. A bell above the door gives a cheerful ring as customers come and go.",["LOOK","USE"],{approach:[{x:240,y:387},{x:300,y:387}]}),
         rect("ferri-storefront","Ferri hardware store",120,20,700,345,"Ferri. A proper ferretería, with tools, paint and everything a practical person could need.",["LOOK"]),
         rect("rental-patinete","Parked patinete",785,365,160,150,"Juan's parked patinete, ready for the next ride.",["LOOK","USE"],{approach:[{x:790,y:475},{x:900,y:475}]})
       ],
