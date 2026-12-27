@@ -2722,3 +2722,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Updated PUZZLE_PLOT_BIBLE.md (PZ-002), NPC_BIBLE.md (José), SCENE_BIBLE.md, OPEN_TASKS.md and PROJECT_MEMORY.md.
 - Validation workflow #659 passed: 218 tests, 0 failures. Deployment #1888 was in progress at handoff; verify completion before claiming live.
 - Remaining: José's visible production actor and full conversation, exact ingredient list and source scenes, one-tool-per-ingredient reward exchange and paid flags, item-on-NPC GIVE, drink crafting and Clara state activation.
+
+
+## Ferri first-tool test clarification — 27 Dec 2026
+- Scope is deliberately narrow: one fake request sends José to the stockroom once, creating a single test pickup opportunity for the adjustable wrench.
+- This is not a repeatable distraction system and must not be generalized across all Ferri merchandise.
+- The one-time opportunity is persistent across scene revisits and save/load.
+- The unpaid wrench must be returned before Juan can exit Ferri. The exit rule must not reset the distraction or make the wrench stealable again.
+- Other Ferri tools remain governed by the approved ingredient-for-tool barter quest.
