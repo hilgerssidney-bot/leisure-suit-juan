@@ -37,7 +37,7 @@
      continue;
     }
     // Keep every actor's foot anchor on the authored floor, even if a stale spawn or saved scene draft places it on scenery.
-    if(!navigator.isWalkable(scene,{x:actor.x,y:actor.y},Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius)){const safe=navigator.findNearestWalkable(scene,{x:actor.x,y:actor.y},{actorRadius:Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius});if(safe){actor.x=safe.x;actor.y=safe.y;actor.path=[];actor.walking=false;actor.glamourWalk=null;}}
+    if(!actor.scriptedSequence&&!navigator.isWalkable(scene,{x:actor.x,y:actor.y},Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius)){const safe=navigator.findNearestWalkable(scene,{x:actor.x,y:actor.y},{actorRadius:Number.isFinite(actor.def.roaming?.collisionRadius)?actor.def.roaming.collisionRadius:navigator.actorRadius});if(safe){actor.x=safe.x;actor.y=safe.y;actor.path=[];actor.walking=false;actor.glamourWalk=null;}}
     if(now<actor.talkUntil){if(actor.talk.length&&now-actor.lastFrameAt>=(actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)){actor.frame=(actor.frame+1)%actor.talk.length;actor.lastFrameAt=now;}continue;}
     const facingInterval=Number(actor.def.sprite.idleFacingIntervalMs)||0;
     if(!actor.walking&&!actor.scriptedSequence&&facingInterval>0){if(!actor.nextFacingAt)actor.nextFacingAt=now+facingInterval;else if(now>=actor.nextFacingAt){actor.facing=actor.facing==='left'?'right':'left';actor.nextFacingAt=now+facingInterval;}}
