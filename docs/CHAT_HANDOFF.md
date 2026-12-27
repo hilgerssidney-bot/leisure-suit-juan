@@ -1,4 +1,13 @@
 
+## Dialogue Manager implementation — 27 Dec 2026
+
+- Shared dialogue source added at data/dialogue/dialogues.js. Existing Sergio and MariCarmen dialogue definitions were extracted without changing their text or branch structure. Game Runtime now loads these shared definitions.
+- Added Nigel and Bóbi LOOK/TALK one-liner pools. Game Runtime rotates through the pools using in-memory counters, not persistent story flags.
+- Scene Lab now has a Dialogue Manager accordion. It selects Sergio, MariCarmen, Nigel or Bóbi; edits dog line arrays or the full branch-tree JSON; validates; applies changes to the current Scene Lab session; and exports JSON for review.
+- CI workflow now runs dialogue data validation and dialogue engine tests. The first run exposed a stale Bedroom exit fixture and a malformed test assertion; both were corrected. Validation run #520 passed on commit 06e4cdb.
+- Deployment run #1605 is still being checked. No live browser QA has been performed.
+- Important incomplete boundary: current manager edits are session-only and export-only. It does NOT yet save protected Cloudflare drafts, publish automatically to GitHub, provide visual node/choice CRUD, or attach typed gameplay events. Do not describe the manager as feature-complete. Event support must be wired to actual Game Runtime adapters before it is exposed.
+
 ## Dialogue Manager scope update — 27 Dec 2026
 
 - User clarified that Nigel and Bóbi should also be editable in the Dialogue Manager. The earlier explicit exclusion from manager integration is superseded.
