@@ -371,3 +371,8 @@ For each major story beat, record:
 **Continuity boundaries**
 - Keep PZ-005 separate from José's ingredient barter and Clara's special drink.
 - The bucket and hammer are cancelled for this quest.
+
+
+### Interaction reliability note — 27 December 2026
+
+The bedroom Brass key interaction has two distinct supported paths: OPEN the door after the `roomkey` flag is acquired, or USE the Brass key on the door to execute `bedroom-door-transition`. The latter requires both the exact Brass key item and `roomkey`; neither path bypasses the puzzle gate. Runtime approach routing now expands beyond authored interaction points when blocked, with nearest-walkable target and start recovery. Implementation deployed; browser QA pending.
