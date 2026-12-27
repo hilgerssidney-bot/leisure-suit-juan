@@ -253,21 +253,19 @@ test('Worker validates and merges collision polygons into scene drafts',()=>{
  assert.match(worker,/if\(body\.obstacles!==undefined\)merged\.obstacles=body\.obstacles/);
 });
 
-test('Exit, collision and scale editors expose Save to Gameplay',()=>{
+test('Scene Lab uses one central publisher instead of per-editor gameplay publish buttons',()=>{
  const exit=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
  const avoid=fs.readFileSync(new URL('../js/scene/avoid-editor.js',import.meta.url),'utf8');
  const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
- assert.match(exit,/exit-publish-game/);
- assert.match(exit,/\/publish/);
- assert.match(avoid,/avoid-publish-game/);
- assert.match(avoid,/\/publish/);
- assert.match(lab,/scale-publish-game/);
- assert.match(lab,/publishScaleGameplay/);
+ assert.doesNotMatch(exit,/exit-publish-game/);
+ assert.doesNotMatch(avoid,/avoid-publish-game/);
+ assert.doesNotMatch(lab,/scale-publish-game|publishScaleGameplay/);
+ assert.match(lab,/PUBLISH ALL SCENE CHANGES/);
+ assert.match(lab,/scene-publish-now/);
  assert.match(worker,/publishSceneGameplay/);
  assert.match(worker,/scene-gameplay:v1:/);
-});
-
+ });
 test('published scene gameplay is loaded by runtime and save notices are system-labelled',()=>{
  const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
