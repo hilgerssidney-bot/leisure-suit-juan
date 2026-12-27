@@ -1061,3 +1061,14 @@ Last reconciled: 2026-12-27
 - [ ] Enforce the shop exit rule: Juan must return the unpaid tool before leaving. Returning it does not reset the one-time distraction.
 - [ ] Ensure no second tool can be taken by repeating the trick. Other tools are acquired through the ingredient-for-tool barter quest.
 - [ ] Test first-use success, second-use refusal, leaving with the wrench, returning/re-entering, and save/load around the one-time opportunity.
+
+
+## Ferri one-shot distraction implementation — 27 Dec 2026
+- [x] Add one shared stockroom distraction trigger at the Ferri counter. The fake customer request can be used once total.
+- [x] Gate all six Ferri merchandise pickups behind the distraction-used flag; the first successful pickup sets a global tool-attempt flag.
+- [x] Prevent a second counter distraction and prevent taking another tool after the first attempt.
+- [x] Keep unpaid-stock confiscation at the exit, with José's reminder that the one chance is gone.
+- [x] Scale the patinete riding animation render height to 90%; normal walking scale is unchanged.
+- [ ] Replace the temporary narrative stockroom departure with José's final production sprite and walk animation, and animate him into the stockroom.
+- [ ] Split the generated José/tool concept art into approved transparent production assets and wire the six dedicated inventory icons.
+- [ ] Manually test the deployed sequence, including save/load and exit/re-entry.
