@@ -4,13 +4,13 @@
 - Updated `index.html` so canvas clicks, context actions, interactions and save/load wait until all published scene requests and walkability-mask loads settle. Missing published records still use canonical GitHub scene data; unavailable masks retain polygon fallback.
 - Loading feedback is routed through `GAME SYSTEM`, not presented as Juan dialogue.
 - Runtime source commit: `e9a3d1f73172a71acc4e7319b68a830af2f26353`; regression test commit: `95c8c82ef06887bdd3d43c3412c2ab09d68acbef`.
-- Validation workflow #623 passed 210/210 tests. Pages deployment for this commit is being checked separately.
+- Validation workflow #623 passed 210/210 tests. Pages deployment #1792 succeeded on commit `95c8c82e`. Later documentation-only updates have a separate Pages redeploy.
 - This closes the startup race in source; it does not prove the Cloudflare Worker is deployed or that published Garden geometry has been read back and visually tested.
 
 ## Latest repository audit — 27 Dec 2026
 
-- Audited current `main`: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`.
-- Latest Pages workflow #1780 succeeded on that commit. Scene Lab validation workflow #617 succeeded on commit `cbbc507f` with 209 tests passed and 0 failed.
+- Initial source-audit baseline: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`; subsequent runtime and documentation commits are recorded above.
+- Pages workflow #1792 succeeded on runtime-fix commit `95c8c82e`. Latest Scene Lab validation workflow #623 passed 210 tests with 0 failures.
 - Scene Lab central publisher, draft autosave, Worker snapshot publisher/read endpoint and Game Runtime published-scene reader are implemented in source. Their end-to-end Cloudflare Production behavior is NOT verified.
 - No Worker deployment run was found in the current Actions history. Production deployment remains gated by explicit user approval and `deploy_production=true`.
 - Ferri scenes are active. Runtime source currently targets exterior approach `(245,430)` after scooter arrival, then transitions to Interior. User-reported entrance overshoot remains open until checked against the actual artwork in a live browser.
