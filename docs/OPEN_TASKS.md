@@ -1,3 +1,10 @@
+## Shared actor rendering parity
+
+- [x] Scene Lab now uses the same `runtime-scene-actors.js` renderer as the playable game for José, including canonical spawn, scale and clipping. The editor-specific José draw implementation was removed. Regression test added for actor filtering. Commits: `ad0c61a2`, `6fbb9332`, `8c73a779`.
+- [ ] Verify Validate Scene Lab workflow and Pages deployment for commit `8c73a779`.
+- [ ] Browser-check José visible behind Ferri counter in Scene Lab and playable runtime. Confirm clipping and scale against live background.
+- [ ] Extend the shared actor path for José's LOOK/TALK interaction and stockroom distraction walk once his first static render is verified.
+
 # Leisure Suit Juan — Open Tasks
 
 Last reconciled: 2026-12-27
