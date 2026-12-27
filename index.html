@@ -304,6 +304,7 @@ function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
  if(patineteInputLocked)return;
  if(dialogueEngine.active){say('Finish the conversation before choosing another action.');return;}
+ if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){say('José has already gone to the stockroom once. Juan has used his one chance.','JOSE');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
   patineteGameRuntime.start().catch(error=>say(error.message||'Juan cannot use the patinette right now.'));
   return;
