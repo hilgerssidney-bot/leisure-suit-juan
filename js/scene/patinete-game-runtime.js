@@ -20,7 +20,7 @@
    this.starting=true;
    this.sceneId=sceneId;this.scene=scene;this.location=location;this.scooter=scooter;this.savedPlayer={...player};this.travelCard=card;
    try{
-    this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background)),this.load(scene.background.src)];
+    this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background))];
     this.parked=this.load(scooter.asset);
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path))});
@@ -37,8 +37,9 @@
     onMount:()=>{this.phase='mounted';this.draw();},
     onDeparture:p=>{this.backgroundIndex=0;this.animateTo(-180,this.y,p.complete);this.phase='departure';},
     onTransitScene:p=>this.transit(p),
+    onSceneTransition:p=>this.transitionToDestination(p),
     onArrival:p=>this.arrival(p),
-    onDismount:p=>{this.phase='dismounted';this.x=scooter.approach.x-55;this.y=scooter.approach.y;this.draw();p.complete();},
+    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
     onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.setPlayer({x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y,facing:'right'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
     onError:e=>this.fail(e)
    });
@@ -63,6 +64,21 @@
    const direction=p.stage.direction==='left'?-1:1;
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=direction*.374*dt;this.draw();if((direction<0&&this.x<-180)||(direction>0&&this.x>1140)){this.last=0;p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
+  }
+  async transitionToDestination(p){
+   this.phase='scene-transition';
+   const destinationScene=this.scenes.get(p.destination?.sceneId);
+   if(!destinationScene?.background?.src){this.fail(new Error('Patinete destination scene has no background: '+(p.destination?.sceneId||'unknown')));return;}
+   try{
+    const destinationBackground=this.load(destinationScene.background.src);
+    await this.waitForImage(destinationBackground);
+    if(!this.active)return;
+    this.destinationScene=destinationScene;
+    this.backgrounds.push(destinationBackground);
+    this.backgroundIndex=this.backgrounds.length-1;
+    this.draw();
+    p.complete();
+   }catch(error){this.fail(error);}
   }
   arrival(p){
    this.phase='arrival';this.stage=null;this.backgroundIndex=this.backgrounds.length-1;this.x=-160;this.y=p.plan.arrival.anchor.y;this.last=0;this.ride.reset();
@@ -89,7 +105,7 @@
    if(!this.active)return;const cancelled=this.bridge?.cancel();if(cancelled){this.x=this.savedPlayer.x;this.y=this.savedPlayer.y;this.finish();this.onStatus('Ride cancelled. No credit used.');}
   }
   finish(){
-   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.navigation=null;this.layer?.remove();this.layer=null;this.ctx=null;this.ride=null;this.parked=null;this.walkFrames=[];this.backgrounds=[];this.bridge=null;this.active=false;this.starting=false;this.phase='idle';this.stage=null;this.raf=0;this.last=0;this.onUnlock();
+   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.navigation=null;this.layer?.remove();this.layer=null;this.ctx=null;this.ride=null;this.parked=null;this.walkFrames=[];this.backgrounds=[];this.bridge=null;this.active=false;this.starting=false;this.phase='idle';this.stage=null;this.destinationScene=null;this.raf=0;this.last=0;this.onUnlock();
   }
   fail(error){this.finish();this.onError(error);this.onStatus(error.message||String(error));}
  }
