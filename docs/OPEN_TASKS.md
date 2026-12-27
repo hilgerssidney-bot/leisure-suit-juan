@@ -1056,8 +1056,8 @@ Last reconciled: 2026-12-27
 
 
 ## Ferri first-tool distraction clarification — 27 Dec 2026
-- [ ] Implement exactly one stockroom distraction opportunity, usable once only, to test stealing the adjustable wrench.
-- [ ] Have José physically walk into the stockroom and be absent while Juan can attempt the wrench pickup; persist the used flag across scene revisits and save/load.
-- [ ] Enforce the shop exit rule: Juan must return the unpaid wrench before leaving. The stockroom distraction cannot be replayed to steal it again.
-- [ ] Keep the other five Ferri stock pickups from becoming repeatable free theft opportunities. Their eventual acquisition follows the authored ingredient-for-tool barter, not repeated distractions.
+- [ ] Implement one stockroom distraction opportunity: Juan chooses any one Ferri tool as his target, then uses a fake customer request to send José into the stockroom. This opportunity is available once total, not once per tool.
+- [ ] Have José physically walk into the stockroom and be absent while Juan attempts the chosen pickup; persist the used flag across scene revisits and save/load.
+- [ ] Enforce the shop exit rule: Juan must return the unpaid tool before leaving. Returning it does not reset the one-time distraction.
+- [ ] Ensure no second tool can be taken by repeating the trick. Other tools are acquired through the ingredient-for-tool barter quest.
 - [ ] Test first-use success, second-use refusal, leaving with the wrench, returning/re-entering, and save/load around the one-time opportunity.
