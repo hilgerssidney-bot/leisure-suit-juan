@@ -1,3 +1,11 @@
+## Fix: Scene Lab collision polygons must publish as the exact authored geometry — 27 Dec 2026
+
+- User clarified the planter avoid map was already drawn in Scene Lab; it was not reaching gameplay. The previous Save to Gameplay implementation saved a Cloudflare draft, then POSTed an empty body and relied on re-reading KV. This made the publication dependent on the separate draft save/read path and gave no collision-count confirmation.
+- Updated Avoid Editor Save to Gameplay to POST the exact current `obstacles` array in the publish request, after saving its draft. Worker validates this exact payload and prefers it over any stale KV obstacle value before writing `scene-gameplay:v1:<sceneId>`.
+- Publish response now includes `obstacleCount`; editor reports how many collision areas were actually published. This makes a zero-polygon publish visible rather than silently successful.
+- Removed the guessed hardcoded `raised-tiled-planter` polygon and its test. User-authored Scene Lab geometry is authoritative; do not invent or replace collision coordinates.
+- Remaining verification: deploy Worker and Pages, publish user's existing Garden avoid map, GET the published Garden record to confirm nonzero obstacles, then verify runtime loads the same polygon and Juan cannot stand/walk inside it. Until that is done, do not claim the collision is live.
+
 ## Raised tiled planter collision — 27 Dec 2026
 
 - Clarified screenshot report: the issue is Juan standing inside a raised tiled planter in Juan's Garden, not portrait framing.
