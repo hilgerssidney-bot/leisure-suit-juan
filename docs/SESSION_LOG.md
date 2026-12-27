@@ -476,3 +476,11 @@ Found that Sergio's rendered actor hid correctly after the Orange-for-card hando
 - Commits: adapter `2b712523e959bca105e83aaf35df7b754d62ea5c`; runtime `2ee2724d76235ef7656ce312b4a6a798a1aff638`; test `a5a60df2755ba156c067508c71ba63d952a772de`.
 - Validation workflow #630 and Pages deployment #1811 were triggered by the test commit and were still running at the time of this note. Do not mark the fix deployed or verified until their results are checked.
 - Live Cloudflare published Ferri snapshots could not be fetched from this environment, so their current authored coordinates and the live doorway appearance still need browser verification. No existing Exit Editor rectangles were changed.
+
+
+### Validation and deployment result — 27 Dec 2026
+
+- Follow-up refinement: exit-bound synchronization is explicitly enabled only for scenes whose published Cloudflare snapshot was successfully loaded. Canonical fallback scenes and local/unpublished drafts retain their existing canonical hotspot rectangles. This prevents unpublished draft geometry from leaking into gameplay.
+- Added regression coverage for both cases: published exit bounds override the matching hotspot; fallback scene geometry remains unchanged.
+- Final validation workflow #633 passed on commit `68d31d91cb84e1948ff97d9407e55fc805072579`.
+- GitHub Pages deployment workflow #1820 succeeded on the same commit. The fix is deployed to Pages; live Cloudflare snapshot readback and in-browser Ferri interaction QA are still outstanding because the Worker endpoints were not reachable from this session.
