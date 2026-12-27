@@ -2858,3 +2858,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Hotspot and pickup clicks retain their existing interaction routing. If the clicked point has no valid route, the existing “Juan cannot find a clear route there” feedback is shown.
 - Runtime source commit: 2649a2ef9faa37457e2be60965ae6d9dca8eeddb.
 - Automated validation has not yet been confirmed for this commit. Live browser QA remains outstanding.
+
+
+## NPC animation workflow standardized; José is first proof case — 27 Dec 2026
+
+- Added `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md` as the repeatable, gate-based workflow for every NPC animation set. It defines source lock, renderer calibration, method selection, one-frame visual proof package, explicit approval gate, batch production, frame QA, manifest, integration and status vocabulary.
+- Linked the pipeline from `docs/NPC_ASSET_PRODUCTION_STANDARD.md`. The existing source-lock and locked-head requirements remain mandatory.
+- José status: `SOURCE_NEEDED`. The actual approved idle master has not yet been positively located in the accessible Library/repository search. Do not substitute José v3 stylesheet, a previous rejected walk set, or another character's art.
+- The automated overlay test in commit `58bad8b21b759cd1d81d672a87868be0f308069f` is a fixture-based renderer test only. It is not a visual proof composite using José's actual approved artwork.
+- Next action: obtain/locate the exact approved José idle master, inspect and hash it, calibrate the crop and body canvas against the live renderer, produce the labelled one-frame proof package, then stop for explicit visual approval. No full walk batch before approval.
+- Pipeline commit: `535a04412cc9677f1d9c35424d63a30d07856d86`.
