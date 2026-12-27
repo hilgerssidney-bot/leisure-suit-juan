@@ -2497,3 +2497,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - This fixes MariCarmen's Garden LOOK portrait specifically: it now uses `assets/characters/maricarmen/portraits/maricarmen-look.png`; TALK uses the corresponding `maricarmen-talk.png` face.
 - Scene description text and interaction flow are unchanged. Commit: `417ba2f65ef242b4a930ed9dfc3dde9d326cd057`.
 - Automated validation/deployment and live visual QA pending.
+
+## Sergio walk-off screen-edge snap fix — 27 Dec 2026
+
+- Root cause: `RuntimeSceneActors.update()` applied normal walkable-floor correction before processing `walkingOff`. As Sergio crossed the right screen boundary, navigation treated his intentional off-screen position as invalid and snapped him back to the nearest walkable point. The walk-off step then moved him right again, producing the visible side-screen twitch.
+- Moved the scripted walk-off branch ahead of floor correction. Sergio can now leave the authored walkable area, and once his full sprite clears the scene boundary he is marked hidden and all movement state is cleared.
+- Added a regression test that simulates a floor boundary at the screen edge and verifies monotonic departure, no nearest-walkable snap, hidden state, and no subsequent drawing or hit-testing.
+- Commits: runtime fix `52b5bdab6699a270770b520d7d1cb764ab8f0bfa`; regression test `32fcea7bbaa764b271c96b694a02e0ceeab2eacd`.
+- Scene Lab validation workflow is configured to run for both changed paths on push to `main`. CI result and live browser verification are pending. Do not mark the visual bug closed until Sergio's Orange handover walk-off is observed in the deployed game.
