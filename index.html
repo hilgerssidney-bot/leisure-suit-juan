@@ -111,7 +111,24 @@ window.LSJGameActor=Object.freeze({setRenderMode(mode){if(!['walking','riding'].
 const SAVE_KEY='lsj-save-v1';
 /* Scene-authored polygons replace the earlier guessed rectangle collision boxes. */
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
+
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
+// Published Scene Lab data is read-only for gameplay. Missing publications safely fall back to canonical GitHub scene data.
+const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
+ try{
+  const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{cache:'no-store'});
+  if(!response.ok)return null;
+  const result=await response.json();const published=result.published;if(!published||published.format!=='lsj-gameplay-scene-v1')return null;
+  const live=sceneRegistry.get(def.id);
+  if(Array.isArray(published.exits))live.exits=published.exits;
+  if(Array.isArray(published.obstacles))live.obstacles=published.obstacles;
+  if(published.depth&&Number.isFinite(published.depth.actorScaleMultiplier)&&Number.isFinite(published.depth.npcScaleMultiplier))live.depth={...(live.depth||{}),...published.depth};
+  if(published.worldLocation!==null)live.worldLocation=published.worldLocation;
+  if(published.scooter!==null)live.scooter=published.scooter;
+  return def.id;
+ }catch(error){console.warn('Published scene data fallback for '+def.id+':',error?.message||error);return null;}
+})).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
+
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 // Load authored walkable masks where supplied; polygons remain the explicit fallback for scenes without a mask or when an asset is unavailable.
 const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl}))).then(results=>{results.forEach((result,index)=>{if(result.status==='rejected')console.warn('Walkability mask fallback:',result.reason?.message||result.reason);});return results;});
