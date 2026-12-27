@@ -2747,6 +2747,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - On receiving the tickets, Reyes immediately gives Juan the outfit. It is dirty: Juan may carry it but cannot wear it until it has been washed.
 - Compact remaining requirements: white fabric for the gola, black fabric for the cape, large wooden spoon and white paint.
 - Crafting: white fabric -> gola; black fabric -> cape; wooden spoon + white paint -> white spoon. Dirty outfit -> washing -> clean wearable outfit.
+- Creative leads only: Reyes may need replacement clothing, potentially a lingerie item Juan acquires elsewhere as a comic follow-up. Also consider a kayak paddle or similar oversized implement as the base for the giant spoon. Neither lead has a confirmed source, interaction or implementation.
 - Still TBD: ticket source, washing location/method, sources for the four remaining materials, exact crafting interactions and IDs, final assembly, dialogue/clues and parade mission payoff.
 - Do not add separate buttons/thread/scissors/etc. as inventory items. Keep this quest separate from José's Clara-drink barter.
 - Superseded: knight helmet, Ferri bucket and hammer are not part of this costume quest.
