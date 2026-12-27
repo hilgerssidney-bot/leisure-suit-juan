@@ -119,3 +119,8 @@ test('walk-off actors leave the screen without being snapped back onto the walka
  assert.equal(calls.length,0,'a departed actor must no longer render');
  assert.equal(actors.hitTest('yard',actor.x,actor.y-5,()=>1),null,'a departed actor must no longer be interactive');
 });
+
+test('actor filter lets Scene Lab use the shared renderer without duplicating specialized preview actors',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='room'?{...scene,characters:[...scene.characters,{id:'jose',enabled:true,spawn:{x:430,y:415},sprite:{idle:'jose.png'}}]}:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage,actorFilter:def=>def.id==='jose'});
+ assert.deepEqual(Array.from(actors.load('room'),a=>a.def.id),['jose']);
+});
