@@ -32,6 +32,10 @@ test('walkability mask takes precedence over broad fallback polygons',()=>{
  const masked={id:'mask-scene',size:{width:40,height:40},walkable:[{points:[{x:0,y:0},{x:40,y:0},{x:40,y:40},{x:0,y:40}]}],obstacles:[]};
  assert.equal(navigator.isWalkable(masked,{x:10,y:20},0),true);
  assert.equal(navigator.isWalkable(masked,{x:30,y:20},0),false);
+ // Even a bright mask pixel cannot turn a wall outside the authored floor polygon into a walking surface.
+ assert.equal(navigator.isWalkable({...masked,walkable:[{points:[{x:0,y:30},{x:40,y:30},{x:40,y:40},{x:0,y:40}]}]},{x:10,y:10},0),false);
+ const nearest=navigator.findNearestWalkable({...masked,walkable:[{points:[{x:0,y:30},{x:40,y:30},{x:40,y:40},{x:0,y:40}]}]},{x:10,y:10},{actorRadius:0});
+ assert.ok(nearest&&nearest.y>=30);
 });
 test('transparent mask pixels are blocked and scenes without masks retain polygon fallback',()=>{
  const navigator=new SceneNavigator({actorRadius:0});
