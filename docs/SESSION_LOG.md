@@ -342,3 +342,13 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Commits: b8fea87e3e5060475e084326141fb74bd275aa86, 40f7a63a6dfba2926b53cb441170416c56d3f457, b4829385c7f5ec748117abb13fde1d81b95f8b37, cfad4ea31fde84084aa5637b3bed494848ad42d5, e93be91702a38107ad7d0e3297f79bde84626dd1.
 - Source inspection confirms the final runtime includes the engine, overlay styles, Sergio node data and input guards. Automated test execution, browser QA and deployment are not yet confirmed.
 - Next: CI execution and mobile/desktop browser QA, followed by migrating each NPC's authored dialogue. The shared engine is integrated; the complete NPC dialogue bible is not yet wired into runtime.
+
+
+## 2026-12-27 — Sergio dialogue quality pass
+
+- Re-read the canonical NPC-005 Sergio entry and current runtime before editing.
+- Replaced the short, abrupt Sergio conversation with a more developed branching exchange: neighbour banter, business reveal, how the patinete network/card works, cost objection, and the card request.
+- Strengthened the orange clue progressively while preserving the puzzle: Sergio describes fresh, sweet, juicy Valencian fruit but does not name the orange or identify the Living Room bowl.
+- Preserved direct Orange-for-card trade, repeatable TALK entry, existing quest flag and reward/walk-off implementation.
+- Code commit: `3a29588c762234004a0410da70ec86602bdef58e`. Handoff commit recorded separately.
+- CI run #506 and deploy run #1564 were queued at the time of inspection; results and live browser QA remain pending.
