@@ -3059,3 +3059,7 @@ User approved the love-potion story direction. Juan gathers four ingredients to 
 ## Bucket + Rope ingredient use approved — 27 Dec 2026
 
 Juan will use the Bucket and Rope together to lower the bucket into a water source and collect saltwater. An aquarium is one possibility, but exact location/source is intentionally undecided. The ingredient is saltwater, not dry salt. Do not implement or assign a scene until the user chooses the location.
+
+## Salt ingredient clarification — 27 Dec 2026
+
+Correction to the previous note: Juan needs **salt** for the potion, not seawater. Bucket + Rope are used to collect seawater from a location still TBD (aquarium was only an example). He must then extract the salt from that seawater in a separate puzzle step. Extraction method/setup remains undecided. Seawater is an intermediate material, not the finished ingredient.
