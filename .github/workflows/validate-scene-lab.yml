@@ -109,6 +109,8 @@ on:
       - "js/scene/runtime-scene-object-state.js"
       - "index.html"
       - "js/scene/scene-registry.js"
+      - "js/scene/navigation.js"
+      - "tests/navigation.test.mjs"
       - "js/scene/exit-editor.js"
       - "js/scene/patinete-travel.js"
       - "js/scene/world-registry.js"
