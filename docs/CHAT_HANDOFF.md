@@ -2899,3 +2899,17 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Revert commits: renderer `2fa201d3538ce3ec1ca187451972bd679f930a60`; Ferri scene `e61b3e82c54f375dc250cee00a3295657d31b3d6`; test cleanup `8d39579ef7be03cd0278f26ba6ea54863da5d1e0`.
 - Remaining art task: edit the José shirt artwork to remove the Ferri logo while preserving the red-and-white shirt design, character identity, pose, proportions, transparency, and image dimensions. Apply consistently to the approved idle master and all four walk frames. Do not alter the mirroring renderer.
 - Do not mark the art task complete until the edited PNGs are checked and imported, and José is visually verified walking in both directions in Ferri.
+
+## José new walk-cycle package v03 — 27 Dec 2026
+
+- User approved the newly rerendered José design direction and four-frame walking sequence.
+- Split the approved 2172×724 RGBA sprite sheet into four individual PNG frames using the four visible character silhouettes. Each output uses a consistent 543×724 transparent canvas and aligns the feet to a common baseline.
+- Output ZIP: `Jose_Walk_Animation_v03_IMAGES_ONLY.zip`.
+- Archive verified: exactly four PNG files, no README/manifest/other files, using the existing project-relative paths:
+  - `assets/characters/jose/walk/right/jose-walk-right-01.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-02.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-03.png`
+  - `assets/characters/jose/walk/right/jose-walk-right-04.png`
+- Frame size: 543×724 RGBA; alpha transparency retained. The source sheet is a newly rerendered sequence, not a pixel-perfect edit of the prior v02 faces.
+- Existing Ferri scene mapping already points at these four paths and uses `frameMs:180`. Normal horizontal mirroring remains enabled.
+- Status: package created and validated locally. Not yet imported through Upload Manager; live asset URL readback, deployed runtime and in-game visual QA remain outstanding. The new idle master is not yet integrated.
