@@ -205,7 +205,7 @@ async function publishSceneGameplay(request,env,url,sceneId){
  if(payload.exits!==undefined){const problem=await validSceneDraft(sceneId,{exits:payload.exits},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.exits=payload.exits;}
  const published={format:"lsj-gameplay-scene-v1",sceneId,exits:draft.exits??null,obstacles:draft.obstacles??null,depth:scale.depth??null,worldLocation:draft.worldLocation??null,scooter:draft.scooter??null,publishedAt:new Date().toISOString()};
  const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
- try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null)},200,request)}catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
+ try{await env.ASSET_STORE.put(key,serialized);return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null),obstacleCount:Array.isArray(published.obstacles)?published.obstacles.length:0},200,request)}catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
 }
 async function scaleDraft(request,env,url,sceneId){
   const key="scene-scale-draft:v1:"+sceneId;
