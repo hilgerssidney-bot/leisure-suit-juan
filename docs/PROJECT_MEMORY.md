@@ -4,16 +4,18 @@ Last reconciled: 2026-12-27
 Repository: https://github.com/hilgerssidney-bot/leisure-suit-juan
 Default branch: main
 
-## Current audited technical state — 2026-12-27
+## Current audited technical state — 2026-12-27 (latest audit)
 
-- Current main head before this documentation update: `c10e9f389965119f08ed0403c1d8220b914f3bab`.
-- Unified Scene Lab publisher is implemented in source. It collects exits, avoid polygons, Juan/NPC depth multipliers and scene travel metadata into one validated `lsj-gameplay-scene-v1` snapshot. Cloud draft autosave is debounced at 900ms for scene-canvas edits and scale-slider changes when the central publisher password is present.
-- Removed remaining per-editor `SAVE TO GAMEPLAY` actions from Exit and Collision editors and removed the orphaned scale publish handler. Per-editor cloud draft controls remain separate from gameplay publishing.
-- Scene Lab validation workflow `52102492455`: SUCCESS, 202 tests passed, 0 failed. Pages deployment workflow `52102492417`: SUCCESS.
-- Cloudflare Worker production deployment is NOT confirmed. The Worker deployment workflow is manual-only and requires `deploy_production=true`. Do not infer Worker deployment from Pages success or dry-run validation.
-- Live endpoint access, published Garden KV readback and visual browser QA remain unverified. The user's authored Garden collision polygons must be preserved exactly; no guessed geometry.
-- Next gate: explicit approval for Worker production deployment, then draft/publish/readback verification for `juans-garden`, runtime parity and browser collision/foot-anchor QA. Add version history/rollback after core synchronization is proven.
-- The previous project snapshot below is historical; re-check current branch, workflows and deployed runtime every session.
+- Latest audited main HEAD: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`.
+- Scene Lab contains one per-scene `PUBLISH ALL SCENE CHANGES` action. Its 900ms Cloudflare draft autosave writes exits/avoid polygons and character scale drafts after scene-canvas pointer release and scale-slider changes, when the publisher password is entered.
+- The Worker source validates and stores one `lsj-gameplay-scene-v1` snapshot per scene under `scene-gameplay:v1:<sceneId>`, including exits, obstacles, depth multipliers, worldLocation and scooter metadata. It also exposes a read-only GET endpoint.
+- Game Runtime source requests each published scene snapshot at startup and merges published exits, obstacles, depth, worldLocation and scooter metadata into the canonical Scene Registry. Missing/unavailable records fall back to canonical GitHub scene data. This is source-level implementation, not proof of live Cloudflare synchronization.
+- Scene Lab validation workflow #617 succeeded on commit `cbbc507fd92338edf95520b3482655d187cd474e`: 209 tests passed, 0 failed. The latest GitHub Pages deployment, workflow #1780, succeeded on commit `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`.
+- No Cloudflare Worker deployment run was found in the current GitHub Actions run history. The Worker workflow is manual-only and requires `deploy_production=true`; Production deployment is NOT confirmed.
+- Live Worker endpoint access and Garden KV readback could not be independently verified in this audit. No live autosave/publish/readback test or visual browser collision QA is claimed. Preserve the user's authored Garden polygons exactly.
+- Ferri Exterior and Interior are both `active` in `data/scenes/scene-bible.json` and have authored definitions in `data/scenes/scenes.js`. The current runtime source walks Juan toward Ferri Exterior approach point `(245,430)` before transitioning to Interior. The user has reported that Juan passes the entrance; the exact visual alignment remains an open browser-QA item, not a confirmed fix.
+- Next gate: obtain explicit approval for the Worker Production deployment, deploy the current Worker, then verify Garden draft autosave → unified publish → KV GET readback → exact runtime parity. Follow with collision, grounded-feet, diagonal routing, exits and scaling browser tests. Do not invent or replace authored collision geometry. Version history/rollback remains desirable after the core pipeline is proven.
+- The previous project snapshots below are historical; re-check current branch, workflows and deployed runtime every session.
 
 
 ## Purpose
