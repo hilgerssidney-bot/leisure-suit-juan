@@ -265,3 +265,12 @@ The standard encourages eccentric objects (including goose eggs, dummies/mannequ
 ### Ferri exterior return placement — 27 Dec 2026
 
 The exterior return entry from Ferri Interior is positioned on the pavement directly in front of the central double-door entrance, not at the old left display-window position. The exterior entrance hotspot and exit rectangle now cover the visible double doors in the user-provided artwork. Canonical entry point: `from-interior` at `(690,455)`, facing up. Door exit bounds: `(480,135,410,290)`. Object/hotspot approach points: `(650,455)` and `(730,455)`. Walkable pavement remains constrained to the forecourt; storefront remains solid. Automated navigation regression added. Live visual QA remains pending.
+
+
+## Ferri shop stock and José's checkout rule — 27 Dec 2026
+
+- The six Ferri pickups are shop merchandise, not free inventory rewards.
+- Juan can pick up stock to inspect/experiment, but leaving the interior with unpaid Ferri merchandise triggers José's objection and confiscation. The unpaid goods are removed from inventory and their pickup availability is restored.
+- Tools earned from José by delivering Clara-drink ingredients must be marked as paid/earned and must remain in inventory when Juan exits.
+- Inventory items without dedicated icon art must still display their item name in the inventory slot.
+- José's full actor/sprite integration and ingredient handover dialogue remain future work.
