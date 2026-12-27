@@ -102,6 +102,17 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
+### NPC-004 — MariCarmen
+
+**Garden interaction and commitment beat — 27 December 2026**
+
+- Before receiving the Ring, MariCarmen declines casual conversation and tells Juan she wants a meaningful commitment, not another casual promise.
+- The Ring is given directly to MariCarmen by selecting it in inventory and clicking her. It is consumed from inventory and the persistent flag `mariCarmenRingGiven` records the event.
+- After the gift, her authored dialogue acknowledges the gesture and Juan explicitly says he is serious about them. This is a relationship/commitment beat; it does not establish marriage or an engagement unless the story later explicitly says so.
+- On receiving the Ring, MariCarmen performs her already-prepared glamour walk cycle from the Garden scene. The prepared glamour idle becomes her post-walk idle; her gardening idle sequence is no longer used for this state.
+- Existing asset paths used: `assets/characters/maricarmen/idle/maricarmen-glamour-idle-front.png` and `assets/characters/maricarmen/walk/{right,left}/maricarmen-glamour-walk-*.png`.
+- Browser/visual QA and save/load persistence verification remain pending.
+
 ### NPC-005 — Sergio
 
 **Core identity**
