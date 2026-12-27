@@ -576,3 +576,11 @@ Copy this section for each new NPC.
 - Produce one identity-match test pose first and obtain user approval before creating the complete cycle.
 - Current animation plan: static idle; optional brief mirrored idle variation; one side-facing walk cycle mirrored for the opposite direction; no talk animation. Mirrored shirt patch lettering is acceptable at its small in-game size.
 - Status: idle master approved; walking animation not yet approved or integrated.
+
+### NPC-014 — José: Ferri theft and delayed Clara reveal (27 Dec 2026)
+
+- José must not mention Clara, the special cocktail or Rosewater before he catches Juan with unpaid Ferri merchandise.
+- Before the theft, Juan's private narration establishes that he has no money and must keep José from seeing him take a tool. Juan may ask José to check storage for one exotic/impossible tool; José walks away.
+- After Juan has taken one item, José refuses any request to check storage again.
+- When Juan tries to leave with the unpaid item, José calls him back, retrieves it and the item is removed from inventory. Only after this confrontation does Juan explain that he wanted a tool because he is trying to do something special for Clara.
+- José then responds with the Rosewater barter. The order and speaker ownership are canonical in `docs/PUZZLE_PLOT_BIBLE.md`.
