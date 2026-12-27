@@ -180,35 +180,65 @@ function showContextMenu(hit,isKey,clientX,clientY){
 const sergioDialogue={
  speaker:'SERGIO',start:'opening',
  nodes:{
-  opening:{text:'¡Juan! My neighbour, my amigo! You catch me at a very important moment. I am now a businessman!',choices:[
-   {label:'What kind of business?',text:'What kind of business?',next:'business'},
-   {label:'A scooter rental business?',text:'A scooter rental business?',next:'rental'},
-   {label:'Could I get one of those cards?',text:'Could I get one of those cards?',next:'card'}
+  opening:{text:'¡Juan! ¡Mi vecino favorito! You arrive just in time. I have been waiting for the world to discover my latest brilliant idea.',choices:[
+   {label:'You look pleased with yourself.',next:'pleased'},
+   {label:'Since when do you have brilliant ideas?',next:'sinceWhen'},
+   {label:'What are you up to?',next:'business'}
   ]},
-  business:{text:'Electric patinetes, amigo! Little stations all around Villena. Take one, ride across town, leave it at another station. Beautiful, no?',choices:[
-   {label:'A scooter rental business?',text:'A scooter rental business?',next:'rental'},
-   {label:'Could I get one of those cards?',text:'Could I get one of those cards?',next:'card'},
-   {label:'Sounds expensive.',text:'Sounds expensive.',next:'expensive'}
+  pleased:{text:'Because, amigo, I am no longer merely Sergio from next door. I am Sergio, entrepreneur! It has a certain ring to it, no?',choices:[
+   {label:'All right, Señor Empresario. What is the business?',next:'business'},
+   {label:'Since when?',next:'sinceWhen'},
+   {label:'I might need a favour.',next:'card'}
   ]},
-  rental:{text:'¡Exactamente! People want freedom. They want wheels. And I provide the wheels. Well, technically the batteries.',choices:[
-   {label:'Could I get one of those cards?',text:'Could I get one of those cards?',next:'card'},
-   {label:'Sounds expensive.',text:'Sounds expensive.',next:'expensive'}
+  sinceWhen:{text:'Since I noticed that half of Villena is always going somewhere and the other half is complaining about the walk. I saw an opportunity. A man of vision must act!',choices:[
+   {label:'So what exactly are you offering?',next:'business'},
+   {label:'And you are the man of vision?',next:'vision'},
+   {label:'Could I get one of your cards?',next:'card'}
   ]},
-  card:{text:'For you, Juan? Claro. I can arrange that. But a man cannot run a business on smiles alone. I want something in return.',choices:[
-   {label:'What do you want?',text:'What do you want?',next:'want',setFlags:{sergioAskedCard:true}},
-   {label:'I’ll see what I can find.',text:'I’ll see what I can find.',next:'promise',setFlags:{sergioAskedCard:true}},
-   {label:'Maybe later.',text:'Maybe later.',next:'later'}
+  vision:{text:'Who else? I have the moustache, I have the cigar, I have the business instinct. The paperwork is less exciting, but we do not speak of that.',choices:[
+   {label:'Tell me about this business.',next:'business'},
+   {label:'I may have a small favour to ask.',next:'card'}
   ]},
-  want:{text:'I have a hunger, Juan. A serious hunger. Something fresh, sweet, juicy… a little sunshine in the hand. You know what I mean?',choices:[
-   {label:'I’ll see what I can find.',text:'I’ll see what I can find.',next:'promise'},
-   {label:'Maybe later.',text:'Maybe later.',next:'later'}
+  business:{text:'Electric patinetes, amigo! Little stations around Villena. You take a scooter, ride where you need to go, then leave it at another station. No parking headaches, no sweaty shirt. Modern life!',choices:[
+   {label:'So the card unlocks the rides?',next:'howItWorks'},
+   {label:'Sounds expensive.',next:'expensive'},
+   {label:'Could I get one of those cards?',next:'card'}
   ]},
-  expensive:{text:'Walking is free, amigo. But slow! And sweaty. My service is practically a public health initiative.',choices:[
-   {label:'Could I get one of those cards?',text:'Could I get one of those cards?',next:'card'},
-   {label:'Maybe later.',text:'Maybe later.',next:'later'}
+  howItWorks:{text:'¡Exactamente! The card gives you access to the rides. Pick up a patinete at one station, leave it at another. Simple. Even you can manage it, Juan.',choices:[
+   {label:'I will try not to take that personally.',next:'banter'},
+   {label:'Could I get a card?',next:'card'},
+   {label:'What does it cost?',next:'expensive'}
   ]},
-  promise:{text:'That’s the spirit. Bring me something with a bit of sunshine in it.',choices:[]},
-  later:{text:'Whenever you are ready, amigo.',choices:[]}
+  banter:{text:'Good! I need customers, not wounded feelings. And you will be doing me a favour by making the service look popular.',choices:[
+   {label:'Then give me a card.',next:'card'},
+   {label:'I am still not convinced.',next:'expensive'}
+  ]},
+  expensive:{text:'Walking is free, of course. But it is also slow, hot and terrible for a man wearing decent trousers. My service is practically a public health initiative.',choices:[
+   {label:'You make a persuasive case. Can I have a card?',next:'card'},
+   {label:'I will keep walking for now.',next:'later'},
+   {label:'How does the card work?',next:'howItWorks'}
+  ]},
+  card:{text:'For you, Juan? Claro que sí. I can arrange a card. Neighbours must help one another. Although...',choices:[
+   {label:'There is an “although”, is there?',next:'trade'},
+   {label:'What do you want in return?',next:'want',setFlags:{sergioAskedCard:true}},
+   {label:'I will come back to you.',next:'later'}
+  ]},
+  trade:{text:'There is always an “although” with a new business. I have expenses, batteries, stations, paperwork. A little appreciation would not hurt.',choices:[
+   {label:'What sort of appreciation?',next:'want',setFlags:{sergioAskedCard:true}},
+   {label:'I will think about it.',next:'promise',setFlags:{sergioAskedCard:true}},
+   {label:'Maybe another time.',next:'later'}
+  ]},
+  want:{text:'Between you and me, amigo, I am starving. I want something fresh, sweet and juicy. A little sunshine in the hand. Not a sandwich, not another cigar. Something from this lovely Valencian soil.',choices:[
+   {label:'You are being very mysterious.',next:'hint'},
+   {label:'I will see what I can find.',next:'promise'},
+   {label:'Maybe later.',next:'later'}
+  ]},
+  hint:{text:'Mysterious? I am practically giving you the answer! Fresh, sweet, full of juice, grown under our sun. Bring me a little taste of home and we have a deal.',choices:[
+   {label:'All right. I will look around.',next:'promise'},
+   {label:'You can wait a little longer.',next:'later'}
+  ]},
+  promise:{text:'That is the spirit! No rush, amigo. But if you find something fresh and juicy, you know where to find me.',choices:[]},
+  later:{text:'Whenever you are ready, Juan. The business will still be here. And, sadly, so will my hunger.',choices:[]}
  }
 };
 const mariCarmenDialogue={speaker:'MARICARMEN',portrait:'assets/characters/maricarmen/portraits/maricarmen-talk.png',start:'ring',nodes:{ring:{text:'MariCarmen looks at the ring in her hand, then back at Juan. “You remembered what I said. This is not just a pretty trinket, is it?”',choices:[{label:'I want you to know I am serious about us.',text:'I want you to know I am serious about us.',next:'commitment'},{label:'You deserve something special.',text:'You deserve something special.',next:'special'}]},commitment:{text:'“That is what I wanted to hear, Juan. No more half-hearted promises.”',choices:[{label:'Then let me make it up to you.',text:'Then let me make it up to you.',next:'glamour'}]},special:{text:'“Then perhaps you are finally beginning to understand me.”',choices:[{label:'I am listening.',text:'I am listening.',next:'glamour'}]},glamour:{text:'MariCarmen smiles, sets down her gardening things and gives Juan a confident, playful look. “Come on then. Let us see if you can keep up.”',choices:[]}}};
