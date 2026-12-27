@@ -211,3 +211,15 @@ For every scooter-enabled location, reserve a dedicated visible parking footprin
 - Scooter network: Outside Juan’s Garden now has a scooter connection to `ferri`; Ferri has a reciprocal scooter connection back to `outside-juans-garden`. Ferri arrival entry point is `patinete-arrival` at the right-side parking area. Walking transition connects exterior and interior.
 - Initial walkable/obstacle polygons and hotspots are blockout geometry only and require visual review in Scene Lab against the uploaded backgrounds. Do not mark scenes active until the geometry, asset upload and in-game travel are tested.
 - Background blockout package: `Ferri_Scene_Blockout_v01_Upload.zip`; expected asset paths `assets/scenes/ferri-exterior/Ferri_Exterior_Base.png` and `assets/scenes/ferri-interior/Ferri_Interior_Base.png`. Generated art is a first composition pass, not final pixel-level polish.
+
+
+## Ferri production scenes — 27 Dec 2026
+
+- User promoted both Ferri scenes from draft to production after uploading the replacement backgrounds.
+- Canonical catalog status in `data/scenes/scene-bible.json`: `ferri-exterior` and `ferri-interior` are now `active`.
+- Exterior background path: `assets/scenes/ferri-exterior/Ferri_Exterior_Base.png`. The user confirmed upload of the corrected scooter-free exterior. The right-side parking bay is reserved for the single world patinette, rendered separately by runtime.
+- Interior background path: `assets/scenes/ferri-interior/Ferri_Interior_Base.png`. User confirmed upload of the high-resolution replacement.
+- Exterior is the scooter arrival/departure location, with the scooter parked on the right and entrance on the left. Interior is connected by the open shop entrance, with a visible return exit.
+- Automatic scooter arrival choreography and automatic walk-to/enter-shop sequence are implemented in source. Manual exit hotspot and reciprocal scene exit are authored.
+- Walkable/obstacle polygons remain first-pass geometry. Production status means the scenes are now part of the production scene catalog; it does not waive live visual QA of floor masks, collision boundaries, scooter landing, or entrance/exit transitions.
+- José remains a separate NPC asset and is not baked into either background. No guitar or musical instruments in Ferri interior.
