@@ -238,28 +238,33 @@ Record the separate statuses `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MAN
 
 ### Current production and integration state — 27 Dec 2026
 
-- The user approved the newly rerendered José design direction and the four-frame walk cycle (v03).
-- The v03 image-only package is `Jose_Walk_Animation_v03_IMAGES_ONLY.zip`. The user confirmed importing/uploading it through the Production Upload Manager.
-- The package was locally inspected: exactly four PNG files, no README/manifest/other files, at these canonical paths:
+- The user approved the newly rerendered José design direction and four-frame walk cycle (v03).
+- The user confirmed importing the v03 image-only walk package and the idle master v02 image-only ZIP through Upload Manager.
+- Idle master path: `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`. The Ferri scene already references this exact path; Upload Manager import replaces the object at that path. The sprite uses RGBA transparency, 1024×1536 pixels.
+- Walk package: `Jose_Walk_Animation_v03_IMAGES_ONLY.zip`, exactly four PNGs, no extra files, canonical paths:
   - `assets/characters/jose/walk/right/jose-walk-right-01.png`
   - `assets/characters/jose/walk/right/jose-walk-right-02.png`
   - `assets/characters/jose/walk/right/jose-walk-right-03.png`
   - `assets/characters/jose/walk/right/jose-walk-right-04.png`
-- Each extracted frame is 543×724 RGBA with transparency and a common foot baseline. The source was a newly rerendered four-pose sheet, not a pixel-perfect edit of the earlier José master.
-- GitHub `main` already maps Ferri Interior José to these four paths in `sprite.walkFrames`, with `frameMs:180`. José's roaming remains disabled; the frames animate when the actor is in a walking state, but no autonomous route or stockroom choreography is configured.
-- The shared actor renderer supports the configured walk frames and frame timing. Normal horizontal mirroring remains enabled.
-- The user has confirmed Upload Manager import. Independent live asset URL readback could not be completed from this environment, so `ASSET_URL_VERIFIED` remains pending. A direct attempt to fetch the production PNG URLs was inaccessible; do not infer success from the upload confirmation alone.
-- The new v03 idle master is not integrated. The existing scene still points to `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`.
-- Next: refresh the live game to allow for KV propagation, then visually verify José walking in Ferri at actual game scale. Check all four frames, 180 ms timing, face consistency, alpha edges, foot contact, scale and left-facing mirroring. If any frame fails, stop and correct the asset package before proceeding.
+- Walk frames are 543×724 RGBA with transparency and common foot baseline. The source is a newly rerendered cycle, not a pixel-perfect edit of the prior master.
+- Ferri actor uses 180 ms walk frame timing, normal horizontal mirroring, and no autonomous roaming.
+- New idle behaviour: José flips facing left/right every 3000 ms while idle.
+- New scripted distraction: the Ferri counter USE action `fake-request-jose` starts a scripted actor sequence. José walks from his spawn at (430,415) to the stockroom approach at (700,425), waits 5000 ms, then returns to his original position and facing. During the trip the counter clip is bypassed so the complete walking sprite remains visible. The stockroom door state and distraction flags are set when the sequence starts.
+- Scripted walk speed is 2.8 scene units per update. The 4-frame walk animation remains 180 ms per frame.
+- Commits include actor runtime `3f98a1b3`, action adapter `d19ff5ab`, Ferri scene `cab6a79f`, game wiring `0af27b97`, actor tests `c4072403`, and schema validator `6f363261`.
+- The first validation run exposed that the scene schema did not yet allow the new `actor-sequence` action type; the validator was updated. That earlier run also reported a separate existing MariCarmen timing expectation mismatch (expected 5000 ms, authored value 2000 ms). Recheck the latest run before claiming CI passes.
+- Independent live asset URL readback and in-game browser QA are still pending. Do not mark `IN_GAME_APPROVED` until José's idle flip, walk cycle, storage wait, return path, alpha edges, floor contact and mirrored face/logo are visually checked in the deployed Ferri scene.
 
 ### Gate status
 
-- `PROOF_APPROVED`: user approved the v03 visual direction and walk cycle.
-- `PACKAGE_CREATED`: four-frame image-only ZIP locally validated.
-- `UPLOAD_MANAGER_IMPORTED`: user-confirmed.
+- `PROOF_APPROVED`: v03 visual direction and walk cycle approved by user.
+- `WALK_PACKAGE_UPLOADED`: user-confirmed.
+- `IDLE_MASTER_UPLOADED`: user-confirmed.
+- `IDLE_MASTER_MAPPED`: scene points at the canonical v02 path.
+- `IDLE_FACING_BEHAVIOUR_CODED`: 3000 ms left/right flip.
+- `STORAGE_ROUND_TRIP_CODED`: scripted walk, 5000 ms wait, return.
+- `SCHEMA_VALIDATION`: new action type added to validator; latest CI run pending.
 - `ASSET_URL_VERIFIED`: pending independent production readback.
-- `RUNTIME_CONFIGURED`: existing GitHub scene definition references all four frame paths at 180 ms.
 - `IN_GAME_QA_PASSED`: pending visual browser test.
-- `IDLE_MASTER_INTEGRATED`: pending.
 
-Do not mark the animation `INTEGRATED` or `IN_GAME_APPROVED` until the asset readback and in-game checks pass.
+Do not mark the animation `INTEGRATED` or `IN_GAME_APPROVED` until the latest CI, live asset readback and in-game checks pass.
