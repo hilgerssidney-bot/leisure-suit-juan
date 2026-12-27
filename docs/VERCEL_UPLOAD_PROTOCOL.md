@@ -26,6 +26,15 @@ This document records the current cross-project update workflow. It supersedes t
 6. Manager applies only the supplied files.
 7. Manager reports per-file results and verifies the resulting files are available to the project.
 
+### Image-only ZIP packaging and handoff
+
+- When packaging game artwork in a ZIP, include image files only. For production sprites and animation frames, use individual transparent PNGs unless another image format is explicitly approved.
+- Never include README, TXT, Markdown, JSON, manifests, notes, source code, scripts or other non-image files inside an image ZIP.
+- Preserve exact project-relative paths such as `assets/characters/<npc>/walk/right/<frame>.png`.
+- Reopen and inspect the completed ZIP before sharing it. Verify every archive file member is an image, and check image count, names, paths, dimensions and alpha where required.
+- A direct download link in the current chat is an approved delivery method. Dropbox is optional, not mandatory.
+- ZIP contents are only the image files. Keep manifests and explanatory production notes in GitHub documentation, outside the ZIP.
+
 ### Safeguards
 - Files omitted from an upload remain unchanged.
 - Preserve canonical repository/project paths.
