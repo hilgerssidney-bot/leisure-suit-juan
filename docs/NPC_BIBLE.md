@@ -128,9 +128,10 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Status: Character concept approved. Full visual asset production and runtime integration are not yet authorized/completed.
 
 **Appearance**
-- Broad-shouldered build.
-- Noticeably large, pointed nose.
-- Stubble.
+- Broad-shouldered, robust build.
+- Very short buzzcut hair.
+- Thick, rugged stubble.
+- Large, more horizontal nose, not a sharply downward-pointing nose.
 - Preserve these traits as the defining silhouette and facial identifiers in future portraits and sprites.
 - Further details such as hair, clothing, height and exact facial styling remain unspecified until approved.
 
@@ -151,6 +152,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Confirm José's role/instrument in the Vicentes band.
 - Establish why he feels underappreciated.
 - Finalize his dialogue branches and the Clara-related exchange.
+- Revised visual reference v2 created with buzzcut, heavier stubble and a more horizontal nose. Use v2 as the current visual master; supersedes the first concept sheet. The sheet is present in this conversation's generated-image history, but a separate Library upload has not yet been verified.
 - Design and approve José's visual reference before producing game sprites.
 
 
@@ -501,3 +503,5 @@ Copy this section for each new NPC.
 
 
 - 2026-12-27: Added José (NPC-014) to the confirmed cast from the user's character brief: age 45, broad shoulders, stubble, large pointed nose, Ferri shopkeeper and underappreciated member of the Vicentes band. Recorded his interest in Clara and the proposed earned/borrowed crowbar story as planned content, not completed gameplay. Unspecified band role and visual details remain open.
+
+- 2026-12-27: Revised José's character stylesheet to v2 at the user's direction: buzzcut, thicker stubble and a more horizontal nose. This replaces the initial visual concept as the current reference. Separate Library storage is not yet verified.
