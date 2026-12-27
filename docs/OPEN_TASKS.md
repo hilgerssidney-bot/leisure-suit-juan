@@ -1072,3 +1072,14 @@ Last reconciled: 2026-12-27
 - [ ] Replace the temporary narrative stockroom departure with José's final production sprite and walk animation, and animate him into the stockroom.
 - [ ] Split the generated José/tool concept art into approved transparent production assets and wire the six dedicated inventory icons.
 - [ ] Manually test the deployed sequence, including save/load and exit/re-entry.
+
+
+## Separate story task — Moros y Cristianos knight outfit
+
+- [ ] Design and implement a self-contained quest/puzzle in which Juan assembles a recognisable knight's outfit to participate in the Moros y Cristianos parade and complete a mission.
+- The Metal Bucket from Ferri is repurposed as the helmet. Juan needs a Hammer from Ferri to beat and shape the bucket into a wearable helmet.
+- These are the ONLY two Ferri-sourced items for this quest: Metal Bucket and Hammer. All remaining costume materials/components must be foraged or discovered elsewhere throughout Villena.
+- Do not turn the other Ferri stock items into required costume ingredients.
+- The rest of the outfit should read clearly as a knight's parade costume. Exact components, item IDs, sources, crafting recipes, assembly location, clue/dialogue chain and final parade mission remain to be designed. Do not assign unapproved locations or invent item placements yet.
+- Keep this as a separate quest thread, independent of José's ingredient-for-tool barter and Clara's special drink chain. Reuse existing Ferri acquisition rules where applicable, but do not assume the bucket is freely available.
+- Artwork requirements: show the bucket being hammered into a helmet through a visible intermediate crafting state; the finished outfit must visibly transform Juan.
