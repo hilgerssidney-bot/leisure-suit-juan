@@ -20,6 +20,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
 | NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
 | NPC-013 | Begoña | Existing character; details to be transcribed from Library stylesheet | To be documented | Existing stylesheet found; register entry added |
+| NPC-014 | José | Ferri hardware-store owner/shopkeeper; underappreciated member of the Vicentes band | Ferri · Villena (planned) | Character concept approved; visual production pending |
 
 ### NPC-001 — Nigel
 
@@ -112,6 +113,46 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - On receiving the Ring, MariCarmen performs her already-prepared glamour walk cycle from the Garden scene. The prepared glamour idle becomes her post-walk idle; her gardening idle sequence is no longer used for this state.
 - Existing asset paths used: `assets/characters/maricarmen/idle/maricarmen-glamour-idle-front.png` and `assets/characters/maricarmen/walk/{right,left}/maricarmen-glamour-walk-*.png`.
 - Browser/visual QA and save/load persistence verification remain pending.
+
+
+---
+
+### NPC-014 — José
+
+**Core identity**
+- Name: José.
+- Age: 45.
+- Role: Shopkeeper at Ferri, the hardware store in Villena.
+- Additional identity: An underappreciated member of the Vicentes band.
+- First scene/location: Ferri · Interior (planned).
+- Status: Character concept approved. Full visual asset production and runtime integration are not yet authorized/completed.
+
+**Appearance**
+- Broad-shouldered build.
+- Noticeably large, pointed nose.
+- Stubble.
+- Preserve these traits as the defining silhouette and facial identifiers in future portraits and sprites.
+- Further details such as hair, clothing, height and exact facial styling remain unspecified until approved.
+
+**Character and story**
+- José is connected to the Vicentes band and feels underappreciated within it. The precise instrument, role in the band, relationships and source of that feeling remain to be established.
+- He works behind the counter at Ferri.
+- He has a romantic interest in Clara. Keep this as a character motivation, not an established relationship.
+- Planned gameplay connection: Juan asks José for a crowbar. José should not hand it over immediately. A branching conversation should let Juan learn about José's feelings for Clara and earn his trust/help through meaningful choices. The current proposed direction is for Juan to encourage José to approach Clara sincerely; in return José lends, rather than gives, the crowbar. This is a story proposal and remains subject to further development.
+- If the crowbar is lent, track it as borrowed so a later return interaction remains possible.
+
+**Scene and gameplay**
+- Ferri is planned as a combined scooter destination with separate outdoor arrival and indoor shop scenes.
+- The outdoor layout should preserve the established patinette parking convention on the right; the shop entrance is planned on the left, subject to final scene composition.
+- The interior is intentionally compact: a counter, José behind it and a restrained hardware-store backdrop.
+- The Ferri visit will provide the crowbar needed for the planned Juan's Garden flowerpot/Ring puzzle. Do not implement the Garden crowbar interaction until the item and Ferri quest are integrated.
+
+**Open details**
+- Confirm José's role/instrument in the Vicentes band.
+- Establish why he feels underappreciated.
+- Finalize his dialogue branches and the Clara-related exchange.
+- Design and approve José's visual reference before producing game sprites.
+
 
 ### NPC-005 — Sergio
 
@@ -457,3 +498,6 @@ Copy this section for each new NPC.
 - 2026-12-21: Updated Leo's occupation to electrician at the user's direction. Electrical-repair, power, lighting or access-puzzle uses are recorded only as storyline possibilities, not approved plot canon.
 
 - 2026-12-21: Added Begoña after locating the existing Library stylesheet `NPC-005 Begona - Stylesheet.png` (age 55). The sheet's legacy NPC-005 label conflicts with Sergio's established NPC-005 ID in this Bible, so Begoña is registered as NPC-013 without renumbering existing characters. Her detailed traits and story role remain to be transcribed/confirmed.
+
+
+- 2026-12-27: Added José (NPC-014) to the confirmed cast from the user's character brief: age 45, broad shoulders, stubble, large pointed nose, Ferri shopkeeper and underappreciated member of the Vicentes band. Recorded his interest in Clara and the proposed earned/borrowed crowbar story as planned content, not completed gameplay. Unspecified band role and visual details remain open.
