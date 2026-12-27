@@ -1,3 +1,11 @@
+## Published gameplay runtime integration and save speaker clarity — 27 Dec 2026
+
+- Added public read-only GET to `GET /__updates/api/scenes/:sceneId/publish`; writes remain authenticated POST with Scene Lab origin allowlist.
+- Game runtime now requests the published payload for every canonical scene at startup and merges published exits, obstacles, depth multipliers, worldLocation and scooter metadata into the live SceneRegistry object. Missing/unavailable publications fall back to canonical GitHub scene data. Fetch uses `cache: no-store`.
+- Scene Lab Save to Gameplay buttons in Exit, Avoid/Collision and Character Scale first save their respective drafts, then POST the publication endpoint. Worker combines exits/obstacles from scene draft and depth from scale draft into `scene-gameplay:v1:<sceneId>`.
+- Save/load notifications now identify as `GAME SYSTEM`, hiding Juan's portrait. This fixes the confusing screenshot where the Juan portrait appeared to be speaking the system message 'Saved game loaded.' NPC dialogue remains in its separate overlay.
+- Regression assertions added for public runtime read, runtime merge and system save feedback. CI/deploy not yet verified. Live browser verification of a published collision polygon is still required.
+
 ## Save to Gameplay controls across Scene Lab editors — 27 Dec 2026
 
 - Added a consistent `SAVE TO GAMEPLAY` action to Exit Editor, Avoid/Collision Editor and Character Scale.
