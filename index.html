@@ -161,12 +161,22 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
     x=destinationScene.scooter.approach.x-55;y=destinationScene.scooter.approach.y;
     targetX=x;targetY=y;facing='left';path=[];walking=false;
     if(destinationScene.id==='ferri-exterior'){
-     const entrance={x:245,y:430};
-     path=makePath(entrance.x,entrance.y);
-     pendingInteraction=()=>transitionToScene('ferri-interior','from-exterior');
-     walking=path.length>0;
-     if(!walking){pendingInteraction();pendingInteraction=null;}
-     say('Juan parks his patinete and heads into Ferri.','SYSTEM');
+     const entranceExit=destinationScene.exits?.find(exit=>exit.id==='exit-ferri-interior');
+     const bounds=entranceExit?.bounds;
+     if(bounds){
+      // Stand just outside the threshold, centred on the authored door exit bounds.
+      const entrance={x:bounds.x+bounds.width/2,y:bounds.y+bounds.height+22};
+      path=makePath(entrance.x,entrance.y);
+      if(path.length){
+       pendingInteraction=()=>transitionToScene('ferri-interior','from-exterior');
+       walking=true;
+       say('Juan parks his patinete and heads through the Ferri entrance.','SYSTEM');
+      }else{
+       say('Juan has arrived at Ferri, but the entrance approach is blocked.','SYSTEM');
+      }
+     }else{
+      say('Juan has arrived at Ferri, but its entrance is not configured.','SYSTEM');
+     }
     }
    }
   }else{
