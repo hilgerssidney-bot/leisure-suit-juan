@@ -94,7 +94,7 @@
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
     const width=height*image.naturalWidth/image.naturalHeight;
-    ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
+    ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'&&actor.def.sprite?.mirror!==false){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
   drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp){
@@ -109,7 +109,7 @@
     const actor=item.actor,talking=now<actor.talkUntil&&actor.talk.length,walkFrames=Array.isArray(actor.walk)?actor.walk:actor.facing==='left'?(actor.walkLeft||[]):(actor.walkRight||[]),images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[],idleFrames=actor.idleFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),image=images.length?images[actor.frame%images.length]:idleFrames.length?idleFrames[actor.frame%idleFrames.length]:actor.idle;
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),width=height*image.naturalWidth/image.naturalHeight;
-    ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
+    ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'&&actor.def.sprite?.mirror!==false){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
   hitTest(sceneId,mx,my,scaleAt=()=>1){
