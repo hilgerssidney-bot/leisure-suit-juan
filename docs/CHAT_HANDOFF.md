@@ -1,3 +1,14 @@
+## Repository audit and unified publisher cleanup — 27 Dec 2026
+
+- Re-audited the current `main` branch. Current code now has the single Scene Publish panel and one `PUBLISH ALL SCENE CHANGES` action. Removed the remaining per-editor `SAVE TO GAMEPLAY` button/listener/method from Exit Editor and Avoid/Collision Editor, and removed the orphaned scale publisher function. Per-editor Cloud draft connect/load/save controls remain; they are draft controls, not gameplay publish actions.
+- Updated the Scene Lab regression test to assert the central publisher and reject the obsolete per-editor gameplay-publish controls.
+- Current source commits: test `85ed545e`, Exit Editor `c376057d`, Avoid Editor `7ea75c15`, Scene Lab scale cleanup `c10e9f38`. Current audited main head before this documentation update: `c10e9f389965119f08ed0403c1d8220b914f3bab`.
+- Validation workflow `52102492455`: SUCCESS, 202 tests passed, 0 failed. GitHub Pages deployment workflow `52102492417`: SUCCESS.
+- Cloudflare Worker production deployment is still NOT verified. `.github/workflows/deploy-worker.yml` is manual-only and requires `deploy_production=true`; no production deployment was initiated in this audit.
+- Live Pages/Worker endpoints could not be independently fetched in this session. No Cloudflare KV readback of `scene-gameplay:v1:juans-garden`, no confirmation of the user's Garden polygon count, and no visual runtime collision QA are claimed.
+- Highest-priority remaining work: obtain explicit production-deploy approval, run the Worker dry-run/deploy workflow, then test draft autosave → central publish → GET readback for `juans-garden` and compare the exact polygon data loaded by Game Runtime. Finally browser-test Juan/NPC foot anchors, collision radius, diagonal routing, exits and scaling. Do not invent or replace the user's authored collision geometry.
+- Scene Lab initialization/order regression is covered by the current passing suite; user previously confirmed the editor works again. No scene/NPC bible geometry or cast decisions were changed in this cleanup.
+
 ## Unified Scene Lab autosave and publish — 27 Dec 2026
 
 - Replaced three separate Save to Gameplay controls (Exit, Collision, Scale) with one Scene Publish panel per selected scene: one password field and `PUBLISH ALL SCENE CHANGES`.
