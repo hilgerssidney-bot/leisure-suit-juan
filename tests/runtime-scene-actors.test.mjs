@@ -182,3 +182,15 @@ test('scripted NPC round trip walks to storage, waits five seconds, and returns 
  assert.equal(actor.walking,false);
  assert.equal(actor.x,430);assert.equal(actor.y,415);
 });
+
+test('scripted NPC stockroom routes are not cancelled by ordinary walkability correction',()=>{
+ const scriptedScene={id:'scripted',size:{width:960,height:540},walkable:[{points:[{x:0,y:405},{x:960,y:405},{x:960,y:540},{x:0,y:540}]}],obstacles:[{points:[{x:200,y:260},{x:650,y:260},{x:650,y:410},{x:200,y:410}]}],characters:[{id:'jose',enabled:true,spawn:{x:430,y:415,facing:'right'},roaming:{enabled:false},sprite:{idle:'jose-idle.png',walkFrames:['jose-walk.png'],frameMs:100,scriptedWalkSpeed:2.8},scale:{height:260}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='scripted'?scriptedScene:null},assetUrl:p=>p,ImageCtor:FakeImage});
+ const blockedNavigator={actorRadius:16,isWalkable:()=>false,findNearestWalkable:()=>null};
+ assert.equal(actors.roundTrip('scripted','jose',1000,{waypoints:[{x:535,y:415},{x:680,y:415},{x:1000,y:415}],hideDuringWait:true},5000),true);
+ const actor=actors.load('scripted')[0];
+ actors.update('scripted',1100,blockedNavigator);
+ assert.ok(actor.x>430,'José should keep moving along his authored scripted route');
+ assert.equal(actor.scriptedSequence.phase,'outbound');
+ assert.equal(actor.walking,true);
+});
