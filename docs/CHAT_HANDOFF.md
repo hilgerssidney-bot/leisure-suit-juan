@@ -1,3 +1,14 @@
+## Scooter arrival choreography fix for Ferri — 27 Dec 2026
+
+- User clarified the ride must continue through both selected intermediate scenery stages, then enter Ferri Exterior on the scooter. The ride animation must not stop at the last transit scene or reuse the departure scene as the arrival background.
+- Root cause: PatineteGameRuntime preloaded the source scene background as the final arrival background, and it did not implement the bridge's `onSceneTransition` callback. The bridge therefore had no production callback to advance from the final transit stage into the destination ride-in.
+- Fixed `js/scene/patinete-game-runtime.js`: destination scene background is now loaded and awaited in `transitionToDestination` after the final transit stage; the runtime then calls the bridge completion callback, which starts the rightward arrival animation from the left edge across the actual destination background. The old duplicate source-background preload was removed.
+- Destination dismount now uses the destination scene's own scooter and approach coordinates, rather than the departure scene's scooter position.
+- Fixed `index.html` completion handoff: after the ride/dismount completes, activate the destination scene through `transitionToScene`, then place Juan beside that scene's authored parked scooter. This is required so the overlay cleanup reveals Ferri Exterior, not the source scene.
+- Added regression assertions in `tests/patinete-game-runtime.test.mjs` for destination background loading, final transit transition, destination scooter dismount and scene activation.
+- Commits: runtime `01ea28f7`, host `d1fc1efa`, tests `f951078f`.
+- Still required: CI pass, GitHub Pages deployment, then browser QA of a real scooter journey into Ferri. Do not mark as live/verified before those checks.
+
 ## Ferri scene work — 27 Dec 2026
 
 - User approved proceeding with Ferri scenes first, then revising José's stylesheet. Ignore the unrelated Open/Close button issue for now.
