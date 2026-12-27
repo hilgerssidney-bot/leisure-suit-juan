@@ -3011,3 +3011,11 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Goodbye is now also a proper Juan line followed by José's farewell, rather than silently ending without showing Juan's line.
 - Regression tests assert sequential presentation and matching speaker identities. Commits: `17187db7`, `ca32b5aa`, `5be6c49c`, `8e0f104c`.
 - CI/deployment for this correction must pass before calling it delivered. Browser visual QA remains outstanding.
+
+## José conversation presentation and stockroom request — 27 Dec 2026
+
+- Corrected the dialogue UI after user feedback that speaker ownership remained unclear. The conversation now uses one upper floater containing separate dialogue-turn rows. Every row includes the matching speaker portrait, explicit JUAN/JOSÉ label and that speaker's line. Juan's response choices are embedded in the same floater rather than a detached context menu.
+- The exotic/impossible tool request now triggers the existing shared `fake-request-jose` actor-sequence action from the TALK conversation. The shared action adapter selects one of the ten authored absurd tool requests, splits Juan's request and José's response into separate speaker turns, and returns both lines to Scene Lab. José then walks the authored stockroom route, disappears during the five-second wait and returns via the shared actor runtime.
+- José's action remains gated by the existing one-time flags and one-attempt theft logic. No new quest facts or inventory rewards are invented.
+- Implementation commits: adapter `6cc03c61` then regex correction `5d6c6528`; Scene Lab floater and stockroom trigger `0e41a9fe` then request line presentation `46940a34`; regression tests `2941d97e`.
+- Inline Scene Lab JavaScript parsed successfully with V8. Full CI, deployment and visual browser QA remain to be confirmed.
