@@ -2211,3 +2211,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - No speaker/status element IDs, dialogue behavior, or outer status-panel geometry changed.
 - GitHub commit: `67dab3c2df40a5c314e84c5ece796071483a9531`.
 - Browser/visual verification remains pending.
+
+
+## Full-width interface v06 integration — 27 Dec 2026
+
+- Integrated the approved eight-button visual layout into the playable runtime's HTML controls. The grid now matches the artwork's four-column × two-row layout and occupies the left 57.2% of the 1672×237 interface strip.
+- Visible actions: LOOK AT, USE, PICK UP, TALK TO, OPEN / CLOSE, WALK TO, GIVE, PUSH / PULL. WALK TO maps to the existing WALK engine command.
+- OPEN / CLOSE and PUSH / PULL each remain separate engine verbs. Their shared visual buttons alternate between the two underlying commands on successive clicks; the ACTION selection/status text continues to use the exact engine verb.
+- Removed the old SCORE/ACTION HUD overlay from the artwork area. Inventory and SAVE/LOAD hit areas were repositioned to match the v06 artwork; the speaker/status area below the strip remains a separate HTML/CSS layer.
+- Source commit: `18a43fd4b1da5106735d49a9b36430cdf63d3a84`.
+- Artwork package: `LSJ_interface_panel_v06_upload.zip`, containing `assets/interface-panel.png` at 1672×237. It still needs to be imported through the Upload Manager to replace the Cloudflare asset. Do not claim the new artwork is live until that import and browser QA are complete.
+- Automated CI and visual browser QA pending.
