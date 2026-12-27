@@ -131,3 +131,11 @@ test('published exit remains clickable when its authored rectangle no longer ove
  assert.equal(adapter.hitTest(hotspots,410,100).id,'authored-exit-ferri-exterior');
  assert.equal(adapter.hitTest(hotspots,70,180).id,'ferri-interior-exit','the canonical doorway remains a separate target');
 });
+
+test('bedroom door hotspot retains explicit key-use and OPEN action metadata',()=>{
+ const bedroom=scenes.find(s=>s.id==='bedroom');
+ const door=adapter.buildRuntimeHotspots('bedroom',bedroom).find(h=>h.id==='bedroom-door');
+ assert.equal(door.actions.OPEN,'open-bedroom-door');
+ assert.equal(door.itemActions['Brass key'],'bedroom-door-transition');
+ assert.deepEqual(JSON.parse(JSON.stringify(door.approach)),[{x:780,y:470},{x:780,y:510}]);
+});
