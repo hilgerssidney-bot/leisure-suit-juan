@@ -370,7 +370,7 @@ export default {
         const object = await env.ASSET_STORE.get("asset:"+name, {type:"arrayBuffer"});
         if (object !== null) {
           const meta = await env.ASSET_STORE.getWithMetadata("asset:"+name, {type:"text"});
-          return new Response(object,{headers:{"content-type":meta.metadata?.contentType || imageType(name),"cache-control":"no-store","x-content-type-options":"nosniff"}});
+          return new Response(object,{headers:{"content-type":meta.metadata?.contentType || imageType(name),"cache-control":"no-store","x-content-type-options":"nosniff",...sceneCors(request)}});
         }
       }
     }
