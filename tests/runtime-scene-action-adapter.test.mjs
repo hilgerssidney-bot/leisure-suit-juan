@@ -133,3 +133,15 @@ test('Ferri fake-request distraction cannot be triggered twice after its persist
  assert.equal(started,0);
  assert.match(messages[0],/No more trips to the stockroom/);
 });
+
+
+test('José refuses another stockroom request once Juan has taken Ferri merchandise',()=>{
+ const adapter=new Adapter({sceneRegistry:registry,random:()=>0}),messages=[];
+ const flags={ferriToolAttempted:true};
+ let started=0;
+ const result=adapter.execute('ferri-interior','fake-request-jose',{flags,runActorSequence:()=>{started++;return true;},say:m=>messages.push(m)});
+ assert.equal(result.blocked,true);
+ assert.equal(result.blockedByFlag,'ferriToolAttempted');
+ assert.equal(started,0);
+ assert.match(messages[0],/No time for another trip to the stockroom/);
+});
