@@ -473,3 +473,10 @@ The four literal clue texts, ingredient identities and their world locations hav
 - **Crowbar:** Juan uses it to lift the heavy flowerpot in Juan's Garden and reveal the Ring hidden underneath. This resolves the Garden object conflict: the hidden object is the Ring, not an old metal key fob. Remove/supersede the key-fob alternative in current scene documentation and implementation planning.
 - **Carving tool:** Juan uses it to transform the Kayak Paddle into the Moros Spoon. The exact item ID, transformation interaction text, and downstream use of the Moros Spoon remain to be authored unless already present in source.
 - These are explicit tool uses, not merely thematic associations. Preserve them in inventory/item-use design and regression coverage.
+
+## Bucket + Rope saltwater puzzle — 27 Dec 2026
+
+- User approved a future puzzle use for the Bucket and Rope: Juan combines/uses them to lower the bucket into a water source and retrieve saltwater.
+- The source may be an aquarium or another suitable location; exact scene, hotspot, source and interaction sequence are deliberately TBD.
+- Treat the collected ingredient as saltwater, not dry salt. Do not assign a location or implement the puzzle until the user decides.
+- The existing tool reward order remains unchanged: Crowbar, Rope, Scissors, Carving tool.
