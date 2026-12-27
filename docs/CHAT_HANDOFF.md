@@ -2892,12 +2892,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The corrected José package is `Jose_Walk_Animation_v01_IMAGES_ONLY.zip`: four PNG frames under `assets/characters/jose/walk/right/`, verified to contain no other files. This is a package/download checkpoint only, not proof of Upload Manager import, asset URL availability or runtime integration.
 - Canonical rules: `docs/NPC_ASSET_PRODUCTION_STANDARD.md` §10, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
 
-## José Ferri logo: disable horizontal mirroring — 27 Dec 2026
+## José Ferri shirt logo removal — 27 Dec 2026
 
-- User flagged that mirroring the four-frame José walk cycle would reverse the Ferri shirt logo/lettering.
-- Added per-character `sprite.mirror:false` support to the shared actor renderer. Both standard actor draw paths now skip the horizontal canvas flip when this flag is false. Other NPCs retain the existing default mirroring behaviour.
-- Set `mirror:false` on José's Ferri actor definition. His approved shirt/logo artwork is therefore never flipped when his facing state is left.
-- José's leftward movement will keep the source artwork's original facing orientation until a separately drawn left-facing cycle is supplied. This is intentional to preserve the logo and must be visually checked in-game.
-- Regression test added: `NPC sprite mirror:false preserves logos and lettering when facing left`.
-- Commits: renderer `89ff7550e0478d8c7a5da6c850ba19e7684c026a`; Ferri scene `5918308c77848b770043e44a337aaf540360c117`; regression test `2e3c3ad90b7f037d75d7f79fd36a8e3d348b174f`.
-- GitHub Actions run lookup for the test commit returned no run yet. Do not claim automated validation or deployment passed. Browser QA remains outstanding.
+- Clarification from user: remove the Ferri logo from José's shirt artwork itself. Keep normal horizontal mirroring enabled.
+- Reverted the earlier no-mirroring experiment. The shared renderer is back to its standard left-facing horizontal flip behaviour; José's scene definition no longer sets `mirror:false`; the temporary no-mirror regression test was removed.
+- Revert commits: renderer `2fa201d3538ce3ec1ca187451972bd679f930a60`; Ferri scene `e61b3e82c54f375dc250cee00a3295657d31b3d6`; test cleanup `8d39579ef7be03cd0278f26ba6ea54863da5d1e0`.
+- Remaining art task: edit the José shirt artwork to remove the Ferri logo while preserving the red-and-white shirt design, character identity, pose, proportions, transparency, and image dimensions. Apply consistently to the approved idle master and all four walk frames. Do not alter the mirroring renderer.
+- Do not mark the art task complete until the edited PNGs are checked and imported, and José is visually verified walking in both directions in Ferri.
