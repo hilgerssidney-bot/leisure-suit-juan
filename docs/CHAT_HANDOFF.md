@@ -1,3 +1,12 @@
+## Runtime scene synchronization startup gate — 27 Dec 2026
+
+- Found that published-scene GET requests and walkability-mask loads ran asynchronously while gameplay input was already enabled.
+- Updated `index.html` so canvas clicks, context actions, interactions and save/load wait until all published scene requests and walkability-mask loads settle. Missing published records still use canonical GitHub scene data; unavailable masks retain polygon fallback.
+- Loading feedback is routed through `GAME SYSTEM`, not presented as Juan dialogue.
+- Runtime source commit: `e9a3d1f73172a71acc4e7319b68a830af2f26353`; regression test commit: `95c8c82ef06887bdd3d43c3412c2ab09d68acbef`.
+- Validation workflow #623 passed 210/210 tests. Pages deployment for this commit is being checked separately.
+- This closes the startup race in source; it does not prove the Cloudflare Worker is deployed or that published Garden geometry has been read back and visually tested.
+
 ## Latest repository audit — 27 Dec 2026
 
 - Audited current `main`: `1eb25cff115f7b5fbc07e4e63c2d6ad8be0b20f2`.
