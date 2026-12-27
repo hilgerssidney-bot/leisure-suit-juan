@@ -698,6 +698,7 @@ function performAction(hit,isKey){
  if(!hit)return;
  if(verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isLabSceneObjectOpen}));return;}
  if(verb==='TALK'){if(hit.talk)hit.talk();else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(hit?.stateKey&&(verb==='OPEN'||verb==='CLOSE')){const desired=isLabSceneObjectOpen(sceneIds[scene],hit.stateKey)?'CLOSE':'OPEN';if(verb!==desired){verb=desired;[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(verb)));updateHud();}}
  const actionId=hit?.actions?.[verb]||null;
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,say});
