@@ -901,13 +901,13 @@ Last reconciled: 2026-12-27
 
 ## Ferri / José — new location work (27 Dec 2026)
 
-- [x] Add draft Ferri exterior and interior scene definitions.
+- [x] Add Ferri exterior and interior scene definitions and promote both to active production status.
 - [x] Register Ferri as a scooter destination from Outside Juan’s Garden, with reciprocal return and right-side arrival anchor.
 - [x] Create separate 960×540 exterior/interior blockout backgrounds and package at canonical asset paths.
-- [ ] Upload `Ferri_Scene_Blockout_v01_Upload.zip` to Cloudflare asset store; confirm both asset paths resolve.
+- [x] User confirmed upload of the high-resolution interior replacement and scooter-free exterior replacement to the Cloudflare asset store.
 - [ ] Review and refine Ferri walkable polygons, obstacle polygons, entrance exit bounds, hotspots and scooter parking in Scene Lab.
 - [ ] Test scooter departure from Outside Juan’s Garden → Ferri arrival → dismount → walk to left entrance → enter shop → exit back outside → return scooter trip.
-- [ ] Revise and approve José stylesheet v2 before producing transparent idle/talk/walk/guitar animation assets. Keep guitar out of the store scenery; guitar playing is an NPC animation/backstory element only.
+- [ ] Create and approve José's revised production stylesheet (buzzcut, thick stubble, pointed nose with horizontal bridge, broad shoulders, original white/red Ferri uniform); produce transparent idle/talk/walk/counter-walk and appropriate-context guitar animation assets only after approval.
 - [ ] Add José as a separate NPC in Ferri interior after stylesheet approval.
 - [ ] Design José/Clara multi-stage dialogue and crowbar exchange; do not make crowbar immediately available.
 
@@ -936,3 +936,11 @@ Last reconciled: 2026-12-27
 - [x] Dismount using the destination scene's authored scooter parking/approach coordinates and activate the destination scene after ride completion.
 - [x] Add regression assertions for the final transit → destination background → dismount → scene activation sequence.
 - [ ] Confirm latest CI and Pages deployment succeed; browser-test an actual scooter journey into Ferri Exterior, including right-side parking and walking to the left-hand entrance.
+
+
+## Ferri production readiness follow-up
+- [x] Promote `ferri-exterior` and `ferri-interior` from draft to active in the canonical scene catalog.
+- [x] Record user-confirmed upload of both replacement backgrounds; preserve canonical asset paths.
+- [ ] Verify both Cloudflare asset overrides resolve in the live game and visually inspect the 960×540 compositions.
+- [ ] Live-test scooter arrival, automatic approach and entry, visible manual exit, return to exterior and return scooter journey.
+- [ ] Review and adjust Ferri walkable/obstacle polygons in Scene Lab against the uploaded backgrounds.
