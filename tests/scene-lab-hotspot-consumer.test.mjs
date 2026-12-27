@@ -143,3 +143,9 @@ test('Scene Lab character hotspot LOOK text is sourced from canonical character 
  assert.ok(html.includes("const character=(def.characters||[]).find(actor=>actor.id===source.id)"));
  assert.ok(html.includes("if(character?.interaction?.look)hit.look=character.interaction.look"));
 });
+
+test('Ferri José is exposed as a canonical LOOK/TALK hotspot in Scene Lab',()=>{
+ const source=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const ferri=source.slice(source.indexOf('id:"ferri-interior"'),source.indexOf('id:"ferri-exterior"'));
+ assert.match(ferri,/rect\("jose","José",370,175,120,150,[\s\S]*?\["LOOK","TALK"\]/);
+});
