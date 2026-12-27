@@ -417,3 +417,10 @@ The bedroom Brass key interaction has two distinct supported paths: OPEN the doo
 **Repeat-distraction consequence clarification — 27 Dec 2026**
 - If Juan has already taken a Ferri merchandise item (`ferriToolAttempted`), trying the counter distraction again does not start José's stockroom sequence. José refuses: he has no time for another trip to storage and tells Juan to put the item back.
 - This is a separate guard from the permanent one-shot distraction flag. It explicitly prevents another trip after the item is in Juan's inventory.
+
+
+## Ferri José interaction staging and exit-only confiscation wording — 27 Dec 2026
+
+- When Juan LOOKs at or TALKs to José in Ferri Interior, his interaction approach is fixed at scene position `(635,435)`, directly in front of the cash register on the customer side. This overrides generated side-approach candidates for José only; other characters retain normal approach routing.
+- If Juan has already taken merchandise and tries the counter distraction again, José refuses another stockroom trip without telling Juan to put the item back.
+- José's explicit “put it/them back” confiscation dialogue is reserved for the Ferri exit attempt, where unpaid merchandise is actually removed from inventory.
