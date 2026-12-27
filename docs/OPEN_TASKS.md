@@ -1091,3 +1091,17 @@ Last reconciled: 2026-12-27
 - [ ] Define crafting interactions, item states/IDs, clues, dialogue, save/load behaviour and final parade mission payoff.
 - Keep PZ-005 separate from José's ingredient-for-tool barter and Clara's special drink.
 - Superseded: the knight helmet, Metal Bucket and Hammer concept is cancelled for this quest.
+
+
+## José v3 animation production — 27 Dec 2026
+
+- [x] User approved José v3 appearance and authorised full asset production.
+- [x] Re-audit current `main`, production rulebook and actor runtime before asset work.
+- [x] Produce first standalone full-body RGBA master pose; package includes 720×1560 registered PNG, light/dark previews and manifest.
+- [ ] Produce a coherent 4–8-frame idle loop as individual RGBA PNGs.
+- [ ] Produce talk frames and individual speaker portraits matching the dialogue panel.
+- [ ] Produce the walk directions actually required by Ferri actor movement (minimum six frames per required direction); verify actor renderer direction handling before choosing assets.
+- [ ] Produce counter/work interaction frames as separate transparent character frames, with counter treated as scene art/occlusion rather than baked into reusable actor sprite unless the renderer requires a documented one-off composite.
+- [ ] Run alpha, dimensions, foot-anchor, frame-seam and visual consistency QA; complete manifest and preview animations from approved individual frames.
+- [ ] Integrate José into Ferri `scene.characters`, speaker portrait and LOOK/TALK interactions only after asset QA; test counter occlusion, depth scaling and stockroom walk-off/return.
+- Guitar performance is optional and off-site; do not include it in Ferri shop animation set.
