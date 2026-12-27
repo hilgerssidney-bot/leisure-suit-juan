@@ -235,42 +235,72 @@ function wrapLabTool(id,title){
 wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
 wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
 
- // Dialogue Manager edits the exact canonical dialogue object consumed by Game Runtime.
+
+ // Visual Dialogue Manager. Drafts and publication are handled by the protected Worker API.
  const dialogueManager=document.createElement('section');dialogueManager.id='dialogue-manager';
- dialogueManager.innerHTML='<div class="scale-head"><strong>DIALOGUE MANAGER</strong><span>SHARED GAME DATA</span></div>'+
+ dialogueManager.innerHTML='<div class="scale-head"><strong>DIALOGUE MANAGER</strong><span>LIVE GAME DATA</span></div>'+
  '<div class="scale-row"><label for="dialogue-character">CHARACTER</label><select id="dialogue-character"><option value="sergio">Sergio · branching</option><option value="mariCarmen">MariCarmen · branching</option><option value="nigel">Nigel · one-liners</option><option value="bobi">Bóbi · one-liners</option></select></div>'+
- '<div class="scale-row"><label for="dialogue-kind">TYPE</label><select id="dialogue-kind"><option value="talk">TALK</option><option value="look">LOOK</option><option value="tree">BRANCHING TREE JSON</option></select></div>'+
- '<textarea id="dialogue-content" spellcheck="false" aria-label="Dialogue content" style="display:block;width:100%;min-height:230px;padding:10px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e;font:12px/1.5 monospace"></textarea>'+
- '<div class="scale-actions"><button type="button" id="dialogue-load">LOAD</button><button type="button" id="dialogue-apply">APPLY TO TEST DATA</button><button type="button" id="dialogue-validate">VALIDATE</button><button type="button" id="dialogue-export">EXPORT JSON</button></div>'+
- '<p id="dialogue-manager-status" class="scale-note" role="status">Edits are in-memory Scene Lab test data until exported and reviewed. No live game or player save is changed.</p>';
+ '<div class="scale-row"><label for="dialogue-node">DIALOGUE NODE</label><select id="dialogue-node"></select><button type="button" id="dialogue-add-node">+ NODE</button><button type="button" id="dialogue-delete-node">DELETE NODE</button></div>'+
+ '<div id="dialogue-visual-editor"></div>'+
+ '<div class="scale-actions"><button type="button" id="dialogue-load">LOAD LATEST</button><button type="button" id="dialogue-save-draft">SAVE DRAFT</button><button type="button" id="dialogue-publish">PUBLISH TO GAME</button></div>'+
+ '<p id="dialogue-manager-status" class="scale-note" role="status">Loading published dialogue…</p>';
  scaleEditor.insertAdjacentElement('afterend',dialogueManager);
- const dm=$=>dialogueManager.querySelector('#'+$),dmCharacter=dm('dialogue-character'),dmKind=dm('dialogue-kind'),dmContent=dm('dialogue-content'),dmStatus=dm('dialogue-manager-status');
- function dialogueTarget(){return LSJDialogueData[dmCharacter.value]}
- function dialogueLoad(){
-  const target=dialogueTarget(),kind=dmKind.value;
-  dmContent.value=kind==='tree'?JSON.stringify(target,null,2):JSON.stringify(target[kind],null,2);
-  dmStatus.textContent='Loaded '+dmCharacter.options[dmCharacter.selectedIndex].text+' · '+kind.toUpperCase()+'.';
+ const dm=$=>dialogueManager.querySelector('#'+$),dmCharacter=dm('dialogue-character'),dmNode=dm('dialogue-node'),dmEditor=dm('dialogue-visual-editor'),dmStatus=dm('dialogue-manager-status');
+ let dialogueWorking=JSON.parse(JSON.stringify(LSJDialogueData));
+ const dmEscape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ function dmInput(label,value,attrs=''){return '<label class="scale-row">'+label+'<input '+attrs+' value="'+dmEscape(value)+'"></label>'}
+ function dialogueRender(){
+  const id=dmCharacter.value,data=dialogueWorking;
+  if(id==='nigel'||id==='bobi'){
+   dmNode.innerHTML='<option value="look">LOOK responses</option><option value="talk">TALK responses</option>';
+   const kind=dmNode.value||'look';dmEditor.innerHTML='';
+   const lines=data.ambient[id][kind];
+   lines.forEach((line,index)=>{const row=document.createElement('div');row.className='scale-row';row.innerHTML='<label>LINE '+(index+1)+'</label><input data-line="'+index+'" value="'+dmEscape(line)+'"><button type="button" data-remove="'+index+'">REMOVE</button>';dmEditor.append(row)});
+   const add=document.createElement('button');add.type='button';add.textContent='+ ADD LINE';add.onclick=()=>{lines.push('New response');dialogueRender()};dmEditor.append(add);
+   dmEditor.querySelectorAll('[data-line]').forEach(input=>input.addEventListener('change',()=>{lines[Number(input.dataset.line)]=input.value}));
+   dmEditor.querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>{lines.splice(Number(button.dataset.remove),1);dialogueRender()}));
+   return;
+  }
+  const tree=data[id],ids=Object.keys(tree.nodes);if(!ids.includes(dmNode.value))dmNode.value=tree.start;
+  dmNode.replaceChildren(...ids.map(nodeId=>{const option=document.createElement('option');option.value=nodeId;option.textContent=nodeId;return option}));
+  const node=tree.nodes[dmNode.value]||tree.nodes[tree.start];dmEditor.innerHTML='';
+  const textLabel=document.createElement('label');textLabel.className='scale-row';textLabel.textContent='NPC LINE';const textArea=document.createElement('textarea');textArea.rows=3;textArea.value=node.text;textArea.style.cssText='width:100%;background:#120d1b;color:#f3e4c4;padding:9px';textLabel.append(textArea);dmEditor.append(textLabel);textArea.addEventListener('change',()=>node.text=textArea.value);
+  const title=document.createElement('p');title.className='scale-note';title.textContent='PLAYER RESPONSES';dmEditor.append(title);
+  node.choices.forEach((choice,index)=>{
+   const card=document.createElement('div');card.className='panel';card.style.margin='8px 0';
+   const label=document.createElement('input');label.value=choice.label||'';label.placeholder='Response text';label.style.width='100%';
+   const target=document.createElement('select');target.style.width='100%';target.innerHTML='<option value="">End conversation</option>'+ids.filter(v=>v!==dmNode.value).map(v=>'<option value="'+dmEscape(v)+'">'+dmEscape(v)+'</option>').join('');
+   target.value=choice.next||'';const remove=document.createElement('button');remove.type='button';remove.textContent='REMOVE RESPONSE';
+   card.append(label,target,remove);dmEditor.append(card);
+   label.addEventListener('change',()=>choice.label=label.value);
+   target.addEventListener('change',()=>{delete choice.end;if(target.value)choice.next=target.value;else{delete choice.next;choice.end=true}});
+   remove.addEventListener('click',()=>{node.choices.splice(index,1);dialogueRender()});
+  });
+  const addChoice=document.createElement('button');addChoice.type='button';addChoice.textContent='+ ADD RESPONSE';addChoice.onclick=()=>{node.choices.push({label:'New response',next:ids.find(v=>v!==dmNode.value)||tree.start});dialogueRender()};dmEditor.append(addChoice);
  }
- function dialogueValidate(value,kind){
-  if(kind!=='tree'){if(!Array.isArray(value)||!value.every(line=>typeof line==='string'&&line.trim()))throw new Error('Expected a non-empty array of text lines.');return true;}
-  if(!value||typeof value!=='object'||!value.start||!value.nodes||!value.nodes[value.start])throw new Error('Missing valid start node.');
-  const ids=new Set(Object.keys(value.nodes));
-  for(const [id,node] of Object.entries(value.nodes)){if(!node||typeof node.text!=='string'||!Array.isArray(node.choices))throw new Error('Node '+id+' needs text and a choices array.');for(const choice of node.choices){if(typeof choice.label!=='string'||(!choice.end&&choice.next&&!ids.has(choice.next)))throw new Error('Invalid choice or next-node reference in '+id+'.');}}
-  return true;
+ function dialogueValidate(){
+  const data=dialogueWorking;
+  for(const id of ['sergio','mariCarmen']){const tree=data[id];if(!tree?.nodes?.[tree.start])throw new Error(id+' has no valid start node.');const ids=new Set(Object.keys(tree.nodes));for(const [nodeId,node] of Object.entries(tree.nodes)){if(typeof node.text!=='string'||!node.text.trim()||!Array.isArray(node.choices))throw new Error('Invalid node '+nodeId);for(const choice of node.choices)if(!choice.label?.trim()||(choice.next&&!ids.has(choice.next)))throw new Error('Invalid response in '+nodeId);}}
+  for(const id of ['nigel','bobi'])for(const kind of ['look','talk'])if(!Array.isArray(data.ambient[id][kind])||!data.ambient[id][kind].length||!data.ambient[id][kind].every(line=>typeof line==='string'&&line.trim()))throw new Error('Add at least one valid '+kind+' line for '+id+'.');
+  return {format:'lsj-dialogue-data-v1',dialogues:data};
  }
- function dialogueApply(){
-  try{const parsed=JSON.parse(dmContent.value),target=dialogueTarget(),kind=dmKind.value;dialogueValidate(parsed,kind);if(kind==='tree'){if(dmCharacter.value==='sergio')LSJDialogueData.sergio=parsed;else if(dmCharacter.value==='mariCarmen')LSJDialogueData.mariCarmen=parsed;else throw new Error('Dogs use one-liner lists, not branching trees.');}else{if(!['nigel','bobi'].includes(dmCharacter.value))throw new Error('LOOK/TALK lists are currently reserved for Nigel and Bóbi.');target[kind]=parsed;}dmStatus.textContent='Applied to this Scene Lab session. Export and review before publishing to the game.';}catch(error){dmStatus.textContent='Not applied · '+error.message;}
+ function dialoguePassword(){const input=scaleEditor.querySelector('#scale-cloud-password');return input?.value||''}
+ async function dialogueRequest(path,method,body){
+  const password=dialoguePassword();if(!password)throw new Error('Enter your Upload Manager password in Character Scale first.');
+  const response=await fetch(ASSET_BASE+path,{method,headers:{'x-asset-admin-password':password,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  let result={};try{result=await response.json()}catch{}if(!response.ok)throw new Error(result.error||('HTTP '+response.status));return result;
  }
- function dialogueExport(){
-  const payload={format:'lsj-dialogue-data-v1',dialogues:LSJDialogueData};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='leisure-suit-juan-dialogues.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
-  dmStatus.textContent='Export created. Review and publish canonical data through the project workflow; this does not update production.';
+ async function dialogueLoad(){
+  dmStatus.textContent='Loading latest saved dialogue…';
+  try{const [published,draft]=await Promise.all([dialogueRequest('/api/dialogues/published','GET'),dialogueRequest('/__updates/api/dialogues/draft','GET')]);const source=draft.exists?draft.draft.data:published.data?.data;if(source)dialogueWorking=JSON.parse(JSON.stringify(source));else dialogueWorking=JSON.parse(JSON.stringify(LSJDialogueData));dmStatus.textContent=draft.exists?'Draft loaded. Publish when ready.':published.published?'Published game data loaded.':'No published override yet. Using bundled defaults.';dialogueRender();}catch(error){dialogueWorking=JSON.parse(JSON.stringify(LSJDialogueData));dialogueRender();dmStatus.textContent='Load failed · '+error.message;}
  }
- dm('dialogue-load').addEventListener('click',dialogueLoad);dm('dialogue-apply').addEventListener('click',dialogueApply);
- dm('dialogue-validate').addEventListener('click',()=>{try{dialogueValidate(JSON.parse(dmContent.value),dmKind.value);dmStatus.textContent='Validation passed.';}catch(error){dmStatus.textContent='Validation failed · '+error.message;}});
- dm('dialogue-export').addEventListener('click',dialogueExport);dmCharacter.addEventListener('change',dialogueLoad);dmKind.addEventListener('change',dialogueLoad);
- dialogueLoad();
- wrapLabTool('dialogue-manager','DIALOGUE MANAGER · NPC RESPONSES & BRANCHES');
+ async function dialogueSaveDraft(){try{const payload=dialogueValidate();dmStatus.textContent='Saving draft to Cloudflare…';const result=await dialogueRequest('/__updates/api/dialogues/draft','PUT',payload);dmStatus.textContent='Draft saved · '+new Date(result.updatedAt).toLocaleString();}catch(error){dmStatus.textContent='Save failed · '+error.message;}}
+ async function dialoguePublish(){try{const payload=dialogueValidate();if(!confirm('Publish these dialogues to the live game?'))return;dmStatus.textContent='Publishing dialogue data…';const result=await dialogueRequest('/__updates/api/dialogues/publish','POST',payload);dialogueWorking=JSON.parse(JSON.stringify(payload.dialogues));LSJDialogueData.sergio=dialogueWorking.sergio;LSJDialogueData.mariCarmen=dialogueWorking.mariCarmen;LSJDialogueData.ambient=dialogueWorking.ambient;dmStatus.textContent='Published to game · '+new Date(result.updatedAt).toLocaleString()+'. New game sessions will load this version.';}catch(error){dmStatus.textContent='Publish failed · '+error.message;}}
+ dm('dialogue-load').addEventListener('click',dialogueLoad);dm('dialogue-save-draft').addEventListener('click',dialogueSaveDraft);dm('dialogue-publish').addEventListener('click',dialoguePublish);
+ dmCharacter.addEventListener('change',dialogueRender);dmNode.addEventListener('change',dialogueRender);
+ dm('dialogue-add-node').addEventListener('click',()=>{if(['nigel','bobi'].includes(dmCharacter.value))return;const tree=dialogueWorking[dmCharacter.value];let id='new-node';let n=2;while(tree.nodes[id])id='new-node-'+n++;tree.nodes[id]={text:'New NPC line',choices:[]};dialogueRender();dmNode.value=id;dialogueRender()});
+ dm('dialogue-delete-node').addEventListener('click',()=>{if(['nigel','bobi'].includes(dmCharacter.value))return;const tree=dialogueWorking[dmCharacter.value],id=dmNode.value;if(id===tree.start){dmStatus.textContent='The start node cannot be deleted.';return;}if(Object.values(tree.nodes).some(node=>node.choices.some(choice=>choice.next===id))){dmStatus.textContent='This node is still linked. Remove its incoming responses first.';return;}delete tree.nodes[id];dmNode.value=tree.start;dialogueRender()});
+ dialogueRender();
 
 wrapLabTool('scene-travel-editor','WORLD LOCATION & PATINETE');
 wrapLabTool('scene-connection-tester','CONNECTION TESTER · TEST SCENE TRANSITIONS');
