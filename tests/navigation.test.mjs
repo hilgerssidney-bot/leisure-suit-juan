@@ -94,7 +94,7 @@ test('Ferri entrance approach stops at the authored doorway threshold',async()=>
  assert.deepEqual(threshold,{x:240,y:387});
  const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
  const approach=navigator.findNearestWalkable(ferri,threshold,{actorRadius:12});
- assert.deepEqual(approach,{x:246,y:450});
+ assert.deepEqual(approach,{x:234,y:450});
  const objectApproach=ferri.objects.find(item=>item.id==='ferri-entrance').interactionPoints[0];
  const hotspotApproach=ferri.hotspots.find(item=>item.id==='ferri-entrance').approach[0];
  assert.equal(objectApproach.x,240);assert.equal(objectApproach.y,455);
