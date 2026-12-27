@@ -82,6 +82,25 @@ test('Outside Garden high clicks resolve to street floor, never the wall',async(
  assert.ok(path.every(point=>navigator.isWalkable(outside,point,12)));
 });
 
+test('Ferri entrance approach stops at the authored doorway threshold',async()=>{
+ const fs=await import('node:fs');const vm=await import('node:vm');
+ const registryContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),registryContext);
+ const dataContext={window:registryContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const ferri=dataContext.window.LSJSceneData.find(item=>item.id==='ferri-exterior');
+ const door=ferri.exits.find(exit=>exit.id==='exit-ferri-interior');
+ const approach={x:door.bounds.x+door.bounds.width/2,y:door.bounds.y+door.bounds.height+22};
+ assert.deepEqual(approach,{x:240,y:387});
+ assert.deepEqual(ferri.objects.find(item=>item.id==='ferri-entrance').interactionPoints[0],approach);
+ assert.deepEqual(ferri.hotspots.find(item=>item.id==='ferri-entrance').approach[0],approach);
+ const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
+ assert.equal(navigator.isWalkable(ferri,approach,12),true);
+ const path=navigator.findPath(ferri,{x:ferri.scooter.approach.x-55,y:ferri.scooter.approach.y},approach,{actorRadius:12});
+ assert.ok(path.length>0);
+ assert.deepEqual(path[path.length-1],approach);
+ assert.ok(path.every(point=>navigator.isWalkable(ferri,point,12)));
+});
 test('Garden path keeps the full actor footprint outside flowerbed and walls',async()=>{
  const fs=await import('node:fs');const vm=await import('node:vm');
  const registryContext={window:{}};
