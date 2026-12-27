@@ -514,39 +514,33 @@ function appendJoseTurn(speaker,line){
 }
 function showJoseChoices(){
  const choices=document.createElement('div');choices.className='dialogue-choices';
- const options=[
-  {label:'I need a tool.',line:'I need a tool.',stockroom:true},
-  {label:'Tell me about Clara.',line:'You mentioned Clara. What is going on?',reply:'I would like to do something special for her. I have been thinking about making her a rather unusual cocktail.'},
-  {label:'What do you need?',line:'What do you need from me?',reply:'Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.'},
-  {label:'Goodbye.',line:'I should get going.',reply:'Hasta luego, Juan.'}
- ];
- options.forEach(option=>{
-  const button=document.createElement('button');button.type='button';button.textContent=option.label;
-  button.addEventListener('click',()=>{
-   choices.remove();
-   appendJoseTurn('JUAN','“'+option.line+'”');
-   if(option.stockroom){
-    const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
-    const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say:()=>{}});
-    if(result.requestDialogue){
-     appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
-     appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'' )||'I will check the stockroom.');
-     const note=document.createElement('div');note.className='dialogue-choices';const done=document.createElement('button');done.type='button';done.textContent='Continue';done.addEventListener('click',()=>{note.remove();joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});note.append(done);joseDialogue.append(note);
-    }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');}
-    else appendJoseTurn('JOSE','I will check the stockroom.');
-    return;
-   }
-   appendJoseTurn('JOSE','“'+option.reply+'”');
-   const next=document.createElement('div');next.className='dialogue-choices';const button=document.createElement('button');button.type='button';button.textContent='Choose another question';button.addEventListener('click',()=>{next.remove();showJoseChoices()});next.append(button);joseDialogue.append(next);
-  });
-  choices.append(button);
+ const ask=document.createElement('button');ask.type='button';ask.textContent='Ask José to look for an exotic tool in storage';
+ ask.addEventListener('click',()=>{
+  choices.remove();
+  appendJoseTurn('JUAN','“Could you check the stockroom for something unusual?”');
+  if(flags.ferriToolAttempted){
+   appendJoseTurn('JOSE','“No. I already went back there once. I have work to do, amigo.”');
+   showJoseChoices();return;
+  }
+  const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
+  const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say:()=>{}});
+  if(result.requestDialogue){
+   appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
+   appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'' )||'I will check the stockroom.');
+   const note=document.createElement('div');note.className='dialogue-choices';const done=document.createElement('button');done.type='button';done.textContent='Continue';done.addEventListener('click',()=>{note.remove();joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});note.append(done);joseDialogue.append(note);
+  }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');showJoseChoices();}
+  else appendJoseTurn('JOSE','I will check the stockroom.');
  });
- joseDialogue.append(choices);
+ choices.append(ask);
+ const bye=document.createElement('button');bye.type='button';bye.textContent='Leave it for now';
+ bye.addEventListener('click',()=>{choices.remove();appendJoseTurn('JUAN','“Never mind.”');appendJoseTurn('JOSE','“As you wish.”');const close=document.createElement('div');close.className='dialogue-choices';const button=document.createElement('button');button.type='button';button.textContent='Close conversation';button.addEventListener('click',()=>{joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});close.append(button);joseDialogue.append(close)});
+ choices.append(bye);joseDialogue.append(choices);
 }
-function openJoseConversation(message='Buenas, Juan. What can I do for you?'){
+function openJoseConversation(){
  if(!joseDialogue)return;
  joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
- appendJoseTurn('JOSE',message.replace(/^José:\s*/,'' ));
+ appendJoseTurn('JUAN','“I have no money. If I want one of those tools, I will have to make sure José does not see me take it.”');
+ appendJoseTurn('JOSE','“Buenas, Juan. What can I do for you?”');
  showJoseChoices();
 }
 
@@ -745,7 +739,7 @@ function objectAt(mx,my){if(sergioActive()){const sh=SERGIO_HEIGHT*SERGIO_SCALE_
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  if(hit?.id==='jose'&&!selectedItem&&verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isLabSceneObjectOpen}),'JOSE');return;}
- if(hit?.id==='jose'&&!selectedItem&&verb==='TALK'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation(joseDef?.interaction?.talk||'José: “Buenas, Juan. What can I do for you?”');return;}
+ if(hit?.id==='jose'&&!selectedItem&&verb==='TALK'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation();return;}
 
  if(hit?.id==='sergio'&&!selectedItem&&verb==='TALK'){openSergioConversation();return;}
  if(hit?.id==='maricarmen'&&!selectedItem&&verb==='TALK'){openMariCarmenConversation();return;}
