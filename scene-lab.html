@@ -239,6 +239,7 @@ wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
  // Visual Dialogue Manager. Drafts and publication are handled by the protected Worker API.
  const dialogueManager=document.createElement('section');dialogueManager.id='dialogue-manager';
  dialogueManager.innerHTML='<div class="scale-head"><strong>DIALOGUE MANAGER</strong><span>LIVE GAME DATA</span></div>'+
+ '<div class="scale-row"><label for="dialogue-password">PUBLISH PASSWORD</label><input id="dialogue-password" type="password" autocomplete="current-password" placeholder="Upload Manager password"></div>'+
  '<div class="scale-row"><label for="dialogue-character">CHARACTER</label><select id="dialogue-character"><option value="sergio">Sergio · branching</option><option value="mariCarmen">MariCarmen · branching</option><option value="nigel">Nigel · one-liners</option><option value="bobi">Bóbi · one-liners</option></select></div>'+
  '<div class="scale-row"><label for="dialogue-node">DIALOGUE NODE</label><select id="dialogue-node"></select><button type="button" id="dialogue-add-node">+ NODE</button><button type="button" id="dialogue-delete-node">DELETE NODE</button></div>'+
  '<div id="dialogue-visual-editor"></div>'+
@@ -261,8 +262,8 @@ wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
    dmEditor.querySelectorAll('[data-remove]').forEach(button=>button.addEventListener('click',()=>{lines.splice(Number(button.dataset.remove),1);dialogueRender()}));
    return;
   }
-  const tree=data[id],ids=Object.keys(tree.nodes);if(!ids.includes(dmNode.value))dmNode.value=tree.start;
-  dmNode.replaceChildren(...ids.map(nodeId=>{const option=document.createElement('option');option.value=nodeId;option.textContent=nodeId;return option}));
+  const tree=data[id],ids=Object.keys(tree.nodes),selected=ids.includes(dmNode.value)?dmNode.value:tree.start;
+  dmNode.replaceChildren(...ids.map(nodeId=>{const option=document.createElement('option');option.value=nodeId;option.textContent=nodeId;return option}));dmNode.value=selected;
   const node=tree.nodes[dmNode.value]||tree.nodes[tree.start];dmEditor.innerHTML='';
   const textLabel=document.createElement('label');textLabel.className='scale-row';textLabel.textContent='NPC LINE';const textArea=document.createElement('textarea');textArea.rows=3;textArea.value=node.text;textArea.style.cssText='width:100%;background:#120d1b;color:#f3e4c4;padding:9px';textLabel.append(textArea);dmEditor.append(textLabel);textArea.addEventListener('change',()=>node.text=textArea.value);
   const title=document.createElement('p');title.className='scale-note';title.textContent='PLAYER RESPONSES';dmEditor.append(title);
@@ -284,7 +285,7 @@ wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
   for(const id of ['nigel','bobi'])for(const kind of ['look','talk'])if(!Array.isArray(data.ambient[id][kind])||!data.ambient[id][kind].length||!data.ambient[id][kind].every(line=>typeof line==='string'&&line.trim()))throw new Error('Add at least one valid '+kind+' line for '+id+'.');
   return {format:'lsj-dialogue-data-v1',dialogues:data};
  }
- function dialoguePassword(){const input=scaleEditor.querySelector('#scale-cloud-password');return input?.value||''}
+ function dialoguePassword(){return dm('dialogue-password').value||''}
  async function dialogueRequest(path,method,body){
   const password=dialoguePassword();if(!password)throw new Error('Enter your Upload Manager password in Character Scale first.');
   const response=await fetch(ASSET_BASE+path,{method,headers:{'x-asset-admin-password':password,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
