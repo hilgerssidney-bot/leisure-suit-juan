@@ -2,6 +2,18 @@
 
 Last reconciled: 2026-12-27
 
+## Unified Scene Lab synchronization — current audit 27 Dec 2026
+
+- [x] Consolidate gameplay publishing into one per-scene `PUBLISH ALL SCENE CHANGES` action. Removed the remaining Exit/Collision per-editor gameplay buttons and orphaned scale publisher function. Commits: `c376057d`, `7ea75c15`, `c10e9f38`.
+- [x] Update regression coverage to require the central publisher and reject obsolete per-editor gameplay-publish controls. Commit: `85ed545e`.
+- [x] Validate current Scene Lab suite: workflow `52102492455`, 202/202 tests passed.
+- [x] Deploy current Pages source: workflow `52102492417`, success.
+- [ ] Deploy Cloudflare Worker to Production after explicit approval. The manual workflow requires `deploy_production=true`; no Worker production deployment is confirmed.
+- [ ] Verify on the deployed Scene Lab that exit geometry and metadata, avoid polygons and scale changes autosave to Cloudflare and survive scene switching/refresh.
+- [ ] Publish the user's existing `juans-garden` collision map; GET `scene-gameplay:v1:juans-garden` and verify the exact nonzero obstacle count and polygon coordinates match Scene Lab.
+- [ ] Verify Game Runtime loads that exact published record, then browser-test Juan and NPC collision, foot grounding, diagonal/corner clipping, exits and scale. Do not alter user-authored collision coordinates.
+- [ ] Add version history and rollback to the published scene snapshot; current Worker record is latest-only.
+
 ## Active
 - [x] Separate character scale in the patinette flow preview: walking/standing Juan is fixed at 100%; the mounted ride animation defaults to 140% and has its own scale control. Commit: `7bba23c4`; deployment and visual browser verification pending.
 - [x] Correct patinette flow-preview scene rendering: each of the two randomly selected transit stages now displays its own catalog background and authored travel direction; the destination arrival now draws on the canonical destination background while Juan rides in from the left to the `patinete-arrival` anchor before switching to walking. Commit: `c7788309` (flow preview cache version); browser verification still pending.
@@ -13,10 +25,10 @@ Last reconciled: 2026-12-27
 - [x] Add an isolated patinette animation preview page linked from Scene Lab. It reads the canonical Outside Juan's Garden scooter position/depth scale and the eight canonical ride frames; it does not activate runtime travel or touch player saves.
 - [x] Restore the original eight patinette ride frames (272×724) after v02 visual failure; user re-imported the v03 original-frame package and confirmed the 140% preview ground anchor is correct. Preview cache v7.
 - [x] Add direct on-scene selection, dragging to move, and edge/corner handles to resize existing Scene Lab exits. Persist edits to the per-scene browser/cloud draft. Automated source regression test added; live mouse/touch QA remains pending.
-- [ ] User-test Scene Lab exit draft autosave on the deployed page: draw an exit, switch scenes, refresh, and verify Bedroom and other active scenes retain separate exit lists. Current persistence is browser-local only; cloud sync and direct GitHub commit are not implemented.
+- [ ] Live-test Scene Lab Cloudflare autosave on the deployed page: edit an exit rectangle and its metadata, edit an avoid polygon, change scale, switch scenes and refresh. Source now has a central 900ms Cloudflare autosave when the central publisher password is entered; live persistence/readback is not yet verified.
 - [x] Implement authenticated per-scene Worker KV draft endpoints and Scene Lab cloud-sync controls. Drafts remain separate from canonical scene data; GitHub publishing remains an explicit reviewed step.
 - [ ] Deploy the Worker API to Production after explicit approval, then verify cloud connect/save/restore from Scene Lab on mobile and desktop.
-- [ ] Build a dedicated reviewed GitHub publish workflow for complete exit patches. Do not silently merge incomplete or unapproved destinations into canonical scene data.
+- [ ] Add published-scene version history and rollback for the unified Cloudflare scene snapshot. Current Worker stores only the latest `scene-gameplay:v1:<sceneId>` record.
 - [ ] Verify the Scene Lab fix deployed from commit `d4259773d52094a78f757d10af0857d9c2db00a7`: canonical six-frame GIF path, cache-busting query strings and visible asset-load errors. User reports the old sunglasses Juan and sliding/no animation; do not mark fixed without visual confirmation.
 - [ ] Repair visible OPEN/CLOSE rendering for dresser drawers, wardrobe and bedroom door. Verify each supplied R2 overlay is fetched and aligned to the 960×540 scene; clicks changing flags/status alone do not count as a working visual state.
 - [ ] Rebuild the open-window composition so the opening is genuinely transparent and the Villena castle/outside view remains visible. A transparent overlay placed over a background that already contains closed glass/shutters is not sufficient.
