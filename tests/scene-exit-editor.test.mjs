@@ -294,3 +294,11 @@ test('Scene Lab has one unified scene publisher for exits, avoid polygons and sc
  assert.match(worker,/scene-scale-draft:v1:/);
  assert.match(worker,/obstacleCount:Array\.isArray\(published\.obstacles\)/);
 });
+
+test('Scene Lab initializes sceneIds before any editor can call resetLabScene',()=>{
+ const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ const declaration=html.indexOf('let sceneIds=LSJSceneData.map(def=>def.id);');
+ const firstEditor=html.indexOf('new LSJExitEditor.SceneExitEditor');
+ assert.ok(declaration>=0&&firstEditor>declaration,'sceneIds must exist before editor construction');
+ assert.match(html,/^let sceneIds=LSJSceneData\.map\(def=>def\.id\);/m);
+});
