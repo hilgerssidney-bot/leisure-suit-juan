@@ -16,6 +16,7 @@
         const polygonAllows=scene.walkable.some(poly=>pointInPolygon(q,poly.points))&&!(scene.obstacles||[]).some(poly=>pointInPolygon(q,poly.points));const mask=this.maskAllows(scene,q);return polygonAllows&&(mask===null||mask);
       });
     }
+    findNearestWalkable(scene,point,{actorRadius=this.actorRadius,maxRadius=48}={}){if(!scene||!point)return null;if(this.isWalkable(scene,point,actorRadius))return {x:point.x,y:point.y};const cell=this.cellSize,origin={x:Math.max(0,Math.min(Math.ceil(scene.size.width/cell)-1,Math.floor(point.x/cell))),y:Math.max(0,Math.min(Math.ceil(scene.size.height/cell)-1,Math.floor(point.y/cell)))},w=Math.ceil(scene.size.width/cell),h=Math.ceil(scene.size.height/cell);let best=null,bestDistance=Infinity;for(let radius=1;radius<=maxRadius;radius++){for(let y=Math.max(0,origin.y-radius);y<=Math.min(h-1,origin.y+radius);y++)for(let x=Math.max(0,origin.x-radius);x<=Math.min(w-1,origin.x+radius);x++){if(Math.max(Math.abs(x-origin.x),Math.abs(y-origin.y))!==radius)continue;const candidate={x:x*cell+cell/2,y:y*cell+cell/2};if(!this.isWalkable(scene,candidate,actorRadius))continue;const distance=(candidate.x-point.x)**2+(candidate.y-point.y)**2;if(distance<bestDistance){best=candidate;bestDistance=distance;}}if(best)return best;}return null;}
     findPath(scene,start,destination,{actorRadius=this.actorRadius}={}){
       if(!scene||!this.isWalkable(scene,start,actorRadius))return [];
       const cell=this.cellSize,w=Math.ceil(scene.size.width/cell),h=Math.ceil(scene.size.height/cell);
