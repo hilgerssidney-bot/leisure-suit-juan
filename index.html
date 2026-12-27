@@ -199,9 +199,31 @@ function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawe
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
  if(!def)return [];
- const destination=navigator.findNearestWalkable(def,{x:tx,y:ty},{actorRadius:12});
+ const destination=navigator.findNearestWalkable(def,{x:tx,y:ty},{actorRadius:12,maxRadius:120});
  if(!destination)return [];
- return navigator.findPath(def,{x,y},destination,{actorRadius:12});
+ const start={x,y};
+ if(navigator.isWalkable(def,start,12))return navigator.findPath(def,start,destination,{actorRadius:12});
+ const safeStart=navigator.findNearestWalkable(def,start,{actorRadius:12,maxRadius:72});
+ if(!safeStart)return [];
+ const recovery=navigator.findPath(def,safeStart,destination,{actorRadius:12});
+ return recovery.length?[safeStart,...recovery]:[];
+}
+function interactionApproachCandidates(hit){
+ const authored=approachPoints(hit);
+ if(!hit||![hit.x,hit.y,hit.w,hit.h].every(Number.isFinite))return authored;
+ const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2,distances=[24,36,48,60,72,90];
+ const generated=[];
+ for(const d of distances)generated.push(
+  {x:hit.x-d,y:cy},{x:hit.x+hit.w+d,y:cy},
+  {x:cx,y:hit.y-d},{x:cx,y:hit.y+hit.h+d},
+  {x:hit.x-d,y:hit.y-d},{x:hit.x+hit.w+d,y:hit.y-d},
+  {x:hit.x-d,y:hit.y+hit.h+d},{x:hit.x+hit.w+d,y:hit.y+hit.h+d}
+ );
+ const seen=new Set();
+ return [...authored,...generated].filter(p=>{
+  const key=Math.round(p.x)+','+Math.round(p.y);
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
 }
 function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
 function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
@@ -394,8 +416,13 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
- const spots=approachPoints(hit,isKey);let best=null;
- for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
+ const spots=interactionApproachCandidates(hit);let best=null;
+ for(const p of spots){
+  const route=makePath(p.x,p.y);
+  if(!route.length&&Math.hypot(p.x-x,p.y-y)>22)continue;
+  const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);
+  if(!best||cost<best.cost)best={route,cost,p};
+ }
  if(!best){say('Juan cannot find a clear way to get close enough.');return}
  pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
  path=best.route;walking=path.length>0;
