@@ -461,6 +461,7 @@ function createSceneLabHotspots(def){
   };
   const character=(def.characters||[]).find(actor=>actor.id===source.id);
   if(character?.interaction?.look)hit.look=character.interaction.look;
+  if(character?.interaction?.talk)hit.talk=()=>say(character.interaction.talk,'JOSE');
   // Preserve the existing interaction outcomes while moving authored geometry,
   // LOOK text, verbs and approach points into the canonical scene data.
 
