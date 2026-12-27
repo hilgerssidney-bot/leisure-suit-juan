@@ -122,3 +122,14 @@ test('Ferri distraction randomly selects one of ten fake tools and persists the 
  assert.deepEqual(chosen,Array(10).fill(5000));
  assert.equal(new Set(action.randomRequests.map(request=>request.tool)).size,10);
 });
+
+
+test('Ferri fake-request distraction cannot be triggered twice after its persistent flag is set',()=>{
+ const adapter=new Adapter({sceneRegistry:registry,random:()=>0}),messages=[];
+ const flags={ferriJoseDistractionUsed:true};
+ let started=0;
+ const result=adapter.execute('ferri-interior','fake-request-jose',{flags,runActorSequence:()=>{started++;return true;},say:m=>messages.push(m)});
+ assert.equal(result.unchanged,true);
+ assert.equal(started,0);
+ assert.match(messages[0],/No more trips to the stockroom/);
+});
