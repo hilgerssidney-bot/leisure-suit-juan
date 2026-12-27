@@ -7,6 +7,7 @@ const context={window:{}};
 vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),context);
 vm.runInNewContext(fs.readFileSync(new URL('../js/scene/navigation.js',import.meta.url),'utf8'),context);
 const {SceneNavigator}=context.window.LSJNavigation;
+const pointInPolygonForTest=(p,points)=>{let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))inside=!inside;}return inside;};
 const scene={size:{width:200,height:200},walkable:[{points:[{x:0,y:0},{x:200,y:0},{x:200,y:200},{x:0,y:200}]}],obstacles:[{points:[{x:90,y:50},{x:110,y:50},{x:110,y:150},{x:90,y:150}]}]};
 
 test('walkability uses the supplied actor-specific collision radius',()=>{
@@ -94,4 +95,21 @@ test('Garden path keeps the full actor footprint outside flowerbed and walls',as
  assert.ok(path.every(point=>navigator.isWalkable(garden,point,12)));
  assert.equal(navigator.isWalkable(garden,{x:480,y:350},12),false);
  assert.equal(navigator.isWalkable(garden,{x:35,y:250},12),false);
+});
+
+test('Juan cannot stand or path through the raised tiled planter in Juan’s Garden',async()=>{
+ const fs=await import('node:fs');const vm=await import('node:vm');
+ const registryContext={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../js/scene/scene-registry.js',import.meta.url),'utf8'),registryContext);
+ const dataContext={window:registryContext.window};
+ vm.runInNewContext(fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8'),dataContext);
+ const garden=dataContext.window.LSJSceneData.find(item=>item.id==='juans-garden');
+ const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
+ const planter=garden.obstacles.find(item=>item.id==='raised-tiled-planter');
+ assert.ok(planter,'raised tiled planter must be a canonical obstacle');
+ assert.equal(navigator.isWalkable(garden,{x:170,y:410},12),false);
+ const path=navigator.findPath(garden,{x:480,y:500},{x:170,y:410},{actorRadius:12});
+ assert.ok(path.length>0);
+ assert.ok(path.every(point=>navigator.isWalkable(garden,point,12)));
+ assert.ok(path.every(point=>!(pointInPolygonForTest(point,planter.points))));
 });
