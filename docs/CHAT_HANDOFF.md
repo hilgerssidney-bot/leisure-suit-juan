@@ -1,4 +1,13 @@
 
+## Ground-plane / foot-anchor correction — 27 Dec 2026
+
+- Follow-up to the user's screenshot showing Juan standing on the raised garden wall after clicking high in the scene.
+- Navigation now requires BOTH the authored floor polygon and, when loaded, a walkable-mask pixel. A white mask pixel cannot make a wall or background region walkable when it lies outside the authored floor polygon; obstacles remain excluded by the polygon data.
+- Added `findNearestWalkable()` to resolve an invalid requested point to the nearest safe floor cell. A high click therefore routes Juan to the nearest valid floor position instead of setting a destination on the wall/background.
+- Runtime NPC actors validate their foot anchor before movement/update and are relocated to the nearest safe floor point if a spawn/draft puts them outside the floor. Roaming targets already validate against the same navigator.
+- Garden and Outside Garden's authored floor plane starts at y=365; their walls/flower-bed scenery are explicitly outside it. This prevents actors walking up the wall even if a future mask marks those pixels bright.
+- Added regression coverage for mask+polygon intersection and nearest-safe-floor resolution. CI run pending at time of note. Browser visual QA still required.
+
 ## Walkable-mask collision integration — 27 Dec 2026
 
 - `js/scene/navigation.js` now supports scene-specific walkable-mask pixel data. When a mask is loaded it is authoritative for the actor-footprint samples; the older authored walkable/obstacle polygons are used only when that scene has no usable mask.
