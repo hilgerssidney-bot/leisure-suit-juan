@@ -125,7 +125,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
   if(!value||typeof value!=="object"||Array.isArray(value))return "Expected a scene draft object.";
-  if(!Array.isArray(value.exits)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits or travel metadata.";
+  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits, collision obstacles or travel metadata.";
   if(value.exits!==undefined){
     if(!Array.isArray(value.exits))return "Expected an exits array.";
     if(value.exits.length>100)return "Maximum 100 exits per scene.";
@@ -141,6 +141,16 @@ async function validSceneDraft(sceneId,value,sceneIds){
       if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
       if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
       if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
+    }
+  }
+  if(value.obstacles!==undefined){
+    if(!Array.isArray(value.obstacles)||value.obstacles.length>200)return "Expected at most 200 collision areas.";
+    const ids=new Set();
+    for(const obstacle of value.obstacles){
+      if(!obstacle||typeof obstacle!=="object"||Array.isArray(obstacle)||typeof obstacle.id!=="string"||!/^[a-z0-9-]{1,64}$/.test(obstacle.id)||ids.has(obstacle.id))return "Each collision area needs a unique valid ID.";
+      ids.add(obstacle.id);
+      if(!Array.isArray(obstacle.points)||obstacle.points.length<3||obstacle.points.length>64)return "Collision areas need 3 to 64 polygon points.";
+      for(const point of obstacle.points)if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>960||point.y<0||point.y>540)return "Collision points must stay inside the 960×540 scene.";
     }
   }
   return validSceneTravelMetadata(value);
@@ -161,6 +171,7 @@ async function sceneDraft(request,env,url,sceneId){
       let previous={};if(previousRaw){try{previous=JSON.parse(previousRaw)||{}}catch{return sceneResponse({error:"Stored scene draft is invalid JSON; export and repair it before saving."},503,request)}}
       const merged={sceneId,...previous};
       if(body.exits!==undefined)merged.exits=body.exits;
+      if(body.obstacles!==undefined)merged.obstacles=body.obstacles;
       if(body.worldLocation!==undefined)merged.worldLocation=body.worldLocation;
       if(body.scooter!==undefined)merged.scooter=body.scooter;
       merged.updatedAt=new Date().toISOString();merged.format="lsj-scene-draft-v2";
