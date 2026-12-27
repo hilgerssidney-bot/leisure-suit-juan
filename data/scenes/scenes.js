@@ -235,7 +235,7 @@
         poly("ferri-stockroom-left-wall",[{x:610,y:95},{x:650,y:95},{x:650,y:395},{x:610,y:395}])
       ],
       entryPoints:[{id:"from-exterior",x:228,y:456,facing:"up"}],
-      characters:[{id:"jose",name:"José",enabled:true,spawn:{x:430,y:415,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/jose/jose-idle-master-clean-alpha-v02.png"},scale:{height:260},clip:{x:215,y:0,width:430,height:265},interaction:{verbs:["LOOK","TALK"],look:"José, the broad-shouldered Ferri shopkeeper, stands behind the counter. His red-and-white work shirt is unmistakable.",talk:"José: “Buenas, Juan. What can I do for you?”"}}],
+      characters:[{id:"jose",name:"José",enabled:true,spawn:{x:430,y:415,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/jose/jose-idle-master-clean-alpha-v02.png",walkFrames:["assets/characters/jose/walk/right/jose-walk-right-01.png","assets/characters/jose/walk/right/jose-walk-right-02.png","assets/characters/jose/walk/right/jose-walk-right-03.png","assets/characters/jose/walk/right/jose-walk-right-04.png"],frameMs:180},scale:{height:260},clip:{x:215,y:0,width:430,height:265},interaction:{verbs:["LOOK","TALK"],look:"José, the broad-shouldered Ferri shopkeeper, stands behind the counter. His red-and-white work shirt is unmistakable.",talk:"José: “Buenas, Juan. What can I do for you?”"}}],
       objects:[
         {id:"ferri-counter",name:"Ferri counter",anchor:{x:430,y:325},interactionPoints:[{x:432,y:432},{x:564,y:432}],layer:"background",verbs:["LOOK","USE"]},
         {id:"ferri-tool-wall",name:"Tool wall",anchor:{x:490,y:170},interactionPoints:[{x:480,y:432},{x:564,y:432}],layer:"background",verbs:["LOOK","USE"]},
