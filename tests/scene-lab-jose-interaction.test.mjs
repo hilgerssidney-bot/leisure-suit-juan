@@ -38,11 +38,27 @@ test('José TALK opens a choice-driven conversation with the established Rosewat
 });
 
 test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
-  assert.match(lab, /function renderJoseChoices\(message=.*speaker='JOSE'/);
-  assert.match(lab, /sayJoseDialogue\(playerLine,'JUAN'\)/);
-  assert.match(lab, /function showJoseReply\(joseReply\)/);
-  assert.match(lab, /sayJoseDialogue\(joseReply,'JOSE'\)/);
-  assert.match(lab, /renderJoseChoices\('','JUAN'\)/);
-  assert.match(lab, /textContent='Choose a reply'/);
+  assert.match(lab, /function showJoseChoices\(\)/);
+  assert.match(lab, /appendJoseTurn\('JUAN'/);
+  assert.match(lab, /appendJoseTurn\('JOSE'/);
+  assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
+  assert.match(lab, /function openJoseConversation\(/);
+  assert.match(lab, /textContent='Choose another question'/);
   assert.match(lab, /textContent='Continue'/);
+});
+
+test('José dialogue floater includes speaker portraits, labelled turns and embedded response choices', () => {
+  assert.match(lab, /appendJoseTurn\(speaker,line\)/);
+  assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
+  assert.match(lab, /name\.textContent=speaker==='JUAN'\?'JUAN':'JOSÉ'/);
+  assert.match(lab, /joseDialogue\.append\(choices\)/);
+  assert.match(lab, /#jose-dialogue \.dialogue-turn img/);
+});
+
+test('Asking for an exotic tool triggers José stockroom walk and separate Juan/José dialogue', () => {
+  assert.match(lab, /stockroom:true/);
+  assert.match(lab, /runtimeSceneActions\.execute\(sceneIds\[scene\],'fake-request-jose'/);
+  assert.match(lab, /runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose'/);
+  assert.match(lab, /appendJoseTurn\('JUAN','“'\+result\.requestDialogue\.juanLine/);
+  assert.match(lab, /appendJoseTurn\('JOSE',result\.requestDialogue\.joseLine/);
 });
