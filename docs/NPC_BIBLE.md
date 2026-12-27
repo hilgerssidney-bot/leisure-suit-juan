@@ -544,6 +544,15 @@ Copy this section for each new NPC.
 
 
 ### José — one-time stockroom distraction rule (27 Dec 2026)
+
+### José — approved walking-frame face swap (27 Dec 2026)
+- User approved the four-frame face-swapped right-facing walking proof.
+- The original idle master remains unchanged and is the facial identity source. The user's four side-view walk poses remain the body/limb sources.
+- Four separate transparent RGBA PNGs are packaged at `assets/characters/jose/walk/right/jose-walk-right-01.png` through `-04.png` in `Jose_Walk_Animation_v01_Upload.zip`.
+- Canonical Ferri Interior scene data now declares these four files as José's `walkFrames`, with `frameMs: 180`. The existing runtime actor renderer already supports walking frame arrays and mirrors the right-facing cycle when moving left.
+- Runtime config commit: `d4da0a5c`. Asset ZIP is prepared but must still be uploaded to the game's asset store at the exact paths above. Until that upload is complete, the animation cannot render in the live game.
+- This is the first approved walking cycle, not a talk animation or stockroom walk script. José's roaming remains disabled; movement choreography is a separate gameplay task.
+
 - Juan may choose any one tool in Ferri as the target of his theft attempt.
 - A fake customer request sends José into the stockroom, creating one opportunity only. The opportunity is consumed globally regardless of which tool Juan selected.
 - It must remain spent across scene exits/re-entry and save/load.
