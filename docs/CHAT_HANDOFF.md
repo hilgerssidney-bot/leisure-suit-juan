@@ -2701,3 +2701,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Goose eggs, dummies/mannequins/decoys, costume pieces, animal-related objects and local curiosities are creative prompts, not yet canon items or approved puzzle solutions.
 - Next: audit every active scene; establish a canonical item registry; design one fully documented multi-step crafting puzzle; then inspect current inventory/runtime architecture before implementing generic item-combination support. Test persistence, duplicate prevention, wrong combinations and softlock safety.
 - Do not silently decide the Garden pot item conflict, Clara's drink recipe, Brass-key acquisition or Ferri item uses as part of this broader strategy.
+
+
+## Ferri exit return position — 27 Dec 2026
+
+- User supplied the updated Ferri exterior artwork and requested Juan to appear in front of the exit when leaving Ferri.
+- Moved exterior entry point `from-interior` from the old left display-window location `(245,455)` to the pavement in front of the central double doors `(690,455)`, facing up.
+- Moved the exterior Ferri entrance hotspot, object anchor/approaches and `exit-ferri-interior` bounds to the central double-door artwork. Door bounds `(480,135,410,290)`; approach points `(650,455)` and `(730,455)`.
+- Updated `tests/navigation.test.mjs` to assert the authored entry is on the pavement in front of the door and reachable via the scene navigator.
+- Source commit `4fe8e8f0`; regression test commit `2118e7fd`. Validation workflow #658 and Pages deployment #1876 were queued at handoff. Verify both before claiming deployment. Browser visual QA remains required.
