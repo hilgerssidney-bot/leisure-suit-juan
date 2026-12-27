@@ -12,7 +12,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,4,'only the four approved Villena scenes remain');
+  assert.equal(scenes.length,6,'four active Villena scenes plus the two Ferri draft scenes');
   assert.equal(scenes.some(scene=>scene.id==='el-pirata'),false,'El Pirata is fully removed from the canonical scene registry');
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
@@ -93,7 +93,7 @@ test('canonical world-location metadata classifies all scenes and registers only
   const outside=scenes.find(item=>item.id==='outside-juans-garden');
   assert.ok(outside.entryPoints.some(point=>point.id==='from-juans-garden'&&point.x===505&&point.y===500&&point.facing==='down'),'Sergio return must reuse the exact existing Outside Juan’s Garden arrival anchor');
   assert.ok(outside.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x===800&&point.y===500&&point.facing==='right'),'Patinete arrival must use the authored scooter approach anchor, not the garden-gate entry');
-  assert.deepEqual(JSON.parse(JSON.stringify(outside.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(outside.worldLocation.scooterAccess,true);
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
@@ -102,6 +102,16 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.equal(outside.scooter.approach.x,800);
   assert.equal(outside.scooter.approach.y,500);
   for(const id of ['bedroom','living-room','juans-garden']) assert.equal(scenes.find(item=>item.id===id).worldLocation.scooterAccess,false);
+  const ferri=scenes.find(item=>item.id==='ferri-exterior');
+  const ferriInterior=scenes.find(item=>item.id==='ferri-interior');
+  assert.equal(ferri.worldLocation.id,'ferri');
+  assert.equal(ferri.worldLocation.scooterAccess,true);
+  assert.ok(ferri.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x>700));
+  assert.equal(ferri.scooter.position.x,850);
+  assert.ok(ferri.exits.some(exit=>exit.destinationSceneId==='ferri-interior'));
+  assert.ok(ferriInterior.exits.some(exit=>exit.destinationSceneId==='ferri-exterior'));
+  assert.equal(ferriInterior.worldLocation.scooterAccess,false);
+
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
