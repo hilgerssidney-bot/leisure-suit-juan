@@ -1,3 +1,12 @@
+## NPC interaction and José stockroom test build — 27 Dec 2026
+
+- Character approach candidates now use left/right positions with 104–140px separation at the NPC foot anchor. The existing pathfinder still chooses among reachable side positions; no front/back candidates are offered for NPCs.
+- Speaker portrait visibility is explicitly restored for non-system speakers. José LOOK/TALK uses his uploaded idle master artwork as the portrait. LOOK remains in the lower text box; TALK remains in the upper floating dialogue overlay.
+- José's scripted sequence now supports multiple outbound waypoints, hides him fully during the five-second stockroom wait, then unhides him for the return to his exact starting position/facing. His authored counter clip remains active during the visible approach, so he is occluded by the counter rather than drawn over it.
+- Ferri distraction route test waypoints: (535,405) → (590,405) → (680,405) → (710,365), followed by full hide for 5 seconds and return. This is a first test route, not visually approved; verify it against the actual stockroom doorway. If the route is visibly wrong, adjust authored waypoints and occlusion geometry, not by bypassing the counter clip.
+- Commits: actor sequence 3db763d3, hidden timer fix 2476ac1f, Ferri route 8124b507, side spacing/portrait visibility 584593ad, counter occlusion fe28cc0a.
+- Test/deploy workflows and live visual QA are pending.
+
 ## José Ferri stockroom route visual requirement — 27 Dec 2026
 
 - User clarification: José must leave from behind the counter to enter the stockroom. His scripted route must use the staff-side access, not cross the customer side or pass through the counter.
