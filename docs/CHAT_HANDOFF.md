@@ -1,3 +1,13 @@
+## Save to Gameplay controls across Scene Lab editors — 27 Dec 2026
+
+- Added a consistent `SAVE TO GAMEPLAY` action to Exit Editor, Avoid/Collision Editor and Character Scale.
+- Each action first saves that editor's current data to the existing protected Cloudflare scene draft, then calls authenticated `POST /__updates/api/scenes/:sceneId/publish`.
+- Worker writes a per-scene `scene-gameplay:v1:<sceneId>` published payload consolidating exits, collision obstacles, depth scaling, world-location and scooter metadata from the saved draft stores. Existing draft keys remain intact.
+- Publish requires the existing Upload Manager password/cloud connection. The action reports the result and timestamp; no JSON export or manual file handling is needed.
+- Added regression coverage asserting all three editors expose the action and the Worker publication endpoint exists.
+- Important limitation: this change creates the gameplay publication record in Cloudflare. The current game runtime has not yet been wired to fetch/apply `scene-gameplay:v1` at scene load, so do not claim that published changes are already visible in gameplay until that runtime reader is implemented and tested.
+- Commits: Worker `150fb67`; Exit Editor `1d81cce`; Collision Editor `dfe252b`; Scale editor `f780d2d`; tests `0887f97`. CI/deployment pending.
+
 ## All NPC speech uses separate dialogue overlay — 27 Dec 2026
 
 - Expanded the MariCarmen correction to cover every named NPC speech path, not only ambient pools and branching dialogue.
