@@ -2621,3 +2621,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Runtime hotspot hit testing now supports excluding IDs; `hitAt()` excludes only Sergio's static hotspot in Juan's Garden when persistent flag `sergioDeparted` is true. Other Garden hotspots and Sergio's normal pre-departure interaction remain unchanged. The flag is already restored on save/load.
 - Added regression coverage for excluded character hotspots while preserving canonical scene data.
 - Code/test commits: pending CI and deployment.
+
+
+## Exit Editor hotspot synchronization fix — 27 Dec 2026
+
+- Root cause: Game Runtime loaded published scene snapshots asynchronously, but constructed `runtimeHotspots` immediately from the pre-publication Scene Registry. The startup input gate waited for scene loading, yet the hotspot array was never rebuilt. Exit rectangles could therefore be current while clickable hotspot geometry remained stale.
+- `js/scene/runtime-hotspot-adapter.js` now matches each authored exit rectangle to its overlapping hotspot and copies the exact `bounds` geometry into that hotspot (including clearing stale sub-regions for the matched doorway rectangle). This makes the Exit Editor rectangle authoritative for the clickable exit target without changing the authored approach points.
+- `index.html` rebuilds all runtime hotspots after published scene data has settled, before gameplay input is enabled.
+- Added regression coverage in `tests/runtime-hotspot-adapter.test.mjs`: a simulated published Ferri interior exit with changed bounds must move the clickable hotspot exactly and stop clicks in the stale area.
+- Commits: adapter `2b712523e959bca105e83aaf35df7b754d62ea5c`; runtime `2ee2724d76235ef7656ce312b4a6a798a1aff638`; test `a5a60df2755ba156c067508c71ba63d952a772de`.
+- Validation workflow #630 and Pages deployment #1811 were triggered by the test commit and were still running at the time of this note. Do not mark the fix deployed or verified until their results are checked.
+- Live Cloudflare published Ferri snapshots could not be fetched from this environment, so their current authored coordinates and the live doorway appearance still need browser verification. No existing Exit Editor rectangles were changed.
