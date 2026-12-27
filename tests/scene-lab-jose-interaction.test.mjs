@@ -36,3 +36,13 @@ test('José TALK opens a choice-driven conversation with the established Rosewat
   assert.match(lab, /trade you one proper tool/);
   assert.match(lab, /contextMenu\.dataset\.conversation='jose'/);
 });
+
+test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
+  assert.match(lab, /function renderJoseChoices\(message=.*speaker='JOSE'/);
+  assert.match(lab, /sayJoseDialogue\(playerLine,'JUAN'\)/);
+  assert.match(lab, /function showJoseReply\(joseReply\)/);
+  assert.match(lab, /sayJoseDialogue\(joseReply,'JOSE'\)/);
+  assert.match(lab, /renderJoseChoices\('','JUAN'\)/);
+  assert.match(lab, /textContent='Choose a reply'/);
+  assert.match(lab, /textContent='Continue'/);
+});
