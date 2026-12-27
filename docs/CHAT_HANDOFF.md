@@ -3003,3 +3003,11 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - This is an initial playable conversation entry, not the complete finalized José/Clara branching quest. Remaining cocktail ingredients, the complete emotional branch and final crowbar/lending details remain unresolved in the bibles. Do not invent them.
 - Regression test added for the choice menu and Rosewater barter. Source commit: `4f1b646ce0742d387893494c0094e8f527c2118a`; test commit: `6171262a714de866a4dc6d1db4fbd9ec8437f3af`.
 - Browser QA and deployment confirmation pending.
+
+## José/ Juan dialogue speaker separation — 27 Dec 2026
+
+- User caught a serious presentation error in the first José choice menu: José's reply remained in the top dialogue panel while Juan's response options were displayed, and the speaker portrait/name could imply the wrong person was speaking.
+- Reworked the conversation into explicit turns: José's line with José speaker identity; Juan's selected response with Juan speaker identity and a Continue action; José's reply with José identity and a separate Choose a reply action; only then are Juan's next choices shown. The dialogue overlay is hidden while Juan is choosing, and the speaker portrait is switched to Juan.
+- Goodbye is now also a proper Juan line followed by José's farewell, rather than silently ending without showing Juan's line.
+- Regression tests assert sequential presentation and matching speaker identities. Commits: `17187db7`, `ca32b5aa`, `5be6c49c`, `8e0f104c`.
+- CI/deployment for this correction must pass before calling it delivered. Browser visual QA remains outstanding.
