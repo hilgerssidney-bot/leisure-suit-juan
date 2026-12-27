@@ -36,7 +36,7 @@
       this.panel=document.createElement('section');this.panel.id='exit-editor';this.panel.innerHTML=
         '<div class="exit-head"><strong>EXIT EDITOR</strong><span id="exit-count">0 exits</span></div>'+
         '<div class="exit-actions"><button type="button" id="exit-draw">＋ DRAW EXIT</button><button type="button" id="exit-delete" disabled>DELETE SELECTED</button><button type="button" id="exit-copy">COPY PROJECT PATCH</button><button type="button" id="exit-export">DOWNLOAD BACKUP</button></div>'+
-        '<div class="exit-cloud"><label for="exit-cloud-password">CLOUD DRAFT SYNC · Upload Manager password</label><input id="exit-cloud-password" type="password" autocomplete="current-password" placeholder="Connect to cloud drafts"><button type="button" id="exit-cloud-connect">CONNECT CLOUD SAVE</button><span id="exit-cloud-status">Browser autosave active · cloud not connected</span></div>'+
+        '<div class="exit-cloud"><label for="exit-cloud-password">CLOUD DRAFT SYNC · Upload Manager password</label><input id="exit-cloud-password" type="password" autocomplete="current-password" placeholder="Connect to cloud drafts"><button type="button" id="exit-cloud-connect">CONNECT CLOUD SAVE</button><button type="button" id="exit-publish-game">SAVE TO GAMEPLAY</button><span id="exit-cloud-status">Browser autosave active · cloud not connected</span></div>'+
         '<p class="exit-help">Draw a rectangle over a physical exit. Tap an existing rectangle to select it; drag inside to move it, or drag an edge/corner handle to resize it. Changes autosave separately per scene. Unassigned exits remain incomplete.</p>'+
         '<div class="exit-fields">'+
         '<label>EXIT ID<input id="exit-id" autocomplete="off"></label><label>NAME<input id="exit-name" autocomplete="off"></label>'+
@@ -54,7 +54,7 @@
       this.$('exit-draw').addEventListener('click',()=>{this.enabled=!this.enabled;this.$('exit-draw').classList.toggle('active',this.enabled);this.$('exit-draw').textContent=this.enabled?'CANCEL DRAW':'＋ DRAW EXIT';this.onStatus(this.enabled?'Exit drawing enabled. Drag over an exit on the scene.':'Exit drawing cancelled.');});
       this.$('exit-delete').addEventListener('click',()=>this.removeSelected());
       this.$('exit-copy').addEventListener('click',()=>this.copyProjectPatch());
-      this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());
+      this.$('exit-cloud-connect').addEventListener('click',()=>this.connectCloud());this.$('exit-publish-game').addEventListener('click',()=>this.publishGameplay());
       this.$('exit-export').addEventListener('click',()=>this.exportData());
       ['id','name','destination','entry','type','travel','direction','availability','feedback','discovery','flags'].forEach(k=>this.$('exit-'+k).addEventListener('change',()=>this.updateFromFields()));
       this.$('exit-destination').addEventListener('change',()=>{this.populateEntries();this.updateFromFields()});
@@ -81,6 +81,12 @@
       }catch(error){this.cloudReady=false;this.cloudPassword='';this.cloudStatus('Cloud connection failed · '+error.message);}
     }
     cloudStatus(message){this.$('exit-cloud-status').textContent=message;}
+    async publishGameplay(){
+      if(!this.cloudPassword){this.cloudStatus('Connect to Cloud first, then Save to Gameplay.');return}
+      this.cloudStatus('Saving exits and publishing this scene to gameplay…');
+      try{const saved=await this.cloudRequest('PUT');if(!saved.ok)throw new Error(saved.error);const response=await root.fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/scenes/'+encodeURIComponent(this.scene.id)+'/publish',{method:'POST',headers:{'x-asset-admin-password':this.cloudPassword,'content-type':'application/json'},body:JSON.stringify({})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Publish failed');this.cloudStatus('Saved to Gameplay · '+this.scene.name+' · '+data.publishedAt);}catch(error){this.cloudStatus('Gameplay save failed · '+error.message);}
+    }
+
     async cloudRequest(method){
       const response=await root.fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/__updates/api/scenes/'+encodeURIComponent(this.scene.id),{method,headers:{'x-asset-admin-password':this.cloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({exits:cloneExits(this.scene.exits)}):undefined});
       let data={};try{data=await response.json()}catch{};return response.ok?{ok:true,...data}:{ok:false,error:data.error||('HTTP '+response.status)};
