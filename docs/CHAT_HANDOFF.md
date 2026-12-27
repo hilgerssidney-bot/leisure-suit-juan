@@ -3055,3 +3055,7 @@ User approved the love-potion story direction. Juan gathers four ingredients to 
 - Crowbar: lift the Garden flowerpot to reveal the Ring underneath. The flowerpot find is the Ring, not the previously documented old metal key fob.
 - Carving tool: use on the Kayak Paddle to turn it into the Moros Spoon.
 - Both links are approved puzzle canon. Exact item IDs, interaction wording and the Moros Spoon's later purpose remain TBD. Add implementation and test coverage when these item-use chains are built.
+
+## Bucket + Rope ingredient use approved — 27 Dec 2026
+
+Juan will use the Bucket and Rope together to lower the bucket into a water source and collect saltwater. An aquarium is one possibility, but exact location/source is intentionally undecided. The ingredient is saltwater, not dry salt. Do not implement or assign a scene until the user chooses the location.
