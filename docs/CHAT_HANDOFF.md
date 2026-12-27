@@ -1,3 +1,11 @@
+## Outside Garden high-click boundary correction — 27 Dec 2026
+
+- User reports Juan can still walk high in Outside Juan's Garden.
+- Found a narrow 20px gap between the authored wall obstacle ending at y=345 and street walkable polygon beginning at y=365. This was smaller than the player collision radius and left the floor/wall transition ambiguous.
+- Extended the wall/gate collision polygon to y=385 and moved the street walkable polygon start to y=385. With the 12px actor radius, valid foot anchors begin at approximately y=397.
+- Added regression test: high destination resolves to the street floor and every path point remains walkable.
+- Commit: `7d089cd` scene boundary; `7e447da` test. CI/deployment pending.
+
 ## Freeform polygon collision authoring — 27 Dec 2026
 
 - Extended Scene Lab Avoid / Collision Editor with `DRAW POLYGON` alongside `DRAW RECTANGLE`.
