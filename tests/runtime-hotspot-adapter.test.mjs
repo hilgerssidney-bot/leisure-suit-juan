@@ -103,7 +103,7 @@ test('published Exit Editor rectangles become the exact clickable hotspot geomet
  const interior=scenes.find(s=>s.id==='ferri-interior');
  const published=JSON.parse(JSON.stringify(interior));
  published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
- const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published);
+ const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published,undefined,{syncExitBounds:true});
  const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
  assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[145,105,118,286]);
  assert.equal(adapter.hitTest(hotspots,200,200).id,'ferri-interior-exit');
