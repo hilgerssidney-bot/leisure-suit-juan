@@ -124,3 +124,15 @@ test('actor filter lets Scene Lab use the shared renderer without duplicating sp
  const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='room'?{...scene,characters:[...scene.characters,{id:'jose',enabled:true,spawn:{x:430,y:415},sprite:{idle:'jose.png'}}]}:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage,actorFilter:def=>def.id==='jose'});
  assert.deepEqual(Array.from(actors.load('room'),a=>a.def.id),['jose']);
 });
+
+test('shared renderer composites an approved idle-head crop over each walking body frame',()=>{
+ const overlayScene={id:'overlay',size:{width:960,height:540},depth:{npcScaleMultiplier:1},characters:[{id:'jose',enabled:true,spawn:{x:100,y:100,facing:'right'},roaming:{enabled:false},sprite:{idle:'approved-idle.png',walkFrames:['walk-body.png'],headOverlay:{source:'idle',sourceRect:{x:10,y:12,width:30,height:40},destRect:{x:20,y:8,width:30,height:40}}},scale:{height:100}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='overlay'?overlayScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const actor=actors.load('overlay')[0];actor.walking=true;
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...args)=>calls.push(args)};
+ actors.draw(ctx,'overlay',()=>1);
+ assert.equal(calls.length,2,'body frame followed by approved idle-head overlay');
+ assert.equal(calls[0][0].src,'/walk-body.png');
+ assert.equal(calls[1][0].src,'/approved-idle.png');
+ assert.deepEqual(Array.from(calls[1].slice(1,5)),[10,12,30,40]);
+});
