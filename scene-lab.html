@@ -29,7 +29,7 @@ button.active .verb-mark{color:#382536}
 .item-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden}.item-btn img{display:block;width:80%;height:80%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #000b)}.item-btn span{display:block;max-width:100%;font-size:clamp(7px,1vw,10px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty-slot{width:22%;height:100%;background:transparent;border:0;display:block;pointer-events:none}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 canvas{display:block;width:100%;height:auto;image-rendering:auto;cursor:crosshair}
-#jose-dialogue{position:absolute;z-index:12;left:50%;top:5%;transform:translateX(-50%);width:min(72%,650px);padding:12px 18px;background:linear-gradient(180deg,#30203deF,#140d1ded);border:2px solid #d8b46b;box-shadow:0 5px 18px #000b,inset 0 0 0 1px #fff2;color:#fff0d0;font:15px/1.5 Georgia,serif;text-align:center;pointer-events:none;display:none}#jose-dialogue[aria-hidden="false"]{display:block}
+#jose-dialogue{position:absolute;z-index:18;left:50%;top:2.5%;transform:translateX(-50%);width:min(82%,760px);max-height:68%;overflow:auto;padding:10px 14px;background:linear-gradient(180deg,#30203df5,#140d1df2);border:2px solid #d8b46b;box-shadow:0 5px 18px #000d,inset 0 0 0 1px #fff2;color:#fff0d0;font:14px/1.4 Georgia,serif;text-align:left;display:none;pointer-events:auto}#jose-dialogue[aria-hidden="false"]{display:block}#jose-dialogue .dialogue-turn{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:5px 2px;border-bottom:1px solid #80613d}#jose-dialogue .dialogue-turn img{width:54px;height:58px;object-fit:cover;object-position:50% 0%;border:1px solid #d8b46b;background:#24172a}#jose-dialogue .dialogue-speaker{display:block;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;margin-bottom:3px}#jose-dialogue .dialogue-line{font:14px/1.35 Georgia,serif;color:#fff0d0}#jose-dialogue .dialogue-choices{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}#jose-dialogue .dialogue-choices button{background:linear-gradient(180deg,#493653,#261a32);border:1px solid #9a7040;color:#fff0d0;padding:7px 10px;font:12px Georgia,serif;cursor:pointer}#jose-dialogue .dialogue-choices button:hover{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)}
 #context-menu{position:absolute;z-index:20;min-width:170px;max-width:min(240px,80%);padding:5px;background:linear-gradient(145deg,#49304f,#1a1025);border:2px solid #d8b46b;box-shadow:0 6px 18px #000c,inset 0 0 0 1px #fff2}#context-menu[hidden]{display:none}#context-menu .menu-heading{padding:5px 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:1.5px;border-bottom:1px solid #80613d}#context-menu button{display:block;width:100%;margin:2px 0;text-align:left;background:linear-gradient(180deg,#493653,#261a32);border:1px solid transparent;padding:8px 10px;font:12px Georgia,serif}#context-menu button:hover,#context-menu button:focus{border-color:#e8c879;background:linear-gradient(180deg,#76547f,#382445)} #hover-name{position:absolute;display:none;pointer-events:none;background:linear-gradient(#49304f,#1a1025);border:1px solid var(--gold);outline:1px solid #241528;color:#fff0c9;padding:5px 9px;font:12px Georgia,serif;z-index:4;white-space:nowrap;box-shadow:0 3px 9px #000b}
 #controls{position:relative;width:100%;aspect-ratio:1672/237;margin-top:8px;background:#21132b url('assets/interface-panel.png?v=20261219-juan-v3') center/100% 100% no-repeat;border:1px solid #9a7040;box-shadow:0 4px 12px #0009;overflow:hidden}
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
@@ -506,59 +506,48 @@ labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value)
 function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isMari=name==='MARICARMEN',isSergio=name==='SERGIO',isJose=name==='JOSE';const who=isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':isJose?'JOSÉ':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:isSergio?portraitSergio.src:isJose?portraitJose.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBobi?'50% 100%':isNigel?'50% 50%':isJose?'50% 0%':'50% 10%';portrait.style.objectFit='cover'}
 const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
-function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
-function renderJoseChoices(message='José: “Buenas, Juan. What can I do for you?”',speaker='JOSE'){
- if(message)sayJoseDialogue(message.replace(/^José:\\s*/,''),speaker);else{if(joseDialogue)joseDialogue.setAttribute('aria-hidden','true');setSpeaker(speaker);status.textContent='';}
- contextMenu.replaceChildren();
- contextMenu.dataset.conversation='jose';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
- const choices=[
-  {label:'I need a tool.',line:'“I need a tool.”',reply:'“Maybe we can help each other. I have something special in mind for Clara.”'},
-  {label:'Tell me about Clara.',line:'“You mentioned Clara. What is going on?”',reply:'“I would like to do something special for her. I have been thinking about making her a rather unusual cocktail.”'},
-  {label:'What do you need?',line:'“What do you need from me?”',reply:'“Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.”'},
-  {label:'Goodbye.',line:'“I should get going.”',reply:'“Hasta luego, Juan.”'}
+function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn(speaker,s)}}
+function appendJoseTurn(speaker,line){
+ const row=document.createElement('div');row.className='dialogue-turn';
+ const image=document.createElement('img');image.alt=speaker==='JUAN'?'Juan':'José';image.src=speaker==='JUAN'?portraitJuan.src:portraitJose.src;row.append(image);
+ const copy=document.createElement('div');const name=document.createElement('span');name.className='dialogue-speaker';name.textContent=speaker==='JUAN'?'JUAN':'JOSÉ';const words=document.createElement('div');words.className='dialogue-line';words.textContent=line;copy.append(name,words);row.append(copy);joseDialogue.append(row);
+}
+function showJoseChoices(){
+ const choices=document.createElement('div');choices.className='dialogue-choices';
+ const options=[
+  {label:'I need a tool.',line:'I need a tool.',stockroom:true},
+  {label:'Tell me about Clara.',line:'You mentioned Clara. What is going on?',reply:'I would like to do something special for her. I have been thinking about making her a rather unusual cocktail.'},
+  {label:'What do you need?',line:'What do you need from me?',reply:'Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.'},
+  {label:'Goodbye.',line:'I should get going.',reply:'Hasta luego, Juan.'}
  ];
- choices.forEach(choice=>{
-  const button=document.createElement('button');button.type='button';button.textContent=choice.label;
+ options.forEach(option=>{
+  const button=document.createElement('button');button.type='button';button.textContent=option.label;
   button.addEventListener('click',()=>{
-   if(!choice.reply){
-    contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;
-    sayJoseDialogue('“Hasta luego, Juan.”','JOSE');return;
+   choices.remove();
+   appendJoseTurn('JUAN','“'+option.line+'”');
+   if(option.stockroom){
+    const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
+    const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say:()=>{}});
+    if(result.requestDialogue){
+     appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\\s*/,'' )||'I will check the stockroom.');
+     const note=document.createElement('div');note.className='dialogue-choices';const done=document.createElement('button');done.type='button';done.textContent='Continue';done.addEventListener('click',()=>{note.remove();joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});note.append(done);joseDialogue.append(note);
+    }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');}
+    else appendJoseTurn('JOSE','I will check the stockroom.');
+    return;
    }
-   showJosePlayerLine(choice.line,choice.reply);
+   appendJoseTurn('JOSE','“'+option.reply+'”');
+   const next=document.createElement('div');next.className='dialogue-choices';const button=document.createElement('button');button.type='button';button.textContent='Choose another question';button.addEventListener('click',()=>{next.remove();showJoseChoices()});next.append(button);joseDialogue.append(next);
   });
-  contextMenu.append(button);
+  choices.append(button);
  });
- contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+ joseDialogue.append(choices);
 }
-function showJoseReply(joseReply){
- sayJoseDialogue(joseReply,'JOSE');
- contextMenu.replaceChildren();
- contextMenu.dataset.conversation='jose';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JOSÉ';contextMenu.append(heading);
- const next=document.createElement('button');next.type='button';next.textContent='Choose a reply';
- next.addEventListener('click',()=>{
-  if(joseDialogue)joseDialogue.setAttribute('aria-hidden','true');
-  setSpeaker('JUAN');
-  renderJoseChoices('','JUAN');
- });
- contextMenu.append(next);
- contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+function openJoseConversation(message='Buenas, Juan. What can I do for you?'){
+ if(!joseDialogue)return;
+ joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
+ appendJoseTurn('JOSE',message.replace(/^José:\\s*/,'' ));
+ showJoseChoices();
 }
-function showJosePlayerLine(playerLine,joseReply){
- sayJoseDialogue(playerLine,'JUAN');
- contextMenu.replaceChildren();
- contextMenu.dataset.conversation='jose';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
- const next=document.createElement('button');next.type='button';next.textContent='Continue';
- next.addEventListener('click',()=>{
-  if(joseReply===null){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;return;}
-  showJoseReply(joseReply);
- });
- contextMenu.append(next);
- contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
-}
-function openJoseConversation(message='Buenas, Juan. What can I do for you?'){renderJoseChoices(message)}
 
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
