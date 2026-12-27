@@ -35,10 +35,11 @@ test('draw keeps the transparent source aspect ratio and anchors the feet',()=>{
   let args;
   const drawn=animation.draw({drawImage:(...values)=>{args=values;}},{centerX:400,footY:500,height:362});
   assert.equal(drawn,true);
-  assert.equal(args[1],332);
-  assert.equal(args[2],138);
-  assert.equal(args[3],136);
-  assert.equal(args[4],362);
+  const scaledHeight=362*.9,width=scaledHeight*272/724;
+  assert.ok(Math.abs(args[1]-(400-width/2))<1e-9);
+  assert.ok(Math.abs(args[2]-(500-scaledHeight))<1e-9);
+  assert.ok(Math.abs(args[3]-width)<1e-9);
+  assert.equal(args[4],scaledHeight);
 });
 
 test('draw safely skips frames that have not loaded yet',()=>{
