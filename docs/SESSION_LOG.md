@@ -412,3 +412,15 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Fixed MariCarmen glamour walk: fourth argument is now duration in ms (760), with timed interpolation and deterministic completion into glamour idle.
 - Validation run #512: success. Deploy run #1574: success. Browser QA remains pending.
 - User proposed a Scene Lab Dialogue Manager for editing, adding and removing responses and attaching events to responses. Recorded as next planned tool, implementation deferred until validation repair is accepted.
+
+
+## 2026-12-27 — Scene Lab publisher audit and cleanup
+
+- Re-read current GitHub `main`, Project Memory, Chat Handoff, Open Tasks, Scene Bible, NPC Bible and Session Log. Confirmed the source, not the older handoff claim, still contained per-editor gameplay publish controls in Exit and Avoid/Collision plus an orphaned scale publisher function.
+- Removed those duplicate gameplay-publish paths while preserving the per-editor Cloud draft connect/load/save controls. The central Scene Publish panel remains the only gameplay-publish action.
+- Updated `tests/scene-exit-editor.test.mjs` to assert the central publisher and reject obsolete per-editor gameplay-publish controls.
+- Commits: `85ed545e` test; `c376057d` Exit Editor; `7ea75c15` Avoid Editor; `c10e9f38` Scene Lab scale cleanup.
+- Validation run `52102492455`: success, 202/202 tests passed. Pages deployment run `52102492417`: success.
+- Worker production deployment was not initiated. Its workflow is manual-only and requires `deploy_production=true`; production API availability is not proven by Pages deployment.
+- Could not independently fetch the live Pages/Worker endpoints in this session. Garden published-record readback, autosave/publish round trip and visual Game Runtime collision QA remain open.
+- No authored scene collision coordinates, character IDs, dialogue branches or NPC bible decisions were changed.
