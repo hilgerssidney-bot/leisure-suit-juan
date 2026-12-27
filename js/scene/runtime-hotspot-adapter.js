@@ -32,7 +32,7 @@
     });
     return hotspots;
   }
-  function buildRuntimeHotspots(sceneId,sceneDefinition,legacyHotspots){
+  function buildRuntimeHotspots(sceneId,sceneDefinition,legacyHotspots,{syncExitBounds:useExitBounds=false}={}){
     if(!sceneId||!sceneDefinition||sceneDefinition.id!==sceneId)throw new Error("A matching canonical scene definition is required");
     if(legacyHotspots===undefined){
       const result=(sceneDefinition.hotspots||[]).map(source=>{
@@ -43,7 +43,7 @@
           regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
           stateKey:source.stateKey,lookState:source.lookState,actions:{...(source.actions||{})},itemActions:{...(source.itemActions||{})},source:'scene-registry',canonicalId:source.id};
       });
-      return syncExitBounds(sceneDefinition,result);
+      return useExitBounds?syncExitBounds(sceneDefinition,result):result;
     }
     if(!Array.isArray(legacyHotspots))throw new Error("Legacy hotspot descriptors must be an array");
     const canonicalById=new Map((sceneDefinition.hotspots||[]).map(h=>[h.id,h]));
