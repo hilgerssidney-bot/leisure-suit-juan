@@ -148,7 +148,21 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;pendingInteraction=null;},
  onLock:()=>{patineteInputLocked=true;walking=false;path=[];pendingInteraction=null;document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
- onComplete:()=>{renderInventory();updateHud();say('Journey complete. '+flags.patineteCredits+' rides remaining.');},
+ onComplete:result=>{
+  const destinationLocation=patineteWorldBuild.world.get(result.destinationLocationId);
+  const destinationScene=destinationLocation&&sceneRegistry.get(destinationLocation.sceneId);
+  const arrivalPoint=result.plan.arrival.anchor;
+  const entryPoint=destinationScene?.entryPoints?.find(point=>point.x===arrivalPoint.x&&point.y===arrivalPoint.y);
+  if(destinationScene&&entryPoint&&transitionToScene(destinationScene.id,entryPoint.id)){
+   if(destinationScene.scooter?.present&&destinationScene.scooter.approach){
+    x=destinationScene.scooter.approach.x-55;y=destinationScene.scooter.approach.y;
+    targetX=x;targetY=y;facing='left';path=[];walking=false;
+   }
+  }else{
+   say('The ride finished, but the destination scene could not be activated.','SYSTEM');
+  }
+  renderInventory();updateHud();say('Journey complete. '+flags.patineteCredits+' rides remaining.');
+ },
  onError:error=>say('Patinete unavailable: '+(error.message||String(error)))
 });
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
