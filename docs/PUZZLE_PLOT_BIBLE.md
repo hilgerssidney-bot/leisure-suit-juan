@@ -324,3 +324,34 @@ For each major story beat, record:
 - Unpaid merchandise is still confiscated when Juan attempts to leave Ferri. Confiscation does not clear the distraction-used or tool-attempt flags.
 - Ride animation render height is now 90% of its prior configured height; walking Juan remains unchanged.
 - Current limitation: José's generated concept artwork is not yet integrated as production sprite frames or a walking actor. The current stockroom beat is represented by narrative feedback and persistent flags; do not describe it as a completed visible walk animation.
+
+
+### PZ-005 — Moros y Cristianos knight outfit
+
+**Status:** Approved as a separate quest concept; detailed puzzle design and implementation pending.
+
+**Goal**
+- Juan must assemble a recognisable knight's outfit so he can participate in the Moros y Cristianos parade and complete a mission.
+
+**Approved Ferri contribution (maximum two items)**
+- Metal Bucket: repurposed as the helmet blank.
+- Hammer: used to beat and shape the bucket into a wearable helmet.
+- These are the only two items for this quest that may come from Ferri. The Hammer's addition to Ferri stock still needs to be planned against the existing shop inventory and José's acquisition rules.
+
+**World scavenging**
+- Every other outfit component/material must be found or foraged elsewhere throughout Villena.
+- Exact components and scene placements are TBD. Do not assume the previous Christian-comparsa costume proposal, its green cape/black tunic/silver trousers, or any of its suggested locations are canon. The current direction is a knight's outfit.
+
+**Puzzle design still required**
+- Define the complete knight outfit silhouette and all required components.
+- Choose fair, discoverable sources around Villena for every non-Ferri component.
+- Define item-on-item crafting, intermediate helmet state, shaping interaction and final assembly.
+- Decide where Juan assembles the outfit and how the player learns each step.
+- Add clear LOOK/USE/COMBINE feedback, clues and anti-softlock checks.
+- Create inventory icons and visible Juan costume state/artwork, including the bucket-to-helmet crafting progression.
+- Define the parade entry interaction and the exact mission payoff.
+
+**Continuity boundaries**
+- Keep PZ-005 separate from José's ingredient barter and Clara's special drink quest.
+- Do not make any of the other Ferri tools required for this outfit.
+- Do not assign exact item IDs, scene sources, flags or recipes until authored and reviewed.
