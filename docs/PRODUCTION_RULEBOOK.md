@@ -589,3 +589,13 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - The lower speaker/status area remains reserved for cues, clues, observations, hints, game information and action feedback. It is not replaced by the dialogue overlay.
 - Dialogue content is data-driven through the shared Dialogue Engine. NPC-specific dialogue still requires authored content; never invent missing story branches or character facts.
 - QA must cover narrow mobile viewports, long NPC lines, 1–3 choices, conditional choices, player-response/continue sequencing, end conversation and no accidental scene interaction.
+
+
+## Scenic landmark continuity and variety — approved 27 Dec 2026
+
+- Do not require Villena Castle (Castillo de la Atalaya) to appear in the background of every exterior scene. The castle is a recognizable landmark and should appear only where the authored viewpoint, geography and composition make it naturally visible.
+- Some scenes may show the castle; other scenes may show a different relevant landmark, a local street/building silhouette, hills, rooftops, vegetation or no prominent landmark at all.
+- Choose background landmarks scene by scene, based on the location's intended viewpoint and visual storytelling. Preserve believable spatial continuity between connected scenes without forcing the same landmark into every composition.
+- A landmark's appearance, position, scale and visibility must be consistent with the scene viewpoint. Do not paste the castle into a scene merely as a generic Villena identifier.
+- Landmark choices are scene-art direction, not automatic gameplay connections or proof of geographic adjacency. Only user-approved/authored scene data establishes routes and location relationships.
+- Record each scene's approved distant-view landmarks in its Scene Bible entry or scene brief. Unknown views remain TBD rather than guessed.
