@@ -507,6 +507,28 @@ function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;c
 const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
 function sayJoseDialogue(s){setSpeaker('JOSE');status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
+function openJoseConversation(message='José: “Buenas, Juan. What can I do for you?”'){
+ setSpeaker('JOSE');
+ sayJoseDialogue(message);
+ contextMenu.replaceChildren();
+ contextMenu.dataset.conversation='jose';
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JOSÉ';contextMenu.append(heading);
+ const choices=[
+  {label:'I need a tool.',reply:'“A tool, eh? I could use a little help myself. I have something special in mind for Clara.”'},
+  {label:'Tell me about Clara.',reply:'“Clara… well, I would like to do something special for her. I am thinking of making her a rather unusual cocktail.”'},
+  {label:'What do you need?',reply:'“Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.”'},
+  {label:'Goodbye.',reply:null}
+ ];
+ choices.forEach(choice=>{
+  const button=document.createElement('button');button.type='button';button.textContent=choice.label;
+  button.addEventListener('click',()=>{
+   if(!choice.reply){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;say('José nods and turns his attention back to the shop.','JOSE');return;}
+   openJoseConversation(choice.reply);
+  });
+  contextMenu.append(button);
+ });
+ contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
 function showContextMenu(hit,isKey,clientX,clientY){
@@ -702,7 +724,7 @@ function objectAt(mx,my){if(sergioActive()){const sh=SERGIO_HEIGHT*SERGIO_SCALE_
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  if(hit?.id==='jose'&&!selectedItem&&verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isLabSceneObjectOpen}),'JOSE');return;}
- if(hit?.id==='jose'&&!selectedItem&&verb==='TALK'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());sayJoseDialogue(joseDef?.interaction?.talk||'José: “Buenas, Juan. What can I do for you?”');return;}
+ if(hit?.id==='jose'&&!selectedItem&&verb==='TALK'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation(joseDef?.interaction?.talk||'José: “Buenas, Juan. What can I do for you?”');return;}
 
  if(hit?.id==='sergio'&&!selectedItem&&verb==='TALK'){openSergioConversation();return;}
  if(hit?.id==='maricarmen'&&!selectedItem&&verb==='TALK'){openMariCarmenConversation();return;}
