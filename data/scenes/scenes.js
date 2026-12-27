@@ -43,9 +43,10 @@
         rect("potted-plant","Potted plant",0,0,105,145,"A leafy plant spilling over its ceramic pot.")
       ],
       exits:[{
-        id:"exit-01",name:"New exit",bounds:{x:842,y:111,width:103,height:251},
+        id:"exit-01",name:"Bedroom door",bounds:{x:842,y:111,width:103,height:251},
         destinationSceneId:"living-room",targetEntryPointId:"start",exitType:"door",
-        travelMode:"walk",directionality:"one-way",availability:"Always",
+        travelMode:"walk",directionality:"one-way",availability:"Requires the bedroom key",
+        requiresFlag:"roomkey",lockedFeedback:"The bedroom door is locked. Juan needs the brass key.",
         unavailableFeedback:"No go amigo"
       }],
       depth:{scaleByFootY:[{y:405,scale:.70},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]},
