@@ -2868,11 +2868,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Automated validation has not yet been confirmed for this commit. Live browser QA remains outstanding.
 
 
-## NPC animation workflow standardized; José is first proof case — 27 Dec 2026
+## NPC animation production and asset handoff correction — 27 Dec 2026
 
-- Added `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md` as the repeatable, gate-based workflow for every NPC animation set. It defines source lock, renderer calibration, method selection, one-frame visual proof package, explicit approval gate, batch production, frame QA, manifest, integration and status vocabulary.
-- Linked the pipeline from `docs/NPC_ASSET_PRODUCTION_STANDARD.md`. The existing source-lock and locked-head requirements remain mandatory.
-- José status: `SOURCE_NEEDED`. The actual approved idle master has not yet been positively located in the accessible Library/repository search. Do not substitute José v3 stylesheet, a previous rejected walk set, or another character's art.
-- The automated overlay test in commit `58bad8b21b759cd1d81d672a87868be0f308069f` is a fixture-based renderer test only. It is not a visual proof composite using José's actual approved artwork.
-- Next action: obtain/locate the exact approved José idle master, inspect and hash it, calibrate the crop and body canvas against the live renderer, produce the labelled one-frame proof package, then stop for explicit visual approval. No full walk batch before approval.
-- Pipeline commit: `535a04412cc9677f1d9c35424d63a30d07856d86`.
+- `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md` defines the repeatable, gate-based production workflow for every NPC animation.
+- **Mandatory binary-asset handoff:** prepare and validate an asset-only ZIP with exact project-relative `assets/...` paths; upload that ZIP to Dropbox `/Leisure Suit Juan/Deliverables/`; give the user the exact Dropbox file/path; the user imports it through the Production Upload Manager at https://leisure-suit-juan.hilgerssidney.workers.dev/__updates and explicitly confirms the listed destinations. Then verify per-file success in the manager and independently check the final asset URL/game rendering. A local sandbox download link is not a substitute for Dropbox delivery. A ZIP merely created in ChatGPT is NOT in the game asset store.
+- **Never ask the user to rebuild or re-explain this workflow.** Apply it automatically to every future character, scene, UI, audio or other binary game asset. Keep source-code changes in GitHub; never put code into the Upload Manager.
+- Distinguish these states in every handoff: `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MANAGER_IMPORTED`, `ASSET_URL_VERIFIED`, `IN_GAME_QA_PASSED`. Do not collapse them into “uploaded” or “done”.
+- **Correction to the previous chat response:** it claimed José's walk frames had been configured in `data/scenes/scenes.js` at commit `d4da0a5c...`. The current GitHub `main` source does not contain that claimed walk-frame configuration; the Ferri José definition still declares only the idle master. Treat that claimed runtime commit/integration as unverified and do not tell the user José's walk animation is wired into the game.
+- The ZIP `Jose_Walk_Animation_v01_Upload.zip` was generated as a local ChatGPT artifact, but it was not placed in Dropbox Deliverables and was not imported into the game's Cloudflare asset store. It is not in the live asset folder. Do not ask the user to import it until Dropbox delivery is actually completed.
+- The Upload Manager's actual storage is the Cloudflare Worker asset override store; GitHub source assets are fallback assets. Importing through the manager is a distinct step from placing the ZIP in Dropbox.
+- Current next action: deliver the ZIP to Dropbox Deliverables using the connected Dropbox upload action, then hand the user the manager import step. After import, add the runtime `walkFrames` mapping in GitHub, test, deploy and visually verify. Do not change runtime code ahead of the actual asset paths being available.
+- Pipeline and Upload Manager protocols: `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
