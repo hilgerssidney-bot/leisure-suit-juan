@@ -190,8 +190,8 @@ function makePath(tx,ty){
  if(!destination)return [];
  return navigator.findPath(def,{x,y},destination,{actorRadius:12});
 }
-function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
-function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
+function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
+function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
  const scrollInventory=direction=>{const step=Math.max(100,inventory.clientWidth*.72);inventory.scrollBy({left:direction*step,behavior:'smooth'});};
  inventoryPrev.addEventListener('click',()=>scrollInventory(-1));inventoryNext.addEventListener('click',()=>scrollInventory(1));
@@ -366,7 +366,7 @@ function useInventoryItem(item,hit){
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
- if(!gameplaySceneReady){say('Scene data is still loading. Please wait.');return}
+ if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
  const spots=approachPoints(hit,isKey);let best=null;
  for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
  if(!best){say('Juan cannot find a clear way to get close enough.');return}
@@ -378,7 +378,7 @@ function beginInteraction(hit,isKey){
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
 c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
- e.preventDefault();if(!gameplaySceneReady){say('Scene data is still loading. Please wait.');return}
+ e.preventDefault();if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
  const keyPickup=playerScenePickup(sceneIds[scene],'brass-key'),keyHit=!!(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
  const hit=hitAt(mx,my);
@@ -386,7 +386,7 @@ c.addEventListener('contextmenu',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
-if(!gameplaySceneReady){say('Scene data is still loading. Please wait.');return}
+if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
