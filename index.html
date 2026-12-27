@@ -158,9 +158,15 @@ function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.p
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
+function playerFootprintRadius(){
+ const sprite=juanIdle&&juanIdle.naturalWidth&&juanIdle.naturalHeight?juanIdle:juanWalkFrames.find(image=>image.complete&&image.naturalWidth&&image.naturalHeight);
+ const height=460*characterScale(y)*((sceneRegistry.get(sceneIds[scene])?.depth?.actorScaleMultiplier)||1)*.81;
+ const halfWidth=sprite?Math.ceil((sprite.naturalWidth/sprite.naturalHeight*height)/2):42;
+ return Math.max(12,halfWidth);
+}
 function makePath(tx,ty){
  const def=sceneRegistry.get(sceneIds[scene]);
- return navigator.findPath(def,{x,y},{x:tx,y:ty});
+ return navigator.findPath(def,{x,y},{x:Math.max(playerFootprintRadius(),Math.min(960-playerFootprintRadius(),tx)),y:ty},{actorRadius:playerFootprintRadius()});
 }
 function saveGame(){if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
 function loadGame(){if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
@@ -253,7 +259,7 @@ runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,
  });
 },()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale));
 runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!sceneRegistry.isWalkable(sceneId,{x:nextX,y:nextY},playerFootprintRadius())){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
