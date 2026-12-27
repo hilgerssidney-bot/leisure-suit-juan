@@ -298,3 +298,11 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Sergio is the first migrated conversation using existing authored content. Other NPCs still need their authored dialogue data connected; do not claim all NPC dialogue is migrated.
 - Commits: b8fea87e engine, 40f7a63a tests, b4829385 initial integration, cfad4ea3 newline correction, e93be917 input guards.
 - Automated test execution, browser QA and deployment remain unverified.
+
+
+## Puzzle and plot continuity — 2026-12-27
+
+- Canonical story/puzzle ledger created: `docs/PUZZLE_PLOT_BIBLE.md` (commit `a67281d61b1269c42e8e0d56789a93316046e3e1`). Use it for puzzle chains, clues, item prerequisites, persistent flags, NPC knowledge, dialogue gates, consequences and plot chronology.
+- Initial entries record the MariCarmen Ring/flowerpot thread and Clara's special drink concept using existing bible facts only. Unknown details remain TBD.
+- Important unresolved conflict: project history describes a Ring under the Garden pot requiring a Crowbar from Ferri; current `SCENE_BIBLE.md` describes an old metal key fob revealed by moving/lifting the pot and says its purpose is unassigned. This is recorded as C-001. Do not silently reconcile or implement assumptions.
+- Add every newly approved puzzle/plot decision to this bible and update affected scene/NPC docs and handoff as needed.
