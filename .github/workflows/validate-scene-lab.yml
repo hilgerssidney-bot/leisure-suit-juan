@@ -94,6 +94,11 @@ on:
     branches: [main]
     paths:
       - "worker.js"
+      - "data/dialogue/dialogues.js"
+      - "tests/dialogue-data.test.mjs"
+      - "tests/dialogue-publishing.test.mjs"
+      - "tests/dialogue-engine.test.mjs"
+      - "worker.js"
       - "scene-lab.html"
       - "data/scenes/scenes.js"
       - "js/scene/scene-connection-tester.js"
