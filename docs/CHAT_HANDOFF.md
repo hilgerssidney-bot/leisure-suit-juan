@@ -1,3 +1,10 @@
+## Raised tiled planter collision — 27 Dec 2026
+
+- Clarified screenshot report: the issue is Juan standing inside a raised tiled planter in Juan's Garden, not portrait framing.
+- Canonical `juans-garden` scene was missing a dedicated planter obstacle. Added `raised-tiled-planter` polygon to `data/scenes/scenes.js` around the raised planter footprint.
+- Added navigation regression test asserting the planter is blocked for Juan's 12px collision radius and that a route toward it remains outside the polygon.
+- Commit: scene data `68b7b9d`; test `f9e27d0`. Need run validation and live visual QA; polygon coordinates are an initial mapping based on the supplied screenshot and should be checked in Scene Lab against the full scene image.
+
 ## Juan speaker portrait face framing — 27 Dec 2026
 
 - Clarified user report: speaker portrait was showing Juan's crotch/torso instead of his face. This is separate from the full-body scene sprite and not a Juan/Juan Jr. identity issue.
