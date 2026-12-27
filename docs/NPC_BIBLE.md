@@ -168,7 +168,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
-### NPC-004 — MariCarmen
+### NPC-004 — MariCarmen · Character and production reference
 
 **Core identity**
 - Name: MariCarmen.
