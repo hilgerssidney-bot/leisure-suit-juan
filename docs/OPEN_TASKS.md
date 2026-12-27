@@ -90,7 +90,7 @@ Last reconciled: 2026-12-27
 - [x] Upload asset-only ZIP `Bobi-speaker-portrait-v1.zip` to Dropbox Deliverables.
 - [ ] User imports/applies `Bobi-speaker-portrait-v1.zip` through Upload Manager.
 - [ ] Add Bóbi's Scene 1 character/hotspot and route LOOK/TALK to Bóbi's lower-left speaker portrait.
-- [ ] Add authored offline LOOK/TALK responses and verify portrait remains visible during dialogue.
+- [ ] Add a handful of short, varied offline LOOK/TALK one-liners for Bóbi; verify the portrait appears during the response.
 - [ ] Integrate Bóbi's clean walk/idle sprites and autonomous path-based roaming; test that Juan can navigate/interact without obstruction.
 
 
@@ -846,12 +846,12 @@ Last reconciled: 2026-12-27
 - [x] Add dialogue engine unit tests for node rendering, turn order, conditions and conversation ending.
 - [ ] Run dialogue engine tests in CI and resolve any failures.
 - [ ] Browser QA: desktop and Android/mobile sizing, long lines, touch choices, end conversation and blocking of underlying scene interactions.
-- [ ] Connect authored branching dialogue data for each NPC. Engine is shared; other NPC dialogue content is not yet migrated.
+- [ ] Connect authored branching dialogue data only for NPCs whose conversations genuinely require it. Nigel and Bóbi are explicitly excluded: use short one-liners, not dialogue trees.
 
 
 ## Conversation and Cloud Scene Draft audit — 27 Dec 2026
 
-- [ ] Author full dialogue trees for Nigel and Bóbi; current playable scene data contains only short TALK lines for them.
+- [ ] Add a small pool of varied Nigel and Bóbi one-liners for LOOK/TALK, matching their established personalities. Keep these as lightweight ambient character reactions: no branching dialogue trees, dialogue-manager integration, quest flags or multi-step conversations.
 - [ ] Expand MariCarmen's dialogue beyond the current pre-Ring commitment line and short post-Ring branch. Add authored LOOK and item/story-state reactions when story scope is approved.
 - [ ] Browser QA Sergio's current choice branches, Orange clue, direct Orange handover, card award, walk-off, USE PATINETE, ride-credit decrement and save/load persistence.
 - [ ] Browser QA MariCarmen's Ring handover, portrait, 760 ms glamour walk, post-gift choices and save/load persistence.
