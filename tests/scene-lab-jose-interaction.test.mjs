@@ -74,3 +74,11 @@ test('José does not mention Clara before catching Juan; the opening narration e
  assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
  assert.match(lab,/No\. I already went back there once\. I have work to do, amigo\./);
 });
+
+test('Scene Lab José opening keeps Clara out of the conversation until the theft is exposed',()=>{
+ assert.match(lab,/I have no money\. If I want one of those tools, I will have to make sure José does not see me take it\./);
+ assert.match(lab,/Ask José to look for an exotic tool in storage/);
+ assert.doesNotMatch(lab,/Tell me about Clara\./);
+ assert.doesNotMatch(lab,/unusual cocktail/);
+ assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
+});
