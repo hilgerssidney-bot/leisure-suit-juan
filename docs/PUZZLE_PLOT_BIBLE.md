@@ -315,3 +315,12 @@ For each major story beat, record:
 - Juan cannot leave Ferri with the unpaid tool. At the shop exit José makes him return it, removing it from inventory. Returning the tool does not restore the distraction opportunity.
 - This is one optional attempt across the whole stock selection, not one attempt per tool. The remaining tools are not available through repeat distractions. The ingredient-for-tool barter quest remains the intended route for acquiring tools.
 - Exact fake request wording and José's stockroom sprite/animation remain to be authored. The implementation must use one persistent distraction-used flag.
+
+
+### Ferri one-shot distraction runtime implementation — 27 Dec 2026
+- The counter's USE action is the single fake-request trigger. It records `ferriJoseDistractionUsed` and `ferriStockroomDoorOpen` in persistent gameplay flags.
+- All six merchandise pickups require the one-time distraction flag. The first successful pickup records `ferriToolAttempted`; any further Ferri merchandise pickup is refused.
+- The counter cannot trigger José's distraction again once the flag is set.
+- Unpaid merchandise is still confiscated when Juan attempts to leave Ferri. Confiscation does not clear the distraction-used or tool-attempt flags.
+- Ride animation render height is now 90% of its prior configured height; walking Juan remains unchanged.
+- Current limitation: José's generated concept artwork is not yet integrated as production sprite frames or a walking actor. The current stockroom beat is represented by narrative feedback and persistent flags; do not describe it as a completed visible walk animation.
