@@ -218,7 +218,7 @@
         rect("rental-patinete","Parked patinete",785,365,160,150,"Juan's parked patinete, ready for the next ride.",["LOOK","USE"],{approach:[{x:790,y:475},{x:900,y:475}]})
       ],
       exits:[
-        {id:"exit-ferri-interior",name:"Enter Ferri",bounds:{x:175,y:140,width:130,height:225},destinationSceneId:"ferri-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way",availability:"",unavailableFeedback:""}
+        {id:"exit-ferri-interior",name:"Enter Ferri",bounds:{x:175,y:140,width:130,height:225},destinationSceneId:"ferri-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
       states:{},
       depth:{scaleByFootY:[{y:365,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
