@@ -86,3 +86,21 @@ test('canonical pickup availability and state-aware LOOK descriptions use author
  const drawer=registry.get('bedroom').hotspots.find(hit=>hit.id==='bedside-drawer');
  assert.match(adapter.describe('bedroom',drawer,{isOpen:()=>true}),/drawer is open/);assert.match(adapter.describe('bedroom',drawer,{isOpen:()=>false}),/drawer is closed/);
 });
+
+
+test('Ferri hardware-store pickups enter inventory once and stockroom door toggles state',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),messages=[],inventory=[],flags={};
+ const isOpen=(scene,key)=>flags[key]==='open';
+ const setOpen=(scene,key,value)=>{flags[key]=value?'open':'closed';return value;};
+ const pick=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isOpen,setOpen,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),addScore:()=>{},setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
+ assert.equal(pick.pickedUp,true);
+ assert.deepEqual(inventory,['Adjustable Wrench']);
+ assert.equal(flags.ferriWrenchTaken,true);
+ const repeated=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isOpen,setOpen,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),say:m=>messages.push(m)});
+ assert.equal(repeated.unchanged,true);
+ assert.equal(inventory.length,1);
+ const opened=adapter.execute('ferri-interior','open-stockroom-door',{hit:{name:'Stockroom door',stateKey:'stockroomDoor'},flags,isOpen,setOpen,say:m=>messages.push(m)});
+ assert.equal(opened.changed,true);assert.equal(flags.stockroomDoor,'open');
+ const closed=adapter.execute('ferri-interior','close-stockroom-door',{hit:{name:'Stockroom door',stateKey:'stockroomDoor'},flags,isOpen,setOpen,say:m=>messages.push(m)});
+ assert.equal(closed.changed,true);assert.equal(flags.stockroomDoor,'closed');
+});
