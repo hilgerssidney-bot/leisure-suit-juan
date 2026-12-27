@@ -65,3 +65,12 @@ test('Asking for an exotic tool triggers José stockroom walk and separate Juan/
 test('José stockroom route stays on the rear aisle and exits fully off-screen', () => {
   assert.match(scenes, /waypoints:\[\{x:535,y:415\},\{x:680,y:415\},\{x:1000,y:415\}\]/);
 });
+
+test('José does not mention Clara before catching Juan; the opening narration establishes Juan has no money',()=>{
+ assert.match(lab,/I have no money\. If I want one of those tools, I will have to make sure José does not see me take it\./);
+ assert.doesNotMatch(lab,/Tell me about Clara\./);
+ assert.doesNotMatch(lab,/unusual cocktail/);
+ assert.match(lab,/Ask José to look for an exotic tool in storage/);
+ assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
+ assert.match(lab,/No\. I already went back there once\. I have work to do, amigo\./);
+});
