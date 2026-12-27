@@ -537,7 +537,8 @@ Copy this section for each new NPC.
 
 
 ### José — one-time stockroom distraction rule (27 Dec 2026)
-- José may be lured into the stockroom exactly once, using a fake customer request, to create the first and only test opportunity to take the adjustable wrench.
-- This is not a reusable mechanic for every tool. The opportunity must remain spent after it is used, including across scene exits/re-entry and save/load.
-- Juan cannot leave Ferri with the unpaid wrench. José makes him return it at the exit; the wrench must not become stealable again by repeating the stockroom request.
-- The remaining tools are not to be acquired by repeating this trick. The approved ingredient-for-tool barter remains the acquisition route.
+- Juan may choose any one tool in Ferri as the target of his theft attempt.
+- A fake customer request sends José into the stockroom, creating one opportunity only. The opportunity is consumed globally regardless of which tool Juan selected.
+- It must remain spent across scene exits/re-entry and save/load.
+- Juan cannot leave Ferri with the unpaid tool. José makes him return it at the exit; returning it does not restore the distraction.
+- No other tool can be taken by repeating the trick. The approved ingredient-for-tool barter remains the acquisition route.
