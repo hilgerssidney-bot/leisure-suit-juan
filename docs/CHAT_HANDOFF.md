@@ -2663,3 +2663,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added regression test for a published Ferri exit rectangle that is disjoint from the old canonical hotspot.
 - Commits: adapter `1aa91b368bed4d5b12f0d62a05dcca9ab1b215d8`; test `2bcb2e20496127d6ef09c7a9591d388ab61ed9c1`.
 - Pending: validation workflow #639 and Pages deployment #1835; verify both before calling the runtime fix live. Also obtain/inspect the actual Ferri Interior base image and align the entrance, stockroom door, counter and walkable approaches to visible artwork. Do not invent coordinates without that image.
+
+
+### Follow-up refinement: exit-to-hotspot matching
+
+- Regression initially exposed that a moved Ferri exit rectangle could overlap an adjacent Tool Wall hotspot and incorrectly resize that unrelated hotspot. Matching now requires the exit rectangle's centre to lie inside the candidate hotspot, not merely any overlap.
+- If no containing hotspot exists, runtime generates a separate `authored-<exitId>` hotspot from the exact published exit bounds with `LOOK` and `USE` verbs. This keeps the exit reachable without hijacking neighbouring hotspots.
+- Final runtime adapter commit: `9c08a7a61863ffde6eea116734884b25200f7bf7`. Deployment #1840 pending at handoff. Visual artwork alignment for Ferri Interior remains blocked on access to its actual base image/screenshot.
