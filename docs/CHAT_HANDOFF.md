@@ -1,3 +1,12 @@
+## Visual avoid / collision editor — 27 Dec 2026
+
+- Added `js/scene/avoid-editor.js` and integrated it into Scene Lab beside the existing Exit Editor.
+- Existing `scene.obstacles` polygons are drawn as red collision overlays. They can be selected, renamed, moved and resized in the scene view; non-rectangular existing polygons retain their shape when transformed by the bounding box.
+- New avoid areas are created by dragging rectangles. Delete selected removes them. All changes update the scene's obstacle array, which is the same object consumed by the Scene Lab navigation registry.
+- Browser-local drafts are stored per scene. Added authenticated LOAD CLOUD / SAVE TO CLOUD controls using the existing `/__updates/api/scenes/:sceneId` draft endpoint. Worker now validates up to 200 obstacle polygons and merges `obstacles` without replacing exits or travel metadata.
+- This is a draft workflow: saving to Cloudflare does not silently rewrite canonical GitHub scene data or publish the collision layout to the production game. Reviewed changes still need to be committed to `data/scenes/scenes.js`.
+- Regression tests added to Scene Exit Editor suite; CI run #548 and Pages deploy #1661 pending at time of note. Browser visual QA pending.
+
 ## Bedroom bottom-left bedside-table footprint — 27 Dec 2026
 
 - User correctly noted the bottom-left Bedroom table still appeared unmapped. The previous obstacle only covered y=270..465, while the floor polygon continued to the bottom edge, allowing Juan's feet/sprite footprint to overlap the front edge/legs of the table.
