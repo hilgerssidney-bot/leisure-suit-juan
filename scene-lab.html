@@ -33,11 +33,11 @@ canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:cro
 .panel{position:relative;padding:10px 11px 11px;min-height:96px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #a17b48;box-shadow:inset 0 0 0 2px #17101e,inset 0 1px 0 #fff2,0 3px 8px #0008}
 .panel:before{content:"";position:absolute;inset:4px;border:1px solid #735438;pointer-events:none;opacity:.8}
 .label{position:relative;margin:0 0 8px;color:#e8c879;font:bold 10px Georgia,serif;letter-spacing:2.4px;text-shadow:0 1px #000}
-#verbs{position:absolute;left:12.55%;top:3.4%;width:51.3%;height:84.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:1.05%;row-gap:4.5%;align-items:stretch;justify-items:stretch;pointer-events:none}
+#verbs{position:absolute;left:3%;top:13%;width:57.2%;height:80%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:.45%;row-gap:5%;align-items:stretch;justify-items:stretch;pointer-events:none}
 #verbs .verb-button{position:relative;display:block;box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;transform:none!important;pointer-events:auto;touch-action:manipulation;border-radius:0!important;outline-offset:-3px}
 #verbs .verb-button:focus-visible{outline:2px solid #fff0a8}
-#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:67.3%;top:8%;width:29.3%;height:62%;display:flex;align-items:center;gap:4%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b}
-#inventory .item-btn{position:relative;flex:0 0 22%;width:22%;height:100%;min-width:0;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
+#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:64.2%;top:24%;width:30.3%;height:53%;box-sizing:border-box;display:flex;align-items:center;gap:3%;padding:0 2.5%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b;background:transparent;border:0;box-shadow:none}
+#inventory .item-btn{position:relative;flex:0 0 17%;width:17%;height:75%;min-width:0;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
 #inventory::-webkit-scrollbar{height:5px}
 #inventory::-webkit-scrollbar-track{background:#21132b}
 #inventory::-webkit-scrollbar-thumb{background:#b58a4d;border-radius:4px}
@@ -47,11 +47,11 @@ button:hover{filter:brightness(1.25);border-color:#f0d48b}
 button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #0009}#verbs .verb-button:active{transform:none!important}
 button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg,#f5df9e,#b88a49);border-color:#fff0b8;text-shadow:none;box-shadow:inset 0 1px #fff9,0 0 0 1px #684a2a,0 0 8px #e8c87988}
 #inventory{min-height:0;align-items:center}
-.item-btn{min-width:0;width:22%;height:100%;padding:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;text-align:center;justify-content:center;font-size:10px}
+.item-btn{min-width:0;width:17%;height:75%;padding:0;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;text-align:center;justify-content:center;font-size:10px}
 .item-btn:before{content:none}
 #status{position:relative;margin-top:8px;padding:12px 16px 13px;min-height:58px;background:linear-gradient(180deg,#1d1427,#120d1b);border:1px solid #87643e;box-shadow:inset 0 1px 0 #fff1,0 3px 8px #0008;color:#f0dfbd;font:13px/1.5 Georgia,serif}
 #status:before{content:"JUAN";position:absolute;right:12px;bottom:5px;color:#d4b16a33;font:bold 10px Georgia,serif;letter-spacing:2px}
-#save-load{position:absolute;right:1%;top:2%;display:flex;gap:4px}#save,#load{font-size:9px;padding:4px 6px;opacity:.88}
+#save-load{position:absolute;right:3.1%;top:8%;width:20.1%;height:29%;display:flex;gap:2%;pointer-events:none}#save,#load{flex:1;min-width:0;height:100%;font-size:0;padding:0;opacity:0;pointer-events:auto}
 @media(max-width:650px){body{padding:4px}#game{padding:4px}#game>header{padding:9px 11px}#controls{margin-top:5px}#verbs{gap:1px}#save-load{display:none}button{padding:5px 3px;font-size:9px}#status{font-size:12px}.item-btn{font-size:8px}}
 <style>
 #lab-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;background:linear-gradient(180deg,#34243e,#1b1225);border:1px solid #a17b48;box-shadow:inset 0 1px #fff2,0 3px 8px #0008}
@@ -367,9 +367,9 @@ function renderInventory(){
  items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;b.setAttribute('aria-label',item);b.title=item;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':item==='Patinete card'?'assets/characters/sergio/sergio-patinete-card.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-upload-fix-1':'');im.alt='';b.append(im)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
 }
 function add(s){if(!items.includes(s))items.push(s);renderInventory();updateHud()}
-const verbMarks={WALK:'➤',LOOK:'◉',TALK:'❞',USE:'✧',OPEN:'↗',CLOSE:'↙','PICK UP':'✋',GIVE:'⇢',PUSH:'⇥',PULL:'⇤'};
-function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verb===v));updateHud();say(v+' selected. Choose something in the scene.')}
-['LOOK','PICK UP','USE','OPEN','CLOSE','TALK','PUSH','PULL','GIVE','WALK'].forEach(v=>{let b=document.createElement('button');b.className='verb-button';b.dataset.verb=v;b.setAttribute('aria-label',v);b.title=v;b.innerHTML='<span class="verb-mark">'+verbMarks[v]+'</span><span>'+v+'</span>';b.onclick=()=>setVerb(v);verbs.append(b)});setVerb('WALK');
+const verbButtonDefs=[{label:'LOOK AT',verbs:['LOOK']},{label:'USE',verbs:['USE']},{label:'PICK UP',verbs:['PICK UP']},{label:'TALK TO',verbs:['TALK']},{label:'OPEN / CLOSE',verbs:['OPEN','CLOSE']},{label:'WALK TO',verbs:['WALK']},{label:'GIVE',verbs:['GIVE']},{label:'PUSH / PULL',verbs:['PUSH','PULL']}];
+ function setVerb(v){verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(v)));updateHud();say(v+' selected. Choose something in the scene.')}
+ verbButtonDefs.forEach(def=>{const b=document.createElement('button');b.className='verb-button';b.dataset.verbs=def.verbs.join('|');b.setAttribute('aria-label',def.label);b.title=def.label;b.innerHTML='<span class="verb-mark"></span><span>'+def.label+'</span>';b.onclick=()=>{const pair=def.verbs;const next=pair.length===1?pair[0]:(pair.includes(verb)?pair[(pair.indexOf(verb)+1)%pair.length]:pair[0]);setVerb(next)};verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
  const def=sceneRegistry.get(sceneIds[scene]);
  const points=(def&&def.depth&&def.depth.scaleByFootY)||[];
