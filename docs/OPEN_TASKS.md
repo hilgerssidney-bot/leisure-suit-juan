@@ -1017,3 +1017,16 @@ Last reconciled: 2026-12-27
 - Scene Lab validation workflow #656 passed: 218 tests passed, 0 failed.
 - GitHub Pages deployment #1864 completed successfully for commit `28f9b16d5731448d29f964acbca3a732418e340b`.
 - Remaining QA: open the live Ferri Interior in a browser and manually verify exit transition, stockroom door actions, pickup verb visibility, inventory collection and collision feel. Automated CI is green; live gameplay QA has not yet been performed.
+
+
+## Project-wide adventure interaction standard — 27 Dec 2026
+
+- [x] Create `docs/PUZZLE_DESIGN_STANDARD.md` defining scene interaction coverage, inventory roles, item-on-object use, item-on-item crafting, eccentric objects, fair clues, contextual failure feedback, persistence and anti-softlock reviews.
+- [x] Add the new standard and Ferri pickup inventory status to `docs/PUZZLE_PLOT_BIBLE.md`.
+- [ ] Apply an interaction coverage audit to every active scene. Classify each meaningful prop as interactive, stateful, pickup, clue/atmosphere-only or intentionally inert.
+- [ ] Create a canonical item registry with stable item IDs, descriptions, categories, acquisition sources, reuse/consumption rules and known uses.
+- [ ] Design the first complete multi-step item-combination puzzle chain. Do not select a solution until the clues, item sources, dependencies and payoff are authored in the Puzzle & Plot Bible.
+- [ ] Review Ferri's six pickups and assign intentional uses/combination candidates, without inventing a chain or consuming a unique item prematurely.
+- [ ] Add reusable runtime support for inventory-item + inventory-item recipes and contextual item-on-hotspot actions, after auditing the existing inventory/action architecture.
+- [ ] Add automated tests for recipe order, wrong combinations, output creation, input consumption, duplicate prevention, save/load, scene revisits and softlock safety.
+- [ ] Keep goose eggs, dummies/mannequins/decoys and other eccentric objects as approved creative prompts only until a specific scene, acquisition and puzzle purpose are recorded.
