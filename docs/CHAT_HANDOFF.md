@@ -2995,3 +2995,11 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Not yet visually browser-QA'd. Confirm Scene Lab Ferri: Juan reaches the customer-side till position; LOOK leaves text in the lower description strip and shows José portrait; TALK appears only in the upper floating overlay with José portrait; USE on counter triggers José's authored stockroom route and five-second hide/wait/return sequence. José walk frames still depend on the four PNG asset paths resolving from the Upload Manager or GitHub fallback.
 
 - Final Scene Lab validation workflow #749 passed on commit `c9defe71f5bd53024b5f4a6d65db8695fb1c0dc3`; Pages deployment workflow #2057 also succeeded on that commit. This confirms CI and static-site deployment, not visual browser QA or successful José walk-frame asset loading.
+
+## José conversation choices in Scene Lab — 27 Dec 2026
+
+- User reported that TALK TO José showed only his greeting and no response choices. Root cause: Scene Lab's José handler displayed a single line in the floating dialogue panel and never opened a conversation-choice UI.
+- Scene Lab now opens a choice menu alongside the upper floating dialogue line. First-pass authored topics: “I need a tool”, “Tell me about Clara”, “What do you need?”, and “Goodbye”. Replies use only established canon: José's interest in Clara, his plan for a special cocktail, and the Rosewater-for-one-proper-tool barter.
+- This is an initial playable conversation entry, not the complete finalized José/Clara branching quest. Remaining cocktail ingredients, the complete emotional branch and final crowbar/lending details remain unresolved in the bibles. Do not invent them.
+- Regression test added for the choice menu and Rosewater barter. Source commit: `4f1b646ce0742d387893494c0094e8f527c2118a`; test commit: `6171262a714de866a4dc6d1db4fbd9ec8437f3af`.
+- Browser QA and deployment confirmation pending.
