@@ -64,7 +64,7 @@
      if(best){actor.path=best;actor.walking=true;actor.frame=0;actor.lastFrameAt=now;actor.facing=best[0].x<actor.x?'left':'right';}
      else actor.nextAt=now+(cfg.minPauseMs||1800);
     }
-    if(actor.walking&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame++;actor.lastFrameAt=now;}else if(!actor.walking&&actor.idleFrames.length){const min=actor.def.sprite.idleFrameMinMs||actor.def.sprite.frameMs||180,max=actor.def.sprite.idleFrameMaxMs||min;if(!actor.nextIdleFrameAt)actor.nextIdleFrameAt=now+min+this.random()*(max-min);else if(now>=actor.nextIdleFrameAt){actor.frame=(actor.frame+1)%actor.idleFrames.length;actor.lastFrameAt=now;actor.nextIdleFrameAt=now+min+this.random()*(max-min);}}
+    if(actor.walking&&now-actor.lastFrameAt>=(actor.def.sprite.frameMs||180)){actor.frame++;actor.lastFrameAt=now;}else if(!actor.walking&&actor.idleFrames.length){const sprite=actor.def.sprite||{},min=sprite.idleFrameMinMs||sprite.frameMs||180,max=sprite.idleFrameMaxMs||min,pauseIndex=Number.isInteger(sprite.gardeningPauseFrame)?sprite.gardeningPauseFrame-1:-1,pauseMs=Number.isFinite(sprite.gardeningPauseMs)?sprite.gardeningPauseMs:0;if(!actor.nextIdleFrameAt)actor.nextIdleFrameAt=now+min+this.random()*(max-min);else if(now>=actor.nextIdleFrameAt){actor.frame=(actor.frame+1)%actor.idleFrames.length;actor.lastFrameAt=now;actor.nextIdleFrameAt=now+(actor.frame===pauseIndex&&pauseMs>0?pauseMs:min+this.random()*(max-min));}}
    }
   }
   setHidden(sceneId,actorId,hidden=true){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.hidden=!!hidden;return true;}
