@@ -10,7 +10,7 @@ test('Scene Lab routes José LOOK and TALK through canonical speaker presentatio
   assert.match(lab, /function sayJoseDialogue\(s,speaker='JOSE'\)/);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
-  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
+  assert.match(lab, /openJoseConversation\(\);/);
   assert.match(lab, /isJose\?portraitJose\.src/);
 });
 
@@ -26,14 +26,11 @@ test('José interaction staging targets the customer-side cash register', () => 
   assert.match(match[0], /approach:\[\{x:600,y:432\}\]/);
 });
 
-test('José TALK opens a choice-driven conversation with the established Rosewater barter', () => {
-  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
-  assert.match(lab, /I need a tool\./);
-  assert.match(lab, /Tell me about Clara\./);
-  assert.match(lab, /What do you need\?/);
-  assert.match(lab, /Goodbye\./);
-  assert.match(lab, /Bring me some Rosewater/);
-  assert.match(lab, /trade you one proper tool/);
+test('José TALK offers only the pre-theft stockroom distraction', () => {
+  assert.match(lab, /openJoseConversation\(\);/);
+  assert.match(lab, /Ask José to look for an exotic tool in storage/);
+  assert.doesNotMatch(lab, /Tell me about Clara\./);
+  assert.doesNotMatch(lab, /Bring me some Rosewater/);
 });
 
 test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
@@ -42,7 +39,7 @@ test('José and Juan dialogue turns are presented sequentially with matching spe
   assert.match(lab, /appendJoseTurn\('JOSE'/);
   assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
   assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
-  assert.match(lab, /textContent='Choose another question'/);
+  assert.match(lab, /textContent='Ask José to look for an exotic tool in storage'/);
   assert.match(lab, /textContent='Continue'/);
 });
 
@@ -55,7 +52,7 @@ test('José dialogue floater includes speaker portraits, labelled turns and embe
 });
 
 test('Asking for an exotic tool triggers José stockroom walk and separate Juan/José dialogue', () => {
-  assert.match(lab, /stockroom:true/);
+  assert.match(lab, /Ask José to look for an exotic tool in storage/);
   assert.match(lab, /runtimeSceneActions\.execute\(sceneIds\[scene\],'fake-request-jose'/);
   assert.match(lab, /runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose'/);
   assert.match(lab, /appendJoseTurn\('JUAN','“'\+result\.requestDialogue\.juanLine/);
