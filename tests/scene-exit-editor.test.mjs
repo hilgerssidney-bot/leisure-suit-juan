@@ -227,3 +227,24 @@ test('Scene Travel Editor authenticates, restores and saves only its travel fiel
   assert.match(source,/JSON\.stringify\(\{worldLocation:clone\(this\.scene\.worldLocation\|\|null\),scooter:clone\(this\.scene\.scooter\|\|null\)\}\)/);
   assert.match(source,/saveCloudScene/);
 });
+
+test('Scene Lab has a visual avoid editor that loads, draws, edits, deletes and saves obstacle polygons',()=>{
+ const source=fs.readFileSync(new URL('../js/scene/avoid-editor.js',import.meta.url),'utf8');
+ const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.match(source,/AVOID \/ COLLISION EDITOR/);
+ assert.match(source,/DRAW AVOID/);
+ assert.match(source,/boundsOf/);
+ assert.match(source,/update\(p\)/);
+ assert.match(source,/removeSelected/);
+ assert.match(source,/lsj-scene-avoid-drafts-v1/);
+ assert.match(source,/__updates\/api\/scenes\//);
+ assert.match(html,/js\/scene\/avoid-editor\.js/);
+ assert.match(html,/new LSJSceneAvoidEditor\.SceneAvoidEditor/);
+ assert.match(html,/avoidEditor\.setScene/);
+});
+test('Worker validates and merges collision polygons into scene drafts',()=>{
+ const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+ assert.match(worker,/value\.obstacles!==undefined/);
+ assert.match(worker,/Collision points must stay inside the 960×540 scene/);
+ assert.match(worker,/if\(body\.obstacles!==undefined\)merged\.obstacles=body\.obstacles/);
+});
