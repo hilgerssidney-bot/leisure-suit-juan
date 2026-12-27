@@ -2249,3 +2249,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Updated the Terracotta flowerpot LOOK description: confirms the ring is trapped beneath the base, Juan can see the band and a glint from its setting, cannot reach it through the narrow gap, and the heavy pot barely shifts when nudged. The clue explicitly suggests a sturdy, narrow lever without naming the Crowbar or Ferri.
 - Scene data commit: `1366020bf87707bad6af6c4d2a91b340d5af9531`.
 - No puzzle state or pickup logic changed. Live browser QA pending.
+
+
+## Scene Lab interface sync — 27 Dec 2026
+
+- Scene Lab control strip now mirrors the approved eight-button game layout: LOOK AT, USE, PICK UP, TALK TO, OPEN / CLOSE, WALK TO, GIVE, PUSH / PULL.
+- OPEN/CLOSE and PUSH/PULL retain their separate underlying verbs and toggle through the paired visible buttons, matching the game runtime.
+- Verb hit-grid now uses four columns × two rows at the game positions. Inventory overlay is repositioned and narrowed to the approved right-side footprint, with 17% item slots and 75% item height. Save/load hit areas match the new artwork positions.
+- Speaker/status section remains a separate area below the strip. Scene Lab's independent editing tools and scene interactions were not otherwise changed.
+- Commit: `7b13379b0bdedadb0d8bba8d9c8acae6de5ee870`.
+- Browser visual QA pending.
