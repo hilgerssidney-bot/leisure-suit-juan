@@ -2242,3 +2242,10 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - No Ferri scene or Crowbar placement was invented or created. This dialogue beat does not declare an engagement or marriage.
 - Commits: dialogue/use flow `52492489cce6236ffc3d6a1a9502c9a6e71b01e4`; actor glamour animation `9100d92f624e55220b26ddfcc13d964fa96bb60d` and renderer follow-up `34b34095beee5aaeebb170c89912c8b2fa90fc91`; actor regression test added separately.
 - Automated validation and live browser QA pending. Verify that giving the Ring removes it, MariCarmen completes the glamour walk, and the flag survives save/load.
+
+
+## Garden hidden-ring LOOK clues — 27 Dec 2026
+
+- Updated the Terracotta flowerpot LOOK description: confirms the ring is trapped beneath the base, Juan can see the band and a glint from its setting, cannot reach it through the narrow gap, and the heavy pot barely shifts when nudged. The clue explicitly suggests a sturdy, narrow lever without naming the Crowbar or Ferri.
+- Scene data commit: `1366020bf87707bad6af6c4d2a91b340d5af9531`.
+- No puzzle state or pickup logic changed. Live browser QA pending.
