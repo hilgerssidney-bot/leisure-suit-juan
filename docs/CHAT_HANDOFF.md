@@ -2513,3 +2513,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - No scale values, collision polygons, exits, or canonical scene data were changed by this code fix. It only reads the published snapshot and applies its depth multipliers to the current editor session.
 - Commit: `02acff0feb7590e04a579d736a92872f8e183a13`.
 - Automated validation and deployed browser refresh test are pending. Verify Juan/NPC percentages remain after refreshing Juan's Garden Scene Lab; also verify the published runtime uses the same multipliers.
+
+## State-aware OPEN / CLOSE action — 27 Dec 2026
+
+- Main game and Scene Lab now resolve OPEN/CLOSE against the clicked hotspot's current object state at interaction time. Closed objects execute OPEN; open objects execute CLOSE, regardless of which half of the paired toolbar button was last selected.
+- The active toolbar verb and HUD are synchronized to the resolved action before dispatch, so existing per-hotspot action mappings and feedback remain in use.
+- Only hotspots with a declared `stateKey` use this resolution; unrelated actions and objects remain unchanged.
+- Commits: main runtime `1993298d126e24d16ad219d4d523430d02f27815`; Scene Lab `b49bdd5e3778c22129677c6058912b40610b7add`.
+- Automated validation and live interaction QA pending. Test both directions on the bedroom drawer, window/shutters, dresser and wardrobe, and confirm locked bedroom door still reports its locked feedback when OPEN is requested.
