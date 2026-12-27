@@ -985,3 +985,14 @@ Last reconciled: 2026-12-27
 - Code commits: scene `106f6ea17be5a469fceeeb0d0651a51c0553258c`; navigation test `f845889745d165843db9ef17689deb647a8cc128`.
 - Validation workflow #638 passed. Pages deployment workflow #1828 succeeded with the scene and runtime changes; workflow #1829 was triggered for the final test-only commit.
 - Browser visual QA remains to be done on the actual mobile viewport. Do not adjust other scenes' ground planes based on this Ferri-specific correction.
+
+
+## Ferri Interior exit hotspot reliability — 27 Dec 2026
+
+- User reports Ferri Interior doorway/stockroom hotspot alignment is wrong and the scene cannot be exited.
+- Current canonical geometry still contains provisional hotspot rectangles: shop entrance `(125,95,160,315)` and stockroom door `(625,145,150,240)`. Do not claim these match the artwork. Visual alignment remains pending inspection of the actual Ferri Interior base artwork.
+- Runtime root cause: `syncExitBounds()` previously only resized an existing hotspot when an Exit Editor rectangle overlapped it. A published exit moved away from its old hotspot could therefore have no clickable hotspot at all.
+- Runtime hotspot adapter now creates an independent actionable `LOOK`/`USE` hotspot directly from any authored exit rectangle that has no overlapping hotspot. Existing matching hotspots continue to be synchronized to the published exit bounds.
+- Added regression test for a published Ferri exit rectangle that is disjoint from the old canonical hotspot.
+- Commits: adapter `1aa91b368bed4d5b12f0d62a05dcca9ab1b215d8`; test `2bcb2e20496127d6ef09c7a9591d388ab61ed9c1`.
+- Pending: validation workflow #639 and Pages deployment #1835; verify both before calling the runtime fix live. Also obtain/inspect the actual Ferri Interior base image and align the entrance, stockroom door, counter and walkable approaches to visible artwork. Do not invent coordinates without that image.
