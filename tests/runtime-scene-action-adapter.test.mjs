@@ -104,3 +104,21 @@ test('Ferri hardware-store pickups enter inventory once and stockroom door toggl
  const closed=adapter.execute('ferri-interior','close-stockroom-door',{hit:{name:'Stockroom door',stateKey:'stockroomDoor'},flags,isOpen,setOpen,say:m=>messages.push(m)});
  assert.equal(closed.changed,true);assert.equal(flags.stockroomDoor,'closed');
 });
+
+
+test('Ferri distraction randomly selects one of ten fake tools and persists the one-shot flag',()=>{
+ const scene=registry.get('ferri-interior'),action=scene.actions['fake-request-jose'];
+ assert.equal(action.randomRequests.length,10);
+ const chosen=[];
+ for(let index=0;index<10;index++){
+  const adapter=new Adapter({sceneRegistry:registry,random:()=>index/10}),messages=[],flags={};
+  const result=adapter.execute('ferri-interior','fake-request-jose',{flags,setFlags:values=>Object.assign(flags,values),setOpen:()=>{},runActorSequence:sequence=>{chosen.push(sequence.waitMs);return true;},say:message=>messages.push(message)});
+  assert.equal(result.handled,true);
+  assert.equal(flags.ferriJoseDistractionUsed,true);
+  assert.equal(flags.ferriStockroomDoorOpen,true);
+  assert.match(messages[0],/Juan:/);
+  assert.ok(result.request);
+ }
+ assert.deepEqual(chosen,Array(10).fill(5000));
+ assert.equal(new Set(action.randomRequests.map(request=>request.tool)).size,10);
+});
