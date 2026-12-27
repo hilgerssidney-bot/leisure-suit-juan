@@ -21,6 +21,35 @@ Keep the complete chain of story logic coherent as the game grows: clues, prereq
 - If documents disagree, preserve both statements in a Conflict Register until investigated. Never choose one silently.
 - When a puzzle changes, update this bible plus the affected scene/NPC bible, OPEN_TASKS and session handoff as appropriate.
 
+
+## Project-wide puzzle design standard
+
+The companion standard in `docs/PUZZLE_DESIGN_STANDARD.md` is now the required design reference for all future scenes and puzzle chains. It establishes a richer point-and-click interaction model: stateful scenery, contextual item use, item-on-item crafting, eccentric objects, fair layered clues, meaningful failure feedback, persistent consequences and anti-softlock reviews. The standard is a design policy; it does not make every example object or recipe canon.
+
+### Inventory and crafting design direction
+
+- Inventory is expected to contain reusable tools, materials, components, consumables, clue objects, quest objects and occasional eccentric/comedic objects.
+- Future puzzles should deliberately include item-on-object use and item-on-item combinations where they make logical and entertaining sense.
+- Combination recipes must be explicitly authored, use stable item IDs, state exact consumption/output rules, and have contextual feedback for invalid combinations.
+- “Goose eggs”, dummies/mannequins/decoys, costume pieces, animal-related objects, local curiosities and improvised materials are approved creative prompts for future ideation. They are not yet approved placements, inventory records or puzzle solutions.
+- Each scene must receive an interaction coverage review. Every meaningful-looking prop needs a deliberate response or a deliberate atmosphere-only classification.
+- Mandatory puzzle solutions need clue support and must not rely on blind combination brute force or irreversible softlocks.
+
+### Ferri Interior — interaction inventory pass
+
+**Status:** Implemented in scene data; automated tests passed; Pages deployment succeeded on 27 Dec 2026. Manual in-game QA remains outstanding.
+
+Current Ferri pickup items:
+- Adjustable Wrench — reusable tool candidate.
+- Pliers — reusable tool candidate.
+- Screwdriver — reusable tool candidate.
+- Red Paint — material/consumable candidate.
+- Metal Bucket — reusable container candidate.
+- Utility Rope — reusable material/tool candidate.
+
+These are available pickups, not yet assigned to a canonical multi-step puzzle chain. Their future uses, combinations and consumption rules remain TBD until deliberately designed. Do not assume any of them solves the Garden flowerpot conflict or the Bedroom Brass-key gate.
+
+
 ## Canonical puzzle register
 
 ### PZ-001 — MariCarmen's Ring / Garden flowerpot
