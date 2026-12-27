@@ -1,3 +1,13 @@
+## Interaction presentation fixes — 27 Dec 2026
+
+- User's standing requirements: Juan must stand beside an NPC with a clear gap for LOOK/TALK, never directly in front; all spoken text must appear in the floating top dialogue panel, never the lower status strip; lower-left speaker panel must show the active speaker portrait. These rules apply to every character and every future scene.
+- Runtime change: NPC approach candidates now use left/right side positions with a 64–100px gap, at foot level. Character interactions do not use front/back positions.
+- Runtime change: `say()` routes spoken lines into the floating dialogue overlay, including Juan and system lines; bottom status is cleared. José is no longer hidden by the Ferri distraction flag during normal rendering.
+- Renderer change: depth-sorted NPC drawing now applies horizontal mirroring for left-facing actors and does not apply José's counter clip during his scripted walk sequence.
+- José's lower-left speaker portrait currently reuses his approved idle master PNG for both LOOK and TALK. A dedicated portrait can replace it later without changing the interaction contract.
+- Commits: dialogue/approach `116238f1`; depth-sorted mirroring `4072ea8e`; side approach foot-level correction `eec5d36c`; José portrait wiring `89872a35`; rulebook `da71de07`.
+- Automated tests and live visual QA still need to be run. Confirm in-game that Juan remains beside José with a visible gap, both facing directions mirror, speech is only in the top floating panel, and José's idle image appears in the lower-left panel.
+
 ## Ferri automatic entrance approach corrected — 27 Dec 2026
 
 - Replaced the hardcoded post-scooter destination `(245,430)`, which was below the entrance, with a target derived from the authored `exit-ferri-interior` bounds: horizontal centre and 22px beyond the bottom threshold. Current derived point: `(240,387)`.
