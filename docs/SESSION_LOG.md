@@ -484,3 +484,15 @@ Found that Sergio's rendered actor hid correctly after the Orange-for-card hando
 - Added regression coverage for both cases: published exit bounds override the matching hotspot; fallback scene geometry remains unchanged.
 - Final validation workflow #633 passed on commit `68d31d91cb84e1948ff97d9407e55fc805072579`.
 - GitHub Pages deployment workflow #1820 succeeded on the same commit. The fix is deployed to Pages; live Cloudflare snapshot readback and in-browser Ferri interaction QA are still outstanding because the Worker endpoints were not reachable from this session.
+
+
+## Ferri Exterior ground-plane correction — 27 Dec 2026
+
+- Visual report: Juan appeared to air-walk in front of Ferri when the player clicked high on the storefront.
+- Root cause in canonical scene geometry: Ferri Exterior's walkable forecourt began at `y=365`, while the rendered pavement begins much lower. The storefront obstacle ended at the same incorrect boundary, allowing the display/storefront to be treated as floor.
+- Corrected `ferri-exterior-forecourt` top edge and `ferri-storefront-and-window-wall` bottom edge to `y=430` (logical 960x540 scene coordinates).
+- Moved Ferri entrance object and hotspot approach points to `(240,455)` and `(300,455)`, safely on the forecourt. The authored exit rectangle remains unchanged. Automatic scooter arrival still derives its threshold from Exit Editor bounds; `makePath` now resolves that threshold to the nearest valid forecourt point.
+- Regression test verifies storefront points are not walkable, high clicks resolve only to the actual forecourt, the path remains walkable, and entrance approach points are valid.
+- Code commits: scene `106f6ea17be5a469fceeeb0d0651a51c0553258c`; navigation test `f845889745d165843db9ef17689deb647a8cc128`.
+- Validation workflow #638 passed. Pages deployment workflow #1828 succeeded with the scene and runtime changes; workflow #1829 was triggered for the final test-only commit.
+- Browser visual QA remains to be done on the actual mobile viewport. Do not adjust other scenes' ground planes based on this Ferri-specific correction.
