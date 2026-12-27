@@ -2771,3 +2771,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The existing `ferriJoseDistractionUsed` flag now hides José, preserving the existing one-time stock access gate.
 - GitHub commits: scene `3b16564f`, actor clipping `6c41d236`, runtime visibility `1a4c1287`.
 - Static integration only. The Upload Manager KV asset itself has not been independently read back, and live browser rendering is not yet verified. Idle/talk/walk animation, portrait, stockroom walk path/return, and authored dialogue remain next steps.
+
+## Unified NPC rendering in Scene Lab — 27 Dec 2026
+
+- Corrected the José preview architecture: Scene Lab now loads `js/scene/runtime-scene-actors.js`, the same actor-rendering module used by the playable game, instead of drawing José with editor-only canvas code.
+- Added an optional `actorFilter` to the shared runtime so Scene Lab can render José through the shared implementation without duplicating its existing specialized preview actors (Sergio, MariCarmen, Bóbi and Nigel).
+- Scene Lab now updates and draws José using canonical `characters`, `spawn`, `sprite`, `scale` and `clip` data from `data/scenes/scenes.js`. The temporary standalone José image/draw code has been removed.
+- Commits: runtime filter `ad0c61a2`; regression test `6fbb9332`; Scene Lab integration `8c73a779`.
+- Validation workflow #52140492466 / #52140486124 and Pages deployment #52140499899 were queued/in progress at handoff. Do not claim passing or deployed until checked. Browser visual QA remains required.
