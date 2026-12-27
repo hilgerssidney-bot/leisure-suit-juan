@@ -1030,3 +1030,12 @@ Last reconciled: 2026-12-27
 - [ ] Add reusable runtime support for inventory-item + inventory-item recipes and contextual item-on-hotspot actions, after auditing the existing inventory/action architecture.
 - [ ] Add automated tests for recipe order, wrong combinations, output creation, input consumption, duplicate prevention, save/load, scene revisits and softlock safety.
 - [ ] Keep goose eggs, dummies/mannequins/decoys and other eccentric objects as approved creative prompts only until a specific scene, acquisition and puzzle purpose are recorded.
+
+
+## Ferri exterior return placement — 27 Dec 2026
+
+- [x] Move the Ferri Interior return entry to the pavement in front of the central double doors in the updated exterior artwork.
+- [x] Align exterior entrance hotspot and exit rectangle with the double doors; keep Juan's approach on walkable pavement.
+- [x] Add navigation regression for the return entry and reachable approach.
+- [ ] Verify validation workflow #658 and Pages deployment #1876.
+- [ ] Manually test leaving Ferri Interior and confirm Juan appears centered in front of the exterior double doors without clipping into the storefront or standing too far away.
