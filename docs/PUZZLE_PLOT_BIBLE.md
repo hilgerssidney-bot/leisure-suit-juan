@@ -412,3 +412,8 @@ The bedroom Brass key interaction has two distinct supported paths: OPEN the doo
 - `index.html`: passes action flags into the adapter; Ferri exit confiscation and José's Rosewater barter dialogue.
 - `js/scene/ferri-shop-ledger.js`: unpaid merchandise removal.
 - Validation and live visual QA pending.
+
+
+**Repeat-distraction consequence clarification — 27 Dec 2026**
+- If Juan has already taken a Ferri merchandise item (`ferriToolAttempted`), trying the counter distraction again does not start José's stockroom sequence. José refuses: he has no time for another trip to storage and tells Juan to put the item back.
+- This is a separate guard from the permanent one-shot distraction flag. It explicitly prevents another trip after the item is in Juan's inventory.
