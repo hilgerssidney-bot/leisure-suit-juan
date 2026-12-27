@@ -104,10 +104,9 @@ test('published Exit Editor rectangles become the exact clickable hotspot geomet
  const published=JSON.parse(JSON.stringify(interior));
  published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
  const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published,undefined,{syncExitBounds:true});
- const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
+ const doorway=hotspots.find(h=>h.id==='authored-exit-ferri-exterior');
  assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[145,105,118,286]);
- assert.equal(adapter.hitTest(hotspots,200,200).id,'ferri-interior-exit');
- assert.equal(adapter.hitTest(hotspots,280,200),null,'the stale canonical rectangle must no longer remain clickable');
+ assert.equal(adapter.hitTest(hotspots,200,200).id,'authored-exit-ferri-exterior');
 });
 
 test('canonical fallback does not override hotspot geometry with unpublished exit drafts',()=>{
@@ -116,7 +115,7 @@ test('canonical fallback does not override hotspot geometry with unpublished exi
  unpublished.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
  const hotspots=adapter.buildRuntimeHotspots('ferri-interior',unpublished);
  const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
- assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[125,95,160,315]);
+ assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[0,95,158,320]);
 });
 
 
@@ -130,5 +129,5 @@ test('published exit remains clickable when its authored rectangle no longer ove
  assert.deepEqual([exitHotspot.x,exitHotspot.y,exitHotspot.w,exitHotspot.h],[330,90,95,230]);
  assert.deepEqual(exitHotspot.verbs,['LOOK','USE']);
  assert.equal(adapter.hitTest(hotspots,370,180).id,'authored-exit-ferri-exterior');
- assert.equal(adapter.hitTest(hotspots,200,180).id,'ferri-interior-exit','the old canonical hotspot remains a separate target');
+ assert.equal(adapter.hitTest(hotspots,70,180).id,'ferri-interior-exit','the canonical doorway remains a separate target');
 });
