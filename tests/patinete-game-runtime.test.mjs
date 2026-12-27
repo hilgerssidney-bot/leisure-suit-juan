@@ -38,3 +38,19 @@ test('production ride renderer anchors the approved v05 frames to their shared w
  assert.match(source,/\(\(434-425\)\*\(h\/434\)\)/);
  assert.doesNotMatch(source,/\(\(724-596\)\*\(h\/724\)\)/);
 });
+
+test('production scooter ride transitions from the final transit scene into the real destination background',()=>{
+ assert.match(source,/onSceneTransition:p=>this\.transitionToDestination\(p\)/);
+ assert.match(source,/async transitionToDestination\(p\)/);
+ assert.match(source,/this\.backgrounds\.push\(destinationBackground\)/);
+ assert.match(source,/await this\.waitForImage\(destinationBackground\)/);
+ assert.match(source,/onDismount:p=>\{this\.phase='dismounted';const destinationScene=this\.scenes\.get\(p\.destination\.sceneId\)/);
+ assert.doesNotMatch(source,/\.\.\.LSJPatineteTravel\.TRANSIT_STAGES\.map\(s=>this\.load\(s\.background\)\),this\.load\(scene\.background\.src\)/);
+});
+test('completed scooter journey activates destination scene and uses its authored parking position',()=>{
+ const completion=html.slice(html.indexOf('const patineteGameRuntime='),html.indexOf('const runtimeSceneVisuals='));
+ assert.match(completion,/patineteWorldBuild\.world\.get\(result\.destinationLocationId\)/);
+ assert.match(completion,/transitionToScene\(destinationScene\.id,entryPoint\.id\)/);
+ assert.match(completion,/destinationScene\.scooter\.approach\.x-55/);
+ assert.match(completion,/destinationScene\.scooter\.approach\.y/);
+});
