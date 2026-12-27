@@ -599,3 +599,13 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - A landmark's appearance, position, scale and visibility must be consistent with the scene viewpoint. Do not paste the castle into a scene merely as a generic Villena identifier.
 - Landmark choices are scene-art direction, not automatic gameplay connections or proof of geographic adjacency. Only user-approved/authored scene data establishes routes and location relationships.
 - Record each scene's approved distant-view landmarks in its Scene Bible entry or scene brief. Unknown views remain TBD rather than guessed.
+
+
+## 14. NPC interaction spacing, facing and dialogue presentation
+
+- When Juan uses LOOK AT or TALK TO on a person, he must approach and stand beside that person, never directly in front of them or overlapping their body. Keep a clearly visible, comfortable gap between both characters. Prefer reachable left/right positions beside the NPC, at the NPC's foot level; do not use front/back approach points for character interactions.
+- At the end of the approach, Juan must face the NPC. Preserve the authored floor plane and normal navigation/collision checks while selecting the side position.
+- Horizontal mirroring is required for any actor whose source artwork supplies only one horizontal direction. Mirroring must work in every renderer path, including depth-sorted drawing, not only the standalone actor renderer. Verify left and right facing in the actual game.
+- All spoken text, including Juan's lines, NPC one-liners, LOOK responses, TALK responses and dialogue choices/responses, belongs in the floating dialogue panel at the top of the scene. The lower status strip is not a dialogue output area and must never receive spoken text.
+- The lower-left speaker panel always shows the active speaker's portrait and name during character/player speech. Restore Juan's portrait when the interaction returns to him. A temporary portrait may reuse that NPC's approved idle artwork until a dedicated portrait is produced, provided the image is legible and correctly framed.
+- QA every NPC interaction from both sides where geometry allows: approach gap, side-by-side placement, Juan facing the NPC, left/right mirrored sprite rendering, floating dialogue placement and lower-left speaker portrait. Recheck all renderer paths after changes to actor drawing.
