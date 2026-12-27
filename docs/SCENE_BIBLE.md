@@ -260,3 +260,8 @@ For every scooter-enabled location, reserve a dedicated visible parking footprin
 All scene authoring and review must follow `docs/PUZZLE_DESIGN_STANDARD.md`. A scene review covers atmospheric LOOK content, useful scenery, stateful objects, pickups, character interactions, item-on-object uses, item combinations and persistent world changes. Props that are deliberately non-interactive should be classified as atmosphere-only or intentionally inert; a scene is not complete merely because its exits and major hotspots work.
 
 The standard encourages eccentric objects (including goose eggs, dummies/mannequins and decoys) where they have a deliberate story/puzzle purpose. These are creative prompts, not blanket requirements or canon inventory. Every meaningful item and combination must be recorded in `docs/PUZZLE_PLOT_BIBLE.md` before implementation.
+
+
+### Ferri exterior return placement — 27 Dec 2026
+
+The exterior return entry from Ferri Interior is positioned on the pavement directly in front of the central double-door entrance, not at the old left display-window position. The exterior entrance hotspot and exit rectangle now cover the visible double doors in the user-provided artwork. Canonical entry point: `from-interior` at `(690,455)`, facing up. Door exit bounds: `(480,135,410,290)`. Object/hotspot approach points: `(650,455)` and `(730,455)`. Walkable pavement remains constrained to the forecourt; storefront remains solid. Automated navigation regression added. Live visual QA remains pending.
