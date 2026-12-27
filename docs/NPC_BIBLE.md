@@ -32,7 +32,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 **Character**
 - Personality: Lazy, somewhat fussy/effete, easily irritated.
-- Behaviour: Can speak; finds practically everything irritating.
+- Behaviour: Can speak in short, dry one-liners; finds practically everything irritating. Vary LOOK/TALK remarks where useful. No full conversation tree or multi-step dialogue is required.
 - Relationship: Bóbi's best friend.
 
 **Visual production**
@@ -54,7 +54,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 **Character**
 - Personality: Very active, bouncy, playful and goofy.
 - Distinctive feature: Long, slender legs.
-- Behaviour: Loves doing silly things and is always up for action.
+- Behaviour: Loves doing silly things and is always up for action. Use a small pool of playful, impulsive one-liners for LOOK/TALK. No full conversation tree, multi-step dialogue or quest flags are required.
 - Relationship: Nigel's best friend.
 
 **Gameplay and interactions**
