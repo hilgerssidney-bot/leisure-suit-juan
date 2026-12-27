@@ -238,7 +238,7 @@
       objects:[
         {id:"ferri-counter",name:"Ferri counter",anchor:{x:430,y:325},interactionPoints:[{x:430,y:450},{x:560,y:450}],layer:"background",verbs:["LOOK"]},
         {id:"ferri-tool-wall",name:"Tool wall",anchor:{x:490,y:170},interactionPoints:[{x:480,y:420},{x:560,y:420}],layer:"background",verbs:["LOOK"]},
-        {id:"ferri-stockroom-door",name:"Stockroom",anchor:{x:700,y:250},interactionPoints:[{x:700,y:420},{x:760,y:420}],layer:"background",verbs:["LOOK"])
+        {id:"ferri-stockroom-door",name:"Stockroom",anchor:{x:700,y:250},interactionPoints:[{x:700,y:420},{x:760,y:420}],layer:"background",verbs:["LOOK"]}
       ],
       hotspots:[
         rect("ferri-counter","Ferri counter",250,260,365,155,"A solid wooden counter, polished by years of customers leaning on it.",["LOOK"]),
