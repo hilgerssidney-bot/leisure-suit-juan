@@ -1,4 +1,4 @@
-name: Validate Scene Lab
+name: Validate Scene Lab # includes ground-plane and foot-anchor regression tests
 
 on:
   pull_request:
