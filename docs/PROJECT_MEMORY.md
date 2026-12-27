@@ -387,3 +387,15 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Scene Lab validation workflow #656 passed: 218 tests passed, 0 failed.
 - GitHub Pages deployment #1864 completed successfully for commit `28f9b16d5731448d29f964acbca3a732418e340b`.
 - Remaining QA: open the live Ferri Interior in a browser and manually verify exit transition, stockroom door actions, pickup verb visibility, inventory collection and collision feel. Automated CI is green; live gameplay QA has not yet been performed.
+
+
+## Project-wide adventure interaction standard — 27 Dec 2026
+
+- User raised the creative bar for Leisure Suit Juan: richer classic adventure-game interaction, eccentric objects such as goose eggs and dummies, and item combinations that create new inventory objects.
+- Canonical design playbook created: `docs/PUZZLE_DESIGN_STANDARD.md`.
+- Puzzle continuity ledger updated: `docs/PUZZLE_PLOT_BIBLE.md`.
+- Core approach: meaningful scenery gets a deliberate response; inventory has reusable tools, materials, components, consumables, clues, quest objects and occasional eccentric objects; support both item-on-hotspot and item-on-item crafting; recipes are explicitly authored with stable IDs, consumption/output rules, contextual feedback and persistent consequences.
+- Fairness requirements: layered clues, no arbitrary brute-force combinations, no silent item destruction, no irreversible softlocks, duplicate reward protection and save/load/revisit tests.
+- Goose eggs, dummies/mannequins/decoys and other oddities are approved ideation prompts only, not canon placements or recipes.
+- Ferri's wrench, pliers, screwdriver, red paint, bucket and rope pickups are implemented but still lack assigned canonical puzzle uses.
+- Next phase: scene interaction audit, canonical item registry, first complete multi-step puzzle design, then a source audit and implementation plan for generic item combination support. Do not invent solutions for existing unresolved story threads.
