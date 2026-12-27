@@ -336,7 +336,7 @@ export default {
     if (url.pathname.startsWith("/__updates/api/scenes/") && url.pathname.endsWith("/publish")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length,-"/publish".length));
       if(request.method==="OPTIONS")return publishSceneGameplay(request,env,url,sceneId);
-      if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
+      if(request.method!=="GET"&&!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
       return publishSceneGameplay(request,env,url,sceneId);
     }
