@@ -109,3 +109,12 @@ test('published Exit Editor rectangles become the exact clickable hotspot geomet
  assert.equal(adapter.hitTest(hotspots,200,200).id,'ferri-interior-exit');
  assert.equal(adapter.hitTest(hotspots,280,200),null,'the stale canonical rectangle must no longer remain clickable');
 });
+
+test('canonical fallback does not override hotspot geometry with unpublished exit drafts',()=>{
+ const interior=scenes.find(s=>s.id==='ferri-interior');
+ const unpublished=JSON.parse(JSON.stringify(interior));
+ unpublished.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
+ const hotspots=adapter.buildRuntimeHotspots('ferri-interior',unpublished);
+ const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
+ assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[125,95,160,315]);
+});
