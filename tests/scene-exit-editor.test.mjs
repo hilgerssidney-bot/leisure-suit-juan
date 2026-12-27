@@ -232,7 +232,11 @@ test('Scene Lab has a visual avoid editor that loads, draws, edits, deletes and 
  const source=fs.readFileSync(new URL('../js/scene/avoid-editor.js',import.meta.url),'utf8');
  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
  assert.match(source,/AVOID \/ COLLISION EDITOR/);
- assert.match(source,/DRAW AVOID/);
+ assert.match(source,/DRAW POLYGON/);
+ assert.match(source,/pendingPoints\.push/);
+ assert.match(source,/finishPolygon/);
+ assert.match(source,/cancelPolygon/);
+ assert.match(source,/DRAW RECTANGLE/);
  assert.match(source,/boundsOf/);
  assert.match(source,/update\(p\)/);
  assert.match(source,/removeSelected/);
