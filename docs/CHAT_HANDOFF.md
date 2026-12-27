@@ -1,3 +1,15 @@
+
+## Dialogue Manager scope update — 27 Dec 2026
+
+- User clarified that Nigel and Bóbi should also be editable in the Dialogue Manager. The earlier explicit exclusion from manager integration is superseded.
+- Manager must support simple editable LOOK/TALK one-liner pools for both dogs (add/edit/delete/reorder), without forcing branching trees, quest flags or multi-step conversations.
+- Sergio and MariCarmen remain full branching conversations. The editor must use the existing dialogue engine and ultimately shared canonical data, not a second dialogue runtime.
+- Responses may have typed, validated events. No arbitrary JavaScript. Initial event candidates: set/clear flag, give/remove item, add score, trigger authored animation/action, request scene transition. Route execution through existing game/runtime adapters.
+- Scene Lab preview/test uses isolated test state, never player saves.
+- Save drafts to protected Cloudflare storage; explicit export/review/publish into canonical GitHub dialogue data. Cloud drafts are not live game content by themselves.
+- Implementation has not started yet. Current Scene Lab Sergio/MariCarmen interactions and Game Runtime dialogue remain separate implementations; inspect both before migrating. Existing js/scene/dialogue-engine.js supports setFlags and function-valued when only; typed event support and shared data extraction are still required.
+- Do not change their story scope: doggie responses remain concise one-liners, merely editable through the same manager.
+
 ## Dialogue scope clarification — Nigel and Bóbi — 27 Dec 2026
 
 - User clarified that Nigel and Bóbi do not need full conversations. They only need a handful of short, varied one-liners.
