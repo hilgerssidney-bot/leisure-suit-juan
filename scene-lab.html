@@ -224,6 +224,28 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  scenePublishPanel.innerHTML='<div class="scale-head"><strong>SCENE PUBLISH</strong><span id="scene-publish-version">ONE SCENE · ONE VERSION</span></div><div class="scale-actions"><input id="scene-publish-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Cloud publishing password" style="min-width:220px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scene-publish-now">PUBLISH ALL SCENE CHANGES</button></div><p id="scene-publish-status" class="scale-note" role="status">Publishes exits, collision polygons and Juan/NPC scaling for the selected scene as one validated version.</p>';
  scaleEditor.insertAdjacentElement('afterend',scenePublishPanel);
  const scenePublishStatus=message=>scenePublishPanel.querySelector('#scene-publish-status').textContent=message;
+ let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false;
+ async function autosaveSceneDrafts(){
+  const password=scenePublishPanel.querySelector('#scene-publish-password').value;
+  const def=currentSceneDefinition();if(!password||!def)return;
+  if(sceneDraftBusy){sceneDraftQueued=true;return}
+  sceneDraftBusy=true;
+  try{
+   const headers={'x-asset-admin-password':password,'content-type':'application/json'};
+   const jobs=[
+    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items()))})}),
+    fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}})})
+   ];
+   const responses=await Promise.all(jobs);for(const response of responses){let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));}
+   scenePublishStatus('Draft autosaved to Cloudflare · '+def.name+'. Gameplay changes only when you publish.');
+  }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
+  finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
+ }
+ function scheduleSceneDraftAutosave(){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(autosaveSceneDrafts,900);}
+ c.addEventListener('pointerup',scheduleSceneDraftAutosave);
+ c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
+ scaleEditor.querySelectorAll('input[type="range"]').forEach(input=>input.addEventListener('input',scheduleSceneDraftAutosave));
+
  scenePublishPanel.querySelector('#scene-publish-now').addEventListener('click',async()=>{
   const password=scenePublishPanel.querySelector('#scene-publish-password').value;
   const def=currentSceneDefinition();
