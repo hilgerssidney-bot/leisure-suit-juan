@@ -194,3 +194,13 @@ test('scripted NPC stockroom routes are not cancelled by ordinary walkability co
  assert.equal(actor.scriptedSequence.phase,'outbound');
  assert.equal(actor.walking,true);
 });
+
+test('scripted NPC routes invoke arrival callbacks before the return leg',()=>{
+ const callbackScene={id:'callback',size:{width:960,height:540},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'jose',enabled:true,spawn:{x:50,y:50,facing:'right'},roaming:{enabled:false},sprite:{idle:'idle.png',walkFrames:['walk.png'],scriptedWalkSpeed:10},scale:{height:20}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='callback'?callbackScene:null},assetUrl:p=>p,ImageCtor:FakeImage});
+ let arrived=false;
+ assert.equal(actors.roundTrip('callback','jose',0,{waypoints:[{x:70,y:50}],hideDuringWait:false},0,null,()=>{arrived=true}),true);
+ for(let now=100;now<1000&&!arrived;now+=100)actors.update('callback',now,navigator);
+ assert.equal(arrived,true);
+ assert.equal(actors.load('callback')[0].scriptedSequence.phase,'wait');
+});
