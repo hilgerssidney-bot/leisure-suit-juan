@@ -211,6 +211,8 @@ const sergioDialogue={
   later:{text:'Whenever you are ready, amigo.',choices:[]}
  }
 };
+const mariCarmenDialogue={speaker:'MARICARMEN',portrait:'assets/characters/maricarmen/portraits/maricarmen-talk.png',start:'ring',nodes:{ring:{text:'MariCarmen looks at the ring in her hand, then back at Juan. “You remembered what I said. This is not just a pretty trinket, is it?”',choices:[{label:'I want you to know I am serious about us.',text:'I want you to know I am serious about us.',next:'commitment'},{label:'You deserve something special.',text:'You deserve something special.',next:'special'}]},commitment:{text:'“That is what I wanted to hear, Juan. No more half-hearted promises.”',choices:[{label:'Then let me make it up to you.',text:'Then let me make it up to you.',next:'glamour'}]},special:{text:'“Then perhaps you are finally beginning to understand me.”',choices:[{label:'I am listening.',text:'I am listening.',next:'glamour'}]},glamour:{text:'MariCarmen smiles, sets down her gardening things and gives Juan a confident, playful look. “Come on then. Let us see if you can keep up.”',choices:[]}}};
+function startMariCarmenDialogue(){dialogueEngine.start(mariCarmenDialogue,{flags});}
 function startSergioConversation(){
  if(flags.sergioCardIssued){say('Sergio has already given Juan the card.','SERGIO');return;}
  runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
@@ -284,7 +286,7 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(verb==='LOOK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker,portraitPath);return}
- if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;const dialogue=hit.talk??hit.interaction?.talk;if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(typeof dialogue==='function'){setSpeaker(speaker,portraitPath);dialogue()}else if(typeof dialogue==='string'&&dialogue){say(dialogue,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?hit.sprite.portrait:null;if(sceneIds[scene]==='juans-garden'&&hit.id==='maricarmen'){runtimeSceneActors.talk('juans-garden','maricarmen',performance.now());if(!flags.mariCarmenRingGiven){say('MariCarmen: “Juan, I am not interested in another casual promise. If you are serious about me, show me that you mean it.”','MariCarmen',hit.sprite.portraits?.talk||portraitPath);return;}startMariCarmenDialogue();return;}const dialogue=hit.talk??hit.interaction?.talk;if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(typeof dialogue==='function'){setSpeaker(speaker,portraitPath);dialogue()}else if(typeof dialogue==='string'&&dialogue){say(dialogue,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
@@ -314,6 +316,11 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  return true;
 }
 function useInventoryItem(item,hit){
+ if(sceneIds[scene]==='juans-garden'&&hit?.id==='maricarmen'&&item==='Ring'){
+  if(flags.mariCarmenRingGiven){say('MariCarmen: “I will treasure it, Juan.”','MariCarmen',hit.sprite?.portraits?.talk);return;}
+  const index=items.indexOf('Ring');if(index<0){say('Juan is not carrying the ring.');return;}
+  items.splice(index,1);selectedItem=null;flags.mariCarmenRingGiven=true;runtimeGameplayState.state.set('inventory',items);runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue();return;
+ }
  if(hit?.id==='sergio'){
   if(flags.sergioCardIssued){say('Sergio has already handed over the patinete card.','SERGIO');return;}
   if(item==='Orange'){
