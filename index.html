@@ -365,7 +365,19 @@ function performAction(hit,isKey){
      runtimeGameplayState.state.set('inventory',items);
      runtimeGameplayState.state.set('flags',{...flags});
      renderInventory();updateHud();
-     say('“¡Eh, Juan! Those are Ferri stock, not souvenirs. Put them back!” José takes back: '+confiscated.join(', ')+'. That was your one chance, amigo. If you want tools, earn them. I am making a special cocktail for Clara, a little love potion. Bring me rosewater, one of its ingredients, and I will trade you a proper tool. One ingredient, one tool. No more sticky fingers.','JOSE');
+     const joseActor=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='jose');
+     const josePortraitPath=joseActor?.def?.sprite?.portrait||'assets/characters/jose/jose-idle-master-clean-alpha-v02.png';
+     const startCaughtDialogue=()=>{
+      dialogueEngine.start({start:'caught',speaker:'JOSE',portrait:josePortraitPath,nodes:{
+       caught:{speaker:'JOSE',portrait:josePortraitPath,text:'¡Eh, Juan! Those are Ferri stock, not souvenirs. Hand them over. José takes back: '+confiscated.join(', ')+'.',choices:[{label:'Continue',next:'juan-explains'}]},
+       'juan-explains':{speaker:'JUAN',text:'All right, you caught me. I have no money. I was trying to get a proper tool because I want to do something special for Clara.',choices:[{label:'Continue',next:'jose-offer'}]},
+       'jose-offer':{speaker:'JOSE',portrait:josePortraitPath,text:'Clara? Well, I am working on a special cocktail for her. Bring me Rosewater, the first ingredient, and I will trade you one proper tool for it. One ingredient, one tool. No more sticky fingers.',choices:[{label:'I will look for it.',end:true}]}
+      }},{flags});
+     };
+     const started=runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),{waypoints:[{x:x-70,y:y},{x:x-45,y:y}],hideDuringWait:false},450,()=>{},()=>{
+      startCaughtDialogue();
+     });
+     if(!started)startCaughtDialogue();
      return;
     }
    }
