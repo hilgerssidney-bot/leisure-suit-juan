@@ -20,7 +20,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
 | NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
 | NPC-013 | Begoña | Existing character; details to be transcribed from Library stylesheet | To be documented | Existing stylesheet found; register entry added |
-| NPC-014 | José | Ferri hardware-store owner/shopkeeper; underappreciated member of the Vicentes band | Ferri · Villena (planned) | Character concept approved; visual production pending |
+| NPC-014 | José | Ferri hardware-store owner/shopkeeper; underappreciated member of the Vicentes band | Ferri · Villena | Character design approved; master pose produced; animation package in production |
 
 ### NPC-001 — Nigel
 
@@ -133,7 +133,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Thick, rugged stubble.
 - Large nose with a broad, more horizontal bridge and a clearly defined pointed tip. Keep the nose prominent in side/three-quarter views.
 - Preserve these traits as the defining silhouette and facial identifiers in future portraits and sprites.
-- Further details such as hair, clothing, height and exact facial styling remain unspecified until approved.
+- Approved v3 visual master: white/light-grey Ferri work shirt with red collar, shoulder panels, cuffs and chest patch; red work trousers; dark belt and black work boots. Preserve the broad, sturdy silhouette, buzzcut, thick stubble and prominent pointed nose with horizontal bridge.
 
 **Character and story**
 - José is connected to the Vicentes band and feels underappreciated within it. The precise instrument, role in the band, relationships and source of that feeling remain to be established.
@@ -155,6 +155,13 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Revised visual reference v2 created with buzzcut, heavier stubble and a more horizontal nose. Use v2 as the current visual master; supersedes the first concept sheet. The sheet is present in this conversation's generated-image history, but a separate Library upload has not yet been verified.
 - Design and approve José's visual reference before producing game sprites.
 
+
+
+**Production asset status (27 Dec 2026)**
+- First master pose: `jose-idle-master-v01.png`, 720 × 1560 RGBA, source pixels retained 1:1 on a registered transparent canvas. Package includes light/dark QA previews and `manifest.json`.
+- Master pose is a standalone source asset, not a finished idle animation. Earlier multi-frame boards remain visual references only and must not be cropped into game frames.
+- Pending: subtle idle loop, talk frames, required walk directions, counter/work interaction, speaker portrait, per-frame alpha/registration/loop QA and runtime integration.
+- Guitar performance remains optional and off-site, never part of Ferri shop idle/work animation.
 
 ### NPC-005 — Sergio
 
