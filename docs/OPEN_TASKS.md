@@ -897,3 +897,16 @@ Last reconciled: 2026-12-27
 - [x] Add regression coverage for leaving the screen, becoming hidden, and no longer rendering or responding to hit-tests.
 - [ ] Confirm the Scene Lab validation workflow passes on the latest `main` commits.
 - [ ] Browser QA: give Sergio the Orange, verify he walks fully off the right edge without twitching, then confirm he remains absent after the scene continues and after save/load.
+
+
+## Ferri / José — new location work (27 Dec 2026)
+
+- [x] Add draft Ferri exterior and interior scene definitions.
+- [x] Register Ferri as a scooter destination from Outside Juan’s Garden, with reciprocal return and right-side arrival anchor.
+- [x] Create separate 960×540 exterior/interior blockout backgrounds and package at canonical asset paths.
+- [ ] Upload `Ferri_Scene_Blockout_v01_Upload.zip` to Cloudflare asset store; confirm both asset paths resolve.
+- [ ] Review and refine Ferri walkable polygons, obstacle polygons, entrance exit bounds, hotspots and scooter parking in Scene Lab.
+- [ ] Test scooter departure from Outside Juan’s Garden → Ferri arrival → dismount → walk to left entrance → enter shop → exit back outside → return scooter trip.
+- [ ] Revise and approve José stylesheet v2 before producing transparent idle/talk/walk/guitar animation assets. Keep guitar out of the store scenery; guitar playing is an NPC animation/backstory element only.
+- [ ] Add José as a separate NPC in Ferri interior after stylesheet approval.
+- [ ] Design José/Clara multi-stage dialogue and crowbar exchange; do not make crowbar immediately available.
