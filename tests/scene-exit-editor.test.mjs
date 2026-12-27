@@ -311,10 +311,10 @@ test('Ferri interior has a high-detail walkable shop floor and an explicit visib
  const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
  const interior=scenes.slice(scenes.indexOf('id:"ferri-interior"'));
  assert.match(interior,/ferri-interior-shop-floor/);
- assert.match(interior,/\{x:0,y:415\}/);
+ assert.match(interior,/\{x:0,y:405\}/);
  assert.match(interior,/ferri-interior-exit/);
  assert.match(interior,/Open shop entrance/);
- assert.match(interior,/approach:\[\{x:270,y:430\}\]/);
+ assert.match(interior,/approach:\[\{x:220,y:445\}\]/);
  assert.match(interior,/name:"Exit through Ferri entrance"/);
  assert.match(interior,/destinationSceneId:"ferri-exterior"/);
  assert.match(interior,/targetEntryPointId:"from-interior"/);
