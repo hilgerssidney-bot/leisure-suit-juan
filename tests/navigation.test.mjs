@@ -57,6 +57,7 @@ test('Bedroom bedside table is a hard navigation obstacle',async()=>{
  assert.ok(bedroom.obstacles.some(item=>item.id==='bedside-table-footprint'));
  const navigator=new SceneNavigator({cellSize:10,actorRadius:12});
  assert.equal(navigator.isWalkable(bedroom,{x:62,y:450},12),false);
+ assert.equal(navigator.isWalkable(bedroom,{x:62,y:510},12),false);
  const path=navigator.findPath(bedroom,{x:500,y:500},{x:62,y:450});
  assert.ok(path.length>0);
  assert.ok(path.every(point=>navigator.isWalkable(bedroom,point,12)));
