@@ -2879,3 +2879,15 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The Upload Manager's actual storage is the Cloudflare Worker asset override store; GitHub source assets are fallback assets. Importing through the manager is a distinct step from placing the ZIP in Dropbox.
 - Current next action: deliver the ZIP to Dropbox Deliverables using the connected Dropbox upload action, then hand the user the manager import step. After import, add the runtime `walkFrames` mapping in GitHub, test, deploy and visually verify. Do not change runtime code ahead of the actual asset paths being available.
 - Pipeline and Upload Manager protocols: `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
+
+## Image-only ZIP packaging rule — 27 Dec 2026
+
+- User explicitly requires every image-asset ZIP to contain images only. This is mandatory and must not be re-explained or re-negotiated.
+- Never include README, TXT, Markdown, JSON, manifest, notes, source code, scripts or any other non-image file inside an image ZIP.
+- For character production frames, package individual transparent PNGs only unless the user explicitly approves another image format or additional image deliverables.
+- Preserve exact project-relative paths beginning with `assets/...`.
+- After building a ZIP, reopen it and inspect every archive member. Verify that every file is an image, and check the exact image count, filenames, paths, dimensions and alpha channel where transparency is required. Rebuild if any non-image file is present.
+- A direct download link in the current chat is an approved delivery method. Dropbox is optional, not mandatory.
+- Keep manifests, notes and production documentation in GitHub, outside the image ZIP.
+- The corrected José package is `Jose_Walk_Animation_v01_IMAGES_ONLY.zip`: four PNG frames under `assets/characters/jose/walk/right/`, verified to contain no other files. This is a package/download checkpoint only, not proof of Upload Manager import, asset URL availability or runtime integration.
+- Canonical rules: `docs/NPC_ASSET_PRODUCTION_STANDARD.md` §10, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
