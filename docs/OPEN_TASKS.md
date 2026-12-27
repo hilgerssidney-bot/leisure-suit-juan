@@ -1113,3 +1113,11 @@ Last reconciled: 2026-12-27
 - [ ] Run alpha, dimensions, foot-anchor, frame-seam and visual consistency QA; complete manifest and preview animations from approved individual frames.
 - [ ] Integrate José into Ferri `scene.characters`, speaker portrait and LOOK/TALK interactions only after asset QA; test counter occlusion, depth scaling and stockroom walk-off/return.
 - Guitar performance is optional and off-site; do not include it in Ferri shop animation set.
+
+
+## Interaction reliability — 27 Dec 2026
+
+- [x] Add expanded fallback approach-point search and path recovery for scenery interactions. Deployed in `f553e91e`.
+- [x] Restore explicit Brass key to Bedroom door action dispatch while preserving `roomkey` gate. Deployed in `f553e91e`.
+- [ ] Browser QA: test bedroom door OPEN while locked, OPEN after Brass key pickup, Brass key USE on door, and interaction approaches around bedroom furniture and doors.
+- [ ] Investigate existing unrelated CI failures: patinete ride-animation foot-anchor expectation and Ferri hardware-store pickup/stockroom state test.
