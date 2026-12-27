@@ -11,6 +11,7 @@
       walkable:[poly("bedroom-floor-and-rug",[{x:0,y:445},{x:125,y:445},{x:250,y:445},{x:275,y:405},{x:735,y:405},{x:785,y:430},{x:805,y:450},{x:805,y:540},{x:0,y:540}])],
       obstacles:[
         poly("bed-and-bedside-cabinet",[{x:0,y:180},{x:420,y:180},{x:420,y:450},{x:0,y:450}]),
+        poly("bedside-table-footprint",[{x:0,y:270},{x:125,y:270},{x:125,y:465},{x:0,y:465}]),
         poly("dresser",[{x:465,y:205},{x:700,y:205},{x:700,y:365},{x:465,y:365}]),
         poly("wardrobe",[{x:650,y:20},{x:830,y:20},{x:830,y:365},{x:650,y:365}]),
         poly("bedroom-door",[{x:845,y:35},{x:960,y:35},{x:960,y:370},{x:845,y:370}]),
