@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+const context={window:{}};
+vm.runInNewContext(fs.readFileSync(new URL('../js/scene/ferri-shop-ledger.js',import.meta.url),'utf8'),context);
+const ledger=context.window.LSJFerriShopLedger;
+test('Ferri confiscates unpaid shop merchandise but preserves paid tools',()=>{
+ const items=['Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange'];
+ const flags={ferriWrenchTaken:true,ferriPliersTaken:true,ferriScrewdriverTaken:true,ferriPaintTaken:true,ferriBucketTaken:true,ferriRopeTaken:true,ferriPaid_ferriPliersTaken:true};
+ const removed=ledger.confiscateUnpaid(items,flags);
+ assert.deepEqual(JSON.parse(JSON.stringify(removed)),['Adjustable Wrench','Screwdriver','Red Paint','Metal Bucket','Utility Rope']);
+ assert.deepEqual(items,['Pliers','Orange']);
+ assert.equal(flags.ferriWrenchTaken,false);
+ assert.equal(flags.ferriPliersTaken,true);
+ assert.equal(ledger.isMerchandise('Pliers'),true);
+ assert.equal(ledger.isMerchandise('Orange'),false);
+});
+test('Ferri confiscation is idempotent and can be retried after item is taken again',()=>{
+ const items=['Adjustable Wrench'],flags={ferriWrenchTaken:true};
+ assert.deepEqual(JSON.parse(JSON.stringify(ledger.confiscateUnpaid(items,flags))),['Adjustable Wrench']);
+ assert.deepEqual(JSON.parse(JSON.stringify(ledger.confiscateUnpaid(items,flags))),[]);
+ items.push('Adjustable Wrench');flags.ferriWrenchTaken=true;
+ assert.deepEqual(JSON.parse(JSON.stringify(ledger.confiscateUnpaid(items,flags))),['Adjustable Wrench']);
+});
