@@ -227,14 +227,14 @@
       id:"ferri-interior",name:"Ferri · Interior",size:{width:960,height:540},
       worldLocation:{id:"ferri-interior",name:"Ferri Interior",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/ferri-interior/Ferri_Interior_Base.png"},
-      walkable:[poly("ferri-interior-shop-floor",[{x:0,y:390},{x:960,y:390},{x:960,y:540},{x:0,y:540}])],
+      walkable:[poly("ferri-interior-shop-floor",[{x:0,y:415},{x:960,y:415},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
         poly("ferri-left-shelving",[{x:0,y:0},{x:205,y:0},{x:205,y:390},{x:0,y:390}]),
         poly("ferri-counter",[{x:250,y:270},{x:610,y:270},{x:610,y:415},{x:250,y:415}]),
         poly("ferri-right-shelving",[{x:790,y:0},{x:960,y:0},{x:960,y:390},{x:790,y:390}]),
         poly("ferri-back-stockroom",[{x:615,y:110},{x:785,y:110},{x:785,y:390},{x:615,y:390}])
       ],
-      entryPoints:[{id:"from-exterior",x:245,y:475,facing:"up"}],
+      entryPoints:[{id:"from-exterior",x:270,y:455,facing:"up"}],
       objects:[
         {id:"ferri-counter",name:"Ferri counter",anchor:{x:430,y:325},interactionPoints:[{x:430,y:450},{x:560,y:450}],layer:"background",verbs:["LOOK"]},
         {id:"ferri-tool-wall",name:"Tool wall",anchor:{x:490,y:170},interactionPoints:[{x:480,y:420},{x:560,y:420}],layer:"background",verbs:["LOOK"]},
@@ -243,10 +243,11 @@
       hotspots:[
         rect("ferri-counter","Ferri counter",250,260,365,155,"A solid wooden counter, polished by years of customers leaning on it.",["LOOK"]),
         rect("ferri-tool-wall","Tools and hardware",400,110,220,170,"A carefully arranged wall of tools. The sort of place where a crowbar might be found.",["LOOK"]),
-        rect("ferri-stockroom-door","Stockroom door",625,145,150,240,"A narrow doorway leads to the stockroom. José probably keeps the larger supplies back there.",["LOOK"])
+        rect("ferri-stockroom-door","Stockroom door",625,145,150,240,"A narrow doorway leads to the stockroom. José probably keeps the larger supplies back there.",["LOOK"]),
+        rect("ferri-interior-exit","Open shop entrance",125,95,160,315,"The open red-framed entrance leads back out to the street.",["LOOK","USE"],{approach:[{x:270,y:430}]})
       ],
       exits:[
-        {id:"exit-ferri-exterior",name:"Exit Ferri",bounds:{x:150,y:105,width:105,height:300},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
+        {id:"exit-ferri-exterior",name:"Exit through Ferri entrance",bounds:{x:125,y:95,width:160,height:315},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
       states:{},
       depth:{scaleByFootY:[{y:390,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
