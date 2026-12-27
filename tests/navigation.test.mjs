@@ -21,3 +21,23 @@ test('A-star keeps the larger actor radius clear of obstacle edges',()=>{
  assert.ok(path.length>0);
  assert.ok(path.every(point=>navigator.isWalkable(scene,point,15)));
 });
+
+test('walkability mask takes precedence over broad fallback polygons',()=>{
+ const navigator=new SceneNavigator({cellSize:10,actorRadius:0,walkableThreshold:128});
+ const pixels=new Uint8ClampedArray(4*4*4);
+ for(let i=0;i<16;i++){pixels[i*4]=255;pixels[i*4+1]=255;pixels[i*4+2]=255;pixels[i*4+3]=255;}
+ // The right half is blocked (black), while the polygon fallback claims the whole scene.
+ for(let y=0;y<4;y++)for(let x=2;x<4;x++){const i=(y*4+x)*4;pixels[i]=pixels[i+1]=pixels[i+2]=0;}
+ navigator.setWalkabilityMask('mask-scene',{width:4,height:4,data:pixels});
+ const masked={id:'mask-scene',size:{width:40,height:40},walkable:[{points:[{x:0,y:0},{x:40,y:0},{x:40,y:40},{x:0,y:40}]}],obstacles:[]};
+ assert.equal(navigator.isWalkable(masked,{x:10,y:20},0),true);
+ assert.equal(navigator.isWalkable(masked,{x:30,y:20},0),false);
+});
+test('transparent mask pixels are blocked and scenes without masks retain polygon fallback',()=>{
+ const navigator=new SceneNavigator({actorRadius:0});
+ const pixels=new Uint8ClampedArray(4*4*4).fill(255);pixels[(1*4+1)*4+3]=0;
+ navigator.setWalkabilityMask('alpha-scene',{width:4,height:4,data:pixels});
+ const scene={id:'alpha-scene',size:{width:40,height:40},walkable:[{points:[{x:0,y:0},{x:40,y:0},{x:40,y:40},{x:0,y:40}]}],obstacles:[]};
+ assert.equal(navigator.isWalkable(scene,{x:15,y:15},0),false);
+ assert.equal(navigator.isWalkable({...scene,id:'fallback-scene'},{x:15,y:15},0),true);
+});
