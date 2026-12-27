@@ -14,6 +14,14 @@ Last reconciled: 2026-12-27
 - [ ] Verify Game Runtime loads that exact published record, then browser-test Juan and NPC collision, foot grounding, diagonal/corner clipping, exits and scale. Do not alter user-authored collision coordinates.
 - [ ] Add version history and rollback to the published scene snapshot; current Worker record is latest-only.
 
+## Ferri arrival and entrance verification — 27 Dec 2026
+
+- [x] Add automatic post-scooter-arrival walk from the Ferri Exterior scooter approach toward the authored entrance approach, then transition to Ferri Interior. Runtime commit: `1c1406ad60c80e12dbd0c1e9e90593ee4dbfe76e`.
+- [x] Use the same `SceneNavigator.isWalkable` authority for pathfinding and every player movement step; normalize click destinations and scene entry points to valid floor positions. Regression tests cover the Ferri arrival/entrance and grounded movement.
+- [ ] Visually align the automatic walk destination with the actual entrance artwork. Current source approach is `(245,430)`; user reported Juan passes the entrance, so this coordinate is not considered visually verified. Inspect the actual scene image before changing it.
+- [ ] Browser-test scooter arrival → automatic walk → interior transition, manual exit back through the visible entrance, and return positioning.
+- [ ] Verify the new high-resolution Ferri interior and scooter-free exterior assets are served by the live asset store and render at the expected quality.
+
 ## Active
 - [x] Separate character scale in the patinette flow preview: walking/standing Juan is fixed at 100%; the mounted ride animation defaults to 140% and has its own scale control. Commit: `7bba23c4`; deployment and visual browser verification pending.
 - [x] Correct patinette flow-preview scene rendering: each of the two randomly selected transit stages now displays its own catalog background and authored travel direction; the destination arrival now draws on the canonical destination background while Juan rides in from the left to the `patinete-arrival` anchor before switching to walking. Commit: `c7788309` (flow preview cache version); browser verification still pending.
