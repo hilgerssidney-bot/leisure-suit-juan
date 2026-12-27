@@ -56,7 +56,7 @@
    const scene=this.registry.get(sceneId);if(!scene)return;
    const actors=this.load(sceneId).filter(actor=>!actor.hidden).slice().sort((a,b)=>a.y-b.y);
    actors.forEach(actor=>{
-    const talking=now<actor.talkUntil&&actor.talk.length,images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?actor.walk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
+    const talking=now<actor.talkUntil&&actor.talk.length,walkFrames=Array.isArray(actor.walk)?actor.walk:actor.facing==='left'?(actor.walkLeft||[]):(actor.walkRight||[]),images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
     const idleFrames=actor.idleFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),image=images.length?images[actor.frame%images.length]:idleFrames.length?idleFrames[actor.frame%idleFrames.length]:actor.idle;
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
     const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
