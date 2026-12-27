@@ -429,3 +429,19 @@ The bedroom Brass key interaction has two distinct supported paths: OPEN the doo
 ## Ferri José interaction staging correction — 27 Dec 2026
 
 The authoritative approach position for both LOOK at José and TALK to José is the customer-side cash-register interaction point at scene coordinates (600,432). Juan must walk to that point before either interaction. Earlier notes specifying (635,435), (430,435), or a position directly in front of José are superseded and must not be used. LOOK descriptions remain in the lower status strip with José's speaker portrait. TALK lines must appear in the upper floating dialogue overlay with José's speaker portrait; the lower status strip is cleared when speech begins. This staging does not change José's separate scripted route to the stockroom.
+
+### PZ-002 — Ferri theft and Clara reveal: approved narrative order (27 Dec 2026)
+
+**This sequence supersedes earlier Ferri dialogue drafts that mention Clara before the theft is exposed.**
+
+1. **Private Juan narration on entering/approaching José:** Juan has no money. If he wants a Ferri tool, he must make sure José does not see him take it. Do not mention Clara, the cocktail or Rosewater at this stage.
+2. **Distraction option:** Juan may ask José to check the stockroom for one deliberately exotic/impossible tool. Use one of the ten authored requests. José answers and visibly walks to storage.
+3. **One theft opportunity:** While José is away, Juan may take exactly one real Ferri merchandise item. It is unpaid stock. The distraction remains spent.
+4. **No second storage trip:** Once `ferriToolAttempted` is true, any attempt to send José back to storage is refused. José says he has already checked and has work to do. Do not restart the walk-off.
+5. **The exit bust:** When Juan tries to leave Ferri carrying unpaid merchandise, José calls him back, walks over and takes the item back. Remove it from inventory and clear its taken flag as the existing ledger specifies. Do not let Juan leave before this beat resolves.
+6. **Only after the bust:** Juan admits he has no money and explains that he wanted a proper tool because he is trying to do something special for Clara. This is the first point at which Clara may be mentioned in the Ferri conversation.
+7. **José's offer:** José then explains his special cocktail idea and offers the established Rosewater-for-one-proper-tool barter. Remaining ingredients and their sources stay TBD.
+
+**Speaker ownership:** Each turn must be shown as its own dialogue line with the matching speaker name and portrait. Juan explains the Clara plan; José responds with the Rosewater offer. Never attribute Juan's plan to José.
+
+**State gates:** `ferriJoseDistractionUsed` prevents a second initial distraction; `ferriToolAttempted` blocks another stockroom trip and marks unpaid merchandise for the exit bust. The bust must be completed before the Clara dialogue node is unlocked.
