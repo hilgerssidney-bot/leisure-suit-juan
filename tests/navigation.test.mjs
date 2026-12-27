@@ -92,13 +92,15 @@ test('Ferri entrance approach stops at the authored doorway threshold',async()=>
  const door=ferri.exits.find(exit=>exit.id==='exit-ferri-interior');
  const approach={x:door.bounds.x+door.bounds.width/2,y:door.bounds.y+door.bounds.height+22};
  assert.deepEqual(approach,{x:240,y:387});
- assert.deepEqual(ferri.objects.find(item=>item.id==='ferri-entrance').interactionPoints[0],approach);
- assert.deepEqual(ferri.hotspots.find(item=>item.id==='ferri-entrance').approach[0],approach);
+ const objectApproach=ferri.objects.find(item=>item.id==='ferri-entrance').interactionPoints[0];
+ const hotspotApproach=ferri.hotspots.find(item=>item.id==='ferri-entrance').approach[0];
+ assert.equal(objectApproach.x,approach.x);assert.equal(objectApproach.y,approach.y);
+ assert.equal(hotspotApproach.x,approach.x);assert.equal(hotspotApproach.y,approach.y);
  const navigator=new SceneNavigator({cellSize:12,actorRadius:12});
  assert.equal(navigator.isWalkable(ferri,approach,12),true);
  const path=navigator.findPath(ferri,{x:ferri.scooter.approach.x-55,y:ferri.scooter.approach.y},approach,{actorRadius:12});
  assert.ok(path.length>0);
- assert.deepEqual(path[path.length-1],approach);
+ assert.equal(path[path.length-1].x,approach.x);assert.equal(path[path.length-1].y,approach.y);
  assert.ok(path.every(point=>navigator.isWalkable(ferri,point,12)));
 });
 test('Garden path keeps the full actor footprint outside flowerbed and walls',async()=>{
