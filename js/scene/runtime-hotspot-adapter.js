@@ -25,7 +25,20 @@
         const height=Math.max(0,Math.min(b.y+b.height,hb.y+hb.height)-Math.max(b.y,hb.y));
         return {hotspot,area:width*height};
       }).filter(match=>match.area>0&&!used.has(match.hotspot.id)).sort((x,y)=>y.area-x.area);
-      const match=matches[0];if(!match)return;
+      const match=matches[0];
+      if(!match){
+        // An Exit Editor rectangle is independently actionable. Do not require
+        // it to overlap a pre-existing decorative/legacy hotspot to be usable.
+        const id='authored-'+exit.id;
+        if(!hotspots.some(h=>h.id===id))hotspots.push({
+          id,name:exit.name||'Exit',x:b.x,y:b.y,w:b.width,h:b.height,
+          look:'This way leads to '+(exit.destinationSceneId||'another area')+'.',
+          verbs:['LOOK','USE'],
+          approach:[{x:b.x+b.width/2,y:b.y+b.height+24}],
+          source:'scene-exit',canonicalId:id
+        });
+        return;
+      }
       used.add(match.hotspot.id);
       Object.assign(match.hotspot,{x:b.x,y:b.y,w:b.width,h:b.height});
       delete match.hotspot.regions;
