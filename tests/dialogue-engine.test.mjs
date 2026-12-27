@@ -63,3 +63,13 @@ test('Juan speaker portrait crops to the face while NPC portrait framing stays c
  assert.match(source,/portrait\.style\.objectPosition=isJuan\?'50% 8%':'50% 50%'/);
  assert.match(source,/portrait\.style\.objectFit='cover'/);
 });
+
+
+test('José LOOK and TALK use his portrait and TALK is routed to the floating dialogue panel',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(source,/id==='jose'\)return \[\{x:430,y:435,side:'directly-in-front-of-jose'\}\]/);
+ assert.match(source,/portrait\.style\.objectFit='contain'/);
+ assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{say\(typeof dialogue==='string'&&dialogue\?dialogue:'José: “Buenas, Juan\. What can I do for you\?”',speaker,portraitPath\);return;\}/);
+ assert.match(source,/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
+ assert.match(source,/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
+});
