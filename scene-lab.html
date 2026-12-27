@@ -507,8 +507,8 @@ function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;c
 const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
 function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
-function renderJoseChoices(message='José: “Buenas, Juan. What can I do for you?”'){
- sayJoseDialogue(message.replace(/^José:\\s*/,''),'JOSE');
+function renderJoseChoices(message='José: “Buenas, Juan. What can I do for you?”',speaker='JOSE'){
+ if(message)sayJoseDialogue(message.replace(/^José:\\s*/,''),speaker);else{if(joseDialogue)joseDialogue.setAttribute('aria-hidden','true');setSpeaker(speaker);status.textContent='';}
  contextMenu.replaceChildren();
  contextMenu.dataset.conversation='jose';
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
@@ -516,7 +516,7 @@ function renderJoseChoices(message='José: “Buenas, Juan. What can I do for yo
   {label:'I need a tool.',line:'“I need a tool.”',reply:'“Maybe we can help each other. I have something special in mind for Clara.”'},
   {label:'Tell me about Clara.',line:'“You mentioned Clara. What is going on?”',reply:'“I would like to do something special for her. I have been thinking about making her a rather unusual cocktail.”'},
   {label:'What do you need?',line:'“What do you need from me?”',reply:'“Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.”'},
-  {label:'Goodbye.',line:'“I should get going.”',reply:null}
+  {label:'Goodbye.',line:'“I should get going.”',reply:'“Hasta luego, Juan.”'}
  ];
  choices.forEach(choice=>{
   const button=document.createElement('button');button.type='button';button.textContent=choice.label;
@@ -540,7 +540,7 @@ function showJoseReply(joseReply){
  next.addEventListener('click',()=>{
   if(joseDialogue)joseDialogue.setAttribute('aria-hidden','true');
   setSpeaker('JUAN');
-  renderJoseChoices('');
+  renderJoseChoices('','JUAN');
  });
  contextMenu.append(next);
  contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
