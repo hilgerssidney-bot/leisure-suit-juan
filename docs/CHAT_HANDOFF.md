@@ -2991,5 +2991,7 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - Canonical José hotspot approach is the customer-side cash-register point (600,432).
 - Regression coverage added in tests/scene-lab-jose-interaction.test.mjs and wired into .github/workflows/validate-scene-lab.yml.
 - Commits: Scene Lab interaction fba8a8fc / ab57611d; canonical approach ad2b5e94; José dialogue source and handler cleanup d50512d4; overlay syntax repair 77bf1e96; test 7c7715f8; workflow/test inclusion d5900ed5.
-- The first validation attempt exposed an inline JavaScript syntax error caused by escaped line breaks in the injected handler. This was corrected in 77bf1e96; the validation workflow is running again on d5900ed5.
+- Initial validation attempts caught inline JavaScript syntax errors from escaped newlines and a stray numeric insertion token in the José handler. Both were corrected; the inline script was independently parsed with V8.
 - Not yet visually browser-QA'd. Confirm Scene Lab Ferri: Juan reaches the customer-side till position; LOOK leaves text in the lower description strip and shows José portrait; TALK appears only in the upper floating overlay with José portrait; USE on counter triggers José's authored stockroom route and five-second hide/wait/return sequence. José walk frames still depend on the four PNG asset paths resolving from the Upload Manager or GitHub fallback.
+
+- Final Scene Lab validation workflow #749 passed on commit `c9defe71f5bd53024b5f4a6d65db8695fb1c0dc3`; Pages deployment workflow #2057 also succeeded on that commit. This confirms CI and static-site deployment, not visual browser QA or successful José walk-frame asset loading.
