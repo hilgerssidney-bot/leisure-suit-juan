@@ -88,3 +88,15 @@ test('NPC interaction points keep a comfortable conversation distance',()=>{
  assert.deepEqual(Array.from(hit.interactionPoints,p=>p.y),[50,50]);
  scene.characters[0].roaming.enabled=true;
 });
+
+
+test('MariCarmen can switch to her prepared glamour walk cycle',()=>{
+ const glamourScene={id:'garden',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'maricarmen',enabled:true,spawn:{x:430,y:390,facing:'right'},roaming:{enabled:false},sprite:{idle:'garden-idle.png',idleFrames:['garden-01.png'],glamourIdle:'glamour-idle.png',glamourWalkFrames:{right:['glamour-r1.png','glamour-r2.png'],left:['glamour-l1.png','glamour-l2.png']}},scale:{height:246}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='garden'?glamourScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ assert.equal(actors.glamourWalk('garden','maricarmen',1000,760),true);
+ const actor=actors.load('garden')[0];assert.equal(actor.walking,true);assert.equal(actor.idle.src,'/glamour-idle.png');
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...a)=>calls.push(a)};
+ actors.update('garden',1010,navigator);actors.drawDepthSorted(ctx,'garden',()=>1,1010,null,null,null);
+ assert.ok(calls[0][0].src.startsWith('/glamour-r'));
+ actors.update('garden',200000,navigator);assert.equal(actor.walking,false);
+});
