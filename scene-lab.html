@@ -138,6 +138,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js?v=20261220-patinette-tree-side-v2"></script>
+<script src="data/dialogue/dialogues.js"></script>
 <script>
 (()=>{
 const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');
@@ -233,6 +234,44 @@ function wrapLabTool(id,title){
 }
 wrapLabTool('exit-editor','EXIT EDITOR · AUTHOR DOORS & CONNECTIONS');
 wrapLabTool('character-scale-editor','CHARACTER SCALE · JUAN & NPCs');
+
+ // Dialogue Manager edits the exact canonical dialogue object consumed by Game Runtime.
+ const dialogueManager=document.createElement('section');dialogueManager.id='dialogue-manager';
+ dialogueManager.innerHTML='<div class="scale-head"><strong>DIALOGUE MANAGER</strong><span>SHARED GAME DATA</span></div>'+
+ '<div class="scale-row"><label for="dialogue-character">CHARACTER</label><select id="dialogue-character"><option value="sergio">Sergio · branching</option><option value="mariCarmen">MariCarmen · branching</option><option value="nigel">Nigel · one-liners</option><option value="bobi">Bóbi · one-liners</option></select></div>'+
+ '<div class="scale-row"><label for="dialogue-kind">TYPE</label><select id="dialogue-kind"><option value="talk">TALK</option><option value="look">LOOK</option><option value="tree">BRANCHING TREE JSON</option></select></div>'+
+ '<textarea id="dialogue-content" spellcheck="false" aria-label="Dialogue content" style="display:block;width:100%;min-height:230px;padding:10px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e;font:12px/1.5 monospace"></textarea>'+
+ '<div class="scale-actions"><button type="button" id="dialogue-load">LOAD</button><button type="button" id="dialogue-apply">APPLY TO TEST DATA</button><button type="button" id="dialogue-validate">VALIDATE</button><button type="button" id="dialogue-export">EXPORT JSON</button></div>'+
+ '<p id="dialogue-manager-status" class="scale-note" role="status">Edits are in-memory Scene Lab test data until exported and reviewed. No live game or player save is changed.</p>';
+ scaleEditor.insertAdjacentElement('afterend',dialogueManager);
+ const dm=$=>dialogueManager.querySelector('#'+$),dmCharacter=dm('dialogue-character'),dmKind=dm('dialogue-kind'),dmContent=dm('dialogue-content'),dmStatus=dm('dialogue-manager-status');
+ function dialogueTarget(){return LSJDialogueData[dmCharacter.value]}
+ function dialogueLoad(){
+  const target=dialogueTarget(),kind=dmKind.value;
+  dmContent.value=kind==='tree'?JSON.stringify(target,null,2):JSON.stringify(target[kind],null,2);
+  dmStatus.textContent='Loaded '+dmCharacter.options[dmCharacter.selectedIndex].text+' · '+kind.toUpperCase()+'.';
+ }
+ function dialogueValidate(value,kind){
+  if(kind!=='tree'){if(!Array.isArray(value)||!value.every(line=>typeof line==='string'&&line.trim()))throw new Error('Expected a non-empty array of text lines.');return true;}
+  if(!value||typeof value!=='object'||!value.start||!value.nodes||!value.nodes[value.start])throw new Error('Missing valid start node.');
+  const ids=new Set(Object.keys(value.nodes));
+  for(const [id,node] of Object.entries(value.nodes)){if(!node||typeof node.text!=='string'||!Array.isArray(node.choices))throw new Error('Node '+id+' needs text and a choices array.');for(const choice of node.choices){if(typeof choice.label!=='string'||(!choice.end&&choice.next&&!ids.has(choice.next)))throw new Error('Invalid choice or next-node reference in '+id+'.');}}
+  return true;
+ }
+ function dialogueApply(){
+  try{const parsed=JSON.parse(dmContent.value),target=dialogueTarget(),kind=dmKind.value;dialogueValidate(parsed,kind);if(kind==='tree'){if(dmCharacter.value==='sergio')LSJDialogueData.sergio=parsed;else if(dmCharacter.value==='mariCarmen')LSJDialogueData.mariCarmen=parsed;else throw new Error('Dogs use one-liner lists, not branching trees.');}else{if(!['nigel','bobi'].includes(dmCharacter.value))throw new Error('LOOK/TALK lists are currently reserved for Nigel and Bóbi.');target[kind]=parsed;}dmStatus.textContent='Applied to this Scene Lab session. Export and review before publishing to the game.';}catch(error){dmStatus.textContent='Not applied · '+error.message;}
+ }
+ function dialogueExport(){
+  const payload={format:'lsj-dialogue-data-v1',dialogues:LSJDialogueData};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='leisure-suit-juan-dialogues.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  dmStatus.textContent='Export created. Review and publish canonical data through the project workflow; this does not update production.';
+ }
+ dm('dialogue-load').addEventListener('click',dialogueLoad);dm('dialogue-apply').addEventListener('click',dialogueApply);
+ dm('dialogue-validate').addEventListener('click',()=>{try{dialogueValidate(JSON.parse(dmContent.value),dmKind.value);dmStatus.textContent='Validation passed.';}catch(error){dmStatus.textContent='Validation failed · '+error.message;}});
+ dm('dialogue-export').addEventListener('click',dialogueExport);dmCharacter.addEventListener('change',dialogueLoad);dmKind.addEventListener('change',dialogueLoad);
+ dialogueLoad();
+ wrapLabTool('dialogue-manager','DIALOGUE MANAGER · NPC RESPONSES & BRANCHES');
+
 wrapLabTool('scene-travel-editor','WORLD LOCATION & PATINETE');
 wrapLabTool('scene-connection-tester','CONNECTION TESTER · TEST SCENE TRANSITIONS');
 // Keep the actual game toolbar (verbs + inventory) immediately below the scene.
