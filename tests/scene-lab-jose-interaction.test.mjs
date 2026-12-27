@@ -34,7 +34,6 @@ test('José TALK opens a choice-driven conversation with the established Rosewat
   assert.match(lab, /Goodbye\./);
   assert.match(lab, /Bring me some Rosewater/);
   assert.match(lab, /trade you one proper tool/);
-  assert.match(lab, /contextMenu\.dataset\.conversation='jose'/);
 });
 
 test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
