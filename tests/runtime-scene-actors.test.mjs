@@ -136,3 +136,18 @@ test('shared renderer composites an approved idle-head crop over each walking bo
  assert.equal(calls[1][0].src,'/approved-idle.png');
  assert.deepEqual(Array.from(calls[1].slice(1,5)),[10,12,30,40]);
 });
+
+test('MariCarmen gardening cycle pauses three seconds on the standing frame then resumes',()=>{
+ const garden={id:'garden-pause',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'maricarmen',enabled:true,spawn:{x:430,y:390},roaming:{enabled:false},sprite:{idle:'garden-01.png',idleFrames:Array.from({length:10},(_,i)=>'garden-'+(i+1)+'.png'),frameMs:180,gardeningPauseFrame:5,gardeningPauseMs:3000},scale:{height:246}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='garden-pause'?garden:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const actor=actors.load('garden-pause')[0];
+ actors.update('garden-pause',1000,navigator);
+ actor.frame=3;actor.nextIdleFrameAt=1001;
+ actors.update('garden-pause',1001,navigator);
+ assert.equal(actor.frame,4,'standing pose is frame five');
+ assert.equal(actor.nextIdleFrameAt,4001,'standing pose is held for three seconds');
+ actors.update('garden-pause',4000,navigator);
+ assert.equal(actor.frame,4,'standing pose remains visible before timeout');
+ actors.update('garden-pause',4001,navigator);
+ assert.equal(actor.frame,5,'watering animation resumes on the next frame');
+});
