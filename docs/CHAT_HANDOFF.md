@@ -2233,3 +2233,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Important future task: when creating the Ferri scene, place a Crowbar pickup there and add its inventory icon/asset. Then implement the Crowbar + flowerpot interaction, pot-revealed state, and Ring pickup. Do not make the ring collectible before that sequence.
 - Commits: inventory icon mappings `e828c03e3be53f3a7e49003ab4bc20f01581916e`; garden text/feedback `55093392e4772153fdb72b7cc82b233d525078bc`.
 - Browser/CI verification pending; no claim that the ring asset is live until Upload Manager import and visual check.
+
+
+## MariCarmen Garden commitment dialogue — 27 Dec 2026
+
+- MariCarmen now refuses casual TALK before the Ring is given, explaining she wants Juan to show meaningful commitment.
+- Giving the Ring to her consumes the inventory item, sets persistent gameplay flag `mariCarmenRingGiven`, starts her authored dialogue, and triggers her prepared glamour walk cycle. The prepared glamour idle is used afterward.
+- No Ferri scene or Crowbar placement was invented or created. This dialogue beat does not declare an engagement or marriage.
+- Commits: dialogue/use flow `52492489cce6236ffc3d6a1a9502c9a6e71b01e4`; actor glamour animation `9100d92f624e55220b26ddfcc13d964fa96bb60d` and renderer follow-up `34b34095beee5aaeebb170c89912c8b2fa90fc91`; actor regression test added separately.
+- Automated validation and live browser QA pending. Verify that giving the Ring removes it, MariCarmen completes the glamour walk, and the flag survives save/load.
