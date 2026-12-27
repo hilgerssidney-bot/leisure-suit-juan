@@ -20,7 +20,7 @@
   update(sceneId,now,navigator){
    const scene=this.registry.get(sceneId);if(!scene)return;
    for(const actor of this.load(sceneId)){
-    if(actor.hidden)continue;
+    if(actor.hidden&&!actor.scriptedSequence)continue;
     const cfg=actor.def.roaming||{};
     // A scripted walk-off intentionally leaves the authored walkable floor. Keep it
     // outside normal NPC collision correction or the actor snaps back at the screen edge.
