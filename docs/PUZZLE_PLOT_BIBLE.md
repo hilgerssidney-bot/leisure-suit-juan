@@ -326,32 +326,44 @@ For each major story beat, record:
 - Current limitation: José's generated concept artwork is not yet integrated as production sprite frames or a walking actor. The current stockroom beat is represented by narrative feedback and persistent flags; do not describe it as a completed visible walk animation.
 
 
-### PZ-005 — Moros y Cristianos knight outfit
+### PZ-005 — Estudiantes-inspired parade outfit
 
-**Status:** Approved as a separate quest concept; detailed puzzle design and implementation pending.
+**Status:** Costume direction and Reyes exchange approved; item sources, washing and crafting implementation pending.
 
 **Goal**
-- Juan must assemble a recognisable knight's outfit so he can participate in the Moros y Cristianos parade and complete a mission.
+- Juan assembles a simplified black-and-white outfit inspired by Villena's Comparsa de Estudiantes for a parade-related mission.
+- Required finished pieces: black outfit, large white gola, black cape and oversized white wooden spoon painted white.
+- The earlier knight/bucket/hammer concept is superseded.
 
-**Approved Ferri contribution (maximum two items)**
-- Metal Bucket: repurposed as the helmet blank.
-- Hammer: used to beat and shape the bucket into a wearable helmet.
-- These are the only two items for this quest that may come from Ferri. The Hammer's addition to Ferri stock still needs to be planned against the existing shop inventory and José's acquisition rules.
+**Black outfit: Reyes exchange**
+- Reyes owns the black clothes and is feeling lucky.
+- Reyes wants scratch lottery tickets in return.
+- When Juan gives Reyes the tickets, Reyes immediately hands over the black outfit.
+- The outfit is dirty. Juan may carry it, but cannot wear it until it has been washed.
+- Washing is a separate follow-up step, not a prerequisite for the trade. Washing location and method remain undecided.
+- Track dirty and clean outfit states/items distinctly.
 
-**World scavenging**
-- Every other outfit component/material must be found or foraged elsewhere throughout Villena.
-- Exact components and scene placements are TBD. Do not assume the previous Christian-comparsa costume proposal, its green cape/black tunic/silver trousers, or any of its suggested locations are canon. The current direction is a knight's outfit.
+**Remaining compact requirements**
+- White fabric: make the large white gola.
+- Black fabric: make the black cape.
+- Large wooden spoon: paint it white.
+- White paint: used with the wooden spoon.
+- Do not split minor notions, sewing supplies or tools into separate inventory requirements.
 
-**Puzzle design still required**
-- Define the complete knight outfit silhouette and all required components.
-- Choose fair, discoverable sources around Villena for every non-Ferri component.
-- Define item-on-item crafting, intermediate helmet state, shaping interaction and final assembly.
-- Decide where Juan assembles the outfit and how the player learns each step.
-- Add clear LOOK/USE/COMBINE feedback, clues and anti-softlock checks.
-- Create inventory icons and visible Juan costume state/artwork, including the bucket-to-helmet crafting progression.
-- Define the parade entry interaction and the exact mission payoff.
+**Crafting / progression**
+- White fabric -> white gola.
+- Black fabric -> black cape.
+- Large wooden spoon + white paint -> white parade spoon.
+- Dirty black outfit -> washing process -> clean, wearable black outfit.
+- Final costume combines the clean black outfit, gola, cape and white spoon.
+
+**Still undecided**
+- Source of the scratch lottery tickets.
+- Where/how Juan washes the outfit.
+- Exact Villena scenes/hotspots for white fabric, black fabric, spoon and white paint.
+- Exact crafting interactions, item IDs, flags and persistence.
+- Assembly location, clues/dialogue, parade entry and mission payoff.
 
 **Continuity boundaries**
-- Keep PZ-005 separate from José's ingredient barter and Clara's special drink quest.
-- Do not make any of the other Ferri tools required for this outfit.
-- Do not assign exact item IDs, scene sources, flags or recipes until authored and reviewed.
+- Keep PZ-005 separate from José's ingredient barter and Clara's special drink.
+- The bucket and hammer are cancelled for this quest.
