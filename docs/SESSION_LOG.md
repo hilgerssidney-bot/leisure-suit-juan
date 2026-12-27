@@ -1,3 +1,11 @@
+## Dialogue Manager scope update — 27 Dec 2026
+
+- User confirmed that Nigel and Bóbi must be editable in the Dialogue Manager too. This supersedes the earlier excluded-from-manager wording.
+- The doggies remain lightweight: editable LOOK/TALK one-liner pools, with add/edit/delete/reorder, but no branching trees, quest flags or multi-step conversations.
+- Sergio and MariCarmen retain full branching conversation editing.
+- Approved design direction: one Scene Lab manager on top of the existing dialogue engine, structured typed events, isolated test mode, protected Cloudflare drafts and explicit canonical GitHub export/review/publish.
+- No implementation or runtime behaviour changed in this documentation pass.
+
 ## 2026-12-27 — Nigel and Bóbi dialogue scope
 
 - User clarified Nigel and Bóbi only need a handful of short one-liners, not full conversations.
