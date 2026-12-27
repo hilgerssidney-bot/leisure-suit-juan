@@ -2691,3 +2691,13 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Scene Lab validation workflow #656 passed: 218 tests passed, 0 failed.
 - GitHub Pages deployment #1864 completed successfully for commit `28f9b16d5731448d29f964acbca3a732418e340b`.
 - Remaining QA: open the live Ferri Interior in a browser and manually verify exit transition, stockroom door actions, pickup verb visibility, inventory collection and collision feel. Automated CI is green; live gameplay QA has not yet been performed.
+
+
+## Project-wide puzzle and interaction standard — 27 Dec 2026
+
+- User requested a higher creative/design bar: goose eggs, dummies, item-on-item combinations that create new items, and richer adventure-game interactions.
+- Added `docs/PUZZLE_DESIGN_STANDARD.md` as the required project-wide playbook. It covers interaction coverage, inventory categories, item-on-object use, item-on-item crafting, eccentric objects, fair clue layers, contextual wrong-use responses, puzzle-chain architecture, persistence and anti-softlock rules.
+- Updated `docs/PUZZLE_PLOT_BIBLE.md` to adopt the standard and record the six Ferri pickups as implemented but not yet assigned to a canonical puzzle chain.
+- Goose eggs, dummies/mannequins/decoys, costume pieces, animal-related objects and local curiosities are creative prompts, not yet canon items or approved puzzle solutions.
+- Next: audit every active scene; establish a canonical item registry; design one fully documented multi-step crafting puzzle; then inspect current inventory/runtime architecture before implementing generic item-combination support. Test persistence, duplicate prevention, wrong combinations and softlock safety.
+- Do not silently decide the Garden pot item conflict, Clara's drink recipe, Brass-key acquisition or Ferri item uses as part of this broader strategy.
