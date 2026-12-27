@@ -444,3 +444,8 @@ When a character's approved front/three-quarter idle head is the strongest ident
 - This is a preferred identity-preservation technique for suitable characters, not a universal requirement. Use it only when the idle head angle and body animation camera angle are compatible.
 
 For José, investigate a locked-head composite first: preserve the approved idle head exactly, animate the body separately, then test one composite frame for visual approval before building the full walk cycle. No such composite has yet been produced or integrated.
+
+
+## 9. Repeatable animation production pipeline
+
+The operational, gate-by-gate procedure for all NPC animation work is maintained in `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`. Follow it for every animation set, including source verification, renderer calibration, one-frame visual proof, explicit user approval, batch production, frame QA, manifest and integration. The pipeline is mandatory and supplements the identity and locked-head rules above; it does not relax them.
