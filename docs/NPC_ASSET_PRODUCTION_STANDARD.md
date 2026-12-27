@@ -408,3 +408,23 @@ For Sergio's re-production:
 - Treat the first full-body idle frame as the representative quality approval frame.
 - After that frame is approved, produce the complete applicable animation set as separate transparent PNGs, not a single combined sheet.
 - Do not replace the live Sergio assets until all required frames, alpha checks, manifest and in-game scale QA are complete.
+
+
+## 8.6 Source-locked animation: never invent a second version of the character
+
+This rule was added after the José walk-cycle review on 27 December 2026.
+
+- The approved master image is the identity authority. A generated walk frame that merely resembles the character is not acceptable if the face, head shape, expression, body build, proportions, outfit details or accessories drift.
+- Do not generate a fresh character from a text description and call it an animation of the approved master. Text prompts alone do not lock identity.
+- Use the actual approved master image as the visual source/reference for image-to-image animation work. The task is to change pose and limb placement, not redesign or reinterpret the character.
+- If the image tool cannot reliably preserve the exact character identity while changing the pose, stop. Do not deliver a plausible substitute. Use a controlled manual pose/paint-over workflow or ask for a suitable layered source.
+- Keep the approved idle master byte-for-byte unchanged. It may be used as the first and final animation pose when the user requests that, but do not synthesize or regenerate those endpoint frames.
+- Before producing a full cycle, create one representative walking pose and compare it side-by-side with the approved master at the same display height. Check face, hairline, facial hair, expression, silhouette, build, uniform cut, badges, pocket placement, belt, trousers, shoes and accessories.
+- The user must approve this identity-match frame before the remaining cycle is produced.
+- Only after identity approval should the complete walk cycle be created as individual RGBA PNG frames on one registered canvas, with planted-foot alignment and a manifest.
+- A generated sprite sheet is for review only. Never crop a multi-character reinterpretation or a presentation sheet into game assets.
+- If a review reveals identity drift, reject the entire set, do not integrate it, and record the reason. Do not attempt to conceal the mismatch by resizing or mirroring.
+
+### José case note — 27 December 2026
+
+The first generated walk set was rejected by the user because it depicted a different man from the approved José master. The mismatch was clear when the full-body idle master and walk frame were compared side-by-side: face, expression, head shape and body proportions had changed. A subsequent text-prompted walk sheet also cannot be considered source-locked merely because it repeats José's description. The approved master must be used directly as the image reference for every pose-generation/editing step. No walk frames are approved or integrated yet.
