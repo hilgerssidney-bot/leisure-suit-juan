@@ -2259,3 +2259,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Speaker/status section remains a separate area below the strip. Scene Lab's independent editing tools and scene interactions were not otherwise changed.
 - Commit: `7b13379b0bdedadb0d8bba8d9c8acae6de5ee870`.
 - Browser visual QA pending.
+
+
+## Character LOOK portraits — 27 Dec 2026
+
+- Main game LOOK action now selects `sprite.portraits.look` for character hotspots, falling back to `sprite.portrait`. TALK selects `sprite.portraits.talk`, falling back to `sprite.portrait`.
+- This fixes MariCarmen's Garden LOOK portrait specifically: it now uses `assets/characters/maricarmen/portraits/maricarmen-look.png`; TALK uses the corresponding `maricarmen-talk.png` face.
+- Scene description text and interaction flow are unchanged. Commit: `417ba2f65ef242b4a930ed9dfc3dde9d326cd057`.
+- Automated validation/deployment and live visual QA pending.
