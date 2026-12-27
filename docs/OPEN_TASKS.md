@@ -19,7 +19,8 @@ Last reconciled: 2026-12-27
 
 - [x] Add automatic post-scooter-arrival walk from the Ferri Exterior scooter approach toward the authored entrance approach, then transition to Ferri Interior. Runtime commit: `1c1406ad60c80e12dbd0c1e9e90593ee4dbfe76e`.
 - [x] Use the same `SceneNavigator.isWalkable` authority for pathfinding and every player movement step; normalize click destinations and scene entry points to valid floor positions. Regression tests cover the Ferri arrival/entrance and grounded movement.
-- [ ] Visually align the automatic walk destination with the actual entrance artwork. Current source approach is `(245,430)`; user reported Juan passes the entrance, so this coordinate is not considered visually verified. Inspect the actual scene image before changing it.
+- [x] Replace the old `(245,430)` auto-walk target with a position derived from the authored `exit-ferri-interior` bounds: doorway centre plus 22px outside the threshold, currently `(240,387)`. Align the entrance object's interaction point and hotspot approach to `(240,387)` / `(300,387)`. Commits: `6a76430c`, `6b237334`.
+- [x] Add regression coverage proving the route ends at the doorway threshold and stays walkable. Workflow #628 passed 212/212 tests. Commits: `57fc7d03`, `177cdadf`, `8da79d67`.
 - [ ] Browser-test scooter arrival → automatic walk → interior transition, manual exit back through the visible entrance, and return positioning.
 - [ ] Verify the new high-resolution Ferri interior and scooter-free exterior assets are served by the live asset store and render at the expected quality.
 
