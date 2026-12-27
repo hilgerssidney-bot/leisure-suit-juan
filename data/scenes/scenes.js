@@ -227,29 +227,54 @@
       id:"ferri-interior",name:"Ferri · Interior",size:{width:960,height:540},
       worldLocation:{id:"ferri-interior",name:"Ferri Interior",environment:"indoor",scooterAccess:false},
       background:{src:"assets/scenes/ferri-interior/Ferri_Interior_Base.png"},
-      walkable:[poly("ferri-interior-shop-floor",[{x:0,y:415},{x:960,y:415},{x:960,y:540},{x:0,y:540}])],
+      walkable:[poly("ferri-interior-shop-floor",[{x:0,y:405},{x:960,y:405},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
-        poly("ferri-left-shelving",[{x:0,y:0},{x:205,y:0},{x:205,y:390},{x:0,y:390}]),
-        poly("ferri-counter",[{x:250,y:270},{x:610,y:270},{x:610,y:415},{x:250,y:415}]),
-        poly("ferri-right-shelving",[{x:790,y:0},{x:960,y:0},{x:960,y:390},{x:790,y:390}]),
-        poly("ferri-back-stockroom",[{x:615,y:110},{x:785,y:110},{x:785,y:390},{x:615,y:390}])
+        poly("ferri-left-shelving",[{x:0,y:0},{x:205,y:0},{x:205,y:395},{x:0,y:395}]),
+        poly("ferri-counter",[{x:215,y:265},{x:645,y:265},{x:645,y:410},{x:215,y:410}]),
+        poly("ferri-right-shelving",[{x:790,y:0},{x:960,y:0},{x:960,y:395},{x:790,y:395}]),
+        poly("ferri-stockroom-left-wall",[{x:610,y:95},{x:650,y:95},{x:650,y:395},{x:610,y:395}])
       ],
-      entryPoints:[{id:"from-exterior",x:270,y:455,facing:"up"}],
+      entryPoints:[{id:"from-exterior",x:225,y:455,facing:"up"}],
       objects:[
-        {id:"ferri-counter",name:"Ferri counter",anchor:{x:430,y:325},interactionPoints:[{x:430,y:450},{x:560,y:450}],layer:"background",verbs:["LOOK"]},
-        {id:"ferri-tool-wall",name:"Tool wall",anchor:{x:490,y:170},interactionPoints:[{x:480,y:420},{x:560,y:420}],layer:"background",verbs:["LOOK"]},
-        {id:"ferri-stockroom-door",name:"Stockroom",anchor:{x:700,y:250},interactionPoints:[{x:700,y:420},{x:760,y:420}],layer:"background",verbs:["LOOK"]}
+        {id:"ferri-counter",name:"Ferri counter",anchor:{x:430,y:325},interactionPoints:[{x:430,y:440},{x:560,y:440}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"ferri-tool-wall",name:"Tool wall",anchor:{x:490,y:170},interactionPoints:[{x:480,y:430},{x:560,y:430}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"ferri-stockroom-door",name:"Stockroom door",anchor:{x:700,y:250},interactionPoints:[{x:700,y:425},{x:760,y:425}],layer:"background",verbs:["LOOK","USE","OPEN","CLOSE"]},
+        {id:"ferri-left-shelves",name:"Paint and supplies shelves",anchor:{x:170,y:240},interactionPoints:[{x:220,y:440}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"ferri-right-shelves",name:"Hardware shelves",anchor:{x:870,y:260},interactionPoints:[{x:760,y:440}],layer:"background",verbs:["LOOK","USE"]}
       ],
       hotspots:[
-        rect("ferri-counter","Ferri counter",250,260,365,155,"A solid wooden counter, polished by years of customers leaning on it.",["LOOK"]),
-        rect("ferri-tool-wall","Tools and hardware",400,110,220,170,"A carefully arranged wall of tools. The sort of place where a crowbar might be found.",["LOOK"]),
-        rect("ferri-stockroom-door","Stockroom door",625,145,150,240,"A narrow doorway leads to the stockroom. José probably keeps the larger supplies back there.",["LOOK"]),
-        rect("ferri-interior-exit","Open shop entrance",125,95,160,315,"The open red-framed entrance leads back out to the street.",["LOOK","USE"],{approach:[{x:270,y:430}]})
+        rect("ferri-entrance-door","Open shop entrance",0,95,158,320,"The red-framed front door is standing open to the street. Juan can head straight out.",["LOOK","USE"],{approach:[{x:220,y:445}]}),
+        rect("ferri-stockroom-door","Stockroom door",650,105,105,300,"The stockroom door leads into the back of the shop. It is currently shut.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"stockroomDoor",approach:[{x:700,y:425}],lookState:{stateKey:"stockroomDoor",open:"The stockroom door stands open. Shelves of larger supplies are visible beyond it.",closed:"The stockroom door is shut."},actions:{OPEN:"open-stockroom-door",CLOSE:"close-stockroom-door",USE:"open-stockroom-door"}}),
+        rect("ferri-counter","Ferri counter",215,260,430,155,"A broad wooden counter, crowded with the till, receipts, a bell and little hardware odds and ends.",["LOOK","USE"],{approach:[{x:430,y:440},{x:560,y:440}]}),
+        rect("ferri-cash-register","Cash register",590,205,90,85,"An old cash register with a chunky drawer, a small display and a keypad worn smooth by use.",["LOOK","USE"],{approach:[{x:600,y:440},{x:700,y:425}]}),
+        rect("ferri-tool-wall","Tool wall",315,85,250,180,"A glorious wall of neatly arranged tools. Wrenches, pliers, screwdrivers and a hammer hang in their proper places.",["LOOK","USE"],{approach:[{x:480,y:430},{x:560,y:430}]}),
+        rect("ferri-adjustable-wrench","Adjustable wrench",330,112,55,78,"A sturdy adjustable wrench. A proper problem-solver, and currently just hanging there.",["LOOK","PICK UP"],{approach:[{x:480,y:430}],actions:{"PICK UP":"pickup-ferri-wrench"}}),
+        rect("ferri-pliers","Pliers",440,112,52,82,"A pair of red-handled pliers. The jaws look sharp enough to persuade a stubborn wire.",["LOOK","PICK UP"],{approach:[{x:480,y:430}],actions:{"PICK UP":"pickup-ferri-pliers"}}),
+        rect("ferri-screwdrivers","Screwdrivers",335,190,75,68,"A tidy row of screwdrivers in several sizes. Juan eyes the largest one.",["LOOK","PICK UP"],{approach:[{x:480,y:430}],actions:{"PICK UP":"pickup-ferri-screwdriver"}}),
+        rect("ferri-left-shelves","Paint and supplies shelves",145,45,95,350,"Rows of paint tins, solvents, brushes and small boxes. Every shelf seems to contain something potentially useful.",["LOOK","USE"],{approach:[{x:220,y:440}]}),
+        rect("ferri-paint-tin","Small tin of red paint",168,300,65,58,"A small tin of bright red paint. The label is smudged, but the colour is unmistakable.",["LOOK","PICK UP"],{approach:[{x:220,y:440}],actions:{"PICK UP":"pickup-ferri-paint"}}),
+        rect("ferri-bucket","Ferri bucket",225,300,52,92,"A battered metal bucket with the Ferri logo. It has seen better jobs, but it is still watertight.",["LOOK","PICK UP"],{approach:[{x:300,y:440}],actions:{"PICK UP":"pickup-ferri-bucket"}}),
+        rect("ferri-right-shelves","Hardware shelves",790,25,170,380,"The right-hand shelves are packed with rope, fittings, hoses, pots and supplies. A treasure trove for anyone with a project.",["LOOK","USE"],{approach:[{x:760,y:440}]}),
+        rect("ferri-rope","Coil of rope",905,190,55,85,"A thick coil of utility rope, neatly hung on a hook. Could come in handy.",["LOOK","PICK UP"],{approach:[{x:760,y:440}],actions:{"PICK UP":"pickup-ferri-rope"}}),
+        rect("ferri-calendar","Villena calendar",645,92,65,112,"A calendar with the castle of Villena on the cover. The date has been circled in red.",["LOOK"]),
+        rect("ferri-los-vicentes-poster","Los Vicentes poster",565,92,75,120,"A poster advertising Los Vicentes. Three silhouettes grin back at Juan. He has no idea why.",["LOOK"]),
+        rect("ferri-fire-extinguisher","Fire extinguisher",815,125,45,115,"A fire extinguisher mounted beside the stockroom. Better left where it is unless things get spectacularly out of hand.",["LOOK","USE"],{approach:[{x:760,y:440}]}),
+        rect("ferri-ceiling-lights","Fluorescent lights",285,25,520,55,"The fluorescent tubes buzz overhead, illuminating every last tin and screw.",["LOOK"])
       ],
       exits:[
-        {id:"exit-ferri-exterior",name:"Exit through Ferri entrance",bounds:{x:125,y:95,width:160,height:315},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
+        {id:"exit-ferri-exterior",name:"Exit through Ferri entrance",bounds:{x:0,y:95,width:158,height:320},destinationSceneId:"ferri-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The shop entrance is not available right now."}
       ],
-      states:{},
+      states:{stockroomDoor:{initial:"closed"}},
+      actions:{
+        "open-stockroom-door":{type:"set-object-state",stateKey:"stockroomDoor",value:"open",successMessage:"Juan opens the stockroom door. A maze of shelves and boxes waits beyond."},
+        "close-stockroom-door":{type:"set-object-state",stateKey:"stockroomDoor",value:"closed",successMessage:"Juan closes the stockroom door."},
+        "pickup-ferri-wrench":{type:"pickup",item:"Adjustable Wrench",score:5,alreadyFlag:"ferriWrenchTaken",successMessage:"Juan pockets the adjustable wrench. You never know when a bolt will need negotiating.",flagsOnPickup:{ferriWrenchTaken:true}},
+        "pickup-ferri-pliers":{type:"pickup",item:"Pliers",score:5,alreadyFlag:"ferriPliersTaken",successMessage:"The pliers go into Juan's inventory. A firm grip is always useful.",flagsOnPickup:{ferriPliersTaken:true}},
+        "pickup-ferri-screwdriver":{type:"pickup",item:"Screwdriver",score:5,alreadyFlag:"ferriScrewdriverTaken",successMessage:"Juan takes a screwdriver. One can never have too many ways to turn things around.",flagsOnPickup:{ferriScrewdriverTaken:true}},
+        "pickup-ferri-paint":{type:"pickup",item:"Red Paint",score:5,alreadyFlag:"ferriPaintTaken",successMessage:"Juan takes the small tin of red paint. It may brighten someone's day, or ruin a perfectly good shirt.",flagsOnPickup:{ferriPaintTaken:true}},
+        "pickup-ferri-bucket":{type:"pickup",item:"Metal Bucket",score:5,alreadyFlag:"ferriBucketTaken",successMessage:"Juan picks up the metal bucket. Empty, sturdy and full of possibilities.",flagsOnPickup:{ferriBucketTaken:true}},
+        "pickup-ferri-rope":{type:"pickup",item:"Utility Rope",score:5,alreadyFlag:"ferriRopeTaken",successMessage:"Juan coils up the utility rope and adds it to his inventory.",flagsOnPickup:{ferriRopeTaken:true}}
+      },
       depth:{scaleByFootY:[{y:390,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
     }
   ];
