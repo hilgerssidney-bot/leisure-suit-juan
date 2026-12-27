@@ -295,3 +295,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The Bucket and Rope have an approved future combined use: Juan uses the rope to lower the bucket into a water source and retrieve saltwater.
 - The water source might be an aquarium, but the user has explicitly deferred the exact location and implementation. Keep the hotspot, scene and source TBD; do not assume the aquarium is final.
 - The collected ingredient is saltwater, not dry sea salt.
+
+## Correction: seawater is an intermediate, salt is the ingredient — 27 Dec 2026
+
+- The love-potion ingredient is **salt**, not seawater.
+- Bucket + Rope let Juan collect seawater from a source whose exact location is undecided. An aquarium was floated only as an example.
+- Juan must separately extract/produce salt from the collected seawater. The extraction method and required setup are TBD.
+- Do not award or mark the salt ingredient complete merely for collecting seawater.
