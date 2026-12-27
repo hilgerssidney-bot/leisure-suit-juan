@@ -428,3 +428,19 @@ This rule was added after the José walk-cycle review on 27 December 2026.
 ### José case note — 27 December 2026
 
 The first generated walk set was rejected by the user because it depicted a different man from the approved José master. The mismatch was clear when the full-body idle master and walk frame were compared side-by-side: face, expression, head shape and body proportions had changed. A subsequent text-prompted walk sheet also cannot be considered source-locked merely because it repeats José's description. The approved master must be used directly as the image reference for every pose-generation/editing step. No walk frames are approved or integrated yet.
+
+
+## 8.7 Locked-head compositing for animation
+
+When a character's approved front/three-quarter idle head is the strongest identity reference, preserve that exact head artwork instead of asking image generation to redraw it in every body pose.
+
+- Treat the approved idle head as a reusable, unmodified visual layer. Do not regenerate, repaint or stylize the face between animation frames.
+- Produce or prepare the animated body poses as a separate layer. The body layer must include a clean neck/shoulder transition area suitable for receiving the approved head.
+- Register the head to the body using a documented neck/shoulder anchor. Keep head scale, angle and placement consistent across the cycle unless a deliberate head movement is specifically required.
+- Composite the exact approved head layer over each animated body frame in the shared character rendering path, using the same transform and anchor rules in the game and Scene Lab.
+- Keep the original complete idle master as the idle pose. Do not replace or destructively split it. Store any extracted head layer as a separate derived asset with provenance and alpha QA.
+- Check the seam at the collar, neck, hairline and shoulders on every frame. The composite must not show a cut-out edge, double collar, floating head, inconsistent neck width or lighting mismatch.
+- If the body animation requires a different camera angle or head orientation that the approved head cannot support, do not force the composite. Produce a separately approved head view or use a source-referenced full-pose workflow.
+- This is a preferred identity-preservation technique for suitable characters, not a universal requirement. Use it only when the idle head angle and body animation camera angle are compatible.
+
+For José, investigate a locked-head composite first: preserve the approved idle head exactly, animate the body separately, then test one composite frame for visual approval before building the full walk cycle. No such composite has yet been produced or integrated.
