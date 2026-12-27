@@ -1,3 +1,16 @@
+## Dialogue Manager automatic publishing — 27 Dec 2026
+
+- User explicitly rejected manual JSON export/import. The target is direct Scene Lab authoring and automatic publishing to the live game.
+- Replaced the JSON textarea editor with visual controls: select Sergio/MariCarmen nodes, edit NPC lines, add/delete nodes, add/edit/delete player responses and connect responses to existing nodes. Nigel/Bóbi have editable LOOK/TALK line lists with add/remove/edit.
+- Added a dedicated password field and Worker API:
+  - GET /api/dialogues/published is public/read-only for the game runtime.
+  - GET/PUT /__updates/api/dialogues/draft is protected and stores authoring drafts in Cloudflare KV.
+  - POST /__updates/api/dialogues/publish validates and publishes to the runtime KV key, then clears the draft.
+- Game Runtime asynchronously loads published data at startup and uses it for Sergio/MariCarmen dialogue and dog response pools. Existing bundled data remains fallback if no published record exists or the API is unavailable. Existing player saves/flags are not rewritten.
+- No JSON file download or manual upload is part of the new workflow. Scene Lab offers LOAD LATEST, SAVE DRAFT, PUBLISH TO GAME.
+- Current limitation: typed gameplay events, structured conditions, same-engine isolated preview, visual browser QA and production verification remain outstanding. Do not expose events until runtime adapters execute them.
+- Validation run #525 failed due to a test/runtime payload-unwrapping mismatch. Fixed the Worker record unwrapping in runtime, Scene Lab and test. Re-run validation and deployment after the latest commits before claiming success.
+
 
 ## Dialogue Manager implementation — 27 Dec 2026
 
