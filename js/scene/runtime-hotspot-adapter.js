@@ -24,11 +24,9 @@
         const width=Math.max(0,Math.min(b.x+b.width,hb.x+hb.width)-Math.max(b.x,hb.x));
         const height=Math.max(0,Math.min(b.y+b.height,hb.y+hb.height)-Math.max(b.y,hb.y));
         return {hotspot,area:width*height};
-      }).filter(match=>{
-        const centerX=b.x+b.width/2,centerY=b.y+b.height/2;
-        const h=match.hotspot;
-        return match.area>0&&!used.has(h.id)&&centerX>=h.x&&centerX<=h.x+h.w&&centerY>=h.y&&centerY<=h.y+h.h;
-      }).sort((x,y)=>y.area-x.area);
+      }).filter(match=>match.area>0&&!used.has(match.hotspot.id)&&
+        (exit.hotspotId?match.hotspot.id===exit.hotspotId:false)
+      ).sort((x,y)=>y.area-x.area);
       const match=matches[0];
       if(!match){
         // An Exit Editor rectangle is independently actionable. Do not require
