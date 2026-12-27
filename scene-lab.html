@@ -506,29 +506,46 @@ labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value)
 function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isMari=name==='MARICARMEN',isSergio=name==='SERGIO',isJose=name==='JOSE';const who=isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':isJose?'JOSÉ':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:isSergio?portraitSergio.src:isJose?portraitJose.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBobi?'50% 100%':isNigel?'50% 50%':isJose?'50% 0%':'50% 10%';portrait.style.objectFit='cover'}
 const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
-function sayJoseDialogue(s){setSpeaker('JOSE');status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
-function openJoseConversation(message='José: “Buenas, Juan. What can I do for you?”'){
- setSpeaker('JOSE');
- sayJoseDialogue(message);
+function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
+function renderJoseChoices(message='José: “Buenas, Juan. What can I do for you?”'){
+ sayJoseDialogue(message,'JOSE');
  contextMenu.replaceChildren();
  contextMenu.dataset.conversation='jose';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JOSÉ';contextMenu.append(heading);
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
  const choices=[
-  {label:'I need a tool.',reply:'“A tool, eh? I could use a little help myself. I have something special in mind for Clara.”'},
-  {label:'Tell me about Clara.',reply:'“Clara… well, I would like to do something special for her. I am thinking of making her a rather unusual cocktail.”'},
-  {label:'What do you need?',reply:'“Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.”'},
-  {label:'Goodbye.',reply:null}
+  {label:'I need a tool.',line:'“I need a tool.”',reply:'“Maybe we can help each other. I have something special in mind for Clara.”'},
+  {label:'Tell me about Clara.',line:'“You mentioned Clara. What is going on?”',reply:'“I would like to do something special for her. I have been thinking about making her a rather unusual cocktail.”'},
+  {label:'What do you need?',line:'“What do you need from me?”',reply:'“Bring me some Rosewater. It is the first ingredient I need. Bring it here and I will trade you one proper tool for it.”'},
+  {label:'Goodbye.',line:'“I should get going.”',reply:null}
  ];
  choices.forEach(choice=>{
   const button=document.createElement('button');button.type='button';button.textContent=choice.label;
   button.addEventListener('click',()=>{
-   if(!choice.reply){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;say('José nods and turns his attention back to the shop.','JOSE');return;}
-   openJoseConversation(choice.reply);
+   if(!choice.reply){
+    contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;
+    sayJoseDialogue('“Hasta luego, Juan.”','JOSE');return;
+   }
+   showJosePlayerLine(choice.line,choice.reply);
   });
   contextMenu.append(button);
  });
  contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
 }
+function showJosePlayerLine(playerLine,joseReply){
+ sayJoseDialogue(playerLine,'JUAN');
+ contextMenu.replaceChildren();
+ contextMenu.dataset.conversation='jose';
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
+ const next=document.createElement('button');next.type='button';next.textContent='Continue';
+ next.addEventListener('click',()=>{
+  if(joseReply===null){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;return;}
+  renderJoseChoices(joseReply);
+ });
+ contextMenu.append(next);
+ contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
+function openJoseConversation(message='Buenas, Juan. What can I do for you?'){renderJoseChoices(message)}
+
 const contextMenu=document.querySelector('#context-menu');
 function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
 function showContextMenu(hit,isKey,clientX,clientY){
