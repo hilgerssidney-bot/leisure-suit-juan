@@ -930,3 +930,9 @@ Last reconciled: 2026-12-27
 - [x] Root cause identified: static canonical `sergio` hotspot survives actor walk-off.
 - [x] Runtime hit testing now excludes `sergio` while `sergioDeparted` is true in Juan's Garden.
 - [ ] CI and deployed browser QA.
+
+## Ferri scooter arrival
+- [x] Load the selected destination scene's own background after the final intermediate scenery stage and animate Juan riding into that scene.
+- [x] Dismount using the destination scene's authored scooter parking/approach coordinates and activate the destination scene after ride completion.
+- [x] Add regression assertions for the final transit → destination background → dismount → scene activation sequence.
+- [ ] Confirm latest CI and Pages deployment succeed; browser-test an actual scooter journey into Ferri Exterior, including right-side parking and walking to the left-hand entrance.
