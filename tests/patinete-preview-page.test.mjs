@@ -15,7 +15,7 @@ test('patinette preview remains isolated and uses canonical scene and ride asset
 
 test('patinette preview uses original full-height frames with the canonical foot anchor', async()=>{
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/20261220-patinette-preview-v7-wheel-anchor/);
+ assert.match(html,/20261221-patinette-preview-v05-alpha-anchor/);
  assert.doesNotMatch(html,/685\/724/);
  assert.match(html,/animation\.draw\(ctx,\{centerX,footY:anchoredFootY,height\}\)/);
  assert.doesNotMatch(html,/visibleBounds=\[/);
@@ -24,8 +24,8 @@ test('patinette preview uses original full-height frames with the canonical foot
 
 test('patinette preview anchors the visible wheel baseline instead of transparent canvas bottom', async()=>{
  const html=await readFile(new URL('../patinete-preview.html',import.meta.url),'utf8');
- assert.match(html,/20261220-patinette-preview-v7-wheel-anchor/);
- assert.match(html,/wheelBaselineY=596/);
+ assert.match(html,/20261221-patinette-preview-v05-alpha-anchor/);
+ assert.match(html,/wheelBaselineY=425/);
  assert.match(html,/anchoredFootY=footY\+\(724-wheelBaselineY\)\*\(height\/724\)/);
  assert.match(html,/footY:anchoredFootY/);
 });
