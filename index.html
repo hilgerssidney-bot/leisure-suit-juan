@@ -364,7 +364,7 @@ function performAction(hit,isKey){
      runtimeGameplayState.state.set('inventory',items);
      runtimeGameplayState.state.set('flags',{...flags});
      renderInventory();updateHud();
-     say('“¡Eh, Juan! Those are Ferri stock, not souvenirs. Put them back!” José takes back: '+confiscated.join(', ')+'. Your one chance is gone. If you want tools, bring me the ingredients for that special drink. One ingredient, one tool.','JOSE');
+     say('“¡Eh, Juan! Those are Ferri stock, not souvenirs. Put them back!” José takes back: '+confiscated.join(', ')+'. That was your one chance, amigo. If you want tools, earn them. I am making a special cocktail for Clara, a little love potion. Bring me rosewater, one of its ingredients, and I will trade you a proper tool. One ingredient, one tool. No more sticky fingers.','JOSE');
      return;
     }
    }
@@ -374,7 +374,7 @@ function performAction(hit,isKey){
   }
  }
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say});
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),setFlags:values=>Object.assign(flags,values),say});
   if(result.handled)return;
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
