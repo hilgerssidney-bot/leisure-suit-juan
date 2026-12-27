@@ -2222,3 +2222,14 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Source commit: `18a43fd4b1da5106735d49a9b36430cdf63d3a84`.
 - Artwork package: `LSJ_interface_panel_v06_upload.zip`, containing `assets/interface-panel.png` at 1672×237. It still needs to be imported through the Upload Manager to replace the Cloudflare asset. Do not claim the new artwork is live until that import and browser QA are complete.
 - Automated CI and visual browser QA pending.
+
+
+## Garden hidden ring item and Ferri dependency — 27 Dec 2026
+
+- Created a 128×128 transparent VGA-style inventory icon for the hidden ring: `assets/ring-inventory.png`. Upload package: `LSJ_Ring_Item_v01_upload.zip` (contains that exact asset path). The asset still needs importing through Upload Manager / Cloudflare KV before it can render in the live game.
+- Added inventory icon mappings for `Ring` and future `Crowbar` items in `index.html`. The Crowbar mapping is reserved; no Crowbar asset or item has been created yet.
+- Updated the Juan's Garden terracotta-pot description to identify the ring tucked beneath the heavy pot. Updated the failed pickup feedback to explain that Juan needs a tool to lever the pot up.
+- The ring is not granted to inventory yet. The intended puzzle remains: find Crowbar in the future Ferri scene, use it on the flowerpot, reveal the ring, then pick up Ring.
+- Important future task: when creating the Ferri scene, place a Crowbar pickup there and add its inventory icon/asset. Then implement the Crowbar + flowerpot interaction, pot-revealed state, and Ring pickup. Do not make the ring collectible before that sequence.
+- Commits: inventory icon mappings `e828c03e3be53f3a7e49003ab4bc20f01581916e`; garden text/feedback `55093392e4772153fdb72b7cc82b233d525078bc`.
+- Browser/CI verification pending; no claim that the ring asset is live until Upload Manager import and visual check.
