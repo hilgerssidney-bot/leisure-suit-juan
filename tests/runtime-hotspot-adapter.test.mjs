@@ -102,11 +102,11 @@ test('departed character hotspots can be excluded while other scene hotspots rem
 test('published Exit Editor rectangles become the exact clickable hotspot geometry',()=>{
  const interior=scenes.find(s=>s.id==='ferri-interior');
  const published=JSON.parse(JSON.stringify(interior));
- published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:145,y:105,width:118,height:286};
+ published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:20,y:105,width:118,height:286};
  const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published,undefined,{syncExitBounds:true});
- const doorway=hotspots.find(h=>h.id==='authored-exit-ferri-exterior');
- assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[145,105,118,286]);
- assert.equal(adapter.hitTest(hotspots,200,200).id,'authored-exit-ferri-exterior');
+ const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
+ assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[20,105,118,286]);
+ assert.equal(adapter.hitTest(hotspots,80,200).id,'ferri-interior-exit');
 });
 
 test('canonical fallback does not override hotspot geometry with unpublished exit drafts',()=>{
