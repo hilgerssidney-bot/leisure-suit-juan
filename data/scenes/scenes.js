@@ -245,7 +245,7 @@
       ],
       hotspots:[
         rect("ferri-interior-exit","Open shop entrance",0,95,158,320,"The red-framed front door is standing open to the street. Juan can head straight out.",["LOOK","USE"],{approach:[{x:228,y:444}]}),
-        rect("jose","José",370,175,120,150,"José stands behind the Ferri counter.",["LOOK","TALK"],{approach:[{x:432,y:432}]}),
+        rect("jose","José",370,175,120,150,"José stands behind the Ferri counter.",["LOOK","TALK"],{approach:[{x:600,y:432}]}),
         rect("ferri-stockroom-door","Stockroom door",650,105,105,300,"The stockroom door leads into the back of the shop. It is currently shut.",["LOOK","OPEN","CLOSE","USE"],{stateKey:"stockroomDoor",approach:[{x:700,y:425}],lookState:{stateKey:"stockroomDoor",open:"The stockroom door stands open. Shelves of larger supplies are visible beyond it.",closed:"The stockroom door is shut."},actions:{OPEN:"open-stockroom-door",CLOSE:"close-stockroom-door",USE:"open-stockroom-door"}}),
         rect("ferri-counter","Ferri counter",215,260,430,155,"A broad wooden counter, crowded with the till, receipts, a bell and little hardware odds and ends.",["LOOK","USE"],{approach:[{x:430,y:440},{x:560,y:440}],actions:{USE:"fake-request-jose"}}),
         rect("ferri-cash-register","Cash register",590,205,90,85,"An old cash register with a chunky drawer, a small display and a keypad worn smooth by use.",["LOOK","USE"],{approach:[{x:600,y:432},{x:700,y:425}]}),
