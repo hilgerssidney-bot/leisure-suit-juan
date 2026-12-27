@@ -118,3 +118,17 @@ test('canonical fallback does not override hotspot geometry with unpublished exi
  const doorway=hotspots.find(h=>h.id==='ferri-interior-exit');
  assert.deepEqual([doorway.x,doorway.y,doorway.w,doorway.h],[125,95,160,315]);
 });
+
+
+test('published exit remains clickable when its authored rectangle no longer overlaps a legacy hotspot',()=>{
+ const interior=scenes.find(s=>s.id==='ferri-interior');
+ const published=JSON.parse(JSON.stringify(interior));
+ published.exits.find(exit=>exit.id==='exit-ferri-exterior').bounds={x:330,y:90,width:95,height:230};
+ const hotspots=adapter.buildRuntimeHotspots('ferri-interior',published,undefined,{syncExitBounds:true});
+ const exitHotspot=hotspots.find(h=>h.id==='authored-exit-ferri-exterior');
+ assert.ok(exitHotspot,'an independent actionable hotspot must be generated from the exit rectangle');
+ assert.deepEqual([exitHotspot.x,exitHotspot.y,exitHotspot.w,exitHotspot.h],[330,90,95,230]);
+ assert.deepEqual(exitHotspot.verbs,['LOOK','USE']);
+ assert.equal(adapter.hitTest(hotspots,370,180).id,'authored-exit-ferri-exterior');
+ assert.equal(adapter.hitTest(hotspots,200,180).id,'ferri-interior-exit','the old canonical hotspot remains a separate target');
+});
