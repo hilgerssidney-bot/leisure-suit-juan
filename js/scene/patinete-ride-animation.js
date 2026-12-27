@@ -30,8 +30,9 @@
       if(!image||!image.complete||!(image.naturalWidth||image.width)||!(image.naturalHeight||image.height))return false;
       const sourceWidth=image.naturalWidth||image.width;
       const sourceHeight=image.naturalHeight||image.height;
-      const width=height*sourceWidth/sourceHeight;
-      context.drawImage(image,centerX-width/2,footY-height,width,height);
+      const scaledHeight=height*.9;
+      const width=scaledHeight*sourceWidth/sourceHeight;
+      context.drawImage(image,centerX-width/2,footY-scaledHeight,width,scaledHeight);
       return true;
     }
     getFrameIndex(){return this.frameIndex;}
