@@ -282,3 +282,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The counter is a foreground occluder for this action: as José moves behind/through the stockroom access, render him fully behind the counter/doorway geometry or hide him once he is properly occluded. Never leave him half-visible, sliced by an arbitrary rectangular sprite clip, or visibly walking through solid counter artwork.
 - The sequence must show a coherent path from his normal behind-counter position to the stockroom, a pause inside, then a return to his original behind-counter position. Keep the existing five-second wait unless the user changes it.
 - Validate the complete movement against the actual Ferri interior background and depth/occlusion layers. A scripted walk that merely bypasses clipping is not acceptable visual completion.
+
+## Garden flowerpot and Ferri tool-use continuity — 27 Dec 2026
+
+- Canonical find: the Ring is hidden beneath the heavy terracotta flowerpot in Juan's Garden.
+- Juan uses the Crowbar, earned from José for the first love-potion ingredient, to lift the pot and reveal the Ring.
+- This resolves the prior documentation conflict that described an old metal key fob under the pot. The key-fob version is superseded and must not be used as the current scene/puzzle design.
+- The Carving tool, earned for the fourth love-potion ingredient, is used on the Kayak Paddle to turn it into the Moros Spoon. Exact transformation implementation and the spoon's subsequent purpose remain TBD.
