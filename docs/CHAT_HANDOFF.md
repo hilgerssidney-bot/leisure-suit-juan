@@ -1,3 +1,13 @@
+## Ferri interior, entrance flow and grounded player movement — 27 Dec 2026
+
+- Generated a substantially higher-detail Ferri interior background at 1672×941 source resolution and prepared a 960×540 game-canvas asset. It is an independent background with no José sprite baked in and no guitar/instrument in the shop. Upload package: `Ferri_Interior_HighRes_v02.zip`, canonical asset path `assets/scenes/ferri-interior/Ferri_Interior_Base.png`. Awaiting user upload to Cloudflare asset store.
+- Updated Ferri interior walkable floor to begin at y=415, below the counter footprint. Repositioned the exterior entry point to x=270,y=455 and added a dedicated visible open-entrance hotspot in the interior, with a walk-up approach point and an explicit reciprocal exit to Ferri Exterior.
+- On successful scooter arrival at Ferri Exterior, Juan now dismounts beside the destination scooter, automatically walks across the forecourt to the left-hand entrance, then transitions into Ferri Interior. The entrance route is authored through the normal navigator and walk animation.
+- Fixed a key movement inconsistency: player pathfinding used SceneNavigator (including walkability masks), but per-frame movement used SceneRegistry.isWalkable (polygon-only). This allowed movement through forbidden walkability-mask areas. Per-frame movement now uses the same SceneNavigator.isWalkable authority as pathfinding. Click destinations and scene entry points are normalized to nearest valid walkable floor positions, preventing high clicks from placing Juan's foot anchor in the air.
+- Regression tests added for the Ferri entrance/exit, automatic arrival walk, and shared navigation collision authority.
+- Commits: scene data `94e730a0`, runtime `1c1406ad`, tests `cbbc507f`.
+- Still required: run CI and Pages deploy; user must upload the new interior ZIP through Upload Manager; then live QA the scooter arrival, automatic entrance transition, manual exit, and high-click movement in Garden and all other scenes. Do not claim live QA until performed.
+
 ## Scooter arrival choreography fix for Ferri — 27 Dec 2026
 
 - User clarified the ride must continue through both selected intermediate scenery stages, then enter Ferri Exterior on the scooter. The ride animation must not stop at the last transit scene or reuse the departure scene as the arrival background.
