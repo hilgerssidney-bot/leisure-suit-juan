@@ -449,3 +449,33 @@ For José, investigate a locked-head composite first: preserve the approved idle
 ## 9. Repeatable animation production pipeline
 
 The operational, gate-by-gate procedure for all NPC animation work is maintained in `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`. Follow it for every animation set, including source verification, renderer calibration, one-frame visual proof, explicit user approval, batch production, frame QA, manifest and integration. The pipeline is mandatory and supplements the identity and locked-head rules above; it does not relax them.
+
+## 10. Image-only ZIP delivery standard
+
+**Mandatory user rule:** every ZIP created for delivery of game artwork or image assets must contain images only. This is a hard packaging rule, not a preference.
+
+### ZIP contents
+
+- Include only the actual image files intended for the game, normally individual transparent PNGs.
+- Do not include `README.txt`, `*.txt`, `*.md`, `*.json`, manifests, metadata files, instructions, contact sheets in text form, source code, scripts, or any other non-image file.
+- Do not add a wrapper folder such as `Jose_Walk_Animation_v01/`. Store each image under its exact project-relative path, for example `assets/characters/jose/walk/right/jose-walk-right-01.png`.
+- Do not add preview GIFs, sprite sheets, contact sheets or reference images unless they are explicitly requested as image deliverables. If included, they must still be image files and must have an approved destination. The default game-ready frame package contains only the individual production PNGs.
+- Never rename, flatten or otherwise alter the approved project-relative asset paths just to make the ZIP look tidy.
+
+### Creation procedure
+
+1. Select only the final, approved image files for this delivery. Exclude drafts, rejected frames, temporary renders and unrelated artwork.
+2. Build the ZIP using the exact project-relative paths beginning with `assets/`.
+3. Before delivery, reopen the finished ZIP and enumerate every archive member.
+4. Validate that every file member has an image extension from the approved set (`.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif`). For character production assets, use PNG unless another image format was explicitly approved.
+5. Reject and rebuild the ZIP if even one non-image file is present. Do not rely on the filename or on the packaging script's intent; inspect the actual archive contents.
+6. Verify the expected image count, filenames, directory paths, image dimensions and alpha channel where transparency is required. Confirm that each PNG can be opened and has a non-empty image payload.
+7. Reopen the rebuilt ZIP and repeat the image-only check before sharing it with the user.
+
+### Delivery and reporting
+
+- A direct download link in this chat is an approved delivery method. Dropbox may be used when useful, but is not mandatory.
+- Preserve the exact `assets/...` paths inside the archive so the Production Upload Manager can place the files at their intended destinations.
+- State the exact image count and confirm that the archive was inspected and contains images only.
+- Never claim the images are in the game's asset store or runtime merely because the ZIP was created or downloaded. Upload Manager import, asset URL verification, runtime wiring and in-game QA remain separate checkpoints.
+- If the user asks for an image-only ZIP, interpret that literally: no README, TXT, JSON, manifest, notes or other non-image files.
