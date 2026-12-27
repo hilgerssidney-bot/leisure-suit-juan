@@ -61,3 +61,7 @@ test('Asking for an exotic tool triggers José stockroom walk and separate Juan/
   assert.match(lab, /appendJoseTurn\('JUAN','“'\+result\.requestDialogue\.juanLine/);
   assert.match(lab, /appendJoseTurn\('JOSE',result\.requestDialogue\.joseLine/);
 });
+
+test('José stockroom route stays on the rear aisle and exits fully off-screen', () => {
+  assert.match(scenes, /waypoints:\[\{x:535,y:415\},\{x:680,y:415\},\{x:1000,y:415\}\]/);
+});
