@@ -352,3 +352,5 @@ Append-only chronology. New entries go at the top, below this instruction.
 - Preserved direct Orange-for-card trade, repeatable TALK entry, existing quest flag and reward/walk-off implementation.
 - Code commit: `3a29588c762234004a0410da70ec86602bdef58e`. Handoff commit recorded separately.
 - CI run #506 and deploy run #1564 were queued at the time of inspection; results and live browser QA remain pending.
+
+- Follow-up verification: validation run #506 completed with 169/174 tests passing; five unrelated existing assertions failed in patinette preview/runtime and MariCarmen glamour-walk coverage (tests 13, 22, 23, 34, 82). Deploy run #1564 was cancelled. No live deployment/browser verification is claimed.
