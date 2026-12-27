@@ -10,7 +10,7 @@ test('Scene Lab routes José LOOK and TALK through canonical speaker presentatio
   assert.match(lab, /function sayJoseDialogue\(s\)/);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
-  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk/);
+  assert.match(lab, /openJoseConversation\\(joseDef\\?\\.interaction\\?\\.talk\\|\\|/);
   assert.match(lab, /isJose\?portraitJose\.src/);
 });
 
