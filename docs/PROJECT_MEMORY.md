@@ -315,3 +315,9 @@ The user selected items 2, 3 and 5 from the outdoor location list as patinete lo
 - Garden pot conflict remains open: historical Ring + Ferri Crowbar sequence versus current Scene Bible's old metal key fob with purpose unassigned. Garden flowerpot currently only provides a LOOK clue and blocks PICK UP; no pot-lifting/Crowbar/Ring reveal logic exists in canonical runtime according to the 27 Dec audit.
 - Sergio card quest is documented from NPC Bible and World Travel System. Runtime source integration is recorded in session log; browser/save-load QA remains outstanding.
 - Commit for expanded bible: `e96ac26b3afaeb96c980289bdb7a4d68a5c42424`.
+
+
+## Scenic landmark variety — 2026-12-27
+
+- Approved rule added to `docs/PRODUCTION_RULEBOOK.md`: not every exterior scene needs Castillo de la Atalaya in the background. Use the castle only where the authored viewpoint makes it naturally visible; other scenes may feature different local landmarks, landscape/building silhouettes, or no dominant landmark. Record scene-specific approved views in each Scene Bible entry/brief. Do not infer routes from landmark visibility.
+- Rulebook commit: `836dd7f80ec1f1115e5ea5460a5ca5e4c156667e`.
