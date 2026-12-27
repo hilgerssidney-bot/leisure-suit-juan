@@ -549,3 +549,11 @@ Copy this section for each new NPC.
 - It must remain spent across scene exits/re-entry and save/load.
 - Juan cannot leave Ferri with the unpaid tool. José makes him return it at the exit; returning it does not restore the distraction.
 - No other tool can be taken by repeating the trick. The approved ingredient-for-tool barter remains the acquisition route.
+
+
+**Initial Ferri runtime integration — 27 Dec 2026**
+- Added José (NPC-014) to the canonical Ferri Interior scene as a stationary counter actor using the approved static master path `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`.
+- The image is clipped to the upper counter area so only the visible upper-body portion appears behind the counter; the visible sprite region is hit-testable for LOOK/TALK.
+- José is hidden when the existing one-time `ferriJoseDistractionUsed` flag is set. This preserves the existing stock-pickup gate.
+- This is a static first integration only. Idle/talk/walk animation, speaker portrait, scripted walk into the stockroom and return, dialogue tree, and browser visual QA remain outstanding.
+- Asset delivery is not independently verified from this code change. The runtime path matches the Upload Manager destination the user confirmed.
