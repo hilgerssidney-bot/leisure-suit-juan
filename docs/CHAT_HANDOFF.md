@@ -1,3 +1,11 @@
+## Dialogue scope clarification — Nigel and Bóbi — 27 Dec 2026
+
+- User clarified that Nigel and Bóbi do not need full conversations. They only need a handful of short, varied one-liners.
+- Keep their LOOK/TALK reactions lightweight and in-character. Nigel: dry, lazy, fussy/pedantic remarks. Bóbi: playful, bouncy, goofy remarks.
+- Explicitly do not build branching dialogue trees, dialogue-manager integration, quest flags or multi-step conversations for these two characters.
+- Updated `docs/NPC_BIBLE.md` and `docs/OPEN_TASKS.md` to reflect this scope. No runtime code changed.
+- Commits: NPC Bible `41fc9c29`; Open Tasks `58552f3a`.
+
 ## Conversation and Cloud Scene Draft audit — 27 Dec 2026
 
 - Audited current `index.html`, `data/scenes/scenes.js`, `data/scenes/scene-bible.json`, `js/scene/runtime-scene-exit-adapter.js`, `worker.js`, `scene-lab.html`, `docs/NPC_BIBLE.md`, `docs/WORLD_TRAVEL_SYSTEM.md` and `docs/OPEN_TASKS.md`.
