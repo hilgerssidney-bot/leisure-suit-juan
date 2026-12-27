@@ -1,3 +1,11 @@
+## Bedroom bedside-table collision correction — 27 Dec 2026
+
+- User screenshot confirmed Juan could stand on top of the bedside table despite the earlier global floor-anchor correction.
+- Root cause: Bedroom's authored `obstacles` list omitted the bedside table. The walkable floor polygon reaches the lower edge of the table footprint, so navigation treated part of its surface as floor.
+- Added `bedside-table-footprint` obstacle polygon (x=0..125, y=270..465) to the Bedroom scene. This blocks the furniture footprint while preserving adjacent floor and existing approach positions.
+- Added a navigation regression test asserting the table location is blocked and generated route nodes avoid obstacles.
+- Commits: `066348c` scene data; `75d7560` regression test. CI/deployment pending.
+
 
 ## Ground-plane / foot-anchor correction — 27 Dec 2026
 
