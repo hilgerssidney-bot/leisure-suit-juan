@@ -8,6 +8,7 @@ Last reconciled: 2026-12-27
 - [x] Update regression coverage to require the central publisher and reject obsolete per-editor gameplay-publish controls. Commit: `85ed545e`.
 - [x] Scene Lab validation workflow #617 on commit `cbbc507f` passed 209/209 tests.
 - [x] Pages deployment workflow #1780 on source commit `1eb25cff` succeeded. Documentation-only reconciliation commits since then trigger a fresh Pages deployment; check its latest run separately.
+- [x] Gate Game Runtime gameplay input until published-scene requests and walkability-mask loads settle; keep canonical/polygon fallback on failures. Regression coverage passed in workflow #623 (210/210). Commits: `e9a3d1f7`, `95c8c82e`.
 - [ ] Deploy Cloudflare Worker to Production after explicit approval. The manual workflow requires `deploy_production=true`; no Worker production deployment is confirmed.
 - [ ] Verify on the deployed Scene Lab that exit geometry and metadata, avoid polygons and scale changes autosave to Cloudflare and survive scene switching/refresh.
 - [ ] Publish the user's existing `juans-garden` collision map; GET `scene-gameplay:v1:juans-garden` and verify the exact nonzero obstacle count and polygon coordinates match Scene Lab.
