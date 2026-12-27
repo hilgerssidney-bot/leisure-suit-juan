@@ -84,7 +84,7 @@ function sceneLabWrite(request) {
 function sceneCors(request) {
   const origin=request.headers.get("origin")||"";
   if(!SCENE_LAB_ORIGINS.has(origin))return {};
-  return {"access-control-allow-origin":origin,"access-control-allow-methods":"GET, PUT, OPTIONS","access-control-allow-headers":"content-type, x-asset-admin-password","access-control-max-age":"600","vary":"Origin"};
+  return {"access-control-allow-origin":origin,"access-control-allow-methods":"GET, PUT, POST, OPTIONS","access-control-allow-headers":"content-type, x-asset-admin-password","access-control-max-age":"600","vary":"Origin"};
 }
 function sceneResponse(data,status,request){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff",...sceneCors(request)}})}
 async function getSceneBible(env,url){
@@ -250,6 +250,49 @@ async function applyBatch(request, env) {
   }
   return json({ok:true,count:files.length,totalBytes:total,files:files.map(f=>({path:"assets/"+f.path,bytes:f.bytes.byteLength,contentType:f.type}))});
 }
+
+function validateDialoguePayload(value){
+ if(!value||typeof value!=="object"||value.format!=="lsj-dialogue-data-v1"||!value.dialogues)return "Invalid dialogue payload.";
+ const data=value.dialogues;
+ for(const id of ["sergio","mariCarmen"]){
+  const tree=data[id];if(!tree||typeof tree.start!=="string"||!tree.nodes||typeof tree.nodes!=="object"||!tree.nodes[tree.start])return "Invalid "+id+" dialogue tree.";
+  const ids=new Set(Object.keys(tree.nodes));if(ids.size>500)return "Too many dialogue nodes.";
+  for(const [nodeId,node] of Object.entries(tree.nodes)){
+   if(!node||typeof node.text!=="string"||node.text.length>4000||!Array.isArray(node.choices)||node.choices.length>30)return "Invalid node "+nodeId+".";
+   for(const choice of node.choices){if(!choice||typeof choice.label!=="string"||choice.label.length>500)return "Invalid response in "+nodeId+".";if(choice.next&&!ids.has(choice.next))return "Unknown next node "+choice.next+".";if(choice.end!==undefined&&typeof choice.end!=="boolean")return "Invalid end marker in "+nodeId+".";}
+  }
+ }
+ for(const id of ["nigel","bobi"]){const pool=data.ambient?.[id];if(!pool)return "Missing ambient dialogue for "+id+".";for(const kind of ["look","talk"]){if(!Array.isArray(pool[kind])||pool[kind].length>100||!pool[kind].every(line=>typeof line==="string"&&line.trim()&&line.length<=1000))return "Invalid "+kind+" lines for "+id+".";}}
+ if(JSON.stringify(value).length>200000)return "Dialogue data exceeds 200 KB.";
+ return null;
+}
+async function dialogueApi(request,env,url){
+ const keyDraft="dialogue-data:draft:v1",keyPublished="dialogue-data:published:v1";
+ if(request.method==="OPTIONS")return new Response(null,{status:204,headers:sceneCors(request)});
+ if(!env.ASSET_STORE)return sceneResponse({error:"Dialogue storage is unavailable."},503,request);
+ if(request.method==="GET"&&url.pathname==="/api/dialogues/published"){
+  try{const raw=await env.ASSET_STORE.get(keyPublished);return sceneResponse({published:Boolean(raw),data:raw?JSON.parse(raw):null},200,request)}catch{return sceneResponse({error:"Published dialogue data is unavailable."},503,request)}
+ }
+ if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
+ if(!sceneLabWrite(request))return sceneResponse({error:"Scene Lab origin required."},403,request);
+ if(request.method==="GET"){
+  try{const raw=await env.ASSET_STORE.get(keyDraft);return sceneResponse({exists:Boolean(raw),draft:raw?JSON.parse(raw):null},200,request)}catch{return sceneResponse({error:"Could not load dialogue draft."},503,request)}
+ }
+ if(!["PUT","POST"].includes(request.method))return sceneResponse({error:"Method not allowed."},405,request);
+ let body;try{const raw=await request.text();if(raw.length>220000)return sceneResponse({error:"Dialogue data is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
+ const problem=validateDialoguePayload(body.data||body);if(problem)return sceneResponse({error:problem},400,request);
+ const data=body.data||body,updatedAt=new Date().toISOString(),record={format:"lsj-dialogue-record-v1",updatedAt,data};
+ try{
+  if(url.pathname==="/__updates/api/dialogues/draft"&&request.method==="PUT"){
+   await env.ASSET_STORE.put(keyDraft,JSON.stringify(record));return sceneResponse({ok:true,status:"draft-saved",updatedAt},200,request);
+  }
+  if(url.pathname==="/__updates/api/dialogues/publish"&&request.method==="POST"){
+   await env.ASSET_STORE.put(keyPublished,JSON.stringify(record));await env.ASSET_STORE.delete(keyDraft);return sceneResponse({ok:true,status:"published",updatedAt},200,request);
+  }
+  return sceneResponse({error:"Not found."},404,request);
+ }catch{return sceneResponse({error:"Could not save dialogue data."},503,request)}
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -257,6 +300,8 @@ export default {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
     }
     if (url.pathname === "/__updates/api/dropbox/callback") return handleDropbox(request, env, url);
+    if (url.pathname === "/__updates/api/dialogues/draft" || url.pathname === "/__updates/api/dialogues/publish" || url.pathname === "/api/dialogues/published") return dialogueApi(request,env,url);
+
     if (url.pathname.startsWith("/__updates/api/scales/")) {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scales/".length));
       if(request.method==="OPTIONS")return scaleDraft(request,env,url,sceneId);
