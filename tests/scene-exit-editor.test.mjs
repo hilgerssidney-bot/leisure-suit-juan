@@ -302,3 +302,9 @@ test('Scene Lab initializes sceneIds before any editor can call resetLabScene',(
  assert.ok(declaration>=0&&firstEditor>declaration,'sceneIds must exist before editor construction');
  assert.match(html,/^let sceneIds=LSJSceneData\.map\(def=>def\.id\);/m);
 });
+
+test('unified scene publisher does not bind removed per-editor scale publish button',()=>{
+ const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.doesNotMatch(html,/querySelector\(['"]#scale-publish-game['"]\)\.addEventListener/);
+ assert.match(html,/scene-publish-now/);
+});
