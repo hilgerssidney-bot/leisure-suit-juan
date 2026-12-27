@@ -508,7 +508,7 @@ const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
 function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.textContent=s;joseDialogue.setAttribute('aria-hidden','false')}}
 function renderJoseChoices(message='José: “Buenas, Juan. What can I do for you?”'){
- sayJoseDialogue(message,'JOSE');
+ sayJoseDialogue(message.replace(/^José:\\s*/,''),'JOSE');
  contextMenu.replaceChildren();
  contextMenu.dataset.conversation='jose';
  const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JUAN';contextMenu.append(heading);
@@ -531,6 +531,20 @@ function renderJoseChoices(message='José: “Buenas, Juan. What can I do for yo
  });
  contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
 }
+function showJoseReply(joseReply){
+ sayJoseDialogue(joseReply,'JOSE');
+ contextMenu.replaceChildren();
+ contextMenu.dataset.conversation='jose';
+ const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='JOSÉ';contextMenu.append(heading);
+ const next=document.createElement('button');next.type='button';next.textContent='Choose a reply';
+ next.addEventListener('click',()=>{
+  if(joseDialogue)joseDialogue.setAttribute('aria-hidden','true');
+  setSpeaker('JUAN');
+  renderJoseChoices('');
+ });
+ contextMenu.append(next);
+ contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
+}
 function showJosePlayerLine(playerLine,joseReply){
  sayJoseDialogue(playerLine,'JUAN');
  contextMenu.replaceChildren();
@@ -539,7 +553,7 @@ function showJosePlayerLine(playerLine,joseReply){
  const next=document.createElement('button');next.type='button';next.textContent='Continue';
  next.addEventListener('click',()=>{
   if(joseReply===null){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;return;}
-  renderJoseChoices(joseReply);
+  showJoseReply(joseReply);
  });
  contextMenu.append(next);
  contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
