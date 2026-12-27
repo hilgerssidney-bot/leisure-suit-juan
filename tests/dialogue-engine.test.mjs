@@ -36,18 +36,16 @@ test('conditions are evaluated against live game flags and conversation can alwa
 });
 
 test('single-line NPC speech uses the separate dialogue overlay and can be dismissed',()=>{
- const host={append(node){this.child=node}};
- const elements=[];
- const doc={createElement(tag){const node={tag,children:[],style:{},setAttribute(){},append(...items){this.children.push(...items)},replaceChildren(...items){this.children=items},addEventListener(name,fn){this[name]=fn},textContent:'',hidden:true};elements.push(node);return node;}};
- const speakers=[];
- const engine=new DialogueEngine({host,document:doc,onSpeaker:name=>speakers.push(name)});
+ const {engine,host,speakers}=harness();
  engine.showLine('MariCarmen','Hola, Juan!');
- assert.equal(host.child.id,'dialogue-overlay');
- assert.equal(host.child.children[0].textContent,'MARICARMEN');
- assert.equal(host.child.children[1].textContent,'Hola, Juan!');
- assert.equal(host.child.hidden,false);
- const continueButton=host.child.children[2].children[0];
- continueButton.click();
+ const panel=host.children[0];
+ assert.equal(panel.id,'dialogue-overlay');
+ assert.equal(panel.children[0].textContent,'MARICARMEN');
+ assert.equal(panel.children[1].textContent,'Hola, Juan!');
+ assert.equal(panel.hidden,false);
+ assert.equal(speakers[0][0],'MariCarmen');
+ panel.children[2].children[0].click();
  assert.equal(engine.active,false);
- assert.equal(host.child.hidden,true);
+ assert.equal(panel.hidden,true);
+ assert.equal(speakers.at(-1)[0],'JUAN');
 });
