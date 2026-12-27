@@ -306,3 +306,12 @@ For each major story beat, record:
 - index.html renders text labels for inventory items without dedicated icon artwork, and invokes the ledger when Juan uses the Ferri interior exit.
 - Ingredient sourcing, José's sprite/actor presence and branching dialogue, item reward exchange, item combination and Clara's drink activation remain open.
 
+
+
+### PZ-002 clarification — one-time distraction and single test tool (27 Dec 2026)
+- The stockroom distraction is a single, one-time opportunity, not a repeatable mechanic.
+- José can be sent into the stockroom only once. Persist a dedicated flag so the opportunity cannot be reset by leaving/re-entering the scene or loading a save from after it was used.
+- The distraction is specifically for the first tool pickup test: the adjustable wrench. Do not build a repetitive distraction loop for every item on the tool wall.
+- Juan cannot leave Ferri while carrying the wrench unpaid. At the shop exit José requires Juan to return it; the wrench is removed from inventory and its pickup becomes unavailable/used as appropriate. Do not allow the same stockroom trick to be repeated to reclaim it.
+- The remaining Ferri stock stays unavailable as free pickups unless separately designed and explicitly approved. The ingredient-for-tool barter quest remains the intended route for earning tools.
+- Exact fake request wording and José's stockroom sprite/animation are implementation details still to be authored. The precise one-time flag name should be chosen consistently in implementation and documented there.
