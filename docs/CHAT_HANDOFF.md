@@ -1,3 +1,12 @@
+
+
+## Ferri promoted to production + José stylesheet v3 candidate — 27 Dec 2026
+
+- User explicitly requested: “make scene production, no draft. Then go on Jose”. Both Ferri scenes were promoted from draft to active in `data/scenes/scene-bible.json` (commit `636eb52a`). Documentation updated in `docs/SCENE_BIBLE.md` and `docs/OPEN_TASKS.md`.
+- User confirmed upload of both replacement scene backgrounds: high-resolution Ferri interior and scooter-free exterior, retaining canonical paths `assets/scenes/ferri-interior/Ferri_Interior_Base.png` and `assets/scenes/ferri-exterior/Ferri_Exterior_Base.png`.
+- Production scene status does not mean all geometry/live behavior has passed QA. Remaining: confirm Cloudflare asset overrides, visually inspect floor/obstacles, test scooter arrival, automatic walk into entrance, manual exit and return journey.
+- Generated José stylesheet v3 visual candidate: broad/sturdy 45-year-old man, buzzcut, thick stubble, pointed nose with horizontal bridge, white-and-red Ferri uniform. Includes turnarounds, expression row, counter pose, side-view walk-cycle reference and an off-site guitar-performance reference. The guitar reference is not shop decor and is not to be rendered in Ferri interior.
+- José v3 is a combined visual candidate, not approved transparent production frames. Await user's visual approval before frame production; preserve transparent RGBA standard and fixed foot anchors.
 ## Ferri interior, entrance flow and grounded player movement — 27 Dec 2026
 
 - Generated a substantially higher-detail Ferri interior background at 1672×941 source resolution and prepared a 960×540 game-canvas asset. It is an independent background with no José sprite baked in and no guitar/instrument in the shop. Upload package: `Ferri_Interior_HighRes_v02.zip`, canonical asset path `assets/scenes/ferri-interior/Ferri_Interior_Base.png`. Awaiting user upload to Cloudflare asset store.
