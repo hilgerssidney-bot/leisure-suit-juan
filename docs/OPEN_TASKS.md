@@ -6,8 +6,8 @@ Last reconciled: 2026-12-27
 
 - [x] Consolidate gameplay publishing into one per-scene `PUBLISH ALL SCENE CHANGES` action. Removed the remaining Exit/Collision per-editor gameplay buttons and orphaned scale publisher function. Commits: `c376057d`, `7ea75c15`, `c10e9f38`.
 - [x] Update regression coverage to require the central publisher and reject obsolete per-editor gameplay-publish controls. Commit: `85ed545e`.
-- [x] Validate current Scene Lab suite: workflow `52102492455`, 202/202 tests passed.
-- [x] Deploy current Pages source: workflow `52102492417`, success.
+- [x] Scene Lab validation workflow #617 on commit `cbbc507f` passed 209/209 tests.
+- [x] Pages deployment workflow #1780 on source commit `1eb25cff` succeeded. Documentation-only reconciliation commits since then trigger a fresh Pages deployment; check its latest run separately.
 - [ ] Deploy Cloudflare Worker to Production after explicit approval. The manual workflow requires `deploy_production=true`; no Worker production deployment is confirmed.
 - [ ] Verify on the deployed Scene Lab that exit geometry and metadata, avoid polygons and scale changes autosave to Cloudflare and survive scene switching/refresh.
 - [ ] Publish the user's existing `juans-garden` collision map; GET `scene-gameplay:v1:juans-garden` and verify the exact nonzero obstacle count and polygon coordinates match Scene Lab.
