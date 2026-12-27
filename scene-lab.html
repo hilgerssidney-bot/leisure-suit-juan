@@ -412,7 +412,7 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
  scaleEditor.querySelector('#scale-cloud-password').addEventListener('change',e=>{scaleCloudPassword=e.target.value});
  scaleEditor.querySelector('#scale-cloud-load').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;loadScaleCloud()});
  scaleEditor.querySelector('#scale-cloud-save').addEventListener('click',()=>{scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;saveScaleCloud()});
- scaleEditor.querySelector('#scale-publish-game').addEventListener('click',publishScaleGameplay);
+ // Individual scale publishing was replaced by the unified Scene Publish panel.
  async function exportAllCloudDrafts(){
   scaleCloudPassword=scaleEditor.querySelector('#scale-cloud-password').value;
   if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
