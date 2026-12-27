@@ -1,3 +1,12 @@
+## Unified Scene Lab autosave and publish — 27 Dec 2026
+
+- Replaced three separate Save to Gameplay controls (Exit, Collision, Scale) with one Scene Publish panel per selected scene: one password field and `PUBLISH ALL SCENE CHANGES`.
+- The publish action gathers the current scene's full Exit Editor array, Avoid Editor polygon array, Juan/NPC scale multipliers, and scene travel metadata; Worker validates and publishes them together as one `lsj-gameplay-scene-v1` record.
+- Worker now validates scale multipliers (0.5–1.8), persists the same validated snapshot back into the existing exit/collision and scale Cloudflare draft keys, and returns exit/collision counts plus scale status.
+- Added debounced Cloudflare draft autosave (900ms) for scene-canvas edits and scale slider edits when the central publisher password is present. Autosave writes exit+collision draft and scale draft separately; it never changes live gameplay. Publish remains explicit.
+- Removed the duplicate per-editor Save to Gameplay buttons. Legacy per-editor Cloud save controls remain for backward compatibility; central panel is the recommended workflow.
+- Regression assertions added for unified publisher, collected data, autosave and Worker validation. CI/deploy and live Worker/Pages integration still need confirmation. Do not claim fully working until successful workflows and a live publish/readback test.
+
 ## Fix: Scene Lab collision polygons must publish as the exact authored geometry — 27 Dec 2026
 
 - User clarified the planter avoid map was already drawn in Scene Lab; it was not reaching gameplay. The previous Save to Gameplay implementation saved a Cloudflare draft, then POSTed an empty body and relied on re-reading KV. This made the publication dependent on the separate draft save/read path and gave no collision-count confirmation.
