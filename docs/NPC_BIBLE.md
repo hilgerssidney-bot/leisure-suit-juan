@@ -598,5 +598,5 @@ Copy this section for each new NPC.
 - Current ingredient concepts: orange-blossom essence, aged wine vinegar, coarse sea salt and honey. José describes them cryptically in his note. Exact clue wording and pickup locations still need puzzle design.
 - José rewards each ingredient individually, in order, with Crowbar, Rope, Scissors and Carving tool respectively.
 - The payoff is a cheeky, non-explicit slapstick cutscene: Clara unexpectedly directs her enthusiastic romantic attention toward José and takes charge; Juan witnesses the result.
-- José secretly retains a little of the ingredients for a possible second serving. Who that second serving is intended for remains deliberately open.
+- Juan secretly skims a little of each ingredient and keeps the remainder for a second serving; José does not keep them. Who that second serving is intended for remains deliberately open.
 - This supersedes the earlier Rosewater-only barter draft. Rosewater is not part of the approved four-ingredient list.
