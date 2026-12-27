@@ -2729,3 +2729,12 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - It is not a per-tool or repeatable distraction system. The one-time opportunity persists across scene revisits and save/load.
 - The unpaid chosen tool must be returned before Juan can exit Ferri. Returning it does not reset the distraction or permit another attempt.
 - Other Ferri tools remain governed by the approved ingredient-for-tool barter quest.
+
+
+## Implementation handoff — Ferri one-shot distraction and ride scale (27 Dec 2026)
+- `data/scenes/scenes.js`: Ferri counter USE action is the fake customer request. It sets persistent `ferriJoseDistractionUsed` and `ferriStockroomDoorOpen` flags. All six merchandise pickup actions require the distraction-used flag and set `ferriToolAttempted` on pickup.
+- `js/scene/runtime-scene-action-adapter.js`: `say` actions can set flags; pickup actions support `requiresFlag`, and block a second Ferri merchandise pickup after `ferriToolAttempted`.
+- `index.html`: repeated counter request is blocked; attempting to pick another stock item is blocked; unpaid stock is still confiscated at the exit.
+- `js/scene/patinete-ride-animation.js`: ride render height is multiplied by 0.9; normal walking renderer is untouched.
+- Artwork generated in this work session is a José + six Ferri tools concept sheet. It is not yet split into transparent production assets or wired into the runtime. José's visible sprite/animation remains an explicit follow-up, not a completed feature.
+- Validation/deployment workflow was triggered for commit `717ecb6fb0594f3296be9c67dd2aeda456e1c134`; check latest run status before claiming it passed. Later `index.html` update `59cc8e7703040ca0a366174d2bd4ceb6a4eefe4e` may have triggered a newer run.
