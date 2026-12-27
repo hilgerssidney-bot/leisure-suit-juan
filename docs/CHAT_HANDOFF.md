@@ -3019,3 +3019,13 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 - José's action remains gated by the existing one-time flags and one-attempt theft logic. No new quest facts or inventory rewards are invented.
 - Implementation commits: adapter `6cc03c61` then regex correction `5d6c6528`; Scene Lab floater and stockroom trigger `0e41a9fe` then request line presentation `46940a34`; regression tests `2941d97e`.
 - Inline Scene Lab JavaScript parsed successfully with V8. Full CI, deployment and visual browser QA remain to be confirmed.
+
+## José stockroom walk-off correction — 27 Dec 2026
+
+- User reported José still did not visibly walk off after accepting the exotic-tool request.
+- Root cause: the shared actor update loop applied normal floor/obstacle correction to an actor during a scripted sequence. José's authored route crossed the counter's collision boundary; the correction could snap him to a nearest walkable point and clear his path while leaving the scripted sequence stuck in its outbound phase.
+- Shared actor runtime now skips ordinary walkability correction while an explicit scripted sequence is active. This is scoped to scripted sequences; normal NPC movement still uses the navigation constraints.
+- José's route is now along the rear aisle at y=415, then x=1000, so he visibly walks to the right and fully off-screen before the five-second hidden wait. The shared runtime then brings him back to his original position.
+- Added regression coverage for scripted movement despite the ordinary walkability check rejecting the actor's current position, and a Scene Lab assertion for the authored off-screen route.
+- Commits: runtime d1b27ce0, scene route eed7b524, actor regression 9a304216, Scene Lab regression 80eaaa12.
+- This correction still needs CI and Scene Lab visual QA before it can be called finished.
