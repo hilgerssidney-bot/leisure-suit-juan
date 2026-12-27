@@ -151,3 +151,13 @@ test('MariCarmen gardening cycle pauses three seconds on the standing frame then
  actors.update('garden-pause',4001,navigator);
  assert.equal(actor.frame,5,'watering animation resumes on the next frame');
 });
+
+
+test('NPC sprite mirror:false preserves logos and lettering when facing left',()=>{
+ const fixedScene={id:'fixed-logo',size:{width:960,height:540},depth:{npcScaleMultiplier:1},characters:[{id:'jose',enabled:true,spawn:{x:100,y:100,facing:'left'},roaming:{enabled:false},sprite:{idle:'jose-idle.png',walkFrames:['jose-walk.png'],mirror:false},scale:{height:100}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='fixed-logo'?fixedScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const transforms=[],calls=[],ctx={save(){},restore(){},translate:(...a)=>transforms.push(['translate',...a]),scale:(...a)=>transforms.push(['scale',...a]),drawImage:(...a)=>calls.push(a)};
+ actors.draw(ctx,'fixed-logo',()=>1);
+ assert.equal(calls.length,1);
+ assert.equal(transforms.some(entry=>entry[0]==='scale'&&entry[1]===-1),false,'left-facing sprite must not be flipped when mirror:false');
+});
