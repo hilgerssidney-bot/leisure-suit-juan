@@ -68,6 +68,14 @@
 
 Append-only chronology. New entries go at the top, below this instruction.
 
+## 2026-12-27 — Puzzle & Plot Bible expanded from current project sources
+
+- Re-read the current Puzzle & Plot Bible, Production Rulebook, Session Log, Open Tasks, NPC Bible, Scene Bible and World Travel System on GitHub main.
+- Expanded the canonical ledger with PZ-003 Sergio's Orange-for-ride-card quest and its dialogue clue chain, reward, consumption, departure and persistence requirements; PZ-004 Bedroom Brass-key gate; SYS-001 approved world/patinete travel rules; cast continuity notes; and an inventory/state reference table.
+- Retained PZ-001/PZ-002 and Garden conflict C-001. Current 27 Dec audit confirms the Garden flowerpot currently only has a LOOK clue and blocks PICK UP; there is no Crowbar use, pot-lifting, Ring reveal or Ring pickup logic in canonical scene data/runtime. Historical Ring-under-pot and current key-fob-under-pot records remain unresolved.
+- The Bedroom Brass-key gate has a known hotspot/exit overlap bypass defect; it is not canon that the locked door can be bypassed. Acquisition chain and intended destination remain TBD.
+- No gameplay source was changed. Documentation commits: expanded bible `e96ac26b3afaeb96c980289bdb7a4d68a5c42424`; project memory, handoff and this session log updated in follow-up commits.
+
 ## 2026-12-19 — Scene 1 bedroom base integration and interaction layout
 
 - Located the exact Library asset `SC01_Juans_Bedroom_Base_v01_960x540.png` (960×540) and inspected it. It depicts the new Villena bedroom with the castle clearly visible through the open blue-shuttered window, bed on the left, dresser and wardrobe at centre/right, room door at far right, rug and chair in the foreground.
