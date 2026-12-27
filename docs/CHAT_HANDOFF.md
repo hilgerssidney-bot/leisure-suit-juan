@@ -2505,3 +2505,11 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - Added a regression test that simulates a floor boundary at the screen edge and verifies monotonic departure, no nearest-walkable snap, hidden state, and no subsequent drawing or hit-testing.
 - Commits: runtime fix `52b5bdab6699a270770b520d7d1cb764ab8f0bfa`; regression test `32fcea7bbaa764b271c96b694a02e0ceeab2eacd`.
 - Scene Lab validation workflow is configured to run for both changed paths on push to `main`. CI result and live browser verification are pending. Do not mark the visual bug closed until Sergio's Orange handover walk-off is observed in the deployed game.
+
+## Scene Lab published scale restore — 27 Dec 2026
+
+- Fixed Scene Lab reload behavior: when a scene is reset/selected, the editor now performs a read-only GET of that scene's published gameplay snapshot and restores the published Juan/NPC depth multipliers into the editor's in-memory scene definition.
+- This addresses the mismatch where publishing reported “scale included” but refreshing Scene Lab displayed the static GitHub scene defaults because the editor never hydrated its scale controls from the published snapshot.
+- No scale values, collision polygons, exits, or canonical scene data were changed by this code fix. It only reads the published snapshot and applies its depth multipliers to the current editor session.
+- Commit: `02acff0feb7590e04a579d736a92872f8e183a13`.
+- Automated validation and deployed browser refresh test are pending. Verify Juan/NPC percentages remain after refreshing Juan's Garden Scene Lab; also verify the published runtime uses the same multipliers.
