@@ -1,3 +1,12 @@
+## Garden obstacle path enforcement — 27 Dec 2026
+
+- User reports Juan can still walk over avoid areas in Juan's Garden.
+- Runtime pathfinding used the navigator's default actor radius when validating A* grid nodes, even when `findPath` was called with an explicit actor radius. Corrected node validation to consistently use the supplied actor radius.
+- Added intermediate transition sampling at half-radius intervals, checking the full actor footprint along every grid edge. This prevents diagonal/corner clipping across obstacle boundaries.
+- Added regression test using canonical Juan's Garden scene data: high click routes remain valid, flowerbed and left wall are blocked for a 12px player footprint.
+- Note: Scene Lab Cloudflare collision drafts are not automatically live runtime data; canonical scene data must be published/committed before game uses edits. The existing Garden base obstacles are canonical already.
+- Commits: `19d8e71` navigation; `03d7a8a` tests. CI/deployment pending.
+
 ## Outside Garden high-click boundary correction — 27 Dec 2026
 
 - User reports Juan can still walk high in Outside Juan's Garden.
