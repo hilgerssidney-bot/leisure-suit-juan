@@ -534,3 +534,10 @@ Copy this section for each new NPC.
 - José also protects Ferri stock: if Juan tries to leave with unpaid merchandise, José tells him to return it and the goods are removed from Juan's inventory.
 - Exact ingredient list, individual tool-to-ingredient rewards, item sources, drink preparation and dialogue branches are not yet specified. Do not improvise those as canon.
 - Runtime currently implements the exit confiscation beat and inventory text labels. José's visible NPC sprite/actor and full conversation are still outstanding.
+
+
+### José — one-time stockroom distraction rule (27 Dec 2026)
+- José may be lured into the stockroom exactly once, using a fake customer request, to create the first and only test opportunity to take the adjustable wrench.
+- This is not a reusable mechanic for every tool. The opportunity must remain spent after it is used, including across scene exits/re-entry and save/load.
+- Juan cannot leave Ferri with the unpaid wrench. José makes him return it at the exit; the wrench must not become stealable again by repeating the stockroom request.
+- The remaining tools are not to be acquired by repeating this trick. The approved ingredient-for-tool barter remains the acquisition route.
