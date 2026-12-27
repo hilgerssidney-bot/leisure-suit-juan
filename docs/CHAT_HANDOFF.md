@@ -3049,3 +3049,9 @@ The immediately preceding handoff note had the wrong staging instruction. The us
 ## Story canon update — Clara love potion / José payoff — 27 Dec 2026
 
 User approved the love-potion story direction. Juan gathers four ingredients to make a potion intended to make Clara passionately interested in him. Current ingredient concepts: orange-blossom essence (“tears of a bitter sun”), aged wine vinegar (“the blood of a grape that has grown old”), coarse sea salt (“the bones of the sleeping sea”), honey (“the golden sweat of a thousand workers”). José accepts them individually and rewards them in order with Crowbar, Rope, Scissors and Carving tool. Payoff: Clara unexpectedly turns her enthusiastic romantic attention toward José in a cheeky, non-explicit slapstick cutscene while Juan watches. Juan secretly skims a little of each of the four ingredients and keeps the remainder for a second serving; José does not keep them. The second serving's recipient and purpose remain open. Exact pickup locations, puzzle solutions, inventory IDs, crafting location, dialogue and cutscene choreography remain TBD. This supersedes the Rosewater-only barter draft. Story approval is not implementation or visual QA.
+
+## Confirmed tool uses — 27 Dec 2026
+
+- Crowbar: lift the Garden flowerpot to reveal the Ring underneath. The flowerpot find is the Ring, not the previously documented old metal key fob.
+- Carving tool: use on the Kayak Paddle to turn it into the Moros Spoon.
+- Both links are approved puzzle canon. Exact item IDs, interaction wording and the Moros Spoon's later purpose remain TBD. Add implementation and test coverage when these item-use chains are built.
