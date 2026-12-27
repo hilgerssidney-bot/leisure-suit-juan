@@ -236,30 +236,30 @@ Record the separate statuses `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MAN
 
 ## 11. Current case: José
 
-### Confirmed production and integration state — 27 Dec 2026
+### Current production and integration state — 27 Dec 2026
 
-- José's approved idle master remains `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`.
-- The four walking PNGs are delivered in `Jose_Walk_Animation_v01_IMAGES_ONLY.zip`. The user has now confirmed that the images were uploaded through the Upload Manager.
-- The ZIP packaging rule was verified: exactly four PNG files, no README, TXT, JSON, manifest or other non-image files. Archive paths:
+- The user approved the newly rerendered José design direction and the four-frame walk cycle (v03).
+- The v03 image-only package is `Jose_Walk_Animation_v03_IMAGES_ONLY.zip`. The user confirmed importing/uploading it through the Production Upload Manager.
+- The package was locally inspected: exactly four PNG files, no README/manifest/other files, at these canonical paths:
   - `assets/characters/jose/walk/right/jose-walk-right-01.png`
   - `assets/characters/jose/walk/right/jose-walk-right-02.png`
   - `assets/characters/jose/walk/right/jose-walk-right-03.png`
   - `assets/characters/jose/walk/right/jose-walk-right-04.png`
-- Current GitHub `main` scene definition has since been re-checked. Ferri Interior José now declares the four paths in `sprite.walkFrames` and `frameMs:180`. The earlier statement that the scene definition had no walk-frame mapping is stale and superseded.
-- The shared actor renderer already supports `walkFrames` and uses the configured frame timing. No renderer change was required for this mapping.
-- User confirmation establishes Upload Manager import, but an independent readback of all four live asset URLs and visual in-game animation QA have not yet been recorded. Do not claim those gates passed until checked.
-- José's roaming remains disabled. This configuration makes the frames available when the actor is walking; it does not by itself author a stockroom walk route, trigger, or return choreography.
-- Next verification: request/read the four exact asset URLs from the live Production asset path, then test José walking in Ferri at actual game scale. Check frame order, 180 ms timing, transparency, foot contact, scale and left-facing mirror behaviour. Only then mark asset URL verification and in-game QA complete.
+- Each extracted frame is 543×724 RGBA with transparency and a common foot baseline. The source was a newly rerendered four-pose sheet, not a pixel-perfect edit of the earlier José master.
+- GitHub `main` already maps Ferri Interior José to these four paths in `sprite.walkFrames`, with `frameMs:180`. José's roaming remains disabled; the frames animate when the actor is in a walking state, but no autonomous route or stockroom choreography is configured.
+- The shared actor renderer supports the configured walk frames and frame timing. Normal horizontal mirroring remains enabled.
+- The user has confirmed Upload Manager import. Independent live asset URL readback could not be completed from this environment, so `ASSET_URL_VERIFIED` remains pending. A direct attempt to fetch the production PNG URLs was inaccessible; do not infer success from the upload confirmation alone.
+- The new v03 idle master is not integrated. The existing scene still points to `assets/characters/jose/jose-idle-master-clean-alpha-v02.png`.
+- Next: refresh the live game to allow for KV propagation, then visually verify José walking in Ferri at actual game scale. Check all four frames, 180 ms timing, face consistency, alpha edges, foot contact, scale and left-facing mirroring. If any frame fails, stop and correct the asset package before proceeding.
 
-### Current gate status
+### Gate status
 
-- `SOURCE_VERIFIED`: approved idle master is recorded; original source bytes/readback should still be confirmed before deriving further poses.
-- `PROOF_APPROVED`: user approved the four-frame walking result.
-- `BATCH_PRODUCED`: four individual PNG frames packaged.
-- `PACKAGE_CREATED`: verified image-only ZIP.
-- `UPLOAD_MANAGER_IMPORTED`: user confirmed upload.
-- `ASSET_URL_VERIFIED`: pending independent live URL/readback.
-- `RUNTIME_CONFIGURED`: scene definition on GitHub `main` references all four walk frames at 180 ms.
+- `PROOF_APPROVED`: user approved the v03 visual direction and walk cycle.
+- `PACKAGE_CREATED`: four-frame image-only ZIP locally validated.
+- `UPLOAD_MANAGER_IMPORTED`: user-confirmed.
+- `ASSET_URL_VERIFIED`: pending independent production readback.
+- `RUNTIME_CONFIGURED`: existing GitHub scene definition references all four frame paths at 180 ms.
 - `IN_GAME_QA_PASSED`: pending visual browser test.
+- `IDLE_MASTER_INTEGRATED`: pending.
 
-José remains the first full case through this standardized pipeline. After the live asset and in-game checks pass, reuse the same gates and handoff discipline for every subsequent NPC animation.
+Do not mark the animation `INTEGRATED` or `IN_GAME_APPROVED` until the asset readback and in-game checks pass.
