@@ -29,6 +29,20 @@
       "status": "active",
       "region": "Villena",
       "environment": "outdoor"
+    },
+    {
+      "id": "ferri-exterior",
+      "name": "Ferri · Exterior",
+      "status": "draft",
+      "region": "Villena",
+      "environment": "outdoor"
+    },
+    {
+      "id": "ferri-interior",
+      "name": "Ferri · Interior",
+      "status": "draft",
+      "region": "Villena",
+      "environment": "indoor"
     }
   ]
 }
