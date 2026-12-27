@@ -10,7 +10,7 @@ test('Scene Lab routes José LOOK and TALK through canonical speaker presentatio
   assert.match(lab, /function sayJoseDialogue\(s\)/);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
-  assert.match(lab, /sayJoseDialogue\(joseDef\?\.interaction\?\.talk/);
+  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk/);
   assert.match(lab, /isJose\?portraitJose\.src/);
 });
 
@@ -24,4 +24,15 @@ test('José interaction staging targets the customer-side cash register', () => 
   const match = scenes.match(/rect\("jose","José"[^\n]+/);
   assert.ok(match, 'José hotspot must exist');
   assert.match(match[0], /approach:\[\{x:600,y:432\}\]/);
+});
+
+test('José TALK opens a choice-driven conversation with the established Rosewater barter', () => {
+  assert.match(lab, /function openJoseConversation\(/);
+  assert.match(lab, /I need a tool\./);
+  assert.match(lab, /Tell me about Clara\./);
+  assert.match(lab, /What do you need\?/);
+  assert.match(lab, /Goodbye\./);
+  assert.match(lab, /Bring me some Rosewater/);
+  assert.match(lab, /trade you one proper tool/);
+  assert.match(lab, /contextMenu\.dataset\.conversation='jose'/);
 });
