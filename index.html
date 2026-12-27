@@ -314,6 +314,7 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
+  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){say('José has already been distracted once. Juan cannot take another tool.','JOSE');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),say});if(result.handled)return;}
   say('Juan: “I’m not carrying home the furniture.”');return;
@@ -333,7 +334,7 @@ function performAction(hit,isKey){
      runtimeGameplayState.state.set('inventory',items);
      runtimeGameplayState.state.set('flags',{...flags});
      renderInventory();updateHud();
-     say('“¡Eh, Juan! Those are Ferri stock, not souvenirs. Put them back!” José takes back: '+confiscated.join(', ')+'. “If you want tools, bring me the ingredients for that special drink. One ingredient, one tool. We will call it a fair exchange.”','JOSE');
+     say('“¡Eh, Juan! Those are Ferri stock, not souvenirs. Put them back!” José takes back: '+confiscated.join(', ')+'. Your one chance is gone. If you want tools, bring me the ingredients for that special drink. One ingredient, one tool.','JOSE');
      return;
     }
    }
