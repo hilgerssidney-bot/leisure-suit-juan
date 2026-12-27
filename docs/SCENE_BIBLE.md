@@ -253,3 +253,10 @@ For every scooter-enabled location, reserve a dedicated visible parking footprin
 - Scene Lab validation workflow #656 passed: 218 tests passed, 0 failed.
 - GitHub Pages deployment #1864 completed successfully for commit `28f9b16d5731448d29f964acbca3a732418e340b`.
 - Remaining QA: open the live Ferri Interior in a browser and manually verify exit transition, stockroom door actions, pickup verb visibility, inventory collection and collision feel. Automated CI is green; live gameplay QA has not yet been performed.
+
+
+## Interaction richness standard — 27 Dec 2026
+
+All scene authoring and review must follow `docs/PUZZLE_DESIGN_STANDARD.md`. A scene review covers atmospheric LOOK content, useful scenery, stateful objects, pickups, character interactions, item-on-object uses, item combinations and persistent world changes. Props that are deliberately non-interactive should be classified as atmosphere-only or intentionally inert; a scene is not complete merely because its exits and major hotspots work.
+
+The standard encourages eccentric objects (including goose eggs, dummies/mannequins and decoys) where they have a deliberate story/puzzle purpose. These are creative prompts, not blanket requirements or canon inventory. Every meaningful item and combination must be recorded in `docs/PUZZLE_PLOT_BIBLE.md` before implementation.
