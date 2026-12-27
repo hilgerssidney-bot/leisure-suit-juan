@@ -10,7 +10,7 @@ test('Scene Lab routes José LOOK and TALK through canonical speaker presentatio
   assert.match(lab, /function sayJoseDialogue\(s,speaker='JOSE'\)/);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
   assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
-  assert.match(lab, /openJoseConversation\\(joseDef\\?\\.interaction\\?\\.talk\\|\\|/);
+  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
   assert.match(lab, /isJose\?portraitJose\.src/);
 });
 
@@ -27,7 +27,7 @@ test('José interaction staging targets the customer-side cash register', () => 
 });
 
 test('José TALK opens a choice-driven conversation with the established Rosewater barter', () => {
-  assert.match(lab, /function openJoseConversation\(/);
+  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
   assert.match(lab, /I need a tool\./);
   assert.match(lab, /Tell me about Clara\./);
   assert.match(lab, /What do you need\?/);
@@ -41,7 +41,7 @@ test('José and Juan dialogue turns are presented sequentially with matching spe
   assert.match(lab, /appendJoseTurn\('JUAN'/);
   assert.match(lab, /appendJoseTurn\('JOSE'/);
   assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
-  assert.match(lab, /function openJoseConversation\(/);
+  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
   assert.match(lab, /textContent='Choose another question'/);
   assert.match(lab, /textContent='Continue'/);
 });
