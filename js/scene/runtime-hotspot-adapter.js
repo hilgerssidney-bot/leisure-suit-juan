@@ -49,9 +49,11 @@
   function contains(rect,x,y){
     return !!rect&&x>=rect.x&&x<=rect.x+(rect.w??rect.width)&&y>=rect.y&&y<=rect.y+(rect.h??rect.height);
   }
-  function hitTest(hotspots,x,y){
+  function hitTest(hotspots,x,y,{excludeIds=[]}={}){
     if(!Array.isArray(hotspots))return null;
+    const excluded=new Set(excludeIds);
     return hotspots.filter(hotspot=>{
+      if(excluded.has(hotspot.id))return false;
       const regions=Array.isArray(hotspot.regions)&&hotspot.regions.length?hotspot.regions:null;
       return regions?regions.some(region=>contains(region,x,y)):contains({x:hotspot.x,y:hotspot.y,w:hotspot.w,h:hotspot.h},x,y);
     }).sort((a,b)=>{
