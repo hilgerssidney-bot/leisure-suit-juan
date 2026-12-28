@@ -185,9 +185,9 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
   }else{
    say('The ride finished, but the destination scene could not be activated.','SYSTEM');
   }
-  renderInventory();updateHud();say('Journey complete. '+flags.patineteCredits+' rides remaining.');
+  renderInventory();updateHud();sayLook('Journey complete. '+flags.patineteCredits+' rides remaining.');
  },
- onError:error=>say('Patinete unavailable: '+(error.message||String(error)))
+ onError:error=>sayLook('Patinete unavailable: '+(error.message||String(error)))
 });
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
@@ -226,8 +226,8 @@ function interactionApproachCandidates(hit){
  });
 }
 function characterApproachCandidates(hit){if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose')return [{x:600,y:432,side:'customer-side-of-cash-register'}];const gap=[104,116,128,140];const left=hit.x, right=hit.x+hit.w, footY=hit.y+hit.h;return gap.flatMap(d=>[{x:left-d,y:footY,side:'left'},{x:right+d,y:footY,side:'right'}]);}
-function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));say('Game saved.','SYSTEM');}
-function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;say('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();say('Saved game loaded.','SYSTEM')}catch(e){say('No saved game found: '+e.message,'SYSTEM')}}
+function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));sayLook('Game saved.','SYSTEM');}
+function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;sayLook('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();sayLook('Saved game loaded.','SYSTEM')}catch(e){sayLook('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
  const scrollInventory=direction=>{const step=Math.max(100,inventory.clientWidth*.72);inventory.scrollBy({left:direction*step,behavior:'smooth'});};
  inventoryPrev.addEventListener('click',()=>scrollInventory(-1));inventoryNext.addEventListener('click',()=>scrollInventory(1));
@@ -284,7 +284,7 @@ function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
- items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;const cardSuffix=item==='Patinete card'&&Number.isInteger(flags.patineteCredits)?' · '+flags.patineteCredits+' rides remaining':'';b.setAttribute('aria-label',item+cardSuffix);b.title=item+cardSuffix;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':item==='Ring'?'assets/ring-inventory.png':item==='Crowbar'?'assets/crowbar-inventory.png':item==='Patinete card'?'assets/characters/sergio/sergio-patinete-card.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-sergio-card-v2':'');im.alt='';b.append(im)}else{const label=document.createElement('span');label.className='item-label';label.textContent=item;b.append(label)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(dialogueEngine.active)return;selectedItem=selectedItem===item?null:item;renderInventory();updateHud();say(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;const cardSuffix=item==='Patinete card'&&Number.isInteger(flags.patineteCredits)?' · '+flags.patineteCredits+' rides remaining':'';b.setAttribute('aria-label',item+cardSuffix);b.title=item+cardSuffix;const inventoryIcon=item==='Brass key'?'assets/brass-key-inventory.png':item==='Orange'?'assets/orange-inventory.png':item==='Ring'?'assets/ring-inventory.png':item==='Crowbar'?'assets/crowbar-inventory.png':item==='Patinete card'?'assets/characters/sergio/sergio-patinete-card.png':null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-sergio-card-v2':'');im.alt='';b.append(im)}else{const label=document.createElement('span');label.className='item-label';label.textContent=item;b.append(label)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(dialogueEngine.active)return;selectedItem=selectedItem===item?null:item;renderInventory();updateHud();sayLook(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
  requestAnimationFrame(updateInventoryScrollControls);
 }
 function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
@@ -341,14 +341,14 @@ function performAction(hit,isKey){
  }
  setSpeaker();
  if(selectedItem){
-  if(!hit){say('There is nothing here to use '+selectedItem+' on.');return}
+  if(!hit){sayLook('There is nothing here to use '+selectedItem+' on.');return}
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
   if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){say('José has already been distracted once. Juan cannot take another tool.','JOSE');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),say});if(result.handled)return;}
-  say('Juan: “I’m not carrying home the furniture.”');return;
+  sayLook('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
  if(verb==='LOOK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?(hit.sprite.portraits?.look||hit.sprite.portrait):null;const pool=LSJDialogueData.ambient[hit.id];if(pool){const lines=pool.look,key='look:'+hit.id,next=(dialogueLineCounters.get(key)||0)%lines.length;dialogueLineCounters.set(key,next+1);sayLook(lines[next],speaker,portraitPath)}else sayLook(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker,portraitPath);return}
@@ -410,13 +410,13 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
 function useInventoryItem(item,hit){
  if(sceneIds[scene]==='juans-garden'&&hit?.id==='maricarmen'&&item==='Ring'){
   if(flags.mariCarmenRingGiven){say('MariCarmen: “I will treasure it, Juan.”','MariCarmen',hit.sprite?.portraits?.talk);return;}
-  const index=items.indexOf('Ring');if(index<0){say('Juan is not carrying the ring.');return;}
+  const index=items.indexOf('Ring');if(index<0){sayLook('Juan is not carrying the ring.');return;}
   items.splice(index,1);selectedItem=null;flags.mariCarmenRingGiven=true;runtimeGameplayState.state.set('inventory',items);runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue();return;
  }
  if(hit?.id==='sergio'){
   if(flags.sergioCardIssued){say('Sergio has already handed over the patinete card.','SERGIO');return;}
   if(item==='Orange'){
-   const index=items.indexOf('Orange');if(index<0){say('Juan is not carrying an orange.');return;}
+   const index=items.indexOf('Orange');if(index<0){sayLook('Juan is not carrying an orange.');return;}
    items.splice(index,1);selectedItem=null;flags.sergioCardIssued=true;flags.sergioDeparted=true;flags.patineteCredits=25;flags.sergioAskedCard=!!flags.sergioAskedCard;add('Patinete card');renderInventory();updateHud();
    say('Sergio: “¡Una naranja valenciana! Now that is a deal! Here, take this. Twenty-five rides. And don’t spend them all in one afternoon!”','SERGIO');
    runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
@@ -431,7 +431,7 @@ function useInventoryItem(item,hit){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
   if(result.handled)return;
  }
- say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
+ sayLook('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
