@@ -356,8 +356,8 @@ function performAction(hit,isKey){
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
-   if(!runtimeSceneExitAdapter.isAvailable(exit,flags)){say(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return}
-   if(exit.travelMode!=='walk'){say(exit.unavailableFeedback||'That route cannot be travelled on foot.');return}
+   if(!runtimeSceneExitAdapter.isAvailable(exit,flags)){sayLook(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return}
+   if(exit.travelMode!=='walk'){sayLook(exit.unavailableFeedback||'That route cannot be travelled on foot.');return}
    if(sceneIds[scene]==='ferri-interior'&&exit.id==='exit-ferri-exterior'){
     const confiscated=LSJFerriShopLedger.confiscateUnpaid(items,flags);
     if(confiscated.length){
@@ -381,8 +381,8 @@ function performAction(hit,isKey){
      return;
     }
    }
-   if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId)){say('Juan cannot get through that exit right now.');return}
-   say('Juan goes through '+exit.name+'.');
+   if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId)){sayLook('Juan cannot get through that exit right now.');return}
+   sayLook('Juan goes through '+exit.name+'.');
    return;
   }
  }
@@ -390,11 +390,11 @@ function performAction(hit,isKey){
   const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,sayStatus:sayLook,runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),setFlags:values=>Object.assign(flags,values),say});
   if(result.handled)return;
  }
- if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else say('That does not seem to open.');return}
- if(verb==='CLOSE'){say('Juan cannot see anything here that needs closing.');return}
- if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
- if(verb==='PUSH'){say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
- if(verb==='PULL'){say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+ if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else sayLook('That does not seem to open.');return}
+ if(verb==='CLOSE'){sayLook('Juan cannot see anything here that needs closing.');return}
+ if(verb==='GIVE'){sayLook('Juan has nothing suitable to give to '+hit.name+'.');return}
+ if(verb==='PUSH'){sayLook('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
+ if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function transitionToScene(destinationSceneId,targetEntryPointId){
  const destination=sceneRegistry.get(destinationSceneId);
@@ -442,7 +442,7 @@ function beginInteraction(hit,isKey){
   const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);
   if(!best||cost<best.cost)best={route,cost,p};
  }
- if(!best){say('Juan cannot find a clear way to get close enough.');return}
+ if(!best){sayLook('Juan cannot find a clear way to get close enough.');return}
  pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
  path=best.route;walking=path.length>0;
  if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
@@ -463,8 +463,8 @@ if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM'
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
-if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
-if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
