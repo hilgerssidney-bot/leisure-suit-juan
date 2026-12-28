@@ -289,7 +289,7 @@ function renderInventory(){
 }
 function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
 const verbButtonDefs=[{label:'LOOK AT',verbs:['LOOK']},{label:'USE',verbs:['USE']},{label:'PICK UP',verbs:['PICK UP']},{label:'TALK TO',verbs:['TALK']},{label:'OPEN / CLOSE',verbs:['OPEN','CLOSE']},{label:'WALK TO',verbs:['WALK']},{label:'GIVE',verbs:['GIVE']},{label:'PUSH / PULL',verbs:['PUSH','PULL']}];
-function setVerb(v,announce=true){if(dialogueEngine.active)return;verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(v)));updateHud();if(announce)say(v+' selected. Choose something in the scene.')}
+function setVerb(v,announce=true){if(dialogueEngine.active)return;verb=v;selectedItem=null;renderInventory();[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(v)));updateHud();if(announce)sayLook(v+' selected. Choose something in the scene.','JUAN')}
 verbButtonDefs.forEach(def=>{const b=document.createElement('button');b.className='verb-button';b.dataset.verbs=def.verbs.join('|');b.setAttribute('aria-label',def.label);b.title=def.label;b.innerHTML='<span class="verb-mark"></span><span>'+def.label+'</span>';b.onclick=()=>{const pair=def.verbs;const next=pair.length===1?pair[0]:(pair.includes(verb)?pair[(pair.indexOf(verb)+1)%pair.length]:pair[0]);setVerb(next)};verbs.append(b)});setVerb('WALK');
 function characterScale(footY){
  const def=sceneRegistry.get(sceneIds[scene]);
