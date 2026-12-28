@@ -20,21 +20,21 @@
       const scene=this.sceneRegistry.get(sceneId),definition=scene?.actions?.[actionId];
       if(!definition)return {handled:false,reason:'unknown-action'};
       if(typeof say!=='function')throw new Error('say callback is required');
-      if(definition.type==='say'){if(definition.flagsOnSay&&typeof setFlags==='function')setFlags(definition.flagsOnSay);say(definition.message||'');return {handled:true,type:'say'};}
+      if(definition.type==='say'){if(definition.flagsOnSay&&typeof setFlags==='function')setFlags(definition.flagsOnSay);sayStatus(definition.message||'');return {handled:true,type:'say'};}
       if(definition.type==='actor-sequence'){if(definition.blockedByFlag&&flags[definition.blockedByFlag]){say(definition.blockedMessage||'That is no longer possible.');return {handled:true,blocked:true,blockedByFlag:definition.blockedByFlag};}if(definition.onceFlag&&flags[definition.onceFlag]){say(definition.alreadyMessage||'That opportunity has passed.');return {handled:true,unchanged:true,onceFlag:definition.onceFlag};}if(typeof runActorSequence!=='function'||!runActorSequence(definition.sequence||{}))return {handled:false,reason:'actor-sequence-unavailable'};if(definition.stateKey&&typeof setOpen==='function')setOpen(sceneId,definition.stateKey,definition.value==='open');if(definition.flagsOnStart&&typeof setFlags==='function')setFlags(definition.flagsOnStart);const requests=Array.isArray(definition.randomRequests)?definition.randomRequests:[];const request=requests.length?requests[Math.min(requests.length-1,Math.floor(this.random()*requests.length))]:null;const raw=request?.message||'';const split=raw.match(/Juan: “([\s\S]*?)”\s*(José[^“]*“[\s\S]*?)$/);const requestDialogue=request?{tool:request.tool,juanLine:split?.[1]||raw,joseLine:split?.[2]||'',raw}:null;say(request?request.message:(definition.message||''));return {handled:true,type:'actor-sequence',request:request?.tool||null,requestDialogue};}
       if(definition.type==='pickup'){if(definition.requiresFlag&&!flags[definition.requiresFlag]){say(definition.blockedMessage||'That is not available yet.');return {handled:true,blocked:true};}if(definition.requiresFlag&&flags.ferriToolAttempted){say('Juan has already made his one attempt. No second tool.');return {handled:true,blocked:true};}if(definition.requiresStateKey&&typeof isOpen==='function'&&isOpen(sceneId,definition.requiresStateKey)!==(definition.requiresStateValue==='open')){say(definition.blockedMessage||'There is nothing to pick up yet.');return {handled:true,blocked:true};}if(definition.alreadyFlag&&flags[definition.alreadyFlag]){say(definition.alreadyMessage||'Nothing left to pick up.');return {handled:true,unchanged:true};}if(definition.item&&typeof hasItem==='function'&&hasItem(definition.item)){say(definition.alreadyMessage||'Juan already has that.');return {handled:true,unchanged:true};}if(!definition.item){say(definition.unavailableMessage||'Juan is not carrying the furniture.');return {handled:true,unavailable:true};}if(typeof addItem!=='function')return {handled:false,reason:'missing-inventory-context'};addItem(definition.item);if(typeof addScore==='function'&&Number.isFinite(definition.score))addScore(definition.score);if(definition.flagsOnPickup&&typeof setFlags==='function')setFlags(definition.flagsOnPickup);say(format(definition.successMessage,hit?.name||definition.item));return {handled:true,pickedUp:true,item:definition.item,score:definition.score||0};}
       if(definition.type==='transition'){
         if(definition.requiresFlag&&!flags[definition.requiresFlag]){
-          say(definition.lockedMessage||'That is locked.');
+          sayStatus(definition.lockedMessage||'That is locked.');
           return {handled:true,blocked:true};
         }
         if(item!==definition.requiredItem)return {handled:false,reason:'wrong-item'};
         if(typeof transition!=='function'||!transition(definition.destinationSceneId,definition.targetEntryPointId))return {handled:false,reason:'invalid-destination'};
-        say(definition.successMessage||'You move to the next scene.');
+        sayStatus(definition.successMessage||'You move to the next scene.');
         return {handled:true,transitioned:true,destinationSceneId:definition.destinationSceneId,targetEntryPointId:definition.targetEntryPointId};
       }
       if(definition.type==='flag-gated'){
-        if(!flags[definition.requiredFlag]){say(definition.blockedMessage||'That is locked.');return {handled:true,blocked:true};}
+        if(!flags[definition.requiredFlag]){sayStatus(definition.blockedMessage||'That is locked.');return {handled:true,blocked:true};}
         return {handled:false,reason:'flag-satisfied'};
       }
       if(definition.type!=='set-object-state')return {handled:false,reason:'unsupported-action-type'};
