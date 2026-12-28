@@ -173,17 +173,17 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
       if(path.length){
        pendingInteraction=()=>transitionToScene('ferri-interior','from-exterior');
        walking=true;
-       say('Juan parks his patinete and heads through the Ferri entrance.','SYSTEM');
+       sayLook('Juan parks his patinete and heads through the Ferri entrance.','SYSTEM');
       }else{
-       say('Juan has arrived at Ferri, but the entrance approach is blocked.','SYSTEM');
+       sayLook('Juan has arrived at Ferri, but the entrance approach is blocked.','SYSTEM');
       }
      }else{
-      say('Juan has arrived at Ferri, but its entrance is not configured.','SYSTEM');
+      sayLook('Juan has arrived at Ferri, but its entrance is not configured.','SYSTEM');
      }
     }
    }
   }else{
-   say('The ride finished, but the destination scene could not be activated.','SYSTEM');
+   sayLook('The ride finished, but the destination scene could not be activated.','SYSTEM');
   }
   renderInventory();updateHud();sayLook('Journey complete. '+flags.patineteCredits+' rides remaining.');
  },
@@ -226,8 +226,8 @@ function interactionApproachCandidates(hit){
  });
 }
 function characterApproachCandidates(hit){if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose')return [{x:600,y:432,side:'customer-side-of-cash-register'}];const gap=[104,116,128,140];const left=hit.x, right=hit.x+hit.w, footY=hit.y+hit.h;return gap.flatMap(d=>[{x:left-d,y:footY,side:'left'},{x:right+d,y:footY,side:'right'}]);}
-function saveGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));sayLook('Game saved.','SYSTEM');}
-function loadGame(){if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;sayLook('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();sayLook('Saved game loaded.','SYSTEM')}catch(e){sayLook('No saved game found: '+e.message,'SYSTEM')}}
+function saveGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));sayLook('Game saved.','SYSTEM');}
+function loadGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;sayLook('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();sayLook('Saved game loaded.','SYSTEM')}catch(e){sayLook('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
  const scrollInventory=direction=>{const step=Math.max(100,inventory.clientWidth*.72);inventory.scrollBy({left:direction*step,behavior:'smooth'});};
  inventoryPrev.addEventListener('click',()=>scrollInventory(-1));inventoryNext.addEventListener('click',()=>scrollInventory(1));
@@ -276,7 +276,7 @@ let mariCarmenDialogue=LSJDialogueData.mariCarmen;
 const dialogueDataReady=fetch('https://leisure-suit-juan.hilgerssidney.workers.dev/api/dialogues/published',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(result=>{const payload=result?.data?.data,data=payload?.dialogues;if(data&&data.sergio&&data.mariCarmen&&data.ambient){LSJDialogueData.sergio=data.sergio;LSJDialogueData.mariCarmen=data.mariCarmen;LSJDialogueData.ambient=data.ambient;sergioDialogue=data.sergio;mariCarmenDialogue=data.mariCarmen;return true;}return false;}).catch(()=>false);
 async function startMariCarmenDialogue(){await dialogueDataReady;dialogueEngine.start(mariCarmenDialogue,{flags});}
 async function startSergioConversation(){await dialogueDataReady;
- if(flags.sergioCardIssued){say('Sergio has already given Juan the card.','SERGIO');return;}
+ if(flags.sergioCardIssued){sayLook('Sergio has already given Juan the card.','SYSTEM');return;}
  runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());
  dialogueEngine.start(sergioDialogue,{flags});
 }
@@ -334,9 +334,9 @@ function performAction(hit,isKey){
  const actionId=hit?.actions?.[verb]||null;
  if(patineteInputLocked)return;
  if(dialogueEngine.active)dialogueEngine.end();
- if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){say('José has already gone to the stockroom once. Juan has used his one chance.','JOSE');return;}
+ if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){sayLook('José has already gone to the stockroom once. Juan has used his one chance.','SYSTEM');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
-  patineteGameRuntime.start().catch(error=>say(error.message||'Juan cannot use the patinette right now.'));
+  patineteGameRuntime.start().catch(error=>sayLook(error.message||'Juan cannot use the patinette right now.','SYSTEM'));
   return;
  }
  setSpeaker();
@@ -345,14 +345,14 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){say('José has already been distracted once. Juan cannot take another tool.','JOSE');return;}
+  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. Juan cannot take another tool.','SYSTEM');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),say});if(result.handled)return;}
   sayLook('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
  if(verb==='LOOK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?(hit.sprite.portraits?.look||hit.sprite.portrait):null;const pool=LSJDialogueData.ambient[hit.id];if(pool){const lines=pool.look,key='look:'+hit.id,next=(dialogueLineCounters.get(key)||0)%lines.length;dialogueLineCounters.set(key,next+1);sayLook(lines[next],speaker,portraitPath)}else sayLook(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isSceneObjectOpen}),speaker,portraitPath);return}
- if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?(hit.sprite.portraits?.talk||hit.sprite.portrait):null;if(sceneIds[scene]==='juans-garden'&&hit.id==='maricarmen'){runtimeSceneActors.talk('juans-garden','maricarmen',performance.now());if(!flags.mariCarmenRingGiven){say('MariCarmen: “Juan, I am not interested in another casual promise. If you are serious about me, show me that you mean it.”','MariCarmen',hit.sprite.portraits?.talk||portraitPath);return;}startMariCarmenDialogue();return;}const pool=LSJDialogueData.ambient[hit.id];const dialogue=hit.interaction?.talk??(typeof hit.talk==='string'?hit.talk:null);if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(sceneIds[scene]==='ferri-interior'&&hit.id==='jose'){say(typeof dialogue==='string'&&dialogue?dialogue:'José: “Buenas, Juan. What can I do for you?”',speaker,portraitPath);return;}if(pool){const lines=pool.talk;const key='talk:'+hit.id,next=(dialogueLineCounters.get(key)||0)%lines.length;dialogueLineCounters.set(key,next+1);say(lines[next],speaker,portraitPath)}else if(typeof dialogue==='function'){setSpeaker(speaker,portraitPath);dialogue()}else if(typeof dialogue==='string'&&dialogue){say(dialogue,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else say('Juan makes conversation. '+hit.name+' has little to add.');return}
+ if(verb==='TALK'){const isCharacter=!!(hit.id&&hit.sprite);const speaker=isCharacter?(hit.name||hit.id):'JUAN';const portraitPath=isCharacter?(hit.sprite.portraits?.talk||hit.sprite.portrait):null;if(sceneIds[scene]==='juans-garden'&&hit.id==='maricarmen'){runtimeSceneActors.talk('juans-garden','maricarmen',performance.now());if(!flags.mariCarmenRingGiven){say('MariCarmen: “Juan, I am not interested in another casual promise. If you are serious about me, show me that you mean it.”','MariCarmen',hit.sprite.portraits?.talk||portraitPath);return;}startMariCarmenDialogue();return;}const pool=LSJDialogueData.ambient[hit.id];const dialogue=hit.interaction?.talk??(typeof hit.talk==='string'?hit.talk:null);if(isCharacter)runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now());if(sceneIds[scene]==='ferri-interior'&&hit.id==='jose'){say(typeof dialogue==='string'&&dialogue?dialogue:'José: “Buenas, Juan. What can I do for you?”',speaker,portraitPath);return;}if(pool){const lines=pool.talk;const key='talk:'+hit.id,next=(dialogueLineCounters.get(key)||0)%lines.length;dialogueLineCounters.set(key,next+1);say(lines[next],speaker,portraitPath)}else if(typeof dialogue==='function'){setSpeaker(speaker,portraitPath);dialogue()}else if(typeof dialogue==='string'&&dialogue){say(dialogue,speaker,portraitPath)}else if(isCharacter){say(hit.name+': “Good to see you, Juan.”',speaker,portraitPath)}else sayLook('Juan makes conversation. '+hit.name+' has little to add.');return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
@@ -414,7 +414,7 @@ function useInventoryItem(item,hit){
   items.splice(index,1);selectedItem=null;flags.mariCarmenRingGiven=true;runtimeGameplayState.state.set('inventory',items);runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue();return;
  }
  if(hit?.id==='sergio'){
-  if(flags.sergioCardIssued){say('Sergio has already handed over the patinete card.','SERGIO');return;}
+  if(flags.sergioCardIssued){sayLook('Sergio has already handed over the patinete card.','SYSTEM');return;}
   if(item==='Orange'){
    const index=items.indexOf('Orange');if(index<0){sayLook('Juan is not carrying an orange.');return;}
    items.splice(index,1);selectedItem=null;flags.sergioCardIssued=true;flags.sergioDeparted=true;flags.patineteCredits=25;flags.sergioAskedCard=!!flags.sergioAskedCard;add('Patinete card');renderInventory();updateHud();
@@ -434,7 +434,7 @@ function useInventoryItem(item,hit){
  sayLook('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
- if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
+ if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
  const isCharacter=!!(hit?.id&&hit?.sprite);const spots=isCharacter?characterApproachCandidates(hit):interactionApproachCandidates(hit);let best=null;
  for(const p of spots){
   const route=makePath(p.x,p.y);
@@ -451,7 +451,7 @@ function beginInteraction(hit,isKey){
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
 c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
- e.preventDefault();if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
+ e.preventDefault();if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
  const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
  const keyPickup=playerScenePickup(sceneIds[scene],'brass-key'),keyHit=!!(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
  const hit=hitAt(mx,my);
@@ -459,7 +459,7 @@ c.addEventListener('contextmenu',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
-if(!gameplaySceneReady){say('Scene data is still loading. Please wait.','SYSTEM');return}
+if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
@@ -468,7 +468,7 @@ if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);wa
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
-[...bg,juanIdle,...juanWalkFrames,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{say('ASSET ERROR: '+img.src.split('/').pop()+' could not load.')}});
+[...bg,juanIdle,...juanWalkFrames,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{sayLook('ASSET ERROR: '+img.src.split('/'),'SYSTEM').pop()+' could not load.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();requestAnimationFrame(loop);
 })();
