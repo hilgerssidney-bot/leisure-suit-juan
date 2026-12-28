@@ -16,7 +16,7 @@
     }
     isPickupAvailable(sceneId,pickup,{flags={},isOpen}={}){if(!pickup)return false;if(pickup.requiresFlag&&!flags[pickup.requiresFlag])return false;if(pickup.hiddenWhenFlag&&flags[pickup.hiddenWhenFlag])return false;if(pickup.requiresStateKey&&typeof isOpen==='function'&&isOpen(sceneId,pickup.requiresStateKey)!==(pickup.requiresStateValue==='open'))return false;return true;}
     describe(sceneId,hit,{isOpen}={}){if(!hit)return '';let description=hit.look||('Juan takes a closer look at '+(hit.name||'the object')+'.');const state=hit.lookState;if(state&&state.stateKey&&typeof isOpen==='function')description+=' '+(isOpen(sceneId,state.stateKey)?state.open:state.closed||'');return description.trim();}
-    execute(sceneId,actionId,{hit,item,flags={},isOpen,setOpen,say,transition,hasItem,addItem,addScore,setFlags,runActorSequence}={}){
+    execute(sceneId,actionId,{hit,item,flags={},isOpen,setOpen,say,sayStatus=say,transition,hasItem,addItem,addScore,setFlags,runActorSequence}={}){
       const scene=this.sceneRegistry.get(sceneId),definition=scene?.actions?.[actionId];
       if(!definition)return {handled:false,reason:'unknown-action'};
       if(typeof say!=='function')throw new Error('say callback is required');
@@ -47,11 +47,11 @@
       const shouldOpen=definition.value==='open';
       const currentlyOpen=isOpen(sceneId,stateKey);
       if(currentlyOpen===shouldOpen){
-        say(format(definition.alreadyMessage,hit?.name));
+        sayStatus(format(definition.alreadyMessage,hit?.name));
         return {handled:true,unchanged:true,stateKey};
       }
       setOpen(sceneId,stateKey,shouldOpen);
-      say(format(definition.successMessage,hit?.name));
+      sayStatus(format(definition.successMessage,hit?.name));
       return {handled:true,changed:true,stateKey,value:definition.value};
     }
   }
