@@ -610,3 +610,14 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - LOOK AT descriptions are the deliberate exception: show their descriptive text in the lower text box beside the speaker portrait. Do not open the floating dialogue panel for LOOK AT.
 - The lower-left speaker panel always shows the active speaker's portrait and name during character/player speech. Restore Juan's portrait when the interaction returns to him. A temporary portrait may reuse that NPC's approved idle artwork until a dedicated portrait is produced, provided the image is legible and correctly framed.
 - QA every NPC interaction from both sides where geometry allows: approach gap, side-by-side placement, Juan facing the NPC, left/right mirrored sprite rendering, floating dialogue placement and lower-left speaker portrait. Recheck all renderer paths after changes to actor drawing.
+
+## Scene Lab and Production gameplay parity — mandatory
+
+- Scene Lab and Production are two interfaces to the same game. They must behave identically in all gameplay-facing respects.
+- Scene definitions, hotspot actions, exits, navigation rules, NPC dialogue, actor sequences, puzzle conditions, inventory changes, score changes, progression flags and gameplay outcomes must come from the same shared modules and canonical scene data.
+- Scene Lab may add editor-only controls, previews, diagnostics and draft/publish tools. It must not replace gameplay with a separate simplified implementation or duplicate dialogue/action logic.
+- Any gameplay fix must be made in the shared runtime/module or canonical scene data, then consumed by both interfaces. Do not patch only one interface.
+- Every gameplay-affecting shared module must be loaded by both runtimes. If one runtime cannot support a mechanic, that is a parity defect to fix, not an accepted difference.
+- Regression tests must assert that both Production and Scene Lab load and invoke the same gameplay modules for the affected mechanic. Tests must cover outcomes, not merely matching source strings.
+- Save-slot controls and editor publishing controls are interface capabilities, not gameplay rules; their UI may differ while game-state semantics remain shared.
+- No change is complete until the same interaction sequence has been validated in both runtimes.
