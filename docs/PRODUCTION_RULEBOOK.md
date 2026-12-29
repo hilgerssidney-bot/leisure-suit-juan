@@ -648,3 +648,13 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Both hosts use the same actor pause/resume API during character approach and LOOK/TALK interactions. A failed approach must release the temporary pause. TALK resumes the shared actor runtime; LOOK may hold the actor until the next interaction.
 - Scene Lab may retain its own editor-only MariCarmen preview, but must not retain separate Bóbi/Nigel gameplay actors, renderers, movement loops or hit tests.
 - Character approach positions must use the same left/right side spacing as Production and preserve the foot-level anchor.
+
+
+### Shared interaction coordinator — approach planning
+
+- Production and Scene Lab must use `js/scene/runtime-interaction-coordinator.js` for selecting a reachable interaction position and calculating the route/facing used before an action.
+- The coordinator owns candidate generation, authored approach-point preservation, route-cost comparison, the shared 22px arrival tolerance and final facing direction. Character approaches are side-only at the NPC foot level, using the same 104/116/128/140px candidate gaps in both hosts.
+- The Ferri José customer-side position remains an explicit special case at (600,432). Do not replace it with generic side positions.
+- Generic object approaches preserve authored points and add the same perimeter fallback candidates in both hosts.
+- Hosts continue to own their renderer, movement loop and action-specific presentation callbacks for now. They must pass the selected plan into the same movement completion flow. Puzzle outcomes, dialogue and transactions remain in their existing canonical modules.
+- This is the first interaction-coordinator slice, not complete action-pipeline parity. Next work should migrate pending-interaction lifecycle/cancellation and common action dispatch only after the current approach planner passes tests and browser QA.
