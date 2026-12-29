@@ -107,6 +107,8 @@ on:
       - "tests/dialogue-engine.test.mjs"
       - "worker.js"
       - "scene-lab.html"
+      - "js/scene/runtime-interaction-coordinator.js"
+      - "tests/runtime-interaction-coordinator.test.mjs"
       - "data/scenes/scenes.js"
       - "js/scene/scene-connection-tester.js"
       - "tests/scene-connection-tester.test.mjs"
