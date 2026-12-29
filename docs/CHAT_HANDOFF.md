@@ -3480,3 +3480,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User reported the Scene Lab scooter ride preview canvas was blank. Replaced its manually reconstructed frame filenames with `LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS`, exactly matching the production ride runtime, and retained the shared `assetUrl()` Cloudflare asset-store resolver.
 - Added visible loading status with loaded-frame count and explicit failing asset path on image error. Slider continues to control preview scale only; production scale remains independently set.
 - Commit `1240df539c47476957fb2e9b2b28b000c40e499a`. All 22 inline scripts pass syntax parsing. Browser image loading and visual playback still require user QA.
+
+## Scene Lab scooter preview blank-canvas root cause — 29 Dec 2026
+
+- Inspection of `scene-lab.html` showed it referenced `LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS` but did not load `js/scene/patinete-ride-animation.js`. The preview therefore had no canonical frame-path provider, explaining the blank canvas.
+- Added the missing script include with a cache-busting version before Scene Lab's inline initialization. All 23 inline scripts pass syntax parsing.
+- Commit `f0a5b7683b113dabf84c0a0f526c35176f8e1c2a`. Still needs browser QA to confirm the renderer loads and the Cloudflare Worker returns all eight PNGs.
