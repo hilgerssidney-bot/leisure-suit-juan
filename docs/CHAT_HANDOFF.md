@@ -3468,3 +3468,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - User screenshots showed the `food` and `plan` nodes repeating Juan's selected prompt as Juan dialogue, making Juan appear to answer himself. Rewrote both nodes as Reyes replies, retaining Juan's follow-up options.
 - Production commit `4ca71a614782682b36922e238ffffa733ff8f42c`. All 33 inline scripts pass syntax parsing. Verify in browser that the main dialogue portrait/name is Reyes for these nodes and choices remain Juan.
+
+## Patinete mount/ride frame size stability — 29 Dec 2026
+
+- User reported Juan appears much larger on a few frames while mounting/riding the scooter. `LSJPatineteRideAnimation.draw()` previously derived destination width independently from each frame's source aspect ratio, so inconsistent PNG canvas dimensions could change visible scale between frames.
+- Updated `js/scene/patinete-ride-animation.js` to use one consistent destination bounding box based on the maximum loaded frame aspect ratio, keeping the rider's displayed height and width stable across the eight-frame cycle. Ride scale remains 90% of the supplied base height.
+- Commit `2ebcc1060ce4da39a2f21798c91e248ccf24f7cc`. Syntax check passed. Need browser QA of mounting transition and all eight ride frames; source PNG dimensions were not independently accessible through GitHub in this check.
