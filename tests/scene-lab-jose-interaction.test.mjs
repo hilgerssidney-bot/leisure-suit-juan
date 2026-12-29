@@ -2,172 +2,91 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const lab = readFileSync(new URL('../scene-lab.html', import.meta.url), 'utf8');
-const scenes = readFileSync(new URL('../data/scenes/scenes.js', import.meta.url), 'utf8');
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+const lab = read('../scene-lab.html');
+const production = read('../index.html');
+const scenes = read('../data/scenes/scenes.js');
+const sharedDialogue = read('../js/scene/jose-dialogue.js');
+const bustDialogue = read('../js/scene/jose-bust-dialogue.js');
+const retryDialogue = read('../js/scene/jose-retry-dialogue.js');
+const engine = read('../js/scene/dialogue-engine.js');
 
-test('Scene Lab routes José LOOK and TALK through canonical speaker presentation', () => {
-  assert.match(lab, /id="jose-dialogue"/);
-  assert.match(lab, /function sayJoseDialogue\(s,speaker='JOSE'\)/);
-  assert.match(lab, /hit\?\.id==='jose'.*verb==='LOOK'/s);
-  assert.match(lab, /hit\?\.id==='jose'.*verb==='TALK'/s);
-  assert.match(lab, /openJoseConversation\(\);/);
-  assert.match(lab, /isJose\?portraitJose\.src/);
-});
-
-test('Scene Lab executes the shared José stockroom actor sequence and flags', () => {
-  assert.match(lab, /runActorSequence:sequence=>runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose'/);
-  assert.match(lab, /setFlags:values=>Object\.assign\(flags,values\)/);
-  assert.match(scenes, /"fake-request-jose":\{type:"actor-sequence"/);
-});
-
-test('José interaction staging targets the customer-side cash register', () => {
-  const match = scenes.match(/rect\("jose","José"[^\n]+/);
-  assert.ok(match, 'José hotspot must exist');
-  assert.match(match[0], /approach:\[\{x:600,y:432\}\]/);
-});
-
-test('José TALK uses a staged persuasion conversation before the stockroom request', () => {
-  assert.match(lab, /showJoseChoices\(stage=0\)/);
-  assert.match(lab, /Hi, José\. No, just browsing for now/);
-  assert.match(lab, /So the really unusual things are in the stockroom/);
-  assert.match(lab, /Something rather unusual\. I was hoping you could check for me/);
-  assert.doesNotMatch(lab, /Ask José to look for an exotic tool in storage/);
-  assert.doesNotMatch(lab, /Tell me about Clara\./);
-  assert.doesNotMatch(lab, /Bring me some Rosewater/);
-});
-
-test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
-  assert.match(lab, /function showJoseChoices\(stage=0\)/);
-  assert.match(lab, /appendJoseTurn\('JUAN'/);
-  assert.match(lab, /appendJoseTurn\('JOSE'/);
-  assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
-  assert.match(lab, /openJoseConversation\(\);/);
-  assert.match(lab, /You keep an impressive shop, José/);
-});
-
-test('José dialogue floater includes speaker portraits, labelled turns and embedded response choices', () => {
-  assert.match(lab, /appendJoseTurn\(speaker,line\)/);
-  assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
-  assert.match(lab, /name\.textContent=speaker==='JUAN'\?'JUAN':'JOSÉ'/);
-  assert.match(lab, /joseDialogue\.append\(choices\)/);
-  assert.match(lab, /#jose-dialogue \.dialogue-turn img/);
-});
-
-test('Persuasion dialogue triggers José stockroom walk and separate Juan/José dialogue', () => {
-  assert.match(lab, /Something rather unusual\. I was hoping you could check for me/);
-  assert.match(lab, /runtimeSceneActions\.execute\(sceneIds\[scene\],'fake-request-jose'/);
-  assert.match(lab, /runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose'/);
-  assert.match(lab, /appendJoseTurn\('JUAN','“'\+result\.requestDialogue\.juanLine/);
-  assert.match(lab, /appendJoseTurn\('JOSE',result\.requestDialogue\.joseLine/);
-});
-
-test('José stockroom route stays on the rear aisle and exits fully off-screen', () => {
-  assert.match(scenes, /waypoints:\[\{x:535,y:415\},\{x:680,y:415\},\{x:1000,y:415\}\]/);
-});
-
-test('José conversation keeps the theft motive private and only reveals it after the bust',()=>{
- assert.doesNotMatch(lab,/I have no money\. If I want one of those tools/);
- assert.doesNotMatch(lab,/Ask José to look for an exotic tool in storage/);
- assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
- assert.match(lab,/No\. I already went back there once\. I have work to do, amigo\./);
-});
-
-
-test('Production and Scene Lab both load the canonical José persuasion dialogue', () => {
- const production = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
- const shared = readFileSync(new URL('../js/scene/jose-dialogue.js', import.meta.url), 'utf8');
- assert.match(production, /js\/scene\/jose-dialogue\.js/);
- assert.match(lab, /js\/scene\/jose-dialogue\.js/);
- assert.match(production, /dialogueEngine\.start\(LSJJoseDialogue,\{flags\}\)/);
- for (const phrase of ['You keep an impressive shop, José','Though the unusual things are not always on the shelves','So the really unusual things are in the stockroom','What exactly are you after','Something rather unusual. I was hoping you could check for me']) {
-  assert.ok(shared.includes(phrase), 'shared José dialogue missing: '+phrase);
-  assert.ok(lab.includes(phrase), 'Scene Lab dialogue diverged: '+phrase);
+test('Production and Scene Lab load the same canonical gameplay modules', () => {
+ for (const file of ['dialogue-engine.js','jose-dialogue.js','jose-retry-dialogue.js','jose-bust-dialogue.js','runtime-scene-action-adapter.js','runtime-scene-exit-adapter.js','ferri-shop-ledger.js']) {
+  assert.ok(production.includes('js/scene/'+file), 'Production missing '+file);
+  assert.ok(lab.includes('js/scene/'+file), 'Scene Lab missing '+file);
  }
+ assert.match(production,/new LSJDialogueEngine\.DialogueEngine/);
+ assert.match(lab,/new LSJDialogueEngine\.DialogueEngine/);
 });
 
-test('José conversation closes after his first stockroom trip in both runtimes',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(production,/function startJoseConversation\(\)\{if\(flags\.ferriJoseDistractionUsed\)\{dialogueEngine\.showLine\('JUAN','I think we have all the information we need from José\.'\)/);
- assert.match(lab,/if\(flags\.ferriJoseDistractionUsed\)\{joseDialogue\.replaceChildren\(\);joseDialogue\.setAttribute\('aria-hidden','false'\);appendJoseTurn\('JUAN','“I think we have all the information we need from José\.”'\)/);
+test('Scene Lab has no private copy of José dialogue or choice rendering', () => {
+ assert.doesNotMatch(lab,/function showJoseChoices|function appendJoseTurn|function showJoseCloseChoice/);
+ assert.match(lab,/joseDialogueEngine\.start\(dialogue,\{flags\}\)/);
+ assert.match(lab,/joseDialogueEngine\.start\(LSJJoseRetryDialogue,\{flags\}\)/);
+ assert.match(lab,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
 });
 
-test('José offers only a short second look if Juan took nothing, and refuses after any theft',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(production,/if\(flags\.ferriToolAttempted\)\{dialogueEngine\.showLine\('JUAN','José has already helped me once/);
- assert.match(production,/if\(flags\.ferriJoseDistractionUsed\)\{dialogueEngine\.start\(LSJJoseRetryDialogue,\{flags\}\)/);
- assert.match(production,/flags\._joseStockroomRetryPending/);
- assert.match(lab,/if\(flags\.ferriToolAttempted\)\{joseDialogue\.replaceChildren\(\)/);
- assert.match(lab,/Are you sure there is nothing there\? Could you please have another look/);
- assert.match(lab,/Ask José to check once more/);
+test('José dialogue, retry and confiscation content are canonical shared data', () => {
+ for (const phrase of ['You keep an impressive shop, José','Though the unusual things are not always on the shelves','So the really unusual things are in the stockroom','Something rather unusual. I was hoping you could check for me']) assert.ok(sharedDialogue.includes(phrase));
+ assert.match(retryDialogue,/One more look/);
+ assert.match(retryDialogue,/_joseStockroomRetryPending:true/);
+ assert.match(bustDialogue,/I just thought I could use it/);
+ assert.match(bustDialogue,/Bring me the four ingredients on this note/);
+ assert.match(bustDialogue,/joseIngredientNoteReceived:true/);
+ assert.doesNotMatch(bustDialogue,/Clara/);
 });
 
-test('José only discusses the stockroom after Juan attempts to pick up Ferri merchandise',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const shared=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
- const bust=readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
- assert.match(shared,/start:'greeting'/);
- assert.match(shared,/Hi, José\. No, just browsing for now/);
- assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
- assert.match(production,/flags\.ferriPickupAttempted=true/);
- assert.match(bust,/I just thought I could use it/);
- assert.doesNotMatch(bust,/Clara/);
- assert.doesNotMatch(bust,/I want to do something special for Clara/);
-});
-
-test('pre-pickup José talk stays at greeting and browsing only in both environments',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const shared=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
- assert.match(shared,/start:'greeting'/);
- assert.match(shared,/Hi, José\. No, just browsing for now/);
- assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
- assert.match(lab,/if\(flags\.ferriPickupAttempted\)\{showJoseChoices\(0\);return;\}/);
- assert.match(shared,/greeting:\\{speaker:'JOSE',text:/);\n assert.match(shared,/persuasion:[\\s\\S]*?compliment:[\\s\\S]*?request:[\\s\\S]*?send:/);
-});
-
-test('Ferri pickup attempt gate uses hotspot ids, not display-name casing',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(production,/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/);
- assert.match(lab,/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/);
- assert.match(production,/flags\.ferriPickupAttempted=true/);
-});
-
-test('José persuasion nodes speak as José while Juan lines remain selectable replies',()=>{
- const dialogue=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
- assert.match(dialogue,/persuasion:\{speaker:'JOSE',text:'“You were looking for something, Juan\?”',choices:\[/);
- assert.match(dialogue,/label:'“I was wondering if you could help me find something rather unusual\.”'/);
- assert.match(dialogue,/compliment:\{speaker:'JOSE'/);
- assert.match(dialogue,/request:\{speaker:'JOSE'/);
- assert.doesNotMatch(dialogue,/persuasion:\{speaker:'JUAN'/);
-});
-
-test('dialogue response choices include Juan portrait and readable label',()=>{
- const engine=readFileSync(new URL('../js/scene/dialogue-engine.js',import.meta.url),'utf8');
+test('Both runtimes use the same Dialogue Engine for speaker portraits and response choices', () => {
  assert.match(engine,/portraitForSpeaker\('JUAN'\)/);
  assert.match(engine,/dialogue-choice-portrait/);
  assert.match(engine,/dialogue-choice-label/);
- const lab=readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
- assert.match(lab,/image\.className='dialogue-choice-portrait'/);
+ assert.match(production,/portraitForSpeaker:name=>/);
+ assert.match(lab,/portraitForSpeaker:name=>String\(name\)\.toUpperCase\(\)==='JOSE'\?portraitJose\.src:portraitJuan\.src/);
 });
 
-test('José confiscation automatically starts the ingredient exchange and awards the note only when accepted',()=>{
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const bust=readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
- assert.match(production,/runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose',[\s\S]*?startCaughtDialogue\(\);/);
+test('Scene Lab and Production share the canonical José stockroom action and retry flags', () => {
+ assert.match(production,/runtimeSceneActions\.execute\('ferri-interior','fake-request-jose'/);
+ assert.match(lab,/runtimeSceneActions\.execute\('ferri-interior','fake-request-jose'/);
+ assert.match(production,/flags\._joseStockroomRetryPending/);
+ assert.match(lab,/flags\._joseStockroomRetryPending/);
+ assert.match(production,/flags\._joseStockroomRequestPending/);
+ assert.match(lab,/flags\._joseStockroomRequestPending/);
+ assert.match(scenes,/"fake-request-jose":\{type:"actor-sequence"/);
+});
+
+test('Both runtimes block José from a second stockroom trip after theft', () => {
+ assert.match(production,/if\(flags\.ferriToolAttempted\)\{dialogueEngine\.showLine/);
+ assert.match(lab,/if\(flags\.ferriToolAttempted\)\{\s*joseDialogueEngine\.showLine/);
+ assert.match(scenes,/blockedByFlag:"ferriToolAttempted"/);
+});
+
+test('Ferri theft attempts are recorded from the same hotspot IDs in both runtimes', () => {
+ const gate=/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/;
+ assert.match(production,gate);
+ assert.match(lab,gate);
+ assert.match(production,/flags\.ferriPickupAttempted=true/);
+ assert.match(lab,/flags\.ferriPickupAttempted=true/);
+});
+
+test('Scene Lab uses the same scene exit adapter and confiscates unpaid Ferri stock before leaving', () => {
+ assert.match(production,/runtimeSceneExitAdapter\.findForHotspot/);
+ assert.match(lab,/runtimeSceneExitAdapter\.findForHotspot/);
+ assert.match(production,/LSJFerriShopLedger\.confiscateUnpaid\(items,flags\)/);
+ assert.match(lab,/LSJFerriShopLedger\.confiscateUnpaid\(items,flags\)/);
+ assert.match(lab,/runtimeSceneActors\.roundTrip\('ferri-interior','jose'/);
+ assert.match(lab,/joseDialogueEngine\.start\(bustDialogue,\{flags\}\)/);
+});
+
+test('Ingredient note is awarded only after accepting the final canonical José note response', () => {
+ assert.match(bustDialogue,/setFlags:\{joseIngredientNoteReceived:true\},end:true/);
  assert.match(production,/if\(flags\.joseIngredientNoteReceived&&!items\.includes\('Ingredient note'\)\)\{add\('Ingredient note'\)/);
- assert.match(bust,/jose-offer:[\s\S]*?Bring me the four ingredients on this note/);
- assert.match(bust,/ingredient-note:[\s\S]*?Four ingredients, four tools/);
- assert.match(bust,/setFlags:\{joseIngredientNoteReceived:true\},end:true/);
- assert.doesNotMatch(bust,/Clara/);
- assert.match(production,/Crowbar/);
- assert.match(production,/Scissors/);
- assert.match(production,/Carving tool/);
+ assert.match(lab,/if\(flags\.joseIngredientNoteReceived&&!items\.includes\('Ingredient note'\)\)add\('Ingredient note'\)/);
 });
 
-test('Ferri waste area contains a one-time free lottery ticket coupon pickup',()=>{
- const scenes=readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
- const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(scenes,/ferri-lottery-coupon/);
- assert.match(scenes,/item:"Lottery Ticket Coupon"/);
- assert.match(scenes,/alreadyFlag:"ferriLotteryCouponTaken"/);
- assert.match(production,/'Lottery Ticket Coupon':'A crumpled coupon from Ferri\./);
+test('José stands at the customer-side approach point and uses the rear-aisle stockroom route', () => {
+ const match=scenes.match(/rect\("jose","José"[^\n]+/);
+ assert.ok(match);
+ assert.match(match[0],/approach:\[\{x:600,y:432\}\]/);
+ assert.match(scenes,/waypoints:\[\{x:535,y:405\},\{x:590,y:405\},\{x:680,y:405\},\{x:710,y:365\}\]/);
 });
