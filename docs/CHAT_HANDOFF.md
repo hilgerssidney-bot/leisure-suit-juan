@@ -3433,3 +3433,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added José's cheeky stockroom-door line to `open-stockroom-door`: “You can go in, amigo... but mind where you put your hands. Some things back there are very delicate, and I don’t want you getting into a tight spot.” This triggers on opening the stockroom door, not on unrelated inventory use.
 - Commits: scene data `8c5522e962a8a9e46604d716ef929876dcf83511`; Production reveal `67d1cf621fdf46ff8866bde1b83afc470932bc4d`.
 - Syntax checks pass: scene data (0 script syntax errors) and index.html inline scripts (0 syntax errors). Need visual QA for Reyes scale/grounding and stockroom line trigger. The uploaded sprite paths were confirmed by Upload Manager but were not present in the GitHub tree listing at the time of this update; verify the runtime asset resolver serves them.
+
+
+## Shared interaction coordinator, approach planning — 29 Dec 2026
+
+- New module: `js/scene/runtime-interaction-coordinator.js`, loaded by both `index.html` and `scene-lab.html`.
+- Both hosts now call the same `InteractionCoordinator.plan()` to choose a reachable interaction position, compare route costs, apply the 22px arrival tolerance and determine Juan's facing at the destination.
+- Character approach candidates are shared, side-only and anchored to the NPC foot line at 104/116/128/140 logical-pixel gaps. José's Ferri customer-side exception remains at (600,432).
+- Generic object approaches preserve authored approach points and use the same generated perimeter fallback in both hosts. This removes the prior difference where Production generated fallback candidates but Scene Lab relied on the adapter's smaller default set.
+- Existing action handlers, dialogue/puzzle outcomes and host movement/render loops are deliberately unchanged. This slice centralizes approach planning only; it does not yet unify pending-interaction cancellation or action dispatch.
+- Added six coordinator tests and wired them into the Scene Lab validation workflow. CI and browser QA are pending. Do not claim global gameplay parity or live deployment until verified.
