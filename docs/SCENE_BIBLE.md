@@ -355,3 +355,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The only collectible at the bin is `Lottery Ticket Coupon`. Its hotspot was moved inside the visible bin area (scene coordinates x=239, y=342, w=30, h=22) and uses the independent `pickup-ferri-lottery-coupon` action. This action has no José actor-away requirement, no José flags and no stockroom interaction.
 - Scene source commit: `07815d5c4aa6892f6bdfff33eafde0104eeaf72a`. Regression test commit: `943e57beb0341f83ea1a6098881aae38e705103b`.
 - `data/scenes/scenes.js` passes JavaScript syntax parsing. CI and in-game Scene Lab visual QA are pending. Confirm the coupon hitbox visually aligns with the bin in Scene Lab before marking final.
+
+## Lottery coupon discovery gate and uploaded PNG — 29 Dec 2026
+
+- User confirmed upload completed for `assets/lottery-ticket-coupon.png` (20,090 bytes). Production inventory icon map now registers `Lottery Ticket Coupon` to that exact PNG path.
+- Coupon hotspot is excluded from hit-testing until `flags.ferriWasteBinInspected` is true. LOOK on the Ferri waste-bin hotspot sets and persists that flag. After inspection the coupon becomes independently clickable/pickable. The bin itself remains LOOK-only and has no bucket pickup action, José-away condition, stockroom action, or theft flags.
+- Production code commits: discovery gate `03cab11cdb6a19fe0da66033bac7d91d00afbc8a`; inventory PNG registration `ddb01fb3141ef7771f73456cbb1bc513c7b909c5`; regression test `800fb164a68f927bdd5da94729a9cede2053cb15`.
+- QA needed: verify uploaded asset is present at the exact repo path and is served by Worker; verify in-game sequence LOOK bin → coupon hotspot appears → PICK UP coupon → PNG icon appears. Tests and deployment not yet verified.
