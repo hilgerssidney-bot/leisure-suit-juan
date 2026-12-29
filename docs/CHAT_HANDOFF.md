@@ -3209,3 +3209,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - Fixed the persuasion conversation data: dialogue nodes now display José's prompts as the current spoken line, while Juan's lines appear only as selectable response choices. Previously the persuasion node was marked `speaker:'JUAN'` and contained Juan's own line, making him appear to answer himself.
 - Added regression coverage for José speaker ownership across the persuasion, compliment and request nodes.
+
+## Live dialogue asset and PNG inventory build correction — 29 Dec 2026
+
+- Root cause of live `LSJJoseBustDialogue is not defined`: the latest Worker deployment run was cancelled, so Production did not receive the new `js/scene/jose-bust-dialogue.js` asset. The script file and script tag both exist on `main`; the live deployment is stale.
+- Root cause of inventory still being SVG: the repository's `assets/inventory/` directory contains SVG source artwork only. The Production icon map already points to PNG filenames, but no PNG files had been added to the deploy bundle. This is now addressed in `.github/workflows/deploy-worker.yml`: before the Worker dry-run/deploy, the workflow installs `sharp`, converts every inventory SVG to a 128×128 PNG, and verifies the José bust dialogue script and note PNG build input exist.
+- The deployment workflow is `workflow_dispatch` only and the most recent run was cancelled. A new Production deploy must be manually dispatched with `deploy_production=true`; until then, the live Worker will continue serving the previous bundle.
