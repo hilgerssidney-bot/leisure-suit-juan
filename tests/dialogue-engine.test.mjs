@@ -8,7 +8,7 @@ function harness(){
  const doc={createElement(tag){return {tag,children:[],className:'',hidden:false,attrs:{},setAttribute(k,v){this.attrs[k]=v},append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=[...nodes]},addEventListener(k,fn){listeners.set(this,fn)},click(){listeners.get(this)?.()}}}};
  const host={children:[],append(node){this.children.push(node)}};
  const window={};vm.runInNewContext(source,{window});
- const speakers=[],engine=new window.LSJDialogueEngine.DialogueEngine({host,document:doc,onSpeaker:(...a)=>speakers.push(a)});
+ const speakers=[],engine=new window.LSJDialogueEngine.DialogueEngine({host,document:doc,onSpeaker:(...a)=>speakers.push(a),portraitForSpeaker:name=>name==='JOSE'?'/jose.png':null});
  return {engine,host,speakers};
 }
 test('dialogue starts with NPC line and only then exposes its contextual choices',()=>{
@@ -73,4 +73,20 @@ test('José LOOK and TALK use his portrait and TALK is routed to the floating di
  assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{say\(typeof dialogue==='string'&&dialogue\?dialogue:'José: “Buenas, Juan\. What can I do for you\?”',speaker,portraitPath\);return;\}/);
  assert.match(source,/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
  assert.match(source,/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
+});
+
+test('dialogue overlay includes the active speaker portrait beside the speaker name',()=>{
+ const {engine,host}=harness();
+ engine.start({speaker:'JOSE',start:'hello',nodes:{hello:{speaker:'JOSE',text:'Buenas!',choices:[]}}});
+ const heading=host.children[0].children[0];
+ assert.equal(heading.className,'dialogue-speaker');
+ assert.equal(heading.children[0].className,'dialogue-speaker-portrait');
+ assert.equal(heading.children[0].src,'/jose.png');
+ assert.equal(heading.children[1].textContent,'JOSE');
+});
+test('production loads speaker portraits for canonical José dialogue',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(source,/portraitForSpeaker:name=>/);
+ assert.match(source,/speaker==='JOSE'\?'assets\/characters\/jose\/jose-idle-master-clean-alpha-v02\.png'/);
+ assert.match(source,/\.dialogue-speaker-portrait/);
 });
