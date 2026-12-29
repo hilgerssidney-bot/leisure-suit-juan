@@ -3463,3 +3463,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Reyes dialogue syntax and speaker-portrait path fixes from the latest main were preserved. No Reyes content was changed in this parity slice.
 - Existing action handlers, dialogue/puzzle outcomes, host movement loops and rendering remain host-specific. This slice does not yet unify pending-interaction cancellation or shared action dispatch. Global Scene Lab/Production gameplay parity is not complete.
 - No Cloudflare Worker code or bindings changed. Browser-level side-by-side QA is still required, particularly character side approach, gap, facing and object approach in both Production and Scene Lab.
+
+## Reyes dialogue speaker correction — 29 Dec 2026
+
+- User screenshots showed the `food` and `plan` nodes repeating Juan's selected prompt as Juan dialogue, making Juan appear to answer himself. Rewrote both nodes as Reyes replies, retaining Juan's follow-up options.
+- Production commit `4ca71a614782682b36922e238ffffa733ff8f42c`. All 33 inline scripts pass syntax parsing. Verify in browser that the main dialogue portrait/name is Reyes for these nodes and choices remain Juan.
