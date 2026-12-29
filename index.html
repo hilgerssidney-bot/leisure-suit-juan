@@ -255,7 +255,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  portrait.style.opacity=isSystem?'0':'1';
  speakerName.textContent=isSystem?'GAME SYSTEM':String(name||'JUAN').toUpperCase();
  if(isSystem)return;
- const isJuan=!portraitPath&&String(name).toUpperCase()==='JUAN';const isJose=String(name).toUpperCase()==='JOSE';
+ const isJuan=!portraitPath&&String(name).toUpperCase()==='JUAN';const isJose=String(name).toUpperCase()==='JOSE';const isReyes=String(name).toUpperCase()==='REYES';
  const label=isJuan?'JUAN':String(name||'JUAN').toUpperCase();
  let image=portraitJuan;
  if(portraitPath){
@@ -264,7 +264,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  }
  speakerName.textContent=label;
  portrait.src=image.src||portraitJuan.src;
- portrait.style.objectPosition=isJose?'50% 0%':isJuan?'50% 8%':'50% 50%';
+ portrait.style.objectPosition=(isJose||isReyes)?'50% 0%':isJuan?'50% 8%':'50% 50%';
  portrait.style.objectFit='cover';
 }
 // Spoken lines always use the upper floating dialogue overlay; LOOK descriptions use the lower status strip.
