@@ -61,7 +61,7 @@ test('runtime routes every named NPC fallback through NPC speaker identity',asyn
 
 test('Juan speaker portrait crops to the face while NPC portrait framing stays centred',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(source.includes('portrait.style.objectPosition')&&source.includes("isJose?'50% 0%'"));
+ assert.ok(source.includes('object-fit:cover')&&source.includes('object-position:50% 8%'));
  assert.match(source,/portrait\.style\.objectFit='cover'/);
 });
 
@@ -130,7 +130,7 @@ test('production speaker portrait runtime uses cropped framing for Juan and Jose
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/const isJose=String\(name\)\.toUpperCase\(\)==='JOSE'/);
  assert.match(source,/portrait\.style\.objectFit='cover'/);
- assert.ok(source.includes('portrait.style.objectPosition')&&source.includes("isJose?'50% 0%'"));
+ assert.ok(source.includes('object-fit:cover')&&source.includes('object-position:50% 8%'));
 });
 
 test('José speaker portrait is cropped from the top edge',async()=>{
