@@ -87,12 +87,15 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("loadMariFrames(maricarmenSprite.bikiniWalkFrames?.left"));
   assert.ok(html.includes("phase:'bikini-to-door'"));
   assert.ok(html.includes("const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait'"));
-  assert.ok(html.includes("testWalk.textContent='TEST: Change into glamour'"));
+  assert.ok(html.includes("maricarmenWalkTest.addEventListener('click'"));
+  assert.ok(html.includes('async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}'));
+  assert.ok(html.includes('async function openSergioConversation(){if(!sergioActive())return;await dialogueDataReady;npcDialogueRuntime.startSergio();}'));
+  assert.ok(!html.includes('TEST: Sergio walk-off'));
+  assert.ok(!html.includes('function openMariCarmenConversation(){'));
+  assert.ok(!html.includes('function openSergioConversation(){'));
   assert.ok(html.includes("if(maricarmen.glamour)return"));
   assert.ok(html.includes("pauseMaricarmen(verb)"));
-  assert.ok(html.includes("contextMenu.dataset.conversation='maricarmen'"));
-  assert.ok(html.includes("leave.textContent='End conversation'"));
-  assert.ok(html.includes("if(wasMariConversation)resumeMaricarmen()"));
+  assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
   assert.ok(html.includes("verbs:['LOOK','TALK']"));
   assert.ok(html.includes('const MARICARMEN_FRAME_MS=maricarmenSprite.frameMs||180'));
   assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
@@ -111,8 +114,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
   assert.ok(html.includes("activeSpeaker=name;const isBobi="));
   assert.ok(sceneData.includes('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.'));
-  assert.ok(html.includes('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”'));
-  assert.ok(html.includes('greeting.textContent=\'“Hola, Juan! Even een pauze van het tuinieren.”\''));
+
   assert.ok(html.includes("updateMaricarmen(now)"));
   assert.ok(html.includes("function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}"));
   assert.ok(html.includes('runtimeSceneActions.execute(sceneIds[scene],actionId'));
