@@ -3156,3 +3156,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Changed Juan's internal thought/status phrasing from third person to first person where encountered (e.g. “I can't…”). Keep internal thoughts in Juan's first-person voice in future dialogue.
 - Production (29 inline scripts) and Scene Lab (14 inline scripts) pass syntax parsing after the changes. Regression tests added for portrait crop and reward tool icon registration. Visual/browser QA and current deployment verification remain outstanding.
 - Commits: Rope icon `1a5b4c7a`; Scissors icon `56a7fc61`; Carving tool icon `d9f61de0`; production UI/icons `8e621c75` then syntax correction `ed142e27`; Scene Lab first-person `e8defed6` then syntax correction `351c3521`; tests `166eeef4`.
+
+
+## José second-look / theft lock — 29 Dec 2026
+
+- After José's first stockroom trip, if Juan took no merchandise (`ferriToolAttempted` false), TALK TO José opens only a short second-look exchange: Juan asks whether José is sure and requests one more look. It does not replay the original staged persuasion conversation.
+- If Juan has taken any Ferri merchandise (`ferriToolAttempted` true), José refuses to be sent away again. Production and Scene Lab both show Juan's first-person thought that José has already helped once and cannot be asked to leave again.
+- The shared `fake-request-jose` actor-sequence action continues to enforce its `blockedByFlag: ferriToolAttempted` rule, so even a direct repeat action cannot bypass the theft gate. The one additional stockroom trip is available only if Juan took nothing on the first visit.
+- Added `js/scene/jose-retry-dialogue.js` for the canonical short retry lines; Scene Lab mirrors the same content and action. Added regression coverage.
