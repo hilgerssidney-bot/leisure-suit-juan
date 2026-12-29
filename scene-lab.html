@@ -154,7 +154,10 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js?v=20261220-patinette-tree-side-v2"></script>
+<script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/jose-dialogue.js"></script>
+<script src="js/scene/jose-retry-dialogue.js"></script>
+<script src="js/scene/jose-bust-dialogue.js"></script>
 <script src="js/scene/jose-retry-dialogue.js"></script>
 <script src="data/dialogue/dialogues.js"></script>
 <script>
@@ -511,77 +514,59 @@ labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value)
  renderScaleEditor();
 function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isMari=name==='MARICARMEN',isSergio=name==='SERGIO',isJose=name==='JOSE';const who=isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':isJose?'JOSÉ':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:isSergio?portraitSergio.src:isJose?portraitJose.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBobi?'50% 100%':isNigel?'50% 50%':isJose?'50% 0%':'50% 10%';portrait.style.objectFit='cover'}
 const joseDialogue=document.querySelector('#jose-dialogue');
-function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
-function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn(speaker,s)}}
-function appendJoseTurn(speaker,line){
- joseDialogue.replaceChildren();
- const row=document.createElement('div');row.className='dialogue-turn';
- const image=document.createElement('img');image.alt=speaker==='JUAN'?'Juan':'José';image.src=speaker==='JUAN'?portraitJuan.src:portraitJose.src;row.append(image);
- const copy=document.createElement('div');const name=document.createElement('span');name.className='dialogue-speaker';name.textContent=speaker==='JUAN'?'JUAN':'JOSÉ';const words=document.createElement('div');words.className='dialogue-line';words.textContent=line;copy.append(name,words);row.append(copy);joseDialogue.append(row);
+function say(s,speaker='JUAN'){
+ status.textContent=String(s||'');
+ setSpeaker(speaker||'JUAN');
+ if(joseDialogue){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','true')}
 }
-function showJoseChoices(stage=0){
- const choices=document.createElement('div');choices.className='dialogue-choices';
- const addChoice=(label,handler)=>{const button=document.createElement('button');button.type='button';const image=document.createElement('img');image.className='dialogue-choice-portrait';image.alt='Juan';image.src=portraitJuan.src;const text=document.createElement('span');text.className='dialogue-choice-label';text.textContent=label;button.append(image,text);button.addEventListener('click',()=>{choices.remove();handler()});choices.append(button)};
- if(stage===0){
-  addChoice('“You keep an impressive shop, José. You must have all sorts tucked away.”',()=>{
-   appendJoseTurn('JUAN','“You keep an impressive shop, José. You must have all sorts tucked away.”');
-   appendJoseTurn('JOSE','“Gracias. I try to keep a little of everything. Though the unusual things are not always on the shelves.”');
-   showJoseChoices(1);
-  });
-  addChoice('“Just looking around, thanks.”',()=>{
-   appendJoseTurn('JUAN','“Just looking around, thanks.”');
-   appendJoseTurn('JOSE','“Take your time, amigo.”');
-   showJoseCloseChoice();
-  });
- }else if(stage===1){
-  addChoice('“So the really unusual things are in the stockroom?”',()=>{
-   appendJoseTurn('JUAN','“So the really unusual things are in the stockroom?”');
-   appendJoseTurn('JOSE','“Some of them. What exactly are you after?”');
-   showJoseChoices(2);
-  });
-  addChoice('“Never mind. I will have another look.”',()=>{
-   appendJoseTurn('JUAN','“Never mind. I will have another look.”');
-   appendJoseTurn('JOSE','“As you wish.”');
-   showJoseCloseChoice();
-  });
+const joseDialogueEngine=new LSJDialogueEngine.DialogueEngine({
+ host:joseDialogue,document,
+ onSpeaker:name=>setSpeaker(name),
+ portraitForSpeaker:name=>String(name).toUpperCase()==='JOSE'?portraitJose.src:portraitJuan.src
+});
+function runJoseStockroomTrip(){
+ const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
+ const result=runtimeSceneActions.execute('ferri-interior','fake-request-jose',{
+  hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,
+  setFlags:values=>Object.assign(flags,values),
+  runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip('ferri-interior','jose',performance.now(),sequence.destination,sequence.waitMs,()=>{
+   joseDialogueEngine.showLine('JOSE','“No luck finding that, I’m afraid. Anything else?”');
+   callbacks.onComplete?.();
+  },callbacks.onArrive||null),
+  say:message=>joseDialogueEngine.showLine('JOSE',message),
+  sayStatus:message=>say(message,'JUAN')
+ });
+ if(result.requestDialogue){
+  joseDialogueEngine.showLine('JUAN',result.requestDialogue.juanLine);
+ }else if(result.blocked){
+  joseDialogueEngine.showLine('JOSE',result.message||'I cannot go to the stockroom again.');
  }
- if(stage===2){
-  addChoice('“Something rather unusual. I was hoping you could check for me.”',()=>{
-   appendJoseTurn('JUAN','“Something rather unusual. I was hoping you could check for me.”');
-   if(flags.ferriToolAttempted){
-    appendJoseTurn('JOSE','“No. I already went back there once. I have work to do, amigo.”');
-    showJoseChoices(2);return;
-   }
-   const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
-   const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,()=>{appendJoseTurn('JOSE','“No luck finding that, I’m afraid. Anything else?”');showJoseChoices(0);},callbacks.onArrive||null),say:()=>{}});
-   if(result.requestDialogue){
-    appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
-    appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'')||'I will check the stockroom.');
-   }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');showJoseChoices(2);}
-   else appendJoseTurn('JOSE','“I will check the stockroom.”');
-  });
-  addChoice('“Nothing urgent. Forget I asked.”',()=>{
-   appendJoseTurn('JUAN','“Nothing urgent. Forget I asked.”');
-   appendJoseTurn('JOSE','“No problem, amigo.”');
-   showJoseCloseChoice();
-  });
+ return result;
+}
+joseDialogueEngine.onEnd=()=>{
+ if(flags._joseStockroomRetryPending){
+  delete flags._joseStockroomRetryPending;
+  runJoseStockroomTrip();
  }
- joseDialogue.append(choices);
-}
-function showJoseCloseChoice(){
- const close=document.createElement('div');close.className='dialogue-choices';
- const button=document.createElement('button');button.type='button';button.textContent='Close conversation';
- button.addEventListener('click',()=>{joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});
- close.append(button);joseDialogue.append(close);
-}
+ if(flags.joseIngredientNoteReceived&&!items.includes('Ingredient note'))add('Ingredient note');
+ if(flags._joseStockroomRequestPending){
+  delete flags._joseStockroomRequestPending;
+  runJoseStockroomTrip();
+ }
+};
 function openJoseConversation(){
  if(!joseDialogue)return;
- if(flags.ferriToolAttempted){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“José has already helped me once. I can\'t ask him to leave again.”');showJoseCloseChoice();return;}
- if(flags.ferriJoseDistractionUsed){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“Are you sure there is nothing there? Could you please have another look?”');const choices=document.createElement('div');choices.className='dialogue-choices';const retry=document.createElement('button');retry.type='button';retry.textContent='Ask José to check once more';retry.addEventListener('click',()=>{choices.remove();appendJoseTurn('JOSE','“Está bien, Juan. One more look. But this is the last time.”');const counter=hotspots[scene].find(item=>item.id==='ferri-counter');const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,()=>{appendJoseTurn('JOSE','“No luck finding that, I’m afraid. Anything else?”');showJoseCloseChoice();},callbacks.onArrive||null),say:()=>{}});if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go again.');showJoseCloseChoice();}});choices.append(retry);const close=document.createElement('button');close.type='button';close.textContent='Never mind';close.addEventListener('click',()=>joseDialogue.setAttribute('aria-hidden','true'));choices.append(close);joseDialogue.append(choices);return;}
- joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
- appendJoseTurn('JOSE','“Buenas, Juan. What can I do for you?”');
- if(flags.ferriPickupAttempted){showJoseChoices(0);return;}
- const choices=document.createElement('div');choices.className='dialogue-choices';const browse=document.createElement('button');browse.type='button';browse.textContent='“Hi, José. No, just browsing for now.”';browse.addEventListener('click',()=>{choices.remove();appendJoseTurn('JUAN','“Hi, José. No, just browsing for now.”');appendJoseTurn('JOSE','“No problem, amigo. Take your time.”');showJoseCloseChoice();});choices.append(browse);joseDialogue.append(choices);
+ if(flags.ferriToolAttempted){
+  joseDialogueEngine.showLine('JUAN',"José has already helped me once. I can't ask him to leave again.");
+  return;
+ }
+ if(flags.ferriJoseDistractionUsed){
+  joseDialogueEngine.start(LSJJoseRetryDialogue,{flags});
+  return;
+ }
+ runtimeSceneActors.talk('ferri-interior','jose',performance.now());
+ const dialogue=flags.ferriPickupAttempted?{...LSJJoseDialogue,start:'persuasion'}:LSJJoseDialogue;
+ joseDialogueEngine.start(dialogue,{flags});
 }
 
 const contextMenu=document.querySelector('#context-menu');
