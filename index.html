@@ -15,7 +15,7 @@ h1{margin:0;color:#f1d58e;font-size:clamp(19px,3vw,30px);letter-spacing:2px;text
 #scene-ribbon{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:linear-gradient(90deg,#2c1c38,#4b3551 50%,#2c1c38);border:1px solid #87643e;border-bottom:0;color:#e8c879;font:10px Georgia,serif;letter-spacing:2px}
 #scene-name{color:#f5e8ca;font-size:11px;letter-spacing:1.5px}
 #status-wrap{display:grid;grid-template-columns:112px 1fr;margin-top:8px;border:1px solid #87643e;background:#120d1b;box-shadow:0 3px 8px #0008}
-#speaker{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;overflow:hidden;border:0;background:transparent;color:#e8c879;font:bold 9px Georgia,serif;letter-spacing:1.5px;min-height:96px}#speaker-portrait{display:block;width:100%;height:72px;object-fit:contain;object-position:center bottom;image-rendering:auto;filter:none}#speaker-name{display:block;padding:2px 0 5px}
+#speaker{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;overflow:hidden;border:0;background:transparent;color:#e8c879;font:bold 9px Georgia,serif;letter-spacing:1.5px;min-height:96px}#speaker-portrait{display:block;width:100%;height:72px;object-fit:cover;object-position:50% 8%;image-rendering:auto;filter:none}#speaker-name{display:block;padding:2px 0 5px}
 #status{margin:0;border:0;box-shadow:inset 0 1px 0 #fff1;min-height:60px}
 #view.hotspot canvas{cursor:pointer}
 #view.item-mode canvas{cursor:copy}
@@ -57,7 +57,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 
 #dialogue-overlay{position:absolute;z-index:15;left:2.2%;right:2.2%;top:2.2%;max-height:none;overflow:hidden;padding:8px 10px 7px;background:linear-gradient(145deg,rgba(55,35,65,.94),rgba(20,13,29,.94));border:2px solid #d8b46b;border-radius:5px;box-shadow:0 5px 16px #000b,inset 0 0 0 1px #fff2;color:#f3e4c4}
 #dialogue-overlay[hidden]{display:none}
-.dialogue-speaker{margin:0 0 3px;color:#f2d17d;font:bold clamp(10px,1.35vw,15px) Georgia,serif;letter-spacing:1.2px}.dialogue-speaker{display:flex;align-items:center;gap:8px;min-height:38px}.dialogue-speaker-portrait{display:block;flex:0 0 38px;width:38px;height:38px;object-fit:contain;object-position:center bottom;border:1px solid #d8b46b;background:#24172a;image-rendering:pixelated;filter:drop-shadow(0 1px 2px #0008)}
+.dialogue-speaker{margin:0 0 3px;color:#f2d17d;font:bold clamp(10px,1.35vw,15px) Georgia,serif;letter-spacing:1.2px}.dialogue-speaker{display:flex;align-items:center;gap:8px;min-height:38px}.dialogue-speaker-portrait{display:block;flex:0 0 38px;width:38px;height:38px;object-fit:cover;object-position:50% 8%;border:1px solid #d8b46b;background:#24172a;image-rendering:pixelated;filter:drop-shadow(0 1px 2px #0008)}
 .dialogue-line{margin:0;padding:0 0 6px;font:clamp(11px,1.65vw,18px)/1.25 Georgia,serif;border-bottom:1px solid #9a754d}
 .dialogue-choices{display:grid;grid-template-columns:1fr;gap:2px;margin-top:5px}
 .dialogue-choices button{width:100%;min-height:25px;padding:4px 8px;text-align:left;background:transparent;border:1px solid transparent;box-shadow:none;font:clamp(10px,1.4vw,15px)/1.2 Georgia,serif;letter-spacing:0}
@@ -291,7 +291,7 @@ function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart
 function renderInventory(){
  inventory.replaceChildren();
  if(!items.length){inventory.innerHTML='';return}
- items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;const cardSuffix=item==='Patinete card'&&Number.isInteger(flags.patineteCredits)?' · '+flags.patineteCredits+' rides remaining':'';b.setAttribute('aria-label',item+cardSuffix);b.title=item+cardSuffix;const inventoryIcons={'Brass key':'assets/brass-key-inventory.png','Orange':'assets/orange-inventory.png','Ring':'assets/ring-inventory.png','Crowbar':'assets/crowbar-inventory.png','Patinete card':'assets/characters/sergio/sergio-patinete-card.png','Ingredient note':'assets/inventory/ingredient-note.svg','Adjustable Wrench':'assets/inventory/adjustable-wrench.svg','Pliers':'assets/inventory/pliers.svg','Screwdriver':'assets/inventory/screwdriver.svg','Red Paint':'assets/inventory/red-paint.svg','Metal Bucket':'assets/inventory/metal-bucket.svg','Utility Rope':'assets/inventory/utility-rope.svg','Orange-blossom essence':'assets/inventory/orange-blossom-essence.svg','Aged wine vinegar':'assets/inventory/aged-wine-vinegar.svg','Coarse sea salt':'assets/inventory/coarse-sea-salt.svg','Honey':'assets/inventory/honey.svg'};const inventoryIcon=inventoryIcons[item]||null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-sergio-card-v2':'');im.alt='';b.append(im)}else{const label=document.createElement('span');label.className='item-label';label.textContent=item;b.append(label)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(dialogueEngine.active)return;selectedItem=selectedItem===item?null:item;renderInventory();updateHud();sayLook(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
+ items.forEach((item,index)=>{const b=document.createElement('button');b.className='item-btn'+(selectedItem===item?' selected':'');b.type='button';b.dataset.item=item;const cardSuffix=item==='Patinete card'&&Number.isInteger(flags.patineteCredits)?' · '+flags.patineteCredits+' rides remaining':'';b.setAttribute('aria-label',item+cardSuffix);b.title=item+cardSuffix;const inventoryIcons={'Brass key':'assets/brass-key-inventory.png','Orange':'assets/orange-inventory.png','Ring':'assets/ring-inventory.png','Crowbar':'assets/crowbar-inventory.png','Rope':'assets/inventory/rope.svg','Scissors':'assets/inventory/scissors.svg','Carving tool':'assets/inventory/carving-tool.svg','Patinete card':'assets/characters/sergio/sergio-patinete-card.png','Ingredient note':'assets/inventory/ingredient-note.svg','Adjustable Wrench':'assets/inventory/adjustable-wrench.svg','Pliers':'assets/inventory/pliers.svg','Screwdriver':'assets/inventory/screwdriver.svg','Red Paint':'assets/inventory/red-paint.svg','Metal Bucket':'assets/inventory/metal-bucket.svg','Utility Rope':'assets/inventory/utility-rope.svg','Orange-blossom essence':'assets/inventory/orange-blossom-essence.svg','Aged wine vinegar':'assets/inventory/aged-wine-vinegar.svg','Coarse sea salt':'assets/inventory/coarse-sea-salt.svg','Honey':'assets/inventory/honey.svg'};const inventoryIcon=inventoryIcons[item]||null;if(inventoryIcon){const im=document.createElement('img');im.src=assetUrl(inventoryIcon)+(item==='Patinete card'?'&card=20261221-sergio-card-v2':'');im.alt='';b.append(im)}else{const label=document.createElement('span');label.className='item-label';label.textContent=item;b.append(label)}b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(dialogueEngine.active)return;selectedItem=selectedItem===item?null:item;renderInventory();updateHud();sayLook(selectedItem?'Using '+selectedItem+'. Now click the object or character to use it on.':'Item deselected.')});inventory.append(b)});
  requestAnimationFrame(updateInventoryScrollControls);
 }
 function add(s){if(!items.includes(s)){items.push(s);runtimeGameplayState.state.set('inventory',items)}renderInventory();updateHud()}
@@ -342,7 +342,7 @@ function performAction(hit,isKey){
  if(dialogueEngine.active)dialogueEngine.end();
  if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){sayLook('José has already gone to the stockroom once. Juan has used his one chance.','SYSTEM');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
-  patineteGameRuntime.start().catch(error=>sayLook(error.message||'Juan cannot use the patinette right now.','SYSTEM'));
+  patineteGameRuntime.start().catch(error=>sayLook(error.message||'I can't use the patinette right now.','SYSTEM'));
   return;
  }
  setSpeaker();
@@ -351,7 +351,7 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. Juan cannot take another tool.','SYSTEM');return;}
+  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. I can't take another tool.','SYSTEM');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isSceneActorAway,say});if(result.handled)return;}
   sayLook('Juan: “I’m not carrying home the furniture.”');return;
@@ -395,7 +395,7 @@ function performAction(hit,isKey){
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else sayLook('That does not seem to open.');return}
  if(verb==='CLOSE'){sayLook('Juan cannot see anything here that needs closing.');return}
- if(verb==='GIVE'){sayLook('Juan has nothing suitable to give to '+hit.name+'.');return}
+ if(verb==='GIVE'){sayLook('I don't have anything suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){sayLook('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
