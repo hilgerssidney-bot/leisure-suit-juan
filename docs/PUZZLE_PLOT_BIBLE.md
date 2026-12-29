@@ -554,3 +554,11 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Fix: explicitly call `runtimeSceneActors.talk('ferri-interior','jose',performance.now())` immediately before starting the scripted retrieval route. `talk()` clears ambient walking/path, then `roundTrip()` can reliably start. The `onArrive` callback still starts the canonical `LSJJoseBustDialogue`; if route start unexpectedly fails, existing immediate fallback remains.
 - Production commit `bbccb3742aa75ffde2a19f6f031f3398aff2db43`; regression test commit `a86bd099f17f50cfec1300ef0198fe7a827f58ec`.
 - All 31 inline scripts in `index.html` pass syntax parsing. Browser/Scene Lab QA and Worker deployment are pending. Test exact scenario: carry unpaid screwdriver, attempt Ferri exit, José walks over and retrieves it, then the dialogue starts automatically with the ingredient exchange and note.
+
+
+## Reyes — coupon, lottery ticket and black-clothes trade (29 Dec 2026)
+
+- The Ferri waste-bin coupon is not a valid lottery ticket by itself. Juan must convert/redeem it into an actual lottery ticket before it can be used in the Reyes exchange.
+- Reyes refuses food offers. His stated hardship story should remain a cover; dialogue hints at luck, numbers and a small stake without directly spelling out gambling too early.
+- Reyes accepts the real lottery ticket in exchange for his black outer clothes. He then walks away in the lingerie and suspenders he had been wearing underneath.
+- This is an approved comic character/puzzle beat. The coupon redemption location/process, exact ticket acquisition, Reyes location, and any later use for the black clothes are undecided. Do not invent these links or implement a guessed redemption path.
