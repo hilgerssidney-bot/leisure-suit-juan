@@ -3110,3 +3110,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Syntax parsing passed: 28 production inline scripts and 14 Scene Lab inline scripts.
 - Commits: shared dialogue `d9e339b7` / corrected graph `f40ba6bf`; production `f379108f` / return alignment `fc41ede3`; Scene Lab `dcceaea4`; parity tests `49bae135`.
 - Automated validation and deployment are queued; browser gameplay parity QA remains outstanding.
+
+## José sprite pop-in prevention — 29 Dec 2026
+
+- Root cause: runtime actor images were created on first scene draw and rendered only after the browser completed loading the idle image. The background and Juan could therefore appear first, with José popping in later.
+- `RuntimeSceneActors.preload(sceneId)` now warms each spawned actor's idle, idle-frame, walk and talk images and resolves when those image requests complete or error. Production eagerly preloads the Ferri scene actor set at startup; Scene Lab eagerly preloads José before the Ferri scene is shown.
+- Added runtime actor preload regression coverage. Production and Scene Lab inline script syntax checks pass (28 and 14 scripts respectively). CI validation and Worker deployment are queued; visual timing QA on mobile/browser remains outstanding.
+- Commits: runtime preload `83c6b993`; production eager preload `f379108f` followed by subsequent scene changes; Scene Lab eager preload `4560d7ae`; test `ab12a495`.
