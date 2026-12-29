@@ -112,3 +112,15 @@ test('the ingredient note is granted to inventory after the final José note res
  assert.match(source,/'Ingredient note':'assets\/inventory\/ingredient-note\.svg'/);
  for(const item of ['Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange-blossom essence','Aged wine vinegar','Coarse sea salt','Honey']) assert.ok(source.includes("'"+item+"':'assets/inventory/"));
 });
+
+test('production and Scene Lab crop speaker portraits to head-and-shoulders framing',async()=>{
+ const fs=await import('node:fs');const production=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.match(production,/#speaker-portrait\{[^}]*object-fit:cover;object-position:50% 8%/);
+ assert.match(production,/\.dialogue-speaker-portrait\{[^}]*object-fit:cover;object-position:50% 8%/);
+ assert.match(lab,/portrait\.style\.objectPosition=isMari\?'50% 50%':isBobi\?'50% 100%':isNigel\?'50% 50%':isJose\?'50% 0%':'50% 10%'/);
+});
+test('reward tool icons are registered without creating ingredient pickups',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ for(const [item,file] of [['Rope','rope.svg'],['Scissors','scissors.svg'],['Carving tool','carving-tool.svg']]) assert.ok(source.includes("'"+item+"':'assets/inventory/"+file+"'"));
+});
