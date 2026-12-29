@@ -334,3 +334,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 
 - When José retrieves unpaid Ferri merchandise from Juan, his approach destination is now fixed at `(300,415)`, immediately to the right of the Ferri bucket (hotspot bounds x225–277, ground approach x300,444). This replaces the player-relative `x-70` / `x-45` route that could send José too far left depending on Juan's exit position.
 - The caught dialogue still starts on José's arrival at the destination. Production syntax and visual route QA need confirmation in-game.
+
+## Ferri pickup attempt hotspot detection fix — 29 Dec 2026
+
+- Root cause: the pickup-attempt gate compared `hit.name` (e.g. scene display label `Adjustable wrench`) to the ledger merchandise labels (`Adjustable Wrench`, etc.). Case/wording mismatch meant `ferriPickupAttempted` never became true, so TALK to José stayed on the greeting/browsing dialogue instead of opening the persuasion route.
+- Production and Scene Lab now detect the Ferri merchandise pickup attempt by stable hotspot IDs: `ferri-adjustable-wrench`, `ferri-pliers`, `ferri-screwdrivers`, `ferri-paint-tin`, `ferri-bucket`, and `ferri-rope`. The gate runs before the pickup action adapter, so Juan's private thought and the later José persuasion dialogue unlock reliably regardless of display-name capitalization.
+- Regression test added. Production and Scene Lab inline JavaScript syntax parsing passed. Browser gameplay QA and deployment verification remain outstanding.
