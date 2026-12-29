@@ -3451,3 +3451,15 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Existing action handlers, dialogue/puzzle outcomes and host movement/render loops are deliberately unchanged. This slice centralizes approach planning only; it does not yet unify pending-interaction cancellation or action dispatch.
 - The latest main-branch Reyes dialogue syntax fixes are preserved; no Reyes content or behaviour is changed by this slice.
 - Added coordinator unit tests and wired them into the Scene Lab validation workflow. CI and browser QA are pending. Do not claim global gameplay parity or live deployment until verified.
+
+
+## Shared interaction coordinator merge and deployment — 29 Dec 2026
+
+- PR #20 merged into main as `aff765f19ed1ae8b47215196a9c434ea749baea5`.
+- GitHub Actions validation run #954 succeeded: **277 tests passed, 0 failed**.
+- GitHub Pages deployment run #2359 succeeded. Published game: https://hilgerssidney-bot.github.io/leisure-suit-juan/.
+- Production and Scene Lab now call the same `InteractionCoordinator.plan()` for object/NPC approach candidate generation, route-cost selection, 22px arrival tolerance and final facing.
+- NPC interaction candidates are side-only at the NPC foot line with shared 104/116/128/140px gaps. José retains his Ferri customer-side exception at (600,432). Object approaches retain authored points and use a shared generated perimeter fallback.
+- Reyes dialogue syntax and speaker-portrait path fixes from the latest main were preserved. No Reyes content was changed in this parity slice.
+- Existing action handlers, dialogue/puzzle outcomes, host movement loops and rendering remain host-specific. This slice does not yet unify pending-interaction cancellation or shared action dispatch. Global Scene Lab/Production gameplay parity is not complete.
+- No Cloudflare Worker code or bindings changed. Browser-level side-by-side QA is still required, particularly character side approach, gap, facing and object approach in both Production and Scene Lab.
