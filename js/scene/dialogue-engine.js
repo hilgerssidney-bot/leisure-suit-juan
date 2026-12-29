@@ -32,7 +32,16 @@
    const heading=this.document.createElement('div');heading.className='dialogue-speaker';const portrait=portraitPath?this.document.createElement('img'):null;if(portrait){portrait.className='dialogue-speaker-portrait';portrait.alt=String(speaker)+' portrait';portrait.src=portraitPath;heading.append(portrait);}const speakerName=this.document.createElement('span');speakerName.textContent=String(speaker).toUpperCase();heading.append(speakerName);
    const line=this.document.createElement('p');line.className='dialogue-line';line.textContent=text;
    const actions=this.document.createElement('div');actions.className='dialogue-choices';
-   choices.forEach((choice,index)=>actions.append(this.makeButton(choice.label,()=>this.choose(index),'dialogue-choice')));
+   choices.forEach((choice,index)=>{
+    const button=this.makeButton(choice.label,()=>this.choose(index),'dialogue-choice');
+    const juanPortrait=this.portraitForSpeaker('JUAN');
+    if(juanPortrait){
+     const image=this.document.createElement('img');image.className='dialogue-choice-portrait';image.alt='Juan';image.src=juanPortrait;
+     const label=this.document.createElement('span');label.className='dialogue-choice-label';label.textContent=choice.label;
+     button.replaceChildren(image,label);
+    }
+    actions.append(button);
+   });
    actions.append(this.makeButton('End conversation',()=>this.end(),'dialogue-end'));
    this.panel.append(heading,line,actions);this.panel.hidden=false;
   }
