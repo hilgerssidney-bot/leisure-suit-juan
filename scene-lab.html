@@ -220,6 +220,7 @@ async function loadPublishedSceneScale(sceneId){
   const def=currentSceneDefinition();def.depth=def.depth||{};
   if(Number.isFinite(depth.actorScaleMultiplier))def.depth.actorScaleMultiplier=depth.actorScaleMultiplier;
   if(Number.isFinite(depth.npcScaleMultiplier))def.depth.npcScaleMultiplier=depth.npcScaleMultiplier;
+  if(Number.isFinite(depth.scooterRideScale))def.depth.scooterRideScale=depth.scooterRideScale;
   renderScaleEditor();
   scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(result.published.publishedAt).toLocaleTimeString();
  }catch(error){scenePublishStatus('Could not reload published scale · '+error.message);}
