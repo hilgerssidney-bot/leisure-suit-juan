@@ -8,6 +8,8 @@ on:
       - "data/dialogue/dialogues.js"
       - "js/scene/dialogue-engine.js"
       - "js/scene/npc-dialogue-runtime.js"
+      - "js/scene/progression-transactions.js"
+      - "tests/progression-transactions.test.mjs"
       - "tests/npc-dialogue-runtime.test.mjs"
       - "tests/dialogue-data.test.mjs"
       - "tests/dialogue-publishing.test.mjs"
