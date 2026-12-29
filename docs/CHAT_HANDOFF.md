@@ -3375,3 +3375,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The Ferri coupon is not a ticket. It must be converted into a real lottery ticket before Reyes will accept it.
 - Reyes trades his black outer clothes for the real ticket, then leaves wearing the lingerie and suspenders he had underneath.
 - Redemption location/process, Reyes's scene location, and later use of the black clothes are still TBD. Do not implement invented locations or puzzle dependencies.
+
+## Reyes — Ferri exterior staging (29 Dec 2026)
+
+- User supplied Ferri exterior reference and placed Reyes directly in front of the yellow garden hose in the left display window, approximate logical position (270,425) on 960×540 scene.
+- Reyes must NOT appear when Juan first arrives by scooter. He appears when Juan first exits Ferri on foot after entering the shop, then remains on later visits until the lottery-ticket clothing exchange.
+- Not implemented yet: current Ferri exterior has no Reyes character definition or sprite. Need create approved Reyes sprite/portrait, add actor definition, hide him on initial scooter arrival, and activate him on the first `transitionToScene('ferri-exterior',...)` whose source scene is `ferri-interior`. Keep the activation one-time and persistent. Verify actual sprite feet align with the hose/window ground plane.
