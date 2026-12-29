@@ -196,12 +196,13 @@ const nigelWalkFrames=loadActorFrames(nigelAuthored?.sprite.walkFrames,'Nigel wa
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
 const bobi={x:610,y:485,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false,walkFrame:0,lastFrameAt:0};
  const nigel={x:690,y:500,path:[],walking:false,facing:'left',nextAt:0,paused:false,interaction:false,walkFrame:0,lastFrameAt:0};
-const maricarmen={paused:false,interaction:false,resumeAt:0,walkPreview:null,walkX:430,walkFrame:0,walkLastFrameAt:0};
+const maricarmen={paused:false,interaction:false,resumeAt:0,walkPreview:null,previewGlamourIdle:false,walkX:430,walkFrame:0,walkLastFrameAt:0};
 const maricarmenDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='maricarmen'))?.characters.find(ch=>ch.id==='maricarmen');
 const maricarmenSprite=maricarmenDef?.sprite||{};
 const loadMariFrames=(paths,label)=> (paths||[]).map((src,i)=>{const image=new Image();image.alt='MariCarmen '+label+' frame '+(i+1);image.src=assetUrl(src);return image;});
 const maricarmenBikiniWalk={right:loadMariFrames(maricarmenSprite.bikiniWalkFrames?.right,'bikini walk right'),left:loadMariFrames(maricarmenSprite.bikiniWalkFrames?.left,'bikini walk left')};
 const maricarmenGlamourWalk={right:loadMariFrames(maricarmenSprite.glamourWalkFrames?.right,'glamour walk right'),left:loadMariFrames(maricarmenSprite.glamourWalkFrames?.left,'glamour walk left')};
+const maricarmenGlamourIdle=new Image();maricarmenGlamourIdle.alt='MariCarmen editor preview glamour idle';maricarmenGlamourIdle.src=assetUrl(maricarmenSprite.glamourIdle||'');
 const maricarmenPortraits={look:new Image(),talk:new Image(),return:new Image()};Object.entries(maricarmenPortraits).forEach(([state,image])=>{image.alt='MariCarmen '+state+' expression';image.src=assetUrl(maricarmenSprite.portraits?.[state]||'');});
 let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load',()=>{if(activeSpeaker==='MARICARMEN')setSpeaker('MARICARMEN')}));
 const MARICARMEN_RENDER_HEIGHT=maricarmenDef?.scale?.height||246,MARICARMEN_X=maricarmenDef?.spawn?.x||430,MARICARMEN_FOOT_Y=maricarmenDef?.spawn?.y||390;
@@ -210,7 +211,7 @@ const joseDef=LSJSceneData.find(scene=>scene.id==='ferri-interior')?.characters?
 const portraitJose=new Image();portraitJose.alt='José speaker portrait';portraitJose.src=assetUrl(joseDef?.sprite?.portraits?.talk||joseDef?.sprite?.portrait||joseDef?.sprite?.idle||'');
 const labSceneSelect=document.querySelector('#lab-scene');
 const maricarmenWalkTest=document.querySelector('#maricarmen-walk-test');
-maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();runtimeSceneActors.setHidden('juans-garden','maricarmen',true);maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
+maricarmenWalkTest.addEventListener('click',()=>{if(sceneIds[scene]!=='juans-garden'||maricarmen.walkPreview)return;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();runtimeSceneActors.setHidden('juans-garden','maricarmen',true);maricarmen.previewGlamourIdle=false;maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks away in her bikini, then returns in her glamour outfit.');});
 function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}
 function isLabSceneObjectOpen(sceneId,stateKey){return !!flags[labStateFlagKey(stateKey)]}
 function isLabActorAway(sceneId,actorId){const actor=runtimeSceneActors.load(sceneId).find(item=>item.def.id===actorId);return !!(actor&&actor.hidden&&actor.scriptedSequence?.phase==='wait');}
@@ -228,7 +229,7 @@ async function loadPublishedSceneScale(sceneId){
   scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(result.published.publishedAt).toLocaleTimeString();
  }catch(error){scenePublishStatus('Could not reload published scale · '+error.message);}
 }
-function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;runtimeSceneActors.reset(sceneIds[scene]);nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();loadPublishedSceneScale(sceneIds[scene]);updateHud();}
+function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;pendingInteraction=null;frame=0;facing='right';bobi.path=[];bobi.walking=false;bobi.paused=false;bobi.interaction=false;runtimeSceneActors.reset(sceneIds[scene]);nigel.path=[];nigel.walking=false;nigel.paused=false;nigel.interaction=false;placeBobiForScene();placeNigelForScene();const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();loadPublishedSceneScale(sceneIds[scene]);updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
@@ -595,7 +596,7 @@ function updateMaricarmen(now){
  const p=maricarmen.walkPreview;
  if(p.phase==='bikini-to-door'){maricarmen.walkX-=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}if(maricarmen.walkX<=165){maricarmen.walkX=165;p.phase='hidden-wait';p.waitUntil=now+4000;}}
  else if(p.phase==='hidden-wait'){if(now>=p.waitUntil){p.phase='glamour-to-juan';maricarmen.walkFrame=0;p.lastAt=now;}}
- else if(p.phase==='glamour-to-juan'){maricarmen.walkX+=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}const stopX=Math.max(210,x-120);if(maricarmen.walkX>=stopX){maricarmen.walkX=stopX;maricarmen.walkPreview=null;runtimeSceneActors.setHidden('juans-garden','maricarmen',false);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;setSpeaker('JUAN');}}
+ else if(p.phase==='glamour-to-juan'){maricarmen.walkX+=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}const stopX=Math.max(210,x-120);if(maricarmen.walkX>=stopX){maricarmen.walkX=stopX;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=true;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;setSpeaker('JUAN');}}
 }
 
 async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}
@@ -660,10 +661,10 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   actors.push({footY,draw(){ctx.drawImage(parkedPatinete,scooter.position.x-sw/2,footY-sh,sw,sh);}});
  }
  maricarmenWalkTest.disabled=sceneIds[scene]!=='juans-garden'||!!maricarmen.walkPreview;
- if(sceneIds[scene]==='juans-garden'&&maricarmen.walkPreview){
-  const glamourReturning=maricarmen.walkPreview.phase==='glamour-to-juan';
+ if(sceneIds[scene]==='juans-garden'&&(maricarmen.walkPreview||maricarmen.previewGlamourIdle)){
+  const glamourReturning=maricarmen.walkPreview?.phase==='glamour-to-juan';
   const previewFrames=glamourReturning?maricarmenGlamourWalk.left:maricarmenBikiniWalk.left;
-  const mariFrame=previewFrames[maricarmen.walkFrame%Math.max(1,previewFrames.length)];
+  const mariFrame=maricarmen.previewGlamourIdle?maricarmenGlamourIdle:previewFrames[maricarmen.walkFrame%Math.max(1,previewFrames.length)];
   if(mariFrame?.complete&&mariFrame.naturalWidth>0){
    const mariY=MARICARMEN_FOOT_Y,mariHeight=MARICARMEN_RENDER_HEIGHT,dh=mariHeight*characterScale(mariY)*sceneScale('npc'),dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkX;
    actors.push({footY:mariY,draw(){ctx.drawImage(mariFrame,mx-dw/2,mariY-dh,dw,dh);}});
