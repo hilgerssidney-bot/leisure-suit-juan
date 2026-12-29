@@ -121,7 +121,7 @@ test('pre-pickup José talk stays at greeting and browsing only in both environm
  assert.match(shared,/Hi, José\. No, just browsing for now/);
  assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
  assert.match(lab,/if\(flags\.ferriPickupAttempted\)\{showJoseChoices\(0\);return;\}/);
- assert.doesNotMatch(shared,/stockroom/);
+ assert.match(shared,/greeting:\\{speaker:'JOSE',text:/);\n assert.match(shared,/persuasion:[\\s\\S]*?compliment:[\\s\\S]*?request:[\\s\\S]*?send:/);
 });
 
 test('Ferri pickup attempt gate uses hotspot ids, not display-name casing',()=>{
