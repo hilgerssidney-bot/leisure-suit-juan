@@ -3176,3 +3176,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production inventory icon mappings now use `.png` paths for the newly authored item/reward icons rather than `.svg` paths.
 - Created a 15-icon transparent PNG ZIP package with `assets/inventory/` archive paths: note, adjustable wrench, pliers, screwdriver, red paint, metal bucket, utility rope, orange-blossom essence, aged wine vinegar, coarse sea salt, honey, crowbar, rope, scissors and carving tool. Package is supplied to user for import; PNG binaries have not yet been committed into the repository because GitHub text-file actions cannot write binary PNG blobs. Import the ZIP through the project's asset/upload workflow before expecting these mapped paths to resolve in production.
 - Production inline syntax check passed. ZIP is available as a generated conversation file.
+
+## José dialogue timing and Clara motivation correction — 29 Dec 2026
+
+- Before Juan attempts to pick up Ferri merchandise, TALK TO José is limited to his greeting and Juan's polite “Hi, José. No, just browsing for now.” response. No storage/stockroom references or persuasion options appear at this stage.
+- The first PICK UP attempt on a Ferri merchandise item sets `ferriPickupAttempted` and triggers Juan's first-person private thought about having no money and needing to keep José from seeing him take a tool. Only after this flag is set does TALK TO José open the persuasion dialogue that can send him to the stockroom.
+- Scene Lab mirrors the same gate: greeting/browsing only before the pickup attempt, persuasion after it.
+- Story correction: Juan does not want to do anything for Clara and does not bring her up. After José confiscates the stolen item, Juan only says he wanted the tool. José himself suggests it might be for Clara because he has eyes for her, then offers the ingredient-for-tools exchange partly to get Juan to put in a good word.
+- Shared dialogue source updated; regression test added. Ingredient world placements remain deliberately on hold.
