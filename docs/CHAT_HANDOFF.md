@@ -3094,3 +3094,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Inventory icon audit: only Brass key, Orange, Ring, Crowbar and Patinete card currently have dedicated registered icons. Adjustable Wrench and other Ferri merchandise fall back to text labels. Artwork still needs to be produced and registered.
 - Commits: startup fix `dcd07b90`, repeat request `4b0068aa`, regression tests `0b1d3574`.
 - Syntax parsing passed for all 27 production inline scripts. CI validation is queued; Cloudflare Worker production deployment has not been run/confirmed from this commit.
+
+## José's stockroom persuasion — 29 Dec 2026
+
+- José's opening TALK no longer offers a blunt button asking him to search the stockroom. Juan first compliments the shop and hints that José keeps unusual stock; José explains that unusual items are kept off the shelves; Juan then asks whether those things are in the stockroom and finally makes a modest request for help.
+- The player can back out at either earlier stage. The actual randomized impossible-tool request and José's stockroom route only trigger at the final conversational beat.
+- The existing one-trip-after-theft restriction remains. This conversation is a persuasion sequence, not a new free-standing action.
+- Scene Lab implementation and regression assertions committed in `192064ed`, `6be15d8`, `e5c47f0`, `e7fd067` and `87c4ced`.
