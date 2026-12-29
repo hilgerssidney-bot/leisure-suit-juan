@@ -3499,3 +3499,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - `worker.js` now validates optional scooter ride scale in the 0.5–1.3 range and persists it in both scale draft and published depth. Scene Lab manual cloud save/load now includes the value, in addition to the autosave, publish and all-drafts export paths.
 - Commits: gameplay `0ad22ec3d6c6bd3496de41912f34068264f5d566`; Worker `47782dc5177abbdfc1ff27f0043c56e89f5a099f`; Scene Lab `68ed4c8a27fc00c0c425785f5021aa84dad011ea`.
 - Index inline scripts (33) and Scene Lab inline scripts (23) pass syntax checks. Worker deployment/CI and in-game browser QA are not yet confirmed. Worker change must deploy before Scene Lab's scale API accepts and persists `scooterRideScale`.
+
+## Mounted scooter ride scale fix — 29 Dec 2026
+
+- User screenshot showed mounted Juan on the scooter still too large although Scene Lab scale saved/published. Root cause: actual patinete travel overlay (`js/scene/patinete-game-runtime.js`) creates a separate `RideAnimation` instance and never passed the published scene's `depth.scooterRideScale`; it therefore always used constructor default 0.9. The regular scene renderer's scale connection did not control this overlay.
+- `PatineteGameRuntime.start()` now reads `scene.depth.scooterRideScale` (fallback 0.9) and passes it as `scale` when constructing the mounted ride animation. Commit `eb7deef524ba6461fdc29e21f882d00dce4c8688`. Runtime file passes syntax parse. Deployment and in-game visual QA pending.
