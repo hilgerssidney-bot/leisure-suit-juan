@@ -672,3 +672,9 @@ Copy this section for each new NPC.
 
 - Fixed the persuasion conversation data: dialogue nodes now display José's prompts as the current spoken line, while Juan's lines appear only as selectable response choices. Previously the persuasion node was marked `speaker:'JUAN'` and contained Juan's own line, making him appear to answer himself.
 - Added regression coverage for José speaker ownership across the persuasion, compliment and request nodes.
+
+## José dedicated speaker portrait asset — 29 Dec 2026
+
+- Created `assets/characters/jose/jose-speaker-portrait.png` from the user-supplied José master artwork. It is a transparent 64×64 head-and-shoulders crop, preserving the established character design.
+- Updated the Ferri José actor's `sprite.portrait`, `sprite.portraits.look`, and `sprite.portraits.talk` in `data/scenes/scenes.js` to use the dedicated portrait. Updated the Production dialogue-engine fallback in `index.html` to the same asset. Full-body scene sprite reference remains unchanged.
+- Verified the committed asset exists in GitHub and has a PNG signature. All 30 Production inline scripts pass syntax parsing. Deployment workflow run 52559005329 is queued; live visual QA remains pending.
