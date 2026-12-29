@@ -315,3 +315,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - A Ferri merchandise pickup is legal only while José's actor is physically hidden in the scripted sequence's `wait` phase inside the stockroom. The persistent `ferriJoseDistractionUsed` flag alone is not sufficient proof that he is away.
 - Production must not force-hide José for the entire duration of `ferriJoseDistractionUsed`; the actor runtime controls visibility during the actual stockroom wait and reveals him for the return route.
 - All six Ferri merchandise pickups use the shared `requiresActorAway` gate. The adapter checks the live actor state before adding inventory or setting theft flags. This prevents theft after José has returned, including during the visible return walk.
+
+## Ferri inventory icon status — 29 Dec 2026
+
+- The production inventory renderer currently has dedicated icon paths for Brass key, Orange, Ring, Crowbar and Patinete card only. Adjustable Wrench and the other Ferri merchandise items do not yet have dedicated inventory artwork; they fall back to text labels. Do not mark the wrench icon as complete until a transparent, correctly sized pixel-art asset is created and registered.
+- The Ferri stockroom request may be repeated while Juan has not taken merchandise. Once `ferriToolAttempted` is true, José refuses further stockroom trips. The one-time `ferriJoseDistractionUsed` flag is no longer used as a permanent ban on another request.
+- Startup regression found in `index.html`: malformed image `onerror` callback caused a parse error in the final inline script and prevented the game from starting. Corrected the handler and parsed all 27 inline scripts successfully.
