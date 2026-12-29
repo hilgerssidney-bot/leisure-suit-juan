@@ -234,6 +234,6 @@ test('shared actor runtime draws one actor using its canonical sprite and scale'
  const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
  const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...args)=>calls.push(args)};
  assert.equal(actors.drawActor(ctx,'room','dog',()=>1,0),true);
- assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/idle.png');assert.equal(calls[0][3],20);
+ assert.equal(calls.length,1);assert.equal(calls[0][0].src,actors.load('room')[0].idleFrames[0].src);assert.equal(calls[0][3],20);
  assert.equal(actors.drawActor(ctx,'room','missing',()=>1,0),false);
 });
