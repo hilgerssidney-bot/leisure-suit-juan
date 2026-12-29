@@ -88,7 +88,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("phase:'bikini-to-door'"));
   
   assert.ok(html.includes("maricarmenWalkTest.addEventListener('click'"));
-  assert.ok(html.includes('async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}'));
+  assert.ok(html.includes('async function openMariCarmenConversation({skipActorStart=false}={}){await dialogueDataReady;npcDialogueRuntime.startMariCarmen({skipActorStart});}'));
   assert.ok(html.includes("async function openSergioConversation(){const actor=runtimeSceneActors.load('outside-juans-garden').find(item=>item.def.id==='sergio');if(!actor||actor.hidden)return;await dialogueDataReady;npcDialogueRuntime.startSergio();}"));
   assert.ok(!html.includes('TEST: Sergio walk-off'));
   
@@ -107,8 +107,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('readyNigelFrames[nigel.walkFrame%readyNigelFrames.length]'));
   assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
-  assert.ok(html.includes('maricarmenSprite.gardeningPauseFrame??5'));
-  assert.ok(html.includes('maricarmenSprite.gardeningPauseMs||5000'));
+  assert.ok(sceneData.includes('gardeningPauseFrame:5'));
+  assert.ok(sceneData.includes('gardeningPauseMs:5000'));
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
   assert.ok(html.includes("activeSpeaker=name;const isBobi="));
   assert.ok(sceneData.includes('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.'));
@@ -160,4 +160,14 @@ test('MariCarmen and Sergio use the same shared actor runtime and rendering path
  assert.ok(!html.includes('sergio.mode'));
  assert.ok(!html.includes('sergioWalkFrames'));
  assert.ok(!html.includes('maricarmenFrames'));
+});
+
+
+test('Scene Lab and Production share Ring and Orange progression transactions',()=>{
+ assert.ok(html.includes('<script src="js/scene/progression-transactions.js"></script>'));
+ assert.ok(html.includes('LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags})'));
+ assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));
+ assert.ok(html.includes("runtimeSceneActors.walkOff('outside-juans-garden','sergio',performance.now())"));
+ const production=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(production.includes('LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags})'));
 });
