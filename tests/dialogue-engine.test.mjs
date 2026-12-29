@@ -136,3 +136,10 @@ test('José speaker portrait is cropped from the top edge',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/portrait\.style\.objectPosition=isJose\?'50% 0%'/);
 });
+
+test('dialogue response choices include Juan portrait and readable label',()=>{
+ const source=readFileSync(new URL('../js/scene/dialogue-engine.js',import.meta.url),'utf8');
+ assert.match(source,/this\.portraitForSpeaker\('JUAN'\)/);
+ assert.match(source,/dialogue-choice-portrait/);
+ assert.match(source,/dialogue-choice-label/);
+});
