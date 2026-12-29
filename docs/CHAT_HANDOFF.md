@@ -3337,3 +3337,5 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added `tests/npc-dialogue-runtime.test.mjs` for shared gates, canonical dialogue starts, published data loading and host wiring; added it to the Scene Lab validation workflow.
 - This is the first runtime parity slice after the audit, not global gameplay parity. The Ring reward transaction, Orange-for-card transaction, actor state/choreography, inventory/state provider and broader interaction pipeline still need to move into shared runtime modules. Scene Lab currently does not yet execute the complete Production reward paths.
 - CI must pass before this slice is considered validated. No deployment claim until the relevant Pages/Worker deployment is verified.
+
+- Validation result: GitHub Actions run `52589032005` completed successfully. The Scene Lab validation suite reports **260 tests passed, 0 failed** after correcting the initial syntax/test-expectation failures.
