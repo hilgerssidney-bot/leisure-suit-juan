@@ -3401,3 +3401,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR #14 was closed as superseded by PR #15; its transaction changes were reimplemented on the current main base and merged as part of PR #15.
 - No Cloudflare Worker code or bindings were changed by this slice. Vercel reported its known build-rate-limit status, but that did not prevent the successful GitHub Pages deployment.
 - Global Scene Lab/Production gameplay parity remains incomplete. Continue with the remaining NPCs, Bóbi/Nigel runtime, shared interaction coordination, travel and cross-host outcome tests.
+
+## Reyes master idle assets + José wrong-gift response — 29 Dec 2026
+
+- Generated two transparent full-body Reyes master idle PNGs from the approved style sheet, no hat and with messy grey hair: `assets/characters/reyes/reyes-idle-clothed-master-v01.png` and `assets/characters/reyes/reyes-idle-lingerie-master-v01.png`. Both are 292×724 RGBA, matching the 724px source-height class used by existing character masters (José master is 543×724; game actor render target height is 260 logical px). ZIP `Reyes_Master_Idle_Sprites_v01.zip` contains exactly these two paths. These are source/master poses, not animated walk frames. Not yet uploaded to GitHub/Upload Manager or integrated into a scene.
+- José wrong-gift response added in Production `index.html`: after `flags.joseIngredientNoteReceived`, giving José an item routes to “Hombre, can’t you read a simple note?” Until the note has been received, existing gift behaviour is unchanged. Current ingredient identities are still TBD, so all offered items currently receive this reminder after note receipt until valid ingredient delivery rules are authored.
+- Production commit: `4eb1c1c2c3e9030dc71c72cd292e7ae8d7a9a97d`. Need regression test and Scene Lab parity before considering complete. No live QA/deployment claim.
