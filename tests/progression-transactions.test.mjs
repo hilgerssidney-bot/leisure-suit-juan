@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import '../js/scene/progression-transactions.js';
 const apply=globalThis.LSJProgressionTransactions.apply;
 test('Ring gift consumes the Ring and sets the shared relationship flag exactly once',()=>{
@@ -25,6 +26,5 @@ test('Sergio rejects other items and does not change state',()=>{
  assert.deepEqual(inventory,['Ring']);assert.deepEqual(flags,{});
 });
 test('both hosts load the same progression transaction module',()=>{
- const {readFileSync}=require('node:fs');
  for(const path of ['../index.html','../scene-lab.html'])assert.match(readFileSync(new URL(path,import.meta.url),'utf8'),/<script src="js\/scene\/progression-transactions\.js"><\/script>/);
 });
