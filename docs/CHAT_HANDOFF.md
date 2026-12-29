@@ -3417,3 +3417,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab now uses the same left/right side approach spacing as Production (104–140 logical pixels at the actor foot anchor).
 - Automated regression updates are included. CI, full suite result, deployment and browser visual QA are pending. Do not treat this slice as complete until CI passes and the deployed Scene Lab and Production interactions are checked.
 - This slice does not establish global gameplay parity. The shared interaction coordinator, other NPC divergences and travel parity remain outstanding.
+
+
+## Deployment confirmation — Bóbi and Nigel shared actor runtime — 29 Dec 2026
+
+- PR #16 merged to main as `61c1968f724a924ebaf1683da86f670f62728cfd`.
+- Validation workflow #922 succeeded: 271 tests passed, 0 failed.
+- Scene Lab's independent Bóbi/Nigel movement, animation, drawing and hit-test pipelines are removed. Both hosts now consume the shared canonical actor runtime and the same pause/resume and side-approach behaviour.
+- No Cloudflare Worker code or bindings changed. Vercel continues to report its known build-rate-limit failure. A new GitHub Pages deployment run has not yet been confirmed for this merge, so do not claim the live site contains this slice until the Pages workflow is checked.
+- Browser-level visual QA of Bóbi and Nigel in Bedroom, Living Room and Garden remains outstanding. Global Scene Lab/Production parity remains incomplete; next migration work is the shared interaction coordinator and remaining gameplay divergences.
