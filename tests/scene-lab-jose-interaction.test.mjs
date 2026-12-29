@@ -54,8 +54,8 @@ test('José dialogue floater includes speaker portraits, labelled turns and embe
   assert.match(lab, /#jose-dialogue \.dialogue-turn img/);
 });
 
-test('Asking for an exotic tool triggers José stockroom walk and separate Juan/José dialogue', () => {
-  assert.match(lab, /Ask José to look for an exotic tool in storage/);
+test('Persuasion dialogue triggers José stockroom walk and separate Juan/José dialogue', () => {
+  assert.match(lab, /Something rather unusual\. I was hoping you could check for me/);
   assert.match(lab, /runtimeSceneActions\.execute\(sceneIds\[scene\],'fake-request-jose'/);
   assert.match(lab, /runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose'/);
   assert.match(lab, /appendJoseTurn\('JUAN','“'\+result\.requestDialogue\.juanLine/);
