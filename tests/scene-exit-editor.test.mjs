@@ -274,7 +274,7 @@ test('published scene gameplay is loaded by runtime and save notices are system-
  assert.match(game,/live\.obstacles=published\.obstacles/);
  assert.match(game,/live\.exits=published\.exits/);
  assert.match(game,/live\.depth=\{\.\.\.\(live\.depth\|\|\{\}\),\.\.\.published\.depth\}/);
- assert.match(game,/say\('Saved game loaded\.',\x27SYSTEM\x27\)/);
+ assert.match(game,/sayLook\('Saved game loaded\.',\x27SYSTEM\x27\)/);
  assert.match(game,/speakerName\.textContent=isSystem\?'GAME SYSTEM'/);
 });
 

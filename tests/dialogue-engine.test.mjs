@@ -40,7 +40,7 @@ test('single-line NPC speech uses the separate dialogue overlay and can be dismi
  engine.showLine('MariCarmen','Hola, Juan!');
  const panel=host.children[0];
  assert.equal(panel.id,'dialogue-overlay');
- assert.equal(panel.children[0].textContent,'MARICARMEN');
+ assert.equal(panel.children[0].children.at(-1).textContent,'MARICARMEN');
  assert.equal(panel.children[1].textContent,'Hola, Juan!');
  assert.equal(panel.hidden,false);
  assert.equal(speakers[0][0],'MariCarmen');
@@ -61,16 +61,16 @@ test('runtime routes every named NPC fallback through NPC speaker identity',asyn
 
 test('Juan speaker portrait crops to the face while NPC portrait framing stays centred',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(source,/portrait\.style\.objectPosition=isJuan\?'50% 8%':'50% 50%'/);
- assert.match(source,/portrait\.style\.objectFit='contain'/);
+ assert.match(source,/portrait\.style\.objectPosition=isJose\?'50% 0%':isJuan\?'50% 8%':'50% 50%'/);
+ assert.match(source,/portrait\.style\.objectFit='cover'/);
 });
 
 
 test('José LOOK and TALK use his portrait and TALK is routed to the floating dialogue panel',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/id==='jose'\)return \[\{x:600,y:432,side:'customer-side-of-cash-register'\}\]/);
- assert.match(source,/portrait\.style\.objectFit='contain'/);
- assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{say\(typeof dialogue==='string'&&dialogue\?dialogue:'José: “Buenas, Juan\. What can I do for you\?”',speaker,portraitPath\);return;\}/);
+ assert.match(source,/portrait\.style\.objectFit='cover'/);
+ assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{startJoseConversation\(\);return;\}/);
  assert.match(source,/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
  assert.match(source,/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
 });
@@ -87,7 +87,7 @@ test('dialogue overlay includes the active speaker portrait beside the speaker n
 test('production loads speaker portraits for canonical José dialogue',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/portraitForSpeaker:name=>/);
- assert.match(source,/speaker==='JOSE'\?'assets\/characters\/jose\/jose-idle-master-clean-alpha-v02\.png'/);
+ assert.match(source,/speaker==='JOSE'\?'assets\/characters\/jose\/jose-speaker-portrait\.png'/);
  assert.match(source,/\.dialogue-speaker-portrait/);
 });
 
@@ -109,7 +109,7 @@ test('the ingredient note is granted to inventory after the final José note res
  const dialogue=fs.readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
  assert.match(dialogue,/setFlags:\{joseIngredientNoteReceived:true\}/);
  assert.match(source,/flags\.joseIngredientNoteReceived&&!items\.includes\('Ingredient note'\)/);
- assert.match(source,/'Ingredient note':'assets\/inventory\/ingredient-note\.svg'/);
+ assert.match(source,/'Ingredient note':'assets\/inventory\/ingredient-note\.png'/);
  for(const item of ['Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange-blossom essence','Aged wine vinegar','Coarse sea salt','Honey']) assert.ok(source.includes("'"+item+"':'assets/inventory/"));
 });
 
@@ -122,14 +122,14 @@ test('production and Scene Lab crop speaker portraits to head-and-shoulders fram
 });
 test('reward tool icons are registered without creating ingredient pickups',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- for(const [item,file] of [['Rope','rope.svg'],['Scissors','scissors.svg'],['Carving tool','carving-tool.svg']]) assert.ok(source.includes("'"+item+"':'assets/inventory/"+file+"'"));
+ for(const [item,file] of [['Rope','rope.png'],['Scissors','scissors.png'],['Carving tool','carving-tool.png']]) assert.ok(source.includes("'"+item+"':'assets/inventory/"+file+"'"));
 });
 
 test('production speaker portrait runtime uses cropped framing for Juan and Jose',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/const isJose=String\(name\)\.toUpperCase\(\)==='JOSE'/);
  assert.match(source,/portrait\.style\.objectFit='cover'/);
- assert.match(source,/\(isJuan\|\|isJose\)\?'50% 8%'/);
+ assert.match(source,/portrait\.style\.objectPosition=isJose\?'50% 0%':isJuan\?'50% 8%':'50% 50%'/);
 });
 
 test('José speaker portrait is cropped from the top edge',async()=>{
@@ -138,7 +138,7 @@ test('José speaker portrait is cropped from the top edge',async()=>{
 });
 
 test('dialogue response choices include Juan portrait and readable label',()=>{
- const source=readFileSync(new URL('../js/scene/dialogue-engine.js',import.meta.url),'utf8');
+ const source=fs.readFileSync(new URL('../js/scene/dialogue-engine.js',import.meta.url),'utf8');
  assert.match(source,/this\.portraitForSpeaker\('JUAN'\)/);
  assert.match(source,/dialogue-choice-portrait/);
  assert.match(source,/dialogue-choice-label/);
