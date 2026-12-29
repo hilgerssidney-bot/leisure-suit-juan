@@ -3366,3 +3366,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Reyes is a newly approved NPC concept, documented in docs/NPC_BIBLE.md.
 - Canon: 65 years old, short, glasses, exactly one tooth, black clothing, grey stubble. Constantly begs for money, claiming it is for food, but actually wants to gamble.
 - No scene location, backstory beyond this, dialogue, quest function, sprite or implementation has been decided. Do not invent these. Next chat should preserve this canon and ask before expanding the character or creating assets.
+
+
+## Reyes update — coupon and clothes trade (29 Dec 2026)
+
+- New canon is recorded in NPC_BIBLE and PUZZLE_PLOT_BIBLE.
+- Reyes refuses food. Keep his gambling motive understated with indirect references to luck, numbers, a little stake or an opportunity. Do not make him openly confess immediately.
+- The Ferri coupon is not a ticket. It must be converted into a real lottery ticket before Reyes will accept it.
+- Reyes trades his black outer clothes for the real ticket, then leaves wearing the lingerie and suspenders he had underneath.
+- Redemption location/process, Reyes's scene location, and later use of the black clothes are still TBD. Do not implement invented locations or puzzle dependencies.
