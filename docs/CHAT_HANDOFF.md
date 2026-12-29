@@ -3381,3 +3381,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User supplied Ferri exterior reference and placed Reyes directly in front of the yellow garden hose in the left display window, approximate logical position (270,425) on 960×540 scene.
 - Reyes must NOT appear when Juan first arrives by scooter. He appears when Juan first exits Ferri on foot after entering the shop, then remains on later visits until the lottery-ticket clothing exchange.
 - Not implemented yet: current Ferri exterior has no Reyes character definition or sprite. Need create approved Reyes sprite/portrait, add actor definition, hide him on initial scooter arrival, and activate him on the first `transitionToScene('ferri-exterior',...)` whose source scene is `ferri-interior`. Keep the activation one-time and persistent. Verify actual sprite feet align with the hose/window ground plane.
+
+
+## Shared NPC actor choreography and progression transactions — 29 Dec 2026
+
+- Scene Lab now loads the same RuntimeSceneActors runtime used by Production for canonical scene actors, including José, MariCarmen and Sergio. Bóbi and Nigel remain on their existing dedicated Scene Lab movement/render pipelines and are excluded from this runtime to avoid duplicate rendering.
+- Added drawActor() for per-actor depth sorting in Scene Lab and reset() for repeatable editor test resets. Scene Lab now uses shared actor runtime update, talk, hit testing, glamour walk and walk-off behaviours. MariCarmen's bikini-to-glamour editor preview remains a separate editor-only preview; it is not used as gameplay choreography.
+- Added js/scene/progression-transactions.js, used by both Production and Scene Lab, for the Ring gift and Orange-for-Patinete-card transaction. The shared transaction owns inventory consumption and quest/reward flags. Both hosts then call the same actor runtime for MariCarmen's 760ms glamour walk and Sergio's talk/walk-off sequence.
+- Added transaction tests and actor runtime reset/per-actor draw tests. Cross-host wiring assertions are in tests/scene-lab-hotspot-consumer.test.mjs.
+- Validation and deployment are pending. Do not mark the changes live until CI and the relevant Pages deployment have been confirmed.
+- Remaining parity work: other NPCs, Bóbi/Nigel runtime unification, interaction coordination, travel and full outcome-based cross-host regression coverage. Global Scene Lab/Production parity is not complete.
