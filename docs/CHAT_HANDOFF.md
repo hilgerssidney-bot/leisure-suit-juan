@@ -3169,3 +3169,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - When José retrieves unpaid Ferri merchandise from Juan, his approach destination is now fixed at `(300,415)`, immediately to the right of the Ferri bucket (hotspot bounds x225–277, ground approach x300,444). This replaces the player-relative `x-70` / `x-45` route that could send José too far left depending on Juan's exit position.
 - The caught dialogue still starts on José's arrival at the destination. Production syntax and visual route QA need confirmation in-game.
+
+## Inventory note LOOK text and PNG icon package — 29 Dec 2026
+
+- LOOK AT the `Ingredient note` inventory item now displays all four cryptic clues in Juan's first-person voice: Tears of a bitter sun; The blood of a grape that has grown old; The bones of the sleeping sea; The golden sweat of a thousand workers.
+- Production inventory icon mappings now use `.png` paths for the newly authored item/reward icons rather than `.svg` paths.
+- Created a 15-icon transparent PNG ZIP package with `assets/inventory/` archive paths: note, adjustable wrench, pliers, screwdriver, red paint, metal bucket, utility rope, orange-blossom essence, aged wine vinegar, coarse sea salt, honey, crowbar, rope, scissors and carving tool. Package is supplied to user for import; PNG binaries have not yet been committed into the repository because GitHub text-file actions cannot write binary PNG blobs. Import the ZIP through the project's asset/upload workflow before expecting these mapped paths to resolve in production.
+- Production inline syntax check passed. ZIP is available as a generated conversation file.
