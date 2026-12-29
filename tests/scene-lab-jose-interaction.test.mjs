@@ -162,3 +162,12 @@ test('José confiscation automatically starts the ingredient exchange and awards
  assert.match(production,/Scissors/);
  assert.match(production,/Carving tool/);
 });
+
+test('Ferri waste area contains a one-time free lottery ticket coupon pickup',()=>{
+ const scenes=readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(scenes,/ferri-lottery-coupon/);
+ assert.match(scenes,/item:"Lottery Ticket Coupon"/);
+ assert.match(scenes,/alreadyFlag:"ferriLotteryCouponTaken"/);
+ assert.match(production,/'Lottery Ticket Coupon':'A crumpled coupon from Ferri\./);
+});
