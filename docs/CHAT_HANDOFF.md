@@ -3486,3 +3486,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Inspection of `scene-lab.html` showed it referenced `LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS` but did not load `js/scene/patinete-ride-animation.js`. The preview therefore had no canonical frame-path provider, explaining the blank canvas.
 - Added the missing script include with a cache-busting version before Scene Lab's inline initialization. All 23 inline scripts pass syntax parsing.
 - Commit `f0a5b7683b113dabf84c0a0f526c35176f8e1c2a`. Still needs browser QA to confirm the renderer loads and the Cloudflare Worker returns all eight PNGs.
+
+## Scooter ride scale persistence/export fix — 29 Dec 2026
+
+- User reported the Scene Lab scooter ride scale was not saved when exporting. Root cause: slider only changed preview and was not included in the scene depth draft/publish payload; renderScaleEditor also reset it to hardcoded preview default.
+- `depth.scooterRideScale` now stores the selected value per scene, defaults to 0.9, updates the preview and schedules Cloudflare draft autosave, is included in scene publish payload, and is restored when the scale editor renders. The existing all-cloud-drafts export includes the full `depth` object, so it now exports the ride scale as well.
+- Commit `19eee3ba2dff311949dd022612fe89ded08a7a7c`. 23 inline scripts pass syntax checks. Verify cloud save/export and confirm production runtime consumes the published field before treating it as a live game setting.
