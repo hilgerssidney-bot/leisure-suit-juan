@@ -110,7 +110,7 @@ test('José only discusses the stockroom after Juan attempts to pick up Ferri me
  assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
  assert.match(production,/flags\.ferriPickupAttempted=true/);
  assert.match(bust,/I just thought I could use it/);
- assert.match(bust,/A tool for Clara, perhaps\? I've had my eye on her/);
+ assert.doesNotMatch(bust,/Clara/);
  assert.doesNotMatch(bust,/I want to do something special for Clara/);
 });
 
@@ -147,4 +147,18 @@ test('dialogue response choices include Juan portrait and readable label',()=>{
  assert.match(engine,/dialogue-choice-label/);
  const lab=readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
  assert.match(lab,/image\.className='dialogue-choice-portrait'/);
+});
+
+test('José confiscation automatically starts the ingredient exchange and awards the note only when accepted',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const bust=readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
+ assert.match(production,/runtimeSceneActors\.roundTrip\(sceneIds\[scene\],'jose',[\s\S]*?startCaughtDialogue\(\);/);
+ assert.match(production,/if\(flags\.joseIngredientNoteReceived&&!items\.includes\('Ingredient note'\)\)\{add\('Ingredient note'\)/);
+ assert.match(bust,/jose-offer:[\s\S]*?Bring me the four ingredients on this note/);
+ assert.match(bust,/ingredient-note:[\s\S]*?Four ingredients, four tools/);
+ assert.match(bust,/setFlags:\{joseIngredientNoteReceived:true\},end:true/);
+ assert.doesNotMatch(bust,/Clara/);
+ assert.match(production,/Crowbar/);
+ assert.match(production,/Scissors/);
+ assert.match(production,/Carving tool/);
 });
