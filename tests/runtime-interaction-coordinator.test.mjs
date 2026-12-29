@@ -34,7 +34,7 @@ test('José retains his authored Ferri customer-side approach',()=>{
 test('route planning chooses the cheapest reachable approach and rejects blocked targets',()=>{
  const coordinator=new InteractionCoordinator();
  const hit={x:100,y:100,w:40,h:40,approach:[{x:80,y:120},{x:180,y:120}]};
- const plan=coordinator.plan({sceneId:'bedroom',hit,player:{x:100,y:120},findPath:(x,y)=>x===80?[]:[{x:130,y:120},{x:180,y:120}]});
+ const plan=coordinator.plan({sceneId:'bedroom',hit,player:{x:100,y:120},findPath:(x,y)=>x===80?null:[{x:130,y:120},{x:180,y:120}]});
  assert.equal(plan.point.x,180);
  assert.equal(plan.cost,80);
  const blocked=coordinator.plan({sceneId:'bedroom',hit,player:{x:100,y:120},findPath:()=>null});
