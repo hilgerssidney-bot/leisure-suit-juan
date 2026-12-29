@@ -194,6 +194,7 @@ const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegi
 if(flags.sergioDeparted)runtimeSceneActors.setHidden('outside-juans-garden','sergio',true);
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
+function isSceneActorAway(sceneId,actorId){const actor=runtimeSceneActors.load(sceneId).find(item=>item.def.id===actorId);return !!(actor&&actor.hidden&&actor.scriptedSequence?.phase==='wait');}
 function setSceneObjectOpen(sceneId,key,open){const value=runtimeObjectState.set(sceneId,key,open?'open':'closed');if(sceneId==='bedroom'&&key==='drawer')flags.drawer=value==='open';return value==='open'}
 function syncLegacyObjectFlags(){flags.drawer=isSceneObjectOpen('bedroom','drawer')}
 function makePath(tx,ty){
@@ -306,7 +307,6 @@ function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
 if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
-runtimeSceneActors.setHidden("ferri-interior","jose",!!flags.ferriJoseDistractionUsed);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
@@ -347,7 +347,7 @@ function performAction(hit,isKey){
  if(verb==='PICK UP'){
   if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. Juan cannot take another tool.','SYSTEM');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
-  if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),say});if(result.handled)return;}
+  if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isSceneActorAway,say});if(result.handled)return;}
   sayLook('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
