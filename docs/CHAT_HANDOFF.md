@@ -3353,3 +3353,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab had a separate inventory renderer whose icon map only covered Brass key, Orange and Patinete card. Other items fell back to text labels. Updated Scene Lab to use uploaded PNGs for Lottery Ticket Coupon, Crowbar, Rope, Scissors, Carving tool, Ingredient note, Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket, Utility Rope, Orange-blossom essence, Aged wine vinegar, Coarse sea salt and Honey.
 - Scene Lab commit `05d444e40a778e100ac2a82cfcea4f76ee237994`; Production Crowbar mapping commit `3cf074cf0e5bed09ffd72f500b5bcc171d238e30`.
 - Syntax check: all 20 Scene Lab and 31 Production inline scripts parse successfully. Refresh Scene Lab and Production separately to verify loaded PNGs. If still SVG, inspect actual image request URLs and cache/network response. Do not claim assets are committed to GitHub; Upload Manager processing is reported by user, while GitHub tree lookup did not expose those binary files.
+
+
+## Shared Ring and Orange progression transactions — 29 Dec 2026
+
+- Added `js/scene/progression-transactions.js` as the shared authority for the Ring gift and Sergio's Orange-for-Patinete-card transaction. Production and Scene Lab call the same transaction function.
+- Ring gift consumes `Ring` and sets `mariCarmenRingGiven` once. Sergio's Orange trade consumes `Orange`, sets `sergioCardIssued`, `sergioDeparted` and `patineteCredits=25`, and grants one `Patinete card`; duplicate trades and missing items are guarded.
+- Host-specific actor presentation remains separate: Production retains the existing MariCarmen glamour walk and Sergio runtime walk-off. Scene Lab uses its local actor state. This is transaction parity, not yet full actor choreography parity.
+- Added `tests/progression-transactions.test.mjs` and wired it into the Scene Lab validation workflow. CI and Pages deployment are pending; do not claim the change is live.
