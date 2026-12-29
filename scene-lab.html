@@ -524,7 +524,7 @@ function showJoseChoices(){
    showJoseChoices();return;
   }
   const counter=hotspots[scene].find(item=>item.id==='ferri-counter');
-  const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),say:()=>{}});
+  const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,()=>{appendJoseTurn('JOSE','“No luck finding that, I’m afraid. Anything else?”');showJoseChoices();},callbacks.onArrive||null),say:()=>{}});
   if(result.requestDialogue){
    appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
    appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'' )||'I will check the stockroom.');
