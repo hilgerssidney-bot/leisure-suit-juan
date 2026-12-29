@@ -342,7 +342,7 @@ function performAction(hit,isKey){
  if(dialogueEngine.active)dialogueEngine.end();
  if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){sayLook('José has already gone to the stockroom once. Juan has used his one chance.','SYSTEM');return;}
  if(verb==='USE'&&hit?.id==='rental-patinete'){
-  patineteGameRuntime.start().catch(error=>sayLook(error.message||'I can\\'t use the patinette right now.','SYSTEM'));
+  patineteGameRuntime.start().catch(error=>sayLook(error.message||'I can\'t use the patinette right now.','SYSTEM'));
   return;
  }
  setSpeaker();
@@ -351,7 +351,7 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. I can\\'t take another tool.','SYSTEM');return;}
+  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. I can\'t take another tool.','SYSTEM');return;}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isSceneActorAway,say});if(result.handled)return;}
   sayLook('Juan: “I’m not carrying home the furniture.”');return;
@@ -395,7 +395,7 @@ function performAction(hit,isKey){
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else sayLook('That does not seem to open.');return}
  if(verb==='CLOSE'){sayLook('Juan cannot see anything here that needs closing.');return}
- if(verb==='GIVE'){sayLook('I don\\'t have anything suitable to give to '+hit.name+'.');return}
+ if(verb==='GIVE'){sayLook('I don\'t have anything suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){sayLook('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
