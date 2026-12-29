@@ -645,3 +645,11 @@ Copy this section for each new NPC.
 - Once `ferriJoseDistractionUsed` is set when José starts his first stockroom trip, TALK TO José no longer opens the persuasion tree in either Production or Scene Lab. Juan instead says: “I think we have all the information we need from José.” Scene Lab displays the same line in its conversation panel and offers only Close.
 - Regression assertion added to `tests/scene-lab-jose-interaction.test.mjs` for both runtime entry points. Production and Scene Lab source remain separate presentation surfaces but share the same one-time flag gate.
 - Ingredient pickup placements are still deliberately not implemented: the Puzzle Plot Bible explicitly records exact world locations as TBD, and the canonical scene set has no Supermercado Olandi or aquarium scene. Do not silently add invented locations. Ask the user to assign the four ingredients to existing scenes or approve a new scene/placement plan before authoring pickup hotspots.
+
+## José dialogue timing and Clara motivation correction — 29 Dec 2026
+
+- Before Juan attempts to pick up Ferri merchandise, TALK TO José is limited to his greeting and Juan's polite “Hi, José. No, just browsing for now.” response. No storage/stockroom references or persuasion options appear at this stage.
+- The first PICK UP attempt on a Ferri merchandise item sets `ferriPickupAttempted` and triggers Juan's first-person private thought about having no money and needing to keep José from seeing him take a tool. Only after this flag is set does TALK TO José open the persuasion dialogue that can send him to the stockroom.
+- Scene Lab mirrors the same gate: greeting/browsing only before the pickup attempt, persuasion after it.
+- Story correction: Juan does not want to do anything for Clara and does not bring her up. After José confiscates the stolen item, Juan only says he wanted the tool. José himself suggests it might be for Clara because he has eyes for her, then offers the ingredient-for-tools exchange partly to get Juan to put in a good word.
+- Shared dialogue source updated; regression test added. Ingredient world placements remain deliberately on hold.
