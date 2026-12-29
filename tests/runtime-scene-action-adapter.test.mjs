@@ -156,3 +156,9 @@ test('Ferri merchandise can only be stolen during José hidden stockroom wait',(
  const result=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isActorAway:()=>true,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
  assert.equal(result.pickedUp,true);assert.deepEqual(inventory,['Adjustable Wrench']);
 });
+
+test('José can make another stockroom search if Juan has not stolen merchandise',()=>{
+ const adapter=new Adapter({sceneRegistry:registry,random:()=>0}),flags={ferriJoseDistractionUsed:true},messages=[];let trips=0;
+ const result=adapter.execute('ferri-interior','fake-request-jose',{flags,setFlags:values=>Object.assign(flags,values),runActorSequence:()=>{trips++;return true;},say:m=>messages.push(m)});
+ assert.equal(result.type,'actor-sequence');assert.equal(trips,1);assert.equal(result.request,'Left-handed Phillips screwdriver');
+});
