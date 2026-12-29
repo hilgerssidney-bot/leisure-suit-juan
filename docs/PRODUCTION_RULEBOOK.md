@@ -640,3 +640,11 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Actor rendering must preserve canonical sprite frames, scale, facing, depth ordering, clip behaviour and animation timing. Scene Lab may retain clearly labelled editor-only previews, but previews must not replace or alter the gameplay actor runtime.
 - Shared actor runtime operations include talk, walk-off, scripted sequences, glamour transformations, hit testing and repeatable reset. Host renderers may call shared per-actor drawing to preserve their own depth-sort pipeline.
 - Inventory/quest transactions must use one shared implementation for consumption, rewards and persistent flags. Production and Scene Lab must not independently implement the same puzzle outcome.
+
+
+### Bóbi and Nigel shared actor runtime
+
+- Bóbi and Nigel must use the canonical `RuntimeSceneActors` instances in both Production and Scene Lab. Their roaming, pathfinding, sprite frame timing, facing, scale, depth sorting and hit testing must not be reimplemented in Scene Lab.
+- Both hosts use the same actor pause/resume API during character approach and LOOK/TALK interactions. A failed approach must release the temporary pause. TALK resumes the shared actor runtime; LOOK may hold the actor until the next interaction.
+- Scene Lab may retain its own editor-only MariCarmen preview, but must not retain separate Bóbi/Nigel gameplay actors, renderers, movement loops or hit tests.
+- Character approach positions must use the same left/right side spacing as Production and preserve the foot-level anchor.
