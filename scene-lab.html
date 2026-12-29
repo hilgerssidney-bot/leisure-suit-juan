@@ -791,7 +791,7 @@ function performAction(hit,isKey){
   useInventoryItem(selectedItem,hit);return;
  }
  if(verb==='PICK UP'){
-  if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&!flags.ferriPickupAttempted){flags.ferriPickupAttempted=true;say('I have no money. If I want one of those tools, I will have to make sure José does not see me take it.','JUAN');}
+  if(sceneIds[scene]==='ferri-interior'&&(/^ferri-(adjustable-wrench|pliers|screwdrivers|paint-tin|bucket|rope)$/.test(hit?.id||''))&&!flags.ferriPickupAttempted){flags.ferriPickupAttempted=true;say('I have no money. If I want one of those tools, I will have to make sure José does not see me take it.','JUAN');}
   const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
   if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isLabSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isLabActorAway,say});if(result.handled)return;}
   say('Juan: “I’m not carrying home the furniture.”');return;
