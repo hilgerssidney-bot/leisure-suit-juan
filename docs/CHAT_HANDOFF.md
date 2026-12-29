@@ -3346,3 +3346,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Post-merge Scene Lab validation run `52589210591`: **260 tests passed, 0 failed**.
 - GitHub Pages deployment run `52589210692`: completed successfully, deploy job green.
 - This confirms the Pages build containing the shared NPC dialogue runtime was deployed. It does not complete global gameplay parity. The audit and remaining transaction/actor/state/travel work remain open.
+
+## Inventory PNG renderer alignment — 29 Dec 2026
+
+- User confirmed Upload Manager processed 15 inventory PNGs, including `assets/inventory/crowbar.png`. Production had PNG mappings for most items but Crowbar still pointed to legacy `assets/crowbar-inventory.png`; fixed it to `assets/inventory/crowbar.png`.
+- Scene Lab had a separate inventory renderer whose icon map only covered Brass key, Orange and Patinete card. Other items fell back to text labels. Updated Scene Lab to use uploaded PNGs for Lottery Ticket Coupon, Crowbar, Rope, Scissors, Carving tool, Ingredient note, Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket, Utility Rope, Orange-blossom essence, Aged wine vinegar, Coarse sea salt and Honey.
+- Scene Lab commit `05d444e40a778e100ac2a82cfcea4f76ee237994`; Production Crowbar mapping commit `3cf074cf0e5bed09ffd72f500b5bcc171d238e30`.
+- Syntax check: all 20 Scene Lab and 31 Production inline scripts parse successfully. Refresh Scene Lab and Production separately to verify loaded PNGs. If still SVG, inspect actual image request URLs and cache/network response. Do not claim assets are committed to GitHub; Upload Manager processing is reported by user, while GitHub tree lookup did not expose those binary files.
