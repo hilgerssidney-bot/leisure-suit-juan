@@ -3339,3 +3339,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - CI must pass before this slice is considered validated. No deployment claim until the relevant Pages/Worker deployment is verified.
 
 - Validation result: GitHub Actions run `52589032005` completed successfully. The Scene Lab validation suite reports **260 tests passed, 0 failed** after correcting the initial syntax/test-expectation failures.
+
+## Shared NPC dialogue runtime deployment confirmation — 29 Dec 2026
+
+- PR #13 merged to `main` as `f4901109e696a8a4169034bdeb7706320b55c306`.
+- Post-merge Scene Lab validation run `52589210591`: **260 tests passed, 0 failed**.
+- GitHub Pages deployment run `52589210692`: completed successfully, deploy job green.
+- This confirms the Pages build containing the shared NPC dialogue runtime was deployed. It does not complete global gameplay parity. The audit and remaining transaction/actor/state/travel work remain open.
