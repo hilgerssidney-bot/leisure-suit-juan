@@ -171,3 +171,16 @@ test('Ferri waste area contains a one-time free lottery ticket coupon pickup',()
  assert.match(scenes,/alreadyFlag:"ferriLotteryCouponTaken"/);
  assert.match(production,/'Lottery Ticket Coupon':'A crumpled coupon from Ferri\./);
 });
+
+test('Ferri waste bin is scenery only and only the coupon is collectible',()=>{
+ const scenes=readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const bin=scenes.match(/rect\("ferri-bucket","Waste bin"[\s\S]*?\),/);
+ assert.ok(bin,'waste bin hotspot exists');
+ assert.match(bin[0],/\["LOOK"\]/);
+ assert.doesNotMatch(bin[0],/PICK UP|pickup-ferri-bucket/);
+ const coupon=scenes.match(/rect\("ferri-lottery-coupon"[\s\S]*?\),/);
+ assert.ok(coupon,'coupon hotspot exists');
+ assert.match(coupon[0],/PICK UP/);
+ assert.match(scenes,/"pickup-ferri-lottery-coupon":\{type:"pickup",item:"Lottery Ticket Coupon"/);
+ assert.doesNotMatch(scenes,/"pickup-ferri-bucket":/);
+});
