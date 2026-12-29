@@ -28,8 +28,8 @@
    this.engine.start(this.dialogueData.sergio,{flags:this.flags});
    return true;
   }
-  startMariCarmen(){
-   this.onMariCarmenStart();
+  startMariCarmen({skipActorStart=false}={}){
+   if(!skipActorStart)this.onMariCarmenStart();
    if(!this.flags.mariCarmenRingGiven){
     this.engine.showLine('MARICARMEN','Juan, I am not interested in another casual promise. If you are serious about me, show me that you mean it.');
     return false;
