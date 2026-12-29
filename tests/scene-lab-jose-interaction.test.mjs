@@ -87,3 +87,11 @@ test('Ferri merchandise pickups and José approach/stockroom route remain canoni
  assert.match(jose[0],/approach:\[\{x:600,y:432\}\]/);
  assert.match(scenes,/waypoints:\[\{x:535,y:405\},\{x:590,y:405\},\{x:680,y:405\},\{x:710,y:365\}\]/);
 });
+
+test('José confiscation stops any ambient walk before starting the scripted retrieval and bust dialogue',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const talk=production.indexOf("runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());const started=runtimeSceneActors.roundTrip");
+ const bust=production.indexOf("startCaughtDialogue();",talk);
+ assert.ok(talk>=0,'José is stopped from ambient walking before the scripted route');
+ assert.ok(bust>talk,'the arrival callback still starts the bust dialogue after retrieval');
+});
