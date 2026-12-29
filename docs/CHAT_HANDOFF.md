@@ -3440,3 +3440,14 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added a branching conversation with several player responses at each turn. Reyes claims he needs money for food, refuses the offer of actual food, and indirectly hints at numbers, luck, a little opportunity and a better week without explicitly confessing to gambling. Added comic character beats about his one tooth, empty pockets and luck taking the wrong bus.
 - The real lottery ticket exchange is deliberately not implemented in this conversation yet. The Ferri coupon still needs a separately defined conversion route; do not treat the coupon as a valid ticket.
 - Production commit `d6bf2ada7d641db08f8b1fe916374d3b1cf4e400`. All 32 inline scripts in `index.html` pass syntax parsing. Scene Lab has not yet been aligned to this branching Reyes conversation; next step should add the same dialogue flow there or route both environments through shared dialogue data.
+
+
+## Shared interaction coordinator, approach planning — 29 Dec 2026
+
+- New module: `js/scene/runtime-interaction-coordinator.js`, loaded by both `index.html` and `scene-lab.html`.
+- Both hosts now call the same `InteractionCoordinator.plan()` to choose a reachable interaction position, compare route costs, apply the 22px arrival tolerance and determine Juan's facing at the destination.
+- Character approach candidates are shared, side-only and anchored to the NPC foot line at 104/116/128/140 logical-pixel gaps. José's Ferri customer-side exception remains at (600,432).
+- Generic object approaches preserve authored approach points and use the same generated perimeter fallback in both hosts. This removes the prior difference where Production generated fallback candidates but Scene Lab relied on the adapter's smaller default set.
+- Existing action handlers, dialogue/puzzle outcomes and host movement/render loops are deliberately unchanged. This slice centralizes approach planning only; it does not yet unify pending-interaction cancellation or action dispatch.
+- The current main branch's Reyes dialogue work was preserved; no Reyes content or behaviour was changed by this slice.
+- Added coordinator unit tests and wired them into the Scene Lab validation workflow. CI and browser QA are pending. Do not claim global gameplay parity or live deployment until verified.
