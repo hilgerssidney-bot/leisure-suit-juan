@@ -309,3 +309,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - On return, José retraces the same waypoints in reverse to his original behind-counter position. The shared actor runtime now stores and follows the reverse route instead of taking a direct shortcut through the counter.
 - When José completes the return, he says: “No luck finding that, I’m afraid. Anything else?” This is shown as spoken NPC dialogue in the upper dialogue panel. Scene Lab replaces the current turn and restores the conversation choices.
 - Browser/Scene Lab visual QA is still required to confirm the route aligns with the actual door artwork and that he is not occluded too early.
+
+## Ferri theft timing guard — 29 Dec 2026
+
+- A Ferri merchandise pickup is legal only while José's actor is physically hidden in the scripted sequence's `wait` phase inside the stockroom. The persistent `ferriJoseDistractionUsed` flag alone is not sufficient proof that he is away.
+- Production must not force-hide José for the entire duration of `ferriJoseDistractionUsed`; the actor runtime controls visibility during the actual stockroom wait and reveals him for the return route.
+- All six Ferri merchandise pickups use the shared `requiresActorAway` gate. The adapter checks the live actor state before adding inventory or setting theft flags. This prevents theft after José has returned, including during the visible return walk.
