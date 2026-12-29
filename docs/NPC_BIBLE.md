@@ -750,3 +750,9 @@ Copy this section for each new NPC.
 - He is absent on Juan's first arrival by patinete/scooter.
 - He appears from the first time Juan exits Ferri on foot after entering the shop. This is a one-time story appearance, not an arrival-on-scooter spawn.
 - Approximate logical 960×540 scene placement from the supplied 1098×600 reference: x≈270, foot y≈425, to be visually tuned against the final Reyes sprite and scene floor. Do not treat this estimate as final pixel-perfect coordinates.
+
+## Reyes master idle assets + José wrong-gift response — 29 Dec 2026
+
+- Generated two transparent full-body Reyes master idle PNGs from the approved style sheet, no hat and with messy grey hair: `assets/characters/reyes/reyes-idle-clothed-master-v01.png` and `assets/characters/reyes/reyes-idle-lingerie-master-v01.png`. Both are 292×724 RGBA, matching the 724px source-height class used by existing character masters (José master is 543×724; game actor render target height is 260 logical px). ZIP `Reyes_Master_Idle_Sprites_v01.zip` contains exactly these two paths. These are source/master poses, not animated walk frames. Not yet uploaded to GitHub/Upload Manager or integrated into a scene.
+- José wrong-gift response added in Production `index.html`: after `flags.joseIngredientNoteReceived`, giving José an item routes to “Hombre, can’t you read a simple note?” Until the note has been received, existing gift behaviour is unchanged. Current ingredient identities are still TBD, so all offered items currently receive this reminder after note receipt until valid ingredient delivery rules are authored.
+- Production commit: `4eb1c1c2c3e9030dc71c72cd292e7ae8d7a9a97d`. Need regression test and Scene Lab parity before considering complete. No live QA/deployment claim.
