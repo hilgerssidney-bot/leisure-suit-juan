@@ -72,3 +72,15 @@ test('José conversation keeps the theft motive private and only reveals it afte
  assert.match(lab,/No\. I already went back there once\. I have work to do, amigo\./);
 });
 
+
+test('Production and Scene Lab both load the canonical José persuasion dialogue', () => {
+ const production = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+ const shared = readFileSync(new URL('../js/scene/jose-dialogue.js', import.meta.url), 'utf8');
+ assert.match(production, /js\/scene\/jose-dialogue\.js/);
+ assert.match(lab, /js\/scene\/jose-dialogue\.js/);
+ assert.match(production, /dialogueEngine\.start\(LSJJoseDialogue,\{flags\}\)/);
+ for (const phrase of ['You keep an impressive shop, José','Though the unusual things are not always on the shelves','So the really unusual things are in the stockroom','What exactly are you after','Something rather unusual. I was hoping you could check for me']) {
+  assert.ok(shared.includes(phrase), 'shared José dialogue missing: '+phrase);
+  assert.ok(lab.includes(phrase), 'Scene Lab dialogue diverged: '+phrase);
+ }
+});
