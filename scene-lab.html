@@ -541,7 +541,8 @@ function runJoseStockroomTrip(){
  return result;
 }
 joseDialogueEngine.onEnd=()=>{
- if(maricarmen.interaction)resumeMaricarmen();\n if(sergio.mode==='talk'){sergio.mode='idle';sergio.frame=0;sergio.idleUntil=performance.now()+1200;}\n if(flags._joseStockroomRetryPending){delete flags._joseStockroomRetryPending;runJoseStockroomTrip();}
+ if(maricarmen.interaction)resumeMaricarmen();
+ if(sergio.mode==='talk'){sergio.mode='idle';sergio.frame=0;sergio.idleUntil=performance.now()+1200;}\n if(flags._joseStockroomRetryPending){delete flags._joseStockroomRetryPending;runJoseStockroomTrip();}
  if(flags.joseIngredientNoteReceived&&!items.includes('Ingredient note'))add('Ingredient note');
  if(flags._joseStockroomRequestPending){delete flags._joseStockroomRequestPending;runJoseStockroomTrip();}
 };
