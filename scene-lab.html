@@ -158,6 +158,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="data/scenes/scenes.js?v=20261220-patinette-tree-side-v2"></script>
 <script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/npc-dialogue-runtime.js"></script>
+<script src="js/scene/progression-transactions.js"></script>
 <script src="js/scene/jose-dialogue.js"></script>
 <script src="js/scene/jose-retry-dialogue.js"></script>
 <script src="js/scene/jose-bust-dialogue.js"></script>
@@ -599,7 +600,7 @@ function updateMaricarmen(now){
  else if(p.phase==='glamour-to-juan'){maricarmen.walkX+=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}const stopX=Math.max(210,x-120);if(maricarmen.walkX>=stopX){maricarmen.walkX=stopX;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=true;maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;setSpeaker('JUAN');}}
 }
 
-async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}
+async function openMariCarmenConversation({skipActorStart=false}={}){await dialogueDataReady;npcDialogueRuntime.startMariCarmen({skipActorStart});}
 async function openSergioConversation(){const actor=runtimeSceneActors.load('outside-juans-garden').find(item=>item.def.id==='sergio');if(!actor||actor.hidden)return;await dialogueDataReady;npcDialogueRuntime.startSergio();}
 function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
 function bobiActive(){return !!bobiSceneDefinition();}
@@ -779,11 +780,18 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  return true;
 }
 function useInventoryItem(item,hit){
- const actionId=hit?.itemActions?.[item]||null;
- if(actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
-  if(result.handled)return;
+ const transaction=LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags});
+ if(transaction.handled){
+  if(transaction.type==='ring-given'){selectedItem=null;renderInventory();updateHud();runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);openMariCarmenConversation({skipActorStart:true});return;}
+  if(transaction.type==='ring-already-given'){say('MariCarmen: “I will treasure it, Juan.”','MARICARMEN');return;}
+  if(transaction.type==='ring-missing'){say('Juan is not carrying the ring.');return;}
+  if(transaction.type==='orange-traded'){selectedItem=null;renderInventory();updateHud();say('Sergio: “¡Una naranja valenciana! Now that is a deal! Here, take this. Twenty-five rides. And don’t spend them all in one afternoon!”','SERGIO');runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now());setTimeout(()=>runtimeSceneActors.walkOff('outside-juans-garden','sergio',performance.now()),1250);return;}
+  if(transaction.type==='sergio-card-already-issued'){say('Sergio has already handed over the patinete card.');return;}
+  if(transaction.type==='orange-missing'){say('Juan is not carrying an orange.');return;}
+  if(transaction.type==='sergio-needs-orange'){say('Sergio: “No, no, amigo. I need something fresh. Something juicy. You understand?”','SERGIO');return;}
  }
+ const actionId=hit?.itemActions?.[item]||null;
+ if(actionId){const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});if(result.handled)return;}
  say('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
