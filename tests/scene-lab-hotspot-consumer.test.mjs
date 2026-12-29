@@ -102,7 +102,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
   assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
   
-  assert.ok(html.includes('function characterApproachCandidates(hit)'));
+  assert.ok(html.includes('<script src="js/scene/runtime-interaction-coordinator.js"></script>'));
+  assert.ok(html.includes('interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath})'));
   assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
   assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale)'));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
