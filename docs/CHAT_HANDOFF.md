@@ -3164,3 +3164,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - If Juan has taken any Ferri merchandise (`ferriToolAttempted` true), José refuses to be sent away again. Production and Scene Lab both show Juan's first-person thought that José has already helped once and cannot be asked to leave again.
 - The shared `fake-request-jose` actor-sequence action continues to enforce its `blockedByFlag: ferriToolAttempted` rule, so even a direct repeat action cannot bypass the theft gate. The one additional stockroom trip is available only if Juan took nothing on the first visit.
 - Added `js/scene/jose-retry-dialogue.js` for the canonical short retry lines; Scene Lab mirrors the same content and action. Added regression coverage.
+
+## José confiscation approach position — 29 Dec 2026
+
+- When José retrieves unpaid Ferri merchandise from Juan, his approach destination is now fixed at `(300,415)`, immediately to the right of the Ferri bucket (hotspot bounds x225–277, ground approach x300,444). This replaces the player-relative `x-70` / `x-45` route that could send José too far left depending on Juan's exit position.
+- The caught dialogue still starts on José's arrival at the destination. Production syntax and visual route QA need confirmation in-game.
