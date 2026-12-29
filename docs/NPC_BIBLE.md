@@ -692,3 +692,24 @@ Copy this section for each new NPC.
 - Fix: explicitly call `runtimeSceneActors.talk('ferri-interior','jose',performance.now())` immediately before starting the scripted retrieval route. `talk()` clears ambient walking/path, then `roundTrip()` can reliably start. The `onArrive` callback still starts the canonical `LSJJoseBustDialogue`; if route start unexpectedly fails, existing immediate fallback remains.
 - Production commit `bbccb3742aa75ffde2a19f6f031f3398aff2db43`; regression test commit `a86bd099f17f50cfec1300ef0198fe7a827f58ec`.
 - All 31 inline scripts in `index.html` pass syntax parsing. Browser/Scene Lab QA and Worker deployment are pending. Test exact scenario: carry unpaid screwdriver, attempt Ferri exit, José walks over and retrieves it, then the dialogue starts automatically with the ingredient exchange and note.
+
+## Reyes — new NPC (29 Dec 2026)
+
+**Established visual and personality canon**
+- Name: Reyes.
+- Age: 65.
+- Short man, wears glasses.
+- Has a single tooth.
+- Dresses in black.
+- Grey stubble.
+- Constantly begs people for money.
+- His stated reason is that he needs money for food; the real reason is that he wants to gamble.
+
+**Characterisation**
+- His public appeal is food and hardship, while his concealed motive is gambling.
+- Keep the contrast clear in writing: he claims the money is for food, but his actual priority is gambling.
+- Do not invent his location, relationships, quest role, dialogue lines, animation, sprite assets, or the way Juan discovers his gambling motive until established by the user.
+
+**Production status**
+- Character concept approved; no sprite, portrait, scene placement, hotspot, dialogue tree, or gameplay implementation exists yet.
+- Visual consistency requirements remain the project-wide VGA-inspired 256-colour point-and-click style, with a recognisable silhouette and clean sprite transparency.
