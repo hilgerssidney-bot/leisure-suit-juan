@@ -157,6 +157,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js?v=20261220-patinette-tree-side-v2"></script>
 <script src="js/scene/dialogue-engine.js"></script>
+<script src="js/scene/npc-dialogue-runtime.js"></script>
 <script src="js/scene/jose-dialogue.js"></script>
 <script src="js/scene/jose-retry-dialogue.js"></script>
 <script src="js/scene/jose-bust-dialogue.js"></script>
@@ -544,6 +545,12 @@ joseDialogueEngine.onEnd=()=>{
  if(flags.joseIngredientNoteReceived&&!items.includes('Ingredient note'))add('Ingredient note');
  if(flags._joseStockroomRequestPending){delete flags._joseStockroomRequestPending;runJoseStockroomTrip();}
 };
+const dialogueDataReady=LSJNpcDialogueRuntime.loadPublishedDialogueData();
+const npcDialogueRuntime=new LSJNpcDialogueRuntime.NpcDialogueRuntime({
+ engine:joseDialogueEngine,flags,dialogueData:LSJDialogueData,
+ onSergioStart:()=>{sergio.mode='talk';sergio.frame=0;sergio.lastFrameAt=performance.now();setSpeaker('SERGIO');},
+ onMariCarmenStart:()=>pauseMaricarmen('TALK')
+});
 function openJoseConversation(){
  if(!joseDialogue)return;
  if(flags.ferriToolAttempted){joseDialogueEngine.showLine('JUAN',"José has already helped me once. I can't ask him to leave again.");return;}
@@ -596,15 +603,7 @@ function updateMaricarmen(now){
  if(now-maricarmen.lastFrameAt>=frameDuration){maricarmen.frame=(maricarmen.frame+1)%maricarmenFrames.length;maricarmen.lastFrameAt=now;}
 }
 function maricarmenHotspot(){return {id:'maricarmen',name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:maricarmenDef?.interaction?.look||'MariCarmen is tending the flower bed.'};}
-function openMariCarmenConversation(){
- say('MariCarmen: “Hola, Juan! Even een pauze van het tuinieren.”','MARICARMEN');
- contextMenu.replaceChildren();contextMenu.dataset.conversation='maricarmen';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='MARICARMEN';contextMenu.append(heading);
- const greeting=document.createElement('div');greeting.textContent='“Hola, Juan! Even een pauze van het tuinieren.”';greeting.style.cssText='padding:10px;color:#f3e4c4;font:13px/1.5 Georgia,serif';contextMenu.append(greeting);
- const testWalk=document.createElement('button');testWalk.type='button';testWalk.textContent='TEST: Change into glamour';testWalk.addEventListener('click',()=>{closeContextMenu();maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkX=MARICARMEN_X;maricarmen.walkFrame=0;maricarmen.walkLastFrameAt=performance.now();maricarmen.walkPreview={phase:'bikini-to-door',lastAt:performance.now()};say('MariCarmen walks to the house in her bikini. She will return in four seconds in her glamour outfit.');});contextMenu.append(testWalk);
- const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{closeContextMenu();say('MariCarmen turns back to the flowers and resumes watering.');});
- contextMenu.append(leave);contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
-}
+function openMariCarmenConversation(){npcDialogueRuntime.startMariCarmen();}
 function sergioSceneDefinition(){return currentSceneDefinition()?.characters?.find(ch=>ch.id==='sergio'&&ch.enabled)||null;}
 function sergioActive(){return !!sergioSceneDefinition()&&sergio.visible;}
 function updateSergio(now){
@@ -620,16 +619,7 @@ function updateSergio(now){
   sergio.idleUntil=now+SERGIO_IDLE_MIN+Math.random()*(SERGIO_IDLE_MAX-SERGIO_IDLE_MIN);
  }
 }
-function openSergioConversation(){
- if(!sergioActive())return;
- sergio.mode='talk';sergio.frame=0;sergio.lastFrameAt=performance.now();setSpeaker('SERGIO');
- contextMenu.replaceChildren();contextMenu.dataset.conversation='sergio';
- const heading=document.createElement('div');heading.className='menu-heading';heading.textContent='SERGIO';contextMenu.append(heading);
- const greeting=document.createElement('div');greeting.textContent='“¡Buenas, Juan! ¿Qué pasa?”';greeting.style.cssText='padding:10px;color:#f3e4c4;font:13px/1.5 Georgia,serif';contextMenu.append(greeting);
- const walk=document.createElement('button');walk.type='button';walk.textContent='TEST: Sergio walk-off';walk.addEventListener('click',()=>{contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;sergio.mode='walkoff';sergio.frame=0;sergio.facing='right';sergio.lastFrameAt=performance.now();say('TEST: Sergio walks off to the right.');});contextMenu.append(walk);
- const leave=document.createElement('button');leave.type='button';leave.textContent='End conversation';leave.addEventListener('click',()=>{contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;sergio.mode='idle';sergio.frame=0;sergio.idleUntil=performance.now()+1000+Math.random()*1200;setSpeaker('JUAN');say('Sergio returns to his cigar.');});contextMenu.append(leave);
- contextMenu.style.left='32%';contextMenu.style.top='24%';contextMenu.hidden=false;
-}
+function openSergioConversation(){if(!sergioActive())return;npcDialogueRuntime.startSergio();}
 function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
 function bobiActive(){return !!bobiSceneDefinition();}
  function nigelSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='nigel'&&ch.enabled)||null;}
