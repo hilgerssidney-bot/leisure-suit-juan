@@ -3302,3 +3302,14 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Commits: actor renderer `ffeec2686a2e3380822fa95ef601d652ee3a68e7`; Ferri José scripted clip `bc4109defce32e948f75ca12f1a02cbf97391211`; regression test `307965def48b5c72bcfee1505e1277682d3ec78b`.
 - Syntax checks: all 30 inline scripts in `index.html`, `runtime-scene-actors.js`, and `scenes.js` parse successfully. GitHub Actions validation run `52565067212` and deployment workflow run `52565067651` were queued on commit `307965d`; deployment not yet confirmed. Browser/Scene Lab visual QA still required.
 - Next chat: read project docs and current `main` before edits. Specifically inspect José at normal idle (should remain clipped behind counter), stockroom route (should stay visible until the doorway, then hide during wait), and return route. Test coupon unavailable before LOOK and collectible after LOOK. Do not claim visual QA or live deployment without checking.
+
+## Scene Lab / Production gameplay parity — 29 Dec 2026
+
+- User explicitly requires Scene Lab and Production to be exactly the same gameplay-wise. This is now a mandatory rule in `docs/PRODUCTION_RULEBOOK.md`.
+- Current-main implementation branch: `fix/gameplay-parity-current-main-2026-12-29`; PR will be created after the branch validation run is confirmed.
+- Scene Lab's private José conversation/choice renderer has been replaced with the shared Dialogue Engine and canonical `LSJJoseDialogue` / `LSJJoseRetryDialogue` / `LSJJoseBustDialogue` data.
+- Scene Lab now loads the same runtime scene-exit adapter and Ferri shop ledger as Production, and executes the same unpaid-merchandise confiscation + José bust sequence when leaving Ferri with unpaid stock.
+- Scene Lab stockroom requests use the same canonical `fake-request-jose` action, shared actor sequence and progression flags as Production.
+- Regression tests assert module parity, shared dialogue data, retry flags, stockroom action, exit confiscation and note reward. Tests also preserve the latest approved Ferri waste-bin rule: the bin is LOOK-only; only the loose lottery coupon is a pickup.
+- This is a focused José/Ferri parity slice. It is not yet proof that every NPC, scene, puzzle, save-state and travel mechanic across the entire game has been unified. Continue auditing all gameplay paths and migrate remaining duplicated Lab-only interactions into shared modules.
+- Do not deploy or tell the user the change is live until the current-main branch's validation is green and the deployed build is verified.
