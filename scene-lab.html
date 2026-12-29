@@ -201,11 +201,11 @@ const maricarmenDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id===
 const maricarmenSprite=maricarmenDef?.sprite||{};
 const loadMariFrames=(paths,label)=> (paths||[]).map((src,i)=>{const image=new Image();image.alt='MariCarmen '+label+' frame '+(i+1);image.src=assetUrl(src);return image;});
 const maricarmenBikiniWalk={right:loadMariFrames(maricarmenSprite.bikiniWalkFrames?.right,'bikini walk right'),left:loadMariFrames(maricarmenSprite.bikiniWalkFrames?.left,'bikini walk left')};
+const maricarmenGlamourWalk={right:loadMariFrames(maricarmenSprite.glamourWalkFrames?.right,'glamour walk right'),left:loadMariFrames(maricarmenSprite.glamourWalkFrames?.left,'glamour walk left')};
 const maricarmenPortraits={look:new Image(),talk:new Image(),return:new Image()};Object.entries(maricarmenPortraits).forEach(([state,image])=>{image.alt='MariCarmen '+state+' expression';image.src=assetUrl(maricarmenSprite.portraits?.[state]||'');});
 let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load',()=>{if(activeSpeaker==='MARICARMEN')setSpeaker('MARICARMEN')}));
 const MARICARMEN_RENDER_HEIGHT=maricarmenDef?.scale?.height||246,MARICARMEN_X=maricarmenDef?.spawn?.x||430,MARICARMEN_FOOT_Y=maricarmenDef?.spawn?.y||390;
 const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135,BOBI_SPEED=bobiAuthored?.roaming.speed||1.65,BOBI_MIN_PAUSE=bobiAuthored?.roaming.minPauseMs||1100,BOBI_MAX_PAUSE=bobiAuthored?.roaming.maxPauseMs||3600;
-const sergioDef=LSJSceneData.find(scene=>scene.characters?.some(ch=>ch.id==='sergio'))?.characters.find(ch=>ch.id==='sergio');
 const joseDef=LSJSceneData.find(scene=>scene.id==='ferri-interior')?.characters?.find(ch=>ch.id==='jose');
 const portraitJose=new Image();portraitJose.alt='José speaker portrait';portraitJose.src=assetUrl(joseDef?.sprite?.portraits?.talk||joseDef?.sprite?.portrait||joseDef?.sprite?.idle||'');
 const labSceneSelect=document.querySelector('#lab-scene');
@@ -236,7 +236,7 @@ let sceneIds=LSJSceneData.map(def=>def.id);
 const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
-const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)});
 // Scene Lab and Production share the canonical actor runtime and sprite definitions.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
 const gardenActorsReady=runtimeSceneActors.preload('juans-garden');
@@ -587,18 +587,19 @@ function characterScale(footY){
 }
 function currentSceneDefinition(){return sceneRegistry.get(sceneIds[scene]);}
 function pauseMaricarmen(mode){maricarmen.paused=true;maricarmen.interaction=true;maricarmen.resumeAt=mode==='LOOK'?performance.now()+1800:0;setSpeaker('MARICARMEN');}
-function resumeMaricarmen(){maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;maricarmen.lastFrameAt=performance.now();setSpeaker('JUAN');}
+function resumeMaricarmen(){maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;setSpeaker('JUAN');}
 function updateMaricarmen(now){
- if(sceneIds[scene]!=='juans-garden'||!maricarmen.walkPreview)return;
+ if(sceneIds[scene]!=='juans-garden')return;
+ if(maricarmen.paused&&maricarmen.resumeAt&&now>=maricarmen.resumeAt){resumeMaricarmen();return;}
+ if(!maricarmen.walkPreview)return;
  const p=maricarmen.walkPreview;
  if(p.phase==='bikini-to-door'){maricarmen.walkX-=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}if(maricarmen.walkX<=165){maricarmen.walkX=165;p.phase='hidden-wait';p.waitUntil=now+4000;}}
  else if(p.phase==='hidden-wait'){if(now>=p.waitUntil){p.phase='glamour-to-juan';maricarmen.walkFrame=0;p.lastAt=now;}}
  else if(p.phase==='glamour-to-juan'){maricarmen.walkX+=0.18*(now-p.lastAt);p.lastAt=now;if(now-maricarmen.walkLastFrameAt>=150){maricarmen.walkFrame=(maricarmen.walkFrame+1)%8;maricarmen.walkLastFrameAt=now;}const stopX=Math.max(210,x-120);if(maricarmen.walkX>=stopX){maricarmen.walkX=stopX;maricarmen.walkPreview=null;runtimeSceneActors.setHidden('juans-garden','maricarmen',false);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.resumeAt=0;setSpeaker('JUAN');}}
 }
 
-function maricarmenHotspot(){return {id:'maricarmen',name:'MariCarmen',x:MARICARMEN_X-75,y:MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT,w:150,h:MARICARMEN_RENDER_HEIGHT,approach:[{x:480,y:405},{x:530,y:405}],verbs:['LOOK','TALK'],look:maricarmenDef?.interaction?.look||'MariCarmen is tending the flower bed.'};}
 async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}
-async function openSergioConversation(){if(!sergioActive())return;await dialogueDataReady;npcDialogueRuntime.startSergio();}
+async function openSergioConversation(){const actor=runtimeSceneActors.load('outside-juans-garden').find(item=>item.def.id==='sergio');if(!actor||actor.hidden)return;await dialogueDataReady;npcDialogueRuntime.startSergio();}
 function bobiSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='bobi'&&ch.enabled)||null;}
 function bobiActive(){return !!bobiSceneDefinition();}
  function nigelSceneDefinition(){const def=currentSceneDefinition();return (def?.characters||[]).find(ch=>ch.id==='nigel'&&ch.enabled)||null;}
@@ -661,7 +662,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  maricarmenWalkTest.disabled=sceneIds[scene]!=='juans-garden'||!!maricarmen.walkPreview;
  if(sceneIds[scene]==='juans-garden'&&maricarmen.walkPreview){
   const glamourReturning=maricarmen.walkPreview.phase==='glamour-to-juan';
-  const previewFrames=glamourReturning?maricarmenBikiniWalk.left:maricarmenBikiniWalk.left;
+  const previewFrames=glamourReturning?maricarmenGlamourWalk.left:maricarmenBikiniWalk.left;
   const mariFrame=previewFrames[maricarmen.walkFrame%Math.max(1,previewFrames.length)];
   if(mariFrame?.complete&&mariFrame.naturalWidth>0){
    const mariY=MARICARMEN_FOOT_Y,mariHeight=MARICARMEN_RENDER_HEIGHT,dh=mariHeight*characterScale(mariY)*sceneScale('npc'),dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkX;
@@ -670,7 +671,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  }
 
  for(const actor of runtimeSceneActors.load(sceneId).filter(actor=>!actor.hidden)){
-  actors.push({footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
+  actors.push({footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,(footY)=>characterScale(footY)*sceneScale('npc'),now);}});
  }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
@@ -705,7 +706,7 @@ requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
 function labPickupHit(pickup){return pickup?{id:pickup.id,name:pickup.name,x:pickup.position.x,y:pickup.position.y,w:pickup.size.width,h:pickup.size.height,look:pickup.look,verbs:['LOOK','PICK UP'],approach:pickup.approach,pickupActionId:pickup.actionId}:null}
-function objectAt(mx,my){const runtimeActor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(runtimeActor)return runtimeActor.name||runtimeActor.id;if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyPickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height;if(keyHit)return keyPickup.name;const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
+function objectAt(mx,my){const runtimeActor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,(footY)=>characterScale(footY)*sceneScale('npc'));if(runtimeActor)return runtimeActor.name||runtimeActor.id;if(nigelActive()&&nigelHitTest(mx,my))return 'Nigel';if(bobiActive()&&bobiHitTest(mx,my))return 'Bóbi';const keyPickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height;if(keyHit)return keyPickup.name;const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
  if(hit?.id==='jose'&&!selectedItem&&verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isLabSceneObjectOpen}),'JOSE');return;}
@@ -808,7 +809,7 @@ document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu
 c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const pickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=pickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],pickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=pickup.position.x&&mx<=pickup.position.x+pickup.size.width&&my>=pickup.position.y&&my<=pickup.position.y+pickup.size.height?labPickupHit(pickup):null;
-const hit=sceneIds[scene]==='juans-garden'&&mx>=MARICARMEN_X-75&&mx<=MARICARMEN_X+75&&my>=MARICARMEN_FOOT_Y-MARICARMEN_RENDER_HEIGHT&&my<=MARICARMEN_FOOT_Y?maricarmenHotspot():nigelHitTest(mx,my)?nigelHotspot():bobiHitTest(mx,my)?bobiHotspot():keyHit||hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
+const runtimeActorHit=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,(footY)=>characterScale(footY)*sceneScale('npc'));const hit=runtimeActorHit||nigelHitTest(mx,my)?(runtimeActorHit||nigelHotspot()):bobiHitTest(mx,my)?bobiHotspot():keyHit||hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
 if(verb==='WALK'&&!selectedItem){pendingInteraction=null;if(bobiHitTest(mx,my)){say('Bóbi is busy exploring. Choose LOOK or TALK to interact.');return}if(nigelHitTest(mx,my)){say('Nigel would rather not be walked over. Choose LOOK or TALK to interact.');return}path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,false);
@@ -816,7 +817,7 @@ beginInteraction(hit,false);
 function loop(now){updateHud();draw(now);}
 idle.onerror=()=>{say('ASSET ERROR: Juan idle sprite failed to load. '+idle.src)};
 walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk frame '+(index+1)+' failed to load.');image.onload=()=>{if(image.naturalWidth<1||image.naturalHeight<1)say('ASSET ERROR: Juan walk frame '+(index+1)+' has invalid dimensions.')}});
-[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBobi,portraitNigel,portraitSergio,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenBikiniWalk.right,...maricarmenBikiniWalk.left].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
+[...bg,keyImg,idle,...walkFrames,portraitJuan,portraitBobi,portraitNigel,portraitSergio,bobiIdle,...bobiWalkFrames,nigelIdle,...nigelWalkFrames,...maricarmenBikiniWalk.right,...maricarmenBikiniWalk.left,...maricarmenGlamourWalk.right,...maricarmenGlamourWalk.left].forEach(img=>{img.onerror=()=>{say('ASSET ERROR: '+img.src.split('?')[0].split('/').pop()+' could not load. Check the asset store and refresh.')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
