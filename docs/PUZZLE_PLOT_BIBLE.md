@@ -493,3 +493,12 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Do not put Juan's “I have no money / José must not see me take a tool” thought into the opening TALK-to-José conversation. That thought is private narration and must only trigger when Juan LOOKs at or attempts to PICK UP a Ferri tool/merchandise item.
 - Talking to José before that trigger begins with José's greeting and the current conversational prompt/options only. Do not reveal Clara, the potion or the theft plan prematurely.
 - Dialogue presentation is one current speaker line/question plus its available response choices. Never accumulate a transcript or require scrolling through previous turns. Replace the previous turn when advancing.
+
+## Ferri exit bust → Clara barter conversation — 29 Dec 2026
+
+- After José has physically returned, confiscated the unpaid merchandise and the item has been removed from inventory, the caught dialogue begins. Juan then explains that he wanted a proper tool to do something special for Clara.
+- José's response is now: “Clara, eh? If you want something, I need something in return.” He gives Juan a note and asks him to bring four ingredients individually, rewarding one proper tool per accepted ingredient.
+- The note's four approved cryptic clues are: “Tears of a bitter sun” (orange-blossom essence); “The blood of a grape that has grown old” (aged wine vinegar); “The bones of the sleeping sea” (coarse sea salt); “The golden sweat of a thousand workers” (honey). Ingredient identities are established as design concepts in the puzzle bible; world pickup placements and item IDs remain to be authored/verified.
+- Note-received gate: `joseIngredientNoteReceived`. The old Rosewater barter line is removed from this production dialogue; the four-item note addendum remains authoritative.
+- Shared post-bust dialogue source: `js/scene/jose-bust-dialogue.js`. Production starts it only from the Ferri exit confiscation branch, after inventory/flags are updated. Regression test added in `tests/dialogue-engine.test.mjs`.
+- Commits: dialogue `3651dd26`; production integration `14bd662d`; test `9c4d66a8`. Production inline syntax check passed (29 scripts). CI, deployment and in-game visual QA remain outstanding.
