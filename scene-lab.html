@@ -574,6 +574,7 @@ function showJoseCloseChoice(){
 }
 function openJoseConversation(){
  if(!joseDialogue)return;
+ if(flags.ferriJoseDistractionUsed){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“I think we have all the information we need from José.”');showJoseCloseChoice();return;}
  joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
  appendJoseTurn('JOSE','“Buenas, Juan. What can I do for you?”');
  showJoseChoices(0);
