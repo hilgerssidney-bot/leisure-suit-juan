@@ -302,3 +302,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Bucket + Rope let Juan collect seawater from a source whose exact location is undecided. An aquarium was floated only as an example.
 - Juan must separately extract/produce salt from the collected seawater. The extraction method and required setup are TBD.
 - Do not award or mark the salt ingredient complete merely for collecting seawater.
+
+## Ferri José stockroom route and return beat — 29 Dec 2026
+
+- José's stockroom route now follows the staff-side doorway waypoints: (535,405) → (590,405) → (680,405) → (710,365). The route ends at the doorway rather than sending him far off-screen to x=1000, so he should remain visible until he reaches the entrance and is then hidden during the five-second stockroom wait.
+- On return, José retraces the same waypoints in reverse to his original behind-counter position. The shared actor runtime now stores and follows the reverse route instead of taking a direct shortcut through the counter.
+- When José completes the return, he says: “No luck finding that, I’m afraid. Anything else?” This is shown as spoken NPC dialogue in the upper dialogue panel. Scene Lab replaces the current turn and restores the conversation choices.
+- Browser/Scene Lab visual QA is still required to confirm the route aligns with the actual door artwork and that he is not occluded too early.
