@@ -90,3 +90,16 @@ test('production loads speaker portraits for canonical José dialogue',async()=>
  assert.match(source,/speaker==='JOSE'\?'assets\/characters\/jose\/jose-idle-master-clean-alpha-v02\.png'/);
  assert.match(source,/\.dialogue-speaker-portrait/);
 });
+
+test('José only offers the four cryptic ingredients after the exit bust and Juan explains Clara',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
+ const production=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(production,/confiscateUnpaid\(items,flags\)/);
+ assert.match(production,/dialogueEngine\.start\(bustDialogue,\{flags\}\)/);
+ assert.ok(source.indexOf("caught:{")<source.indexOf("'juan-explains':"));
+ assert.ok(source.indexOf("'juan-explains':")<source.indexOf("'jose-offer':"));
+ assert.ok(source.indexOf("'jose-offer':")<source.indexOf("'ingredient-note':"));
+ for(const clue of ['Tears of a bitter sun','The blood of a grape that has grown old','The bones of the sleeping sea','The golden sweat of a thousand workers']) assert.ok(source.includes(clue));
+ assert.match(source,/joseIngredientNoteReceived:true/);
+ assert.doesNotMatch(source,/Rosewater/);
+});
