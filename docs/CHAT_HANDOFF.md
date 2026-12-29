@@ -3184,3 +3184,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab mirrors the same gate: greeting/browsing only before the pickup attempt, persuasion after it.
 - Story correction: Juan does not want to do anything for Clara and does not bring her up. After José confiscates the stolen item, Juan only says he wanted the tool. José himself suggests it might be for Clara because he has eyes for her, then offers the ingredient-for-tools exchange partly to get Juan to put in a good word.
 - Shared dialogue source updated; regression test added. Ingredient world placements remain deliberately on hold.
+
+## Corrected José introduction and Clara motive — 29 Dec 2026
+
+- Before Juan attempts to pick up any Ferri merchandise, José TALK is deliberately minimal: José greets Juan; Juan can only reply, “Hi, José. No, just browsing for now.” There is no storage/stockroom mention or persuasion tree before a pickup attempt.
+- The first PICK UP attempt on Ferri merchandise sets `ferriPickupAttempted` and displays Juan's private first-person thought about having no money and needing to keep José from seeing him take a tool. After that trigger, TALK to José opens the staged persuasion sequence and can lead to the stockroom distraction.
+- Production and Scene Lab both implement the same gate. Both pass inline JavaScript syntax parsing (30 and 15 scripts respectively).
+- Corrected the post-confiscation Clara beat: Juan does not want to do something for Clara and never volunteers that motive. He only says he wanted the tool. José is the one who suggests Clara because he has eyes for her, then offers the ingredient-for-tools deal and asks Juan to put in a good word.
+- Shared dialogue sources: `js/scene/jose-dialogue.js`, `js/scene/jose-bust-dialogue.js`. Regression test updated. Ingredient world placements remain on hold.
