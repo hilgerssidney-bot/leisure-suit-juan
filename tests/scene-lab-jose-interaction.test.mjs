@@ -26,9 +26,12 @@ test('José interaction staging targets the customer-side cash register', () => 
   assert.match(match[0], /approach:\[\{x:600,y:432\}\]/);
 });
 
-test('José TALK offers only the pre-theft stockroom distraction', () => {
-  assert.match(lab, /openJoseConversation\(\);/);
-  assert.match(lab, /Ask José to look for an exotic tool in storage/);
+test('José TALK uses a staged persuasion conversation before the stockroom request', () => {
+  assert.match(lab, /showJoseChoices\(stage=0\)/);
+  assert.match(lab, /You keep an impressive shop, José/);
+  assert.match(lab, /So the really unusual things are in the stockroom/);
+  assert.match(lab, /Something rather unusual\. I was hoping you could check for me/);
+  assert.doesNotMatch(lab, /Ask José to look for an exotic tool in storage/);
   assert.doesNotMatch(lab, /Tell me about Clara\./);
   assert.doesNotMatch(lab, /Bring me some Rosewater/);
 });
@@ -63,19 +66,10 @@ test('José stockroom route stays on the rear aisle and exits fully off-screen',
   assert.match(scenes, /waypoints:\[\{x:535,y:415\},\{x:680,y:415\},\{x:1000,y:415\}\]/);
 });
 
-test('José does not mention Clara before catching Juan; the opening narration establishes Juan has no money',()=>{
- assert.match(lab,/I have no money\. If I want one of those tools, I will have to make sure José does not see me take it\./);
- assert.doesNotMatch(lab,/Tell me about Clara\./);
- assert.doesNotMatch(lab,/unusual cocktail/);
- assert.match(lab,/Ask José to look for an exotic tool in storage/);
+test('José conversation keeps the theft motive private and only reveals it after the bust',()=>{
+ assert.doesNotMatch(lab,/I have no money\. If I want one of those tools/);
+ assert.doesNotMatch(lab,/Ask José to look for an exotic tool in storage/);
  assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
  assert.match(lab,/No\. I already went back there once\. I have work to do, amigo\./);
 });
 
-test('Scene Lab José opening keeps Clara out of the conversation until the theft is exposed',()=>{
- assert.match(lab,/I have no money\. If I want one of those tools, I will have to make sure José does not see me take it\./);
- assert.match(lab,/Ask José to look for an exotic tool in storage/);
- assert.doesNotMatch(lab,/Tell me about Clara\./);
- assert.doesNotMatch(lab,/unusual cocktail/);
- assert.match(lab,/if\(flags\.ferriToolAttempted\)/);
-});
