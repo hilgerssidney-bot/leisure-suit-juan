@@ -94,13 +94,13 @@
   draw(){
    if(!this.ctx)return;const c=this.ctx,bg=this.backgrounds[this.backgroundIndex];c.clearRect(0,0,960,540);
    if(bg?.complete&&bg.naturalWidth)c.drawImage(bg,0,0,960,540);
-   if(this.phase==='approach'||this.phase==='dismounted'||this.phase==='mounted'){
+   if(this.phase==='approach'||this.phase==='dismounted'){
     if(this.parked?.complete&&this.parked.naturalWidth){const h=220*.98,w=h*this.parked.naturalWidth/this.parked.naturalHeight;c.drawImage(this.parked,this.scooter.position.x-w/2,this.scooter.position.y-h,w,h);}
    }
-   if(this.preservedNpc&&['approach','mounted'].includes(this.phase)){const npc=this.preservedNpc,spawn=npc.def.spawn,points=this.scene.depth?.scaleByFootY||[];let depthScale=.85;if(points.length){if(spawn.y<=points[0].y)depthScale=points[0].scale;else{depthScale=points[points.length-1].scale;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(spawn.y<=b.y){const t=(spawn.y-a.y)/(b.y-a.y);depthScale=a.scale+(b.scale-a.scale)*t;break;}}}}const h=(npc.def.scale?.height||100)*(npc.def.scale?.multiplier||1)*depthScale*(this.scene.depth?.npcScaleMultiplier||1),drawY=spawn.y-10,w=h*npc.image.naturalWidth/npc.image.naturalHeight;c.drawImage(npc.image,spawn.x-w/2,drawY-h,w,h);}
+   if(this.preservedNpc&&['approach','mounted'].includes(this.phase)){const npc=this.preservedNpc,spawn=npc.def.spawn,points=this.scene.depth?.scaleByFootY||[];let depthScale=.85;if(points.length){if(spawn.y<=points[0].y)depthScale=points[0].scale;else{depthScale=points[points.length-1].scale;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(spawn.y<=b.y){const t=(spawn.y-a.y)/(b.y-a.y);depthScale=a.scale+(b.scale-a.scale)*t;break;}}}}const h=npc.def.scale?.height||245,drawY=spawn.y-10,w=h*npc.image.naturalWidth/npc.image.naturalHeight;c.drawImage(npc.image,spawn.x-w/2,drawY-h,w,h);}
    if(this.phase==='approach'||this.phase==='dismounted'){
     const sprite=this.walkFrames.length?this.walkFrames[Math.floor((root.performance?.now?.()||0)/140)%this.walkFrames.length]:null;
-    if(sprite?.complete&&sprite.naturalWidth){const h=460*.98*.81,w=h*sprite.naturalWidth/sprite.naturalHeight;c.drawImage(sprite,this.x-w/2,this.y-h,w,h);}
+    if(sprite?.complete&&sprite.naturalWidth){const h=300*this.ride.getScale(),w=h*sprite.naturalWidth/sprite.naturalHeight;c.drawImage(sprite,this.x-w/2,this.y-h,w,h);}
    }else if(['mounted','departure','transit','arrival'].includes(this.phase)){
     const h=300;
     if(this.phase==='departure'||(this.phase==='transit'&&this.stage?.direction==='left')){c.save();c.translate(this.x*2,0);c.scale(-1,1);this.ride.draw(c,{centerX:this.x,footY:this.y+((434-425)*(h/434)),height:h});c.restore();}
