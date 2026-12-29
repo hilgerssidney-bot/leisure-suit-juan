@@ -32,6 +32,28 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Convert inventory artwork to PNG
+        run: |
+          npm install --no-save sharp
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import sharp from 'sharp';
+          const dir = 'assets/inventory';
+          for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.svg'))) {
+            const source = path.join(dir, file);
+            const target = path.join(dir, file.replace(/\.svg$/, '.png'));
+            await sharp(source).resize(128, 128, { fit: 'contain' }).png().toFile(target);
+            console.log(`Converted ${source} -> ${target}`);
+          }
+          NODE
+
+      - name: Verify dialogue and inventory assets
+        run: |
+          test -f js/scene/jose-bust-dialogue.js
+          grep -q 'jose-bust-dialogue.js' index.html
+          grep -q "assets/inventory/ingredient-note.png" index.html
+          test -f assets/inventory/ingredient-note.svg
       - name: Validate Worker deployment bundle
         run: npx wrangler deploy --dry-run --outdir=/tmp/lsj-worker-dry-run
 
