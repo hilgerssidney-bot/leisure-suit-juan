@@ -630,3 +630,5 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - The Ring reward's glamour sequence must not be interrupted by the dialogue-start callback. Production passes `skipActorStart:true` when the reward choreography has already started.
 - Editor preview controls may remain editor-only, but they must be visibly separate from gameplay TALK and must not mutate story progression.
 - This module closes only the Sergio/MariCarmen dialogue orchestration divergence. It does not establish parity for the Ring/Orange transactions, actor runtime, state provider, navigation, travel or the complete interaction pipeline.
+
+- Validation: GitHub Actions run `52589032005` passed with **260 tests, 0 failures**. This verifies the current automated suite only; browser-level side-by-side interaction QA and deployment verification remain outstanding.
