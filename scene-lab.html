@@ -804,10 +804,10 @@ function performAction(hit,isKey){
  if(verb==='USE'){if(hit.use)hit.use();else say('Juan tries '+hit.name+'. Nothing changes.');return}
  if(verb==='OPEN'){
   if(hit&&hit.name==='Small metal lockbox'){say('The lockbox is firmly locked. Juan recognises it as his father’s. The keyhole looks too new for such an old box. He should keep it in mind.');return}
-  say('Juan cannot find anything on '+hit.name+' that opens.');return
+  say('I can't find anything on '+hit.name+' that opens.');return
  }
- if(verb==='CLOSE'){say('Juan cannot find anything here that closes.');return}
- if(verb==='GIVE'){say('Juan has nothing suitable to give to '+hit.name+'.');return}
+ if(verb==='CLOSE'){say('I can't find anything here that closes.');return}
+ if(verb==='GIVE'){say('I don't have anything suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){if(hit.name==='Bar door'){say('Juan gives the door a push. It does not budge. Perhaps there is another way.')}else say('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){say('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
