@@ -411,7 +411,10 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
  const scooterRideScaleInput=scaleEditor.querySelector('#scooter-ride-scale'),scooterRideScaleValue=scaleEditor.querySelector('#scooter-ride-scale-value'),scooterRidePreview=scaleEditor.querySelector('#scooter-ride-preview'),scooterRideCtx=scooterRidePreview?.getContext('2d');
  if(!scooterRideScaleInput||!scooterRideScaleValue||!scooterRidePreview||!scooterRideCtx)throw new Error('Scooter ride scale controls failed to render in Character Scale panel.');
- const scooterRideFrames=Array.from({length:8},(_,i)=>{const image=new Image();image.src=assetUrl('assets/patinette/juan-patinette-ride-'+String(i+1).padStart(2,'0')+'.png');return image;});
+ const scooterRideStatus=document.createElement('p');scooterRideStatus.className='scale-note';scooterRideStatus.textContent='Loading ride frames…';scooterRidePreview.insertAdjacentElement('afterend',scooterRideStatus);
+ const scooterRidePaths=LSJPatineteRideAnimation?.CANONICAL_FRAME_PATHS;
+ if(!Array.isArray(scooterRidePaths)||scooterRidePaths.length!==8)throw new Error('Canonical scooter ride frame paths are unavailable in Scene Lab.');
+ const scooterRideFrames=scooterRidePaths.map(path=>{const image=new Image();image.onload=()=>{const ready=scooterRideFrames.filter(frame=>frame.complete&&frame.naturalWidth).length;scooterRideStatus.textContent='Ride preview: '+ready+'/8 frames loaded.';};image.onerror=()=>{scooterRideStatus.textContent='Could not load '+path+' from the game asset store.';};image.src=assetUrl(path);return image;});
  let scooterRideFrame=0,scooterRideLast=0;
  function drawScooterRidePreview(now){if(now-scooterRideLast>100){scooterRideFrame=(scooterRideFrame+1)%8;scooterRideLast=now;}scooterRideCtx.clearRect(0,0,320,220);const img=scooterRideFrames[scooterRideFrame];if(img.complete&&img.naturalWidth){const h=190*(Number(scooterRideScaleInput.value)/100),w=h*img.naturalWidth/img.naturalHeight;scooterRideCtx.drawImage(img,(320-w)/2,210-h,w,h);}requestAnimationFrame(drawScooterRidePreview);}
  requestAnimationFrame(drawScooterRidePreview);
