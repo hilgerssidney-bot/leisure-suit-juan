@@ -3063,3 +3063,9 @@ Juan will use the Bucket and Rope together to lower the bucket into a water sour
 ## Salt ingredient clarification — 27 Dec 2026
 
 Correction to the previous note: Juan needs **salt** for the potion, not seawater. Bucket + Rope are used to collect seawater from a location still TBD (aquarium was only an example). He must then extract the salt from that seawater in a separate puzzle step. Extraction method/setup remains undecided. Seawater is an intermediate material, not the finished ingredient.
+
+## Dialogue UX and Ferri timing — 29 Dec 2026
+
+- Dialogue UI must show only the current speaker's line/question and the available response choices. It must not accumulate a scrollable transcript. Advance by replacing the current turn.
+- Do not reveal Juan's “I have no money / José must not see me take a tool” private thought when TALKing to José. Trigger it only when Juan LOOKs at or attempts to PICK UP Ferri merchandise/tool stock.
+- The initial José conversation should begin with José's greeting and current response options. Clara/potion story details remain gated until the established theft-bust sequence.
