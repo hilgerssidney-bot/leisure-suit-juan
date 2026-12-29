@@ -3360,3 +3360,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Fix: explicitly call `runtimeSceneActors.talk('ferri-interior','jose',performance.now())` immediately before starting the scripted retrieval route. `talk()` clears ambient walking/path, then `roundTrip()` can reliably start. The `onArrive` callback still starts the canonical `LSJJoseBustDialogue`; if route start unexpectedly fails, existing immediate fallback remains.
 - Production commit `bbccb3742aa75ffde2a19f6f031f3398aff2db43`; regression test commit `a86bd099f17f50cfec1300ef0198fe7a827f58ec`.
 - All 31 inline scripts in `index.html` pass syntax parsing. Browser/Scene Lab QA and Worker deployment are pending. Test exact scenario: carry unpaid screwdriver, attempt Ferri exit, José walks over and retrieves it, then the dialogue starts automatically with the ingredient exchange and note.
+
+## New NPC: Reyes — 29 Dec 2026
+
+- Reyes is a newly approved NPC concept, documented in docs/NPC_BIBLE.md.
+- Canon: 65 years old, short, glasses, exactly one tooth, black clothing, grey stubble. Constantly begs for money, claiming it is for food, but actually wants to gamble.
+- No scene location, backstory beyond this, dialogue, quest function, sprite or implementation has been decided. Do not invent these. Next chat should preserve this canon and ask before expanding the character or creating assets.
