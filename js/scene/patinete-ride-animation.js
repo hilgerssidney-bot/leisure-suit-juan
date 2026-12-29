@@ -6,11 +6,13 @@
     'assets/patinette/juan-patinete-ride-'+String(index+1).padStart(2,'0')+'.png'
   ));
   class RideAnimation{
-    constructor({frames=CANONICAL_FRAME_PATHS,frameDurationMs=DEFAULT_FRAME_DURATION_MS,imageFactory=()=>new Image()}={}){
+    constructor({frames=CANONICAL_FRAME_PATHS,frameDurationMs=DEFAULT_FRAME_DURATION_MS,scale=0.9,imageFactory=()=>new Image()}={}){
       if(!Array.isArray(frames)||frames.length!==8||frames.some(path=>typeof path!=='string'||!path.trim()))throw new Error('Exactly eight valid ride frame paths are required');
       if(!Number.isFinite(frameDurationMs)||frameDurationMs<=0)throw new Error('frameDurationMs must be a positive number');
       if(typeof imageFactory!=='function')throw new Error('imageFactory must be a function');
       this.images=frames.map(path=>{const image=imageFactory();image.src=path;return image;});
+      if(!Number.isFinite(scale)||scale<=0||scale>2)throw new Error('scale must be between 0 and 2');
+      this.scale=scale;
       this.frameDurationMs=frameDurationMs;
       this.elapsedMs=0;
       this.frameIndex=0;
@@ -28,7 +30,7 @@
       if(![centerX,footY,height].every(Number.isFinite)||height<=0)throw new Error('centerX, footY and positive height are required');
       const image=this.images[this.frameIndex];
       if(!image||!image.complete||!(image.naturalWidth||image.width)||!(image.naturalHeight||image.height))return false;
-      const scaledHeight=height*.9;
+      const scaledHeight=height*this.scale;
       // Keep every ride frame inside the same destination box. Individual PNGs can have
       // slightly different canvas proportions, which otherwise makes Juan pulse in size.
       const maxAspect=this.images.reduce((max,frame)=>{
@@ -40,6 +42,8 @@
       context.drawImage(image,centerX-width/2,footY-scaledHeight,width,scaledHeight);
       return true;
     }
+    setScale(scale){if(!Number.isFinite(scale)||scale<=0||scale>2)throw new Error('scale must be between 0 and 2');this.scale=scale;return this.scale;}
+    getScale(){return this.scale;}
     getFrameIndex(){return this.frameIndex;}
     getReadyFrameCount(){return this.images.filter(image=>image.complete&&(image.naturalWidth||image.width)>0).length;}
   }
