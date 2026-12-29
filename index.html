@@ -192,6 +192,8 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
 });
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+// Warm José's idle/walk/talk sprites before Ferri is ever entered, preventing late actor pop-in.
+const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
 if(flags.sergioDeparted)runtimeSceneActors.setHidden('outside-juans-garden','sergio',true);
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
