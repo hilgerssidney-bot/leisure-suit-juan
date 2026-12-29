@@ -632,3 +632,11 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - This module closes only the Sergio/MariCarmen dialogue orchestration divergence. It does not establish parity for the Ring/Orange transactions, actor runtime, state provider, navigation, travel or the complete interaction pipeline.
 
 - Validation: GitHub Actions run `52589032005` passed with **260 tests, 0 failures**. This verifies the current automated suite only; browser-level side-by-side interaction QA and deployment verification remain outstanding.
+
+
+## Shared NPC actor choreography
+
+- Canonical NPCs that are part of Production gameplay must use the shared RuntimeSceneActors module in Scene Lab as well as Production. Do not create a second gameplay animation/state pipeline for an NPC in Scene Lab.
+- Actor rendering must preserve canonical sprite frames, scale, facing, depth ordering, clip behaviour and animation timing. Scene Lab may retain clearly labelled editor-only previews, but previews must not replace or alter the gameplay actor runtime.
+- Shared actor runtime operations include talk, walk-off, scripted sequences, glamour transformations, hit testing and repeatable reset. Host renderers may call shared per-actor drawing to preserve their own depth-sort pipeline.
+- Inventory/quest transactions must use one shared implementation for consumption, rewards and persistent flags. Production and Scene Lab must not independently implement the same puzzle outcome.

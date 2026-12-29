@@ -74,7 +74,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("sceneScale('npc')"));
   assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
   assert.ok(html.includes('const maricarmenSprite=maricarmenDef?.sprite||{}'));
-  assert.ok(html.includes("loadMariFrames(maricarmenSprite.idleFrames,'gardening')"));
+  assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
   assert.ok(sceneData.includes('glamourWalkFrames:{right:Array.from'));
   assert.ok(sceneData.includes('bikiniWalkFrames:{right:Array.from'));
   assert.ok(html.includes("function pauseMaricarmen(mode)"));
@@ -86,18 +86,18 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("loadMariFrames(maricarmenSprite.glamourWalkFrames?.right"));
   assert.ok(html.includes("loadMariFrames(maricarmenSprite.bikiniWalkFrames?.left"));
   assert.ok(html.includes("phase:'bikini-to-door'"));
-  assert.ok(html.includes("const mariHidden=maricarmen.walkPreview?.phase==='hidden-wait'"));
+  
   assert.ok(html.includes("maricarmenWalkTest.addEventListener('click'"));
-  assert.ok(html.includes('async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}'));
-  assert.ok(html.includes('async function openSergioConversation(){if(!sergioActive())return;await dialogueDataReady;npcDialogueRuntime.startSergio();}'));
+  assert.ok(html.includes('async function openMariCarmenConversation({skipActorStart=false}={}){await dialogueDataReady;npcDialogueRuntime.startMariCarmen({skipActorStart});}'));
+  assert.ok(html.includes("async function openSergioConversation(){const actor=runtimeSceneActors.load('outside-juans-garden').find(item=>item.def.id==='sergio');if(!actor||actor.hidden)return;await dialogueDataReady;npcDialogueRuntime.startSergio();}"));
   assert.ok(!html.includes('TEST: Sergio walk-off'));
-  assert.ok(html.includes("if(maricarmen.glamour)return"));
+  
   assert.ok(html.includes("pauseMaricarmen(verb)"));
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
   assert.ok(html.includes("verbs:['LOOK','TALK']"));
-  assert.ok(html.includes('const MARICARMEN_FRAME_MS=maricarmenSprite.frameMs||180'));
+  
   assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
-  assert.ok(html.includes("loadActorFrames(sergioDef?.sprite.walkFrames,'Sergio walk')"));
+  
   assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
   assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
   assert.ok(html.includes("bobiAuthored?.roaming?.minTravel||55"));
@@ -107,8 +107,8 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('readyNigelFrames[nigel.walkFrame%readyNigelFrames.length]'));
   assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
-  assert.ok(html.includes('maricarmenSprite.gardeningPauseFrame??5'));
-  assert.ok(html.includes('maricarmenSprite.gardeningPauseMs||5000'));
+  assert.ok(sceneData.includes('gardeningPauseFrame:5'));
+  assert.ok(sceneData.includes('gardeningPauseMs:5000'));
   assert.ok(html.includes("let activeSpeaker='JUAN';Object.values(maricarmenPortraits).forEach(image=>image.addEventListener('load'"));
   assert.ok(html.includes("activeSpeaker=name;const isBobi="));
   assert.ok(sceneData.includes('MariCarmen is tending the flowers. She pauses, glances over at Juan, then returns to her work shortly.'));
@@ -119,7 +119,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
   assert.ok(!sceneData.includes('id:"el-pirata"'),'El Pirata must not be registered in Scene Lab');
-  assert.ok(html.includes("const flipSergio=sergio.mode==='talk'?false:sergio.facing==='left'"));
+  
   assert.ok(sceneData.includes('interactionPoints:[{x:540,y:470},{x:560,y:490}]'));
 });
 
@@ -147,4 +147,28 @@ test('Scene Lab character hotspot LOOK text is sourced from canonical character 
 test('Ferri José is exposed as a canonical LOOK/TALK hotspot in Scene Lab',()=>{
  const source=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
  assert.match(source,/rect\("jose","José",370,175,120,150,[\s\S]*?\["LOOK","TALK"\]/);
+});
+
+
+test('MariCarmen and Sergio use the same shared actor runtime and rendering path as Production',()=>{
+ assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
+ assert.ok(html.includes("runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now())"));
+ assert.ok(html.includes("runtimeSceneActors.talk('juans-garden','maricarmen',performance.now())"));
+ assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));
+ assert.ok(html.includes('maricarmen.walkPreview'),'the editor-only preview remains separate from gameplay choreography');
+ assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
+ assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my'));
+ assert.ok(!html.includes('sergio.mode'));
+ assert.ok(!html.includes('sergioWalkFrames'));
+ assert.ok(!html.includes('maricarmenFrames'));
+});
+
+
+test('Scene Lab and Production share Ring and Orange progression transactions',()=>{
+ assert.ok(html.includes('<script src="js/scene/progression-transactions.js"></script>'));
+ assert.ok(html.includes('LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags})'));
+ assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));
+ assert.ok(html.includes("runtimeSceneActors.walkOff('outside-juans-garden','sergio',performance.now())"));
+ const production=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(production.includes('LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags})'));
 });
