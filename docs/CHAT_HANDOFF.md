@@ -3069,3 +3069,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Dialogue UI must show only the current speaker's line/question and the available response choices. It must not accumulate a scrollable transcript. Advance by replacing the current turn.
 - Do not reveal Juan's “I have no money / José must not see me take a tool” private thought when TALKing to José. Trigger it only when Juan LOOKs at or attempts to PICK UP Ferri merchandise/tool stock.
 - The initial José conversation should begin with José's greeting and current response options. Clara/potion story details remain gated until the established theft-bust sequence.
+
+## José stockroom route and return dialogue update — 29 Dec 2026
+
+- Replaced the overshooting Ferri stockroom route ending at x=1000 with the staff-side doorway route (535,405) → (590,405) → (680,405) → (710,365). José should only disappear when he reaches the stockroom doorway, then wait five seconds.
+- Shared `roundTrip` now retraces outbound waypoints in reverse on the return leg, rather than taking a direct path through the counter, and returns José to his original position/facing.
+- On return, José says: “No luck finding that, I’m afraid. Anything else?” Production routes this through NPC dialogue; Scene Lab updates the current dialogue turn and restores the response choices.
+- Commits: route `54483c6d`, adapter `f3d19dc0`, production callback `a65cc777`, runtime return path `8e5e0595`, Scene Lab return turn `60d05d78` / follow-up `aba4b60c`.
+- Still requires automated workflow verification and in-game visual QA against the actual doorway/counter art.
