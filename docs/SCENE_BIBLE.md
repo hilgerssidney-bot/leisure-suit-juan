@@ -329,3 +329,8 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Added a regression test for note gating and the registered icon set. Production inline syntax check passed (29 scripts). Item pickup scene placements / inventory IDs for the four ingredients still need their own authored gameplay integration; icons alone do not create pickup interactions.
 - Commits: icons `26e3cd4f`, `4c7ab840`, `952c4ac5`, `3ffc909a`, `49b07e84`, `9508a123`, `6d63fd35`, `79d9ec4b`, `5a6af397`, `fa3331de`, `e088d978`; inventory integration `8e3e6088`; test `4acedb05`.
 - Automated validation, deployment and in-game visual QA remain outstanding.
+
+## José confiscation approach position — 29 Dec 2026
+
+- When José retrieves unpaid Ferri merchandise from Juan, his approach destination is now fixed at `(300,415)`, immediately to the right of the Ferri bucket (hotspot bounds x225–277, ground approach x300,444). This replaces the player-relative `x-70` / `x-45` route that could send José too far left depending on Juan's exit position.
+- The caught dialogue still starts on José's arrival at the destination. Production syntax and visual route QA need confirmation in-game.
