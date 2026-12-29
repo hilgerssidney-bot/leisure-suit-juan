@@ -3077,3 +3077,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - On return, José says: “No luck finding that, I’m afraid. Anything else?” Production routes this through NPC dialogue; Scene Lab updates the current dialogue turn and restores the response choices.
 - Commits: route `54483c6d`, adapter `f3d19dc0`, production callback `a65cc777`, runtime return path `8e5e0595`, Scene Lab return turn `60d05d78` / follow-up `aba4b60c`.
 - Still requires automated workflow verification and in-game visual QA against the actual doorway/counter art.
+
+## Ferri theft timing bug fix — 29 Dec 2026
+
+- Root cause: production render loop forced José hidden whenever `ferriJoseDistractionUsed` was true, even during his return leg. Pickup actions only checked that persistent flag, not his current position/sequence phase.
+- Removed permanent hide override. Runtime visibility now controls the actor: visible while walking out, hidden only during the stockroom wait, visible again while returning.
+- Added `requiresActorAway` to all six Ferri merchandise pickup actions. Shared adapter now permits the pickup only when José is actually hidden in scripted phase `wait`; the distraction flag by itself is insufficient.
+- Production and Scene Lab pass the live actor-state predicate. Regression tests cover both rejection when José is back and success only during the hidden wait.
+- Commits: adapter `7b4b333d`, scene data `aed92e05`, production `a81955d7`, Scene Lab `55857ca8`, tests `eb2615fe`.
+- Automated validation/deployment and in-game visual QA still required.
