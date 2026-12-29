@@ -770,3 +770,9 @@ Copy this section for each new NPC.
 - Added a branching conversation with several player responses at each turn. Reyes claims he needs money for food, refuses the offer of actual food, and indirectly hints at numbers, luck, a little opportunity and a better week without explicitly confessing to gambling. Added comic character beats about his one tooth, empty pockets and luck taking the wrong bus.
 - The real lottery ticket exchange is deliberately not implemented in this conversation yet. The Ferri coupon still needs a separately defined conversion route; do not treat the coupon as a valid ticket.
 - Production commit `d6bf2ada7d641db08f8b1fe916374d3b1cf4e400`. All 32 inline scripts in `index.html` pass syntax parsing. Scene Lab has not yet been aligned to this branching Reyes conversation; next step should add the same dialogue flow there or route both environments through shared dialogue data.
+
+## Reyes save/load persistence fix — 29 Dec 2026
+
+- User reported Reyes disappears after saving and loading. `saveGame()` already serializes story `flags`, including `reyesAppeared`, but `loadGame()` only restored Sergio's hidden state and did not reapply Reyes's visibility.
+- Fix in `index.html`: immediately after restoring saved flags, set Ferri exterior Reyes hidden state to `!flags.reyesAppeared`. This reconstructs his one-time appearance correctly after load.
+- Commit `f34fe018bda8c7d3757d02985c40216c29a601ac`. All 32 inline scripts pass syntax parsing. Requires in-game save/load QA, especially save after first foot exit from Ferri and load while in another scene.
