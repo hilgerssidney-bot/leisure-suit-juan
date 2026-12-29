@@ -223,3 +223,17 @@ test('José uses an expanded clip only while walking to and from the Ferri stock
  actors.roundTrip('ferri-interior','jose',0,{waypoints:[{x:535,y:405},{x:590,y:405},{x:680,y:405},{x:710,y:365}],hideDuringWait:true},1000);
  assert.ok(actor.scriptedSequence);
 });
+
+test('shared actor runtime can reset an actor after a Scene Lab test sequence',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const actor=actors.load('room')[0];actor.x=88;actor.y=91;actor.hidden=true;actor.walkingOff=true;actor.talkUntil=4000;
+ assert.equal(actors.reset('room','dog'),1);
+ assert.equal(actor.x,50);assert.equal(actor.y,50);assert.equal(actor.hidden,false);assert.equal(actor.walkingOff,false);assert.equal(actor.talkUntil,0);
+});
+test('shared actor runtime draws one actor using its canonical sprite and scale',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const calls=[],ctx={save(){},restore(){},translate(){},scale(){},drawImage:(...args)=>calls.push(args)};
+ assert.equal(actors.drawActor(ctx,'room','dog',()=>1,0),true);
+ assert.equal(calls.length,1);assert.equal(calls[0][0].src,'/idle.png');assert.equal(calls[0][3],20);
+ assert.equal(actors.drawActor(ctx,'room','missing',()=>1,0),false);
+});
