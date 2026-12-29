@@ -184,3 +184,13 @@ test('Ferri waste bin is scenery only and only the coupon is collectible',()=>{
  assert.match(scenes,/"pickup-ferri-lottery-coupon":\{type:"pickup",item:"Lottery Ticket Coupon"/);
  assert.doesNotMatch(scenes,/"pickup-ferri-bucket":/);
 });
+
+test('Ferri coupon hotspot stays hidden until the waste bin has been inspected',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const scenes=readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ assert.match(production,/ferri-interior'&&!flags\.ferriWasteBinInspected\)excluded\.push\('ferri-lottery-coupon'\)/);
+ assert.match(production,/hit\.id==='ferri-bucket'\)\{flags\.ferriWasteBinInspected=true/);
+ assert.match(production,/'Lottery Ticket Coupon':'assets\/lottery-ticket-coupon\.png'/);
+ assert.match(scenes,/rect\("ferri-bucket","Waste bin"[\s\S]*?\["LOOK"\]/);
+ assert.match(scenes,/rect\("ferri-lottery-coupon"/);
+});
