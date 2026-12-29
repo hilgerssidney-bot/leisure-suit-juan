@@ -3325,3 +3325,14 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - GitHub Pages deployment run `52566004963`: completed successfully. The follow-up callback cleanup commit is `a5c53a58458f647a082ae4f12ee02775f4ea2675`.
 - The Cloudflare Worker production deployment has **not** been run or verified. The Worker workflow is manual; do not claim the live game has this update until that deployment is performed and its version is checked.
 - Scope warning: this closes the José/Ferri gameplay divergence. It does not yet prove total parity across every NPC, puzzle, travel system, scene interaction and state transition. The next development task is a full Scene Lab vs Production parity audit, moving remaining Lab-only gameplay/dialogue into shared modules.
+
+
+## Full Scene Lab ↔ Production parity audit — 29 Dec 2026
+
+- Added `docs/SCENE_LAB_PARITY_AUDIT.md` based on a fresh comparison of current `main` source: `index.html`, `scene-lab.html`, `data/scenes/scenes.js`, `data/dialogue/dialogues.js` and shared runtime modules.
+- Confirmed the José/Ferri work is only one parity slice. Scene Lab still uses bespoke Sergio and MariCarmen TALK handlers; the Lab Sergio walk-off and MariCarmen glamour controls are test actions, not the same gameplay flow as Production.
+- Production uses canonical dialogue data, persistent gameplay state and patinete runtime integration. Scene Lab has a separate local test-state model and separate interaction/actor loops. Save-slot UI may differ, but state transitions and game outcomes may not.
+- Both pages load shared navigation/hotspot/action/exit modules, but the remaining inline gameplay handlers and separate runtime loops mean global parity is not established.
+- Required next sequence: shared interaction coordinator; shared dialogue orchestration; shared progression/state transactions; shared actor choreography; shared travel/transition runtime; outcome-based parity regression tests.
+- Documentation gap confirmed on current `main`: `docs/MASTER_PROJECT.md` and `docs/CHARACTER_BIBLE.md` are absent at the agreed paths. Existing `NPC_BIBLE.md`, `SCENE_BIBLE.md`, `PRODUCTION_RULEBOOK.md`, `CHAT_HANDOFF.md` and `PUZZLE_PLOT_BIBLE.md` were located. Do not claim missing docs were reviewed or invent their canon.
+- This audit is a recorded baseline, not a completed parity fix. No global parity claim and no deployment claim.

@@ -621,3 +621,14 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Regression tests must assert that both Production and Scene Lab load and invoke the same gameplay modules for the affected mechanic. Tests must cover outcomes, not merely matching source strings.
 - Save-slot controls and editor publishing controls are interface capabilities, not gameplay rules; their UI may differ while game-state semantics remain shared.
 - No change is complete until the same interaction sequence has been validated in both runtimes.
+
+
+## Scene Lab parity audit — 29 Dec 2026
+
+- The full source audit is recorded in `docs/SCENE_LAB_PARITY_AUDIT.md`.
+- Confirmed remaining divergence: Scene Lab still has bespoke Sergio and MariCarmen conversation handlers. Production uses canonical `LSJDialogueData` and the shared `DialogueEngine`; Scene Lab's Sergio handler exposes a TEST walk-off, while MariCarmen's handler exposes a TEST glamour action instead of the canonical Ring-gated dialogue.
+- Production uses persistent runtime gameplay state and the actual player save/load path. Scene Lab uses local test flags/items/score. The UI distinction is allowed, but gameplay state transitions must be shared through a disposable test-state provider.
+- Production integrates the patinete runtime; Scene Lab's inspected gameplay loop does not show the same integration. This remains an explicit audit/migration item.
+- Both pages load several shared adapters, but their interaction, movement and actor loops remain separate. Shared imports alone do not prove equal outcomes.
+- Do not mark global parity complete until the audit's migration sequence and outcome-based cross-host regression suite are complete.
+
