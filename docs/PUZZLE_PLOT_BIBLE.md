@@ -562,3 +562,11 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Reyes refuses food offers. His stated hardship story should remain a cover; dialogue hints at luck, numbers and a small stake without directly spelling out gambling too early.
 - Reyes accepts the real lottery ticket in exchange for his black outer clothes. He then walks away in the lingerie and suspenders he had been wearing underneath.
 - This is an approved comic character/puzzle beat. The coupon redemption location/process, exact ticket acquisition, Reyes location, and any later use for the black clothes are undecided. Do not invent these links or implement a guessed redemption path.
+
+## Reyes — first appearance trigger and placement (29 Dec 2026)
+
+- Scene: Ferri · Exterior.
+- Position: directly in front of the yellow garden hose in the left display window, approximately logical scene coordinate (270,425), subject to sprite/grounding visual QA.
+- Trigger: first foot exit from Ferri interior only. Do not show Reyes on Juan's initial scooter arrival at Ferri.
+- Persist his presence on subsequent visits until the established lottery-ticket-for-black-clothes exchange; after that exchange, he leaves in lingerie and suspenders.
+- Implementation still requires a Reyes sprite/portrait and a runtime one-time flag/activation path. Do not use a placeholder character asset.
