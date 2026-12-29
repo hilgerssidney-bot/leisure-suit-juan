@@ -3492,3 +3492,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User reported the Scene Lab scooter ride scale was not saved when exporting. Root cause: slider only changed preview and was not included in the scene depth draft/publish payload; renderScaleEditor also reset it to hardcoded preview default.
 - `depth.scooterRideScale` now stores the selected value per scene, defaults to 0.9, updates the preview and schedules Cloudflare draft autosave, is included in scene publish payload, and is restored when the scale editor renders. The existing all-cloud-drafts export includes the full `depth` object, so it now exports the ride scale as well.
 - Commit `19eee3ba2dff311949dd022612fe89ded08a7a7c`. 23 inline scripts pass syntax checks. Verify cloud save/export and confirm production runtime consumes the published field before treating it as a live game setting.
+
+## Production scooter ride scale connection — 29 Dec 2026
+
+- `index.html` now applies the active scene's published `depth.scooterRideScale` to `patineteRideAnimation.setScale()` during rendering, defaulting to 0.9 when absent. Standing/walking Juan continues using the independent actor scale.
+- `worker.js` now validates optional scooter ride scale in the 0.5–1.3 range and persists it in both scale draft and published depth. Scene Lab manual cloud save/load now includes the value, in addition to the autosave, publish and all-drafts export paths.
+- Commits: gameplay `0ad22ec3d6c6bd3496de41912f34068264f5d566`; Worker `47782dc5177abbdfc1ff27f0043c56e89f5a099f`; Scene Lab `68ed4c8a27fc00c0c425785f5021aa84dad011ea`.
+- Index inline scripts (33) and Scene Lab inline scripts (23) pass syntax checks. Worker deployment/CI and in-game browser QA are not yet confirmed. Worker change must deploy before Scene Lab's scale API accepts and persists `scooterRideScale`.
