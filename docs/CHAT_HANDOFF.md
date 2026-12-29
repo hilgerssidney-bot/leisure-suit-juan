@@ -3391,3 +3391,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added transaction tests and actor runtime reset/per-actor draw tests. Cross-host wiring assertions are in tests/scene-lab-hotspot-consumer.test.mjs.
 - Validation and deployment are pending. Do not mark the changes live until CI and the relevant Pages deployment have been confirmed.
 - Remaining parity work: other NPCs, Bóbi/Nigel runtime unification, interaction coordination, travel and full outcome-based cross-host regression coverage. Global Scene Lab/Production parity is not complete.
+
+
+## Deployment confirmation — shared NPC actor/progression slice — 29 Dec 2026
+
+- PR #15 merged to main as 532c9ef1cddbb69cecea03a96be1d91c9a0512b2.
+- Post-merge Scene Lab validation run 52593837576 passed: 270 tests, 270 passed, 0 failed.
+- GitHub Pages deployment run 52593837600 completed successfully. Published site: https://hilgerssidney-bot.github.io/leisure-suit-juan/
+- PR #14 was closed as superseded by PR #15; its transaction changes were reimplemented on the current main base and merged as part of PR #15.
+- No Cloudflare Worker code or bindings were changed by this slice. Vercel reported its known build-rate-limit status, but that did not prevent the successful GitHub Pages deployment.
+- Global Scene Lab/Production gameplay parity remains incomplete. Continue with the remaining NPCs, Bóbi/Nigel runtime, shared interaction coordination, travel and cross-host outcome tests.
