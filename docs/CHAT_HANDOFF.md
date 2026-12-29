@@ -3504,3 +3504,7 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - User screenshot showed mounted Juan on the scooter still too large although Scene Lab scale saved/published. Root cause: actual patinete travel overlay (`js/scene/patinete-game-runtime.js`) creates a separate `RideAnimation` instance and never passed the published scene's `depth.scooterRideScale`; it therefore always used constructor default 0.9. The regular scene renderer's scale connection did not control this overlay.
 - `PatineteGameRuntime.start()` now reads `scene.depth.scooterRideScale` (fallback 0.9) and passes it as `scale` when constructing the mounted ride animation. Commit `eb7deef524ba6461fdc29e21f882d00dce4c8688`. Runtime file passes syntax parse. Deployment and in-game visual QA pending.
+
+## Scooter mounted rider visual scale correction — 29 Dec 2026
+
+- User confirmed mounted rider still too large. Inspection found `patinete-game-runtime.js` was still passing a hardcoded base height `460*.98*.81` (~365px) into RideAnimation; the Scene Lab multiplier was then applied on top, so 90% still yielded ~329px. Changed base mounted ride height to 300px; slider now applies proportionally (90% => 270px). This is separate from the standing sprite and from the per-scene multiplier. Commit `5c658ec44144e7dcddba127a800833883db3709a`. Syntax parse passed; deploy and visual QA pending.
