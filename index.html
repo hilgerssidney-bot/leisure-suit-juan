@@ -416,7 +416,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  return true;
 }
 function useInventoryItem(item,hit){
- if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose'){say('José: “Hombre, can’t you read a simple note?”','JOSÉ',hit.sprite?.portraits?.talk);return;}
+ if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose'&&flags.joseIngredientNoteReceived){say('José: “Hombre, can’t you read a simple note?”','JOSÉ',hit.sprite?.portraits?.talk);return;}
  const transaction=LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags});
  if(transaction.handled){
   if(transaction.type==='ring-given'){selectedItem=null;runtimeGameplayState.state.set('inventory',items);runtimeGameplayState.state.set('flags',{...flags});runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue({skipActorStart:true});return;}
