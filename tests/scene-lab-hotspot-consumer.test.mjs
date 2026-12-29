@@ -74,7 +74,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("sceneScale('npc')"));
   assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
   assert.ok(html.includes('const maricarmenSprite=maricarmenDef?.sprite||{}'));
-  assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
+  assert.ok(html.includes('new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl})'));
   assert.ok(sceneData.includes('glamourWalkFrames:{right:Array.from'));
   assert.ok(sceneData.includes('bikiniWalkFrames:{right:Array.from'));
   assert.ok(html.includes("function pauseMaricarmen(mode)"));
@@ -96,7 +96,12 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
   assert.ok(html.includes("verbs:['LOOK','TALK']"));
   
-  assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
+  assert.ok(!html.includes('function updateBobi('));
+  assert.ok(!html.includes('function updateNigel('));
+  assert.ok(!html.includes('bobiHitTest('));
+  assert.ok(!html.includes('nigelHitTest('));
+  assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
+  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
   
   assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
   assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
@@ -151,7 +156,7 @@ test('Ferri José is exposed as a canonical LOOK/TALK hotspot in Scene Lab',()=>
 
 
 test('MariCarmen and Sergio use the same shared actor runtime and rendering path as Production',()=>{
- assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
+ assert.ok(html.includes('new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl})'));
  assert.ok(html.includes("runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now())"));
  assert.ok(html.includes("runtimeSceneActors.talk('juans-garden','maricarmen',performance.now())"));
  assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));
