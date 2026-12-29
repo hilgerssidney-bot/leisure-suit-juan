@@ -124,3 +124,10 @@ test('reward tool icons are registered without creating ingredient pickups',asyn
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  for(const [item,file] of [['Rope','rope.svg'],['Scissors','scissors.svg'],['Carving tool','carving-tool.svg']]) assert.ok(source.includes("'"+item+"':'assets/inventory/"+file+"'"));
 });
+
+test('production speaker portrait runtime uses cropped framing for Juan and Jose',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(source,/const isJose=String\(name\)\.toUpperCase\(\)==='JOSE'/);
+ assert.match(source,/portrait\.style\.objectFit='cover'/);
+ assert.match(source,/\(isJuan\|\|isJose\)\?'50% 8%'/);
+});
