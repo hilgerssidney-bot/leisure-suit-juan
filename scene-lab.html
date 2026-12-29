@@ -154,6 +154,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/navigation.js"></script>
 <script src="data/scenes/scenes.js?v=20261220-patinette-tree-side-v2"></script>
 <script src="js/scene/jose-dialogue.js"></script>
+<script src="js/scene/jose-retry-dialogue.js"></script>
 <script src="data/dialogue/dialogues.js"></script>
 <script>
 (()=>{
@@ -574,7 +575,8 @@ function showJoseCloseChoice(){
 }
 function openJoseConversation(){
  if(!joseDialogue)return;
- if(flags.ferriJoseDistractionUsed){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“I think we have all the information we need from José.”');showJoseCloseChoice();return;}
+ if(flags.ferriToolAttempted){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“José has already helped me once. I can\'t ask him to leave again.”');showJoseCloseChoice();return;}
+ if(flags.ferriJoseDistractionUsed){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn('JUAN','“Are you sure there is nothing there? Could you please have another look?”');const choices=document.createElement('div');choices.className='dialogue-choices';const retry=document.createElement('button');retry.type='button';retry.textContent='Ask José to check once more';retry.addEventListener('click',()=>{choices.remove();appendJoseTurn('JOSE','“Está bien, Juan. One more look. But this is the last time.”');const counter=hotspots[scene].find(item=>item.id==='ferri-counter');const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,()=>{appendJoseTurn('JOSE','“No luck finding that, I’m afraid. Anything else?”');showJoseCloseChoice();},callbacks.onArrive||null),say:()=>{}});if(result.requestDialogue){appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\\s*/,'')||'I will check the stockroom.');}else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go again.');showJoseCloseChoice();}});choices.append(retry);const close=document.createElement('button');close.type='button';close.textContent='Never mind';close.addEventListener('click',()=>{joseDialogue.setAttribute('aria-hidden','true');});choices.append(close);joseDialogue.append(choices);return;}
  joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
  appendJoseTurn('JOSE','“Buenas, Juan. What can I do for you?”');
  showJoseChoices(0);
