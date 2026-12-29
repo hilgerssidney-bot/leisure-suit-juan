@@ -743,3 +743,10 @@ Copy this section for each new NPC.
 3. Reyes rejects food offers and subtly hints at wanting luck/a chance rather than a meal.
 4. Juan gives Reyes the real ticket.
 5. Reyes trades away his black outer clothes and leaves in the lingerie and suspenders he wore underneath.
+
+## Reyes — Ferri exterior placement (29 Dec 2026)
+
+- Reyes is positioned outside Ferri, standing directly in front of the yellow garden hose displayed in the shop window (user-provided exterior reference image).
+- He is absent on Juan's first arrival by patinete/scooter.
+- He appears from the first time Juan exits Ferri on foot after entering the shop. This is a one-time story appearance, not an arrival-on-scooter spawn.
+- Approximate logical 960×540 scene placement from the supplied 1098×600 reference: x≈270, foot y≈425, to be visually tuned against the final Reyes sprite and scene floor. Do not treat this estimate as final pixel-perfect coordinates.
