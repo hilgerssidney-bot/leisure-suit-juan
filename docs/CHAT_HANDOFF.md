@@ -3235,3 +3235,40 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The exchange now stays Clara-free at this stage. José says he wants something in return and gives Juan the four-ingredient note. The four cryptic clue lines match the existing inventory note LOOK description. Ingredient identities/locations remain undecided; do not add location/puzzle solutions yet.
 - The final note acknowledgement sets `joseIngredientNoteReceived`; the Production dialogue engine `onEnd` hook adds `Ingredient note` to inventory once, persists flags, and refreshes the HUD. The note can then be LOOKed at to read all four clue lines. Tool reward sequence remains Crowbar, Rope, Scissors, Carving tool, pending ingredients and locations.
 - Updated both canonical `js/scene/jose-bust-dialogue.js` and the inline fallback in `index.html` to keep wording aligned. Regression test added in `tests/scene-lab-jose-interaction.test.mjs`. Production inline scripts pass syntax parsing (30 scripts). CI runs queued; live Worker deployment and in-game visual QA are still pending.
+
+## Current handoff checkpoint — 29 Dec 2026, Ferri bust follow-through
+
+### Latest implementation commits
+- `js/scene/jose-bust-dialogue.js`: `b5b6245986861212526c8b1f51a7ad3429492c90` first removed the premature Clara reference; subsequent wording alignment commit `bf4aa956291c33920c7f9e75c17771ef68fb499e` restored the four cryptic clue lines so the spoken note matches the existing inventory LOOK description.
+- `index.html`: `ddd342bb59e6a2c83b4b1c8b0f39732e6790e9c1` aligned the inline fallback dialogue; `b59cedb0551f80253cd335807523aada82b4788b` aligned the four spoken clue lines.
+- `tests/scene-lab-jose-interaction.test.mjs`: `14070068d154fbff6ef7199e91cc5fd0f5c9746c` adds a regression test for the confiscation-to-note sequence. It currently has at least one assertion mismatch because the clue lines were restored after the test was authored; update the test to assert the exact four clue lines and no Clara mention.
+- Docs updated: `docs/NPC_BIBLE.md` commit `de2f66726c394b2083b0521a62eeea4fc359c833`; `docs/PUZZLE_PLOT_BIBLE.md` commit `cc23a3053d38d857d50fc4aca2f23b22d1417e54`; this handoff is being updated now.
+
+### Confirmed current code path
+- Production exit handling removes unpaid Ferri merchandise from inventory, refreshes inventory/HUD, then routes José toward Juan using `runtimeSceneActors.roundTrip(..., hideDuringWait:false, ..., onArrive)`. The arrival callback starts the bust dialogue. Do not alter José's retrieval route to address the earlier disappearance: the user confirmed that disappearance was fixed by resolving the JavaScript dialogue error.
+- The dialogue engine's `onEnd` handler checks `joseIngredientNoteReceived`, adds `Ingredient note` once, persists flags and refreshes the HUD. The final note acknowledgement choice sets that flag.
+- The note LOOK description already contains four cryptic clues. Ingredient identities and locations are deliberately undecided. Do not author ingredient pickup locations or puzzle solutions yet.
+- Tool reward order remains Crowbar → Rope → Scissors → Carving tool. The actual four ingredient-to-tool delivery implementation is not yet complete.
+- Clara is intentionally absent from this early exchange. The later reveal belongs after all four ingredients have been delivered, not during the initial confiscation conversation.
+
+### Validation / deployment state (important)
+- Production `index.html`: all 30 inline scripts passed `new Function` syntax parsing after the recent edits. This is syntax-only, not browser QA.
+- GitHub Actions validation run `52561250836` failed. The job reports 262 tests, 245 pass, 17 fail. Failures include numerous older assertions in dialogue portrait, inventory icon, Scene Lab route, and runtime tests, plus the new test's clue wording mismatch. Fetch the complete job log and triage each failure; do not assume all 17 are caused by this change.
+- Worker deployment run `52561250945` was cancelled. No claim that these latest changes are live. The Worker deployment is manual via `workflow_dispatch` with `deploy_production=true` (see prior deployment notes above).
+- No visual browser QA has been performed for the complete live sequence. User should not be asked to test until validation is green and the intended Worker version is deployed.
+
+### Immediate next steps for the next chat
+1. Fetch current `main` versions of `index.html`, `js/scene/jose-bust-dialogue.js`, `tests/scene-lab-jose-interaction.test.mjs`, and the deploy workflow before editing.
+2. Fix the new regression assertion to expect the four clue lines exactly and assert Clara is absent. Re-run the workflow and diagnose all remaining failures rather than masking them.
+3. Inspect workflow trigger/configuration. Confirm whether a new validation run has been started by the latest documentation commit; if not, trigger the supported validation path.
+4. Only after validation passes, manually dispatch Worker deployment with production confirmation. Verify the deployed Worker version/commit.
+5. Perform browser QA of the exact user-facing sequence: take one Ferri item while José is away; attempt a second trip and confirm refusal; leave with the unpaid item; José retrieves it; both characters remain visible; bust dialogue begins automatically; Juan accepts the note; note appears once in inventory with PNG icon; LOOK at note shows the same four clues. Also verify the tool inventory PNG assets are actually emitted by the Worker build.
+6. Update this handoff again with exact test/deploy run IDs and visual QA results.
+
+### Do not regress
+- José must not be sent to storage again after a tool has been stolen.
+- If Juan fails to take an item on the first stockroom trip, use the short second-look retry; do not restart the persuasion dialogue.
+- Do not show the Clara motive during the initial shop conversation or bust exchange.
+- Keep conversation in the upper floating dialogue overlay; LOOK descriptions remain in the lower text/status area.
+- Keep Juan's first-person thoughts and responses. Do not let Juan appear to speak José's lines.
+- Keep PNG inventory references and the build-time SVG→PNG conversion. Audit actual generated assets before claiming complete coverage.
