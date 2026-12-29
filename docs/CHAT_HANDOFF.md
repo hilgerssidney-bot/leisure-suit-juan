@@ -3424,5 +3424,5 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR #16 merged to main as `61c1968f724a924ebaf1683da86f670f62728cfd`.
 - Validation workflow #922 succeeded: 271 tests passed, 0 failed.
 - Scene Lab's independent Bóbi/Nigel movement, animation, drawing and hit-test pipelines are removed. Both hosts now consume the shared canonical actor runtime and the same pause/resume and side-approach behaviour.
-- No Cloudflare Worker code or bindings changed. Vercel continues to report its known build-rate-limit failure. A new GitHub Pages deployment run has not yet been confirmed for this merge, so do not claim the live site contains this slice until the Pages workflow is checked.
+- No Cloudflare Worker code or bindings changed. Vercel continues to report its known build-rate-limit failure. GitHub Pages deployment runs #2339 (merge commit) and #2340 (handoff-doc follow-up) were both cancelled before deployment. Do not claim the live site contains this slice; a successful Pages deployment and browser QA are still required.
 - Browser-level visual QA of Bóbi and Nigel in Bedroom, Living Room and Garden remains outstanding. Global Scene Lab/Production parity remains incomplete; next migration work is the shared interaction coordinator and remaining gameplay divergences.
