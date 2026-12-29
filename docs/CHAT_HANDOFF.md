@@ -3147,3 +3147,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Once `ferriJoseDistractionUsed` is set when José starts his first stockroom trip, TALK TO José no longer opens the persuasion tree in either Production or Scene Lab. Juan instead says: “I think we have all the information we need from José.” Scene Lab displays the same line in its conversation panel and offers only Close.
 - Regression assertion added to `tests/scene-lab-jose-interaction.test.mjs` for both runtime entry points. Production and Scene Lab source remain separate presentation surfaces but share the same one-time flag gate.
 - Ingredient pickup placements are still deliberately not implemented: the Puzzle Plot Bible explicitly records exact world locations as TBD, and the canonical scene set has no Supermercado Olandi or aquarium scene. Do not silently add invented locations. Ask the user to assign the four ingredients to existing scenes or approve a new scene/placement plan before authoring pickup hotspots.
+
+## Reward tools, speaker portrait crop and first-person thoughts — 29 Dec 2026
+
+- Per user instruction, ingredient pickup implementation is on hold until proper world locations are decided. Do not create ingredient pickups or scene placements yet.
+- Added and registered inventory icons for the remaining José reward tools: Rope, Scissors and Carving tool. Crowbar already had a registered icon. No ingredient pickup or reward chain has been introduced by this change.
+- Production speaker portraits previously used `object-fit:contain`, showing full-body source art. Updated lower-left speaker portrait and floating dialogue speaker portrait to crop with `object-fit:cover` and head-focused positioning, matching Scene Lab's head-and-shoulders treatment.
+- Changed Juan's internal thought/status phrasing from third person to first person where encountered (e.g. “I can't…”). Keep internal thoughts in Juan's first-person voice in future dialogue.
+- Production (29 inline scripts) and Scene Lab (14 inline scripts) pass syntax parsing after the changes. Regression tests added for portrait crop and reward tool icon registration. Visual/browser QA and current deployment verification remain outstanding.
+- Commits: Rope icon `1a5b4c7a`; Scissors icon `56a7fc61`; Carving tool icon `d9f61de0`; production UI/icons `8e621c75` then syntax correction `ed142e27`; Scene Lab first-person `e8defed6` then syntax correction `351c3521`; tests `166eeef4`.
