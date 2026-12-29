@@ -551,7 +551,7 @@ function showJoseChoices(stage=0){
    const result=runtimeSceneActions.execute(sceneIds[scene],'fake-request-jose',{hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,setFlags:values=>Object.assign(flags,values),runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,()=>{appendJoseTurn('JOSE','“No luck finding that, I’m afraid. Anything else?”');showJoseChoices(0);},callbacks.onArrive||null),say:()=>{}});
    if(result.requestDialogue){
     appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
-    appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\\s*/,'')||'I will check the stockroom.');
+    appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'')||'I will check the stockroom.');
    }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');showJoseChoices(2);}
    else appendJoseTurn('JOSE','“I will check the stockroom.”');
   });
