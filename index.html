@@ -387,7 +387,7 @@ function performAction(hit,isKey){
   }
  }
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,sayStatus:sayLook,runActorSequence:sequence=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs),setFlags:values=>Object.assign(flags,values),say});
+  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,sayStatus:sayLook,runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,callbacks.onComplete||null,callbacks.onArrive||null),setFlags:values=>Object.assign(flags,values),say});
   if(result.handled)return;
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else sayLook('That does not seem to open.');return}
