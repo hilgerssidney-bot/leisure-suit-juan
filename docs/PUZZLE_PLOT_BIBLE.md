@@ -570,3 +570,10 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Trigger: first foot exit from Ferri interior only. Do not show Reyes on Juan's initial scooter arrival at Ferri.
 - Persist his presence on subsequent visits until the established lottery-ticket-for-black-clothes exchange; after that exchange, he leaves in lingerie and suspenders.
 - Implementation still requires a Reyes sprite/portrait and a runtime one-time flag/activation path. Do not use a placeholder character asset.
+
+## Reyes first conversation implementation — 29 Dec 2026
+
+- Production now routes TALK on Reyes in `ferri-exterior` to `startReyesConversation()` instead of the generic one-line NPC response.
+- Added a branching conversation with several player responses at each turn. Reyes claims he needs money for food, refuses the offer of actual food, and indirectly hints at numbers, luck, a little opportunity and a better week without explicitly confessing to gambling. Added comic character beats about his one tooth, empty pockets and luck taking the wrong bus.
+- The real lottery ticket exchange is deliberately not implemented in this conversation yet. The Ferri coupon still needs a separately defined conversion route; do not treat the coupon as a valid ticket.
+- Production commit `d6bf2ada7d641db08f8b1fe916374d3b1cf4e400`. All 32 inline scripts in `index.html` pass syntax parsing. Scene Lab has not yet been aligned to this branching Reyes conversation; next step should add the same dialogue flow there or route both environments through shared dialogue data.
