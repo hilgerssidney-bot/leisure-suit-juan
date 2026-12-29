@@ -208,7 +208,7 @@ test('Ferri Interior hotspots follow the visible shop layout and expose a proper
   const hit=byId(id);assert.ok(hit, id+' hotspot exists');assert.ok(hit.verbs.includes('PICK UP'),id+' can be picked up');assert.ok(hit.actions['PICK UP'],id+' has a pickup action');
  }
  assert.equal(byId('ferri-bucket').name,'Waste bin');
- assert.deepEqual(byId('ferri-bucket').verbs,['LOOK']);
+ assert.equal(byId('ferri-bucket').verbs.join(','),'LOOK');
  assert.ok(byId('ferri-lottery-coupon').actions['PICK UP']);
  assert.deepEqual(Object.keys(ferri.actions).filter(id=>id.startsWith('pickup-ferri-')).length,6);
  assert.equal(ferri.states.stockroomDoor.initial,'closed');
