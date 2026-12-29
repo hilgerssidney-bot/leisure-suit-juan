@@ -37,13 +37,12 @@ test('José TALK uses a staged persuasion conversation before the stockroom requ
 });
 
 test('José and Juan dialogue turns are presented sequentially with matching speaker portraits', () => {
-  assert.match(lab, /function showJoseChoices\(\)/);
+  assert.match(lab, /function showJoseChoices\(stage=0\)/);
   assert.match(lab, /appendJoseTurn\('JUAN'/);
   assert.match(lab, /appendJoseTurn\('JOSE'/);
   assert.match(lab, /image\.src=speaker==='JUAN'\?portraitJuan\.src:portraitJose\.src/);
-  assert.match(lab, /openJoseConversation\(joseDef\?\.interaction\?\.talk\|\|/);
-  assert.match(lab, /textContent='Ask José to look for an exotic tool in storage'/);
-  assert.match(lab, /textContent='Continue'/);
+  assert.match(lab, /openJoseConversation\(\);/);
+  assert.match(lab, /You keep an impressive shop, José/);
 });
 
 test('José dialogue floater includes speaker portraits, labelled turns and embedded response choices', () => {
