@@ -212,3 +212,14 @@ test('scene actor preload resolves only after its complete sprite set is ready',
  assert.equal(loaded[0].idle.complete,true);
  assert.equal(loaded[0].walk[0].naturalWidth,100);
 });
+
+test('José uses an expanded clip only while walking to and from the Ferri stockroom',()=>{
+ const scene={id:'ferri-interior',size:{width:960,height:540},characters:[{id:'jose',enabled:true,spawn:{x:430,y:415},sprite:{idle:'idle.png',walkFrames:['walk.png']},clip:{x:215,y:0,width:430,height:265},scriptedClip:{x:215,y:0,width:550,height:420},scale:{height:260}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='ferri-interior'?scene:null},assetUrl:p=>p,ImageCtor:FakeImage});
+ const actor=actors.load('ferri-interior')[0];
+ assert.equal(actor.def.clip.width,430,'normal standing clip keeps José behind the counter');
+ assert.equal(actor.def.scriptedClip.width,550,'scripted clip extends past the calendar to the stockroom doorway');
+ assert.equal(actor.def.scriptedClip.height,420,'scripted clip includes his full body while walking');
+ actors.roundTrip('ferri-interior','jose',0,{waypoints:[{x:535,y:405},{x:590,y:405},{x:680,y:405},{x:710,y:365}],hideDuringWait:true},1000);
+ assert.ok(actor.scriptedSequence);
+});
