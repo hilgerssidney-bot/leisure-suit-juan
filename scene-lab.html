@@ -672,7 +672,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  }
 
  for(const actor of runtimeSceneActors.load(sceneId).filter(actor=>!actor.hidden)){
-  actors.push({footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,(footY)=>characterScale(footY)*sceneScale('npc'),now);}});
+  actors.push({footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
  }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
