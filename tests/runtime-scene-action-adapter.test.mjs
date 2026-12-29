@@ -92,7 +92,7 @@ test('Ferri hardware-store pickups enter inventory once and stockroom door toggl
  const adapter=new Adapter({sceneRegistry:registry}),messages=[],inventory=[],flags={ferriJoseDistractionUsed:true};
  const isOpen=(scene,key)=>flags[key]==='open';
  const setOpen=(scene,key,value)=>{flags[key]=value?'open':'closed';return value;};
- const pick=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isOpen,setOpen,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),addScore:()=>{},setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
+ const pick=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isOpen,setOpen,isActorAway:()=>true,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),addScore:()=>{},setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
  assert.equal(pick.pickedUp,true);
  assert.deepEqual(inventory,['Adjustable Wrench']);
  assert.equal(flags.ferriWrenchTaken,true);
@@ -144,4 +144,15 @@ test('José refuses another stockroom request once Juan has taken Ferri merchand
  assert.equal(result.blockedByFlag,'ferriToolAttempted');
  assert.equal(started,0);
  assert.match(messages[0],/No time for another trip to the stockroom/);
+});
+
+test('Ferri merchandise cannot be stolen after José returns, even though the distraction flag remains set',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),messages=[],inventory=[],flags={ferriJoseDistractionUsed:true};
+ const result=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isActorAway:()=>false,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
+ assert.equal(result.blocked,true);assert.equal(result.reason,'actor-not-away');assert.deepEqual(inventory,[]);assert.equal(flags.ferriWrenchTaken,undefined);
+});
+test('Ferri merchandise can only be stolen during José hidden stockroom wait',()=>{
+ const adapter=new Adapter({sceneRegistry:registry}),messages=[],inventory=[],flags={ferriJoseDistractionUsed:true};
+ const result=adapter.execute('ferri-interior','pickup-ferri-wrench',{hit:{name:'Adjustable wrench'},flags,isActorAway:()=>true,hasItem:item=>inventory.includes(item),addItem:item=>inventory.push(item),setFlags:values=>Object.assign(flags,values),say:m=>messages.push(m)});
+ assert.equal(result.pickedUp,true);assert.deepEqual(inventory,['Adjustable Wrench']);
 });
