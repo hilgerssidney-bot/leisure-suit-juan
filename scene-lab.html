@@ -250,6 +250,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   '<div class="scale-actions"><input id="scale-cloud-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Upload Manager password" style="min-width:190px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scale-cloud-load">LOAD CLOUD SCALE</button><button type="button" id="scale-cloud-save">SAVE TO CLOUD</button><button type="button" id="cloud-export-all">EXPORT ALL CLOUD DRAFTS</button></div>'+
   '<p id="scale-cloud-status" class="scale-note" role="status">Scale changes are temporary until saved to the protected Cloudflare scene draft.</p>'+
   '<p class="scale-note">Save stores Juan and NPC multipliers per scene in Cloudflare. It does not change canonical GitHub scene data or player saves.</p>';
+  '<div class="scale-row"><label for="scooter-ride-scale">SCOOTER RIDE</label><input id="scooter-ride-scale" type="range" min="50" max="130" step="1" value="90"><output id="scooter-ride-scale-value">90%</output></div><canvas id="scooter-ride-preview" width="320" height="220" style="display:block;width:100%;max-width:320px;height:auto;background:#17101e;border:1px solid #87643e"></canvas><p class="scale-note">Live preview of the eight-frame ride cycle. This control adjusts the preview; production remains at 90% until a tested scale is deliberately committed.</p>' +
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
 
  const scenePublishPanel=document.createElement('section');scenePublishPanel.id='scene-publish-panel';
@@ -408,6 +409,13 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
 
 
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
+ const scooterRideScaleInput=scaleEditor.querySelector('#scooter-ride-scale'),scooterRideScaleValue=scaleEditor.querySelector('#scooter-ride-scale-value'),scooterRidePreview=scaleEditor.querySelector('#scooter-ride-preview'),scooterRideCtx=scooterRidePreview.getContext('2d');
+ const scooterRideFrames=Array.from({length:8},(_,i)=>{const image=new Image();image.src=assetUrl('assets/patinette/juan-patinette-ride-'+String(i+1).padStart(2,'0')+'.png');return image;});
+ let scooterRideFrame=0,scooterRideLast=0;
+ function drawScooterRidePreview(now){if(now-scooterRideLast>100){scooterRideFrame=(scooterRideFrame+1)%8;scooterRideLast=now;}scooterRideCtx.clearRect(0,0,320,220);const img=scooterRideFrames[scooterRideFrame];if(img.complete&&img.naturalWidth){const h=190*(Number(scooterRideScaleInput.value)/100),w=h*img.naturalWidth/img.naturalHeight;scooterRideCtx.drawImage(img,(320-w)/2,210-h,w,h);}requestAnimationFrame(drawScooterRidePreview);}
+ requestAnimationFrame(drawScooterRidePreview);
+ scooterRideScaleInput.addEventListener('input',()=>{scooterRideScaleValue.textContent=scooterRideScaleInput.value+'%';});
+
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
  function renderScaleEditor(){const def=currentSceneDefinition();if(!def)return;const juan=Math.round(sceneScale('juan')*100),npc=Math.round(sceneScale('npc')*100);juanScaleInput.value=String(juan);npcScaleInput.value=String(npc);scaleEditor.querySelector('#juan-scale-value').textContent=juan+'%';scaleEditor.querySelector('#npc-scale-value').textContent=npc+'%';scaleEditor.querySelector('#scale-scene-name').textContent=def.id.toUpperCase();}
  function updateSceneScale(kind,value){const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth[kind==='npc'?'npcScaleMultiplier':'actorScaleMultiplier']=value/100;renderScaleEditor();}
