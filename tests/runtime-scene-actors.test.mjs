@@ -204,3 +204,11 @@ test('scripted NPC routes invoke arrival callbacks before the return leg',()=>{
  assert.equal(arrived,true);
  assert.equal(actors.load('callback')[0].scriptedSequence.phase,'wait');
 });
+
+test('scene actor preload resolves only after its complete sprite set is ready',async()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const loaded=await actors.preload('room');
+ assert.equal(loaded.length,1);
+ assert.equal(loaded[0].idle.complete,true);
+ assert.equal(loaded[0].walk[0].naturalWidth,100);
+});
