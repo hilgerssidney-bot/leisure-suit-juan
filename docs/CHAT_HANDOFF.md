@@ -3325,3 +3325,17 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - GitHub Pages deployment run `52566004963`: completed successfully. The follow-up callback cleanup commit is `a5c53a58458f647a082ae4f12ee02775f4ea2675`.
 - The Cloudflare Worker production deployment has **not** been run or verified. The Worker workflow is manual; do not claim the live game has this update until that deployment is performed and its version is checked.
 - Scope warning: this closes the José/Ferri gameplay divergence. It does not yet prove total parity across every NPC, puzzle, travel system, scene interaction and state transition. The next development task is a full Scene Lab vs Production parity audit, moving remaining Lab-only gameplay/dialogue into shared modules.
+
+## Shared NPC dialogue runtime — 29 Dec 2026
+
+- Added `js/scene/npc-dialogue-runtime.js`, now loaded by both Production and Scene Lab.
+- Both hosts now use the same published dialogue loader and the same Sergio/MariCarmen dialogue gate implementation.
+- Sergio uses the canonical Sergio dialogue tree and is blocked after `sergioCardIssued` in both hosts.
+- MariCarmen uses the same refusal line until `mariCarmenRingGiven`, then starts the canonical branching dialogue tree in both hosts.
+- Removed the Scene Lab bespoke Sergio and MariCarmen TALK menu/test-dialogue handlers. Editor-only MariCarmen animation preview remains a separate preview control; it is not the TALK response.
+- Production's Ring reward retains control of the glamour actor sequence and explicitly tells the shared dialogue runtime not to interrupt that choreography.
+- Added `tests/npc-dialogue-runtime.test.mjs` for shared gates, canonical dialogue starts, published data loading and host wiring; added it to the Scene Lab validation workflow.
+- This is the first runtime parity slice after the audit, not global gameplay parity. The Ring reward transaction, Orange-for-card transaction, actor state/choreography, inventory/state provider and broader interaction pipeline still need to move into shared runtime modules. Scene Lab currently does not yet execute the complete Production reward paths.
+- CI must pass before this slice is considered validated. No deployment claim until the relevant Pages/Worker deployment is verified.
+
+- Validation result: GitHub Actions run `52589032005` completed successfully. The Scene Lab validation suite reports **260 tests passed, 0 failed** after correcting the initial syntax/test-expectation failures.
