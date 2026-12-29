@@ -25,6 +25,7 @@
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
     const rideScale=Number.isFinite(scene.depth?.scooterRideScale)?scene.depth.scooterRideScale:0.9;
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path)),scale:rideScale});
+    this.ride.setScale(rideScale);
     await Promise.all([...this.backgrounds,this.parked,...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
    }catch(error){this.starting=false;this.onError(error);this.onStatus(error.message||String(error));throw error;}
    this.starting=false;this.active=true;this.onLock();
