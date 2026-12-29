@@ -238,6 +238,8 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>def.id==='jose'});
+// Warm José's idle/walk/talk sprites before the Ferri scene is shown.
+const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const exitEditor=new LSJExitEditor.SceneExitEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
 const avoidEditor=new LSJSceneAvoidEditor.SceneAvoidEditor({canvas:c,view,scenes:LSJSceneData,onStatus:message=>say(message)});
