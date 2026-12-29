@@ -632,3 +632,10 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - This module closes only the Sergio/MariCarmen dialogue orchestration divergence. It does not establish parity for the Ring/Orange transactions, actor runtime, state provider, navigation, travel or the complete interaction pipeline.
 
 - Validation: GitHub Actions run `52589032005` passed with **260 tests, 0 failures**. This verifies the current automated suite only; browser-level side-by-side interaction QA and deployment verification remain outstanding.
+
+
+## Shared gameplay transaction authority
+
+- Inventory consumption, reward grants and persistent quest-flag mutations for a gameplay transaction must be implemented once in a shared runtime module used by both Production and Scene Lab.
+- Scene Lab must not simulate a different gameplay outcome for the same item/target interaction. Host-specific rendering and actor choreography may remain separate only while explicitly tracked as parity gaps; they must not alter transaction results.
+- Regression tests must assert both hosts load the same transaction module and cover prerequisites, consumption, rewards, duplicate prevention and exact persistent flag values.
