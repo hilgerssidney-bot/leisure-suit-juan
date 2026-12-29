@@ -487,3 +487,9 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Juan uses the Bucket and Rope together to collect **seawater** from a source/location still TBD (an aquarium was only an example, not a decision).
 - Seawater is an intermediate material. Juan must then extract/produce the salt from that seawater before he has the actual recipe ingredient.
 - The salt-extraction method, equipment, scene and interaction are all TBD. Do not treat collecting seawater as completing the salt ingredient, and do not invent an evaporation setup or other process until designed.
+
+## Ferri thought timing and dialogue presentation correction — 29 Dec 2026
+
+- Do not put Juan's “I have no money / José must not see me take a tool” thought into the opening TALK-to-José conversation. That thought is private narration and must only trigger when Juan LOOKs at or attempts to PICK UP a Ferri tool/merchandise item.
+- Talking to José before that trigger begins with José's greeting and the current conversational prompt/options only. Do not reveal Clara, the potion or the theft plan prematurely.
+- Dialogue presentation is one current speaker line/question plus its available response choices. Never accumulate a transcript or require scrolling through previous turns. Replace the previous turn when advancing.
