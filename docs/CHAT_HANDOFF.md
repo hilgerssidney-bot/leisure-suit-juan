@@ -3141,3 +3141,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added a regression test for note gating and the registered icon set. Production inline syntax check passed (29 scripts). Item pickup scene placements / inventory IDs for the four ingredients still need their own authored gameplay integration; icons alone do not create pickup interactions.
 - Commits: icons `26e3cd4f`, `4c7ab840`, `952c4ac5`, `3ffc909a`, `49b07e84`, `9508a123`, `6d63fd35`, `79d9ec4b`, `5a6af397`, `fa3331de`, `e088d978`; inventory integration `8e3e6088`; test `4acedb05`.
 - Automated validation, deployment and in-game visual QA remain outstanding.
+
+## José stockroom conversation one-time lock — 29 Dec 2026
+
+- Once `ferriJoseDistractionUsed` is set when José starts his first stockroom trip, TALK TO José no longer opens the persuasion tree in either Production or Scene Lab. Juan instead says: “I think we have all the information we need from José.” Scene Lab displays the same line in its conversation panel and offers only Close.
+- Regression assertion added to `tests/scene-lab-jose-interaction.test.mjs` for both runtime entry points. Production and Scene Lab source remain separate presentation surfaces but share the same one-time flag gate.
+- Ingredient pickup placements are still deliberately not implemented: the Puzzle Plot Bible explicitly records exact world locations as TBD, and the canonical scene set has no Supermercado Olandi or aquarium scene. Do not silently add invented locations. Ask the user to assign the four ingredients to existing scenes or approve a new scene/placement plan before authoring pickup hotspots.
