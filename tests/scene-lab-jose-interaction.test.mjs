@@ -84,3 +84,9 @@ test('Production and Scene Lab both load the canonical José persuasion dialogue
   assert.ok(lab.includes(phrase), 'Scene Lab dialogue diverged: '+phrase);
  }
 });
+
+test('José conversation closes after his first stockroom trip in both runtimes',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(production,/function startJoseConversation\(\)\{if\(flags\.ferriJoseDistractionUsed\)\{dialogueEngine\.showLine\('JUAN','I think we have all the information we need from José\.'\)/);
+ assert.match(lab,/if\(flags\.ferriJoseDistractionUsed\)\{joseDialogue\.replaceChildren\(\);joseDialogue\.setAttribute\('aria-hidden','false'\);appendJoseTurn\('JUAN','“I think we have all the information we need from José\.”'\)/);
+});
