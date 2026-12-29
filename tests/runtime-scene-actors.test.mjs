@@ -120,6 +120,14 @@ test('walk-off actors leave the screen without being snapped back onto the walka
  assert.equal(actors.hitTest('yard',actor.x,actor.y-5,()=>1),null,'a departed actor must no longer be interactive');
 });
 
+test('shared actor pause stops roaming and resumes with an authored idle delay',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage,random:()=>.9});
+ const actor=actors.load('room')[0];actor.walking=true;actor.path=[{x:90,y:90}];
+ assert.equal(actors.setPaused('room','dog',true,1000),true);assert.equal(actor.walking,false);assert.equal(actor.paused,true);
+ actors.update('room',99999,navigator);assert.equal(actor.x,50);
+ assert.equal(actors.setPaused('room','dog',false,2000),true);assert.equal(actor.paused,false);assert.equal(actor.nextAt,3800);
+});
+
 test('actor filter lets Scene Lab use the shared renderer without duplicating specialized preview actors',()=>{
  const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='room'?{...scene,characters:[...scene.characters,{id:'jose',enabled:true,spawn:{x:430,y:415},sprite:{idle:'jose.png'}}]}:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage,actorFilter:def=>def.id==='jose'});
  assert.deepEqual(Array.from(actors.load('room'),a=>a.def.id),['jose']);
