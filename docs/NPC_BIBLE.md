@@ -639,3 +639,9 @@ Copy this section for each new NPC.
 - Note-received gate: `joseIngredientNoteReceived`. The old Rosewater barter line is removed from this production dialogue; the four-item note addendum remains authoritative.
 - Shared post-bust dialogue source: `js/scene/jose-bust-dialogue.js`. Production starts it only from the Ferri exit confiscation branch, after inventory/flags are updated. Regression test added in `tests/dialogue-engine.test.mjs`.
 - Commits: dialogue `3651dd26`; production integration `14bd662d`; test `9c4d66a8`. Production inline syntax check passed (29 scripts). CI, deployment and in-game visual QA remain outstanding.
+
+## José stockroom conversation one-time lock — 29 Dec 2026
+
+- Once `ferriJoseDistractionUsed` is set when José starts his first stockroom trip, TALK TO José no longer opens the persuasion tree in either Production or Scene Lab. Juan instead says: “I think we have all the information we need from José.” Scene Lab displays the same line in its conversation panel and offers only Close.
+- Regression assertion added to `tests/scene-lab-jose-interaction.test.mjs` for both runtime entry points. Production and Scene Lab source remain separate presentation surfaces but share the same one-time flag gate.
+- Ingredient pickup placements are still deliberately not implemented: the Puzzle Plot Bible explicitly records exact world locations as TBD, and the canonical scene set has no Supermercado Olandi or aquarium scene. Do not silently add invented locations. Ask the user to assign the four ingredients to existing scenes or approve a new scene/placement plan before authoring pickup hotspots.
