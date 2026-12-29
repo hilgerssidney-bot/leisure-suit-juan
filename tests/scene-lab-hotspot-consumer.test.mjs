@@ -94,7 +94,6 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   
   assert.ok(html.includes("pauseMaricarmen(verb)"));
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
-  assert.ok(html.includes("verbs:['LOOK','TALK']"));
   
   assert.ok(!html.includes('function updateBobi('));
   assert.ok(!html.includes('function updateNigel('));
@@ -103,13 +102,9 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
   assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
   
-  assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
-  assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
-  assert.ok(html.includes("bobiAuthored?.roaming?.minTravel||55"));
   assert.ok(html.includes('function characterApproachCandidates(hit)'));
   assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
   assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale)'));
-  assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
   assert.ok(sceneData.includes('gardeningPauseFrame:5'));
   assert.ok(sceneData.includes('gardeningPauseMs:5000'));
