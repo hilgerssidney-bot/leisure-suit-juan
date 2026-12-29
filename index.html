@@ -378,7 +378,7 @@ function performAction(hit,isKey){
       const bustDialogue={...LSJJoseBustDialogue,nodes:Object.fromEntries(Object.entries(LSJJoseBustDialogue.nodes).map(([id,node])=>[id,{...node,text:node.text.replace('{confiscated}',confiscated.join(', ')),portrait:node.speaker==='JOSE'?josePortraitPath:node.portrait}]))};
       dialogueEngine.start(bustDialogue,{flags});
      };
-     const started=runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),{waypoints:[{x:x-70,y:y},{x:x-45,y:y}],hideDuringWait:false},450,()=>{},()=>{
+     const started=runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),{waypoints:[{x:300,y:415}],hideDuringWait:false},450,()=>{},()=>{
       startCaughtDialogue();
      });
      if(!started)startCaughtDialogue();
