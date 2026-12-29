@@ -3204,3 +3204,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause: the pickup-attempt gate compared `hit.name` (e.g. scene display label `Adjustable wrench`) to the ledger merchandise labels (`Adjustable Wrench`, etc.). Case/wording mismatch meant `ferriPickupAttempted` never became true, so TALK to José stayed on the greeting/browsing dialogue instead of opening the persuasion route.
 - Production and Scene Lab now detect the Ferri merchandise pickup attempt by stable hotspot IDs: `ferri-adjustable-wrench`, `ferri-pliers`, `ferri-screwdrivers`, `ferri-paint-tin`, `ferri-bucket`, and `ferri-rope`. The gate runs before the pickup action adapter, so Juan's private thought and the later José persuasion dialogue unlock reliably regardless of display-name capitalization.
 - Regression test added. Production and Scene Lab inline JavaScript syntax parsing passed. Browser gameplay QA and deployment verification remain outstanding.
+
+## José dialogue speaker correction — 29 Dec 2026
+
+- Fixed the persuasion conversation data: dialogue nodes now display José's prompts as the current spoken line, while Juan's lines appear only as selectable response choices. Previously the persuasion node was marked `speaker:'JUAN'` and contained Juan's own line, making him appear to answer himself.
+- Added regression coverage for José speaker ownership across the persuasion, compliment and request nodes.
