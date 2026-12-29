@@ -135,7 +135,7 @@ test('production speaker portrait runtime uses cropped framing for Juan and Jose
 
 test('José speaker portrait is cropped from the top edge',async()=>{
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(source.includes('portrait.style.objectPosition')&&source.includes("isJose?'50% 0%'"));
+ assert.ok(source.includes('object-fit:cover')&&source.includes('object-position:50% 8%'));
 });
 
 test('dialogue response choices include Juan portrait and readable label',()=>{
