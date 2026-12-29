@@ -1121,3 +1121,10 @@ Last reconciled: 2026-12-27
 - [x] Restore explicit Brass key to Bedroom door action dispatch while preserving `roomkey` gate. Deployed in `f553e91e`.
 - [ ] Browser QA: test bedroom door OPEN while locked, OPEN after Brass key pickup, Brass key USE on door, and interaction approaches around bedroom furniture and doors.
 - [ ] Investigate existing unrelated CI failures: patinete ride-animation foot-anchor expectation and Ferri hardware-store pickup/stockroom state test.
+
+## José bust runtime guard and inventory PNG correction — 29 Dec 2026
+
+- Production `index.html` now resolves the José bust dialogue through `window.LSJJoseBustDialogue` with an inline fallback. This prevents an uncaught ReferenceError if the external `js/scene/jose-bust-dialogue.js` global is unavailable at runtime. The external canonical dialogue file remains included in the script sequence.
+- Inventory references for Ferri tools and José's reward tools point to `.png` paths. The Worker deployment workflow `.github/workflows/deploy-worker.yml` already converts every `assets/inventory/*.svg` source into a 128×128 PNG using Sharp before the Worker dry-run/deploy. Keep the `.png` references; do not switch them back to SVG. Source SVGs remain authoring inputs only.
+- Inline JavaScript syntax check: all 30 scripts in `index.html` parse successfully. GitHub Pages push workflows were queued for the code commits, but the game in the user's screenshot is the Cloudflare Worker. Worker deployment is manual (`workflow_dispatch`, `deploy_production` defaults false) and has NOT been run from this session. Production Worker visual QA remains pending.
+- Some older non-Ferri inventory entries still reference PNG paths not present in the repository (Orange, Ring, Crowbar, Patinete card); inventory artwork coverage needs a separate asset audit. Do not claim every inventory item has a valid PNG until those are supplied/created and checked.
