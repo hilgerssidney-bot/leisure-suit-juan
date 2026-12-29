@@ -526,3 +526,9 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Production and Scene Lab both implement the same gate. Both pass inline JavaScript syntax parsing (30 and 15 scripts respectively).
 - Corrected the post-confiscation Clara beat: Juan does not want to do something for Clara and never volunteers that motive. He only says he wanted the tool. José is the one who suggests Clara because he has eyes for her, then offers the ingredient-for-tools deal and asks Juan to put in a good word.
 - Shared dialogue sources: `js/scene/jose-dialogue.js`, `js/scene/jose-bust-dialogue.js`. Regression test updated. Ingredient world placements remain on hold.
+
+## Defer José's Clara motive and fix production speaker portrait framing — 29 Dec 2026
+
+- Post-confiscation, Juan only says he wanted a tool. José now gives the straightforward exchange: bring four ingredients one at a time and receive one tool for each. No Clara mention, no hints about José's romantic interest and no request to put in a good word at this stage. José's Clara motive is held back until after all four ingredients have been delivered, when that later scene/dialogue is authored.
+- Root cause of full-body portraits persisting in Production: CSS declared `object-fit:cover`, but `setSpeaker()` overrode it at runtime with `portrait.style.objectFit='contain'`. Removed that override and set runtime framing to `cover`; Juan and José use top-focused `50% 8%` positioning so their full-body source sprites crop to head-and-shoulders. Scene Lab already applies `cover` and José's top framing.
+- Regression test added. Syntax and browser visual QA still need to be run; do not claim visual confirmation until checked in-game.
