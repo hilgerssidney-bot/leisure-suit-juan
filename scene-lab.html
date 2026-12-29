@@ -409,7 +409,8 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
 
 
  const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
- const scooterRideScaleInput=scaleEditor.querySelector('#scooter-ride-scale'),scooterRideScaleValue=scaleEditor.querySelector('#scooter-ride-scale-value'),scooterRidePreview=scaleEditor.querySelector('#scooter-ride-preview'),scooterRideCtx=scooterRidePreview.getContext('2d');
+ const scooterRideScaleInput=scaleEditor.querySelector('#scooter-ride-scale'),scooterRideScaleValue=scaleEditor.querySelector('#scooter-ride-scale-value'),scooterRidePreview=scaleEditor.querySelector('#scooter-ride-preview'),scooterRideCtx=scooterRidePreview?.getContext('2d');
+ if(!scooterRideScaleInput||!scooterRideScaleValue||!scooterRidePreview||!scooterRideCtx)throw new Error('Scooter ride scale controls failed to render in Character Scale panel.');
  const scooterRideFrames=Array.from({length:8},(_,i)=>{const image=new Image();image.src=assetUrl('assets/patinette/juan-patinette-ride-'+String(i+1).padStart(2,'0')+'.png');return image;});
  let scooterRideFrame=0,scooterRideLast=0;
  function drawScooterRidePreview(now){if(now-scooterRideLast>100){scooterRideFrame=(scooterRideFrame+1)%8;scooterRideLast=now;}scooterRideCtx.clearRect(0,0,320,220);const img=scooterRideFrames[scooterRideFrame];if(img.complete&&img.naturalWidth){const h=190*(Number(scooterRideScaleInput.value)/100),w=h*img.naturalWidth/img.naturalHeight;scooterRideCtx.drawImage(img,(320-w)/2,210-h,w,h);}requestAnimationFrame(drawScooterRidePreview);}
