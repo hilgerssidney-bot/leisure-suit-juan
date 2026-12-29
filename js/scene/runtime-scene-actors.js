@@ -17,6 +17,14 @@
    this.scenes.set(sceneId,actors);return actors;
   }
   image(path){if(!path)return null;const image=new this.ImageCtor();image.src=this.assetUrl(path);return image;}
+  preload(sceneId){
+   const actors=this.load(sceneId);
+   const images=actors.flatMap(actor=>[actor.idle,...actor.idleFrames,...actor.walk,...actor.talk].filter(Boolean));
+   return Promise.all(images.map(image=>image.complete&&image.naturalWidth>0?Promise.resolve(image):new Promise(resolve=>{
+    const done=()=>resolve(image);image.addEventListener?.('load',done,{once:true});image.addEventListener?.('error',done,{once:true});
+    if(!image.addEventListener){const priorLoad=image.onload,priorError=image.onerror;image.onload=event=>{priorLoad?.call(image,event);done()};image.onerror=event=>{priorError?.call(image,event);done()};}
+   }))).then(()=>actors);
+  }
   update(sceneId,now,navigator){
    const scene=this.registry.get(sceneId);if(!scene)return;
    for(const actor of this.load(sceneId)){
