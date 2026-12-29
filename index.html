@@ -260,7 +260,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
  }
  speakerName.textContent=label;
  portrait.src=image.src||portraitJuan.src;
- portrait.style.objectPosition=(isJuan||isJose)?'50% 8%':'50% 50%';
+ portrait.style.objectPosition=isJose?'50% 0%':isJuan?'50% 8%':'50% 50%';
  portrait.style.objectFit='cover';
 }
 // Spoken lines always use the upper floating dialogue overlay; LOOK descriptions use the lower status strip.
