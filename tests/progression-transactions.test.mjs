@@ -26,5 +26,5 @@ test('Sergio rejects other items and does not change state',()=>{
 });
 test('both hosts load the same progression transaction module',()=>{
  const {readFileSync}=require('node:fs');
- for(const path of ['../index.html','../scene-lab.html'])assert.match(readFileSync(new URL(path,import.meta.url),'utf8'),/<script src="js\\/scene\\/progression-transactions\\.js"><\\/script>/);
+ for(const path of ['../index.html','../scene-lab.html'])assert.match(readFileSync(new URL(path,import.meta.url),'utf8'),/<script src="js\/scene\/progression-transactions\.js"><\/script>/);
 });
