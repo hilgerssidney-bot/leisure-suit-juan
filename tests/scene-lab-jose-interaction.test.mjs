@@ -139,3 +139,12 @@ test('José persuasion nodes speak as José while Juan lines remain selectable r
  assert.match(dialogue,/request:\{speaker:'JOSE'/);
  assert.doesNotMatch(dialogue,/persuasion:\{speaker:'JUAN'/);
 });
+
+test('dialogue response choices include Juan portrait and readable label',()=>{
+ const engine=readFileSync(new URL('../js/scene/dialogue-engine.js',import.meta.url),'utf8');
+ assert.match(engine,/portraitForSpeaker\('JUAN'\)/);
+ assert.match(engine,/dialogue-choice-portrait/);
+ assert.match(engine,/dialogue-choice-label/);
+ const lab=readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.match(lab,/image\.className='dialogue-choice-portrait'/);
+});
