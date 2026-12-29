@@ -3280,3 +3280,14 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Implementation commits: scene hotspot/action `dd13c41db8339571e95eeb5ba0220879492bfae4`; inventory LOOK description `1b031228244472d88ce42305ec28dc296a628c5d`; regression test `276ecf14d4cba7cd009f7c642d2ce77d57d350d5`.
 - Validation: `data/scenes/scenes.js` parses successfully; all 30 inline scripts in `index.html` pass syntax parsing. Regression test added but full CI and in-game visual QA are pending. Hotspot coordinates were placed adjacent to the existing bucket hotspot and must be checked against the actual background in Scene Lab before calling placement final.
 - New-chat reading order: `docs/MASTER_PROJECT.md` is not present at this path in the current repository (404). Start with `docs/PRODUCTION_RULEBOOK.md`, `docs/CHAT_HANDOFF.md`, then `docs/SCENE_BIBLE.md`, `docs/NPC_BIBLE.md`, `docs/CHARACTER_BIBLE.md`, and `docs/PUZZLE_PLOT_BIBLE.md`; fetch current `main` source for any code task. Do not rely on old conversation summaries as technical truth.
+
+## Scene Lab / Production gameplay parity — 29 Dec 2026
+
+- User explicitly requires Scene Lab and Production to be exactly the same gameplay-wise. This is now a mandatory rule in `docs/PRODUCTION_RULEBOOK.md`.
+- Started implementation on branch `fix/ci-jose-continuity-2026-12-29` and PR #9: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/9
+- Scene Lab's separate José conversation renderer/choice tree has been removed. It now loads the shared Dialogue Engine, canonical José persuasion/retry/bust dialogue, shared scene-exit adapter and Ferri shop ledger.
+- Scene Lab now executes the same canonical Ferri exit check, confiscates unpaid Ferri merchandise through `LSJFerriShopLedger`, and starts the shared José bust dialogue after José's return sequence.
+- Added parity regression tests for shared modules, stockroom action, retry flags, theft gate, Ferri exit confiscation, bust and ingredient-note reward.
+- Validation run `52564377283` initially found 4 failures (3 obsolete portrait/SVG assertions and one Ferri bucket hotspot assertion). The first 3 stale assertions have been corrected. Latest validation run is `52564607399` and was still running at this handoff.
+- A separate Vercel deployment check is rate-limited; no claim that Production is deployed or visually verified. Do not tell the user the change is live until CI and deployment checks confirm it.
+- Important: this is the José/Ferri parity slice, not yet proof that every gameplay system in every scene has been unified. Continue auditing all Scene Lab vs Production gameplay paths after this slice passes.
