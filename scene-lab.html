@@ -431,14 +431,14 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
  const scaleCloudStatus=message=>{scaleEditor.querySelector('#scale-cloud-status').textContent=message};
  async function scaleCloudRequest(method){
   const def=currentSceneDefinition();if(!def)throw new Error('No scene selected.');
-  const response=await fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method,headers:{'x-asset-admin-password':scaleCloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}}):undefined});
+  const response=await fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method,headers:{'x-asset-admin-password':scaleCloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc'),scooterRideScale:currentSceneDefinition()?.depth?.scooterRideScale??0.9}}):undefined});
   let data={};try{data=await response.json()}catch{};if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data;
  }
  async function loadScaleCloud(){
   if(!scaleCloudPassword){scaleCloudStatus('Enter your Upload Manager password first.');return}
   const sceneId=currentSceneDefinition()?.id;
   scaleCloudStatus('Loading saved scale…');
-  try{const result=await scaleCloudRequest('GET');if(currentSceneDefinition()?.id!==sceneId)return;if(result.exists&&result.draft?.depth){const depth=result.draft.depth;const def=currentSceneDefinition();def.depth=def.depth||{};def.depth.actorScaleMultiplier=depth.actorScaleMultiplier;def.depth.npcScaleMultiplier=depth.npcScaleMultiplier;renderScaleEditor();scaleCloudStatus('Cloud scale loaded · '+sceneId+'.');}else scaleCloudStatus('No cloud scale saved for '+sceneId+'. Current scene values are unchanged.');}
+  try{const result=await scaleCloudRequest('GET');if(currentSceneDefinition()?.id!==sceneId)return;if(result.exists&&result.draft?.depth){const depth=result.draft.depth;const def=currentSceneDefinition();def.depth=def.depth||{};def.depth.actorScaleMultiplier=depth.actorScaleMultiplier;def.depth.npcScaleMultiplier=depth.npcScaleMultiplier;def.depth.scooterRideScale=depth.scooterRideScale??0.9;renderScaleEditor();scaleCloudStatus('Cloud scale loaded · '+sceneId+'.');}else scaleCloudStatus('No cloud scale saved for '+sceneId+'. Current scene values are unchanged.');}
   catch(error){scaleCloudStatus('Load failed · '+error.message);}
  }
  async function saveScaleCloud(){
