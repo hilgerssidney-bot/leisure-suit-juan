@@ -531,10 +531,7 @@ function runJoseStockroomTrip(){
  const result=runtimeSceneActions.execute('ferri-interior','fake-request-jose',{
   hit:counter,flags,isOpen:isLabSceneObjectOpen,setOpen:setLabSceneObjectOpen,
   setFlags:values=>Object.assign(flags,values),
-  runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip('ferri-interior','jose',performance.now(),sequence.destination,sequence.waitMs,()=>{
-   joseDialogueEngine.showLine('JOSE','“No luck finding that, I’m afraid. Anything else?”');
-   callbacks.onComplete?.();
-  },callbacks.onArrive||null),
+  runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip('ferri-interior','jose',performance.now(),sequence.destination,sequence.waitMs,callbacks.onComplete||null,callbacks.onArrive||null),
   say:message=>joseDialogueEngine.showLine('JOSE',message),
   sayStatus:message=>say(message,'JUAN')
  });
