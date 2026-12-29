@@ -528,7 +528,7 @@ function showJoseChoices(){
   if(result.requestDialogue){
    appendJoseTurn('JUAN','“'+result.requestDialogue.juanLine+'”');
    appendJoseTurn('JOSE',result.requestDialogue.joseLine.replace(/^José:\s*/,'' )||'I will check the stockroom.');
-   const note=document.createElement('div');note.className='dialogue-choices';const done=document.createElement('button');done.type='button';done.textContent='Continue';done.addEventListener('click',()=>{note.remove();joseDialogue.setAttribute('aria-hidden','true');setSpeaker('JUAN')});note.append(done);joseDialogue.append(note);
+
   }else if(result.blocked){appendJoseTurn('JOSE',result.message||'I cannot go to the stockroom again.');showJoseChoices();}
   else appendJoseTurn('JOSE','I will check the stockroom.');
  });
