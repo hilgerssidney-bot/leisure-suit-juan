@@ -607,3 +607,12 @@ Copy this section for each new NPC.
 - The player can back out at either earlier stage. The actual randomized impossible-tool request and José's stockroom route only trigger at the final conversational beat.
 - The existing one-trip-after-theft restriction remains. This conversation is a persuasion sequence, not a new free-standing action.
 - Scene Lab implementation and regression assertions committed in `192064ed`, `6be15d8`, `e5c47f0`, `e7fd067` and `87c4ced`.
+
+## Production / Scene Lab dialogue parity — 29 Dec 2026
+
+- Root cause of José conversation mismatch: production TALK TO José returned a generic one-line greeting, while Scene Lab ran its own staged persuasion choices. Production now starts the shared `LSJJoseDialogue` graph and invokes the same `fake-request-jose` action only after the final persuasion choice.
+- Added `js/scene/jose-dialogue.js` as the canonical source for José's greeting, Juan's shop compliment, José's unusual-stock reply, the stockroom question, final request and exit choices. Both `index.html` and `scene-lab.html` load this source. Scene Lab's visible staged UI is kept aligned with those exact authored lines and choices.
+- Production's dialogue completion callback starts the shared actor-sequence action, shows the randomized Juan/José request lines and runs José's stockroom route. The stockroom return line is handled on the actor sequence completion callback.
+- Syntax parsing passed: 28 production inline scripts and 14 Scene Lab inline scripts.
+- Commits: shared dialogue `d9e339b7` / corrected graph `f40ba6bf`; production `f379108f` / return alignment `fc41ede3`; Scene Lab `dcceaea4`; parity tests `49bae135`.
+- Automated validation and deployment are queued; browser gameplay parity QA remains outstanding.
