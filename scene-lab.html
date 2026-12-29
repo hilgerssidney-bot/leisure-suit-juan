@@ -147,6 +147,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/runtime-scene-actors.js?v=20261227-shared-actor-runtime"></script>
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
+<script src="js/scene/runtime-interaction-coordinator.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="js/scene/runtime-scene-exit-adapter.js"></script>
 <script src="js/scene/ferri-shop-ledger.js"></script>
@@ -229,6 +230,7 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Scene Lab and Production share the canonical actor runtime and sprite definitions.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
 const gardenActorsReady=runtimeSceneActors.preload('juans-garden');
@@ -644,7 +646,6 @@ function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h
 function labPickupHit(pickup){return pickup?{id:pickup.id,name:pickup.name,x:pickup.position.x,y:pickup.position.y,w:pickup.size.width,h:pickup.size.height,look:pickup.look,verbs:['LOOK','PICK UP'],approach:pickup.approach,pickupActionId:pickup.actionId}:null}
 function objectAt(mx,my){const runtimeActor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(runtimeActor)return runtimeActor.name||runtimeActor.id;const keyPickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height;if(keyHit)return keyPickup.name;const hit=hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];return hit?.name||''}
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
-function characterApproachCandidates(hit){const gap=[104,116,128,140],left=hit.x,right=hit.x+hit.w,footY=hit.y+hit.h;return gap.flatMap(distance=>[{x:left-distance,y:footY,side:'left'},{x:right+distance,y:footY,side:'right'}]);}
 function performAction(hit,isKey){
  if(hit?.id==='jose'&&!selectedItem&&verb==='LOOK'){say(runtimeSceneActions.describe(sceneIds[scene],hit,{isOpen:isLabSceneObjectOpen}),'JOSE');return;}
  if(hit?.id==='jose'&&!selectedItem&&verb==='TALK'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation();return;}
@@ -731,11 +732,10 @@ function useInventoryItem(item,hit){
 function beginInteraction(hit,isKey){
  if(maricarmen.interaction)resumeMaricarmen();
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
- const isCharacter=!!(hit?.id&&hit?.sprite),spots=isCharacter?characterApproachCandidates(hit):approachPoints(hit);let best=null;
- for(const p of spots){const route=makePath(p.x,p.y);if(!route.length&&Math.hypot(p.x-x,p.y-y)>20)continue;const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);if(!best||cost<best.cost)best={route,cost,p};}
- if(!best){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());say('Juan cannot find a clear way to get close enough.');return}
- pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
- path=best.route;walking=path.length>0;
+ const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
+ if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());say('Juan cannot find a clear way to get close enough.');return}
+ pendingInteraction=()=>{facing=plan.facing;performAction(hit,isKey)};
+ path=plan.route;walking=path.length>0;
  if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
  else say('Juan walks over to '+hit.name+'…');
 }
