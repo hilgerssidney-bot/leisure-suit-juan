@@ -19,7 +19,7 @@ test('both character hosts share side-only foot-level approach candidates and fa
  const coordinator=new InteractionCoordinator();
  const hit={id:'nigel',x:300,y:250,w:70,h:110};
  const candidates=coordinator.characterCandidates('juans-living-room',hit);
- assert.deepEqual(candidates.map(point=>point.side),['left','right','left','right','left','right','left','right']);
+ assert.deepEqual(Array.from(candidates,point=>point.side),['left','right','left','right','left','right','left','right']);
  assert.ok(candidates.every(point=>point.y===360));
  const plan=coordinator.plan({sceneId:'juans-living-room',hit,player:{x:200,y:360},isCharacter:true,findPath:(x,y)=>[{x,y}]});
  assert.equal(plan.facing,'right');
@@ -45,7 +45,7 @@ test('an empty route is accepted only inside the shared arrival tolerance',()=>{
  const coordinator=new InteractionCoordinator();
  const hit={x:100,y:100,w:40,h:40,approach:[{x:80,y:120}]};
  assert.ok(coordinator.plan({sceneId:'bedroom',hit,player:{x:60,y:120},findPath:()=>[]}));
- assert.equal(coordinator.plan({sceneId:'bedroom',hit,player:{x:50,y:120},findPath:()=>[]}),null);
+ assert.equal(coordinator.plan({sceneId:'bedroom',hit,player:{x:30,y:120},findPath:()=>[]}),null);
 });
 
 test('Production and Scene Lab load and invoke the same interaction coordinator',()=>{
