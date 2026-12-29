@@ -287,7 +287,7 @@ const npcDialogueRuntime=new LSJNpcDialogueRuntime.NpcDialogueRuntime({
  onSergioStart:()=>runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now()),
  onMariCarmenStart:()=>runtimeSceneActors.talk('juans-garden','maricarmen',performance.now())
 });
-async function startMariCarmenDialogue(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}
+async function startMariCarmenDialogue({skipActorStart=false}={}){await dialogueDataReady;npcDialogueRuntime.startMariCarmen({skipActorStart});}
 async function startSergioConversation(){await dialogueDataReady;npcDialogueRuntime.startSergio();}
 function updateHud(){if(scoreValue)scoreValue.textContent=String(score).padStart(3,'0');if(currentAction)currentAction.textContent=selectedItem?'USE '+selectedItem.toUpperCase():verb;if(sceneName)sceneName.textContent=(sceneRegistry.get(sceneIds[scene])?.name||'UNKNOWN LOCATION').toUpperCase();if(view)view.className=selectedItem?'item-mode':'walk-mode'}
 function renderInventory(){
@@ -418,7 +418,7 @@ function useInventoryItem(item,hit){
  if(sceneIds[scene]==='juans-garden'&&hit?.id==='maricarmen'&&item==='Ring'){
   if(flags.mariCarmenRingGiven){say('MariCarmen: “I will treasure it, Juan.”','MariCarmen',hit.sprite?.portraits?.talk);return;}
   const index=items.indexOf('Ring');if(index<0){sayLook('Juan is not carrying the ring.');return;}
-  items.splice(index,1);selectedItem=null;flags.mariCarmenRingGiven=true;runtimeGameplayState.state.set('inventory',items);runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue();return;
+  items.splice(index,1);selectedItem=null;flags.mariCarmenRingGiven=true;runtimeGameplayState.state.set('inventory',items);runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760);renderInventory();updateHud();startMariCarmenDialogue({skipActorStart:true});return;
  }
  if(hit?.id==='sergio'){
   if(flags.sergioCardIssued){sayLook('Sergio has already handed over the patinete card.','SYSTEM');return;}
