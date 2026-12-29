@@ -93,6 +93,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-gameplay-state-adapter.js"></script>
 <script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script><script src="js/scene/runtime-scene-state-layers.js"></script>
 <script src="js/scene/runtime-hotspot-adapter.js"></script>
+<script src="js/scene/runtime-interaction-coordinator.js"></script>
 <script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/runtime-scene-actors.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
@@ -197,6 +198,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
 });
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+ const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Warm José's idle/walk/talk sprites before Ferri is ever entered, preventing late actor pop-in.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
 runtimeSceneActors.setHidden('ferri-exterior','reyes',true);
@@ -218,24 +220,6 @@ function makePath(tx,ty){
  const recovery=navigator.findPath(def,safeStart,destination,{actorRadius:12});
  return recovery.length?[safeStart,...recovery]:[];
 }
-function interactionApproachCandidates(hit){
- const authored=approachPoints(hit);
- if(!hit||![hit.x,hit.y,hit.w,hit.h].every(Number.isFinite))return authored;
- const cx=hit.x+hit.w/2,cy=hit.y+hit.h/2,distances=[24,36,48,60,72,90];
- const generated=[];
- for(const d of distances)generated.push(
-  {x:hit.x-d,y:cy},{x:hit.x+hit.w+d,y:cy},
-  {x:cx,y:hit.y-d},{x:cx,y:hit.y+hit.h+d},
-  {x:hit.x-d,y:hit.y-d},{x:hit.x+hit.w+d,y:hit.y-d},
-  {x:hit.x-d,y:hit.y+hit.h+d},{x:hit.x+hit.w+d,y:hit.y+hit.h+d}
- );
- const seen=new Set();
- return [...authored,...generated].filter(p=>{
-  const key=Math.round(p.x)+','+Math.round(p.y);
-  if(seen.has(key))return false;seen.add(key);return true;
- });
-}
-function characterApproachCandidates(hit){if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose')return [{x:600,y:432,side:'customer-side-of-cash-register'}];const gap=[104,116,128,140];const left=hit.x, right=hit.x+hit.w, footY=hit.y+hit.h;return gap.flatMap(d=>[{x:left-d,y:footY,side:'left'},{x:right+d,y:footY,side:'right'}]);}
 function saveGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));sayLook('Game saved.','SYSTEM');}
 function loadGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw 0;scene=runtimeSceneState.resolveIndex(d);const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(sceneIds[scene]).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;sayLook('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;renderInventory();updateHud();sayLook('Saved game loaded.','SYSTEM')}catch(e){sayLook('No saved game found: '+e.message,'SYSTEM')}}
 const inventoryPrev=document.querySelector('#inventory-prev'),inventoryNext=document.querySelector('#inventory-next');
@@ -441,16 +425,10 @@ function useInventoryItem(item,hit){
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
- const isCharacter=!!(hit?.id&&hit?.sprite);const spots=isCharacter?characterApproachCandidates(hit):interactionApproachCandidates(hit);let best=null;
- for(const p of spots){
-  const route=makePath(p.x,p.y);
-  if(!route.length&&Math.hypot(p.x-x,p.y-y)>22)continue;
-  const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);
-  if(!best||cost<best.cost)best={route,cost,p};
- }
- if(!best){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
- pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
- path=best.route;walking=path.length>0;
+ const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
+  if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
+  pendingInteraction=()=>{facing=plan.facing;performAction(hit,isKey)};
+  path=plan.route;walking=path.length>0;
  if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
  else sayLook('Juan walks over to '+(isKey?'the brass key':hit.name)+'…','JUAN');
 }
