@@ -154,7 +154,8 @@ test('MariCarmen and Sergio use the same shared actor runtime and rendering path
  assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
  assert.ok(html.includes("runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now())"));
  assert.ok(html.includes("runtimeSceneActors.talk('juans-garden','maricarmen',performance.now())"));
- assert.ok(html.includes("runtimeSceneActors.glamourWalk")===false,'the editor preview remains separate from the canonical gameplay glamour action');
+ assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));
+ assert.ok(html.includes('maricarmen.walkPreview'),'the editor-only preview remains separate from gameplay choreography');
  assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
  assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my'));
  assert.ok(!html.includes('sergio.mode'));
