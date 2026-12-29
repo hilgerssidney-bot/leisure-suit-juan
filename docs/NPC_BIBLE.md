@@ -600,3 +600,10 @@ Copy this section for each new NPC.
 - The payoff is a cheeky, non-explicit slapstick cutscene: Clara unexpectedly directs her enthusiastic romantic attention toward José and takes charge; Juan witnesses the result.
 - Juan secretly skims a little of each ingredient and keeps the remainder for a second serving; José does not keep them. Who that second serving is intended for remains deliberately open.
 - This supersedes the earlier Rosewater-only barter draft. Rosewater is not part of the approved four-ingredient list.
+
+## José's stockroom persuasion — 29 Dec 2026
+
+- José's opening TALK no longer offers a blunt button asking him to search the stockroom. Juan first compliments the shop and hints that José keeps unusual stock; José explains that unusual items are kept off the shelves; Juan then asks whether those things are in the stockroom and finally makes a modest request for help.
+- The player can back out at either earlier stage. The actual randomized impossible-tool request and José's stockroom route only trigger at the final conversational beat.
+- The existing one-trip-after-theft restriction remains. This conversation is a persuasion sequence, not a new free-standing action.
+- Scene Lab implementation and regression assertions committed in `192064ed`, `6be15d8`, `e5c47f0`, `e7fd067` and `87c4ced`.
