@@ -348,3 +348,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Implementation commits: scene hotspot/action `dd13c41db8339571e95eeb5ba0220879492bfae4`; inventory LOOK description `1b031228244472d88ce42305ec28dc296a628c5d`; regression test `276ecf14d4cba7cd009f7c642d2ce77d57d350d5`.
 - Validation: `data/scenes/scenes.js` parses successfully; all 30 inline scripts in `index.html` pass syntax parsing. Regression test added but full CI and in-game visual QA are pending. Hotspot coordinates were placed adjacent to the existing bucket hotspot and must be checked against the actual background in Scene Lab before calling placement final.
 - New-chat reading order: `docs/MASTER_PROJECT.md` is not present at this path in the current repository (404). Start with `docs/PRODUCTION_RULEBOOK.md`, `docs/CHAT_HANDOFF.md`, then `docs/SCENE_BIBLE.md`, `docs/NPC_BIBLE.md`, `docs/CHARACTER_BIBLE.md`, and `docs/PUZZLE_PLOT_BIBLE.md`; fetch current `main` source for any code task. Do not rely on old conversation summaries as technical truth.
+
+## Ferri bin/coupon interaction correction — 29 Dec 2026
+
+- User supplied the actual Ferri interior background and clarified that the waste bin itself must not be picked up and must not invoke José's stockroom/theft flow. The bin hotspot is now LOOK-only scenery. Removed the `pickup-ferri-bucket` scene action for this prop.
+- The only collectible at the bin is `Lottery Ticket Coupon`. Its hotspot was moved inside the visible bin area (scene coordinates x=239, y=342, w=30, h=22) and uses the independent `pickup-ferri-lottery-coupon` action. This action has no José actor-away requirement, no José flags and no stockroom interaction.
+- Scene source commit: `07815d5c4aa6892f6bdfff33eafde0104eeaf72a`. Regression test commit: `943e57beb0341f83ea1a6098881aae38e705103b`.
+- `data/scenes/scenes.js` passes JavaScript syntax parsing. CI and in-game Scene Lab visual QA are pending. Confirm the coupon hitbox visually aligns with the bin in Scene Lab before marking final.
