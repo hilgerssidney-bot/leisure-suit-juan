@@ -321,3 +321,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The production inventory renderer currently has dedicated icon paths for Brass key, Orange, Ring, Crowbar and Patinete card only. Adjustable Wrench and the other Ferri merchandise items do not yet have dedicated inventory artwork; they fall back to text labels. Do not mark the wrench icon as complete until a transparent, correctly sized pixel-art asset is created and registered.
 - The Ferri stockroom request may be repeated while Juan has not taken merchandise. Once `ferriToolAttempted` is true, José refuses further stockroom trips. The one-time `ferriJoseDistractionUsed` flag is no longer used as a permanent ban on another request.
 - Startup regression found in `index.html`: malformed image `onerror` callback caused a parse error in the final inline script and prevented the game from starting. Corrected the handler and parsed all 27 inline scripts successfully.
+
+## Ingredient note inventory item and grabbable icons — 29 Dec 2026
+
+- After Juan accepts José's four-clue note, the dialogue engine sets `joseIngredientNoteReceived`; production's dialogue completion handler now grants a single `Ingredient note` inventory item and persists the updated inventory/flags. The note uses its own inventory icon and is not granted merely when the dialogue opens.
+- Added pixel-art SVG inventory icons for: Ingredient note, Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket, Utility Rope, orange-blossom essence, aged wine vinegar, coarse sea salt and honey. Registered each exact item label in the production inventory icon map. Existing Brass key, Orange, Ring, Crowbar and Patinete card mappings are preserved.
+- Added a regression test for note gating and the registered icon set. Production inline syntax check passed (29 scripts). Item pickup scene placements / inventory IDs for the four ingredients still need their own authored gameplay integration; icons alone do not create pickup interactions.
+- Commits: icons `26e3cd4f`, `4c7ab840`, `952c4ac5`, `3ffc909a`, `49b07e84`, `9508a123`, `6d63fd35`, `79d9ec4b`, `5a6af397`, `fa3331de`, `e088d978`; inventory integration `8e3e6088`; test `4acedb05`.
+- Automated validation, deployment and in-game visual QA remain outstanding.
