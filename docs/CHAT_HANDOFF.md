@@ -3215,3 +3215,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause of live `LSJJoseBustDialogue is not defined`: the latest Worker deployment run was cancelled, so Production did not receive the new `js/scene/jose-bust-dialogue.js` asset. The script file and script tag both exist on `main`; the live deployment is stale.
 - Root cause of inventory still being SVG: the repository's `assets/inventory/` directory contains SVG source artwork only. The Production icon map already points to PNG filenames, but no PNG files had been added to the deploy bundle. This is now addressed in `.github/workflows/deploy-worker.yml`: before the Worker dry-run/deploy, the workflow installs `sharp`, converts every inventory SVG to a 128×128 PNG, and verifies the José bust dialogue script and note PNG build input exist.
 - The deployment workflow is `workflow_dispatch` only and the most recent run was cancelled. A new Production deploy must be manually dispatched with `deploy_production=true`; until then, the live Worker will continue serving the previous bundle.
+
+## José dedicated speaker portrait asset — 29 Dec 2026
+
+- Created `assets/characters/jose/jose-speaker-portrait.png` from the user-supplied José master artwork. It is a transparent 64×64 head-and-shoulders crop, preserving the established character design.
+- Updated the Ferri José actor's `sprite.portrait`, `sprite.portraits.look`, and `sprite.portraits.talk` in `data/scenes/scenes.js` to use the dedicated portrait. Updated the Production dialogue-engine fallback in `index.html` to the same asset. Full-body scene sprite reference remains unchanged.
+- Verified the committed asset exists in GitHub and has a PNG signature. All 30 Production inline scripts pass syntax parsing. Deployment workflow run 52559005329 is queued; live visual QA remains pending.
