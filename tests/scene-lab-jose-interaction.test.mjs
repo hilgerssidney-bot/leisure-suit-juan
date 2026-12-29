@@ -90,3 +90,13 @@ test('José conversation closes after his first stockroom trip in both runtimes'
  assert.match(production,/function startJoseConversation\(\)\{if\(flags\.ferriJoseDistractionUsed\)\{dialogueEngine\.showLine\('JUAN','I think we have all the information we need from José\.'\)/);
  assert.match(lab,/if\(flags\.ferriJoseDistractionUsed\)\{joseDialogue\.replaceChildren\(\);joseDialogue\.setAttribute\('aria-hidden','false'\);appendJoseTurn\('JUAN','“I think we have all the information we need from José\.”'\)/);
 });
+
+test('José offers only a short second look if Juan took nothing, and refuses after any theft',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(production,/if\(flags\.ferriToolAttempted\)\{dialogueEngine\.showLine\('JUAN','José has already helped me once/);
+ assert.match(production,/if\(flags\.ferriJoseDistractionUsed\)\{dialogueEngine\.start\(LSJJoseRetryDialogue,\{flags\}\)/);
+ assert.match(production,/flags\._joseStockroomRetryPending/);
+ assert.match(lab,/if\(flags\.ferriToolAttempted\)\{joseDialogue\.replaceChildren\(\)/);
+ assert.match(lab,/Are you sure there is nothing there\? Could you please have another look/);
+ assert.match(lab,/Ask José to check once more/);
+});
