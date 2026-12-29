@@ -130,3 +130,12 @@ test('Ferri pickup attempt gate uses hotspot ids, not display-name casing',()=>{
  assert.match(lab,/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/);
  assert.match(production,/flags\.ferriPickupAttempted=true/);
 });
+
+test('José persuasion nodes speak as José while Juan lines remain selectable replies',()=>{
+ const dialogue=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
+ assert.match(dialogue,/persuasion:\{speaker:'JOSE',text:'“You were looking for something, Juan\?”',choices:\[/);
+ assert.match(dialogue,/label:'“I was wondering if you could help me find something rather unusual\.”'/);
+ assert.match(dialogue,/compliment:\{speaker:'JOSE'/);
+ assert.match(dialogue,/request:\{speaker:'JOSE'/);
+ assert.doesNotMatch(dialogue,/persuasion:\{speaker:'JUAN'/);
+});
