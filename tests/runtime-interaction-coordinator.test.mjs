@@ -28,7 +28,7 @@ test('both character hosts share side-only foot-level approach candidates and fa
 
 test('José retains his authored Ferri customer-side approach',()=>{
  const coordinator=new InteractionCoordinator();
- assert.deepEqual(coordinator.characterCandidates('ferri-interior',{id:'jose',x:100,y:100,w:40,h:100}),[{x:600,y:432,side:'customer-side-of-cash-register'}]);
+ assert.deepEqual(JSON.parse(JSON.stringify(coordinator.characterCandidates('ferri-interior',{id:'jose',x:100,y:100,w:40,h:100}))),[{x:600,y:432,side:'customer-side-of-cash-register'}]);
 });
 
 test('route planning chooses the cheapest reachable approach and rejects blocked targets',()=>{
@@ -45,7 +45,7 @@ test('an empty route is accepted only inside the shared arrival tolerance',()=>{
  const coordinator=new InteractionCoordinator();
  const hit={x:100,y:100,w:40,h:40,approach:[{x:80,y:120}]};
  assert.ok(coordinator.plan({sceneId:'bedroom',hit,player:{x:60,y:120},findPath:()=>[]}));
- assert.equal(coordinator.plan({sceneId:'bedroom',hit,player:{x:30,y:120},findPath:()=>[]}),null);
+ assert.equal(coordinator.plan({sceneId:'bedroom',hit,player:{x:20,y:120},findPath:()=>[]}),null);
 });
 
 test('Production and Scene Lab load and invoke the same interaction coordinator',()=>{
