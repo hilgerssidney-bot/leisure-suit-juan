@@ -103,3 +103,12 @@ test('José only offers the four cryptic ingredients after the exit bust and Jua
  assert.match(source,/joseIngredientNoteReceived:true/);
  assert.doesNotMatch(source,/Rosewater/);
 });
+
+test('the ingredient note is granted to inventory after the final José note response and has an icon',async()=>{
+ const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const dialogue=fs.readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
+ assert.match(dialogue,/setFlags:\{joseIngredientNoteReceived:true\}/);
+ assert.match(source,/flags\.joseIngredientNoteReceived&&!items\.includes\('Ingredient note'\)/);
+ assert.match(source,/'Ingredient note':'assets\/inventory\/ingredient-note\.svg'/);
+ for(const item of ['Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange-blossom essence','Aged wine vinegar','Coarse sea salt','Honey']) assert.ok(source.includes("'"+item+"':'assets/inventory/"));
+});
