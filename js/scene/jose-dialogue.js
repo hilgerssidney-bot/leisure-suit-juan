@@ -9,16 +9,16 @@
    ]},
    browse:{speaker:'JOSE',text:'“No problem, amigo. Take your time.”',choices:[]},
    persuasion:{speaker:'JOSE',text:'“You were looking for something, Juan?”',choices:[
-    {label:'“I was wondering if you could help me find something rather unusual.”',next:'compliment'},
+    {label:'“You keep an impressive shop, José. You must have all sorts tucked away.”',next:'compliment'},
     {label:'“Never mind. I will have another look.”',next:'leave'}
    ]},
-   compliment:{speaker:'JOSE',text:'“Well, this is quite a shop. We have a bit of everything.”',choices:[
-    {label:'“You must have all sorts tucked away in a shop like this.”',next:'request'},
+   compliment:{speaker:'JOSE',text:'“Gracias. I try to keep a little of everything. Though the unusual things are not always on the shelves.”',choices:[
+    {label:'“So the really unusual things are in the stockroom?”',next:'request'},
+    {label:'“Never mind. I will have another look.”',next:'leave'}
+   ]},
+   request:{speaker:'JOSE',text:'“Some of them. What exactly are you after?”',choices:[
+    {label:'“Something rather unusual. I was hoping you could check for me.”',next:'send'},
     {label:'“Forget I asked.”',next:'leave'}
-   ]},
-   request:{speaker:'JOSE',text:'“Some of the more unusual things might be in the stockroom.”',choices:[
-    {label:'“Could you check whether you have something like that?”',next:'send'},
-    {label:'“Never mind. I will have another look.”',next:'leave'}
    ]},
    send:{speaker:'JOSE',text:'“Certainly. Let me have a look out back.”',choices:[
     {label:'“Thanks, José.”',setFlags:{_joseStockroomRequestPending:true},end:true}
