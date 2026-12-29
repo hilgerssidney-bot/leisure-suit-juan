@@ -123,3 +123,10 @@ test('pre-pickup José talk stays at greeting and browsing only in both environm
  assert.match(lab,/if\(flags\.ferriPickupAttempted\)\{showJoseChoices\(0\);return;\}/);
  assert.doesNotMatch(shared,/stockroom/);
 });
+
+test('Ferri pickup attempt gate uses hotspot ids, not display-name casing',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(production,/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/);
+ assert.match(lab,/\^ferri-\(adjustable-wrench\|pliers\|screwdrivers\|paint-tin\|bucket\|rope\)\$/);
+ assert.match(production,/flags\.ferriPickupAttempted=true/);
+});
