@@ -3313,3 +3313,15 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Regression tests assert module parity, shared dialogue data, retry flags, stockroom action, exit confiscation and note reward. Tests also preserve the latest approved Ferri waste-bin rule: the bin is LOOK-only; only the loose lottery coupon is a pickup.
 - This is a focused José/Ferri parity slice. It is not yet proof that every NPC, scene, puzzle, save-state and travel mechanic across the entire game has been unified. Continue auditing all gameplay paths and migrate remaining duplicated Lab-only interactions into shared modules.
 - Do not deploy or tell the user the change is live until the current-main branch's validation is green and the deployed build is verified.
+
+## Gameplay parity implementation status — 29 Dec 2026
+
+- Merged PR #11: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/11
+- Merge commit: `73b96796506fa4f7921ea35424fbdf10f753ba05`.
+- Production and Scene Lab now share the José Dialogue Engine, canonical persuasion/retry/bust dialogue modules, stockroom action, Ferri scene-exit adapter and shop ledger.
+- Scene Lab now applies the same Ferri unpaid-stock confiscation and José bust flow on exit, and awards the ingredient note only after the accepted final note response.
+- Removed Scene Lab's separate hand-authored José conversation/choice renderer. The Ferri waste bin remains LOOK-only and the loose lottery coupon remains the pickup.
+- Validation run `52565920411`: **254 tests passed, 0 failed**.
+- GitHub Pages deployment run `52566004963`: completed successfully. The follow-up callback cleanup commit is `a5c53a58458f647a082ae4f12ee02775f4ea2675`.
+- The Cloudflare Worker production deployment has **not** been run or verified. The Worker workflow is manual; do not claim the live game has this update until that deployment is performed and its version is checked.
+- Scope warning: this closes the José/Ferri gameplay divergence. It does not yet prove total parity across every NPC, puzzle, travel system, scene interaction and state transition. The next development task is a full Scene Lab vs Production parity audit, moving remaining Lab-only gameplay/dialogue into shared modules.
