@@ -84,6 +84,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/patinete-game-runtime.js"></script>
 <script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/jose-dialogue.js"></script>
+<script src="js/scene/jose-bust-dialogue.js"></script>
 <script src="js/scene/gameplay-state.js"></script>
 <script src="js/scene/runtime-gameplay-state-adapter.js"></script>
 <script src="js/scene/runtime-scene-state.js"></script><script src="js/scene/runtime-scene-object-state.js"></script><script src="js/scene/runtime-scene-state-layers.js"></script>
@@ -373,11 +374,8 @@ function performAction(hit,isKey){
      const joseActor=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='jose');
      const josePortraitPath=joseActor?.def?.sprite?.portrait||'assets/characters/jose/jose-idle-master-clean-alpha-v02.png';
      const startCaughtDialogue=()=>{
-      dialogueEngine.start({start:'caught',speaker:'JOSE',portrait:josePortraitPath,nodes:{
-       caught:{speaker:'JOSE',portrait:josePortraitPath,text:'¡Eh, Juan! Those are Ferri stock, not souvenirs. Hand them over. José takes back: '+confiscated.join(', ')+'.',choices:[{label:'Continue',next:'juan-explains'}]},
-       'juan-explains':{speaker:'JUAN',text:'All right, you caught me. I have no money. I was trying to get a proper tool because I want to do something special for Clara.',choices:[{label:'Continue',next:'jose-offer'}]},
-       'jose-offer':{speaker:'JOSE',portrait:josePortraitPath,text:'Clara? Well, I am working on a special cocktail for her. Bring me Rosewater, the first ingredient, and I will trade you one proper tool for it. One ingredient, one tool. No more sticky fingers.',choices:[{label:'I will look for it.',end:true}]}
-      }},{flags});
+      const bustDialogue={...LSJJoseBustDialogue,nodes:Object.fromEntries(Object.entries(LSJJoseBustDialogue.nodes).map(([id,node])=>[id,{...node,text:node.text.replace('{confiscated}',confiscated.join(', ')),portrait:node.speaker==='JOSE'?josePortraitPath:node.portrait}]))};
+      dialogueEngine.start(bustDialogue,{flags});
      };
      const started=runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),{waypoints:[{x:x-70,y:y},{x:x-45,y:y}],hideDuringWait:false},450,()=>{},()=>{
       startCaughtDialogue();
