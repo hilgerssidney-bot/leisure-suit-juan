@@ -28,7 +28,7 @@ test('José interaction staging targets the customer-side cash register', () => 
 
 test('José TALK uses a staged persuasion conversation before the stockroom request', () => {
   assert.match(lab, /showJoseChoices\(stage=0\)/);
-  assert.match(lab, /You keep an impressive shop, José/);
+  assert.match(lab, /Hi, José\. No, just browsing for now/);
   assert.match(lab, /So the really unusual things are in the stockroom/);
   assert.match(lab, /Something rather unusual\. I was hoping you could check for me/);
   assert.doesNotMatch(lab, /Ask José to look for an exotic tool in storage/);
@@ -112,4 +112,14 @@ test('José only discusses the stockroom after Juan attempts to pick up Ferri me
  assert.match(bust,/I just thought I could use it/);
  assert.match(bust,/A tool for Clara, perhaps\? I've had my eye on her/);
  assert.doesNotMatch(bust,/I want to do something special for Clara/);
+});
+
+test('pre-pickup José talk stays at greeting and browsing only in both environments',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const shared=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
+ assert.match(shared,/start:'greeting'/);
+ assert.match(shared,/Hi, José\. No, just browsing for now/);
+ assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
+ assert.match(lab,/if\(flags\.ferriPickupAttempted\)\{showJoseChoices\(0\);return;\}/);
+ assert.doesNotMatch(shared,/stockroom/);
 });
