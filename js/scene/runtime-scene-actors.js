@@ -11,7 +11,7 @@
    if(this.scenes.has(sceneId))return this.scenes.get(sceneId);
    const scene=this.registry.get(sceneId);if(!scene)return [];
    const actors=(scene.characters||[]).filter(def=>def.enabled!==false&&def.spawn&&def.sprite&&this.actorFilter(def,sceneId)).map(def=>({
-    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,nextIdleFrameAt:0,hidden:false,walkingOff:false,glamourWalk:null,scriptedSequence:null,nextFacingAt:0,
+    def,x:def.spawn.x,y:def.spawn.y,facing:def.spawn.facing||'right',path:[],walking:false,nextAt:0,lastFrameAt:0,frame:0,talkUntil:0,nextIdleFrameAt:0,hidden:false,paused:false,walkingOff:false,glamourWalk:null,scriptedSequence:null,nextFacingAt:0,
     idle:this.image(def.sprite.idle),idleFrames:(def.sprite.idleFrames||[]).map(path=>this.image(path)),walk:(def.sprite.walkFrames||[]).map(path=>this.image(path)),talk:(def.sprite.talkFrames||[]).map(path=>this.image(path)),headOverlayImage:def.sprite.headOverlay?.source&&def.sprite.headOverlay.source!=='idle'?this.image(def.sprite.headOverlay.source):null
    }));
    this.scenes.set(sceneId,actors);return actors;
@@ -29,6 +29,7 @@
    const scene=this.registry.get(sceneId);if(!scene)return;
    for(const actor of this.load(sceneId)){
     if(actor.hidden&&!actor.scriptedSequence)continue;
+    if(actor.paused&&!actor.scriptedSequence)continue;
     const cfg=actor.def.roaming||{};
     // A scripted walk-off intentionally leaves the authored walkable floor. Keep it
     // outside normal NPC collision correction or the actor snaps back at the screen edge.
@@ -80,9 +81,10 @@
   }
   roundTrip(sceneId,actorId,now=0,destination={x:700,y:425},waitMs=5000,onComplete=null,onArrive=null){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden||actor.scriptedSequence||actor.walking)return false;const route=Array.isArray(destination?.waypoints)&&destination.waypoints.length?destination.waypoints:[destination];const outboundPath=route.map(p=>({x:Number(p.x),y:Number(p.y)}));const returnPath=outboundPath.slice(0,-1).reverse().concat([{x:actor.x,y:actor.y}]);actor.scriptedSequence={phase:'outbound',returnX:actor.x,returnY:actor.y,returnFacing:actor.facing,returnPath,waitMs:Math.max(0,waitMs),waitUntil:0,hideDuringWait:destination?.hideDuringWait!==false,onComplete,onArrive};actor.path=outboundPath;actor.walking=true;actor.frame=0;actor.lastFrameAt=now;actor.facing=actor.path[0].x<actor.x?'left':'right';actor.talkUntil=0;actor.nextFacingAt=0;return true;}
   setHidden(sceneId,actorId,hidden=true){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.hidden=!!hidden;return true;}
+  setPaused(sceneId,actorId,paused=true,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.paused=!!paused;if(actor.paused){actor.path=[];actor.walking=false;actor.glamourWalk=null;}else actor.nextAt=now+(actor.def.roaming?.minPauseMs||1800);return true;}
   walkOff(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden)return false;actor.walkingOff=true;actor.walking=true;actor.path=[];actor.facing='right';actor.frame=0;actor.lastFrameAt=now;actor.talkUntil=0;return true;}
   glamourWalk(sceneId,actorId,now=0,durationMs=760,targetX=null){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor||actor.hidden)return false;const sprite=actor.def.sprite||{};if(!sprite.glamourWalkFrames?.right?.length||!sprite.glamourIdle)return false;actor.walk={right:sprite.glamourWalkFrames.right.map(path=>this.image(path)),left:(sprite.glamourWalkFrames.left||[]).map(path=>this.image(path))};actor.walkRight=actor.walk.right;actor.walkLeft=actor.walk.left;actor.idle=this.image(sprite.glamourIdle);actor.idleFrames=[];const destination=Number.isFinite(targetX)?targetX:actor.x+(actor.facing==='left'?-180:180);actor.facing=destination<actor.x?'left':'right';actor.glamourWalk={startedAt:now,durationMs:Math.max(1,durationMs),fromX:actor.x,fromY:actor.y,toX:destination,toY:actor.y};actor.path=[];actor.walking=true;actor.walkingOff=false;actor.frame=0;actor.lastFrameAt=now;actor.talkUntil=0;actor.nextAt=now+Math.max(1,durationMs);return true;}
-  talk(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.talkUntil=now+(actor.def.sprite.talkDurationMs||((actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)*Math.max(1,actor.talk.length)));actor.frame=0;actor.lastFrameAt=now;actor.path=[];actor.walking=false;actor.nextIdleFrameAt=actor.talkUntil;return true;}
+  talk(sceneId,actorId,now=0){const actor=this.load(sceneId).find(item=>item.def.id===actorId);if(!actor)return false;actor.paused=false;actor.talkUntil=now+(actor.def.sprite.talkDurationMs||((actor.def.sprite.talkFrameMs||actor.def.sprite.frameMs||180)*Math.max(1,actor.talk.length)));actor.frame=0;actor.lastFrameAt=now;actor.path=[];actor.walking=false;actor.nextIdleFrameAt=actor.talkUntil;return true;}
   drawActorImage(ctx,actor,image,x,y,width,height){
    const sprite=actor.def.sprite||{},overlay=sprite.headOverlay;
    ctx.drawImage(image,x,y,width,height);
@@ -99,7 +101,7 @@
   }
   reset(sceneId,actorId=null){
    const actors=this.load(sceneId).filter(actor=>!actorId||actor.def.id===actorId);
-   for(const actor of actors){actor.x=actor.def.spawn.x;actor.y=actor.def.spawn.y;actor.facing=actor.def.spawn.facing||'right';actor.path=[];actor.walking=false;actor.nextAt=0;actor.lastFrameAt=0;actor.frame=0;actor.talkUntil=0;actor.nextIdleFrameAt=0;actor.hidden=false;actor.walkingOff=false;actor.glamourWalk=null;actor.scriptedSequence=null;actor.nextFacingAt=0;actor.idle=this.image(actor.def.sprite.idle);actor.idleFrames=(actor.def.sprite.idleFrames||[]).map(path=>this.image(path));actor.walk=(actor.def.sprite.walkFrames||[]).map(path=>this.image(path));actor.talk=(actor.def.sprite.talkFrames||[]).map(path=>this.image(path));}
+   for(const actor of actors){actor.x=actor.def.spawn.x;actor.y=actor.def.spawn.y;actor.facing=actor.def.spawn.facing||'right';actor.path=[];actor.walking=false;actor.nextAt=0;actor.lastFrameAt=0;actor.frame=0;actor.talkUntil=0;actor.nextIdleFrameAt=0;actor.hidden=false;actor.paused=false;actor.walkingOff=false;actor.glamourWalk=null;actor.scriptedSequence=null;actor.nextFacingAt=0;actor.idle=this.image(actor.def.sprite.idle);actor.idleFrames=(actor.def.sprite.idleFrames||[]).map(path=>this.image(path));actor.walk=(actor.def.sprite.walkFrames||[]).map(path=>this.image(path));actor.talk=(actor.def.sprite.talkFrames||[]).map(path=>this.image(path));}
    return actors.length;
   }
   drawActor(ctx,sceneId,actorId,scaleAt=()=>1,now=0){

@@ -74,7 +74,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("sceneScale('npc')"));
   assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
   assert.ok(html.includes('const maricarmenSprite=maricarmenDef?.sprite||{}'));
-  assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
+  assert.ok(html.includes('new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl})'));
   assert.ok(sceneData.includes('glamourWalkFrames:{right:Array.from'));
   assert.ok(sceneData.includes('bikiniWalkFrames:{right:Array.from'));
   assert.ok(html.includes("function pauseMaricarmen(mode)"));
@@ -94,18 +94,17 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   
   assert.ok(html.includes("pauseMaricarmen(verb)"));
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
-  assert.ok(html.includes("verbs:['LOOK','TALK']"));
   
-  assert.ok(html.includes('const BOBI_WALK_FRAME_MS=bobiAuthored?.sprite.frameMs||135'));
+  assert.ok(!html.includes('function updateBobi('));
+  assert.ok(!html.includes('function updateNigel('));
+  assert.ok(!html.includes('bobiHitTest('));
+  assert.ok(!html.includes('nigelHitTest('));
+  assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
+  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
   
-  assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
-  assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
-  assert.ok(html.includes("bobiAuthored?.roaming?.minTravel||55"));
-  assert.ok(html.includes('bobi.walkFrame=(bobi.walkFrame+1)%Math.max(1,bobiWalkFrames.length)'));
-  assert.ok(html.includes('nigel.walkFrame=(nigel.walkFrame+1)%Math.max(1,nigelWalkFrames.length)'));
-  assert.ok(html.includes('readyBobiFrames[bobi.walkFrame%readyBobiFrames.length]'));
-  assert.ok(html.includes('readyNigelFrames[nigel.walkFrame%readyNigelFrames.length]'));
-  assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
+  assert.ok(html.includes('function characterApproachCandidates(hit)'));
+  assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
+  assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale)'));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
   assert.ok(sceneData.includes('gardeningPauseFrame:5'));
   assert.ok(sceneData.includes('gardeningPauseMs:5000'));
@@ -151,7 +150,7 @@ test('Ferri José is exposed as a canonical LOOK/TALK hotspot in Scene Lab',()=>
 
 
 test('MariCarmen and Sergio use the same shared actor runtime and rendering path as Production',()=>{
- assert.ok(html.includes("new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl,actorFilter:def=>!['bobi','nigel'].includes(def.id)})"));
+ assert.ok(html.includes('new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl})'));
  assert.ok(html.includes("runtimeSceneActors.talk('outside-juans-garden','sergio',performance.now())"));
  assert.ok(html.includes("runtimeSceneActors.talk('juans-garden','maricarmen',performance.now())"));
  assert.ok(html.includes("runtimeSceneActors.glamourWalk('juans-garden','maricarmen',performance.now(),760)"));

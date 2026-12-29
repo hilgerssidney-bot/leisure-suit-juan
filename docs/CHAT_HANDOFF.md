@@ -3407,3 +3407,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Generated two transparent full-body Reyes master idle PNGs from the approved style sheet, no hat and with messy grey hair: `assets/characters/reyes/reyes-idle-clothed-master-v01.png` and `assets/characters/reyes/reyes-idle-lingerie-master-v01.png`. Both are 292×724 RGBA, matching the 724px source-height class used by existing character masters (José master is 543×724; game actor render target height is 260 logical px). ZIP `Reyes_Master_Idle_Sprites_v01.zip` contains exactly these two paths. These are source/master poses, not animated walk frames. Not yet uploaded to GitHub/Upload Manager or integrated into a scene.
 - José wrong-gift response added in Production `index.html`: after `flags.joseIngredientNoteReceived`, giving José an item routes to “Hombre, can’t you read a simple note?” Until the note has been received, existing gift behaviour is unchanged. Current ingredient identities are still TBD, so all offered items currently receive this reminder after note receipt until valid ingredient delivery rules are authored.
 - Production commit: `4eb1c1c2c3e9030dc71c72cd292e7ae8d7a9a97d`. Need regression test and Scene Lab parity before considering complete. No live QA/deployment claim.
+
+
+## Bóbi and Nigel shared actor runtime — 29 Dec 2026
+
+- Started parity slice on branch `feat/shared-bobi-nigel-runtime-2026-12-29`.
+- Scene Lab's bespoke Bóbi/Nigel actor objects, roaming/path loops, frame selection, drawing and hit tests were removed. Both are now loaded through the same canonical `RuntimeSceneActors` module used by Production.
+- Added shared actor pause/resume support so an NPC can stop while Juan approaches or during LOOK. TALK resumes the shared actor runtime. Failed approach attempts release the temporary pause.
+- Scene Lab now uses the same left/right side approach spacing as Production (104–140 logical pixels at the actor foot anchor).
+- Automated regression updates are included. CI, full suite result, deployment and browser visual QA are pending. Do not treat this slice as complete until CI passes and the deployed Scene Lab and Production interactions are checked.
+- This slice does not establish global gameplay parity. The shared interaction coordinator, other NPC divergences and travel parity remain outstanding.
