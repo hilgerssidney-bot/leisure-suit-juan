@@ -621,3 +621,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Regression tests must assert that both Production and Scene Lab load and invoke the same gameplay modules for the affected mechanic. Tests must cover outcomes, not merely matching source strings.
 - Save-slot controls and editor publishing controls are interface capabilities, not gameplay rules; their UI may differ while game-state semantics remain shared.
 - No change is complete until the same interaction sequence has been validated in both runtimes.
+
+### Shared NPC dialogue runtime implementation — 29 Dec 2026
+
+- `js/scene/npc-dialogue-runtime.js` is the canonical host-neutral orchestration for Sergio and MariCarmen dialogue gates and published dialogue loading.
+- Production and Scene Lab must call this module rather than implement their own TALK gates, conversation menus or alternate dialogue trees.
+- Host-specific actor presentation callbacks are permitted only to adapt the same canonical interaction to each renderer. They must not alter dialogue, choices, flags, inventory or progression outcomes.
+- The Ring reward's glamour sequence must not be interrupted by the dialogue-start callback. Production passes `skipActorStart:true` when the reward choreography has already started.
+- Editor preview controls may remain editor-only, but they must be visibly separate from gameplay TALK and must not mutate story progression.
+- This module closes only the Sergio/MariCarmen dialogue orchestration divergence. It does not establish parity for the Ring/Orange transactions, actor runtime, state provider, navigation, travel or the complete interaction pipeline.
