@@ -28,10 +28,15 @@
       if(![centerX,footY,height].every(Number.isFinite)||height<=0)throw new Error('centerX, footY and positive height are required');
       const image=this.images[this.frameIndex];
       if(!image||!image.complete||!(image.naturalWidth||image.width)||!(image.naturalHeight||image.height))return false;
-      const sourceWidth=image.naturalWidth||image.width;
-      const sourceHeight=image.naturalHeight||image.height;
       const scaledHeight=height*.9;
-      const width=scaledHeight*sourceWidth/sourceHeight;
+      // Keep every ride frame inside the same destination box. Individual PNGs can have
+      // slightly different canvas proportions, which otherwise makes Juan pulse in size.
+      const maxAspect=this.images.reduce((max,frame)=>{
+        const w=frame?.naturalWidth||frame?.width||0;
+        const h=frame?.naturalHeight||frame?.height||0;
+        return h>0?Math.max(max,w/h):max;
+      },0);
+      const width=scaledHeight*(maxAspect||((image.naturalWidth||image.width)/(image.naturalHeight||image.height)));
       context.drawImage(image,centerX-width/2,footY-scaledHeight,width,scaledHeight);
       return true;
     }
