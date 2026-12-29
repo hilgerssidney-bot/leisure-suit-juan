@@ -528,7 +528,7 @@ function showJoseChoices(stage=0){
    appendJoseTurn('JOSE','“Take your time, amigo.”');
    showJoseCloseChoice();
   });
- }else{
+ }else if(stage===1){
   addChoice('“So the really unusual things are in the stockroom?”',()=>{
    appendJoseTurn('JUAN','“So the really unusual things are in the stockroom?”');
    appendJoseTurn('JOSE','“Some of them. What exactly are you after?”');
