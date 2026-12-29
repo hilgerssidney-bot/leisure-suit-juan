@@ -3117,3 +3117,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - `RuntimeSceneActors.preload(sceneId)` now warms each spawned actor's idle, idle-frame, walk and talk images and resolves when those image requests complete or error. Production eagerly preloads the Ferri scene actor set at startup; Scene Lab eagerly preloads José before the Ferri scene is shown.
 - Added runtime actor preload regression coverage. Production and Scene Lab inline script syntax checks pass (28 and 14 scripts respectively). CI validation and Worker deployment are queued; visual timing QA on mobile/browser remains outstanding.
 - Commits: runtime preload `83c6b993`; production eager preload `f379108f` followed by subsequent scene changes; Scene Lab eager preload `4560d7ae`; test `ab12a495`.
+
+## Dialogue speaker portraits and presentation parity — 29 Dec 2026
+
+- Production's shared dialogue overlay previously rendered only a text speaker heading, while Scene Lab rendered a portrait beside each conversation turn. The dialogue engine now supports a speaker portrait image in the upper floating panel, next to the active speaker name.
+- Production resolves the active speaker portrait from the scene actor's `sprite.portrait`, with explicit fallbacks for Juan and José. The same portrait remains reflected in the lower-left speaker panel through the existing `onSpeaker` callback.
+- Added regression coverage for the dialogue overlay portrait element and production portrait resolver. Production (28 inline scripts) and Scene Lab (14 inline scripts) both pass syntax parsing. CI and deployment are queued; visual comparison in browser remains outstanding.
+- Commits: engine `f5d3731c`; production portrait UI `0b3d0a8c` / fallback `09671dc3`; tests `a1d73081`.
