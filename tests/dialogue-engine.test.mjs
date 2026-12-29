@@ -70,7 +70,7 @@ test('José LOOK and TALK use his portrait and TALK is routed to the floating di
  const fs=await import('node:fs');const source=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(source,/id==='jose'\)return \[\{x:600,y:432,side:'customer-side-of-cash-register'\}\]/);
  assert.match(source,/portrait\.style\.objectFit='cover'/);
- assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{say\(typeof dialogue==='string'&&dialogue\?dialogue:'José: “Buenas, Juan\. What can I do for you\?”',speaker,portraitPath\);return;\}/);
+ assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{startJoseConversation\(\);return;\}/);
  assert.match(source,/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
  assert.match(source,/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
 });
