@@ -437,6 +437,7 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
+ const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
  const isCharacter=!!(hit?.id&&hit?.sprite);const spots=isCharacter?characterApproachCandidates(hit):interactionApproachCandidates(hit);let best=null;
  for(const p of spots){
   const route=makePath(p.x,p.y);
@@ -444,7 +445,7 @@ function beginInteraction(hit,isKey){
   const cost=route.reduce((n,q,i)=>n+(i?Math.hypot(q.x-route[i-1].x,q.y-route[i-1].y):Math.hypot(q.x-x,q.y-y)),0);
   if(!best||cost<best.cost)best={route,cost,p};
  }
- if(!best){sayLook('Juan cannot find a clear way to get close enough.');return}
+ if(!best){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
  pendingInteraction=()=>{facing=best.p.x<(hit?hit.x+hit.w/2:866)?'right':'left';performAction(hit,isKey)};
  path=best.route;walking=path.length>0;
  if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
