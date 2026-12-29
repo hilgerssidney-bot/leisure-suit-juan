@@ -508,6 +508,7 @@ const joseDialogue=document.querySelector('#jose-dialogue');
 function say(s,speaker){status.textContent=s;setSpeaker(speaker||'JUAN');if(joseDialogue){joseDialogue.textContent='';joseDialogue.setAttribute('aria-hidden','true')}}
 function sayJoseDialogue(s,speaker='JOSE'){setSpeaker(speaker);status.textContent='';if(joseDialogue){joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');appendJoseTurn(speaker,s)}}
 function appendJoseTurn(speaker,line){
+ joseDialogue.replaceChildren();
  const row=document.createElement('div');row.className='dialogue-turn';
  const image=document.createElement('img');image.alt=speaker==='JUAN'?'Juan':'José';image.src=speaker==='JUAN'?portraitJuan.src:portraitJose.src;row.append(image);
  const copy=document.createElement('div');const name=document.createElement('span');name.className='dialogue-speaker';name.textContent=speaker==='JUAN'?'JUAN':'JOSÉ';const words=document.createElement('div');words.className='dialogue-line';words.textContent=line;copy.append(name,words);row.append(copy);joseDialogue.append(row);
@@ -539,7 +540,6 @@ function showJoseChoices(){
 function openJoseConversation(){
  if(!joseDialogue)return;
  joseDialogue.replaceChildren();joseDialogue.setAttribute('aria-hidden','false');
- appendJoseTurn('JUAN','“I have no money. If I want one of those tools, I will have to make sure José does not see me take it.”');
  appendJoseTurn('JOSE','“Buenas, Juan. What can I do for you?”');
  showJoseChoices();
 }
