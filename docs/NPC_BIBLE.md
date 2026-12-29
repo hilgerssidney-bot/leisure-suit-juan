@@ -667,3 +667,8 @@ Copy this section for each new NPC.
 - Post-confiscation, Juan only says he wanted a tool. José now gives the straightforward exchange: bring four ingredients one at a time and receive one tool for each. No Clara mention, no hints about José's romantic interest and no request to put in a good word at this stage. José's Clara motive is held back until after all four ingredients have been delivered, when that later scene/dialogue is authored.
 - Root cause of full-body portraits persisting in Production: CSS declared `object-fit:cover`, but `setSpeaker()` overrode it at runtime with `portrait.style.objectFit='contain'`. Removed that override and set runtime framing to `cover`; Juan and José use top-focused `50% 8%` positioning so their full-body source sprites crop to head-and-shoulders. Scene Lab already applies `cover` and José's top framing.
 - Regression test added. Syntax and browser visual QA still need to be run; do not claim visual confirmation until checked in-game.
+
+## José dialogue speaker correction — 29 Dec 2026
+
+- Fixed the persuasion conversation data: dialogue nodes now display José's prompts as the current spoken line, while Juan's lines appear only as selectable response choices. Previously the persuasion node was marked `speaker:'JUAN'` and contained Juan's own line, making him appear to answer himself.
+- Added regression coverage for José speaker ownership across the persuasion, compliment and request nodes.
