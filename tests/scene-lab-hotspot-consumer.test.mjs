@@ -91,8 +91,6 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('async function openMariCarmenConversation(){await dialogueDataReady;npcDialogueRuntime.startMariCarmen();}'));
   assert.ok(html.includes('async function openSergioConversation(){if(!sergioActive())return;await dialogueDataReady;npcDialogueRuntime.startSergio();}'));
   assert.ok(!html.includes('TEST: Sergio walk-off'));
-  assert.ok(!html.includes('function openMariCarmenConversation(){'));
-  assert.ok(!html.includes('function openSergioConversation(){'));
   assert.ok(html.includes("if(maricarmen.glamour)return"));
   assert.ok(html.includes("pauseMaricarmen(verb)"));
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
