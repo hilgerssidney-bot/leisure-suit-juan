@@ -199,6 +199,7 @@ const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneR
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
 // Warm José's idle/walk/talk sprites before Ferri is ever entered, preventing late actor pop-in.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
+runtimeSceneActors.setHidden('ferri-exterior','reyes',true);
 if(flags.sergioDeparted)runtimeSceneActors.setHidden('outside-juans-garden','sergio',true);
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
 function isSceneObjectOpen(sceneId,key){return runtimeObjectState.isOpen(sceneId,key)}
@@ -405,6 +406,7 @@ function performAction(hit,isKey){
  if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function transitionToScene(destinationSceneId,targetEntryPointId){
+ const previousSceneId=sceneIds[scene];
  const destination=sceneRegistry.get(destinationSceneId);
  const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
  const nextIndex=sceneIds.indexOf(destinationSceneId);
@@ -412,6 +414,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12});
  if(!safeEntry)return false;
  scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ if(destinationSceneId==='ferri-exterior'&&previousSceneId==='ferri-interior'&&!flags.reyesAppeared){flags.reyesAppeared=true;runtimeSceneActors.setHidden('ferri-exterior','reyes',false);}
  selectedItem=null;renderInventory();updateHud();
  return true;
 }
