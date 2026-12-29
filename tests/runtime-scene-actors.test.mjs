@@ -125,7 +125,7 @@ test('shared actor pause stops roaming and resumes with an authored idle delay',
  const actor=actors.load('room')[0];actor.walking=true;actor.path=[{x:90,y:90}];
  assert.equal(actors.setPaused('room','dog',true,1000),true);assert.equal(actor.walking,false);assert.equal(actor.paused,true);
  actors.update('room',99999,navigator);assert.equal(actor.x,50);
- assert.equal(actors.setPaused('room','dog',false,2000),true);assert.equal(actor.paused,false);assert.equal(actor.nextAt,3800);
+ assert.equal(actors.setPaused('room','dog',false,2000),true);assert.equal(actor.paused,false);assert.equal(actor.nextAt,2000+(actor.def.roaming?.minPauseMs||1800));
 });
 
 test('actor filter lets Scene Lab use the shared renderer without duplicating specialized preview actors',()=>{
