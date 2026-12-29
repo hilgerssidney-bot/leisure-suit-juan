@@ -713,3 +713,33 @@ Copy this section for each new NPC.
 **Production status**
 - Character concept approved; no sprite, portrait, scene placement, hotspot, dialogue tree, or gameplay implementation exists yet.
 - Visual consistency requirements remain the project-wide VGA-inspired 256-colour point-and-click style, with a recognisable silhouette and clean sprite transparency.
+
+
+## Reyes — lottery ticket and clothing exchange (29 Dec 2026)
+
+**Additional approved canon**
+- Reyes will not accept food when Juan offers it. Food is not what he actually wants.
+- Keep his gambling motive understated in dialogue. He should not openly announce that he wants to gamble; use oblique slips about luck, numbers, a little stake, getting his money back, or waiting for the right moment. Avoid making every line an obvious gambling joke.
+- The lottery coupon Juan finds in Ferri is not itself a usable lottery ticket. It must first be converted/redeemed into a real ticket. The redemption location and exact process are not yet established.
+- Once Juan has obtained a real lottery ticket, Reyes will trade his black clothes for it.
+- After the exchange, Reyes walks away wearing the lingerie and suspenders he had been wearing underneath his black clothes. This is a comic reveal, not a sexual scene.
+
+**Dialogue tone examples (direction, not locked script)**
+- Juan: “I brought you something to eat.” Reyes: “That's kind of you, but I couldn't possibly. What I need is something a little more… useful.”
+- “You ever get the feeling today's the day things finally turn around?”
+- “I only need a little. Just enough to give fate a gentle nudge.”
+- “There are numbers that haven't come up in ages. Makes you think, doesn't it?”
+- “A man has to keep a little hope tucked away.”
+- If Juan presses him about food: “Food can wait. Some opportunities don't.”
+
+**Do not invent yet**
+- Where the coupon is redeemed, who converts it, the lottery draw outcome, or any further purpose for the ticket.
+- Whether Reyes's clothes are needed by Juan for a specific puzzle, or where Juan uses them.
+- Additional backstory, location, relationships, or a full dialogue tree.
+
+**State sequence**
+1. Juan finds the coupon in Ferri after inspecting the waste bin.
+2. Coupon must be converted into a real lottery ticket before it can be offered to Reyes.
+3. Reyes rejects food offers and subtly hints at wanting luck/a chance rather than a meal.
+4. Juan gives Reyes the real ticket.
+5. Reyes trades away his black outer clothes and leaves in the lingerie and suspenders he wore underneath.
