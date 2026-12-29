@@ -100,3 +100,16 @@ test('José offers only a short second look if Juan took nothing, and refuses af
  assert.match(lab,/Are you sure there is nothing there\? Could you please have another look/);
  assert.match(lab,/Ask José to check once more/);
 });
+
+test('José only discusses the stockroom after Juan attempts to pick up Ferri merchandise',()=>{
+ const production=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const shared=readFileSync(new URL('../js/scene/jose-dialogue.js',import.meta.url),'utf8');
+ const bust=readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
+ assert.match(shared,/start:'greeting'/);
+ assert.match(shared,/Hi, José\. No, just browsing for now/);
+ assert.match(production,/flags\.ferriPickupAttempted\?\{\.\.\.LSJJoseDialogue,start:'persuasion'\}:LSJJoseDialogue/);
+ assert.match(production,/flags\.ferriPickupAttempted=true/);
+ assert.match(bust,/I just thought I could use it/);
+ assert.match(bust,/A tool for Clara, perhaps\? I've had my eye on her/);
+ assert.doesNotMatch(bust,/I want to do something special for Clara/);
+});
