@@ -563,7 +563,7 @@ function openJoseConversation(){
 }
 
 const contextMenu=document.querySelector('#context-menu');
-function closeContextMenu(){const wasMariConversation=contextMenu.dataset.conversation==='maricarmen';contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation;if(wasMariConversation)resumeMaricarmen()}
+function closeContextMenu(){contextMenu.hidden=true;contextMenu.replaceChildren();delete contextMenu.dataset.conversation}
 function showContextMenu(hit,isKey,clientX,clientY){
  const options=isKey?['LOOK','USE','PICK UP']:((hit.id==='bobi'||hit.id==='nigel')?['LOOK','TALK']:(hit.verbs||['LOOK']).filter(action=>['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE'].includes(action)));
  contextMenu.replaceChildren();
