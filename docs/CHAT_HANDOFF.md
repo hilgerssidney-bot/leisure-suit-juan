@@ -3086,3 +3086,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production and Scene Lab pass the live actor-state predicate. Regression tests cover both rejection when José is back and success only during the hidden wait.
 - Commits: adapter `7b4b333d`, scene data `aed92e05`, production `a81955d7`, Scene Lab `55857ca8`, tests `eb2615fe`.
 - Automated validation/deployment and in-game visual QA still required.
+
+## Ferri follow-up and startup repair — 29 Dec 2026
+
+- Root cause of black screen: final inline script in `index.html` had a malformed `img.onerror` callback (`sayLook(...,'SYSTEM').pop()...`), producing `SyntaxError: Unexpected token ')'`. Corrected it to report the failing asset filename through `sayLook`. All 27 inline scripts now pass syntax parsing.
+- Repeat stockroom requests are now allowed while Juan has not stolen merchandise. José's refusal remains tied to `ferriToolAttempted`, not merely to the fact that he has already made one trip.
+- Inventory icon audit: only Brass key, Orange, Ring, Crowbar and Patinete card currently have dedicated registered icons. Adjustable Wrench and other Ferri merchandise fall back to text labels. Artwork still needs to be produced and registered.
+- Commits: startup fix `dcd07b90`, repeat request `4b0068aa`, regression tests `0b1d3574`.
+- Syntax parsing passed for all 27 production inline scripts. CI validation is queued; Cloudflare Worker production deployment has not been run/confirmed from this commit.
