@@ -106,10 +106,9 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("nigelAuthored?.roaming?.speed||1.05"));
   assert.ok(html.includes("nigelAuthored?.roaming?.minTravel||40"));
   assert.ok(html.includes("bobiAuthored?.roaming?.minTravel||55"));
-  assert.ok(html.includes('bobi.walkFrame=(bobi.walkFrame+1)%Math.max(1,bobiWalkFrames.length)'));
-  assert.ok(html.includes('nigel.walkFrame=(nigel.walkFrame+1)%Math.max(1,nigelWalkFrames.length)'));
-  assert.ok(html.includes('readyBobiFrames[bobi.walkFrame%readyBobiFrames.length]'));
-  assert.ok(html.includes('readyNigelFrames[nigel.walkFrame%readyNigelFrames.length]'));
+  assert.ok(html.includes('function characterApproachCandidates(hit)'));
+  assert.ok(html.includes('runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id'));
+  assert.ok(html.includes('runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale)'));
   assert.ok(html.includes("bobiAuthored?.scale?.height||104"));
   assert.ok(!html.replaceAll('assets/characters/sergio/sergio-patinete-card.png','').includes('assets/characters/'),'Scene Lab must not hardcode NPC/player sprite paths; the dedicated inventory card icon is allowed');
   assert.ok(sceneData.includes('gardeningPauseFrame:5'));
