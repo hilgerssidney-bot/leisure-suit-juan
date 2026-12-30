@@ -3523,3 +3523,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User reports Reyes still visibly jumps when Juan mounts the patinete. Follow-up inspection found the previous snapshot was taken before patinete assets finished loading. During that asynchronous preload, the live Reyes actor could continue roaming, making the captured coordinates stale by the time the overlay replaced the scene rendering.
 - Moved the live x/y snapshot to immediately after all patinete overlay assets have loaded and immediately before the runtime locks input and mounts the overlay. The overlay then holds that last live actor position during the source-scene mounting sequence.
 - No changes to Reyes scale, facing/mirroring, Juan scale or scooter scale. Browser QA remains required; this is a source-level correction, not yet a verified live fix.
+
+## Cloudflare preview configuration failure — 30 Dec 2026
+
+- Cloudflare build log for head `b2a8eb40521257d495da23a4c5d7fbdde981da1d` showed that the configured deploy command runs `npx wrangler preview`, which exits because `wrangler.jsonc` had no `previews` block.
+- Added the exact preview bindings requested by Wrangler: `ASSET_STORE` KV namespace `23c945c80d93495a90e1b72443e6926c` and preview variable `DROPBOX_APP_KEY`. The production KV namespace remains unchanged.
+- Config-only correction committed on `fix/reyes-patinette-anchor-2026-12-30`: `ce90b73edf8001a393e5cb01fab718f5c3b52748`.
+- Pending: allow Cloudflare to rebuild this new commit and confirm the preview build succeeds. This config change does not itself deploy to Production and does not verify the Reyes mounting fix in a browser.
