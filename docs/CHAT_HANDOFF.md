@@ -3789,3 +3789,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Current `index.html` starts the loader but previously routed uncaught `error` and `unhandledrejection` messages only to the game status element behind the full-screen loader. This concealed the most useful startup diagnostic.
 - Commit `513f3ab2` mirrors uncaught engine errors and unhandled promise rejections into the visible loader status line. This is diagnostic only; it does not claim to fix the underlying startup failure.
 - Next: verify the GitHub Pages workflow for `513f3ab2`, hard-refresh the game, and report the exact loader status text if an engine error appears. If it still only says “Preparing … assets…” at 0%, inspect the live browser console/network and instrument image readiness; do not mask the issue by faking progress.
+
+
+## Loader percentage rounding correction — 30 Dec 2026
+
+- User screenshot shows the startup status has advanced to “Polishing the sunglasses…” while the numeric progress remains 0%. This proves at least one asset completion callback ran; it is not the same symptom as a startup script failing before the loader begins.
+- Root cause in the visible percentage calculation: `Math.round(completed / images.length * 100)` can display 0% after the first completed asset when the startup image set is large. Status phrase changes on the first completion, while the rounded percent remains zero.
+- Commit `479c9c7f` changes the percentage to a clamped ceiling, so the first completed asset is shown as at least 1%. It preserves actual completed/total progress rather than faking a timer.
+- Verify Pages deployment and mobile hard-refresh. If the bar still stalls at a small nonzero percentage, investigate individual image waits and total startup asset count separately.
