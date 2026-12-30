@@ -1,3 +1,11 @@
+## Hotspot draft round-trip and Pages deployment — 30 Dec 2026
+
+- Scene Lab now loads the selected scene's saved Cloudflare hotspot draft after the Upload Manager password is entered and when a scene is opened. Saved draft hotspots replace the in-memory canonical scene hotspot list for that Scene Lab session.
+- Commits: `2ec0d076` (load saved hotspot draft) and `aeb65bd5` (load after password entry).
+- Pages deployment exposed a workflow issue: rerunning a failed deploy job in the same workflow run can leave multiple artifacts named `github-pages`, causing `actions/deploy-pages` to fail with “Multiple artifacts named github-pages”.
+- Fixed `.github/workflows/deploy-pages.yml` to use a unique artifact name per run and attempt, pass that exact name to the deploy action, and avoid cancelling an in-progress Pages deployment when a new commit arrives. Workflow fix commit: `d7d75655`.
+- Pending verification: clean Pages deployment from latest `main`, then browser-test hotspot edit → Cloudflare draft autosave → refresh/reopen → draft restored → publish → Production runtime. Do not mark resolved until this round-trip passes.
+- The Scene Lab validation workflow currently reports two known unrelated failures concerning the universal 85% scooter ride scale and canonical José dialogue data. Keep these visible; do not silently weaken or rewrite those tests as part of the hotspot fix.
 ## Hotspot save correction — 30 Dec 2026
 
 - Fixed a scene-index mismatch: the editor had treated the filtered Scene Lab dropdown index as the index into the full canonical scene array. When the scene bible filtered scenes, edits could be applied to a different scene than the one displayed/published. The editor now resolves the selected scene by its stable scene ID.
