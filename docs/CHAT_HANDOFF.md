@@ -599,7 +599,7 @@ At the end of every work session:
 - Asset upload commit: `79e593fc6447a73666d81fbba291c27e9884353e`.
 - Scene Lab uses this asset through `idleImage.src='/leisure-suit-juan/assets/juan-idle-front.png'`. `drawFrontIdle` is called when the image loads.
 - Layering correction is in commit `26854eb8f052c27dcf6c8370b5b9c93b153fd13f`: the foreground canvas is at z-index 1 and the idle/walking actor layers are at z-index 2, so the bed foreground no longer covers Juan.
-- The idle asset was included in a successful hosted build; verify its current state on Vercel before treating it as live.
+- The idle asset was included in a successful hosted build; verify its current state on retired host before treating it as live.
 - The existing approved six-frame GIF `assets/miami_walk_cycle_1-2-8-5-8-2_uncropped.gif` remains unchanged and is still used while Juan walks.
 - Not yet visually approved by the user in the live Scene Lab. Next: hard-refresh Scene Lab and check that Juan is fully visible in front of the bed, both shoes are visible, idle-to-walk transition works, and the face is close enough. Do not claim visual QA is complete before the user checks it.
 - Keep idle as a separate transparent PNG. Do not bake in background, furniture or UI. Do not redraw or replace the approved walking GIF.
@@ -643,7 +643,7 @@ At the end of every work session:
 
 Before coding:
 1. Read this handoff and the production rulebook.
-2. Inspect the current project source and latest Vercel deployment.
+2. Inspect the current project source and latest retired host deployment.
 3. Inspect the latest deployment and relevant source/assets.
 4. State only the next concrete action if needed; then execute.
 
@@ -706,7 +706,7 @@ Changes committed:
 - 295604de517b69b54b37fbff243264ad3cb440cd: navigation now samples intermediate points along each candidate grid transition using the actor clearance test, preventing paths that cut across obstacle corners. Destination validity is checked at the actual requested coordinate before snapping to a nearby reachable cell.
 - a466c17f0a961d63068c5289c2e55ff7c726e76e: lowered the bedroom walk-plane boundary below the bed to open a usable passage for Juan's collision radius.
 
-These are source changes, not yet browser-verified. Next: verify the latest Vercel deployment, then test Juan walking from the bedroom start around the bed, through the dresser-bed passage, and to the bedside drawer/door. Keep the approved six-frame GIF untouched. Do not mark routes visually approved until the user checks them in Scene Lab.
+These are source changes, not yet browser-verified. Next: verify the latest retired host deployment, then test Juan walking from the bedroom start around the bed, through the dresser-bed passage, and to the bedside drawer/door. Keep the approved six-frame GIF untouched. Do not mark routes visually approved until the user checks them in Scene Lab.
 
 
 ## Bedroom dresser-bed passage follow-up — 2026-12-16
@@ -761,7 +761,7 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 
 - The first attempt used an 82×189 crop from the character sheet and was rolled back after a failed Pages Deploy step. At that point the front-facing idle was temporarily unwired.
 - That rollback was superseded on 16 December 2026 by the full-body transparent sprite and layering integration documented in the current section above.
-- The idle asset and Scene Lab layering changes are in the project source; verify the current Vercel deployment before treating them as live.
+- The idle asset and Scene Lab layering changes are in the project source; verify the current retired host deployment before treating them as live.
 - Keep this section as historical context only. For current status, use “Front-facing idle sprite integration” above.
 
 
@@ -770,7 +770,7 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Idle should not be enlarged beyond the walking GIF. Keep idle scale at `characterScale(y)*0.90`.
 - User requests a noticeably redder/warm cream suit tone; current idle canvas filter is `brightness(0.94) sepia(0.52) saturate(1.45) hue-rotate(-18deg)`.
 - Preserve the direct canvas drawing approach and left-facing mirrored positioning fix. Do not change the walking GIF.
-- Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its earlier hosting deployment failed. Rebuild and verify through Vercel; do not rely on an older deployment. Visual confirmation of the latest red tint is still pending.
+- Latest code commit: `7ad4031a4f2020cd2ab29df65334285c2826dfac`. Its earlier hosting deployment failed. Rebuild and verify through retired host; do not rely on an older deployment. Visual confirmation of the latest red tint is still pending.
 
 
 ## Walking GIF publication — 2026-12-16
@@ -779,22 +779,22 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Published asset: `assets/juan-walk-shorter-faster.gif`. It is six frames at 130 ms/frame (about 7.7 fps), with a reduced stride. The original source GIF remains in the repository unchanged.
 - Scene Lab actor image source now points to the new asset. Commit: `e52ca543048ed221a545b0627705a6ef3e89718b`.
 - The previous hosted deployment completed successfully. User visual QA of the live Scene Lab version is still pending. Do not mark the animation approved until the user checks it.
-- Test URL: current Vercel production alias at `/scene-lab.html`; verify before sharing.
+- Test URL: current retired host production alias at `/scene-lab.html`; verify before sharing.
 
 
-## Vercel-only hosting and publishing workflow (authoritative, 17 Dec 2026)
+## retired host-only hosting and publishing workflow (authoritative, 17 Dec 2026)
 
-- Vercel is the sole approved platform for previews, hosting and production deployments. Do not configure, deploy to, reference, or fall back to another hosting provider.
-- Existing Vercel project: `lsj-upload-test`.
+- retired host is the sole approved platform for previews, hosting and production deployments. Do not configure, deploy to, reference, or fall back to another hosting provider.
+- Existing retired host project: `lsj-upload-test`.
 - Project ID: `prj_PpOXr2OiXaJFcRgrgg3X81JMh4Gu`.
 - Team ID: `team_RGJpfzwiZaVVwvLLowjVwpkW`.
-- Production alias: `https://lsj-upload-test-lsj-76b7.vercel.app`.
+- Production alias: `https://lsj-upload-test-lsj-76b7.retired host.app`.
 - Scene Lab path: `/scene-lab.html`. Confirm the live alias and deployed content before sharing the URL.
-- Use only the existing linked Vercel project. Do not create a replacement project or relink it to another project.
-- Before any publish or source change, read this handoff, `docs/PRODUCTION_RULEBOOK.md` and `docs/VERCEL_UPLOAD_PROTOCOL.md`. Inspect the current source, exact asset and latest Vercel deployment.
+- Use only the existing linked retired host project. Do not create a replacement project or relink it to another project.
+- Before any publish or source change, read this handoff, `docs/PRODUCTION_RULEBOOK.md` and `docs/retired host_UPLOAD_PROTOCOL.md`. Inspect the current source, exact asset and latest retired host deployment.
 - Preview first and inspect the deployed preview. Production deployment requires explicit user approval.
-- A deployment is complete only when Vercel reports READY and the exact changed page/asset is verified at the deployed URL. Build success alone is not visual approval.
-- After every completed change, update this handoff with the actual Vercel deployment ID/URL, checks performed, outstanding issues and next action. Never claim an upload, deployment or visual check that has not happened.
+- A deployment is complete only when retired host reports READY and the exact changed page/asset is verified at the deployed URL. Build success alone is not visual approval.
+- After every completed change, update this handoff with the actual retired host deployment ID/URL, checks performed, outstanding issues and next action. Never claim an upload, deployment or visual check that has not happened.
 
 ## Approved white-suit GIF: current integration status (17 Dec 2026)
 
@@ -803,9 +803,9 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Preserve the original bytes exactly. Do not redraw, crop, resize, re-encode or substitute another animation.
 - The current project source refers to `assets/juan-walk.gif?v=asset-manager`; the original file was not yet present at that canonical source path at the last verified inspection.
 - The original GIF is available in the user's Library/runtime. Do not ask the user to upload it again.
-- Do not claim the GIF is committed, deployed or live until it is present at the canonical path, the Vercel deployment is READY, and the deployed asset is verified.
+- Do not claim the GIF is committed, deployed or live until it is present at the canonical path, the retired host deployment is READY, and the deployed asset is verified.
 - After deployment, verify the Scene Lab on desktop and Android: both scenes load, scene switching works, the exact six poses play in order, sunglasses remain visible, frame 5 is contralateral, and both shoes remain fully visible.
-- Current next action: use the Vercel-only upload protocol to integrate the exact original GIF into the existing project, preview it, verify the asset, then request production approval if production publishing is needed.
+- Current next action: use the retired host-only upload protocol to integrate the exact original GIF into the existing project, preview it, verify the asset, then request production approval if production publishing is needed.
 
 ## Latest working state (17 Dec 2026)
 
@@ -826,14 +826,14 @@ Created `docs/SCENE1_HOTSPOT_AUDIT.md` with the 17 currently authored bedroom ho
 - Keep incremental ZIP asset updates distinct from full game/source deployment. A ZIP should replace only selected image files under `assets/`; files omitted from the ZIP remain untouched. It does not publish HTML/JS/Worker code.
 - Intended manager flow: open Update Manager, select ZIP, inspect the manifest, explicitly apply, then refresh/list the live asset overrides. Preserve paths such as `assets/juan-walk.gif` in the archive. Draft limits: PNG/GIF/JPG/JPEG/WebP, 25 MiB/file, 100 MiB expanded/package, 100 files; unsafe paths, duplicates and invalid image signatures are rejected.
 - Draft implementation is PR #2: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/2, branch `feature/zip-update-packages-current`, head `f334b3b6484b77dbc262a74a2b5a708f87a3e3f8`. It adds `update-manager.html`, `/__updates` and isolated `/__updates/api/*` routes, storing overrides in existing Cloudflare KV `ASSET_STORE`; KV overrides take precedence for matching static `/assets/*` paths. Existing `/__admin`, Character Lab and Scene Lab are intended to remain intact.
-- Status: PR remains draft/open. Vercel PR preview reported READY, but Cloudflare Workers build for `f334b3b` reported FAILED / Not deployed. No working production ZIP endpoint is available. Do not merge, deploy or claim it works.
-- Blocking inconsistency: the production rulebook says Vercel is the exclusive hosting/deployment platform, but PR #2 implements the manager/API on a Cloudflare Worker and KV. Resolve and document this architecture decision before proceeding; do not silently change the approved hosting/storage arrangement.
-- Next action: reconcile the ZIP manager architecture with the Vercel-only production rule, then repair/build/test the selected implementation end-to-end before any production approval.
+- Status: PR remains draft/open. retired host PR preview reported READY, but Cloudflare Workers build for `f334b3b` reported FAILED / Not deployed. No working production ZIP endpoint is available. Do not merge, deploy or claim it works.
+- Blocking inconsistency: the production rulebook says retired host is the exclusive hosting/deployment platform, but PR #2 implements the manager/API on a Cloudflare Worker and KV. Resolve and document this architecture decision before proceeding; do not silently change the approved hosting/storage arrangement.
+- Next action: reconcile the ZIP manager architecture with the retired host-only production rule, then repair/build/test the selected implementation end-to-end before any production approval.
 
 
 ## NEW CROSS-PROJECT UPDATE AGREEMENT — 19 Dec 2026 (supersedes previous upload/hosting workflow rules)
 
-This is the current agreed workflow for every project chat. It supersedes earlier conflicting instructions in this handoff and older upload/deployment protocol text. Do not revive the old Vercel-only or Cloudflare-specific workflow as an assumed rule.
+This is the current agreed workflow for every project chat. It supersedes earlier conflicting instructions in this handoff and older upload/deployment protocol text. Do not revive the old retired host-only or Cloudflare-specific workflow as an assumed rule.
 
 ### Two update routes
 1. **Code and application logic:** make code changes directly in the GitHub project source. Do not route source-code changes through the file Upload Manager.
@@ -850,8 +850,8 @@ This is the current agreed workflow for every project chat. It supersedes earlie
 
 ### Status and boundaries
 - This is the newly agreed workflow, not a claim that the Upload Manager page is already implemented or operational.
-- Existing draft PR #2 remains historical implementation work and must be reassessed against this new agreement before reuse. Do not assume its Cloudflare Worker/KV design or its Vercel preview represents the approved solution.
-- The previous Vercel-only hosting rule and previous separate ZIP-only upload process are superseded. Do not treat either as current policy.
+- Existing draft PR #2 remains historical implementation work and must be reassessed against this new agreement before reuse. Do not assume its Cloudflare Worker/KV design or its retired host preview represents the approved solution.
+- The previous retired host-only hosting rule and previous separate ZIP-only upload process are superseded. Do not treat either as current policy.
 - The technical implementation, storage backend and deployment details for the central Upload Manager are not yet established by this agreement. Inspect current source and propose/implement the smallest compatible solution; do not invent an architecture or claim it is live.
 - This agreement applies across 00 Project HQ, 01 Development, 02 Scene Lab, 03 Character Lab, 04 NPC & Dialogue Bible and 05 Story & Gameplay.
 
@@ -865,8 +865,8 @@ At the start of every new project chat, read this section and the current rulebo
 - The manager handles ZIP packages and individual binary files through one page; it previews and validates paths before explicit apply. Code/source uploads are excluded.
 - Technical design and limits: `docs/UPLOAD_MANAGER.md`.
 - Automated checks: push run `50464437895` and pull-request run `50464441244` both passed all 10 Node tests and Wrangler dry-run bundling.
-- Vercel preview is READY at `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app/update-manager.html`; the static page returns HTTP 200.
-- Important: Vercel preview returns HTTP 404 for `/__updates/api/list`. It serves the static page but does not execute the Cloudflare Worker API. The Upload Manager is therefore **not yet operational**.
+- retired host preview is READY at `https://lsj-upload-test-pq9f6qfak-lsj-76b7.retired host.app/update-manager.html`; the static page returns HTTP 200.
+- Important: retired host preview returns HTTP 404 for `/__updates/api/list`. It serves the static page but does not execute the Cloudflare Worker API. The Upload Manager is therefore **not yet operational**.
 - Required next gate: deploy a separate Cloudflare Worker preview with an isolated KV namespace and admin secret, then test login, ZIP upload, individual upload, replacement of an existing asset, omitted-file preservation, rollback behaviour and asset delivery. Never test writes against the production KV namespace.
 - No production deployment has occurred. PR #3 must not be merged or treated as complete until end-to-end Worker preview tests pass. Production deployment requires explicit approval.
 
@@ -1011,7 +1011,7 @@ At the start of every new project chat, read this section and the current rulebo
 
 ## Shared operating procedure for every project chat — 19 Dec 2026
 
-This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe Vercel-only deployment, Preview-first development, or obsolete Upload Manager status.
+This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe retired host-only deployment, Preview-first development, or obsolete Upload Manager status.
 
 ### Source of truth and start-of-chat checklist
 1. GitHub repository: `hilgerssidney-bot/leisure-suit-juan`, canonical branch: `main`.
@@ -2914,7 +2914,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - The ZIP `Jose_Walk_Animation_v01_Upload.zip` was generated as a local ChatGPT artifact, but it was not placed in Dropbox Deliverables and was not imported into the game's Cloudflare asset store. It is not in the live asset folder. Do not ask the user to import it until Dropbox delivery is actually completed.
 - The Upload Manager's actual storage is the Cloudflare Worker asset override store; GitHub source assets are fallback assets. Importing through the manager is a distinct step from placing the ZIP in Dropbox.
 - Current next action: deliver the ZIP to Dropbox Deliverables using the connected Dropbox upload action, then hand the user the manager import step. After import, add the runtime `walkFrames` mapping in GitHub, test, deploy and visually verify. Do not change runtime code ahead of the actual asset paths being available.
-- Pipeline and Upload Manager protocols: `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
+- Pipeline and Upload Manager protocols: `docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md`, `docs/UPLOAD_MANAGER.md`, and `docs/retired host_UPLOAD_PROTOCOL.md`.
 
 ## Image-only ZIP packaging rule — 27 Dec 2026
 
@@ -2926,7 +2926,7 @@ A regression assertion was added to `tests/patinete-route-preview.test.mjs`. Git
 - A direct download link in the current chat is an approved delivery method. Dropbox is optional, not mandatory.
 - Keep manifests, notes and production documentation in GitHub, outside the image ZIP.
 - The corrected José package is `Jose_Walk_Animation_v01_IMAGES_ONLY.zip`: four PNG frames under `assets/characters/jose/walk/right/`, verified to contain no other files. This is a package/download checkpoint only, not proof of Upload Manager import, asset URL availability or runtime integration.
-- Canonical rules: `docs/NPC_ASSET_PRODUCTION_STANDARD.md` §10, `docs/UPLOAD_MANAGER.md`, and `docs/VERCEL_UPLOAD_PROTOCOL.md`.
+- Canonical rules: `docs/NPC_ASSET_PRODUCTION_STANDARD.md` §10, `docs/UPLOAD_MANAGER.md`, and `docs/retired host_UPLOAD_PROTOCOL.md`.
 
 ## José Ferri shirt logo removal — 27 Dec 2026
 
@@ -3399,7 +3399,7 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Post-merge Scene Lab validation run 52593837576 passed: 270 tests, 270 passed, 0 failed.
 - GitHub Pages deployment run 52593837600 completed successfully. Published site: https://hilgerssidney-bot.github.io/leisure-suit-juan/
 - PR #14 was closed as superseded by PR #15; its transaction changes were reimplemented on the current main base and merged as part of PR #15.
-- No Cloudflare Worker code or bindings were changed by this slice. Vercel reported its known build-rate-limit status, but that did not prevent the successful GitHub Pages deployment.
+- No Cloudflare Worker code or bindings were changed by this slice. retired host reported its known build-rate-limit status, but that did not prevent the successful GitHub Pages deployment.
 - Global Scene Lab/Production gameplay parity remains incomplete. Continue with the remaining NPCs, Bóbi/Nigel runtime, shared interaction coordination, travel and cross-host outcome tests.
 
 ## Reyes master idle assets + José wrong-gift response — 29 Dec 2026
@@ -3424,7 +3424,7 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR #16 merged to main as `61c1968f724a924ebaf1683da86f670f62728cfd`.
 - Validation workflow #922 succeeded: 271 tests passed, 0 failed.
 - Scene Lab's independent Bóbi/Nigel movement, animation, drawing and hit-test pipelines are removed. Both hosts now consume the shared canonical actor runtime and the same pause/resume and side-approach behaviour.
-- No Cloudflare Worker code or bindings changed. Vercel continues to report its known build-rate-limit failure. GitHub Pages deployment runs #2339 (merge commit) and #2340 (handoff-doc follow-up) were both cancelled before deployment. Do not claim the live site contains this slice; a successful Pages deployment and browser QA are still required.
+- No Cloudflare Worker code or bindings changed. retired host continues to report its known build-rate-limit failure. GitHub Pages deployment runs #2339 (merge commit) and #2340 (handoff-doc follow-up) were both cancelled before deployment. Do not claim the live site contains this slice; a successful Pages deployment and browser QA are still required.
 - Browser-level visual QA of Bóbi and Nigel in Bedroom, Living Room and Garden remains outstanding. Global Scene Lab/Production parity remains incomplete; next migration work is the shared interaction coordinator and remaining gameplay divergences.
 
 ## Reyes Ferri reference placement + José stockroom line — 29 Dec 2026
@@ -3539,7 +3539,7 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 ## Hosting architecture cleanup — 30 Dec 2026
 
-- User confirmed Vercel is no longer used. All Vercel project names, aliases, preview URLs, rate-limit notes and deployment instructions in earlier handoff entries are historical and must not be used for current work.
+- User confirmed retired host is no longer used. All retired host project names, aliases, preview URLs, rate-limit notes and deployment instructions in earlier handoff entries are historical and must not be used for current work.
 - Current architecture: the game website is published through GitHub Pages; the Upload Manager API and asset override use the Cloudflare Worker and Cloudflare KV; the Worker production deployment is controlled by `.github/workflows/deploy-worker.yml` and requires explicit production approval.
-- Scene Lab is a page in the project website, not a separately hosted Vercel application. Verify it through the current GitHub Pages site.
-- Never infer deployment success from an old Vercel status. Verify the relevant current GitHub Pages deployment or Cloudflare Worker deployment independently.
+- Scene Lab is a page in the project website, not a separately hosted retired host application. Verify it through the current GitHub Pages site.
+- Never infer deployment success from an old retired host status. Verify the relevant current GitHub Pages deployment or Cloudflare Worker deployment independently.
