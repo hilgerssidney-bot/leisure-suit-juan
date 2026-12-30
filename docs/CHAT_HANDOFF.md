@@ -3526,3 +3526,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added `tests/runtime-interaction-dispatcher.test.mjs` for verb, pickup, item and explicit action resolution plus adapter invocation and cross-host wiring. Validation workflow includes the new test.
 - Remaining direct adapter calls are intentional explicit José fake-request special cases. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not yet unified. Do not claim full verb or gameplay parity.
 - Validation workflow #996 passed **289 tests, 289 passed, 0 failed**. Post-merge Pages deployment and browser QA remain pending.
+
+
+## Shared declarative interaction action dispatch merged — 30 Dec 2026
+
+- PR #23 merged into main as `d679ad58a0253f05ff207aebf102be1c4e3e99dc`.
+- Production and Scene Lab use the same `InteractionDispatcher` for canonical verb actions, PICK UP, inventory-item actions and explicit authored action IDs. The dispatcher delegates to the existing shared `RuntimeSceneActionAdapter`.
+- Validation workflow #996 passed **289 tests, 289 passed, 0 failed** before merge.
+- Explicit José fake-request special cases remain direct adapter calls. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not unified. Global gameplay parity remains incomplete.
+- Post-merge main validation and GitHub Pages deployment are not yet confirmed. Browser QA remains outstanding. Do not claim this slice is live until deployment is verified.
