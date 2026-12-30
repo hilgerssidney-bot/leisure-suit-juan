@@ -24,12 +24,14 @@
     this.parked=this.load(scooter.asset);
     this.preservedNpc=null;this.destinationNpc=null;
     const reyesDef=scene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false);
-    if(reyesDef?.sprite?.idle){const livePosition=this.getSceneActorPosition(sceneId,'reyes');this.preservedNpc={def:reyesDef,image:this.load(reyesDef.sprite.idle),x:Number.isFinite(livePosition?.x)?livePosition.x:reyesDef.spawn.x,y:Number.isFinite(livePosition?.y)?livePosition.y:reyesDef.spawn.y};}
+    if(reyesDef?.sprite?.idle)this.preservedNpc={def:reyesDef,image:this.load(reyesDef.sprite.idle)};
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
     const rideScale=Number.isFinite(scene.depth?.scooterRideScale)?scene.depth.scooterRideScale:0.9;
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path)),scale:rideScale});
     this.ride.setScale(rideScale);
     await Promise.all([...this.backgrounds,this.parked,...(this.preservedNpc?[this.preservedNpc.image]:[]),...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
+    // Capture after asset loading: Reyes may still roam while the overlay assets are loading.
+    if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes');this.preservedNpc.x=Number.isFinite(livePosition?.x)?livePosition.x:reyesDef.spawn.x;this.preservedNpc.y=Number.isFinite(livePosition?.y)?livePosition.y:reyesDef.spawn.y;}
    }catch(error){this.starting=false;this.onError(error);this.onStatus(error.message||String(error));throw error;}
    this.starting=false;this.active=true;this.onLock();
    this.host.querySelectorAll?.('.patinete-game-layer').forEach(layer=>layer.remove());
