@@ -393,7 +393,9 @@ export default {
       const sceneId=decodeURIComponent(url.pathname.slice("/__updates/api/scenes/".length));
       const sceneIds=await getSceneBible(env,url);if(!sceneIds)return sceneResponse({error:"Scene catalog unavailable."},503,request);if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available for authoring."},404,request);
       if(request.method==="OPTIONS")return sceneDraft(request,env,url,sceneId);
-      if(!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
+      // Scene draft reads are public and read-only so a refreshed Scene Lab can hydrate
+      // saved hotspot geometry without retaining the Upload Manager password. Writes stay protected.
+      if(request.method!=="GET"&&!await authorized(request,env))return sceneResponse({error:"Unauthorized"},401,request);
       if(!env.ASSET_STORE)return sceneResponse({error:"Scene storage is unavailable."},503,request);
       return sceneDraft(request,env,url,sceneId);
     }
