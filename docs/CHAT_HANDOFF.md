@@ -3525,4 +3525,4 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The dispatcher resolves pickup IDs, per-item action IDs and verb-to-action mappings, then delegates to the existing shared `RuntimeSceneActionAdapter`. Host callbacks still supply state, inventory, dialogue and actor presentation.
 - Added `tests/runtime-interaction-dispatcher.test.mjs` for verb, pickup, item and explicit action resolution plus adapter invocation and cross-host wiring. Validation workflow includes the new test.
 - Remaining direct adapter calls are intentional explicit José fake-request special cases. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not yet unified. Do not claim full verb or gameplay parity.
-- CI, post-merge deployment and browser QA are pending.
+- Validation workflow #996 passed **289 tests, 289 passed, 0 failed**. Post-merge Pages deployment and browser QA remain pending.
