@@ -1,3 +1,8 @@
+## Shared in-memory Scene Lab authentication state — 30 Dec 2026
+
+- User confirmed password is entered to publish, but hotspot autosave still reports missing password.
+- Added `sceneCloudAuthPassword` in the Scene Publish scope and `rememberSceneCloudPassword()` in commit `dda58422`. Both password inputs populate this in-memory auth state; autosave and publish resolve credentials from the same state. The password is not persisted to storage or logged. Autosave can reuse the password entered for publishing during the current page session.
+- Pending deployment and user test. User should not need to deploy manually; monitor GitHub Pages workflow and report when successful. Test: enter password once, drag Bed, wait for autosave verification, refresh and confirm geometry.
 ## Hotspot autosave password hand-off correction — 30 Dec 2026
 
 - User dragged Bed; geometry visibly changed, but autosave log said Upload Manager password was missing.
