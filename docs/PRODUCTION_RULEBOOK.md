@@ -692,3 +692,10 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Hosts may supply explicit special-story handlers (José, Sergio, MariCarmen, Reyes), scene-specific LOOK side effects, actor choreography and presentation callbacks. These callbacks must not fork generic ambient resolution or change canonical dialogue content.
 - Scene Lab uses the same `LSJDialogueData.ambient` entries as Production for generic LOOK/TALK. Editor-only previews remain separate from gameplay.
 - Regression tests cover line rotation, portrait selection, actor callbacks, special-handler precedence and both-host wiring. This shared generic slice is not proof that all bespoke story interactions or presentation behaviour is identical.
+
+
+## Universal patinete ride scale
+
+- The mounted scooter ride animation uses one universal scale of **65% (0.65)** across departure, transit and arrival. It is independent of the source and destination scene.
+- Do not expose a per-scene scooter ride scale control in Scene Lab or Interaction Manager, and do not store scooter ride scale in scene depth data.
+- Juan's standing/walking scale and NPC scale remain separate scene-specific character depth settings.
