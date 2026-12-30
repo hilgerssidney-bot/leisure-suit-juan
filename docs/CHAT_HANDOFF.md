@@ -1,3 +1,9 @@
+## Bed hotspot drag targeting correction — 30 Dec 2026
+
+- User identified the failing interaction: dragging the Bed hotspot in Villena bedroom.
+- Updated `js/scene/hotspot-editor.js` commit `5d02e6e5`: drag now stores the selected hotspot index at pointerdown and uses that stable index throughout pointermove/up. This prevents selection changes during refresh from redirecting the drag. List selection explicitly reports the selected hotspot and drag instruction; pointerdown reports move/resize target; pointerup reports whether geometry actually changed; pointercancel reports cancellation.
+- The canvas still supports direct hit selection for overlapping hotspots, but when a hotspot is selected in the list, the geometry handles and drag state remain bound to that selected item.
+- Pending deployment and test specifically: select Bed in hotspot list, drag its interior or a corner, confirm X/Y/width/height change, publish, hard refresh, confirm retained.
 ## Exact hotspot geometry diagnostics — 30 Dec 2026
 
 - User still reports hotspot reverting after refresh despite draft and live record read-back.
