@@ -130,7 +130,7 @@ ctx.imageSmoothingEnabled=true;
 ctx.imageSmoothingQuality='high';
 window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.message||'Unknown error')});
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
-const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',ASSET_VERSION='20261227-jose-asset-refresh-v1';const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),juanIdle=new Image(),juanWalkFrames=LSJPlayerVisuals.walkFrames.map(path=>{const image=new Image();image.src=assetUrl(path);return image;}),keyImg=new Image(),portraitJuan=new Image();juanIdle.src=assetUrl(LSJPlayerVisuals.idle);keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
+const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',ASSET_VERSION='20261227-jose-asset-refresh-v1';const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;const bg=LSJSceneData.map(()=>null);function sceneBackgroundImage(index){if(!bg[index]){const image=new Image();image.src=assetUrl(LSJSceneData[index].background.src);bg[index]=image;}return bg[index];}const juanIdle=new Image(),juanWalkFrames=LSJPlayerVisuals.walkFrames.map(path=>{const image=new Image();image.src=assetUrl(path);return image;}),keyImg=new Image(),portraitJuan=new Image();juanIdle.src=assetUrl(LSJPlayerVisuals.idle);keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
 const runtimeGameplayState=new LSJRuntimeGameplayStateAdapter.RuntimeGameplayStateAdapter({gameplayState:new LSJGameplayState.GameplayState({initial:{inventory:[],flags:{drawer:false,roomkey:false,bar:false,keyTaken:false},objectStates:{}}})});
 let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags=runtimeGameplayState.record('flags');
 const interactionSession=new LSJRuntimeInteractionCoordinator.InteractionSession();
@@ -194,7 +194,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
   const destinationScene=destinationLocation&&sceneRegistry.get(destinationLocation.sceneId);
   const arrivalPoint=result.plan.arrival.anchor;
   const entryPoint=destinationScene?.entryPoints?.find(point=>point.x===arrivalPoint.x&&point.y===arrivalPoint.y);
-  if(destinationScene&&entryPoint&&transitionToScene(destinationScene.id,entryPoint.id)){
+  const finishArrival=()=>{
    if(destinationScene.scooter?.present&&destinationScene.scooter.approach){
     x=destinationScene.scooter.approach.x-55;y=destinationScene.scooter.approach.y;
     targetX=x;targetY=y;facing='left';path=[];walking=false;
@@ -209,18 +209,15 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
        interactionSession.schedule(()=>transitionToScene('ferri-interior','from-exterior'));
        walking=true;
        sayLook('Juan parks his patinete and heads through the Ferri entrance.','SYSTEM');
-      }else{
-       sayLook('Juan has arrived at Ferri, but the entrance approach is blocked.','SYSTEM');
-      }
-     }else{
-      sayLook('Juan has arrived at Ferri, but its entrance is not configured.','SYSTEM');
-     }
+      }else sayLook('Juan has arrived at Ferri, but the entrance approach is blocked.','SYSTEM');
+     }else sayLook('Juan has arrived at Ferri, but its entrance is not configured.','SYSTEM');
     }
    }
-  }else{
+   renderInventory();updateHud();sayLook('Journey complete. '+flags.patineteCredits+' rides remaining.');
+  };
+  if(!destinationScene||!entryPoint||!transitionToScene(destinationScene.id,entryPoint.id,finishArrival)){
    sayLook('The ride finished, but the destination scene could not be activated.','SYSTEM');
   }
-  renderInventory();updateHud();sayLook('Journey complete. '+flags.patineteCredits+' rides remaining.');
  },
  onError:error=>sayLook('Patinete unavailable: '+(error.message||String(error)))
 });
@@ -251,7 +248,7 @@ function waitForLoaderImage(image){
 function collectSceneArtwork(sceneId){
  const def=sceneRegistry.get(sceneId);if(!def)return [];
  const images=new Set();
- const background=bg[sceneIds.indexOf(sceneId)];if(background)images.add(background);
+ const background=sceneBackgroundImage(sceneIds.indexOf(sceneId));if(background)images.add(background);
  if(def.maps?.bump){const image=runtimeSceneVisuals.image(def.maps.bump);if(image)images.add(image);}
  if(def.scooter?.present&&def.scooter.asset){const image=runtimeSceneVisuals.image(def.scooter.asset);if(image)images.add(image);}
  Object.values(def.states||{}).forEach(state=>[state.openAsset,state.closedAsset].filter(Boolean).forEach(path=>{const image=runtimeSceneVisuals.image(path);if(image)images.add(image)}));
@@ -407,7 +404,7 @@ function characterScale(footY){
 }
 function draw(timestamp=0){
 ctx.clearRect(0,0,960,540);
-if(bg[scene].complete)ctx.drawImage(bg[scene],0,0,960,540);
+const sceneBackground=sceneBackgroundImage(scene);if(sceneBackground.complete&&sceneBackground.naturalWidth)ctx.drawImage(sceneBackground,0,0,960,540);
 runtimeSceneVisuals.draw(ctx,sceneIds[scene],runtimeObjectState,timestamp);
 runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
