@@ -1,3 +1,8 @@
+## Refresh reversion: verify persisted draft after publish — 30 Dec 2026
+
+- User clarified the edited hotspot remains visible until refresh; only after refreshing Scene Lab does the old hotspot return. This means the editor's in-memory state changes, but persisted draft state is not surviving the round-trip.
+- Added a second post-publish read-back of `/__updates/api/scenes/:sceneId` (draft endpoint), authenticated and no-cache, comparing `draft.hotspots` exactly to the payload sent. If it differs, Scene Publish now reports that refresh would restore old data instead of reporting only live gameplay verification. Commit `708ae28c`.
+- The existing live gameplay GET remains in place. Together these distinguish draft persistence from published gameplay persistence. Pending deploy and test.
 ## Single-source hotspot editor correction — 30 Dec 2026
 
 - After the `047a3de2` synchronization patch, user still reports Scene Lab refresh restores old hotspot geometry.
