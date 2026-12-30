@@ -279,9 +279,17 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
 
  const scenePublishPanel=document.createElement('section');scenePublishPanel.id='scene-publish-panel';
  scenePublishPanel.style.cssText='margin-top:8px;padding:12px;background:linear-gradient(145deg,#392843,#21152d 60%,#1b1125);border:1px solid #d8b46b;color:#f3e4c4';
- scenePublishPanel.innerHTML='<div class="scale-head"><strong>SCENE PUBLISH</strong><span id="scene-publish-version">ONE SCENE · ONE VERSION</span></div><div class="scale-actions"><input id="scene-publish-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Cloud publishing password" style="min-width:220px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scene-publish-now">PUBLISH ALL SCENE CHANGES</button></div><p id="scene-publish-status" class="scale-note" role="status">Publishes hotspots, exits, collision polygons and Juan/NPC scaling for the selected scene as one validated version.</p>';
+ scenePublishPanel.innerHTML='<div class="scale-head"><strong>SCENE PUBLISH</strong><span id="scene-publish-version">ONE SCENE · ONE VERSION</span></div><div class="scale-actions"><input id="scene-publish-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Cloud publishing password" style="min-width:220px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scene-publish-now">PUBLISH ALL SCENE CHANGES</button></div><div id="scene-publish-status" class="scale-note" role="log" aria-live="polite" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:4px"><div>Publish log ready. Messages will appear below each other.</div></div>';
  scaleEditor.insertAdjacentElement('afterend',scenePublishPanel);
- const scenePublishStatus=message=>scenePublishPanel.querySelector('#scene-publish-status').textContent=message;
+ const scenePublishStatus=message=>{
+  const log=scenePublishPanel.querySelector('#scene-publish-status');
+  const line=document.createElement('div');
+  const stamp=new Date().toLocaleTimeString();
+  line.textContent='['+stamp+'] '+String(message);
+  line.style.cssText='padding:3px 0;border-bottom:1px solid rgba(216,180,107,.18);overflow-wrap:anywhere';
+  log.append(line);
+  log.scrollTop=log.scrollHeight;
+ };
  let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false;
  async function autosaveSceneDrafts(){
   const password=scenePublishPassword.value||scaleCloudPasswordInput.value||scaleCloudPassword||'';
