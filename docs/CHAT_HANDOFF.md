@@ -1,3 +1,10 @@
+## Hotspot save correction — 30 Dec 2026
+
+- Fixed a scene-index mismatch: the editor had treated the filtered Scene Lab dropdown index as the index into the full canonical scene array. When the scene bible filtered scenes, edits could be applied to a different scene than the one displayed/published. The editor now resolves the selected scene by its stable scene ID.
+- Hotspot geometry and interaction definitions are now included in the Cloudflare scene-draft autosave as well as PUBLISH ALL SCENE CHANGES. The Worker draft validator and merge path now validate and persist hotspot arrays.
+- Commits: editor `5a809207`; Scene Lab scene-ID binding `844bfea6`; Worker draft validation/persistence `7261f9e6`; autosave payload `4d3ae7ed`.
+- Pending: deploy latest GitHub Pages and approved Cloudflare Worker versions, then browser-test autosave, reload, publish, and Production runtime. Do not call this fixed/live until both deployments and persistence round-trip are verified.
+
 ## Juan's Garden hibiscus harvest — 30 Dec 2026
 
 - Added a dedicated `Hibiscus flowers` sub-hotspot over the flowers in the terracotta pot. It is separate from the existing `Terracotta flowerpot` hotspot and does not change the Ring-under-pot puzzle.
