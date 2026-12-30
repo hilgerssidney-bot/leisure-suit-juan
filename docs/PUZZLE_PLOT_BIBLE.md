@@ -589,3 +589,12 @@ The four literal clue texts, ingredient identities and their world locations hav
 
 - Giving `Lottery Ticket Coupon` to Reyes in Ferri Exterior now triggers his “Close, but no cigar” response, explicitly clarifying that he needs the actual ticket.
 - The coupon remains in Juan's inventory. This is only the rejection beat; no tabacos location, redemption process, actual ticket acquisition, or clothing exchange has been implemented.
+
+
+## Garden hibiscus harvest — 30 Dec 2026
+
+- A separate `Hibiscus flowers` hotspot is authored over the flowers growing in the terracotta pot in Juan's Garden.
+- LOOK identifies the bloom. PICK UP without the tool explains that Juan needs scissors rather than pulling the flower by hand.
+- USE Scissors on the flower hotspot grants one inventory item, `Hibiscus`, and sets the persistent one-time flag `gardenHibiscusHarvested`.
+- This flower harvest is independent of the heavy terracotta-pot / Ring puzzle. The pot hotspot and its Crowbar/lever progression remain unchanged.
+- Scene data implementation commit: `4dd030144d9a4a9db08851b1d54a76a5d6364bcc`. Automated and in-game visual QA remain pending.
