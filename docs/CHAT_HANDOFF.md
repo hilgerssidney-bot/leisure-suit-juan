@@ -3516,3 +3516,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - A new interaction replaces any older pending callback. Route completion consumes the callback before running it, so it cannot execute twice. Route replacement, failed Production movement, scene transitions, Scene Lab resets and patinete input locking cancel pending work.
 - Added `tests/runtime-interaction-session.test.mjs` and included it in the Scene Lab validation workflow.
 - This is lifecycle parity, not full interaction parity. Action dispatch, movement/path validation, host-specific actor pause behaviour and dialogue presentation are still separate. Validation workflow #991 passed 282/282 tests; browser QA and Pages deployment remain pending.
+
+
+## Shared interaction action dispatch — 30 Dec 2026
+
+- Added `js/scene/runtime-interaction-dispatcher.js`, loaded by Production and Scene Lab.
+- Both hosts now use the same dispatcher to resolve and invoke canonical declarative actions for PICK UP, USE/OPEN/CLOSE/PUSH/PULL and inventory-item actions. Explicit action IDs remain supported for authored special cases such as the bedroom brass-key transition.
+- The dispatcher resolves pickup IDs, per-item action IDs and verb-to-action mappings, then delegates to the existing shared `RuntimeSceneActionAdapter`. Host callbacks still supply state, inventory, dialogue and actor presentation.
+- Added `tests/runtime-interaction-dispatcher.test.mjs` for verb, pickup, item and explicit action resolution plus adapter invocation and cross-host wiring. Validation workflow includes the new test.
+- Remaining direct adapter calls are intentional explicit José fake-request special cases. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not yet unified. Do not claim full verb or gameplay parity.
+- CI, post-merge deployment and browser QA are pending.
