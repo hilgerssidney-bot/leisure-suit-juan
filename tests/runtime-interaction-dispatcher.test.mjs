@@ -23,7 +23,7 @@ test('explicit action IDs remain available for scripted special cases',()=>{
 });
 test('dispatch invokes the same adapter contract and passes hit, item and host context',()=>{
  const calls=[],adapter={execute:(sceneId,actionId,context)=>{calls.push({sceneId,actionId,context});return {handled:true,type:'test'};}};
- const result=dispatcher.dispatch({adapter,sceneId:'bedroom',verb:'USE',hit:{id:'door',actions:{USE:'open-door'}},item:'Brass key',context:{flags:{key:true}}});
+ const result=dispatcher.dispatch({adapter,sceneId:'bedroom',verb:'USE',hit:{id:'door',itemActions:{'Brass key':'unlock-door'}},item:'Brass key',context:{flags:{key:true}}});
  assert.equal(result.handled,true);
  assert.equal(result.actionId,'open-door');
  assert.equal(result.kind,'item');
