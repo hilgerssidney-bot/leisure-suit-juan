@@ -62,8 +62,8 @@ test('Both runtimes block José from a second stockroom trip after theft', () =>
 });
 
 test('Both runtimes use the same Ferri exit adapter and unpaid-stock confiscation', () => {
- assert.match(production,/runtimeSceneExitAdapter\.findForHotspot/);
- assert.match(lab,/runtimeSceneExitAdapter\.findForHotspot/);
+ assert.match(production,/sceneTransitionRuntime\.resolveExit\(\{adapter:runtimeSceneExitAdapter/);
+ assert.match(lab,/sceneTransitionRuntime\.resolveExit\(\{adapter:runtimeSceneExitAdapter/);
  assert.match(production,/LSJFerriShopLedger\.confiscateUnpaid\(items,flags\)/);
  assert.match(lab,/LSJFerriShopLedger\.confiscateUnpaid\(items,flags\)/);
  assert.match(lab,/joseDialogueEngine\.start\(bustDialogue,\{flags\}\)/);
