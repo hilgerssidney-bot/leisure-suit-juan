@@ -25,7 +25,7 @@ test('dispatch invokes the same adapter contract and passes hit, item and host c
  const calls=[],adapter={execute:(sceneId,actionId,context)=>{calls.push({sceneId,actionId,context});return {handled:true,type:'test'};}};
  const result=dispatcher.dispatch({adapter,sceneId:'bedroom',verb:'USE',hit:{id:'door',itemActions:{'Brass key':'unlock-door'}},item:'Brass key',context:{flags:{key:true}}});
  assert.equal(result.handled,true);
- assert.equal(result.actionId,'open-door');
+ assert.equal(result.actionId,'unlock-door');
  assert.equal(result.kind,'item');
  assert.equal(calls[0].sceneId,'bedroom');
  assert.equal(calls[0].context.item,'Brass key');
