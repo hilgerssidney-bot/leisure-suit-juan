@@ -80,6 +80,12 @@ Before calling a scene ready:
 - The current inventory key icon is the first dedicated item-icon asset and establishes the standard for future inventory art.
 - The preferred higher-resolution art direction is richer late-90s raster artwork. Confirm the final logical scene resolution before production backgrounds are commissioned; do not silently upscale prototype art and call it native high resolution.
 
+### Hotspot editor persistence
+
+- The Scene Lab hotspot editor must resolve the selected scene by stable scene ID, not by assuming the filtered dropdown index matches the full canonical scene array.
+- Hotspot arrays must be included in protected Cloudflare scene-draft autosave and in PUBLISH ALL SCENE CHANGES. The Worker validates and persists the same canonical hotspot definitions used by the Production runtime.
+- QA must verify edit → autosave → reload draft → publish → reload Production, including preservation of action/itemActions fields and nearby hotspot behaviour.
+
 ## Change control
 
 When the user gives feedback that establishes a reusable production requirement, add it here in the same development pass. Keep this file current and consult it before authoring each new scene.
