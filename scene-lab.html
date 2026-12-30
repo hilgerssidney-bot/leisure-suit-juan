@@ -293,7 +293,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  };
  let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false;
  async function autosaveSceneDrafts(){
-  const password=scenePublishPassword.value||scaleCloudPasswordInput.value||scaleCloudPassword||'';
+  const password=String(scenePublishPassword?.value||scaleCloudPasswordInput?.value||scaleCloudPassword||document.querySelector('#upload-password')?.value||document.querySelector('#asset-admin-password')?.value||'').trim();
   const def=currentSceneDefinition();if(!def)return;if(!password){scenePublishStatus('Hotspot changes are waiting. Enter the Upload Manager password to save this scene draft.');return}
   if(sceneDraftBusy){sceneDraftQueued=true;return}
   sceneDraftBusy=true;
@@ -317,7 +317,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  const scenePublishPassword=scenePublishPanel.querySelector('#scene-publish-password');
  const scaleCloudPasswordInput=scaleEditor.querySelector('#scale-cloud-password');
  function syncSceneCloudPassword(source){
-  const value=source.value;
+  const value=String(source.value||'').trim();
   scenePublishPassword.value=value;
   scaleCloudPasswordInput.value=value;
   scaleCloudPassword=value;
@@ -340,7 +340,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  const scenePublishButton=scenePublishPanel.querySelector('#scene-publish-now');
  scenePublishButton.addEventListener('click',()=>scenePublishStatus('Publish button clicked. Preparing '+(currentSceneDefinition()?.name||'selected scene')+'…'));
  scenePublishButton.addEventListener('click',async()=>{
-  const password=scenePublishPassword.value||scaleCloudPasswordInput.value||scaleCloudPassword||'';
+  const password=String(scenePublishPassword?.value||scaleCloudPasswordInput?.value||scaleCloudPassword||document.querySelector('#upload-password')?.value||document.querySelector('#asset-admin-password')?.value||'').trim();
   const def=currentSceneDefinition();
   if(!password){scenePublishStatus('Enter your Upload Manager password to publish.');return}
   if(!def||!exitEditor.scene||!avoidEditor.scene){scenePublishStatus('No active scene is ready to publish.');return}
