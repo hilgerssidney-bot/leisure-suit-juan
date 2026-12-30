@@ -3623,3 +3623,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User noticed that after taking merchandise and José returns from the stockroom, José asks “No luck finding that, I’m afraid. Anything else?” but Juan has no reply.
 - Both production stockroom-return callbacks now present José's line as a dialogue turn with Juan's response choice: “No, thanks. I’m good.” Selecting it ends the exchange naturally.
 - Added regression coverage for the return line and Juan's response. Scene Lab parity and live browser QA remain to be checked separately.
+
+
+## José's post-confiscation barter wording polish — 30 Dec 2026
+
+- User requested a more natural explanation after José catches Juan leaving with unpaid merchandise and confiscates it.
+- Canonical `js/scene/jose-bust-dialogue.js` now has José acknowledge that Juan wants something but has no money, offer to work something out, hand him a note listing four ingredients, and ask him to bring them one at a time in exchange for a tool each.
+- Existing four cryptic clue lines, note-received flag, ingredient identities and tool reward order are unchanged. Production and Scene Lab share this canonical dialogue module.
+- Regression test added for the new barter wording.
