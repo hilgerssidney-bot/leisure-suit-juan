@@ -37,7 +37,7 @@ test('new interaction replaces the prior pending callback',()=>{
 
 test('shared session rejects non-callable callbacks',()=>{
  const session=new InteractionSession();
- assert.throws(()=>session.schedule(null),TypeError);
+ assert.throws(()=>session.schedule(null),/Interaction callback must be a function/);
 });
 
 test('Production and Scene Lab use the same pending interaction lifecycle',()=>{
