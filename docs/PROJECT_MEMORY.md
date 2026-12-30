@@ -53,9 +53,9 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 - Recheck current PR/branch/deployment state at the start of every new session. These are a dated snapshot, not permanent live facts.
 
 ## Known documentation conflict
-- `docs/PRODUCTION_RULEBOOK.md` section 32 contains an older Vercel-only publishing rule.
-- Section 35 explicitly supersedes earlier conflicting hosting/deployment rules and says not to assume Vercel-only, Cloudflare Worker/KV or another architecture.
-- Follow the newer section 35 and current implementation evidence. Do not present Vercel as the Upload Manager host.
+- `docs/PRODUCTION_RULEBOOK.md` older hosting notes in the rulebook were superseded by the current GitHub Pages + Cloudflare architecture.
+- Section 35 explicitly supersedes earlier conflicting hosting/deployment rules and is superseded by the current GitHub Pages + Cloudflare architecture.
+- Follow the newer section 35 and current implementation evidence. The Upload Manager API and asset store use Cloudflare; the game website is published through GitHub Pages.
 
 ## Continuity protocol
 - Every project chat must read this file and `docs/CHAT_HANDOFF.md` first, then the relevant rulebook/bible and current source.
@@ -100,7 +100,7 @@ If sources conflict, do not silently reconcile them. Record the conflict and inv
 
 ## Shared operating procedure for every project chat — 19 Dec 2026
 
-This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe Vercel-only deployment, Preview-first development, or obsolete Upload Manager status.
+This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe retired hosting, Preview-first development, or obsolete Upload Manager status.
 
 ### Source of truth and start-of-chat checklist
 1. GitHub repository: `hilgerssidney-bot/leisure-suit-juan`, canonical branch: `main`.
