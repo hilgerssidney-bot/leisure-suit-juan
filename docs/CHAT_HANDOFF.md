@@ -1,3 +1,8 @@
+## Confirmed root cause: Worker route still required password for draft GET — 30 Dec 2026
+
+- Traced the full deployed request path, not just `sceneDraft()`. Although `sceneDraft()` permits read-only GET, the outer `worker.js` router unconditionally called `authorized(request,env)` for every `/__updates/api/scenes/:id` request before invoking it. Thus the passwordless GET added in Scene Lab returned HTTP 401 after refresh and the loader silently fell back to static source geometry with a visible load error.
+- Corrected in `worker.js` commit `ebb63031`: GET is now exempt from the admin-password check for this read-only scene draft endpoint; PUT remains password-protected. OPTIONS handling unchanged. This matches the read-only design already implemented in `sceneDraft()`.
+- GitHub Pages and validation workflows were triggered by the push. Cloudflare Worker production deployment is separate and explicitly gated by `deploy_production` input defaulting false in `.github/workflows/deploy-worker.yml`. Do not claim production fix until Worker deploy runs with explicit user approval and then test actual GET response + browser refresh.
 ## Root cause: draft reload was incorrectly gated by publish password — 30 Dec 2026
 
 - User clarified the actual requirement: after editing and saving a hotspot, refreshing the Scene Lab browser page must restore the edited geometry. Password/authentication was a distraction.
