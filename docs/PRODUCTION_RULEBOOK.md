@@ -710,3 +710,11 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Every inventory artwork ZIP must contain PNG files only, each at its correct canonical relative path under `assets/inventory/` (or its existing canonical asset folder when not an inventory icon). No README, preview, source sheet, or extra files. Preserve the directory structure in the ZIP so extraction lands directly in the correct game asset location.
 - Before delivery, inspect the ZIP listing and verify every file path against this registry and the current GitHub `main` renderer mappings. A package is not ready if it uses the wrong folder, invented filenames, or non-PNG contents.
 - Artwork standard remains purpose-made, high-detail, transparent PNG illustrations matched to the approved hand-painted game art. Never treat a sprite sheet, checkerboard preview, or SVG-to-PNG conversion as a finished individual inventory icon.
+
+
+## Scene Lab hotspot editor separation — 30 Dec 2026
+
+- Hotspot authoring is a separate Scene Lab tool and overlay, not part of the Avoid/collision or Exit editors.
+- Hotspot geometry, identity, LOOK text and verbs are edited against the canonical scene hotspot definitions. Avoid polygons and scene exits remain untouched by hotspot editing.
+- The first editor version supports selecting, creating, deleting, moving and resizing hotspot rectangles, editing basic text/verbs, and exporting the current scene's hotspot definitions as JSON. Export is a draft handoff; it does not itself write changes to canonical GitHub scene data or publish them to Production.
+- Approach points, interaction actions, item actions, complex multi-region geometry and automated persistence remain outside this first version. Preserve these fields when integrating exported geometry into canonical scene data.
