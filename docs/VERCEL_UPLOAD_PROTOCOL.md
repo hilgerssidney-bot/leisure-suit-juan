@@ -1,6 +1,6 @@
 # Upload Manager and Code Update Protocol
 
-This document records the current cross-project update workflow. It supersedes the former Vercel-only publishing protocol and the former separate ZIP-only asset update procedure.
+This document records the current cross-project update workflow. It supersedes the former retired hosting platform-only publishing protocol and the former separate ZIP-only asset update procedure.
 
 ## 1. Route every change correctly
 
@@ -46,14 +46,14 @@ This document records the current cross-project update workflow. It supersedes t
 
 ## 3. Architecture and implementation status
 
-The workflow above is the approved user-facing agreement. It does not by itself select a hosting provider, storage backend, API architecture or deployment mechanism. Those technical choices remain open and must be based on inspection of the current source and a deliberate implementation decision. Do not silently restore the old Vercel-only rule or assume the earlier Cloudflare Worker/KV draft is approved.
+The workflow above is the approved user-facing agreement. It does not by itself select a hosting provider, storage backend, API architecture or deployment mechanism. Those technical choices remain open and must be based on inspection of the current source and a deliberate implementation decision. Do not silently restore the old retired hosting platform-only rule or assume the earlier Cloudflare Worker/KV draft is approved.
 
 ### Historical ZIP draft, not operational
 - Draft PR: https://github.com/hilgerssidney-bot/leisure-suit-juan/pull/2
 - Branch: `feature/zip-update-packages-current`
 - Head recorded in the earlier handoff: `f334b3b6484b77dbc262a74a2b5a708f87a3e3f8`
 - It proposed `update-manager.html`, `/__updates` and `/__updates/api/*`, with asset overrides in Cloudflare KV `ASSET_STORE`.
-- Its Vercel PR preview reported READY, but the Cloudflare Worker build was reported FAILED / Not deployed.
+- Its retired hosting platform PR preview reported READY, but the Cloudflare Worker build was reported FAILED / Not deployed.
 - Treat this as historical draft work only. It is not proof of a functioning Upload Manager and must be reassessed against the new central-manager agreement before reuse.
 
 ## 4. Approved asset preservation reference
