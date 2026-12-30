@@ -240,9 +240,15 @@ function waitForLoaderImage(image){
  if(image.complete)return Promise.resolve(image.naturalWidth>0);
  return new Promise(resolve=>{
   let settled=false;
-  const finish=ok=>{if(settled)return;settled=true;resolve(!!ok)};
+  const finish=ok=>{if(settled)return;settled=true;clearInterval(poll);clearTimeout(timeout);resolve(!!ok)};
+  const check=()=>{if(image.complete)finish(image.naturalWidth>0)};
   image.addEventListener('load',()=>finish(image.naturalWidth>0),{once:true});
   image.addEventListener('error',()=>finish(false),{once:true});
+  // Some browser/cache combinations can miss a late load event. Poll the
+  // native completion flag and cap each wait so one bad asset cannot freeze boot.
+  const poll=setInterval(check,200);
+  const timeout=setTimeout(()=>finish(false),12000);
+  check();
  });
 }
 function collectSceneArtwork(sceneId){
@@ -274,7 +280,8 @@ async function preloadInitialSceneArtwork(){
  const images=[...new Set([...baseImages,...sceneImages])];
  let completed=0,failed=0;
  const messages=['Polishing the sunglasses…','Locating the nearest trouble…','Bribing the pixels into place…','Checking Juan’s hair…','Almost ready, amigo!'];
- juanLoaderStatus.textContent=messages[0];
+ juanLoaderFill.style.width='0%';juanLoaderTrack.setAttribute('aria-valuenow','0');juanLoaderPercent.textContent='0%';
+ juanLoaderStatus.textContent='Preparing '+images.length+' opening-scene assets…';
  await Promise.all(images.map(async image=>{if(!await waitForLoaderImage(image))failed++;completed++;const percent=images.length?Math.round(completed/images.length*100):100;juanLoaderFill.style.width=percent+'%';juanLoaderTrack.setAttribute('aria-valuenow',String(percent));juanLoaderPercent.textContent=percent+'%';juanLoaderStatus.textContent=messages[Math.min(messages.length-1,Math.floor(completed/Math.max(1,images.length)*messages.length))]}));
  await gameplaySceneReadyPromise;
  readySceneAssets.add(sceneId);
