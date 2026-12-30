@@ -66,7 +66,8 @@ test('patinete overlay snapshots Reyes live actor coordinates and never repositi
  assert.ok(source.indexOf('await Promise.all([...this.backgrounds')<source.indexOf("if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes')"),'Reyes anchor must be captured after overlay assets finish loading');
  assert.match(source,/x:Number\.isFinite\(livePosition\?\.x\)\?livePosition\.x:reyesDef\.spawn\.x/);
  assert.match(source,/y:Number\.isFinite\(livePosition\?\.y\)\?livePosition\.y:reyesDef\.spawn\.y/);
- assert.match(source,/renderOffsetY=Number\.isFinite\(livePosition\?\.renderOffsetY\)\?livePosition\.renderOffsetY:\(livePosition\?\.walkingOff\?20:-10\)/);\n assert.match(source,/anchorY=npc\.y\?\?npc\.def\.spawn\.y,spawn=\{\.\.\.npc\.def\.spawn,x:npc\.x\?\?npc\.def\.spawn\.x,y:anchorY\+\(npc\.renderOffsetY\?\?\(npc\.def\.id==='reyes'\?-10:0\)\)\}/);
+ assert.match(source,/renderOffsetY=Number\.isFinite\(livePosition\?\.renderOffsetY\)\?livePosition\.renderOffsetY:\(livePosition\?\.walkingOff\?20:-10\)/);
+ assert.match(source,/anchorY=npc\.y\?\?npc\.def\.spawn\.y,spawn=\{\.\.\.npc\.def\.spawn,x:npc\.x\?\?npc\.def\.spawn\.x,y:anchorY\+\(npc\.renderOffsetY\?\?\(npc\.def\.id==='reyes'\?-10:0\)\)\}/);
  assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>\{const actor=runtimeSceneActors\?\.load\(sceneId\)\.find\(item=>item\.def\.id===actorId\);return actor\?\{x:actor\.x,y:actor\.y,walkingOff:actor\.walkingOff,renderOffsetY:actor\.walkingOff\?20:\(actorId==='reyes'\?-10:0\)\}:null/);
  assert.match(html,/let runtimeSceneActors=null/);
 });
