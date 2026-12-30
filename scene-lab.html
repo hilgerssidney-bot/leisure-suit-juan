@@ -215,6 +215,23 @@ function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+
 function isLabSceneObjectOpen(sceneId,stateKey){return !!flags[labStateFlagKey(stateKey)]}
 function isLabActorAway(sceneId,actorId){const actor=runtimeSceneActors.load(sceneId).find(item=>item.def.id===actorId);return !!(actor&&actor.hidden&&actor.scriptedSequence?.phase==='wait');}
 function setLabSceneObjectOpen(sceneId,stateKey,open){flags[labStateFlagKey(stateKey)]=!!open;return !!open}
+async function loadSceneHotspotDraft(sceneId){
+ try{
+  const password=scenePublishPanel.querySelector('#scene-publish-password').value;
+  if(!password)return;
+  const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
+  let result={};try{result=await response.json()}catch{}
+  if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
+  if(currentSceneDefinition()?.id!==sceneId)return;
+  if(result.exists&&Array.isArray(result.draft?.hotspots)){
+   currentSceneDefinition().hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));
+   labSceneSelect.dispatchEvent(new Event('change'));
+   scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+'.');
+  }else{
+   scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
+  }
+ }catch(error){scenePublishStatus('Could not load hotspot draft · '+error.message);}
+}
 async function loadPublishedSceneScale(sceneId){
  try{
   const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId)+'/publish',{method:'GET',cache:'no-store'});
@@ -228,7 +245,7 @@ async function loadPublishedSceneScale(sceneId){
   scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(result.published.publishedAt).toLocaleTimeString();
  }catch(error){scenePublishStatus('Could not reload published scale · '+error.message);}
 }
-function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;interactionSession.cancel();frame=0;facing='right';runtimeSceneActors.reset(sceneIds[scene]);const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();loadPublishedSceneScale(sceneIds[scene]);updateHud();}
+function resetLabScene(nextScene=scene,arrival=null){scene=Math.max(0,Math.min(sceneIds.length-1,Number(nextScene)||0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;interactionSession.cancel();frame=0;facing='right';runtimeSceneActors.reset(sceneIds[scene]);const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();loadPublishedSceneScale(sceneIds[scene]);loadSceneHotspotDraft(sceneIds[scene]);updateHud();}
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
