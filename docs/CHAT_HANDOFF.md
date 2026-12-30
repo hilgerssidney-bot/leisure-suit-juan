@@ -1,3 +1,9 @@
+## Scene Lab runtime hotspot array sync — 30 Dec 2026
+
+- User reports the hotspot still reverts after refresh even though Cloudflare draft and published gameplay read-backs match the sent 13-hotspot payload.
+- Found another separate in-memory consumer: Scene Lab interaction hit areas are materialized once at startup as `const hotspots=LSJSceneData.map(createSceneLabHotspots)`. The editor and publish payload use `SceneRegistry` objects, but the live Scene Lab interaction array remained the original static copy. Draft loading updated registry only, so the editor could show saved geometry while the actual scene hit-area overlay continued using old geometry.
+- Added `syncSceneLabHotspotRuntime(sceneId)` in commit `818ce87f`: it copies canonical registry hotspots into the corresponding Scene Lab scene definition and rebuilds that scene's runtime hit-area array in place. Called after every editor change and after loading a Cloudflare draft. This keeps editor, published source and Scene Lab runtime hit areas aligned.
+- Pending deployment and verification: edit hotspot, publish, hard refresh, confirm editor geometry and clickable runtime hit area both reflect new coordinates. Do not mark resolved before this round-trip.
 ## Refresh reversion: verify persisted draft after publish — 30 Dec 2026
 
 - User clarified the edited hotspot remains visible until refresh; only after refreshing Scene Lab does the old hotspot return. This means the editor's in-memory state changes, but persisted draft state is not surviving the round-trip.
