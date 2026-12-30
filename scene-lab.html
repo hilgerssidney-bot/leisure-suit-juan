@@ -217,9 +217,9 @@ function isLabActorAway(sceneId,actorId){const actor=runtimeSceneActors.load(sce
 function setLabSceneObjectOpen(sceneId,stateKey,open){flags[labStateFlagKey(stateKey)]=!!open;return !!open}
 async function loadSceneHotspotDraft(sceneId){
  try{
-  const password=scenePublishPanel.querySelector('#scene-publish-password').value;
-  if(!password)return;
-  const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
+  // Scene draft GET is intentionally public/read-only. Do not gate reload hydration on
+  // the publish password: after a browser refresh the password field is empty.
+  const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId),{method:'GET',cache:'no-store'});
   let result={};try{result=await response.json()}catch{}
   if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
   if(currentSceneDefinition()?.id!==sceneId)return;
@@ -325,9 +325,11 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  }
  scenePublishPassword.addEventListener('input',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('input',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
- const loadHotspotDraftWithSharedPassword=()=>{if(currentSceneDefinition())loadSceneHotspotDraft(currentSceneDefinition().id)};
- scenePublishPassword.addEventListener('change',()=>{syncSceneCloudPassword(scenePublishPassword);loadHotspotDraftWithSharedPassword()});
- scaleCloudPasswordInput.addEventListener('change',()=>{syncSceneCloudPassword(scaleCloudPasswordInput);loadHotspotDraftWithSharedPassword()});
+ const loadHotspotDraftForCurrentScene=()=>{const def=currentSceneDefinition();if(def)loadSceneHotspotDraft(def.id)};
+ scenePublishPassword.addEventListener('change',()=>syncSceneCloudPassword(scenePublishPassword));
+ scaleCloudPasswordInput.addEventListener('change',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
+ labSceneSelect.addEventListener('change',loadHotspotDraftForCurrentScene);
+ loadHotspotDraftForCurrentScene();
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
  scaleEditor.querySelectorAll('input[type="range"]').forEach(input=>input.addEventListener('input',scheduleSceneDraftAutosave));
