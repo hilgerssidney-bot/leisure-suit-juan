@@ -776,3 +776,9 @@ Copy this section for each new NPC.
 - User reported Reyes disappears after saving and loading. `saveGame()` already serializes story `flags`, including `reyesAppeared`, but `loadGame()` only restored Sergio's hidden state and did not reapply Reyes's visibility.
 - Fix in `index.html`: immediately after restoring saved flags, set Ferri exterior Reyes hidden state to `!flags.reyesAppeared`. This reconstructs his one-time appearance correctly after load.
 - Commit `f34fe018bda8c7d3757d02985c40216c29a601ac`. All 32 inline scripts pass syntax parsing. Requires in-game save/load QA, especially save after first foot exit from Ferri and load while in another scene.
+
+
+## Reyes — lottery coupon response (30 Dec 2026)
+
+- When Juan gives Reyes the `Lottery Ticket Coupon` in Ferri Exterior, Reyes responds: “Close, but no cigar, amigo. This is only a coupon. I need the actual ticket.”
+- The coupon is not consumed. The actual lottery-ticket redemption and the later ticket-for-clothes exchange remain unimplemented until their design is decided.
