@@ -1,3 +1,8 @@
+## Hotspot autosave password hand-off correction — 30 Dec 2026
+
+- User dragged Bed; geometry visibly changed, but autosave log said Upload Manager password was missing.
+- Updated both autosave and publish password resolution to trim the shared password inputs and check the existing Scene Lab Upload Manager password field IDs as fallbacks. Shared password sync now normalizes whitespace. Commit `b37984c1`.
+- Pending deployment and test: enter password once, drag Bed, verify autosave line appears without requiring Publish. Do not claim persistence until read-back and refresh prove it.
 ## Bed hotspot drag targeting correction — 30 Dec 2026
 
 - User identified the failing interaction: dragging the Bed hotspot in Villena bedroom.
