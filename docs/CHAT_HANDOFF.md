@@ -3608,3 +3608,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Both production ride render paths now use a fixed universal 0.85 scale: the separate patinete journey overlay and the regular scene ride renderer. This applies across departure, transit and arrival, independent of scene.
 - Scene Lab remains without a per-scene ride scale control; standing/walking character scale is unchanged.
 - Regression test updated to enforce the universal 85% setting. Browser visual QA remains necessary to confirm the new size in the live game.
+
+
+## Reyes absent on first scooter arrival — 30 Dec 2026
+
+- User reported Reyes was already visible on Juan's first arrival at Ferri by scooter, contrary to the approved staging rule.
+- Root cause: the main scene actor was correctly marked hidden at startup, but the separate scooter journey overlay independently loaded the destination scene's Reyes definition and rendered him without checking the live actor's hidden state.
+- The overlay now reads the destination actor's live hidden state and only renders Reyes when that actor is visible. The first scooter arrival therefore keeps him hidden; after the first on-foot exit from Ferri Interior, the existing `reyesAppeared` story flag reveals him and later scooter arrivals can show him.
+- Regression test added. Verify first scooter arrival, enter Ferri, exit on foot, then revisit by scooter to confirm the one-time appearance persists.
