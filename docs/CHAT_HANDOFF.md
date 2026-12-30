@@ -3550,3 +3550,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User reports that the Git repository connection for the retired `lsj-upload-test` Vercel project has been disconnected in project settings.
 - A harmless documentation-only commit is being used to verify that a push to `main` no longer triggers a Vercel deployment. GitHub Pages and Cloudflare workflows must remain unaffected.
 - Do not treat the disconnect as verified until the resulting GitHub push has no corresponding new Vercel deployment record.
+
+
+## No-preview workflow clarification — 30 Dec 2026
+
+- User reconfirmed that Leisure Suit Juan has not used preview deployments as part of its established workflow for a long time.
+- PR/branch previews are not an expected validation or delivery stage. If a hosting integration creates one automatically, treat it as an unwanted side effect and do not direct the user to test or approve work there.
+- Use source review and automated checks, then the agreed production deployment path and production smoke tests. Never call a change live until production is verified.
+- Existing explicit production approval safeguards remain in force unless the user explicitly changes them. This clarification does not authorize an automatic deployment policy change.
