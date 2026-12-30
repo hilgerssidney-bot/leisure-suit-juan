@@ -3591,3 +3591,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - Production `useInventoryItem()` now special-cases `Lottery Ticket Coupon` used on Reyes in `ferri-exterior` and displays: “Close, but no cigar, amigo. This is only a coupon. I need the actual ticket.”
 - The coupon is not consumed. This implements only the response beat; the tabacos stand, coupon redemption, real ticket and black-clothes exchange remain future work.
+
+
+## Universal scooter ride scale — 30 Dec 2026
+
+- User set the mounted patinete ride scale to **65%** and requested removal of the per-scene scaler from Scene Lab and the Interaction Manager.
+- Production's normal scene ride renderer and the separate patinete journey overlay now both use a fixed universal 0.65 scale. Departure, transit and arrival no longer read scene depth for ride scale.
+- Scene Lab's scooter ride slider and animated preview were removed. Scene autosave/publish and Worker scene-scale records now carry only Juan and NPC character multipliers. Standing/walking character scales remain scene-specific.
+- `update-manager.html` was inspected and contains no scooter ride scale control; no unrelated UI was changed there. If “Interaction Manager” refers to a different editor surface, identify its file/URL before altering it.
+- Automated regression assertion updated for the universal scale. Browser QA and production deployment remain pending.
