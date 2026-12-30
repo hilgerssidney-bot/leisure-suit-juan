@@ -718,3 +718,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Hotspot geometry, identity, LOOK text and verbs are edited against the canonical scene hotspot definitions. Avoid polygons and scene exits remain untouched by hotspot editing.
 - The first editor version supports selecting, creating, deleting, moving and resizing hotspot rectangles, editing basic text/verbs, and exporting the current scene's hotspot definitions as JSON. Export is a draft handoff; it does not itself write changes to canonical GitHub scene data or publish them to Production.
 - Approach points, interaction actions, item actions, complex multi-region geometry and automated persistence remain outside this first version. Preserve these fields when integrating exported geometry into canonical scene data.
+
+
+### Hotspot editor publishing integration — 30 Dec 2026
+
+- Scene Lab's standalone Hotspot Editor edits the canonical `LSJSceneData` hotspot definitions for the selected scene. Its geometry, name, LOOK text and verbs are included in the existing **PUBLISH ALL SCENE CHANGES** request; JSON export is no longer the required handoff step.
+- The Worker validates hotspot IDs, names, bounds, verbs and payload size, then stores the validated hotspot snapshot in the published gameplay scene record alongside exits, collision geometry, travel metadata and scaling.
+- Production runtime reads published hotspot snapshots and rebuilds runtime hotspot adapters from the published canonical definitions. Scenes without a published hotspot snapshot continue to use GitHub canonical scene data.
+- This integration is committed to GitHub `main`. The GitHub Pages interface and Cloudflare Worker are separate deployments. Pages deployment can publish the editor UI; the Worker code change still requires the approved `deploy-worker.yml` production deployment before the new hotspot publish API is available. Do not claim Worker deployment until its workflow succeeds.
+- Browser QA is still required: edit a hotspot in Scene Lab, publish the scene, then verify the same hotspot geometry and interaction in Production. Confirm existing puzzle actions/itemActions remain intact through the round trip.
