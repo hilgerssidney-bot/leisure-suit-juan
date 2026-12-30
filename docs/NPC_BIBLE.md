@@ -782,3 +782,9 @@ Copy this section for each new NPC.
 
 - When Juan gives Reyes the `Lottery Ticket Coupon` in Ferri Exterior, Reyes responds: “Close, but no cigar, amigo. This is only a coupon. I need the actual ticket.”
 - The coupon is not consumed. The actual lottery-ticket redemption and the later ticket-for-clothes exchange remain unimplemented until their design is decided.
+
+
+## José's post-confiscation barter wording — 30 Dec 2026
+
+- After José takes back the unpaid tool and Juan admits he only wanted something he could use, José responds conversationally: “You want something, but you don't have the money? Maybe we can work something out. Here, let me give you a note. It's got four ingredients on it. Bring them to me one at a time, and I'll fix you up with a tool for each.”
+- This is the existing four-ingredient exchange, not a new quest or altered reward structure. The four clue lines and one-tool-per-ingredient order remain unchanged.
