@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  class PatineteGameRuntime{
-  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.65,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
+  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.85,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
    this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
@@ -26,7 +26,7 @@
     const reyesDef=scene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false);
     if(reyesDef?.sprite?.idle)this.preservedNpc={def:reyesDef,image:this.load(reyesDef.sprite.idle)};
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
-    const rideScale=Number.isFinite(this.getRideScale())?this.getRideScale():0.65;
+    const rideScale=Number.isFinite(this.getRideScale())?this.getRideScale():0.85;
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path)),scale:rideScale});
     this.ride.setScale(rideScale);
     await Promise.all([...this.backgrounds,this.parked,...(this.preservedNpc?[this.preservedNpc.image]:[]),...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
