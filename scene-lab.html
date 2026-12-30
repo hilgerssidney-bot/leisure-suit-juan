@@ -684,10 +684,11 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(!selectedItem&&['USE','OPEN'].includes(verb)){
-  const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
+  const exitResolution=sceneTransitionRuntime.resolveExit({adapter:runtimeSceneExitAdapter,sceneId:sceneIds[scene],hit,flags});
+  const exit=exitResolution.exit;
   if(exit){
-   if(!runtimeSceneExitAdapter.isAvailable(exit,flags)){say(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return;}
-   if(exit.travelMode!=='walk'){say(exit.unavailableFeedback||'That route cannot be travelled on foot.');return;}
+   if(exitResolution.status==='locked'){say(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return;}
+   if(exitResolution.status==='unsupported-mode'){say(exit.unavailableFeedback||'That route cannot be travelled on foot.');return;}
    if(sceneIds[scene]==='ferri-interior'&&exit.id==='exit-ferri-exterior'){
     const confiscated=LSJFerriShopLedger.confiscateUnpaid(items,flags);
     if(confiscated.length){
