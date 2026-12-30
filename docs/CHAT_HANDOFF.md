@@ -3530,3 +3530,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added the exact preview bindings requested by Wrangler: `ASSET_STORE` KV namespace `23c945c80d93495a90e1b72443e6926c` and preview variable `DROPBOX_APP_KEY`. The production KV namespace remains unchanged.
 - Config-only correction committed on `fix/reyes-patinette-anchor-2026-12-30`: `ce90b73edf8001a393e5cb01fab718f5c3b52748`.
 - Pending: allow Cloudflare to rebuild this new commit and confirm the preview build succeeds. This config change does not itself deploy to Production and does not verify the Reyes mounting fix in a browser.
+
+## Reyes visibility during scooter transit — 30 Dec 2026
+
+- Follow-up source audit found the departure-scene Reyes overlay was still included in the `transit` render phase, which could show Reyes on intermediate travel backgrounds.
+- Restricted the preserved source-scene Reyes to `approach`, `mounted` and `departure`. Destination-scene NPC rendering remains limited to `scene-transition` and `arrival`, using the destination scene's own character definition.
+- Added a regression test asserting source Reyes is absent during transit and destination NPC rendering remains separate.
+- Commits: runtime `b03af5be0ed4bef150efa145053bd6466fa0ed86`; test `1dc91ef6d65faade31d2432fa5a9bfe389f9cc3b`.
+- Pending: automated workflow/test result and browser QA of mounting, transit and arrival. No production deployment is implied.
