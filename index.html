@@ -65,8 +65,23 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 .dialogue-choices button:hover,.dialogue-choices button:focus-visible{background:linear-gradient(90deg,#7a347e,#48224f);border-color:#e8c879;outline:none}
 .dialogue-choices .dialogue-end{justify-self:end;width:auto;color:#d9bd8d;font-size:clamp(9px,1.1vw,12px);padding:3px 8px}
 @media(max-width:650px){#dialogue-overlay{left:2%;right:2%;top:2%;max-height:none;overflow:hidden;padding:6px 8px}.dialogue-line{font-size:clamp(11px,2.1vw,15px)}.dialogue-choices button{min-height:23px;font-size:clamp(10px,1.8vw,13px);padding:3px 6px}}
+
+#juan-loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 12%,#56316f 0,#241032 58%,#100817 100%);color:#f7e7c4}
+#juan-loader[hidden]{display:none}
+#juan-loader-frame{position:relative;width:min(940px,100%);min-height:min(560px,92vh);padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.35fr);align-items:center;gap:clamp(16px,4vw,42px);border:5px ridge #d8b46b;outline:2px solid #6c472d;box-shadow:0 18px 70px #000b,inset 0 0 0 5px #24132e,inset 0 0 35px #8b4da044;background:linear-gradient(145deg,#321344ee,#170d25f5 65%,#281034f2)}
+#juan-loader-frame:before{content:'LEISURE SUIT JUAN';position:absolute;top:18px;left:0;right:0;text-align:center;color:#f5d58b;font:bold clamp(18px,4vw,38px) Georgia,serif;letter-spacing:clamp(2px,.5vw,6px);text-shadow:0 3px #542b25,0 5px 12px #000}
+#juan-loader-portrait{align-self:end;width:100%;max-height:390px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 8px #0009);image-rendering:auto}
+#juan-loader-copy{padding-top:48px;min-width:0}
+#juan-loader-tagline{margin:0 0 18px;color:#ffe5a7;font:bold italic clamp(23px,4vw,42px) Georgia,serif;text-shadow:0 3px #55223f,0 5px 12px #000;line-height:1.12}
+#juan-loader-track{height:34px;padding:5px;border:3px ridge #d8b46b;background:#100b18;box-shadow:0 4px 12px #0009,inset 0 0 8px #000;display:flex}
+#juan-loader-fill{width:0%;background:linear-gradient(180deg,#ff9adf,#e72e9b 55%,#a71975);box-shadow:inset 0 2px 3px #fff8,0 0 12px #ef58b7;transition:width .12s linear}
+#juan-loader-meta{display:flex;justify-content:space-between;gap:12px;margin:8px 0 18px;color:#f2d18a;font:bold 15px Georgia,serif;font-variant-numeric:tabular-nums}
+#juan-loader-status{min-height:30px;margin:0;color:#ffe9bf;font:clamp(13px,1.8vw,17px) Georgia,serif}
+#juan-loader-note{margin:10px 0 0;color:#bfa9c8;font:12px Georgia,serif}
+@media(max-width:560px){#juan-loader-frame{grid-template-columns:100px minmax(0,1fr);gap:14px;padding:18px 14px;min-height:330px}#juan-loader-frame:before{top:12px;font-size:17px}#juan-loader-portrait{max-height:250px}#juan-loader-copy{padding-top:38px}#juan-loader-tagline{font-size:23px}#juan-loader-track{height:25px}#juan-loader-meta{font-size:12px}}
 </style>
-<link rel="stylesheet" href="assets/css/patinete-navigation.css"></head><body><main id="game">
+<link rel="stylesheet" href="assets/css/patinete-navigation.css"></head><body><section id="juan-loader" role="status" aria-live="polite" aria-label="Loading Leisure Suit Juan"><div id="juan-loader-frame"><img id="juan-loader-portrait" alt="" src="assets/characters/juan-v2/juan-idle-front.png"><div id="juan-loader-copy"><p id="juan-loader-tagline">Juan moment, please…</p><div id="juan-loader-track" role="progressbar" aria-label="Loading game assets" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="juan-loader-fill"></div></div><div id="juan-loader-meta"><span id="juan-loader-status">Polishing the sunglasses…</span><span id="juan-loader-percent">0%</span></div><p id="juan-loader-note">Locating the nearest trouble. Bribing the pixels into place. Checking Juan’s hair.</p></div></div></section>
+<main id="game">
 <div id="scene-ribbon"><span>LOCATION</span><span id="scene-name">JUAN’S BEDROOM · VILLENA</span><span>ACT I</span></div><div id="view" class="walk-mode"><canvas id="screen" width="960" height="540"></canvas><div id="hover-name"></div><div id="context-menu" role="menu" aria-label="Object actions" hidden></div></div>
 <div id="controls" aria-label="Game controls"><div id="portrait-mask" aria-hidden="true"></div><div id="hud" aria-label="Score and current action"><div class="hud-cell">SCORE<span class="hud-value" id="score-value">000</span></div><div class="hud-cell">ACTION<span class="hud-value" id="current-action">WALK</span></div></div><div id="verbs" aria-label="Actions"></div><div id="inventory" aria-label="Inventory"></div><button id="inventory-prev" class="inventory-arrow" type="button" aria-label="Previous inventory items"></button><button id="inventory-next" class="inventory-arrow" type="button" aria-label="Next inventory items"></button><div id="save-load"><button id="save">SAVE</button><button id="load">LOAD</button></div></div>
 <div id="status-wrap"><div id="speaker"><img id="speaker-portrait" alt="Juan portrait"><span id="speaker-name">JUAN</span></div><div id="status">Juan wakes in his rented room in Villena. The Costa Blanca awaits. Inspect the room, find a way out, and continue exploring Villena.</div></div>
@@ -210,6 +225,63 @@ runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,a
 const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Warm José's idle/walk/talk sprites before Ferri is ever entered, preventing late actor pop-in.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
+
+// Load every scene's first-use artwork before removing the loading curtain. This
+// prevents backgrounds, Juan and NPCs from appearing in separate waves on entry.
+const juanLoader=document.querySelector('#juan-loader');
+const juanLoaderFill=document.querySelector('#juan-loader-fill');
+const juanLoaderTrack=document.querySelector('#juan-loader-track');
+const juanLoaderPercent=document.querySelector('#juan-loader-percent');
+const juanLoaderStatus=document.querySelector('#juan-loader-status');
+function waitForLoaderImage(image){
+ if(!image)return Promise.resolve(false);
+ if(image.complete)return Promise.resolve(image.naturalWidth>0);
+ return new Promise(resolve=>{
+  let settled=false;
+  const finish=ok=>{if(settled)return;settled=true;resolve(!!ok)};
+  image.addEventListener('load',()=>finish(image.naturalWidth>0),{once:true});
+  image.addEventListener('error',()=>finish(false),{once:true});
+ });
+}
+async function preloadAllGameArtwork(){
+ const images=new Set([ ...bg,juanIdle,...juanWalkFrames,keyImg,portraitJuan ]);
+ const visualPaths=new Set(['assets/interface-panel.png']);
+ for(const def of sceneIds.map(id=>sceneRegistry.get(id)).filter(Boolean)){
+  if(def.background?.src)visualPaths.add(def.background.src);
+  if(def.maps?.bump)visualPaths.add(def.maps.bump);
+  if(def.scooter?.present&&def.scooter.asset)visualPaths.add(def.scooter.asset);
+  Object.values(def.states||{}).forEach(state=>{if(state.openAsset)visualPaths.add(state.openAsset);if(state.closedAsset)visualPaths.add(state.closedAsset)});
+  const actors=runtimeSceneActors.load(def.id);
+  actors.forEach(actor=>{
+   [actor.idle,...actor.idleFrames,...actor.walk,...actor.talk,actor.headOverlayImage].filter(Boolean).forEach(image=>images.add(image));
+   const sprite=actor.def.sprite||{};
+   [sprite.glamourIdle,...(sprite.glamourWalkFrames?.right||[]),...(sprite.glamourWalkFrames?.left||[])].filter(Boolean).forEach(path=>visualPaths.add(path));
+  });
+ }
+ visualPaths.forEach(path=>{const image=runtimeSceneVisuals.image(path);if(image)images.add(image)});
+ const list=[...images].filter(Boolean),total=list.length;
+ let completed=0,failed=0;
+ const messages=['Polishing the sunglasses…','Locating the nearest trouble…','Bribing the pixels into place…','Checking Juan’s hair…','Almost ready, amigo!'];
+ juanLoaderStatus.textContent=messages[0];
+ await Promise.all(list.map(async image=>{
+  const ok=await waitForLoaderImage(image);
+  completed++;if(!ok)failed++;
+  const percent=total?Math.round(completed/total*100):100;
+  juanLoaderFill.style.width=percent+'%';
+  juanLoaderTrack.setAttribute('aria-valuenow',String(percent));
+  juanLoaderPercent.textContent=percent+'%';
+  juanLoaderStatus.textContent=messages[Math.min(messages.length-1,Math.floor(completed/Math.max(1,total)*messages.length))];
+ }));
+ await gameplaySceneReadyPromise;
+ await ferriJoseSpritesReady;
+ if(failed){
+  juanLoaderStatus.textContent=failed+' asset'+(failed===1?'':'s')+' could not load. Continuing with available artwork…';
+  console.warn('Leisure Suit Juan loader: '+failed+' artwork asset(s) failed to load.');
+  await new Promise(resolve=>setTimeout(resolve,900));
+ }
+ juanLoaderFill.style.width='100%';juanLoaderTrack.setAttribute('aria-valuenow','100');juanLoaderPercent.textContent='100%';
+ juanLoader.hidden=true;
+}
 runtimeSceneActors.setHidden('ferri-exterior','reyes',true);
 if(flags.sergioDeparted)runtimeSceneActors.setHidden('outside-juans-garden','sergio',true);
 function playerScenePickup(sceneId,itemId){return (sceneRegistry.get(sceneId)?.pickups||[]).find(item=>item.id===itemId)||null;}
@@ -484,6 +556,6 @@ beginInteraction(hit,keyHit);
 function loop(){updateHud();draw()}
 [...bg,juanIdle,...juanWalkFrames,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{sayLook('ASSET ERROR: '+img.src.split('/').pop()+' could not load.','SYSTEM')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
-renderInventory();updateHud();requestAnimationFrame(loop);
+renderInventory();updateHud();preloadAllGameArtwork().catch(error=>{console.error('Game artwork preload failed:',error);juanLoaderStatus.textContent='A loading error occurred. Please refresh to try again.';});requestAnimationFrame(loop);
 })();
 </script></body></html>
