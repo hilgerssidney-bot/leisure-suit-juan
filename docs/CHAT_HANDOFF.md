@@ -3781,3 +3781,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Entering/changing the Upload Manager password also schedules a save, so edits made before entering the password are not silently left unsaved.
 - Commits: editor callback `fa512470`; Scene Lab autosave wiring `8f4eda58`.
 - Pending: successful Pages deployment and browser round-trip test (edit → wait for autosave status → reload → verify hotspot). Production publish remains a separate explicit action.
+
+
+## Startup loader 0% diagnostic — 30 Dec 2026
+
+- User confirmed that the startup loader remains at 0% after the Worker production deployment succeeded. The Worker deployment is not evidence that the browser loader is fixed; the loader is part of the Pages-served `index.html`.
+- Current `index.html` starts the loader but previously routed uncaught `error` and `unhandledrejection` messages only to the game status element behind the full-screen loader. This concealed the most useful startup diagnostic.
+- Commit `513f3ab2` mirrors uncaught engine errors and unhandled promise rejections into the visible loader status line. This is diagnostic only; it does not claim to fix the underlying startup failure.
+- Next: verify the GitHub Pages workflow for `513f3ab2`, hard-refresh the game, and report the exact loader status text if an engine error appears. If it still only says “Preparing … assets…” at 0%, inspect the live browser console/network and instrument image readiness; do not mask the issue by faking progress.
