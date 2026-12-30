@@ -284,7 +284,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  const scenePublishStatus=message=>scenePublishPanel.querySelector('#scene-publish-status').textContent=message;
  let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false;
  async function autosaveSceneDrafts(){
-  const password=scenePublishPanel.querySelector('#scene-publish-password').value;
+  const password=scenePublishPassword.value||scaleCloudPasswordInput.value||scaleCloudPassword||'';
   const def=currentSceneDefinition();if(!def)return;if(!password){scenePublishStatus('Hotspot changes are waiting. Enter the Upload Manager password to save this scene draft.');return}
   if(sceneDraftBusy){sceneDraftQueued=true;return}
   sceneDraftBusy=true;
@@ -316,14 +316,14 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  scenePublishPassword.addEventListener('input',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('input',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
  const loadHotspotDraftWithSharedPassword=()=>{if(currentSceneDefinition())loadSceneHotspotDraft(currentSceneDefinition().id)};
- scenePublishPassword.addEventListener('change',loadHotspotDraftWithSharedPassword);
- scaleCloudPasswordInput.addEventListener('change',loadHotspotDraftWithSharedPassword);
+ scenePublishPassword.addEventListener('change',()=>{syncSceneCloudPassword(scenePublishPassword);loadHotspotDraftWithSharedPassword()});
+ scaleCloudPasswordInput.addEventListener('change',()=>{syncSceneCloudPassword(scaleCloudPasswordInput);loadHotspotDraftWithSharedPassword()});
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
  scaleEditor.querySelectorAll('input[type="range"]').forEach(input=>input.addEventListener('input',scheduleSceneDraftAutosave));
 
  scenePublishPanel.querySelector('#scene-publish-now').addEventListener('click',async()=>{
-  const password=scenePublishPanel.querySelector('#scene-publish-password').value;
+  const password=scenePublishPassword.value||scaleCloudPasswordInput.value||scaleCloudPassword||'';
   const def=currentSceneDefinition();
   if(!password){scenePublishStatus('Enter your Upload Manager password to publish.');return}
   if(!def||!exitEditor.scene||!avoidEditor.scene){scenePublishStatus('No active scene is ready to publish.');return}
