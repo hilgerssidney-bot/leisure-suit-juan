@@ -163,6 +163,7 @@ let runtimeSceneActors=null;
 const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
  getSceneId:()=>sceneIds[scene],
+ getRideScale:()=>0.65,
  getPlayer:()=>({x,y}),
  getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,renderOffsetY:actor.walkingOff?20:0}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
@@ -332,7 +333,7 @@ runtimeSceneActors.update(sceneIds[scene],timestamp,navigator);
 const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&keyImg.complete&&keyPickup)ctx.drawImage(keyImg,keyPickup.position.x,keyPickup.position.y,keyPickup.size.width,keyPickup.size.height);
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
-const playerScene=sceneRegistry.get(sceneIds[scene]);patineteRideAnimation.setScale(Number.isFinite(playerScene.depth?.scooterRideScale)?playerScene.depth.scooterRideScale:0.9);const playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
+const playerScene=sceneRegistry.get(sceneIds[scene]);patineteRideAnimation.setScale(0.65);const playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
 runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,{footY:y},()=>{
  patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
   ride:{centerX:x,footY:y,height:juanHeight},
