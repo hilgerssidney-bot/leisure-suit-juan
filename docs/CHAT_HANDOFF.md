@@ -1,3 +1,11 @@
+## Juan's Garden hibiscus harvest — 30 Dec 2026
+
+- Added a dedicated `Hibiscus flowers` sub-hotspot over the flowers in the terracotta pot. It is separate from the existing `Terracotta flowerpot` hotspot and does not change the Ring-under-pot puzzle.
+- LOOK describes the bloom; PICK UP without scissors gives a clear tool hint; using inventory item `Scissors` on the flower hotspot grants `Hibiscus` once.
+- Persistent one-time flag: `gardenHibiscusHarvested`. The pickup uses the shared declarative scene action adapter, so the same canonical scene data/action path is available to Production and Scene Lab.
+- Implementation commit: `4dd030144d9a4a9db08851b1d54a76a5d6364bcc`. Puzzle bible update follows in the same pass.
+- Pending: syntax/automated regression checks and visual placement verification in Scene Lab. The hotspot rectangle is an initial placement and must be checked against the actual Garden background before calling the placement visually approved.
+
 ## Ferri theft and Clara cocktail barter — 27 Dec 2026
 
 - Juan has no money. USE on the Ferri counter triggers one randomly selected fake request from a list of ten impossible tools. José walks to the stockroom; the request is one-shot and persisted in `ferriJoseDistractionUsed`.
