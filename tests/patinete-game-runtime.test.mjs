@@ -59,3 +59,13 @@ test('completed scooter journey activates destination scene and uses its authore
  assert.match(completion,/destinationScene\.scooter\.approach\.x-55/);
  assert.match(completion,/destinationScene\.scooter\.approach\.y/);
 });
+
+test('patinete overlay snapshots Reyes live actor coordinates and never repositions him during mount',()=>{
+ assert.match(source,/getSceneActorPosition=\(\)=>null/);
+ assert.match(source,/const livePosition=this\.getSceneActorPosition\(sceneId,'reyes'\)/);
+ assert.match(source,/x:Number\.isFinite\(livePosition\?\.x\)\?livePosition\.x:reyesDef\.spawn\.x/);
+ assert.match(source,/y:Number\.isFinite\(livePosition\?\.y\)\?livePosition\.y:reyesDef\.spawn\.y/);
+ assert.match(source,/x:npc\.x\?\?npc\.def\.spawn\.x,y:npc\.y\?\?npc\.def\.spawn\.y/);
+ assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>\{const actor=runtimeSceneActors\?\.load\(sceneId\)\.find\(item=>item\.def\.id===actorId\)/);
+ assert.match(html,/let runtimeSceneActors=null/);
+});
