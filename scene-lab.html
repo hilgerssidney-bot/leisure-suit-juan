@@ -295,7 +295,11 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
     fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}})})
    ];
    const responses=await Promise.all(jobs);for(const response of responses){let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));}
-   scenePublishStatus('Draft autosaved to Cloudflare · '+def.name+'. Gameplay changes only when you publish.');
+   const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
+   let verified={};try{verified=await verifyResponse.json()}catch{}
+   if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
+   if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[]))throw new Error('Cloudflare accepted the save but the hotspot read-back does not match. Draft not verified.');
+   scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots.');
   }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
   finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
  }
