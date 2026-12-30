@@ -3508,3 +3508,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 ## Scooter mounted rider visual scale correction — 29 Dec 2026
 
 - User confirmed mounted rider still too large. Inspection found `patinete-game-runtime.js` was still passing a hardcoded base height `460*.98*.81` (~365px) into RideAnimation; the Scene Lab multiplier was then applied on top, so 90% still yielded ~329px. Changed base mounted ride height to 300px; slider now applies proportionally (90% => 270px). This is separate from the standing sprite and from the per-scene multiplier. Commit `5c658ec44144e7dcddba127a800833883db3709a`. Syntax parse passed; deploy and visual QA pending.
+
+
+## Shared pending-interaction lifecycle — 30 Dec 2026
+
+- Added `InteractionSession` to `js/scene/runtime-interaction-coordinator.js`. Both Production and Scene Lab now use the same session for pending interaction scheduling, one-shot completion and cancellation.
+- A new interaction replaces any older pending callback. Route completion consumes the callback before running it, so it cannot execute twice. Route replacement, failed Production movement, scene transitions, Scene Lab resets and patinete input locking cancel pending work.
+- Added `tests/runtime-interaction-session.test.mjs` and included it in the Scene Lab validation workflow.
+- This is lifecycle parity, not full interaction parity. Action dispatch, movement/path validation, host-specific actor pause behaviour and dialogue presentation are still separate. CI and browser QA are pending; do not claim deployment until verified.
