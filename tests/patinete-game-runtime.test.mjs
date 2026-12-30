@@ -21,7 +21,10 @@ test('USE on the authored rental patinete starts the real card-backed journey',(
 });
 test('production journey retains transit stages and uses the universal 65 percent ride scale',()=>{
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
- assert.match(source,/getRideScale=\(\)=>0\.65/);\n assert.match(source,/const rideScale=Number\.isFinite\(this\.getRideScale\(\)\)\?this\.getRideScale\(\):0\.65;/);\n assert.match(html,/getRideScale:\(\)=>0\.65/);\n assert.match(html,/patineteRideAnimation\.setScale\(0\.65\)/);
+ assert.match(source,/getRideScale=\(\)=>0\.65/);
+ assert.match(source,/const rideScale=Number\.isFinite\(this\.getRideScale\(\)\)\?this\.getRideScale\(\):0\.65;/);
+ assert.match(html,/getRideScale:\(\)=>0\.65/);
+ assert.match(html,/patineteRideAnimation\.setScale\(0\.65\)/);
  assert.match(source,/this\.ride\.setScale\(rideScale\)/);
  assert.match(source,/if\(this\.phase==='approach'\|\|this\.phase==='dismounted'\)\{/);
  assert.doesNotMatch(source,/this\.phase==='approach'\|\|this\.phase==='mounted'\|\|this\.phase==='dismounted'/);
@@ -67,7 +70,8 @@ test('patinete overlay snapshots Reyes live actor coordinates after assets load 
  assert.ok(source.indexOf('await Promise.all([...this.backgrounds')<source.indexOf("if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes')"));
  assert.match(source,/anchorY=npc\.y\?\?npc\.def\.spawn\.y/);
  assert.match(source,/renderOffsetY\?\?0/);
- assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>/);\n assert.match(html,/renderOffsetY:actor\.walkingOff\?20:0/);
+ assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>/);
+ assert.match(html,/renderOffsetY:actor\.walkingOff\?20:0/);
  assert.match(html,/let runtimeSceneActors=null/);
 });
 test('source Reyes is hidden during transit and destination scene NPC remains separate',()=>{
