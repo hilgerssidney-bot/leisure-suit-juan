@@ -126,7 +126,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
   if(!value||typeof value!=="object"||Array.isArray(value))return "Expected a scene draft object.";
-  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits, collision obstacles or travel metadata.";
+  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&!Array.isArray(value.hotspots)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits, collision obstacles or travel metadata.";
   if(value.exits!==undefined){
     if(!Array.isArray(value.exits))return "Expected an exits array.";
     if(value.exits.length>100)return "Maximum 100 exits per scene.";
@@ -142,6 +142,19 @@ async function validSceneDraft(sceneId,value,sceneIds){
       if(exit.exitType&&!['door','gate','stairs','window','passage','scene-edge','scooter'].includes(exit.exitType))return "Unknown exit type.";
       if(exit.travelMode&&!['walk','scooter'].includes(exit.travelMode))return "Unknown travel mode.";
       if(exit.directionality&&!['one-way','two-way-explicit'].includes(exit.directionality))return "Unknown directionality.";
+    }
+  }
+  if(value.hotspots!==undefined){
+    if(!Array.isArray(value.hotspots)||value.hotspots.length>300)return "Expected at most 300 hotspots.";
+    const ids=new Set();
+    for(const hotspot of value.hotspots){
+      const b=hotspot?.bounds;
+      if(!hotspot||typeof hotspot!=="object"||Array.isArray(hotspot)||typeof hotspot.id!=="string"||!/^[a-z0-9-]{1,64}$/i.test(hotspot.id)||ids.has(hotspot.id))return "Every hotspot needs a unique valid ID.";
+      ids.add(hotspot.id);
+      if(typeof hotspot.name!=="string"||hotspot.name.length>120||!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<1||b.height<1||b.x+b.width>960||b.y+b.height>540)return "Invalid hotspot name or bounds for "+hotspot.id+".";
+      if(!Array.isArray(hotspot.verbs)||hotspot.verbs.length>12||!hotspot.verbs.every(v=>typeof v==="string"&&v.length<=24))return "Invalid hotspot verbs for "+hotspot.id+".";
+      if(hotspot.look!==undefined&&typeof hotspot.look!=="string")return "Invalid LOOK text for "+hotspot.id+".";
+      if(JSON.stringify(hotspot).length>12000)return "Hotspot definition too large: "+hotspot.id+".";
     }
   }
   if(value.obstacles!==undefined){
@@ -173,6 +186,7 @@ async function sceneDraft(request,env,url,sceneId){
       const merged={sceneId,...previous};
       if(body.exits!==undefined)merged.exits=body.exits;
       if(body.obstacles!==undefined)merged.obstacles=body.obstacles;
+      if(body.hotspots!==undefined)merged.hotspots=body.hotspots;
       if(body.worldLocation!==undefined)merged.worldLocation=body.worldLocation;
       if(body.scooter!==undefined)merged.scooter=body.scooter;
       merged.updatedAt=new Date().toISOString();merged.format="lsj-scene-draft-v2";
