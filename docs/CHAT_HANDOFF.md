@@ -1,3 +1,8 @@
+## Hotspot editor handle scope correction — 30 Dec 2026
+
+- User screenshot after entering the Scene Publish password showed `Could not load hotspot draft · hotspotEditor is not defined` before clicking Publish.
+- The targeted refresh call referenced a lexical `const hotspotEditor` across Scene Lab code sections. Changed to a window-scoped handle `window.lsjHotspotEditor`, assigned at attach time and invoked with optional chaining. Commit `b56a46b5`.
+- Pending deployment and browser verification. The status should return to `Loaded saved hotspot draft…` without error, and draft refresh must not dispatch the main scene selector change or reset actors.
 ## Scene Lab hotspot refresh / actor twitch regression — 30 Dec 2026
 
 - User clarified that hotspot selection loss and dog/actor twitching occur after changing a hotspot and clicking publish, across scenes.
