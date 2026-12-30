@@ -1,3 +1,8 @@
+## Scene Publish chronological status log — 30 Dec 2026
+
+- User requested that status messages appear beneath each other rather than replacing the previous message.
+- Changed Scene Publish status from a single overwritten paragraph to a scrollable chronological log. Every `scenePublishStatus(...)` call appends a timestamped line, preserving password/draft-load, autosave, click, validation, publish and error stages. Commit `91540544`.
+- Pending Pages deployment and user verification. This is diagnostic visibility only; it does not itself fix persistence.
 ## Hotspot editor handle scope correction — 30 Dec 2026
 
 - User screenshot after entering the Scene Publish password showed `Could not load hotspot draft · hotspotEditor is not defined` before clicking Publish.
