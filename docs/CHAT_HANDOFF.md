@@ -3674,3 +3674,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production runtime reads published hotspot snapshots and rebuilds runtime hotspot adapters from the published canonical definitions. Scenes without a published hotspot snapshot continue to use GitHub canonical scene data.
 - This integration is committed to GitHub `main`. The GitHub Pages interface and Cloudflare Worker are separate deployments. Pages deployment can publish the editor UI; the Worker code change still requires the approved `deploy-worker.yml` production deployment before the new hotspot publish API is available. Do not claim Worker deployment until its workflow succeeds.
 - Browser QA is still required: edit a hotspot in Scene Lab, publish the scene, then verify the same hotspot geometry and interaction in Production. Confirm existing puzzle actions/itemActions remain intact through the round trip.
+
+
+## Hotspot autosave trigger correction — 30 Dec 2026
+
+- Follow-up testing showed that the previous persistence fix only added hotspot data to the autosave request. The hotspot editor did not schedule that request when fields changed, hotspots were created/deleted, or geometry was dragged.
+- Added an explicit editor change callback for field edits, create/delete and drag completion; Scene Lab routes it to the existing debounced Cloudflare scene-draft autosave.
+- Entering/changing the Upload Manager password also schedules a save, so edits made before entering the password are not silently left unsaved.
+- Commits: editor callback `fa512470`; Scene Lab autosave wiring `8f4eda58`.
+- Pending: successful Pages deployment and browser round-trip test (edit → wait for autosave status → reload → verify hotspot). Production publish remains a separate explicit action.
