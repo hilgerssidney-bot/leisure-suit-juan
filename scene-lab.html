@@ -225,6 +225,7 @@ async function loadSceneHotspotDraft(sceneId){
   if(currentSceneDefinition()?.id!==sceneId)return;
   if(result.exists&&Array.isArray(result.draft?.hotspots)){
    currentSceneDefinition().hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));
+   syncSceneLabHotspotRuntime(sceneId);
    window.lsjHotspotEditor?.refresh();
    scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+'.');
   }else{
@@ -565,7 +566,13 @@ function createSceneLabHotspots(def){
  });
 }
 const hotspots=LSJSceneData.map(createSceneLabHotspots);
-window.lsjHotspotEditor=LSJHotspotEditor.attach({scenes:sceneIds.map(id=>sceneRegistry.get(id)),canvas:c,sceneSelect:labSceneSelect,getSceneId:()=>sceneIds[Number(labSceneSelect.value)],onChange:()=>window.dispatchEvent(new Event('lsj-hotspot-change'))});
+function syncSceneLabHotspotRuntime(sceneId){
+ const index=LSJSceneData.findIndex(item=>item.id===sceneId),canonical=sceneRegistry.get(sceneId);
+ if(index<0||!canonical)return;
+ LSJSceneData[index].hotspots=JSON.parse(JSON.stringify(canonical.hotspots||[]));
+ hotspots[index].splice(0,hotspots[index].length,...createSceneLabHotspots(LSJSceneData[index]));
+}
+window.lsjHotspotEditor=LSJHotspotEditor.attach({scenes:sceneIds.map(id=>sceneRegistry.get(id)),canvas:c,sceneSelect:labSceneSelect,getSceneId:()=>sceneIds[Number(labSceneSelect.value)],onChange:()=>{syncSceneLabHotspotRuntime(sceneIds[Number(labSceneSelect.value)]);window.dispatchEvent(new Event('lsj-hotspot-change'))}});
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 // Use supplied walkable masks in the editor too; keep authored polygons as fallback when a mask is absent/unavailable.
 const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl:assetUrl||((path)=>path)})));
