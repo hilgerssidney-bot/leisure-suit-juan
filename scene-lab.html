@@ -496,7 +496,7 @@ function createSceneLabHotspots(def){
  });
 }
 const hotspots=LSJSceneData.map(createSceneLabHotspots);
-LSJHotspotEditor.attach({scenes:LSJSceneData,canvas:c,sceneSelect:labSceneSelect});
+LSJHotspotEditor.attach({scenes:LSJSceneData,canvas:c,sceneSelect:labSceneSelect,getSceneId:()=>sceneIds[Number(labSceneSelect.value)]});
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 // Use supplied walkable masks in the editor too; keep authored polygons as fallback when a mask is absent/unavailable.
 const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl:assetUrl||((path)=>path)})));
