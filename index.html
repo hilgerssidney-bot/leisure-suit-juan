@@ -282,7 +282,7 @@ async function preloadInitialSceneArtwork(){
  const messages=['Polishing the sunglasses…','Locating the nearest trouble…','Bribing the pixels into place…','Checking Juan’s hair…','Almost ready, amigo!'];
  juanLoaderFill.style.width='0%';juanLoaderTrack.setAttribute('aria-valuenow','0');juanLoaderPercent.textContent='0%';
  juanLoaderStatus.textContent='Preparing '+images.length+' opening-scene assets…';
- await Promise.all(images.map(async image=>{if(!await waitForLoaderImage(image))failed++;completed++;const percent=images.length?Math.round(completed/images.length*100):100;juanLoaderFill.style.width=percent+'%';juanLoaderTrack.setAttribute('aria-valuenow',String(percent));juanLoaderPercent.textContent=percent+'%';juanLoaderStatus.textContent=messages[Math.min(messages.length-1,Math.floor(completed/Math.max(1,images.length)*messages.length))]}));
+ await Promise.all(images.map(async image=>{if(!await waitForLoaderImage(image))failed++;completed++;const percent=images.length?Math.min(100,Math.max(1,Math.ceil(completed/images.length*100))):100;juanLoaderFill.style.width=percent+'%';juanLoaderTrack.setAttribute('aria-valuenow',String(percent));juanLoaderPercent.textContent=percent+'%';juanLoaderStatus.textContent=messages[Math.min(messages.length-1,Math.floor(completed/Math.max(1,images.length)*messages.length))]}));
  await gameplaySceneReadyPromise;
  readySceneAssets.add(sceneId);
  if(failed)console.warn('Leisure Suit Juan startup loader: '+failed+' opening-scene/UI asset(s) failed to load.');
