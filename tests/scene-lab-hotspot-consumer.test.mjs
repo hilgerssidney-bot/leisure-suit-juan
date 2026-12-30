@@ -41,7 +41,7 @@ test('Scene Lab loads and routes canonical scene actions and inventory mappings'
  const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
  assert.ok(html.includes('js/scene/runtime-scene-action-adapter.js'));
  assert.ok(html.includes('itemActions:source.itemActions'));
- assert.ok(html.includes('runtimeSceneActions.execute(sceneIds[scene],actionId'));
+ assert.ok(html.includes('interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb'));
  assert.ok(html.includes('hit?.itemActions?.[item]'));
  assert.ok(!html.includes("'Brass key|Bedroom door'"));
 });
@@ -115,7 +115,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
 
   assert.ok(html.includes("updateMaricarmen(now)"));
   assert.ok(html.includes("function labStateFlagKey(stateKey){return stateKey==='drawer'?'drawer':stateKey+'Open'}"));
-  assert.ok(html.includes('runtimeSceneActions.execute(sceneIds[scene],actionId'));
+  assert.ok(html.includes('interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb'));
   assert.ok(html.includes('(hit.verbs||[\'LOOK\'])'));
   assert.ok(sceneData.includes('id:"bedroom"'));
   assert.ok(!sceneData.includes('id:"el-pirata"'),'El Pirata must not be registered in Scene Lab');
@@ -129,7 +129,7 @@ test('Scene Lab does not read or write player save storage',()=>{
 });
 
 test('Scene Lab uses shared canonical LOOK descriptions and pickup actions instead of object-name outcomes',()=>{
- assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes('hit?.pickupActionId||hit?.actions?.[verb]'));
+ assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes("interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP'"));
  assert.ok(!html.includes("hit.name==='Bowl of oranges'"));assert.ok(!html.includes("'Bookcase cupboard':flags.bookcaseCabinetOpen"));assert.ok(!html.includes("hit.name==='Bedside table'&&!flags.drawer"));
 });
 

@@ -97,7 +97,7 @@ test('Bedroom door transition uses canonical scene and entry-point IDs in Scene 
   const html=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
   const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
   assert.match(html,/function transitionToScene\(destinationSceneId,targetEntryPointId\)/);
-  assert.match(html,/runtimeSceneActions\.execute\(sceneIds\[scene\],actionId/);
+  assert.match(html,/interactionDispatcher\.dispatch\(\{adapter:runtimeSceneActions,sceneId:sceneIds\[scene\],verb/);
   assert.match(html,/hit\?\.itemActions\?\.\[item\]/);
   assert.match(scenes,/"bedroom-door-transition":\{type:"transition",requiredItem:"Brass key"/);
   assert.match(scenes,/destinationSceneId:"living-room",targetEntryPointId:"start"/);

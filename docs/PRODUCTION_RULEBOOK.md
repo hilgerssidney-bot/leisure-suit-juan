@@ -666,3 +666,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Hosts schedule the selected action through the session, complete it once when Juan reaches the end of the route, and cancel it when the route is replaced, movement is interrupted, a scene transition occurs, or travel locks input.
 - Scheduling a new interaction replaces the previous pending callback. Completion consumes the callback before invoking it, preventing accidental double execution or stale replay.
 - The shared session centralizes callback lifecycle only. Host movement/render loops, actor pause policies, dialogue presentation and action-specific outcomes remain host adapters and must continue to be parity-tested.
+
+
+### Shared interaction action dispatcher — 30 Dec 2026
+
+- Production and Scene Lab load `js/scene/runtime-interaction-dispatcher.js` and use the same `InteractionDispatcher` to resolve and invoke declarative scene actions.
+- Action resolution is centralized for canonical hotspot verbs, PICK UP (preferring an explicit `pickupActionId`), inventory item actions, and explicit action IDs used by authored special cases.
+- Both hosts route PICK UP, canonical USE/OPEN/CLOSE/PUSH/PULL actions and inventory-item action IDs through the shared dispatcher before the existing shared `RuntimeSceneActionAdapter` executes the canonical action definition.
+- The dispatcher does not own host presentation, save state, actor choreography, bespoke dialogue or scene-specific story sequences. Those remain callbacks/adapters and are not permitted to change canonical action outcomes.
+- Regression tests must verify identical action-ID resolution and adapter invocation in both hosts. This is the first shared dispatch slice, not complete verb-pipeline parity: LOOK/TALK presentation, exits, special legacy callbacks and scene-specific scripted sequences still require separate migration and outcome tests.
