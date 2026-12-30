@@ -378,10 +378,11 @@ function performAction(hit,isKey){
  if(verb==='LOOK'){characterInteractionRuntime.look({sceneId:sceneIds[scene],hit,ambient:LSJDialogueData.ambient,onBefore:target=>{if(sceneIds[scene]==='ferri-interior'&&target.id==='ferri-bucket'){flags.ferriWasteBinInspected=true;runtimeGameplayState.state.set('flags',{...flags});}},describe:target=>runtimeSceneActions.describe(sceneIds[scene],target,{isOpen:isSceneObjectOpen}),show:(text,speaker,portrait)=>sayLook(text,speaker,portrait)});return}
  if(verb==='TALK'){characterInteractionRuntime.talk({sceneId:sceneIds[scene],hit,ambient:LSJDialogueData.ambient,handleSpecial:target=>{if(sceneIds[scene]==='outside-juans-garden'&&target.id==='sergio'){startSergioConversation();return true;}if(sceneIds[scene]==='juans-garden'&&target.id==='maricarmen'){startMariCarmenDialogue();return true;}if(sceneIds[scene]==='ferri-exterior'&&target.id==='reyes'){startReyesConversation();return true;}if(sceneIds[scene]==='ferri-interior'&&target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now());startJoseConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker,portrait)=>say(text,speaker,portrait),showStatus:text=>sayLook(text),setSpeaker});return}
  if(['USE','OPEN'].includes(verb)){
-  const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
+  const exitResolution=sceneTransitionRuntime.resolveExit({adapter:runtimeSceneExitAdapter,sceneId:sceneIds[scene],hit,flags});
+  const exit=exitResolution.exit;
   if(exit){
-   if(!runtimeSceneExitAdapter.isAvailable(exit,flags)){sayLook(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return}
-   if(exit.travelMode!=='walk'){sayLook(exit.unavailableFeedback||'That route cannot be travelled on foot.');return}
+   if(exitResolution.status==='locked'){sayLook(exit.lockedFeedback||exit.unavailableFeedback||'That way is locked.');return}
+   if(exitResolution.status==='unsupported-mode'){sayLook(exit.unavailableFeedback||'That route cannot be travelled on foot.');return}
    if(sceneIds[scene]==='ferri-interior'&&exit.id==='exit-ferri-exterior'){
     const confiscated=LSJFerriShopLedger.confiscateUnpaid(items,flags);
     if(confiscated.length){
