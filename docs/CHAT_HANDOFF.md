@@ -3535,3 +3535,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Validation workflow #996 passed **289 tests, 289 passed, 0 failed** before merge.
 - Explicit José fake-request special cases remain direct adapter calls. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not unified. Global gameplay parity remains incomplete.
 - Post-merge main validation and GitHub Pages deployment are not yet confirmed. Browser QA remains outstanding. Do not claim this slice is live until deployment is verified.
+
+
+## Shared LOOK/TALK runtime — 30 Dec 2026
+
+- Added `js/scene/runtime-character-interaction.js` and loaded it in both Production and Scene Lab.
+- Both hosts now route generic LOOK and TALK through the same runtime for ambient line rotation, speaker/portrait selection, authored talk text/callbacks and fallback responses.
+- Production keeps the Ferri bucket inspection side effect and existing José/Sergio/MariCarmen/Reyes special conversation handlers. Scene Lab keeps MariCarmen and Bóbi/Nigel actor pause behaviour plus José/Sergio/MariCarmen special dialogue starts. Special handlers are invoked before generic actor talk, and actor callbacks remain host-supplied.
+- Scene Lab now reads the same `LSJDialogueData.ambient` entries for generic LOOK/TALK rather than its previous separate simple talk fallback.
+- Added `tests/runtime-character-interaction.test.mjs` for line rotation, portraits, special-handler precedence, callbacks/fallbacks and cross-host wiring. Validation workflow includes the new test.
+- Tests, merge, Pages deployment and browser QA are pending. Do not claim parity or live deployment until verified.
