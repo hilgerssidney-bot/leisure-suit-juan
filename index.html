@@ -440,7 +440,7 @@ function useInventoryItem(item,hit){
  const isBedroomDoor=sceneIds[scene]==='bedroom'&&(hit?.id==='bedroom-door'||hit?.canonicalId==='bedroom-door'||hit?.name==='Bedroom door');
  const actionId=(isBedroomDoor&&item==='Brass key'?'bedroom-door-transition':null)||hit?.itemActions?.[item]||null;
  if(actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,item,flags,say,transition:transitionToScene});
+  const result=interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'USE',hit,item,actionId,context:{flags,say,transition:transitionToScene}});
   if(result.handled)return;
  }
  sayLook('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
