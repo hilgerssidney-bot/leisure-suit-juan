@@ -1,3 +1,9 @@
+## Published hotspot live-record verification — 30 Dec 2026
+
+- User reports dogs are now normal after publish, but edited hotspot is still not visible/saved in gameplay.
+- Existing Scene Publish flow verified the draft PUT/GET round-trip, then trusted the POST publish response/count without fetching the published gameplay record.
+- Added a no-cache GET to `/__updates/api/scenes/:sceneId/publish` after successful POST and exact JSON comparison of `published.hotspots` against the editor payload. Scene Publish now only reports `LIVE GAMEPLAY VERIFIED` if the actual live record matches; otherwise it logs the mismatch or read-back failure. Commit `05457cf5`.
+- Pending: Pages deploy and test in Production. If live record verifies but gameplay still shows old hotspot, next investigation is runtime load/cache/scene ID and hit-test rendering, not Worker persistence.
 ## Scene Publish chronological status log — 30 Dec 2026
 
 - User requested that status messages appear beneath each other rather than replacing the previous message.
