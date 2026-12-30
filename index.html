@@ -165,7 +165,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  getSceneId:()=>sceneIds[scene],
  getRideScale:()=>0.85,
  getPlayer:()=>({x,y}),
- getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,renderOffsetY:actor.walkingOff?20:0}:null;},
+ getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,hidden:actor.hidden,renderOffsetY:actor.walkingOff?20:0}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
  onLock:()=>{patineteInputLocked=true;walking=false;path=[];interactionSession.cancel();document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
