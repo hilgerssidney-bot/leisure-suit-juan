@@ -65,14 +65,14 @@ This document describes the implementation on the `feature/central-upload-manage
 ## Preview verification note — 19 Dec 2026
 
 - GitHub Actions push and pull-request validation both passed, including Node tests and `wrangler deploy --dry-run`.
-- Vercel preview `https://lsj-upload-test-buezd0t2s-lsj-76b7.vercel.app/update-manager.html` returned HTTP 200.
-- The same Vercel preview returns HTTP 404 for `/__updates/api/list`, because the Vercel static deployment does not execute the Cloudflare Worker API. This verifies the UI file only, not the manager workflow.
+- Historical static-host preview check; superseded by the current GitHub Pages + Cloudflare deployment architecture.
+- Historical preview check: a static-only host did not execute the Cloudflare Worker API. This is not a current deployment route.
 - Safe end-to-end preview requires a separately deployed Worker preview and an isolated KV namespace. Do not run upload tests against the production KV namespace.
 - No production deployment or end-to-end browser verification has occurred.
 
 - Latest validation runs: push `50464437895` and pull request `50464441244`, both successful. Each passed all 10 Node tests and Wrangler dry-run bundling.
-- Latest static Vercel preview: `https://lsj-upload-test-pq9f6qfak-lsj-76b7.vercel.app/update-manager.html`, deployment `dpl_37BrdJyVkJyXBNB156BuSVAK6mcQ`, READY.
-- The API remains unavailable on this Vercel preview (HTTP 404). End-to-end Worker preview is still a separate required gate.
+- Historical static-host preview record; retired and not an active deployment target.
+- Historical preview API check is obsolete. Verify the current Cloudflare Worker API directly for live status.
 
 ## Agreed division of responsibilities — 19 Dec 2026
 
