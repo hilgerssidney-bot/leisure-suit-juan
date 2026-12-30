@@ -696,6 +696,6 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 
 ## Universal patinete ride scale
 
-- The mounted scooter ride animation uses one universal scale of **65% (0.65)** across departure, transit and arrival. It is independent of the source and destination scene.
+- The mounted scooter ride animation uses one universal scale of **85% (0.85)** across departure, transit and arrival. It is independent of the source and destination scene.
 - Do not expose a per-scene scooter ride scale control in Scene Lab or Interaction Manager, and do not store scooter ride scale in scene depth data.
 - Juan's standing/walking scale and NPC scale remain separate scene-specific character depth settings.
