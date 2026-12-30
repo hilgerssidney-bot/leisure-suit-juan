@@ -1,3 +1,8 @@
+## Scene Lab shared Upload Manager password — 30 Dec 2026
+
+- Root cause of the repeated “Hotspot changes are waiting” message: autosave reads `#scene-publish-password`, while the existing Scene Lab cloud credential field is `#scale-cloud-password`. The two fields were independent, so entering the password in the Character Scale/Cloud section left Scene Publish empty.
+- Fixed in `scene-lab.html` commit `bd49995c`: both Scene Lab password fields now mirror each other on input, and changing either triggers saved hotspot draft loading. This preserves the existing field and avoids requiring duplicate password entry.
+- Pending: verify latest Pages deployment, then edit a hotspot and confirm the Scene Publish status reports a verified Cloudflare read-back after refresh.
 ## Hotspot draft round-trip and Pages deployment — 30 Dec 2026
 
 - Scene Lab now loads the selected scene's saved Cloudflare hotspot draft after the Upload Manager password is entered and when a scene is opened. Saved draft hotspots replace the in-memory canonical scene hotspot list for that Scene Lab session.
