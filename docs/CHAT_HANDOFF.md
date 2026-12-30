@@ -3585,3 +3585,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR #25 merged into main as `ac0cf308413830cffc2ac968e8d73366096a04ab` after CI passed: **297 tests passed, 0 failed** (run #1010).
 - PR #24 was closed as superseded; its stale branch was not merged.
 - Shared generic LOOK/TALK runtime is now in main. Browser side-by-side QA and Pages deployment confirmation remain outstanding. Do not claim global parity.
+
+
+## Reyes coupon rejection response — 30 Dec 2026
+
+- Production `useInventoryItem()` now special-cases `Lottery Ticket Coupon` used on Reyes in `ferri-exterior` and displays: “Close, but no cigar, amigo. This is only a coupon. I need the actual ticket.”
+- The coupon is not consumed. This implements only the response beat; the tabacos stand, coupon redemption, real ticket and black-clothes exchange remain future work.
