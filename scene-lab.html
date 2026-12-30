@@ -418,7 +418,6 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
  function renderScaleEditor(){const def=currentSceneDefinition();if(!def)return;const juan=Math.round(sceneScale('juan')*100),npc=Math.round(sceneScale('npc')*100);juanScaleInput.value=String(juan);npcScaleInput.value=String(npc);scaleEditor.querySelector('#juan-scale-value').textContent=juan+'%';scaleEditor.querySelector('#npc-scale-value').textContent=npc+'%';scaleEditor.querySelector('#scale-scene-name').textContent=def.id.toUpperCase();}
  function updateSceneScale(kind,value){const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth[kind==='npc'?'npcScaleMultiplier':'actorScaleMultiplier']=value/100;renderScaleEditor();}
- scooterRideScaleInput.addEventListener('input',()=>{const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth.scooterRideScale=Number(scooterRideScaleInput.value)/100;scooterRideScaleValue.textContent=scooterRideScaleInput.value+'%';scheduleSceneDraftAutosave();});
  juanScaleInput.addEventListener('input',()=>updateSceneScale('juan',Number(juanScaleInput.value)));
  npcScaleInput.addEventListener('input',()=>updateSceneScale('npc',Number(npcScaleInput.value)));
  let scaleCloudPassword='';
