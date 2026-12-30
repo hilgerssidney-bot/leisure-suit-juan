@@ -305,7 +305,19 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  }
  function scheduleSceneDraftAutosave(){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(autosaveSceneDrafts,900);}
  window.addEventListener('lsj-hotspot-change',scheduleSceneDraftAutosave);
- scenePublishPanel.querySelector('#scene-publish-password').addEventListener('change',()=>{if(currentSceneDefinition())loadSceneHotspotDraft(currentSceneDefinition().id)});
+ const scenePublishPassword=scenePublishPanel.querySelector('#scene-publish-password');
+ const scaleCloudPasswordInput=scaleEditor.querySelector('#scale-cloud-password');
+ function syncSceneCloudPassword(source){
+  const value=source.value;
+  scenePublishPassword.value=value;
+  scaleCloudPasswordInput.value=value;
+  scaleCloudPassword=value;
+ }
+ scenePublishPassword.addEventListener('input',()=>syncSceneCloudPassword(scenePublishPassword));
+ scaleCloudPasswordInput.addEventListener('input',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
+ const loadHotspotDraftWithSharedPassword=()=>{if(currentSceneDefinition())loadSceneHotspotDraft(currentSceneDefinition().id)};
+ scenePublishPassword.addEventListener('change',loadHotspotDraftWithSharedPassword);
+ scaleCloudPasswordInput.addEventListener('change',loadHotspotDraftWithSharedPassword);
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
  scaleEditor.querySelectorAll('input[type="range"]').forEach(input=>input.addEventListener('input',scheduleSceneDraftAutosave));
