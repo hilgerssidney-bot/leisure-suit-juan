@@ -358,8 +358,14 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'POST',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify(payload)});
    let result={};try{result=await response.json()}catch{}
    if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
-   scenePublishStatus('Published and verified · '+def.name+' · '+(result.hotspotCount||0)+' hotspots · '+new Date(result.publishedAt).toLocaleString());
-   scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(result.publishedAt).toLocaleTimeString();
+   scenePublishStatus('Publish accepted by Cloudflare. Reading the live gameplay record back…');
+   const liveResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'GET',cache:'no-store'});
+   let liveResult={};try{liveResult=await liveResponse.json()}catch{}
+   if(!liveResponse.ok||!liveResult.exists||!Array.isArray(liveResult.published?.hotspots))throw new Error('Publish was accepted, but the live gameplay record could not be read back. '+(liveResult.error||('HTTP '+liveResponse.status)));
+   const expectedHotspots=JSON.stringify(payload.hotspots),actualHotspots=JSON.stringify(liveResult.published.hotspots);
+   if(expectedHotspots!==actualHotspots)throw new Error('Live gameplay hotspot verification failed. Cloudflare published '+liveResult.published.hotspots.length+' hotspots, but the editor sent '+payload.hotspots.length+'.');
+   scenePublishStatus('LIVE GAMEPLAY VERIFIED · '+def.name+' · '+liveResult.published.hotspots.length+' hotspots · '+new Date(liveResult.published.publishedAt).toLocaleString());
+   scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(liveResult.published.publishedAt).toLocaleTimeString();
   }catch(error){scenePublishStatus('Publish failed. Nothing was confirmed live. '+error.message);}
   finally{button.disabled=false;button.textContent='PUBLISH ALL SCENE CHANGES';}
  });
