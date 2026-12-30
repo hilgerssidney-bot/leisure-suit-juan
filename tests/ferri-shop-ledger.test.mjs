@@ -30,3 +30,10 @@ test('José stockroom return gives Juan a polite no-thanks response choice',()=>
  assert.match(html,/label:'No, thanks\. I’m good\.',end:true/);
  assert.doesNotMatch(html,/say\('José returns from the stockroom\. “No luck finding that, I’m afraid\. Anything else\?”','JOSE'\)/);
 });
+
+test('José offers the four-ingredient barter naturally after catching Juan with unpaid stock',()=>{
+ const dialogue=fs.readFileSync(new URL('../js/scene/jose-bust-dialogue.js',import.meta.url),'utf8');
+ assert.match(dialogue,/You want something, but you don't have the money\? Maybe we can work something out\./);
+ assert.match(dialogue,/Here, let me give you a note\. It's got four ingredients on it\./);
+ assert.match(dialogue,/Bring them to me one at a time, and I'll fix you up with a tool for each\./);
+});
