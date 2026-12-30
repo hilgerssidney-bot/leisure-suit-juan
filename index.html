@@ -97,6 +97,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-scene-visuals.js"></script>
 <script src="js/scene/runtime-scene-actors.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
+<script src="js/scene/runtime-interaction-dispatcher.js"></script>
 <script src="js/scene/ferri-shop-ledger.js"></script>
 <script src="js/scene/runtime-scene-exit-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
@@ -151,6 +152,7 @@ let runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspo
 gameplaySceneDataLoad.then(publishedIds=>{const published=new Set(publishedIds);runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),undefined,{syncExitBounds:published.has(id)}));});
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
+const interactionDispatcher=new LSJRuntimeInteractionDispatcher.InteractionDispatcher();
 const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAdapter({sceneRegistry});
 const patineteWorldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
 if(patineteWorldBuild.errors.length)throw new Error('Patinete world data: '+patineteWorldBuild.errors.join('; '));
@@ -363,8 +365,7 @@ function performAction(hit,isKey){
  if(verb==='PICK UP'){
   if(sceneIds[scene]==='ferri-interior'&&(/^ferri-(adjustable-wrench|pliers|screwdrivers|paint-tin|bucket|rope)$/.test(hit?.id||''))&&!flags.ferriPickupAttempted){flags.ferriPickupAttempted=true;runtimeGameplayState.state.set('flags',{...flags});sayLook('I have no money. If I want one of those tools, I will have to make sure José does not see me take it.','JUAN');}
   if(sceneIds[scene]==='ferri-interior'&&LSJFerriShopLedger.isMerchandise(hit?.name)&&flags.ferriToolAttempted){sayLook('José has already been distracted once. I can\'t take another tool.','SYSTEM');return;}
-  const pickupActionId=hit?.pickupActionId||hit?.actions?.[verb];
-  if(pickupActionId){const result=runtimeSceneActions.execute(sceneIds[scene],pickupActionId,{hit,flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isSceneActorAway,say});if(result.handled)return;}
+  const result=interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP',hit,context:{flags,isOpen:isSceneObjectOpen,hasItem:item=>items.includes(item),addItem:add,addScore:value=>{score+=value;updateHud()},setFlags:values=>Object.assign(flags,values),isActorAway:isSceneActorAway,say}});if(result.handled)return;
   sayLook('Juan: “I’m not carrying home the furniture.”');return;
  }
  if(!hit)return;
@@ -402,7 +403,7 @@ function performAction(hit,isKey){
   }
  }
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
-  const result=runtimeSceneActions.execute(sceneIds[scene],actionId,{hit,flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,sayStatus:sayLook,runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,callbacks.onComplete||null,callbacks.onArrive||null),setFlags:values=>Object.assign(flags,values),say});
+  const result=interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb,hit,context:{flags,isOpen:isSceneObjectOpen,setOpen:setSceneObjectOpen,sayStatus:sayLook,runActorSequence:(sequence,callbacks={})=>runtimeSceneActors.roundTrip(sceneIds[scene],'jose',performance.now(),sequence.destination,sequence.waitMs,callbacks.onComplete||null,callbacks.onArrive||null),setFlags:values=>Object.assign(flags,values),say}});
   if(result.handled)return;
  }
  if(verb==='USE'||verb==='OPEN'){if(hit.use)hit.use();else sayLook('That does not seem to open.');return}
