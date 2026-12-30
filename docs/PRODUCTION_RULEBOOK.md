@@ -692,3 +692,10 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Hosts may supply explicit special-story handlers (José, Sergio, MariCarmen, Reyes), scene-specific LOOK side effects, actor choreography and presentation callbacks. These callbacks must not fork generic ambient resolution or change canonical dialogue content.
 - Scene Lab uses the same `LSJDialogueData.ambient` entries as Production for generic LOOK/TALK. Editor-only previews remain separate from gameplay.
 - Regression tests cover line rotation, portrait selection, actor callbacks, special-handler precedence and both-host wiring. This shared generic slice is not proof that all bespoke story interactions or presentation behaviour is identical.
+
+
+### Shared exit resolution — 30 Dec 2026
+
+- Production and Scene Lab resolve hotspot-to-exit matching, flag eligibility and walk-mode eligibility through `js/scene/runtime-scene-transition.js`.
+- The shared resolver returns `missing`, `locked`, `unsupported-mode` or `ready` with the canonical exit. Hosts retain their own presentation text and scene-specific pre-transition story effects.
+- Destination activation, actor placement and host-specific editor state remain in each host pending a later shared transition-state step.
