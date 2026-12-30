@@ -200,21 +200,35 @@ async function publishSceneGameplay(request,env,url,sceneId){
  const draftRaw=await env.ASSET_STORE.get("scene-exit-draft:v1:"+sceneId);
  const scaleRaw=await env.ASSET_STORE.get("scene-scale-draft:v1:"+sceneId);
  let draft={},scale={};try{draft=draftRaw?JSON.parse(draftRaw):{};scale=scaleRaw?JSON.parse(scaleRaw):{}}catch{return sceneResponse({error:"A saved scene draft is invalid."},503,request)}
+ if(payload.hotspots!==undefined){
+  if(!Array.isArray(payload.hotspots)||payload.hotspots.length>300)return sceneResponse({error:"Expected at most 300 hotspots."},400,request);
+  const ids=new Set();
+  for(const hotspot of payload.hotspots){
+   const b=hotspot?.bounds;
+   if(!hotspot||typeof hotspot!=="object"||typeof hotspot.id!=="string"||!/^[a-z0-9-]{1,64}$/i.test(hotspot.id)||ids.has(hotspot.id))return sceneResponse({error:"Every hotspot needs a unique valid ID."},400,request);
+   ids.add(hotspot.id);
+   if(typeof hotspot.name!=="string"||hotspot.name.length>120||!b||![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.x<0||b.y<0||b.width<1||b.height<1||b.x+b.width>960||b.y+b.height>540)return sceneResponse({error:"Invalid hotspot name or bounds for "+hotspot.id+"."},400,request);
+   if(!Array.isArray(hotspot.verbs)||hotspot.verbs.length>12||!hotspot.verbs.every(v=>typeof v==="string"&&v.length<=24))return sceneResponse({error:"Invalid hotspot verbs for "+hotspot.id+"."},400,request);
+   if(hotspot.look!==undefined&&typeof hotspot.look!=="string")return sceneResponse({error:"Invalid LOOK text for "+hotspot.id+"."},400,request);
+   if(JSON.stringify(hotspot).length>12000)return sceneResponse({error:"Hotspot definition too large: "+hotspot.id+"."},400,request);
+  }
+  draft.hotspots=payload.hotspots;
+ }
  // The editor sends its just-saved collision geometry in the publish request. Prefer that payload
  // over a separate KV read so Save to Gameplay cannot publish a stale obstacle draft.
  if(payload.obstacles!==undefined){const problem=await validSceneDraft(sceneId,{obstacles:payload.obstacles},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.obstacles=payload.obstacles;}
  if(payload.exits!==undefined){const problem=await validSceneDraft(sceneId,{exits:payload.exits},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.exits=payload.exits;}
  if(payload.depth!==undefined){const depth=payload.depth;if(!depth||typeof depth!=="object"||Array.isArray(depth)||!Number.isFinite(depth.actorScaleMultiplier)||!Number.isFinite(depth.npcScaleMultiplier)||depth.actorScaleMultiplier<0.5||depth.actorScaleMultiplier>1.8||depth.npcScaleMultiplier<0.5||depth.npcScaleMultiplier>1.8)return sceneResponse({error:"Both character scale multipliers must be between 0.5 and 1.8."},400,request);scale.depth={actorScaleMultiplier:depth.actorScaleMultiplier,npcScaleMultiplier:depth.npcScaleMultiplier};}
- const published={format:"lsj-gameplay-scene-v1",sceneId,exits:payload.exits??draft.exits??null,obstacles:payload.obstacles??draft.obstacles??null,depth:payload.depth??scale.depth??null,worldLocation:payload.worldLocation??draft.worldLocation??null,scooter:payload.scooter??draft.scooter??null,publishedAt:new Date().toISOString()};
+ const published={format:"lsj-gameplay-scene-v1",sceneId,exits:payload.exits??draft.exits??null,obstacles:payload.obstacles??draft.obstacles??null,depth:payload.depth??scale.depth??null,worldLocation:payload.worldLocation??draft.worldLocation??null,scooter:payload.scooter??draft.scooter??null,hotspots:payload.hotspots??draft.hotspots??null,publishedAt:new Date().toISOString()};
  const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
  try{
   // Persist the same validated snapshot as the latest cloud drafts before exposing it to runtime.
-  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,updatedAt:published.publishedAt};
+  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,hotspots:published.hotspots??undefined,updatedAt:published.publishedAt};
   const scaleDraft={sceneId,depth:published.depth??undefined,updatedAt:published.publishedAt,format:"lsj-scene-scale-draft-v1"};
   await env.ASSET_STORE.put("scene-exit-draft:v1:"+sceneId,JSON.stringify(exitDraft));
   if(published.depth)await env.ASSET_STORE.put("scene-scale-draft:v1:"+sceneId,JSON.stringify(scaleDraft));
   await env.ASSET_STORE.put(key,serialized);
-  return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null),obstacleCount:Array.isArray(published.obstacles)?published.obstacles.length:0,exitCount:Array.isArray(published.exits)?published.exits.length:0,scalePublished:Boolean(published.depth)},200,request)
+  return sceneResponse({ok:true,sceneId,publishedAt:published.publishedAt,format:published.format,fields:Object.keys(published).filter(k=>published[k]!==null),obstacleCount:Array.isArray(published.obstacles)?published.obstacles.length:0,exitCount:Array.isArray(published.exits)?published.exits.length:0,scalePublished:Boolean(published.depth),hotspotCount:Array.isArray(published.hotspots)?published.hotspots.length:0},200,request)
  }catch{return sceneResponse({error:"Could not publish gameplay scene."},503,request)}
 }
 async function scaleDraft(request,env,url,sceneId){
