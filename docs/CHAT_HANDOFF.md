@@ -3578,3 +3578,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab reads the same `LSJDialogueData.ambient` entries for generic LOOK/TALK.
 - Added `tests/runtime-character-interaction.test.mjs` and validation workflow wiring.
 - CI, merge, Pages deployment and browser QA are pending. Do not claim parity or live deployment until verified.
+
+
+### Shared LOOK/TALK merge confirmation — 30 Dec 2026
+
+- PR #25 merged into main as `ac0cf308413830cffc2ac968e8d73366096a04ab` after CI passed: **297 tests passed, 0 failed** (run #1010).
+- PR #24 was closed as superseded; its stale branch was not merged.
+- Shared generic LOOK/TALK runtime is now in main. Browser side-by-side QA and Pages deployment confirmation remain outstanding. Do not claim global parity.
