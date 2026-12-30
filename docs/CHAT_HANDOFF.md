@@ -1,12 +1,12 @@
-## Real asset loading curtain — 30 Dec 2026
+## Scene-aware loading and progress UI — 30 Dec 2026
 
-- Added the “Juan moment, please…” loading screen to the playable game in commit `a994528a`.
-- The progress bar is driven by actual image load/error completion, not a timed animation. It preloads Juan's idle/walk art, all scene backgrounds, all enabled NPC idle/idle-frame/walk/talk sprites, actor glamour-walk variants, scene state layers, bump maps, scooter art, the key and the interface panel.
-- The curtain stays up until the asset requests and existing published-scene/walkability readiness gates have settled. It then reports any failed artwork assets in the console and continues with available assets.
-- Because all scene and NPC first-use artwork is warmed at boot, ordinary scene changes no longer reveal a background or actor sprite in a later loading wave.
-- Automated/browser validation is pending. The loader does not yet include a browser-playtest sign-off; verify cold cache, slow network, desktop/mobile layout and missing-asset behaviour after the Pages deployment.
-- The generated visual mockup was used as the design reference. The live loader is currently built from the game's existing Juan portrait plus matching purple/gold UI styling; the full illustrated mockup artwork has not been installed as a standalone PNG asset.
-
+- Replaced the all-game startup preload with scene-aware loading. Startup now warms Juan's core movement sprites, essential interface/portrait/key art, and only the opening scene's background, state layers, bump map, scooter (if present), and enabled NPC sprite sets.
+- Scene background images are now created lazily, so the browser does not request every scene background during startup. Other scene artwork and actor sprite objects are created only when that scene is first prepared.
+- Scene-to-scene transitions now prepare the destination artwork before activating the destination. A compact purple/gold progress strip appears centred inside the game viewport; the previous scene remains visible underneath while assets load. The strip is hidden again when the destination is ready.
+- Destination scene assets are cached after first preparation, so revisiting a scene does not repeat the loading progress. NPC idle, idle-frame, walk, talk and head-overlay images are included in readiness checks.
+- Patinete arrival now waits for destination scene readiness before applying the arrival position and continuing the Ferri entrance sequence.
+- Commits: `0582d313` (on-demand scene loading), `6b37ec24` (defer ride arrival until ready), `c10fce1f` (lock gameplay input during scene load).
+- GitHub Pages deployment and automated validation for the latest commit are pending. Browser cold-cache QA remains outstanding, including slow-network transitions, missing assets, mobile layout and scene revisits.
 ## Confirmed root cause: Worker route still required password for draft GET — 30 Dec 2026
 
 - Traced the full deployed request path, not just `sceneDraft()`. Although `sceneDraft()` permits read-only GET, the outer `worker.js` router unconditionally called `authorized(request,env)` for every `/__updates/api/scenes/:id` request before invoking it. Thus the passwordless GET added in Scene Lab returned HTTP 401 after refresh and the loader silently fell back to static source geometry with a visible load error.
