@@ -1,3 +1,9 @@
+## Root cause: draft reload was incorrectly gated by publish password — 30 Dec 2026
+
+- User clarified the actual requirement: after editing and saving a hotspot, refreshing the Scene Lab browser page must restore the edited geometry. Password/authentication was a distraction.
+- Confirmed `worker.js` scene draft GET is read-only and does not require `sceneLabWrite` or an admin password. However `loadSceneHotspotDraft()` returned immediately when the Scene Publish password input was empty. After a full browser refresh that field is empty, so the saved Cloudflare draft was never fetched and static source hotspots were displayed.
+- Fixed in `scene-lab.html` commit `ee842eb6`: removed the password gate and auth header from read-only draft GET; load current scene draft on Scene Lab startup and on scene selector changes. Publish and PUT remain password-protected.
+- Pending deployment and true round-trip test: edit Bed → save/publish → hard refresh Scene Lab without entering password → verify loaded draft log and Bed bounds remain edited. This is the first fix that directly addresses reload hydration.
 ## Shared in-memory Scene Lab authentication state — 30 Dec 2026
 
 - User confirmed password is entered to publish, but hotspot autosave still reports missing password.
