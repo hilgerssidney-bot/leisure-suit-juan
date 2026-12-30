@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const window={};vm.runInNewContext(fs.readFileSync(new URL('../js/scene/runtime-scene-transition.js',import.meta.url),'utf8'),{window});
+const Runtime=window.LSJSceneTransitionRuntime.SceneTransitionRuntime;
+const adapter={findForHotspot:(scene,hit)=>hit.exit||null,isAvailable:(exit,flags)=>!exit.requiresFlag||!!flags[exit.requiresFlag]};
+test('resolves an available walk exit',()=>{const exit={id:'door',travelMode:'walk'};const result=new Runtime().resolveExit({adapter,sceneId:'room',hit:{exit},flags:{}});assert.equal(result.status,'ready');assert.equal(result.exit,exit);});
+test('distinguishes locked exits from unsupported travel modes',()=>{const runtime=new Runtime();const locked={id:'locked',travelMode:'walk',requiresFlag:'key'};assert.equal(runtime.resolveExit({adapter,sceneId:'room',hit:{exit:locked},flags:{}}).status,'locked');const ride={id:'ride',travelMode:'patinete'};assert.equal(runtime.resolveExit({adapter,sceneId:'room',hit:{exit:ride},flags:{}}).status,'unsupported-mode');});
+test('returns missing for absent adapters, targets and exits',()=>{const runtime=new Runtime();assert.equal(runtime.resolveExit({sceneId:'room',hit:{}}).status,'missing');assert.equal(runtime.resolveExit({adapter,sceneId:'room',hit:{},flags:{}}).status,'missing');assert.equal(runtime.resolveExit({adapter,sceneId:'room',hit:{exit:null},flags:{}}).status,'missing');});
+test('both hosts use shared exit resolution and retain their own feedback presentation',()=>{for(const path of ['index.html','scene-lab.html']){const html=fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');assert.match(html,/new LSJSceneTransitionRuntime\.SceneTransitionRuntime\(\)/);assert.match(html,/sceneTransitionRuntime\.resolveExit\(/);assert.match(html,/exitResolution\.status==='locked'/);assert.match(html,/exitResolution\.status==='unsupported-mode'/);}});
