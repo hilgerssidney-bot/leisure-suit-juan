@@ -1,3 +1,9 @@
+## Scene Lab hotspot refresh / actor twitch regression — 30 Dec 2026
+
+- User clarified that hotspot selection loss and dog/actor twitching occur after changing a hotspot and clicking publish, across scenes.
+- Root cause found in `loadSceneHotspotDraft`: after replacing `currentSceneDefinition().hotspots`, it dispatched a synthetic `change` event on the main Scene Lab scene selector. That invokes `resetLabScene`, which resets the entire scene and calls `runtimeSceneActors.reset(sceneId)`. This unnecessarily resets actor positions, animation frames, idle timers and sprite image objects during a hotspot-only draft refresh, explaining the all-scene actor twitch/reset symptom and disturbing hotspot selection.
+- Fixed in commits `c9b8dc89` (hotspot editor exposes targeted `refresh()`), `ef777b64` (draft load refreshes only the hotspot editor, not the scene selector), and `732d805d` (Scene Lab retains the hotspot editor handle).
+- Pending: deploy latest Pages build and test: select/edit a hotspot → publish or load draft → hotspot list remains selectable → dogs/actors remain stable. Do not mark resolved until browser verification.
 ## Scene Lab shared Upload Manager password — 30 Dec 2026
 
 - Root cause of the repeated “Hotspot changes are waiting” message: autosave reads `#scene-publish-password`, while the existing Scene Lab cloud credential field is `#scale-cloud-password`. The two fields were independent, so entering the password in the Character Scale/Cloud section left Scene Publish empty.
