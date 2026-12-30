@@ -430,6 +430,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  return true;
 }
 function useInventoryItem(item,hit){
+ if(sceneIds[scene]==='ferri-exterior'&&hit?.id==='reyes'&&item==='Lottery Ticket Coupon'){say('“Close, but no cigar, amigo. This is only a coupon. I need the actual ticket.”','REYES',hit.sprite?.portraits?.talk);return;}
  if(sceneIds[scene]==='ferri-interior'&&hit?.id==='jose'&&flags.joseIngredientNoteReceived){say('José: “Hombre, can’t you read a simple note?”','JOSÉ',hit.sprite?.portraits?.talk);return;}
  const transaction=LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags});
  if(transaction.handled){
