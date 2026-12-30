@@ -675,3 +675,11 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Both hosts route PICK UP, canonical USE/OPEN/CLOSE/PUSH/PULL actions and inventory-item action IDs through the shared dispatcher before the existing shared `RuntimeSceneActionAdapter` executes the canonical action definition.
 - The dispatcher does not own host presentation, save state, actor choreography, bespoke dialogue or scene-specific story sequences. Those remain callbacks/adapters and are not permitted to change canonical action outcomes.
 - Regression tests must verify identical action-ID resolution and adapter invocation in both hosts. This is the first shared dispatch slice, not complete verb-pipeline parity: LOOK/TALK presentation, exits, special legacy callbacks and scene-specific scripted sequences still require separate migration and outcome tests.
+
+
+## Deployment policy: no preview workflow
+
+- The established Leisure Suit Juan workflow does not use preview deployments as a normal development or approval stage.
+- Do not create, request, rely on, or present PR/branch preview deployments as part of the project workflow. A preview created automatically by a hosting integration is an unwanted side effect, not a required validation step.
+- Validate changes through source review, automated checks and the agreed production path. Verify the actual production deployment and smoke-test the affected flow before calling it live.
+- This rule does not silently remove existing production safeguards: any separately documented explicit production approval remains in force until the user changes it.
