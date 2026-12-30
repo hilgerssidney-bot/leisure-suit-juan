@@ -23,3 +23,10 @@ test('Ferri confiscation is idempotent and can be retried after item is taken ag
  items.push('Adjustable Wrench');flags.ferriWrenchTaken=true;
  assert.deepEqual(JSON.parse(JSON.stringify(ledger.confiscateUnpaid(items,flags))),['Adjustable Wrench']);
 });
+
+test('José stockroom return gives Juan a polite no-thanks response choice',()=>{
+ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/text:'No luck finding that, I’m afraid\. Anything else\?'/);
+ assert.match(html,/label:'No, thanks\. I’m good\.',end:true/);
+ assert.doesNotMatch(html,/say\('José returns from the stockroom\. “No luck finding that, I’m afraid\. Anything else\?”','JOSE'\)/);
+});
