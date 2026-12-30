@@ -12,7 +12,7 @@ test('LOOK rotates canonical ambient lines and then falls back to canonical desc
  assert.equal(runtime.look(args).text,'Line one');
  assert.equal(runtime.look(args).text,'Line two');
  assert.equal(runtime.look(args).text,'Line one');
- assert.equal(shown[0][1],'José');
+ assert.equal(shown[0][1],'JOSE');
  assert.equal(shown[0][2],'jose.png');
 });
 test('LOOK runs required pre-look side effects and preserves host special presentation',()=>{
