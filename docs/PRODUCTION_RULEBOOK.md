@@ -147,7 +147,7 @@ When the user gives feedback that establishes a reusable production requirement,
 ## 13. Scene test builds and spoiler protection
 
 - Scene production and adventure playtesting are separate activities. The user must be able to test a scene without playing through the story or learning the plot.
-- Provide a dedicated scene-test mode/page on the Vercel-hosted Scene Lab. It must load a chosen scene directly, without requiring story progression or revealing the order in which scenes appear in the finished adventure.
+- Provide a dedicated scene-test mode/page on the hosted Scene Lab. It must load a chosen scene directly, without requiring story progression or revealing the order in which scenes appear in the finished adventure.
 - The scene-test mode should provide a neutral scene selector, a reset-to-scene-start control, and a clear indication of which scene is being tested. It must not expose story summaries, future scene connections, puzzle solutions, clue dependencies or endings.
 - Each scene test must present the complete current scene for hands-on inspection: artwork, walk plane, Juan's scale and animation, hotspots, LOOK/TALK/other applicable actions, character portraits, dialogue presentation, sound and desktop/touch behaviour.
 - Use test-only state and fixtures where required. Test mode must not contaminate the player's eventual save game or reveal hidden story state.
@@ -189,7 +189,7 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 15. Scene Lab implementation status
 
-- A dedicated hosted test page has been added at `scene-lab.html`; use the stable URL `https://lsj-upload-test-lsj-76b7.vercel.app/scene-lab.html`.
+- A dedicated hosted test page has been added at `scene-lab.html`; use the stable URL the current project-approved hosted Scene Lab URL.
 - The first implementation reuses the current game renderer and interaction code, with a direct selector for the two currently implemented prototype locations: Juan's Bedroom and El Pirata.
 - The RESET SCENE control restores the selected location to its initial test state, clears test inventory and score, and resets Juan's position. Switching locations also resets the test state.
 - Normal SAVE/LOAD controls are hidden in the Scene Lab so scene testing does not use the normal adventure save slots.
@@ -200,7 +200,7 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 16. Scene Lab JavaScript startup repair
 - The Scene Lab inline script must contain real JavaScript line breaks, not literal escaped `\\n` text between statements.
-- Deployment is only complete when the existing Vercel project reports READY and the exact live page/asset is verified at its Vercel URL; a successful build alone does not prove visual correctness.
+- Deployment is only complete when the applicable hosting provider reports success and the exact live page/asset is verified at its production URL; a successful build alone does not prove visual correctness.
 - Verify both the scene background and character portrait load in a browser before marking the Scene Lab tested.
 
 
@@ -380,11 +380,11 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 32. Asset publishing and source of truth
 
-- Vercel is the only approved hosting, preview and production deployment platform for Leisure Suit Juan.
-- Keep production assets in their canonical project paths and deploy the complete project through the existing Vercel project. Do not use a separate asset host, manual storage override or alternate hosting service.
+- The game website is published through GitHub Pages. The Upload Manager API and asset override use the Cloudflare Worker and Cloudflare KV.
+- Keep production assets in their canonical project paths and publish the game website through the repository's GitHub Pages workflow and deploy the Worker separately through the approved Cloudflare workflow. Do not use a separate asset host, manual storage override or alternate hosting service.
 - The exact approved six-frame white-suit walking GIF belongs at `assets/juan-walk.gif` and must be preserved byte-for-byte.
 - Verify the deployed asset URL and file integrity where available, then test it in Scene Lab. A successful build alone does not prove that the correct asset is live or visually correct.
-- Use the existing Vercel project and follow `docs/VERCEL_UPLOAD_PROTOCOL.md`. Preview first; production deployment requires explicit user approval.
+- Use the current GitHub Pages and Cloudflare deployment workflows. Cloudflare Worker production deployment requires explicit user approval.
 
 ## 33. Approved six-frame white-suit walking animation
 
@@ -392,7 +392,7 @@ When the user gives feedback that establishes a reusable production requirement,
 - Preserve the exact user-approved frame order and timing. The original is a 508×504 GIF with six frames, 180 ms per frame and an infinite loop. Preserve the original bytes; do not crop, redraw, re-encode, resize or substitute it.
 - Frame 5 must be the clear contralateral pose to frame 1: left leg forward, right leg back, right arm forward and left arm back. Keep the entire character inside every frame cell, including both shoes and soles.
 - Integrate the approved source at `assets/juan-walk.gif` and keep renderer timing/order faithful to the source.
-- Do not mark the cycle integrated or live until the exact asset is deployed through Vercel and the user has visually checked it in Scene Lab.
+- Do not mark the cycle integrated or live until the exact asset is present at its canonical path and verified through the current hosting route and the user has visually checked it in Scene Lab.
 
 
 ## 34. Adult women as NPC characters
@@ -406,7 +406,7 @@ When the user gives feedback that establishes a reusable production requirement,
 
 ## 35. New cross-project code and file update workflow (19 Dec 2026)
 
-This section supersedes any earlier conflicting hosting, deployment, ZIP-only or manual asset-upload workflow rules, including the former Vercel-only publishing rule in section 32.
+This section supersedes any earlier conflicting hosting, deployment, ZIP-only or manual asset-upload workflow rules, including the former hosting and publishing rule in section 32.
 
 - **Code and application logic:** update the project source directly in GitHub. Code changes do not go through the Upload Manager.
 - **Binary files and other uploaded files:** use one central Upload Manager page for ZIP packages and individual files. This is the single approved intake route for assets and for file types/transfer cases that previously caused upload problems.
@@ -418,7 +418,7 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 - Preserve canonical project paths and approved binary assets. Validate path safety, duplicate paths, file type, file integrity and asset-specific properties before applying.
 - The Upload Manager must report the result per file and verify that successfully applied files are actually available to the project.
 - ZIP is an optional package format within the Upload Manager, not a separate update workflow and not mandatory when uploading individual files.
-- This agreement defines the user workflow, not its technical architecture. Storage backend, hosting and deployment implementation remain open until inspected and deliberately selected. Do not assume Vercel-only, Cloudflare Worker/KV or any other architecture from earlier drafts.
+- This agreement defines the user workflow, not its technical architecture. Storage backend, hosting and deployment implementation remain open until inspected and deliberately selected. Use the current GitHub Pages + Cloudflare architecture documented in deployment files.
 - The existence of a draft implementation or preview does not mean the Upload Manager is operational. Record implementation, test and deployment status separately and accurately.
 - This rule applies across all project chats and work areas. If an older document conflicts with this section, this section takes precedence until the user explicitly changes it.
 
@@ -444,7 +444,7 @@ This section supersedes any earlier conflicting hosting, deployment, ZIP-only or
 
 ## Shared operating procedure for every project chat — 19 Dec 2026
 
-This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe Vercel-only deployment, Preview-first development, or obsolete Upload Manager status.
+This section is mandatory for every chat in the Leisure Suit Juan project. It supersedes older workflow notes in this file that describe retired hosting, Preview-first development, or obsolete Upload Manager status.
 
 ### Source of truth and start-of-chat checklist
 1. GitHub repository: `hilgerssidney-bot/leisure-suit-juan`, canonical branch: `main`.
