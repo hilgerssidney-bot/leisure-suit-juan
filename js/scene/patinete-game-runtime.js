@@ -82,7 +82,8 @@
     if(!this.active)return;
     this.destinationScene=destinationScene;
     const destinationReyes=destinationScene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false&&character.sprite?.idle);
-    this.destinationNpc=destinationReyes?{def:destinationReyes,image:this.load(destinationReyes.sprite.idle)}:null;
+    const destinationReyesState=destinationReyes?this.getSceneActorPosition(destinationScene.id,'reyes'):null;
+    this.destinationNpc=destinationReyes&&!destinationReyesState?.hidden?{def:destinationReyes,image:this.load(destinationReyes.sprite.idle),...(destinationReyesState||{})}:null;
     if(this.destinationNpc)await this.waitForImage(this.destinationNpc.image);
     this.backgrounds.push(destinationBackground);
     this.backgroundIndex=this.backgrounds.length-1;
