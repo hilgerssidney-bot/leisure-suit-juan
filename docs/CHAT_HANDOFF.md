@@ -3649,3 +3649,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Remaining original artwork requests: Orange-blossom essence, Aged wine vinegar, Honey and Patinete card. Patinete card already has a canonical character asset path; inspect/reuse it rather than creating a duplicate.
 - Mandatory ZIP rule: PNG files only, correct canonical paths preserved inside the archive, normally under `assets/inventory/`. No README, previews, source sheets or other files. Inspect archive contents and paths before delivery. Never deliver root-level loose filenames when the game expects `assets/inventory/...`.
 - Artwork must be original, high-detail, transparent PNG cutouts matching the approved hand-painted game style. No SVG conversions, sprite-sheet crops, or checkerboard backgrounds passed off as finished icons.
+
+
+## Standalone Scene Lab hotspot editor — 30 Dec 2026
+
+- Added `js/scene/hotspot-editor.js` and integrated it into `scene-lab.html` on main.
+- The editor is a separate accordion/overlay from Avoid and Exit authoring. It selects hotspot rectangles, supports drag-move and corner resize, create/delete, and editing ID display, name, LOOK text, verbs, and numeric bounds.
+- It edits the in-memory canonical scene definition in the Scene Lab session and exports the selected scene's hotspot definitions as JSON. It does not automatically commit or publish changes; exported JSON is a handoff for deliberate canonical integration.
+- First-version limitations: no approach-point editor, no actions/itemActions editor, no multi-region editor, no automatic save/publish. These must be added before treating it as a complete authoring pipeline.
+- Browser interaction QA and GitHub Pages deployment are pending. Avoid and Exit tools were not merged into the hotspot editor.
