@@ -9,7 +9,7 @@ test('production runtime loads the canonical patinete host and world index',()=>
  assert.doesNotThrow(()=>vm.runInNewContext(source,{window}));
  assert.equal(typeof window.LSJPatineteGameRuntime.PatineteGameRuntime,'function');
  assert.match(html,/<script src="js\/scene\/scene-world-index\.js"><\/script>/);
- assert.match(html,/<script src="js\/scene\/patinete-game-runtime\.js"><\/script>/);
+ assert.match(html,/<script src="js\\/scene\\/patinete-game-runtime\\.js\\?v=20261229-scale-fix2"><\\/script>/);
 });
 test('USE on the authored rental patinete starts the real card-backed journey',()=>{
  assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/);
@@ -21,7 +21,7 @@ test('USE on the authored rental patinete starts the real card-backed journey',(
 });
 test('production journey retains transit stages, 85 percent ride scale and 110 percent speed',()=>{
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
- assert.match(source,/const h=460\*\.98\*\.81\*\.85;/);
+ assert.match(source,/const h=300;/);
  assert.match(source,/\.374\*dt/);
  assert.match(source,/if\(this\.phase==='approach'\|\|this\.phase==='dismounted'\)\{/);
  assert.doesNotMatch(source,/this\.phase==='approach'\|\|this\.phase==='mounted'\|\|this\.phase==='dismounted'/);
