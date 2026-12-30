@@ -9,7 +9,7 @@ test('production runtime loads the canonical patinete host and world index',()=>
  assert.doesNotThrow(()=>vm.runInNewContext(source,{window}));
  assert.equal(typeof window.LSJPatineteGameRuntime.PatineteGameRuntime,'function');
  assert.match(html,/<script src="js\/scene\/scene-world-index\.js"><\/script>/);
- assert.match(html,/<script src="js\\/scene\\/patinete-game-runtime\\.js\\?v=20261229-scale-fix2"><\\/script>/);
+ assert.match(html,/<script src="js\/scene\/patinete-game-runtime\.js\?v=20261229-scale-fix2"><\/script>/);
 });
 test('USE on the authored rental patinete starts the real card-backed journey',()=>{
  assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/);
