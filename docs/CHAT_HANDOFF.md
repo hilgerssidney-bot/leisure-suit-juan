@@ -3508,3 +3508,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 ## Scooter mounted rider visual scale correction — 29 Dec 2026
 
 - User confirmed mounted rider still too large. Inspection found `patinete-game-runtime.js` was still passing a hardcoded base height `460*.98*.81` (~365px) into RideAnimation; the Scene Lab multiplier was then applied on top, so 90% still yielded ~329px. Changed base mounted ride height to 300px; slider now applies proportionally (90% => 270px). This is separate from the standing sprite and from the per-scene multiplier. Commit `5c658ec44144e7dcddba127a800833883db3709a`. Syntax parse passed; deploy and visual QA pending.
+
+## Reyes position lock during patinete mounting — 30 Dec 2026
+
+- User clarified that Reyes' left/right mirroring is intentional and correct. The only reported defect is his physical position shifting during Juan's patinete mounting transition. Do not change facing/mirroring, sprite scale, Juan or scooter scale.
+- Root cause in PatineteGameRuntime: the patinete overlay rendered Reyes at the authored def.spawn coordinates, rather than the live actor coordinates maintained by RuntimeSceneActors. If Reyes had moved before the overlay began, he snapped to the authored spawn position.
+- Fix on branch fix/reyes-patinette-anchor-2026-12-30: Production passes the live Reyes actor position into the patinete runtime. The runtime snapshots x/y at journey start and uses that frozen position throughout approach, mounted, departure and transit rendering. Facing remains authored/mirrored as before.
+- Added regression assertions in tests/patinete-game-runtime.test.mjs for the live-position snapshot and its use by the overlay.
+- Commits: runtime 5617def4d94f346a8c728cd410d223c5ba606edb; Production wiring 619daa430850012aea31479d19ab8637529bfdc5; regression test 770b3af8a0950d3a4f767ae432e1a8f0afa62e2f.
+- Pending: run the full validation workflow, inspect the branch diff, and perform browser QA at Ferri. Do not merge or claim deployed until checks pass. Confirm Reyes' foot anchor stays at the same scene x/y while Juan mounts, with normal mirroring preserved.

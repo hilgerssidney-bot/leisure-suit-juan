@@ -154,10 +154,12 @@ const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAda
 const patineteWorldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
 if(patineteWorldBuild.errors.length)throw new Error('Patinete world data: '+patineteWorldBuild.errors.join('; '));
 let patineteInputLocked=false;
+let runtimeSceneActors=null;
 const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
  getSceneId:()=>sceneIds[scene],
  getPlayer:()=>({x,y}),
+ getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;pendingInteraction=null;},
  onLock:()=>{patineteInputLocked=true;walking=false;path=[];pendingInteraction=null;document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
@@ -197,7 +199,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  onError:error=>sayLook('Patinete unavailable: '+(error.message||String(error)))
 });
 const runtimeSceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
-const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
 const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Warm José's idle/walk/talk sprites before Ferri is ever entered, preventing late actor pop-in.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
