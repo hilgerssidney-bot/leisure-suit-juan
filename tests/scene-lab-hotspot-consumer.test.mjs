@@ -129,7 +129,7 @@ test('Scene Lab does not read or write player save storage',()=>{
 });
 
 test('Scene Lab uses shared canonical LOOK descriptions and pickup actions instead of object-name outcomes',()=>{
- assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes('interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP''));
+ assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes("interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP'"));
  assert.ok(!html.includes("hit.name==='Bowl of oranges'"));assert.ok(!html.includes("'Bookcase cupboard':flags.bookcaseCabinetOpen"));assert.ok(!html.includes("hit.name==='Bedside table'&&!flags.drawer"));
 });
 
