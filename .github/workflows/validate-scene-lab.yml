@@ -67,6 +67,8 @@ on:
       - "js/scene/runtime-interaction-dispatcher.js"
       - "js/scene/runtime-character-interaction.js"
       - "tests/runtime-character-interaction.test.mjs"
+      - "js/scene/runtime-character-interaction.js"
+      - "tests/runtime-character-interaction.test.mjs"
       - "tests/runtime-interaction-session.test.mjs"
       - "tests/runtime-interaction-dispatcher.test.mjs"
       - "tests/runtime-interaction-coordinator.test.mjs"
