@@ -56,7 +56,7 @@ test('runtime routes every named NPC fallback through NPC speaker identity',asyn
  assert.match(runtime,/function say\(s,speaker='JUAN',portraitPath=null\).*dialogueEngine\.showLine/s);
  assert.match(runtime,/function say\(s,speaker='JUAN',portraitPath=null\).*status\.textContent='';.*dialogueEngine\.showLine/s);
  assert.match(runtime,/actor\.id==='sergio'\?'SERGIO':\(actor\.name\|\|actor\.id\|\|'NPC'\)/);
- assert.match(runtime,/say\(lines\[next\],speaker,portraitPath\)/);
+ assert.match(runtime,/characterInteractionRuntime\.talk\(/);
 });
 
 test('Juan speaker portrait crops to the face while NPC portrait framing stays centred',async()=>{
@@ -71,9 +71,9 @@ test('José LOOK and TALK use his portrait and TALK is routed to the floating di
    const coordinator=fs.readFileSync(new URL('../js/scene/runtime-interaction-coordinator.js',import.meta.url),'utf8');
   assert.match(coordinator,/sceneId==='ferri-interior'&&hit\?\.id==='jose'\)return \[\{x:600,y:432,side:'customer-side-of-cash-register'\}\]/);
  assert.match(source,/portrait\.style\.objectFit='cover'/);
- assert.match(source,/if\(sceneIds\[scene\]==='ferri-interior'&&hit\.id==='jose'\)\{startJoseConversation\(\);return;\}/);
- assert.match(source,/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
- assert.match(source,/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
+ assert.match(source,/target\.id==='jose'\)\{runtimeSceneActors\.talk\(sceneIds\[scene\],target\.id,performance\.now\(\)\);startJoseConversation\(\);return true;\}/);
+ assert.match(fs.readFileSync(new URL('../js/scene/runtime-character-interaction.js',import.meta.url),'utf8'),/hit\.sprite\.portraits\?\.look\|\|hit\.sprite\.portrait/);
+ assert.match(fs.readFileSync(new URL('../js/scene/runtime-character-interaction.js',import.meta.url),'utf8'),/hit\.sprite\.portraits\?\.talk\|\|hit\.sprite\.portrait/);
 });
 
 test('dialogue overlay includes the active speaker portrait beside the speaker name',()=>{
