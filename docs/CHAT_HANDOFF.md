@@ -3558,3 +3558,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR/branch previews are not an expected validation or delivery stage. If a hosting integration creates one automatically, treat it as an unwanted side effect and do not direct the user to test or approve work there.
 - Use source review and automated checks, then the agreed production deployment path and production smoke tests. Never call a change live until production is verified.
 - Existing explicit production approval safeguards remain in force unless the user explicitly changes them. This clarification does not authorize an automatic deployment policy change.
+
+
+## Reyes patinete anchor fix applied directly to main — 30 Dec 2026
+
+- User asked to bypass the blocked PR merge and apply the Reyes fix directly to main. The focused fix was reapplied to current main without merging PR #21 or copying its unrelated branch history.
+- Production wiring now supplies Reyes' live RuntimeSceneActors x/y and the renderer's state-dependent vertical offset to PatineteGameRuntime. The runtime snapshots after all overlay assets load, uses the frozen position during approach/mounted/departure, keeps depth scaling tied to the raw foot anchor, and hides source-scene Reyes during transit. Facing/mirroring and character/scooter scales are unchanged.
+- Added regression assertions for live-position capture timing, render offset, and transit visibility.
+- Main commits: runtime `6197294d`; Production wiring `4d698bf7`; tests `2d349ab2`.
+- Automated workflow results were not yet returned at handoff. Browser visual QA and production deployment are still outstanding. Do not call the issue definitively fixed/live until tests pass and the production flow is visually verified.
+- PR #21 remains separate and unmerged; its preview-only Wrangler configuration was not copied to main.
