@@ -78,3 +78,9 @@ test('source Reyes is hidden during transit and destination scene NPC remains se
  assert.match(source,/this\.preservedNpc&&\['approach','mounted','departure'\]\.includes\(this\.phase\)/);
  assert.doesNotMatch(source,/this\.preservedNpc&&\['approach','mounted','departure','transit'\]/);
 });
+
+test('destination Reyes respects the live scene actor hidden state during scooter arrival',()=>{
+ assert.match(html,/hidden:actor\.hidden/);
+ assert.match(source,/const destinationReyesState=destinationReyes\?this\.getSceneActorPosition\(destinationScene\.id,'reyes'\):null/);
+ assert.match(source,/destinationReyes&&!destinationReyesState\?\.hidden\?/);
+});
