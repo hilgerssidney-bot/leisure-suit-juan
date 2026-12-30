@@ -301,7 +301,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  }
  function scheduleSceneDraftAutosave(){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(autosaveSceneDrafts,900);}
  window.addEventListener('lsj-hotspot-change',scheduleSceneDraftAutosave);
- scenePublishPanel.querySelector('#scene-publish-password').addEventListener('input',()=>{if(currentSceneDefinition())scheduleSceneDraftAutosave()});
+ scenePublishPanel.querySelector('#scene-publish-password').addEventListener('change',()=>{if(currentSceneDefinition())loadSceneHotspotDraft(currentSceneDefinition().id)});
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
  scaleEditor.querySelectorAll('input[type="range"]').forEach(input=>input.addEventListener('input',scheduleSceneDraftAutosave));
