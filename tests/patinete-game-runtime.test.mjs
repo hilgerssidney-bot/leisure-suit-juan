@@ -66,8 +66,8 @@ test('patinete overlay snapshots Reyes live actor coordinates after assets load 
  assert.match(source,/if\(this\.preservedNpc\)\{const livePosition=this\.getSceneActorPosition\(sceneId,'reyes'\)/);
  assert.ok(source.indexOf('await Promise.all([...this.backgrounds')<source.indexOf("if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes')"));
  assert.match(source,/anchorY=npc\.y\?\?npc\.def\.spawn\.y/);
- assert.match(source,/renderOffsetY\?\?\(npc\.def\.id==='reyes'\?-10:0\)/);
- assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>/);
+ assert.match(source,/renderOffsetY\?\?0/);
+ assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>/);\n assert.match(html,/renderOffsetY:actor\.walkingOff\?20:0/);
  assert.match(html,/let runtimeSceneActors=null/);
 });
 test('source Reyes is hidden during transit and destination scene NPC remains separate',()=>{
