@@ -225,7 +225,7 @@ async function loadSceneHotspotDraft(sceneId){
   if(currentSceneDefinition()?.id!==sceneId)return;
   if(result.exists&&Array.isArray(result.draft?.hotspots)){
    currentSceneDefinition().hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));
-   labSceneSelect.dispatchEvent(new Event('change'));
+   hotspotEditor.refresh();
    scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+'.');
   }else{
    scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
