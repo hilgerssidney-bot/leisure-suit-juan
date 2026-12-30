@@ -675,3 +675,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Both hosts route PICK UP, canonical USE/OPEN/CLOSE/PUSH/PULL actions and inventory-item action IDs through the shared dispatcher before the existing shared `RuntimeSceneActionAdapter` executes the canonical action definition.
 - The dispatcher does not own host presentation, save state, actor choreography, bespoke dialogue or scene-specific story sequences. Those remain callbacks/adapters and are not permitted to change canonical action outcomes.
 - Regression tests must verify identical action-ID resolution and adapter invocation in both hosts. This is the first shared dispatch slice, not complete verb-pipeline parity: LOOK/TALK presentation, exits, special legacy callbacks and scene-specific scripted sequences still require separate migration and outcome tests.
+
+
+### Shared LOOK and TALK runtime — 30 Dec 2026
+
+- Production and Scene Lab must route generic LOOK and TALK resolution through `js/scene/runtime-character-interaction.js`.
+- The shared runtime owns ambient dialogue rotation, speaker selection, LOOK/TALK portrait selection, generic authored TALK text/callback resolution and fallback responses.
+- Hosts may supply explicit special-story handlers (for example José, Sergio, MariCarmen and Reyes), scene-specific LOOK side effects (such as Ferri waste-bin inspection), actor pause/resume callbacks and presentation callbacks. Those host callbacks must not fork generic ambient resolution or change canonical dialogue content.
+- Scene Lab must use the same ambient dialogue data as Production. Editor-only previews remain separate from gameplay.
+- Regression tests must cover ambient line rotation, portrait selection, actor callbacks, special-handler precedence and both-host wiring. This is a shared generic LOOK/TALK slice, not proof that all bespoke story interactions or presentation behaviour is identical.
