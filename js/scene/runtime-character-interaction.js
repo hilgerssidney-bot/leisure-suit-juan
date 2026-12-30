@@ -24,7 +24,7 @@
   talk({sceneId,hit,ambient={},handleSpecial=()=>false,actorTalk=()=>{},show=()=>{},showStatus=()=>{},setSpeaker=()=>{}}={}){
    if(!hit)return {handled:false,reason:'missing-target'};
    if(handleSpecial(hit)===true)return {handled:true,kind:'special'};
-   const character=!!(hit.id&&hit.sprite),speaker=character?(hit.name||hit.id):'JUAN';
+   const character=!!(hit.id&&hit.sprite),speaker=character?({jose:'JOSE',bobi:'BOBI',nigel:'NIGEL',maricarmen:'MARICARMEN',sergio:'SERGIO',reyes:'REYES'}[hit.id]||hit.name||hit.id):'JUAN';
    const portrait=character?(hit.sprite.portraits?.talk||hit.sprite.portrait):null;
    if(character)actorTalk(hit);
    const line=this.nextLine(sceneId,hit,'talk',ambient[hit.id]?.talk);
