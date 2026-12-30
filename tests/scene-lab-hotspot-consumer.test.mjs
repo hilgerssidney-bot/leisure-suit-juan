@@ -100,7 +100,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(!html.includes('bobiHitTest('));
   assert.ok(!html.includes('nigelHitTest('));
   assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
-  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
+  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now())"));
   
   assert.ok(html.includes('<script src="js/scene/runtime-interaction-coordinator.js"></script>'));
   assert.ok(html.includes('interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath})'));
