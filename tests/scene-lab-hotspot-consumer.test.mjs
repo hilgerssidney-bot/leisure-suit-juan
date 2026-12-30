@@ -92,7 +92,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes("async function openSergioConversation(){const actor=runtimeSceneActors.load('outside-juans-garden').find(item=>item.def.id==='sergio');if(!actor||actor.hidden)return;await dialogueDataReady;npcDialogueRuntime.startSergio();}"));
   assert.ok(!html.includes('TEST: Sergio walk-off'));
   
-  assert.ok(html.includes("pauseMaricarmen(verb)"));
+  assert.ok(html.includes("pauseMaricarmen('LOOK')"));
   assert.ok(html.includes('if(maricarmen.interaction)resumeMaricarmen()'));
   
   assert.ok(!html.includes('function updateBobi('));
@@ -100,7 +100,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(!html.includes('bobiHitTest('));
   assert.ok(!html.includes('nigelHitTest('));
   assert.ok(html.includes("runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now)"));
-  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],hit.id,performance.now())"));
+  assert.ok(html.includes("runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now())"));
   
   assert.ok(html.includes('<script src="js/scene/runtime-interaction-coordinator.js"></script>'));
   assert.ok(html.includes('interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath})'));
@@ -129,7 +129,7 @@ test('Scene Lab does not read or write player save storage',()=>{
 });
 
 test('Scene Lab uses shared canonical LOOK descriptions and pickup actions instead of object-name outcomes',()=>{
- assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],hit'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes("interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP'"));
+ assert.ok(html.includes('runtimeSceneActions.describe(sceneIds[scene],target'));assert.ok(html.includes('runtimeSceneActions.isPickupAvailable'));assert.ok(html.includes("interactionDispatcher.dispatch({adapter:runtimeSceneActions,sceneId:sceneIds[scene],verb:'PICK UP'"));
  assert.ok(!html.includes("hit.name==='Bowl of oranges'"));assert.ok(!html.includes("'Bookcase cupboard':flags.bookcaseCabinetOpen"));assert.ok(!html.includes("hit.name==='Bedside table'&&!flags.drawer"));
 });
 

@@ -683,3 +683,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Do not create, request, rely on, or present PR/branch preview deployments as part of the project workflow. A preview created automatically by a hosting integration is an unwanted side effect, not a required validation step.
 - Validate changes through source review, automated checks and the agreed production path. Verify the actual production deployment and smoke-test the affected flow before calling it live.
 - This rule does not silently remove existing production safeguards: any separately documented explicit production approval remains in force until the user changes it.
+
+
+### Shared LOOK and TALK runtime — 30 Dec 2026
+
+- Production and Scene Lab route generic LOOK and TALK resolution through `js/scene/runtime-character-interaction.js`.
+- The shared runtime owns ambient dialogue rotation, canonical speaker identity, LOOK/TALK portrait selection, generic authored TALK text/callback resolution and fallback responses.
+- Hosts may supply explicit special-story handlers (José, Sergio, MariCarmen, Reyes), scene-specific LOOK side effects, actor choreography and presentation callbacks. These callbacks must not fork generic ambient resolution or change canonical dialogue content.
+- Scene Lab uses the same `LSJDialogueData.ambient` entries as Production for generic LOOK/TALK. Editor-only previews remain separate from gameplay.
+- Regression tests cover line rotation, portrait selection, actor callbacks, special-handler precedence and both-host wiring. This shared generic slice is not proof that all bespoke story interactions or presentation behaviour is identical.

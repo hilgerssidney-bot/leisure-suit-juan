@@ -3568,3 +3568,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Main commits: runtime `6197294d`; Production wiring `4d698bf7`; tests `2d349ab2`.
 - Automated workflow results were not yet returned at handoff. Browser visual QA and production deployment are still outstanding. Do not call the issue definitively fixed/live until tests pass and the production flow is visually verified.
 - PR #21 remains separate and unmerged; its preview-only Wrangler configuration was not copied to main.
+
+
+## Shared LOOK/TALK runtime — 30 Dec 2026
+
+- Added `js/scene/runtime-character-interaction.js` and loaded it in both Production and Scene Lab.
+- Both hosts route generic LOOK and TALK through the same runtime for ambient line rotation, canonical speaker/portrait selection, authored talk text/callbacks and fallback responses.
+- Production keeps the Ferri bucket inspection side effect and existing José/Sergio/MariCarmen/Reyes special conversation handlers. Scene Lab keeps MariCarmen and Bóbi/Nigel actor pause behaviour plus José/Sergio/MariCarmen special dialogue starts. Special handlers are invoked before generic actor talk, and actor callbacks remain host-supplied.
+- Scene Lab reads the same `LSJDialogueData.ambient` entries for generic LOOK/TALK.
+- Added `tests/runtime-character-interaction.test.mjs` and validation workflow wiring.
+- CI, merge, Pages deployment and browser QA are pending. Do not claim parity or live deployment until verified.
