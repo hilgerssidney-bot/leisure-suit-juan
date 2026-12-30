@@ -1,9 +1,12 @@
 
 ## Loading screen and scene asset readiness — 30 Dec 2026
 
-- [x] Add “Juan moment, please…” loader with a real image-completion progress bar and purple/gold styling. Commit: `a994528a`.
-- [x] Warm all scene backgrounds, enabled NPC sprite states, Juan sprites, scene visual layers, bump maps and scooter assets before removing the initial loading curtain.
-- [ ] Verify cold-cache startup and scene transitions on desktop and Android/mobile, including slow network and failed asset requests.
+- [x] Add “Juan moment, please…” startup loader with a real image-completion progress bar and purple/gold styling. Commit: `a994528a`.
+- [x] Align the main startup loader panel to the top. Commit: `4e9691de`.
+- [x] Restrict startup artwork loading to Juan's core sprites, essential UI art and the opening scene only; create scene background images lazily rather than requesting every background at boot. Commit: `0582d313`.
+- [x] Add a compact in-game progress bar for scene-to-scene loading; keep the current scene visible until destination assets are ready, then activate the destination. Commit: `0582d313`.
+- [x] Cache scene artwork and actor sprite sets after first load; defer patinete arrival positioning until destination readiness. Commits: `6b37ec24`, `c10fce1f`.
+- [ ] Verify cold-cache startup and scene transitions on desktop and Android/mobile, including slow network, revisiting cached scenes and failed asset requests.
 - [ ] If the full illustrated mockup is desired in the live loader, add its generated artwork as a hosted PNG asset; current implementation uses the existing Juan portrait.
 ## Shared actor rendering parity
 
