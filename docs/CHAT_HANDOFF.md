@@ -1,3 +1,8 @@
+## Single-source hotspot editor correction — 30 Dec 2026
+
+- After the `047a3de2` synchronization patch, user still reports Scene Lab refresh restores old hotspot geometry.
+- Removed the dual-copy approach entirely in `scene-lab.html` commit `9acced9b`: `LSJHotspotEditor` now receives the actual `SceneRegistry` scene objects (`sceneIds.map(id=>sceneRegistry.get(id))`) instead of `LSJSceneData` clones. The editor and publish payload therefore mutate/read the same object. Draft loading updates that same object and refreshes the editor. Removed the previous copy-back callback and duplicate LSJSceneData assignment.
+- This establishes SceneRegistry as the single source of truth for Scene Lab hotspot edits and publish. Pending Pages deploy and full verification: edit geometry, publish, refresh, confirm geometry retained; check Production runtime.
 ## Root cause: Scene Lab hotspot editor and publish registry were separate copies — 30 Dec 2026
 
 - User confirmed that publish logs reported `LIVE GAMEPLAY VERIFIED` but refreshing Scene Lab still showed the old hotspot.
