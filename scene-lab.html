@@ -268,7 +268,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false;
  async function autosaveSceneDrafts(){
   const password=scenePublishPanel.querySelector('#scene-publish-password').value;
-  const def=currentSceneDefinition();if(!password||!def)return;
+  const def=currentSceneDefinition();if(!def)return;if(!password){scenePublishStatus('Hotspot changes are waiting. Enter the Upload Manager password to save this scene draft.');return}
   if(sceneDraftBusy){sceneDraftQueued=true;return}
   sceneDraftBusy=true;
   try{
@@ -283,6 +283,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
  }
  function scheduleSceneDraftAutosave(){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(autosaveSceneDrafts,900);}
+ window.addEventListener('lsj-hotspot-change',scheduleSceneDraftAutosave);
  scenePublishPanel.querySelector('#scene-publish-password').addEventListener('input',()=>{if(currentSceneDefinition())scheduleSceneDraftAutosave()});
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
@@ -497,7 +498,7 @@ function createSceneLabHotspots(def){
  });
 }
 const hotspots=LSJSceneData.map(createSceneLabHotspots);
-LSJHotspotEditor.attach({scenes:LSJSceneData,canvas:c,sceneSelect:labSceneSelect,getSceneId:()=>sceneIds[Number(labSceneSelect.value)],onChange:()=>scheduleSceneDraftAutosave()});
+LSJHotspotEditor.attach({scenes:LSJSceneData,canvas:c,sceneSelect:labSceneSelect,getSceneId:()=>sceneIds[Number(labSceneSelect.value)],onChange:()=>window.dispatchEvent(new Event('lsj-hotspot-change'))});
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 // Use supplied walkable masks in the editor too; keep authored polygons as fallback when a mask is absent/unavailable.
 const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl:assetUrl||((path)=>path)})));
