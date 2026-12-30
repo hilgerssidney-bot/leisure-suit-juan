@@ -576,7 +576,7 @@ if(verb==='WALK'&&!selectedItem){interactionSession.cancel();path=makePath(mx,my
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
-[...bg,juanIdle,...juanWalkFrames,keyImg].forEach(img=>{img.onload=()=>{};img.onerror=()=>{sayLook('ASSET ERROR: '+img.src.split('/').pop()+' could not load.','SYSTEM')}});
+[...bg,juanIdle,...juanWalkFrames,keyImg].filter(img=>img instanceof HTMLImageElement).forEach(img=>{img.onload=()=>{};img.onerror=()=>{sayLook('ASSET ERROR: '+(img.src||'unknown image').split('/').pop()+' could not load.','SYSTEM')}});
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();preloadInitialSceneArtwork().catch(error=>{console.error('Game startup artwork preload failed:',error);juanLoaderStatus.textContent='A loading error occurred. Please refresh to try again.';});requestAnimationFrame(loop);
 })();
