@@ -134,6 +134,7 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   const live=sceneRegistry.get(def.id);
   if(Array.isArray(published.exits))live.exits=published.exits;
   if(Array.isArray(published.obstacles))live.obstacles=published.obstacles;
+  if(Array.isArray(published.hotspots))live.hotspots=published.hotspots;
   if(published.depth&&Number.isFinite(published.depth.actorScaleMultiplier)&&Number.isFinite(published.depth.npcScaleMultiplier))live.depth={...(live.depth||{}),...published.depth};
   if(published.worldLocation!==null)live.worldLocation=published.worldLocation;
   if(published.scooter!==null)live.scooter=published.scooter;
