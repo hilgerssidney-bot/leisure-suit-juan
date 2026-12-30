@@ -1,3 +1,12 @@
+## Real asset loading curtain — 30 Dec 2026
+
+- Added the “Juan moment, please…” loading screen to the playable game in commit `a994528a`.
+- The progress bar is driven by actual image load/error completion, not a timed animation. It preloads Juan's idle/walk art, all scene backgrounds, all enabled NPC idle/idle-frame/walk/talk sprites, actor glamour-walk variants, scene state layers, bump maps, scooter art, the key and the interface panel.
+- The curtain stays up until the asset requests and existing published-scene/walkability readiness gates have settled. It then reports any failed artwork assets in the console and continues with available assets.
+- Because all scene and NPC first-use artwork is warmed at boot, ordinary scene changes no longer reveal a background or actor sprite in a later loading wave.
+- Automated/browser validation is pending. The loader does not yet include a browser-playtest sign-off; verify cold cache, slow network, desktop/mobile layout and missing-asset behaviour after the Pages deployment.
+- The generated visual mockup was used as the design reference. The live loader is currently built from the game's existing Juan portrait plus matching purple/gold UI styling; the full illustrated mockup artwork has not been installed as a standalone PNG asset.
+
 ## Confirmed root cause: Worker route still required password for draft GET — 30 Dec 2026
 
 - Traced the full deployed request path, not just `sceneDraft()`. Although `sceneDraft()` permits read-only GET, the outer `worker.js` router unconditionally called `authorized(request,env)` for every `/__updates/api/scenes/:id` request before invoking it. Thus the passwordless GET added in Scene Lab returned HTTP 401 after refresh and the loader silently fell back to static source geometry with a visible load error.
