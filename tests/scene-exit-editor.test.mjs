@@ -323,7 +323,7 @@ test('Ferri scooter arrival automatically walks Juan to the entrance and enters 
  const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(game,/destinationScene\.id==='ferri-exterior'/);
  assert.match(game,/path=makePath\(entrance\.x,entrance\.y\)/);
- assert.match(game,/pendingInteraction=\(\)=>transitionToScene\('ferri-interior','from-exterior'\)/);
+ assert.match(game,/interactionSession\.schedule\(\(\)=>transitionToScene\('ferri-interior','from-exterior'\)\)/);
 });
 test('player movement uses the same walkability masks and collision checks as pathfinding',()=>{
  const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');

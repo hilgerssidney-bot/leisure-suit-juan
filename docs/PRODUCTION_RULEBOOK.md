@@ -658,3 +658,11 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Generic object approaches preserve authored points and add the same perimeter fallback candidates in both hosts.
 - Hosts continue to own their renderer, movement loop and action-specific presentation callbacks for now. They must pass the selected plan into the same movement completion flow. Puzzle outcomes, dialogue and transactions remain in their existing canonical modules.
 - This is the first interaction-coordinator slice, not complete action-pipeline parity. Next work should migrate pending-interaction lifecycle/cancellation and common action dispatch only after the current approach planner passes tests and browser QA.
+
+
+### Shared pending-interaction lifecycle — 30 Dec 2026
+
+- Production and Scene Lab use `InteractionSession` from `js/scene/runtime-interaction-coordinator.js` to own the pending interaction callback.
+- Hosts schedule the selected action through the session, complete it once when Juan reaches the end of the route, and cancel it when the route is replaced, movement is interrupted, a scene transition occurs, or travel locks input.
+- Scheduling a new interaction replaces the previous pending callback. Completion consumes the callback before invoking it, preventing accidental double execution or stale replay.
+- The shared session centralizes callback lifecycle only. Host movement/render loops, actor pause policies, dialogue presentation and action-specific outcomes remain host adapters and must continue to be parity-tested.

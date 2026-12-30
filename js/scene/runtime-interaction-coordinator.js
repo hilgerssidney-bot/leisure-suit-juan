@@ -42,5 +42,20 @@
    return best;
   }
  }
- root.LSJRuntimeInteractionCoordinator={InteractionCoordinator};
+ class InteractionSession{
+  constructor(){this.pending=null;this.generation=0;}
+  schedule(callback){
+   if(typeof callback!=='function')throw new TypeError('Interaction callback must be a function');
+   this.pending=callback;this.generation++;return this.generation;
+  }
+  cancel(){const hadPending=typeof this.pending==='function';this.pending=null;this.generation++;return hadPending;}
+  hasPending(){return typeof this.pending==='function';}
+  complete(){
+   const callback=this.pending;
+   this.pending=null;
+   if(typeof callback!=='function')return false;
+   callback();return true;
+  }
+ }
+ root.LSJRuntimeInteractionCoordinator={InteractionCoordinator,InteractionSession};
 })(window);

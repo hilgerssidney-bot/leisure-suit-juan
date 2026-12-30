@@ -111,7 +111,8 @@ window.addEventListener('error',e=>{status.textContent='ENGINE ERROR: '+(e.messa
 window.addEventListener('unhandledrejection',e=>{status.textContent='ENGINE ERROR: '+(e.reason?.message||String(e.reason))});
 const ASSET_BASE='https://leisure-suit-juan.hilgerssidney.workers.dev',ASSET_VERSION='20261227-jose-asset-refresh-v1';const assetUrl=path=>ASSET_BASE+'/'+path.replace(/^\/+/, '')+'?v='+ASSET_VERSION;const bg=LSJSceneData.map(def=>{const image=new Image();image.src=assetUrl(def.background.src);return image;}),juanIdle=new Image(),juanWalkFrames=LSJPlayerVisuals.walkFrames.map(path=>{const image=new Image();image.src=assetUrl(path);return image;}),keyImg=new Image(),portraitJuan=new Image();juanIdle.src=assetUrl(LSJPlayerVisuals.idle);keyImg.src=assetUrl('assets/brass-key.png');portraitJuan.src=assetUrl('assets/characters/juan-v2/juan-idle-front.png');
 const runtimeGameplayState=new LSJRuntimeGameplayStateAdapter.RuntimeGameplayStateAdapter({gameplayState:new LSJGameplayState.GameplayState({initial:{inventory:[],flags:{drawer:false,roomkey:false,bar:false,keyTaken:false},objectStates:{}}})});
-let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],pendingInteraction=null,score=0,facing='right',flags=runtimeGameplayState.record('flags');
+let scene=0,verb='WALK',items=[],selectedItem=null,frame=0,x=500,y=500,targetX=x,targetY=y,walking=false,path=[],score=0,facing='right',flags=runtimeGameplayState.record('flags');
+const interactionSession=new LSJRuntimeInteractionCoordinator.InteractionSession();
 const patinetePlayerState=new LSJPatinetePlayerState.PatinetePlayerState({getInventory:()=>items,getFlags:()=>flags,onChange:()=>runtimeGameplayState.state.set('flags',{...flags})});
 const patineteRideAnimation=new LSJPatineteRideAnimation.RideAnimation();
 const patineteActorRenderer=new LSJPatineteActorRenderer.PatineteActorRenderer({rideAnimation:patineteRideAnimation});
@@ -158,8 +159,8 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
  getSceneId:()=>sceneIds[scene],
  getPlayer:()=>({x,y}),
- setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;pendingInteraction=null;},
- onLock:()=>{patineteInputLocked=true;walking=false;path=[];pendingInteraction=null;document.querySelector('#controls').style.pointerEvents='none';},
+ setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
+ onLock:()=>{patineteInputLocked=true;walking=false;path=[];interactionSession.cancel();document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
  onComplete:result=>{
   const destinationLocation=patineteWorldBuild.world.get(result.destinationLocationId);
@@ -178,7 +179,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
       const entrance={x:bounds.x+bounds.width/2,y:bounds.y+bounds.height+22};
       path=makePath(entrance.x,entrance.y);
       if(path.length){
-       pendingInteraction=()=>transitionToScene('ferri-interior','from-exterior');
+       interactionSession.schedule(()=>transitionToScene('ferri-interior','from-exterior'));
        walking=true;
        sayLook('Juan parks his patinete and heads through the Ferri entrance.','SYSTEM');
       }else{
@@ -337,7 +338,7 @@ runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,
  });
 },()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale));
 runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
-if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;if(pendingInteraction){const action=pendingInteraction;pendingInteraction=null;action()}}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!navigator.isWalkable(sceneRegistry.get(sceneId),{x:nextX,y:nextY},12)){path=[];walking=false;pendingInteraction=null;}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
+if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;interactionSession.complete()}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!navigator.isWalkable(sceneRegistry.get(sceneId),{x:nextX,y:nextY},12)){path=[];walking=false;interactionSession.cancel();}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
 }
 function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
@@ -418,7 +419,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  if(!destination||!entry||nextIndex<0)return false;
  const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12});
  if(!safeEntry)return false;
- scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;interactionSession.cancel();
  if(destinationSceneId==='ferri-exterior'&&previousSceneId==='ferri-interior'&&!flags.reyesAppeared){flags.reyesAppeared=true;runtimeSceneActors.setHidden('ferri-exterior','reyes',false);}
  selectedItem=null;renderInventory();updateHud();
  return true;
@@ -448,9 +449,9 @@ function beginInteraction(hit,isKey){
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
  const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
  if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
- pendingInteraction=()=>{facing=plan.facing;performAction(hit,isKey)};
+ interactionSession.schedule(()=>{facing=plan.facing;performAction(hit,isKey)});
  path=plan.route;walking=path.length>0;
- if(!walking){const action=pendingInteraction;pendingInteraction=null;action()}
+ if(!walking)interactionSession.complete()
  else sayLook('Juan walks over to '+(isKey?'the brass key':hit.name)+'…','JUAN');
 }
 c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
@@ -468,8 +469,8 @@ if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYS
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
-if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
-if(verb==='WALK'&&!selectedItem){pendingInteraction=null;path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(verb==='WALK'&&!selectedItem){interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
