@@ -3585,3 +3585,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - PR #25 merged into main as `ac0cf308413830cffc2ac968e8d73366096a04ab` after CI passed: **297 tests passed, 0 failed** (run #1010).
 - PR #24 was closed as superseded; its stale branch was not merged.
 - Shared generic LOOK/TALK runtime is now in main. Browser side-by-side QA and Pages deployment confirmation remain outstanding. Do not claim global parity.
+
+
+## Shared exit resolution — 30 Dec 2026
+
+- Added `js/scene/runtime-scene-transition.js` and loaded it in Production and Scene Lab.
+- Both hosts now use `SceneTransitionRuntime.resolveExit` for canonical hotspot/exit matching, flag requirements and walk-mode eligibility. It returns `missing`, `locked`, `unsupported-mode` or `ready` with the canonical exit.
+- Host-specific locked/unavailable feedback and Ferri pre-transition story logic are retained. Actual destination activation and editor-specific state remain host-local and are not yet unified.
+- Added `tests/runtime-scene-transition.test.mjs` and CI wiring. CI/merge/deployment pending.
