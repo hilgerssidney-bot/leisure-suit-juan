@@ -1,3 +1,8 @@
+## Exact hotspot geometry diagnostics — 30 Dec 2026
+
+- User still reports hotspot reverting after refresh despite draft and live record read-back.
+- Added chronological Scene Publish diagnostics in commit `40cca7a7`: draft-load line now includes each hotspot ID and bounds; post-publish draft verification logs the complete ID/name/x/y/width/height digest and separately logs the editor publish payload digest.
+- Purpose: compare the user's edited geometry at publish time, persisted Cloudflare draft and reload time. This identifies whether the editor is mutating the wrong hotspot, payload is stale, or draft reload/runtime reverts it. Pending deployment and user screenshot of the log after editing one known hotspot and publishing.
 ## Scene Lab runtime hotspot array sync — 30 Dec 2026
 
 - User reports the hotspot still reverts after refresh even though Cloudflare draft and published gameplay read-backs match the sent 13-hotspot payload.
