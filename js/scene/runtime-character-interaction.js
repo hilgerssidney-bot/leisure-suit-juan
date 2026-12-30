@@ -14,7 +14,7 @@
    if(!hit)return {handled:false,reason:'missing-target'};
    onBefore(hit);
    if(handleSpecial(hit)===true)return {handled:true,kind:'special'};
-   const character=!!(hit.id&&hit.sprite),speaker=character?(hit.name||hit.id):'JUAN';
+   const character=!!(hit.id&&hit.sprite),speaker=character?({jose:'JOSE',bobi:'BOBI',nigel:'NIGEL',maricarmen:'MARICARMEN',sergio:'SERGIO',reyes:'REYES'}[hit.id]||hit.name||hit.id):'JUAN';
    const portrait=character?(hit.sprite.portraits?.look||hit.sprite.portrait):null;
    const line=this.nextLine(sceneId,hit,'look',ambient[hit.id]?.look);
    const text=line??(typeof describe==='function'?describe(hit):'');
