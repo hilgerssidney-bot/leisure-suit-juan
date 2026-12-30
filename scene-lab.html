@@ -331,10 +331,18 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   scenePublishStatus('Validating exits, collision polygons and scale for '+def.name+'…');
   try{
    const payload={exits:JSON.parse(JSON.stringify(exitEditor.scene.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')},worldLocation:def.worldLocation??null,scooter:def.scooter??null};
+   scenePublishStatus('Saving and verifying the latest hotspot draft before publishing…');
+   const draftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify({exits:payload.exits,obstacles:payload.obstacles,hotspots:payload.hotspots})});
+   let draftResult={};try{draftResult=await draftResponse.json()}catch{}
+   if(!draftResponse.ok)throw new Error('Draft save failed: '+(draftResult.error||('HTTP '+draftResponse.status)));
+   const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
+   let verified={};try{verified=await verifyResponse.json()}catch{}
+   if(!verifyResponse.ok||!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(payload.hotspots))throw new Error('Draft save could not be verified in Cloudflare. '+(verified.error||'Hotspot data did not match.'));
+   scenePublishStatus('Draft verified in Cloudflare. Publishing gameplay…');
    const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'POST',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify(payload)});
    let result={};try{result=await response.json()}catch{}
    if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
-   scenePublishStatus('Published '+def.name+' · '+result.exitCount+' exits · '+result.obstacleCount+' collision areas · '+(result.hotspotCount||0)+' hotspots · scale '+(result.scalePublished?'included':'unchanged')+' · '+new Date(result.publishedAt).toLocaleString());
+   scenePublishStatus('Published and verified · '+def.name+' · '+(result.hotspotCount||0)+' hotspots · '+new Date(result.publishedAt).toLocaleString());
    scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(result.publishedAt).toLocaleTimeString();
   }catch(error){scenePublishStatus('Publish failed. Nothing was confirmed live. '+error.message);}
   finally{button.disabled=false;button.textContent='PUBLISH ALL SCENE CHANGES';}
