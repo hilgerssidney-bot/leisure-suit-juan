@@ -3543,3 +3543,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Current architecture: the game website is published through GitHub Pages; the Upload Manager API and asset override use the Cloudflare Worker and Cloudflare KV; the Worker production deployment is controlled by `.github/workflows/deploy-worker.yml` and requires explicit production approval.
 - Scene Lab is a page in the project website, not a separately hosted retired host application. Verify it through the current GitHub Pages site.
 - Never infer deployment success from an old retired host status. Verify the relevant current GitHub Pages deployment or Cloudflare Worker deployment independently.
+
+
+## Vercel Git disconnect verification — 30 Dec 2026
+
+- User reports that the Git repository connection for the retired `lsj-upload-test` Vercel project has been disconnected in project settings.
+- A harmless documentation-only commit is being used to verify that a push to `main` no longer triggers a Vercel deployment. GitHub Pages and Cloudflare workflows must remain unaffected.
+- Do not treat the disconnect as verified until the resulting GitHub push has no corresponding new Vercel deployment record.
