@@ -1,3 +1,10 @@
+
+## Loading screen and scene asset readiness — 30 Dec 2026
+
+- [x] Add “Juan moment, please…” loader with a real image-completion progress bar and purple/gold styling. Commit: `a994528a`.
+- [x] Warm all scene backgrounds, enabled NPC sprite states, Juan sprites, scene visual layers, bump maps and scooter assets before removing the initial loading curtain.
+- [ ] Verify cold-cache startup and scene transitions on desktop and Android/mobile, including slow network and failed asset requests.
+- [ ] If the full illustrated mockup is desired in the live loader, add its generated artwork as a hosted PNG asset; current implementation uses the existing Juan portrait.
 ## Shared actor rendering parity
 
 - [x] Scene Lab now uses the same `runtime-scene-actors.js` renderer as the playable game for José, including canonical spawn, scale and clipping. The editor-specific José draw implementation was removed. Regression test added for actor filtering. Commits: `ad0c61a2`, `6fbb9332`, `8c73a779`.
