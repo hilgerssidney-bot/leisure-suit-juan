@@ -227,7 +227,7 @@ async function loadSceneHotspotDraft(sceneId){
    currentSceneDefinition().hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));
    syncSceneLabHotspotRuntime(sceneId);
    window.lsjHotspotEditor?.refresh();
-   scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+'.');
+   scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+' · '+JSON.stringify((result.draft.hotspots||[]).map(h=>({id:h.id,x:h.bounds?.x,y:h.bounds?.y,width:h.bounds?.width,height:h.bounds?.height}))));
   }else{
    scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
   }
@@ -363,7 +363,9 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    const savedDraftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
    let savedDraftResult={};try{savedDraftResult=await savedDraftResponse.json()}catch{}
    if(!savedDraftResponse.ok||!savedDraftResult.exists||JSON.stringify(savedDraftResult.draft?.hotspots||[])!==JSON.stringify(payload.hotspots))throw new Error('Published record may be current, but the saved Scene Lab draft does not match the edited hotspots. Refresh would restore old data. '+(savedDraftResult.error||'Draft read-back mismatch.'));
-   scenePublishStatus('Saved Scene Lab draft verified after publish · '+(savedDraftResult.draft.hotspots||[]).length+' hotspots.');
+   const hotspotDigest=list=>(list||[]).map(h=>({id:h.id,name:h.name,x:h.bounds?.x,y:h.bounds?.y,width:h.bounds?.width,height:h.bounds?.height}));
+   scenePublishStatus('Saved Scene Lab draft verified after publish · '+(savedDraftResult.draft.hotspots||[]).length+' hotspots · '+JSON.stringify(hotspotDigest(savedDraftResult.draft.hotspots)));
+   scenePublishStatus('Editor publish payload · '+JSON.stringify(hotspotDigest(payload.hotspots)));
    const liveResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'GET',cache:'no-store'});
    let liveResult={};try{liveResult=await liveResponse.json()}catch{}
    if(!liveResponse.ok||!liveResult.exists||!Array.isArray(liveResult.published?.hotspots))throw new Error('Publish was accepted, but the live gameplay record could not be read back. '+(liveResult.error||('HTTP '+liveResponse.status)));
