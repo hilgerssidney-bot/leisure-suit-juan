@@ -729,7 +729,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId){
  const destination=sceneRegistry.get(destinationSceneId),entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId),nextIndex=sceneIds.indexOf(destinationSceneId);
  if(!destination||!entry||nextIndex<0)return false;
  scene=nextIndex;exitEditor.setScene(destinationSceneId);travelEditor.setScene(destinationSceneId);placeBobiForScene();placeNigelForScene();
- x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;pendingInteraction=null;
+ x=entry.x;y=entry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;interactionSession.cancel();
  selectedItem=null;renderInventory();updateHud();
  return true;
 }
@@ -772,7 +772,7 @@ c.addEventListener('click',e=>{
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const pickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=pickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],pickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=pickup.position.x&&mx<=pickup.position.x+pickup.size.width&&my>=pickup.position.y&&my<=pickup.position.y+pickup.size.height?labPickupHit(pickup):null;
 const runtimeActorHit=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);const hit=runtimeActorHit||keyHit||hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
-if(verb==='WALK'&&!selectedItem){pendingInteraction=null;if(['bobi','nigel'].includes(hit?.id)){say(hit.name+' is busy exploring. Choose LOOK or TALK to interact.');return}path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
+if(verb==='WALK'&&!selectedItem){interactionSession.cancel();if(['bobi','nigel'].includes(hit?.id)){say(hit.name+' is busy exploring. Choose LOOK or TALK to interact.');return}path=makePath(mx,my);walking=path.length>0;if(!walking)say('Juan cannot find a clear route there.');return}
 if(!hit){say('Nothing of interest there. Try another spot.');return}
 beginInteraction(hit,false);
 });
