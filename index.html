@@ -98,6 +98,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/runtime-scene-actors.js"></script>
 <script src="js/scene/runtime-scene-action-adapter.js"></script>
 <script src="js/scene/runtime-interaction-dispatcher.js"></script>
+<script src="js/scene/runtime-character-interaction.js"></script>
 <script src="js/scene/ferri-shop-ledger.js"></script>
 <script src="js/scene/runtime-scene-exit-adapter.js"></script>
 <script src="data/scenes/scenes.js"></script>
@@ -153,6 +154,7 @@ gameplaySceneDataLoad.then(publishedIds=>{const published=new Set(publishedIds);
 const runtimeObjectState=new LSJRuntimeSceneObjectState.RuntimeSceneObjectState({sceneRegistry});
 const runtimeSceneActions=new LSJRuntimeSceneActionAdapter.RuntimeSceneActionAdapter({sceneRegistry});
 const interactionDispatcher=new LSJRuntimeInteractionDispatcher.InteractionDispatcher();
+const characterInteractionRuntime=new LSJCharacterInteractionRuntime.CharacterInteractionRuntime();
 const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAdapter({sceneRegistry});
 const patineteWorldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
 if(patineteWorldBuild.errors.length)throw new Error('Patinete world data: '+patineteWorldBuild.errors.join('; '));
