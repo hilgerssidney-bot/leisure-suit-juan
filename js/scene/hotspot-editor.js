@@ -27,6 +27,7 @@ function attach({scenes,canvas,sceneSelect,getSceneId,onChange=()=>{}}){
  overlay.addEventListener('pointerup',()=>{if(drag){drag=null;statusText('Geometry changed · saving draft…');onChange('geometry')}});overlay.addEventListener('pointercancel',()=>drag=null);
  details.addEventListener('toggle',()=>{canvas.parentElement.classList.toggle('he-editing',details.open);overlay.style.pointerEvents=details.open?'auto':'none';draw()});
  sceneSelect.addEventListener('change',()=>{selected=0;refresh()});refresh();
+ return {refresh,select(index){selected=Math.max(0,Math.min(Number(index)||0,items().length-1));refresh()}};
 }
 window.LSJHotspotEditor={attach};
 })();
