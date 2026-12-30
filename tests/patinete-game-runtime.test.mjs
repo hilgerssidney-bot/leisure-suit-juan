@@ -26,7 +26,7 @@ test('production journey retains transit stages, 85 percent ride scale and 110 p
  assert.match(source,/if\(this\.phase==='approach'\|\|this\.phase==='dismounted'\)\{/);
  assert.doesNotMatch(source,/this\.phase==='approach'\|\|this\.phase==='mounted'\|\|this\.phase==='dismounted'/);
  assert.match(source,/waitForImage\(image\)/);
- assert.match(source,/Promise\.all\(\[\.\.\.this\.backgrounds,this\.parked,\.\.\.this\.walkFrames,\.\.\.this\.ride\.images\]/);
+ assert.match(source,/Promise\.all\(\[\.\.\.this\.backgrounds,this\.parked,\.\.\.\(this\.preservedNpc\?\[this\.preservedNpc\.image\]:\[\]\),\.\.\.this\.walkFrames,\.\.\.this\.ride\.images\]/);
  assert.match(source,/onTransitScene:p=>this\.transit\(p\)/);
  assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
  assert.match(source,/querySelectorAll\?\.\('\.patinete-game-layer'\)/);
