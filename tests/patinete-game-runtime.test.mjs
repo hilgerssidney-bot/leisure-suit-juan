@@ -70,3 +70,9 @@ test('patinete overlay snapshots Reyes live actor coordinates and never repositi
  assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>\{const actor=runtimeSceneActors\?\.load\(sceneId\)\.find\(item=>item\.def\.id===actorId\)/);
  assert.match(html,/let runtimeSceneActors=null/);
 });
+
+test('source-scene Reyes is hidden during transit and destination scenes use only their own NPC',()=>{
+ assert.match(source,/this\.preservedNpc&&\['approach','mounted','departure'\]\.includes\(this\.phase\)/);
+ assert.doesNotMatch(source,/this\.preservedNpc&&\['approach','mounted','departure','transit'\]/);
+ assert.match(source,/\['scene-transition','arrival'\]\.includes\(this\.phase\)\?\(this\.destinationNpc/);
+});
