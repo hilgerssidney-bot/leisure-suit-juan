@@ -3600,3 +3600,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab's scooter ride slider and animated preview were removed. Scene autosave/publish and Worker scene-scale records now carry only Juan and NPC character multipliers. Standing/walking character scales remain scene-specific.
 - `update-manager.html` was inspected and contains no scooter ride scale control; no unrelated UI was changed there. If “Interaction Manager” refers to a different editor surface, identify its file/URL before altering it.
 - Automated regression assertion updated for the universal scale. Browser QA and production deployment remain pending.
+
+
+## Universal scooter ride scale increased — 30 Dec 2026
+
+- User requested the mounted scooter ride size to increase from 65% to **85%**.
+- Both production ride render paths now use a fixed universal 0.85 scale: the separate patinete journey overlay and the regular scene ride renderer. This applies across departure, transit and arrival, independent of scene.
+- Scene Lab remains without a per-scene ride scale control; standing/walking character scale is unchanged.
+- Regression test updated to enforce the universal 85% setting. Browser visual QA remains necessary to confirm the new size in the live game.
