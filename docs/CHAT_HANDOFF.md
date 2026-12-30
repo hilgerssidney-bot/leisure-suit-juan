@@ -1,3 +1,9 @@
+## Root cause: Scene Lab hotspot editor and publish registry were separate copies — 30 Dec 2026
+
+- User confirmed that publish logs reported `LIVE GAMEPLAY VERIFIED` but refreshing Scene Lab still showed the old hotspot.
+- Confirmed root cause in `scene-lab.html`: `LSJHotspotEditor.attach` edits `LSJSceneData`, while `currentSceneDefinition()` and the publish payload read `sceneRegistry.get(sceneId)`. `SceneRegistry.register()` deep-clones each scene, so these are distinct objects. The editor changed one copy, while autosave/publish serialized the untouched registry copy. The read-back comparison passed only because it compared Cloudflare to that same stale publish payload.
+- Fixed in commit `047a3de2`: hotspot editor `onChange` now synchronously copies the edited hotspot array from `LSJSceneData` into the matching registry scene before dispatching autosave; draft loading updates both copies before refreshing the editor.
+- This is the actual data-flow bug behind stale hotspot publication. Pending deploy and end-to-end verification: edit hotspot → confirm autosave/publish payload changes → publish → refresh Scene Lab → confirm changed geometry persists → open Production and verify.
 ## Published hotspot live-record verification — 30 Dec 2026
 
 - User reports dogs are now normal after publish, but edited hotspot is still not visible/saved in gameplay.
