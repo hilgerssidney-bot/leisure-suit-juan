@@ -3535,3 +3535,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Validation workflow #996 passed **289 tests, 289 passed, 0 failed** before merge.
 - Explicit José fake-request special cases remain direct adapter calls. LOOK/TALK presentation, exit handling, bespoke story handlers and host-specific choreography are not unified. Global gameplay parity remains incomplete.
 - Post-merge main validation and GitHub Pages deployment are not yet confirmed. Browser QA remains outstanding. Do not claim this slice is live until deployment is verified.
+
+
+## Hosting architecture cleanup — 30 Dec 2026
+
+- User confirmed Vercel is no longer used. All Vercel project names, aliases, preview URLs, rate-limit notes and deployment instructions in earlier handoff entries are historical and must not be used for current work.
+- Current architecture: the game website is published through GitHub Pages; the Upload Manager API and asset override use the Cloudflare Worker and Cloudflare KV; the Worker production deployment is controlled by `.github/workflows/deploy-worker.yml` and requires explicit production approval.
+- Scene Lab is a page in the project website, not a separately hosted Vercel application. Verify it through the current GitHub Pages site.
+- Never infer deployment success from an old Vercel status. Verify the relevant current GitHub Pages deployment or Cloudflare Worker deployment independently.
