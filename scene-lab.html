@@ -274,7 +274,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   try{
    const headers={'x-asset-admin-password':password,'content-type':'application/json'};
    const jobs=[
-    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items()))})}),
+    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[]))})}),
     fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}})})
    ];
    const responses=await Promise.all(jobs);for(const response of responses){let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));}
