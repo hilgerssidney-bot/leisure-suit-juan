@@ -59,3 +59,18 @@ test('completed scooter journey activates destination scene and uses its authore
  assert.match(completion,/destinationScene\.scooter\.approach\.x-55/);
  assert.match(completion,/destinationScene\.scooter\.approach\.y/);
 });
+
+
+test('patinete overlay snapshots Reyes live actor coordinates after assets load and keeps the shared render offset',()=>{
+ assert.match(source,/getSceneActorPosition=\(\)=>null/);
+ assert.match(source,/if\(this\.preservedNpc\)\{const livePosition=this\.getSceneActorPosition\(sceneId,'reyes'\)/);
+ assert.ok(source.indexOf('await Promise.all([...this.backgrounds')<source.indexOf("if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes')"));
+ assert.match(source,/anchorY=npc\.y\?\?npc\.def\.spawn\.y/);
+ assert.match(source,/renderOffsetY\?\?\(npc\.def\.id==='reyes'\?-10:0\)/);
+ assert.match(html,/getSceneActorPosition:\(sceneId,actorId\)=>/);
+ assert.match(html,/let runtimeSceneActors=null/);
+});
+test('source Reyes is hidden during transit and destination scene NPC remains separate',()=>{
+ assert.match(source,/this\.preservedNpc&&\['approach','mounted','departure'\]\.includes\(this\.phase\)/);
+ assert.doesNotMatch(source,/this\.preservedNpc&&\['approach','mounted','departure','transit'\]/);
+});
