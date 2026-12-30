@@ -424,7 +424,7 @@ if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
  const scaleCloudStatus=message=>{scaleEditor.querySelector('#scale-cloud-status').textContent=message};
  async function scaleCloudRequest(method){
   const def=currentSceneDefinition();if(!def)throw new Error('No scene selected.');
-  const response=await fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method,headers:{'x-asset-admin-password':scaleCloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc'),scooterRideScale:currentSceneDefinition()?.depth?.scooterRideScale??0.9}}):undefined});
+  const response=await fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method,headers:{'x-asset-admin-password':scaleCloudPassword,...(method==='PUT'?{'content-type':'application/json'}:{})},body:method==='PUT'?JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}}):undefined});
   let data={};try{data=await response.json()}catch{};if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data;
  }
  async function loadScaleCloud(){
