@@ -3538,3 +3538,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added a regression test asserting source Reyes is absent during transit and destination NPC rendering remains separate.
 - Commits: runtime `b03af5be0ed4bef150efa145053bd6466fa0ed86`; test `1dc91ef6d65faade31d2432fa5a9bfe389f9cc3b`.
 - Pending: automated workflow/test result and browser QA of mounting, transit and arrival. No production deployment is implied.
+
+
+## Reyes patinete overlay anchor parity correction — 30 Dec 2026
+
+- Follow-up source comparison found a remaining renderer mismatch: the shared RuntimeSceneActors renderer applies a -10px vertical draw offset to Reyes (and +20px while walking off), while the patinete overlay previously drew him directly at the raw actor y. This could create a visible vertical snap at the moment the overlay replaces the scene renderer even when x/y were captured correctly.
+- Production now passes Reyes' live x/y plus the shared renderer's state-dependent vertical draw offset into PatineteGameRuntime. The overlay uses the adjusted draw position while keeping depth scaling tied to the unadjusted actor foot anchor, matching RuntimeSceneActors behaviour.
+- Added regression assertions for the shared render offset and anchor/depth separation.
+- Commits: runtime `b2b2ecb88c2709d9e302909dead46a1fe7b98c26`, Production wiring `2f5d5b3afacb1e102b4da1d5b8f21cef14ccff3e`, depth anchor correction `65ffdf8456da9be23cfbfeef64d6b5d9555709da`, regression test `2cf4ad4c55099ba30bce457f952d144af5005f4e`.
+- GitHub Actions did not report a pull_request run for the latest commit at inspection time. Browser QA and the approved manual Cloudflare Production workflow remain outstanding. Do not mark this as live until both are verified.
