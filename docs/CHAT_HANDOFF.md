@@ -4183,3 +4183,5 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Mirrored idle facing uses the existing runtime `idleFacingIntervalMs` mechanism at 3000 ms, matching José's cadence. Her single approved master image is used as the idle source; no walking animation has been added.
 - User confirmed Upload Manager processed `assets/characters/begona/reference/begona-idle-master-v01.png` (1,788,581 bytes). A direct GitHub contents lookup for that exact path returned 404 during this check, so the asset's availability from the published game's asset origin still requires verification after deployment/refresh.
 - Pages workflow run 2688 was queued for commit `d28f57bf`; do not mark in-game verified until deployment succeeds and Begoña is visually checked in the actual scene.
+
+- Placement adjustment after in-game screenshot: Begoña spawn raised 30 scene pixels from y=405 to y=375; x=615, scale and 3-second mirrored idle cadence unchanged. Commit `cd9097cc`. Await Pages deployment and visual confirmation.
