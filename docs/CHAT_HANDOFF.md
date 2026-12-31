@@ -4001,3 +4001,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause in the current production source: the scooter runtime handoff was guarded by `verb === 'USE'` only. If OPEN was the active action, the scooter hotspot fell through to the generic interaction/action handler and never reached the patinete runtime.
 - Updated both `beginInteraction()` and `performAction()` so OPEN and USE on the canonical `rental-patinete` hotspot enter the same patinete runtime. This is a scooter-specific alias; other scene objects retain their existing OPEN/USE behaviour.
 - Added regression assertions for both dispatch points. Automated validation and Pages deployment must be checked before hosted behaviour is considered verified. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería published scooter hotspot identity normalization — 31 Dec 2026
+
+- Compared the Cervecería 101 exterior scooter path against Ferri Exterior. Both canonical GitHub scene definitions use `rental-patinete`, and both route USE through the same patinete runtime. Cervecería also loads published Scene Lab hotspot snapshots at runtime, replacing canonical hotspot definitions.
+- Root cause of the remaining live mismatch: an older published Cervecería hotspot snapshot can still carry the former `cerveceria-patinete` ID. The canonical GitHub hotspot fix alone does not rewrite an already-published Worker snapshot, so `hitAt()` returns an ID the USE dispatcher does not recognise.
+- Updated gameplay snapshot hydration to normalize the legacy Cervecería hotspot ID to the canonical ID from `live.scooter.id` when a present scooter exists. This keeps the current published geometry/text/verbs while repairing only its stale identity.
+- Removed the temporary OPEN alias: only USE on `rental-patinete` starts the scooter runtime, matching the intended gameplay interaction. Regression coverage checks the snapshot normalization and USE-only dispatch.
+- Pages deployment and automated validation must be checked. This is a Pages/gameplay client fix; no Cloudflare Worker production deployment was requested or performed.
