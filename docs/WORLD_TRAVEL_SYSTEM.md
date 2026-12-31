@@ -594,3 +594,10 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Every outdoor scene where the same physical rental patinete is parked must reference the stable object ID `rental-patinete`. Scene-local parking position and approach coordinates may differ, but a new venue must not invent a second scooter identity.
 - Cervecería 101 Exterior had been authored with `scooter.id: "cerveceria-patinete"`. The scooter service network could list the location, but the ride runtime expects the shared rental patinete identity. This mismatch prevented mounting/starting a journey there.
 - Corrected Cervecería 101 Exterior to use `rental-patinete`; added a schema regression assertion that all present scooter definitions share that ID. No placement, scene geometry, route or indoor scooter-access setting changed.
+
+
+## Safe scooter dismount placement — 31 Dec 2026
+
+- Scooter arrivals must not assume a fixed offset from the authored parking approach is walkable. The runtime now resolves the preferred dismount position through the destination scene's `SceneNavigator.findNearestWalkable` using Juan's 12 px collision radius.
+- If that preferred point is blocked, the nearest safe walkable point is used; the destination arrival anchor is the fallback search origin. If no safe point exists, the runtime reports a clear arrival error rather than leaving Juan embedded in an obstacle.
+- Cervecería 101 exposed the issue: its preferred arrival x-coordinate (approach.x - 55 = 735) lies on the left edge of the scooter bollard obstacle (x=700..735), so Juan's collision footprint overlaps it. This change keeps the authored scooter and obstacle geometry unchanged.
