@@ -122,5 +122,8 @@ test('Scene Lab launches the playable game at the selected scene with isolated s
  assert.match(html,/requestedScene\?\.entryPoints\?\.find\(point=>point\.id==='patinete-arrival'\)/);
  assert.match(html,/flags\.sergioCardIssued=true/);
  assert.match(html,/flags\.patineteCredits=25/);
- assert.match(html,/items\.push\('Patinete card'\)/);
+ assert.match(html,/const sceneLabTestInventory=\['Lottery Ticket Coupon','Brass key','Orange','Ring','Crowbar','Rope','Scissors','Carving tool','Patinete card','Ingredient note','Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange-blossom essence','Aged wine vinegar','Coarse sea salt','Honey'\]/);
+ assert.match(html,/for\(const item of sceneLabTestInventory\)if\(!items\.includes\(item\)\)items\.push\(item\)/);
+ assert.match(html,/flags\.sergioCardIssued=true/);
+ assert.match(html,/flags\.patineteCredits=25/);
 });
