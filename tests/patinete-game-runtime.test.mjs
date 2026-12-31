@@ -118,6 +118,7 @@ test('Scene Lab launches the playable game at the selected scene with isolated s
  assert.match(lab,/url\.searchParams\.set\('scene',sceneId\)/);
  assert.match(lab,/window\.open\(url\.toString\(\),'_blank','noopener'\)/);
  assert.match(html,/sceneLabTestParams\.get\('sceneLabTest'\)==='1'/);
+ assert.ok(html.indexOf('const sceneIds=LSJSceneData.map(def=>def.id);')<html.indexOf('const sceneLabTestParams=new URLSearchParams(window.location.search);'),'launcher reads sceneIds only after initialization');
  assert.match(html,/const requestedSceneIndex=sceneIds\.indexOf\(requestedSceneId\)/);
  assert.match(html,/requestedScene\?\.entryPoints\?\.find\(point=>point\.id==='patinete-arrival'\)/);
  assert.match(html,/flags\.sergioCardIssued=true/);
