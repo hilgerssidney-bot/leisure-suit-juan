@@ -40,7 +40,7 @@ canvas{display:block;width:100%;height:auto;image-rendering:auto;cursor:crosshai
 #hud{display:none!important}#verbs{position:absolute;left:3%;top:13%;width:57.2%;height:80%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:.45%;row-gap:5%;align-items:stretch;justify-items:stretch;pointer-events:none}
 #verbs .verb-button{position:relative;display:block;box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;transform:none!important;pointer-events:auto;touch-action:manipulation;border-radius:0!important;outline-offset:-3px}
 #verbs .verb-button:focus-visible{outline:2px solid #fff0a8}
-#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:64.2%;top:24%;width:30.3%;height:53%;box-sizing:border-box;display:flex;align-items:center;gap:3%;padding:0 2.5%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b;background:transparent;border:0;box-shadow:none}
+#verbs .verb-button:hover{transform:none!important}#inventory{position:absolute;left:64.2%;top:24%;width:30.3%;height:calc(53% - 10px);box-sizing:border-box;display:flex;align-items:center;gap:3%;padding:0 2.5%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;pointer-events:auto;z-index:100;isolation:isolate;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#b58a4d #21132b;background:transparent;border:0;box-shadow:none}
 #inventory .item-btn{position:relative;flex:0 0 17%;width:17%;height:75%;min-width:0;margin:0;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer;z-index:101}
 #inventory::-webkit-scrollbar{height:5px}
 #inventory::-webkit-scrollbar-track{background:#21132b}
@@ -468,7 +468,7 @@ function performAction(hit,isKey){
  if(patineteInputLocked)return;
  if(dialogueEngine.active)dialogueEngine.end();
  if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){sayLook('José has already gone to the stockroom once. Juan has used his one chance.','SYSTEM');return;}
- if(verb==='USE'&&hit?.id==='rental-patinete'){
+ if((verb==='USE'||verb==='OPEN'||verb==='CLOSE')&&hit?.id==='rental-patinete'){
   patineteGameRuntime.start().catch(error=>sayLook(error.message||'I can\'t use the patinette right now.','SYSTEM'));
   return;
  }
@@ -602,7 +602,7 @@ function canonicalPatineteHit(hit){const sceneId=sceneIds[scene],sceneDef=sceneR
 function beginInteraction(hit,isKey){
  hit=canonicalPatineteHit(hit);
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
- if(verb==='USE'&&hit?.id==='rental-patinete'){performAction(hit,isKey);return}
+ if((verb==='USE'||verb==='OPEN'||verb==='CLOSE')&&hit?.id==='rental-patinete'){verb='USE';[...verbs.children].forEach(button=>button.classList.toggle('active',button.dataset.verbs.split('|').includes(verb)));updateHud();performAction(hit,isKey);return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
  const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
  if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
