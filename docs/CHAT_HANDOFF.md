@@ -4187,3 +4187,5 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Placement adjustment after in-game screenshot: Begoña spawn raised 30 scene pixels from y=405 to y=375; x=615, scale and 3-second mirrored idle cadence unchanged. Commit `cd9097cc`. Await Pages deployment and visual confirmation.
 
 - Corrected Begoña bar placement after screenshot feedback: restored her foot anchor to y=405 (not raised) and removed the actor-level crop. Added a foreground occlusion polygon over the bar counter face (x350–875, y250–390) so the authored background counter is redrawn over her lower body. This keeps her behind the bar visually rather than moving her upward. Commit `8ead10a0`; pending deployed visual check.
+
+- Follow-up visual correction: Begoña's foot anchor adjusted from y=405 to y=390, aligning it exactly with the lower edge of the bar-counter foreground occlusion polygon. This prevents her feet rendering below the bar while retaining her behind-counter placement and unchanged scale. Commit `9eccb7cb`; verify in deployed game.
