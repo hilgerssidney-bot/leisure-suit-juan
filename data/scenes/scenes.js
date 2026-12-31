@@ -298,7 +298,7 @@
         poly("cerveceria-right-scooter-bollards",[{x:700,y:430},{x:735,y:430},{x:735,y:540},{x:700,y:540}])
       ],
       entryPoints:[
-        {id:"patinete-arrival",x:40,y:485,facing:"right"},
+        {id:"patinete-arrival",x:120,y:485,facing:"right"},
         {id:"from-interior",x:485,y:455,facing:"down"}
       ],
       objects:[
@@ -329,7 +329,7 @@
         poly("cerveceria-left-barrel-decor",[{x:0,y:430},{x:170,y:430},{x:170,y:540},{x:0,y:540}]),
         poly("cerveceria-right-side-table-decor",[{x:790,y:455},{x:960,y:455},{x:960,y:540},{x:790,y:540}])
       ],
-      entryPoints:[{id:"from-exterior",x:150,y:455,facing:"right"}],
+      entryPoints:[{id:"from-exterior",x:200,y:455,facing:"right"}],
       objects:[
         {id:"cerveceria-bar-counter",name:"Spanish bar counter",anchor:{x:620,y:320},interactionPoints:[{x:425,y:430},{x:620,y:430},{x:760,y:430}],layer:"background",verbs:["LOOK","USE"]},
         {id:"cerveceria-bar-stools",name:"Two bar stools",anchor:{x:520,y:370},interactionPoints:[{x:450,y:430},{x:585,y:430}],layer:"background",verbs:["LOOK"]},
