@@ -305,13 +305,13 @@
         {id:"cerveceria-entrance",name:"Cervecería 101 entrance",anchor:{x:560,y:300},interactionPoints:[{x:470,y:455},{x:620,y:455}],layer:"background",verbs:["LOOK","USE"]},
         {id:"cerveceria-meeting-table",name:"Meeting table",anchor:{x:340,y:365},interactionPoints:[{x:300,y:465},{x:395,y:465}],layer:"background",verbs:["LOOK","USE"]},
         {id:"cerveceria-background-guests",name:"Two locals at their table",anchor:{x:795,y:365},interactionPoints:[{x:730,y:465}],layer:"background",verbs:["LOOK"]},
-        {id:"rental-patinete",name:"Juan's patinete parking spot",anchor:{x:835,y:465},interactionPoints:[{x:790,y:470},{x:890,y:475}],layer:"characters",verbs:["LOOK","USE"]}
+        {id:"rental-patinete",name:"Juan's patinete",anchor:{x:835,y:465},interactionPoints:[{x:790,y:470},{x:890,y:475}],layer:"characters",verbs:["LOOK","USE"]}
       ],
       hotspots:[
         rect("cerveceria-entrance","Cervecería 101 entrance",510,125,190,255,"The arched wooden doors lead into Cervecería 101. The terrace smells of grilled tapas and warm evenings.",["LOOK","USE"],{approach:[{x:470,y:455},{x:620,y:455}]}),
         rect("cerveceria-meeting-table","Terrace meeting table",260,285,175,145,"A good spot for a quiet drink and a conversation. The chairs leave room for two.",["LOOK","USE"],{approach:[{x:285,y:455},{x:405,y:455}]}),
         rect("cerveceria-background-guests","Two locals enjoying a beer",700,270,190,150,"Two regulars are deep in conversation. They look perfectly content to stay out of Juan's business.",["LOOK"]),
-        rect("rental-patinete","Patinete parking bay",790,380,150,145,"A marked parking bay for Juan's patinete, safely out of the terrace's main walking route.",["LOOK","USE"],{approach:[{x:780,y:470},{x:900,y:475}]})
+        rect("rental-patinete","Juan's patinete",585,350,305,185,"Juan's parked electric patinete.",["LOOK","USE"],{approach:[{x:790,y:470},{x:900,y:475}]})
       ],
       exits:[{id:"exit-cerveceria-interior",name:"Enter Cervecería 101",bounds:{x:510,y:125,width:190,height:255},destinationSceneId:"cerveceria-101-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The bar entrance is not available right now."}],
       states:{},
