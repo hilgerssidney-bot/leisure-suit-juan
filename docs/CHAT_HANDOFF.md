@@ -4091,3 +4091,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User screenshot still showed generic “That does not seem to open.” after the rectangular hotspot change. Current canonical hit-test sorts overlapping hotspots by area; the broad scooter rectangle overlapped the background guests' table hotspot, which is smaller and therefore won hit-test priority in the shared adapter.
 - Refined the patinete hotspot with two regions matching the visible scooter silhouette: deck/rear+front wheel area `{x:720,y:435,width:190,height:100}` and stem/handlebar area `{x:785,y:350,width:65,height:100}`. Combined region area is smaller than the overlapping guest hotspot area, so it wins when clicking the scooter itself while leaving the guest/table hit area intact elsewhere.
 - Added regression assertion for the two authored regions. Hardcoded Cervecería hit-test remains removed. Deploy latest main to Worker and retest after successful workflow.
+
+
+## Scene Lab custom Parked Patinette hotspot canonicalization — 31 Dec 2026
+
+- User screenshot shows Scene Lab Hotspot Editor has a custom hotspot named `Parked Patinette`, ID `hotspot-mybd...`, with its own editable bounds. This is not a hidden hotspot absent from Scene Lab; it is an authored/published custom hotspot.
+- Root cause of generic OPEN response: `canonicalPatineteHit()` only recognized hotspot names matching `/patinete/i` (single `t`), while the actual Scene Lab hotspot is spelled `Patinette` (double `t`). Its custom ID is not the canonical `rental-patinete`, so it passed through as a generic object.
+- Updated canonicalization to recognize both `patinete` and `patinette` using `/patinet{1,2}e/i`, then remap that custom hotspot to the canonical scooter ID before the USE action dispatch. Added a regression test for the Scene Lab spelling.
+- This fixes the actual authored Scene Lab hotspot identity path; no hidden parking-bay injection is required. Deploy current `main` to the production Worker before retesting. Route recovery remains a separate runtime concern if it still reports no walkable route.
