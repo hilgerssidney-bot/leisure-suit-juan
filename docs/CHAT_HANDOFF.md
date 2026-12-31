@@ -4174,3 +4174,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Terrace service: she walks out of the bar and crosses the exterior terrace to take orders. The interior/exterior movement must be visibly continuous through the authored doorway/scene transition, not a teleport or unexplained pop-in/out. Preserve walk-cycle foot anchoring, scene depth and counter occlusion while she is behind the bar.
 - Exact dialogue, service timing, menu, customers, payment and puzzle mechanics have not been defined. Do not invent them.
 - Current GitHub scene definitions contain the Cervecería interior/exterior and their reciprocal door exits; Begoña actor/animation integration remains pending. Before coding, inspect the current actor runtime and verify actual Begoña assets. Add regression tests for cross-scene actor continuity and correct bar/terrace placement.
+
+## Begoña placed in Cervecería 101 interior — 31 Dec 2026
+
+- Added NPC-013 Begoña to the canonical `cerveceria-101-interior` scene definition in `data/scenes/scenes.js` (commit `d28f57bf`).
+- Spawn is behind the bar counter at (615,405), with a counter-aligned clip so the counter occludes her lower body. Scale height is 260, matching José's Ferri NPC setup.
+- Added Begoña LOOK/TALK hotspot and approach points on the customer side of the counter.
+- Mirrored idle facing uses the existing runtime `idleFacingIntervalMs` mechanism at 3000 ms, matching José's cadence. Her single approved master image is used as the idle source; no walking animation has been added.
+- User confirmed Upload Manager processed `assets/characters/begona/reference/begona-idle-master-v01.png` (1,788,581 bytes). A direct GitHub contents lookup for that exact path returned 404 during this check, so the asset's availability from the published game's asset origin still requires verification after deployment/refresh.
+- Pages workflow run 2688 was queued for commit `d28f57bf`; do not mark in-game verified until deployment succeeds and Begoña is visually checked in the actual scene.
