@@ -109,3 +109,18 @@ test('walking exits move Juan to a nearby walkable point before changing scenes'
  assert.match(html,/walkCloserToExit\(exit,\(\)=>\{if\(!transitionToScene\(exit\.destinationSceneId,exit\.targetEntryPointId/);
  assert.match(html,/Juan walks closer to the exit/);
 });
+
+test('Scene Lab launches the playable game at the selected scene with isolated scooter test access',()=>{
+ const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+ assert.match(lab,/<button id="lab-game-launch"[^>]*>PLAY THIS SCENE<\/button>/);
+ assert.match(lab,/new URL\('index\.html',window\.location\.href\)/);
+ assert.match(lab,/url\.searchParams\.set\('sceneLabTest','1'\)/);
+ assert.match(lab,/url\.searchParams\.set\('scene',sceneId\)/);
+ assert.match(lab,/window\.open\(url\.toString\(\),'_blank','noopener'\)/);
+ assert.match(html,/sceneLabTestParams\.get\('sceneLabTest'\)==='1'/);
+ assert.match(html,/const requestedSceneIndex=sceneIds\.indexOf\(requestedSceneId\)/);
+ assert.match(html,/requestedScene\?\.entryPoints\?\.find\(point=>point\.id==='patinete-arrival'\)/);
+ assert.match(html,/flags\.sergioCardIssued=true/);
+ assert.match(html,/flags\.patineteCredits=25/);
+ assert.match(html,/items\.push\('Patinete card'\)/);
+});
