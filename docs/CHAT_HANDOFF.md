@@ -3935,3 +3935,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Cervecería 101 Exterior remains scooter-enabled and retains its current parking position (835,465) and approach (790,470). Cervecería 101 Interior remains scooter-disabled and connected to the exterior by walking only.
 - Added canonical scene-schema assertions for all reciprocal links and the indoor exclusion. No extra scooter object was created; the one-world-scooter rule remains unchanged.
 - Pending: automated workflow results and Pages deployment check, then in-game QA of each route direction, arrival landing and the ride-card/credit destination filters. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería 101 scooter mount identity fix — 31 Dec 2026
+
+- User reported Juan could not mount the scooter at the service-area exterior after Cervecería 101 was connected to the scooter service network.
+- Root cause in current `main`: `cerveceria-101-exterior` declared `scooter.id: "cerveceria-patinete"`, while the existing shared scooter at Outside Juan's Garden and Ferri uses the canonical `rental-patinete` identity. The venue was connected in the world graph, but its local scooter record incorrectly represented a separate scooter identity, conflicting with the one-world-scooter design.
+- Changed Cervecería 101 Exterior to use `rental-patinete`. Its authored parking `(835,465)`, approach `(790,470)`, arrival anchor, service-area connections and interior walking-only status are unchanged.
+- Added regression assertions that Cervecería uses `rental-patinete` and every present scooter across the canonical scene set shares that identity.
+- Browser QA still required: load Cervecería 101 Exterior, use the scooter, confirm Juan walks to it and completes the mount/navigation sequence. No Cloudflare Worker production deployment is needed or authorized for this static source correction.
