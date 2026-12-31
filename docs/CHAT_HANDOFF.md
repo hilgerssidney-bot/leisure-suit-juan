@@ -3969,3 +3969,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause: `performAction()` in `index.html` starts the scooter runtime only when the clicked hotspot ID is `rental-patinete`. Cervecería's scooter scene object and hotspot still used `cerveceria-patinete`, despite the scooter data itself already using the canonical `rental-patinete` identity.
 - Updated both the Cervecería scooter scene object and hotspot IDs to `rental-patinete`; LOOK/USE verbs, hotspot bounds and approach points remain unchanged. Added regression assertions for the canonical ID across scooter record, scene object and USE hotspot.
 - Scene data commit: f79e2c4eee21c7cf83eb85bf45daccecd01c4961; regression test commit: ccc4919233b04aebe9faa240a122049d693b3b42; documentation commit follows. Hosted browser QA and Pages workflow confirmation pending. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería 101 scooter boarding route fix — 31 Dec 2026
+
+- Follow-up to the hotspot ID correction: USE could still fail before the patinete runtime started because beginInteraction() first asked the generic interaction coordinator to find a route to one of the hotspot approach candidates. Cervecería's bollards divide the arrival side from the authored scooter approach, and the scooter runtime already owns the boarding animation.
+- Production now hands USE on rental-patinete directly to PatineteGameRuntime. The runtime uses SceneNavigator.findPath for both the walk from Juan's current position to scooter.approach and the final walk to scooter.position, rather than a straight-line animation through scene obstacles.
+- Added tests for direct USE dispatch, navigator injection and both Cervecería path segments. Scene coordinates and artwork were not changed.
+- Pending automated workflow and hosted browser validation. No Cloudflare Worker production deployment was requested or performed.
