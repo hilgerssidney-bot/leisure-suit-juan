@@ -88,7 +88,9 @@ test('destination Reyes respects the live scene actor hidden state during scoote
 
 
 test('Cervecería scooter USE bypasses generic hotspot approach planning and runtime walks via SceneNavigator paths',()=>{
- assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/,'USE bypasses generic hotspot approach planning for the patinete');
+ assert.match(html,/if\(\(verb==='USE'\|\|verb==='OPEN'\|\|verb==='CLOSE'\)&&hit\?\.id==='rental-patinete'\)\{verb='USE'/,'scooter click normalizes the action to USE before runtime dispatch');
+ assert.match(html,/if\(\(verb==='USE'\|\|verb==='OPEN'\|\|verb==='CLOSE'\)&&hit\?\.id==='rental-patinete'\)\{/,'scooter runtime accepts the hotspot interaction');
+ assert.match(html,/height:calc\(53% - 10px\)/,'inventory tray is shortened by 10px');
  assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{/,'the action dispatcher routes USE into the patinete runtime');
  assert.match(html,/canonicalScooterId=def\.scooter\?\.id/,'published scooter IDs are reset to the canonical GitHub scene identity');
  assert.match(html,/live\.scooter=\{\.\.\.live\.scooter,id:canonicalScooterId\}/);
