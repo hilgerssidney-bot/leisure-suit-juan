@@ -174,11 +174,10 @@ if(sceneLabTestMode){
   const requestedScene=sceneRegistry.get(requestedSceneId);
   const spawn=requestedScene?.entryPoints?.find(point=>point.id==='patinete-arrival')||requestedScene?.entryPoints?.[0];
   if(spawn){x=spawn.x;y=spawn.y;targetX=x;targetY=y;facing=spawn.facing||'right';}
-  if(requestedScene?.scooter?.present){
-   if(!items.includes('Patinete card'))items.push('Patinete card');
-   flags.sergioCardIssued=true;
-   flags.patineteCredits=25;
-  }
+  const sceneLabTestInventory=['Lottery Ticket Coupon','Brass key','Orange','Ring','Crowbar','Rope','Scissors','Carving tool','Patinete card','Ingredient note','Adjustable Wrench','Pliers','Screwdriver','Red Paint','Metal Bucket','Utility Rope','Orange-blossom essence','Aged wine vinegar','Coarse sea salt','Honey'];
+  for(const item of sceneLabTestInventory)if(!items.includes(item))items.push(item);
+  flags.sergioCardIssued=true;
+  flags.patineteCredits=25;
  }
 }
 // Load authored walkable masks where supplied; polygons remain the explicit fallback for scenes without a mask or when an asset is unavailable.
