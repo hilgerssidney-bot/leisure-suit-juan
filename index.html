@@ -185,6 +185,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  getSceneId:()=>sceneIds[scene],
  getRideScale:()=>0.85,
  getSafeDismountPosition:(destinationScene,preferred)=>navigator.findNearestWalkable(destinationScene,preferred,{actorRadius:12,maxRadius:72}),
+ getWalkPath:(sourceScene,from,to)=>navigator.findPath(sourceScene,from,to,{actorRadius:12}),
  getPlayer:()=>({x,y}),
  getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,hidden:actor.hidden,renderOffsetY:actor.walkingOff?20:0}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
@@ -552,6 +553,7 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
+ if(verb==='USE'&&hit?.id==='rental-patinete'){performAction(hit,isKey);return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
  const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
  if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
