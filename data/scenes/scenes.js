@@ -296,7 +296,6 @@
       obstacles:[
         poly("cerveceria-building-and-terrace-wall",[{x:0,y:0},{x:960,y:0},{x:960,y:360},{x:0,y:360}]),
         poly("cerveceria-left-terrace-planter",[{x:0,y:405},{x:105,y:405},{x:105,y:540},{x:0,y:540}]),
-        poly("cerveceria-right-scooter-bollards",[{x:700,y:430},{x:735,y:430},{x:735,y:540},{x:700,y:540}])
       ],
       entryPoints:[
         {id:"patinete-arrival",x:120,y:485,facing:"right"},
