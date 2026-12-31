@@ -3985,3 +3985,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Removed that obsolete polygon so scene collision data matches the current artwork. Kept the building/wall and left planter obstacles, scooter coordinates, approach point, entry point and hotspot unchanged.
 - Updated scene-schema regression coverage: no bollard collision polygon may remain, and the preferred dismount point (735,470) must be walkable with actorRadius 12.
 - The patinete USE bypass and path-based approach/mount logic remain. CI and Pages deployment need confirmation; hosted browser QA is still required. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Patinete runtime cache-bust after Cervecería boarding fix — 31 Dec 2026
+
+- User reported the hosted game still did not mount at Cervecería 101 after the bollard collision sync was deployed.
+- Inspection found `index.html` still referenced `js/scene/patinete-game-runtime.js?v=20261229-scale-fix2`, even though the runtime file had since changed to use navigator-based boarding paths. A browser cache could therefore keep serving the older runtime under the unchanged URL.
+- Updated the script URL to `?v=20261231-cerveceria-boarding-fix` and added a regression assertion that the current cache key is present. No gameplay logic or scene geometry changed in this cache-bust pass.
+- Pages deployment and user-side browser verification are pending. The current canonical Cervecería scene has no scooter-bollard collision polygon; its route and dismount positions should be walkable.
