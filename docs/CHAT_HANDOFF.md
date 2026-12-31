@@ -3920,3 +3920,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - Updated `loadGame()` in `index.html` (commit `b56ab3e`) so loading a save from a different scene uses the same in-viewport purple/gold `scene-load-panel` and `ensureSceneAssetsReady()` pipeline as normal scene transitions. The saved scene's artwork is prepared before the save state and Juan's saved position are activated; gameplay input is locked during preparation and the panel is hidden/unlocked in `finally` on success or failure.
 - Loading a save within the already active scene remains immediate because no scene transition or new scene artwork preparation is required. Automated/browser validation and Pages deployment are not yet confirmed.
+
+## Per-scene patinete rider scale — 31 Dec 2026
+
+- Added `scooter.riderScale` as a scene-authored multiplier, defaulting to `0.9` (90%). Scene Lab now exposes a dedicated `SCOOTER RIDER` percentage slider for each scene with a present scooter; it updates the same scooter metadata already included in scene draft autosave and PUBLISH ALL.
+- Production patinete runtime reads the source scene's riderScale for approach/mount/departure and switches to the destination scene's riderScale for arrival/dismount. Intermediate transit stages explicitly use 90%, independent of either endpoint.
+- Commits: `9323c81` and `8056cc9` runtime; `4904116` Scene Lab. Automated syntax/browser testing and Pages deployment still need confirmation. Existing scene data without riderScale uses 90% fallback.
