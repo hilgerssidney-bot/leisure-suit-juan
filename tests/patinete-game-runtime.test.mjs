@@ -13,7 +13,7 @@ test('production runtime loads the canonical patinete host and world index',()=>
  assert.match(html,/patinete-game-runtime\.js\?v=20261231-cerveceria-boarding-fix/,'boarding runtime must use a fresh cache key after the route fix');
 });
 test('USE on the authored rental patinete starts the real card-backed journey',()=>{
- assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/);
+ assert.match(html,/\(verb==='USE'\|\|verb==='OPEN'\)&&hit\?\.id==='rental-patinete'/,'the scooter action is accepted through USE and OPEN');
  assert.match(html,/patineteGameRuntime\.start\(\)/);
  assert.match(source,/createTravelCard\(\)/);
  assert.match(source,/commitCompletedRide\(this\.travelCard\)/);
