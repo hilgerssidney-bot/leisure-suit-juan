@@ -266,3 +266,18 @@ test('scooter arrival animates to the safe dismount point and preserves that pos
   assert.match(runtime,/finalPosition=this\.dismountPosition/,'normal gameplay player inherits the animated dismount position');
   assert.match(index,/getSafeDismountPosition:\(destinationScene,preferred\)=>navigator\.findNearestWalkable/,'the runtime uses the scene navigator collision check');
 });
+
+
+test('Cervecería scooter approach and mounting positions are connected by walkable navigation',()=>{
+  const exterior=scenes.find(scene=>scene.id==='cerveceria-101-exterior');
+  const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+  const start=exterior.entryPoints.find(point=>point.id==='patinete-arrival');
+  const approach=exterior.scooter.approach;
+  const parked=exterior.scooter.position;
+  const approachRoute=navigator.findPath(exterior,{x:start.x,y:start.y},approach,{actorRadius:12});
+  const mountRoute=navigator.findPath(exterior,approach,parked,{actorRadius:12});
+  assert.ok(approachRoute.length>0,'Juan must have a walkable route from the arrival side to the scooter approach');
+  assert.ok(mountRoute.length>0,'Juan must have a walkable route from the scooter approach to the parked scooter');
+  assert.ok(approachRoute.every(point=>navigator.isWalkable(exterior,point,12)));
+  assert.ok(mountRoute.every(point=>navigator.isWalkable(exterior,point,12)));
+});
