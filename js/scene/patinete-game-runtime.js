@@ -40,7 +40,7 @@
    this.navigation=new LSJPatineteNavigation.MountedNavigation({document:this.document,onConfirm:id=>this.bridge.confirm(id),onCancel:()=>this.cancel()});
    this.bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({travelManager:new LSJTravelManager.TravelManager({worldRegistry:this.world,sceneRegistry:this.scenes}),navigation:this.navigation,
     onApproach:done=>this.animateTo(scooter.approach.x,scooter.approach.y,done),
-    onMountAnimation:({complete})=>{this.phase='mounted';this.x=scooter.position.x;this.y=scooter.position.y;this.draw();this.timer=root.setTimeout(()=>{this.timer=0;complete();},2000);},
+    onMountAnimation:({complete})=>{const mountX=scooter.position.x,mountY=scooter.position.y;this.animateTo(mountX,mountY,()=>{if(!this.active)return;this.phase='mounted';this.draw();this.timer=root.setTimeout(()=>{this.timer=0;complete();},2000);});},
     onMount:()=>{this.phase='mounted';this.draw();},
     onDeparture:p=>{this.backgroundIndex=0;this.animateTo(-180,this.y,p.complete);this.phase='departure';},
     onTransitScene:p=>this.transit(p),
