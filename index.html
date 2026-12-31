@@ -153,10 +153,12 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   const live=sceneRegistry.get(def.id);
   if(Array.isArray(published.exits))live.exits=published.exits;
   if(Array.isArray(published.obstacles))live.obstacles=published.obstacles;
-  if(Array.isArray(published.hotspots))live.hotspots=published.hotspots.map(hotspot=>{const legacyPatineteId=live.id==='cerveceria-101-exterior'&&hotspot.id==='cerveceria-patinete';return legacyPatineteId&&live.scooter?.present?{...hotspot,id:live.scooter.id}:hotspot;});
   if(published.depth&&Number.isFinite(published.depth.actorScaleMultiplier)&&Number.isFinite(published.depth.npcScaleMultiplier))live.depth={...(live.depth||{}),...published.depth};
   if(published.worldLocation!==null)live.worldLocation=published.worldLocation;
   if(published.scooter!==null)live.scooter=published.scooter;
+  const canonicalScooterId=def.scooter?.id;
+  if(live.scooter?.present&&canonicalScooterId)live.scooter={...live.scooter,id:canonicalScooterId};
+  if(Array.isArray(published.hotspots))live.hotspots=published.hotspots.map(hotspot=>{const scooterHotspot=live.id==='cerveceria-101-exterior'&&live.scooter?.present&&(hotspot.id==='cerveceria-patinete'||hotspot.id===published.scooter?.id||/patinete/i.test(hotspot.name||''));return scooterHotspot?{...hotspot,id:canonicalScooterId||live.scooter.id}:hotspot;});
   return def.id;
  }catch(error){console.warn('Published scene data fallback for '+def.id+':',error?.message||error);return null;}
 })).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
@@ -442,6 +444,7 @@ function objectAt(mx,my){const hit=hitAt(mx,my);return hit?.name||''}
 function hitAt(mx,my){const actor=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);if(actor){const interaction=actor.interaction||{};return {...actor,verbs:interaction.verbs||actor.verbs||['LOOK','TALK'],look:interaction.look||actor.look||actor.name,talk(){if(actor.id==='sergio'){startSergioConversation();return;}runtimeSceneActors.talk(sceneIds[scene],actor.id,performance.now());say(interaction.talk||actor.name+': “Good to see you, Juan.”',actor.id==='sergio'?'SERGIO':(actor.name||actor.id||'NPC'))}}}const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],keyPickup,{flags,isOpen:isSceneObjectOpen})&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height)return {id:keyPickup.id,name:keyPickup.name,x:keyPickup.position.x,y:keyPickup.position.y,w:keyPickup.size.width,h:keyPickup.size.height,look:keyPickup.look,verbs:['LOOK','PICK UP'],approach:keyPickup.approach,pickupActionId:keyPickup.actionId};const excluded=flags.sergioDeparted&&sceneIds[scene]==='outside-juans-garden'?['sergio']:[];if(sceneIds[scene]==='ferri-interior'&&!flags.ferriWasteBinInspected)excluded.push('ferri-lottery-coupon');return LSJRuntimeHotspotAdapter.hitTest(runtimeHotspots[scene],mx,my,{excludeIds:excluded})}
 function approachPoints(hit){return LSJRuntimeHotspotAdapter.approachPoints(hit)}
 function performAction(hit,isKey){
+ hit=canonicalPatineteHit(hit);
  if(sceneIds[scene]==='ferri-interior'&&hit?.id==='ferri-stockroom-door'&&(verb==='OPEN'||verb==='USE')){dialogueEngine.showLine('JOSE','Sorry amigo, that room is only for people who can fit large tools in tight spaces.');return;}
  if(hit?.stateKey&&(verb==='OPEN'||verb==='CLOSE')){const desired=isSceneObjectOpen(sceneIds[scene],hit.stateKey)?'CLOSE':'OPEN';if(verb!==desired){verb=desired;[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(verb)));updateHud();}}
  const actionId=hit?.actions?.[verb]||null;
@@ -552,6 +555,7 @@ function useInventoryItem(item,hit){
  sayLook('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
 function beginInteraction(hit,isKey){
+ hit=canonicalPatineteHit(hit);
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
  if(verb==='USE'&&hit?.id==='rental-patinete'){performAction(hit,isKey);return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
