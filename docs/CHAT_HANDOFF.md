@@ -4010,3 +4010,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Updated gameplay snapshot hydration to normalize the legacy Cervecería hotspot ID to the canonical ID from `live.scooter.id` when a present scooter exists. This keeps the current published geometry/text/verbs while repairing only its stale identity.
 - Removed the temporary OPEN alias: only USE on `rental-patinete` starts the scooter runtime, matching the intended gameplay interaction. Regression coverage checks the snapshot normalization and USE-only dispatch.
 - Pages deployment and automated validation must be checked. This is a Pages/gameplay client fix; no Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería scooter dispatch hardening after hosted retest — 31 Dec 2026
+
+- User retested the deployed published-hotspot normalization and reported the scooter still did nothing.
+- Re-examined hydration order: published scooter data was assigned after the first hotspot-ID normalization, so a stale published scooter ID could re-enter the live scene record. The earlier normalization also only recognised one old hotspot ID.
+- Hydration now restores the canonical scooter ID from the GitHub scene definition after applying published scooter data, and normalizes the published Cervecería hotspot when its ID matches either the legacy ID, the published scooter ID, or its Patinete name.
+- Added `canonicalPatineteHit()` at both `beginInteraction()` and `performAction()` so a stale Cervecería scooter hotspot ID is normalized immediately before USE dispatch. Only USE starts the runtime; no OPEN alias.
+- Regression assertions updated. Await Pages deployment and validation, then retest the hosted game. This still does not constitute a confirmed in-game fix until user retest.
