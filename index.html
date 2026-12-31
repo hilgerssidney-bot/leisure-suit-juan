@@ -495,7 +495,7 @@ function performAction(hit,isKey){
      return;
     }
    }
-   if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId,()=>sayLook('Juan goes through '+exit.name+'.'))){sayLook('Juan cannot get through that exit right now.');return}
+   walkCloserToExit(exit,()=>{if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId,()=>sayLook('Juan goes through '+exit.name+'.'))){sayLook('Juan cannot get through that exit right now.');}});
    return;
   }
  }
@@ -508,6 +508,33 @@ function performAction(hit,isKey){
  if(verb==='GIVE'){sayLook('I don\'t have anything suitable to give to '+hit.name+'.');return}
  if(verb==='PUSH'){sayLook('Juan pushes '+hit.name+'. It refuses to cooperate.');return}
  if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
+}
+function walkCloserToExit(exit,complete){
+ const b=exit?.bounds;if(!b)return complete();
+ const cx=b.x+b.width/2,cy=b.y+b.height/2,offset=18;
+ const candidates=[
+  {x:cx,y:b.y+b.height+offset},
+  {x:cx,y:b.y-offset},
+  {x:b.x-offset,y:cy},
+  {x:b.x+b.width+offset,y:cy}
+ ];
+ let best=null;
+ for(const candidate of candidates){
+  const target=navigator.findNearestWalkable(sceneRegistry.get(sceneIds[scene]),candidate,{actorRadius:12,maxRadius:60});
+  if(!target)continue;
+  const route=makePath(target.x,target.y);
+  const distance=route.reduce((total,point,index)=>{const previous=index?route[index-1]:{x,y};return total+Math.hypot(point.x-previous.x,point.y-previous.y)},0);
+  const remaining=Math.hypot(target.x-x,target.y-y);
+  if(!route.length&&remaining>16)continue;
+  const score=distance+remaining*.01;
+  if(!best||score<best.score)best={target,route,score};
+ }
+ if(!best||Math.hypot(best.target.x-x,best.target.y-y)<14)return complete();
+ facing=Math.abs(best.target.x-x)>Math.abs(best.target.y-y)?(best.target.x<x?'left':'right'):(best.target.y<y?'up':'down');
+ path=best.route;walking=path.length>0;
+ if(!walking)return complete();
+ interactionSession.schedule(complete);
+ sayLook('Juan walks closer to the exit…','JUAN');
 }
 function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{}){
  const destination=sceneRegistry.get(destinationSceneId);
