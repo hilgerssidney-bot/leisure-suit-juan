@@ -142,6 +142,12 @@ test('parked scooter drag is enabled on every scene that defines a scooter',()=>
  assert.match(html,/def\.scooter\.approach\.x=Math\.max/);
 });
 
+test('scooter drag target includes a forgiving touch margin for every scooter scene',()=>{
+ assert.match(html,/padX=Math\.max\(24,sw\*\.22\),padY=Math\.max\(20,sh\*\.16\)/);
+ assert.match(html,/#view canvas\{touch-action:none\}/);
+ assert.match(html,/if\(!def\?\.scooter\?\.present\)return/);
+});
+
 test('Scene Lab does not read or write player save storage',()=>{
   assert.ok(!html.includes('localStorage'));
   assert.ok(!html.includes('sessionStorage'));
