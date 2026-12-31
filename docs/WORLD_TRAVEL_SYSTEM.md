@@ -616,3 +616,11 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Fixed the visible scooter interaction at Cervecería 101 Exterior. Its scene object and hotspot had the local ID `cerveceria-patinete`, while the production USE handler starts the patinete runtime only for the canonical `rental-patinete` ID. The scooter was visible and authored correctly, but USE never entered the mount/travel flow.
 - Both the Cervecería scooter scene object and hotspot now use `rental-patinete`, matching the scene scooter record and the shared world scooter identity. The hotspot retains LOOK and USE and its existing bounds/approach points are unchanged.
 - Added regression assertions that the scooter record, scene object and USE hotspot share the canonical ID. Browser QA still required; no Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería scooter boarding path — 31 Dec 2026
+
+- The earlier canonical-ID fix was not sufficient: the generic hotspot interaction planner attempted to walk Juan to a scooter approach point before the patinete runtime started. The runtime then independently animated Juan to the same point using a straight line. At Cervecería 101, the bollard obstacle separates the arrival side from the authored scooter approach, so the generic approach could be rejected and a straight-line overlay would not respect the scene's walkable corridor.
+- USE on the canonical rental-patinete now starts the patinete runtime directly. The runtime obtains a collision-aware route from the active SceneNavigator for both the walk to the authored scooter approach and the final movement to the scooter parking position.
+- Added regression coverage for the direct USE handoff and walkable routes from the Cervecería arrival entry to approach and from approach to parked scooter. Scooter, parking, approach and bollard coordinates remain unchanged.
+- Automated checks and hosted browser QA are required before considering the mount flow verified. No Cloudflare Worker production deployment was requested or performed.
