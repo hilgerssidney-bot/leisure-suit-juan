@@ -3901,3 +3901,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Hardened hit testing for the visible sprite: `parkedScooterBounds()` now adds a generous 22% horizontal / 16% vertical (minimum 24/20 scene px) drag margin. Added `touch-action:none` to the scene canvas to prevent mobile browser panning from cancelling pointer drags.
 - Commits: `e6e3283b` (hit target/touch handling), `b4ead70f` (regression test).
 - Needs deployment and user QA specifically on Ferri exterior. The earlier generic drag commit did not establish the Ferry fix from browser testing; confirm user can grab the scooter body/wheels and drag it, then refresh to confirm save.
+
+## Patinete mount-position continuity — 31 Dec 2026
+
+- Fixed the mount transition in `js/scene/patinete-game-runtime.js` (commit `5554014`). After Juan reaches the authored `scooter.approach` point, the mounting sequence now animates him with the existing walking movement to the authored `scooter.position` before switching to the mounted ride frames. The mounted ride therefore starts from the same scene-authored position as the parked scooter instead of snapping Juan there at mount-animation start.
+- The two-second mounted pose hold remains unchanged. The approach point remains independently authored; changing the scooter position in Scene Lab changes the destination of the mount movement when that scene data is published.
+- Automated/browser validation has not yet been confirmed. Check the commit's CI and perform visual QA in the game before calling the transition fully verified.
