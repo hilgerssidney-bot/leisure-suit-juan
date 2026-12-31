@@ -89,7 +89,23 @@
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;if(this.phase==='departure')this.ride.update(dt);const dx=targetX-this.x,dy=targetY-this.y,d=Math.hypot(dx,dy),step=.374*dt;if(d<=Math.max(3,step)){this.x=targetX;this.y=targetY;this.draw();this.last=0;complete();return;}this.x+=dx/d*step;this.y+=dy/d*step;this.draw();this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
+  preloadDestination(destination){
+   if(this.destinationPreload&&this.destinationPreloadId===destination?.id)return this.destinationPreload;
+   const destinationScene=this.scenes.get(destination?.sceneId);
+   if(!destinationScene?.background?.src)return Promise.reject(new Error('Patinete destination scene has no background: '+(destination?.sceneId||'unknown')));
+   this.destinationPreloadId=destination.id;
+   this.destinationPreload=(async()=>{
+    const background=this.load(destinationScene.background.src);
+    const reyes=destinationScene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false&&character.sprite?.idle);
+    const reyesState=reyes?this.getSceneActorPosition(destinationScene.id,'reyes'):null;
+    const npc=reyes&&!reyesState?.hidden?{def:reyes,image:this.load(reyes.sprite.idle),...(reyesState||{})}:null;
+    await Promise.all([this.waitForImage(background),...(npc?[this.waitForImage(npc.image)]:[])]);
+    return {scene:destinationScene,background,npc,rideScale:this.readSceneRideScale(destinationScene)};
+   })();
+   return this.destinationPreload;
+  }
   transit(p){
+   if(p.destination)this.preloadDestination(p.destination).catch(error=>this.fail(error));
    this.phase='transit';this.ride.setScale(0.9);this.stage=p.stage;this.backgroundIndex=1+LSJPatineteTravel.TRANSIT_STAGES.findIndex(s=>s.id===p.stage.id);this.x=p.stage.entryEdge==='right'?1120:-160;this.y=510;this.last=0;this.ride.reset();
    const direction=p.stage.direction==='left'?-1:1;
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=direction*.374*dt;this.draw();if((direction<0&&this.x<-180)||(direction>0&&this.x>1140)){this.last=0;p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
@@ -97,18 +113,12 @@
   }
   async transitionToDestination(p){
    this.phase='scene-transition';
-   const destinationScene=this.scenes.get(p.destination?.sceneId);
-   if(!destinationScene?.background?.src){this.fail(new Error('Patinete destination scene has no background: '+(p.destination?.sceneId||'unknown')));return;}
    try{
-    const destinationBackground=this.load(destinationScene.background.src);
-    await this.waitForImage(destinationBackground);
+    const preloaded=await this.preloadDestination(p.destination);
     if(!this.active)return;
-    this.destinationScene=destinationScene;this.destinationRideScale=this.readSceneRideScale(destinationScene);
-    const destinationReyes=destinationScene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false&&character.sprite?.idle);
-    const destinationReyesState=destinationReyes?this.getSceneActorPosition(destinationScene.id,'reyes'):null;
-    this.destinationNpc=destinationReyes&&!destinationReyesState?.hidden?{def:destinationReyes,image:this.load(destinationReyes.sprite.idle),...(destinationReyesState||{})}:null;
-    if(this.destinationNpc)await this.waitForImage(this.destinationNpc.image);
-    this.backgrounds.push(destinationBackground);
+    this.destinationScene=preloaded.scene;this.destinationRideScale=preloaded.rideScale;
+    this.destinationNpc=preloaded.npc;
+    this.backgrounds.push(preloaded.background);
     this.backgroundIndex=this.backgrounds.length-1;
     this.draw();
     p.complete();
