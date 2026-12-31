@@ -3845,3 +3845,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added `cerveceria-101-interior` as a draft in `data/scenes/scenes.js` and `data/scenes/scene-bible.json`. It has an open floor walk plane, counter/stool obstacles and interaction points, side décor obstacles, an entry point from exterior, and a reciprocal door exit to the exterior. Exterior now has the matching entrance exit to interior.
 - Commits: scene source `ac770645`, scene bible `80f817c2`.
 - Both scenes remain drafts. Need upload interior ZIP, confirm asset resolution, test walk paths/door transitions and collision in Scene Lab and game. Existing exterior furniture is currently baked into daytime background and performance-night art has no furniture; removable furniture state still needs separate prop/layer handling. Performance night remains gated by the future meeting milestone TBD.
+
+
+## Cervecería 101 interior upload confirmation and scene regression test — 31 Dec 2026
+
+- User confirmed the interior ZIP was uploaded through Production Upload Manager. Its canonical image path is `assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png`; exterior day and performance paths remain under `assets/scenes/scene-07-cerveceria-101/`.
+- Both Cervecería scene definitions and reciprocal door exits are present in `data/scenes/scenes.js`; both catalog entries remain `draft` in `data/scenes/scene-bible.json`.
+- Scene Lab validation run for the initial interior integration failed 5 tests: 4 unrelated existing assertion failures in runtime/patinete/José tests, and one stale canonical scene-count assertion expecting 6. Updated `tests/scene-schema.test.mjs` to expect 8 canonical scenes and added Cervecería-specific checks for both scene definitions, asset paths, left-side arrival/right-side parking, milestone-gated performance background, reciprocal exits, walkable entry points and a reachable bar approach.
+- Regression-test commit: `c8378e25`. CI is running; inspect results before claiming validation passes.
+- Uploaded binary availability has not been independently checked via authenticated Upload Manager listing in this chat. User confirmation is recorded, but a successful public asset fetch could not be established through the available GitHub fetch interface. Verify in Scene Lab/browser before promoting scenes to active.
+- Do not activate scenes yet. Need visual browser QA for collision geometry, entry/exit placement, approach to both bar stools/counter and correct rendered asset. Performance mode remains inactive until the future meeting milestone is defined.
