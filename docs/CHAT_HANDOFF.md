@@ -4043,3 +4043,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - In explicit `sceneLabTest=1` launcher mode, the playable game now grants every canonical item currently mapped by the Production inventory renderer: Lottery Ticket Coupon, Brass key, Orange, Ring, Crowbar, Rope, Scissors, Carving tool, Patinete card, Ingredient note, Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket, Utility Rope, Orange-blossom essence, Aged wine vinegar, Coarse sea salt and Honey.
 - Patinete card test state is also enabled with 25 credits. Items are added uniquely; normal launches and saved inventory are unchanged because this only runs in the isolated launcher URL mode.
 - Regression test updated to assert the complete canonical inventory list and card flags. Await validation and Pages deployment.
+
+
+## Scene Lab launcher startup ReferenceError fix — 31 Dec 2026
+
+- User screenshot showed launcher startup failed with `ReferenceError: Cannot access 'sceneIds' before initialization`.
+- Root cause: test-mode setup read `sceneIds` immediately after navigator construction, but the `const sceneIds` declaration appeared later in the script. This triggered the temporal-dead-zone ReferenceError before gameplay startup.
+- Moved the complete Scene Lab test-mode setup block to immediately after the `sceneIds` declaration. It still runs before gameplay input and renderer startup, and retains selected-scene spawn plus full temporary inventory/card setup.
+- Added regression assertion that the `sceneIds` declaration precedes `sceneLabTestParams` initialization. Pages deployment and validation must be checked before launcher retest.
