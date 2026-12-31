@@ -149,7 +149,8 @@ test('Cervecería 101 exterior and interior drafts have reciprocal walkable door
   assert.ok(navigator.findPath(exterior,exterior.entryPoints[0],{x:285,y:455}).length>0,'Juan can reach the meeting table');
   assert.ok(navigator.findPath(exterior,exterior.entryPoints[0],exterior.scooter.approach).length>0,'Juan can reach the parked scooter');
   const preferredDismount={x:exterior.scooter.approach.x-55,y:exterior.scooter.approach.y};
-  assert.equal(navigator.isWalkable(exterior,preferredDismount,12),false,'the original fixed dismount offset is blocked by the scooter bollards');
+  assert.ok(!exterior.obstacles.some(obstacle=>obstacle.id.includes('bollard')),'removed scooter bollards must not remain as invisible collision geometry');
+  assert.ok(navigator.isWalkable(exterior,preferredDismount,12),'the preferred dismount position beside the scooter must be walkable');
   const safeDismount=navigator.findNearestWalkable(exterior,preferredDismount,{actorRadius:12,maxRadius:72});
   assert.ok(safeDismount,'Cervecería arrival must resolve a safe dismount point near the scooter');
   assert.ok(navigator.isWalkable(exterior,safeDismount,12),'the final scooter arrival position must be walkable for Juan');
