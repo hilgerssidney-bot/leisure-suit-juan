@@ -164,6 +164,23 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
 })).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
 
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+const sceneLabTestParams=new URLSearchParams(window.location.search);
+const sceneLabTestMode=sceneLabTestParams.get('sceneLabTest')==='1';
+if(sceneLabTestMode){
+ const requestedSceneId=sceneLabTestParams.get('scene');
+ const requestedSceneIndex=sceneIds.indexOf(requestedSceneId);
+ if(requestedSceneIndex>=0){
+  scene=requestedSceneIndex;
+  const requestedScene=sceneRegistry.get(requestedSceneId);
+  const spawn=requestedScene?.entryPoints?.find(point=>point.id==='patinete-arrival')||requestedScene?.entryPoints?.[0];
+  if(spawn){x=spawn.x;y=spawn.y;targetX=x;targetY=y;facing=spawn.facing||'right';}
+  if(requestedScene?.scooter?.present){
+   if(!items.includes('Patinete card'))items.push('Patinete card');
+   flags.sergioCardIssued=true;
+   flags.patineteCredits=25;
+  }
+ }
+}
 // Load authored walkable masks where supplied; polygons remain the explicit fallback for scenes without a mask or when an asset is unavailable.
 const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl}))).then(results=>{results.forEach((result,index)=>{if(result.status==='rejected')console.warn('Walkability mask fallback:',result.reason?.message||result.reason);});return results;});
 // Do not accept gameplay input until published scene snapshots and walkability masks have settled.
