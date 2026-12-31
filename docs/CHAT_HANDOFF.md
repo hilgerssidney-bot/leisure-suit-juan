@@ -4108,3 +4108,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - When the scooter is absent, no generated scooter hotspot is added. A manually authored duplicate is no longer required. The normal adapter hit test and existing patinete canonical dispatch consume this generated hotspot.
 - Updated `tests/runtime-hotspot-adapter.test.mjs`: tests auto-generation when the manual hotspot is removed, checks hit testing/approach/verbs/canonical ID, and checks no generated hotspot when `present:false`. Updated all-scene count expectation to account for generated scooter targets.
 - GitHub commits: adapter `01bd582`, tests `2217469`. Pending final documentation commit, workflow validation, and production Worker deployment. Do not claim hosted fix until Worker deploy succeeds.
+
+
+## City Rides destination-only header — 31 Dec 2026
+
+- User clarified the mounted scooter navigation should show only locations Juan can travel to. The current location must not be shown in the navigation header or repeated in the destination list.
+- `js/scene/patinete-navigation.js` now always labels the header `CHOOSE YOUR DESTINATION` and no longer renders `CURRENT LOCATION · <name>`. The source location remains in the navigation model for internal context only; the destination list is still populated by `TravelManager.destinations()` / `WorldRegistry.getAvailableDestinations()` and therefore remains limited to authored available connections.
+- Added regression test confirming the current-location label is absent. Commits: `62d0b1a` (navigation UI), `687188f` (test).
