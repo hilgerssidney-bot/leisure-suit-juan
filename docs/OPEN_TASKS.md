@@ -1138,3 +1138,10 @@ Last reconciled: 2026-12-27
 - Inventory references for Ferri tools and José's reward tools point to `.png` paths. The Worker deployment workflow `.github/workflows/deploy-worker.yml` already converts every `assets/inventory/*.svg` source into a 128×128 PNG using Sharp before the Worker dry-run/deploy. Keep the `.png` references; do not switch them back to SVG. Source SVGs remain authoring inputs only.
 - Inline JavaScript syntax check: all 30 scripts in `index.html` parse successfully. GitHub Pages push workflows were queued for the code commits, but the game in the user's screenshot is the Cloudflare Worker. Worker deployment is manual (`workflow_dispatch`, `deploy_production` defaults false) and has NOT been run from this session. Production Worker visual QA remains pending.
 - Some older non-Ferri inventory entries still reference PNG paths not present in the repository (Orange, Ring, Crowbar, Patinete card); inventory artwork coverage needs a separate asset audit. Do not claim every inventory item has a valid PNG until those are supplied/created and checked.
+
+## Begoña — Cervecería 101 bartender
+
+- [ ] Inspect the actual Begoña Library stylesheet and verify whether production-ready transparent sprites, animation frames and a speaker portrait exist.
+- [ ] Add Begoña (NPC-013) as the bartender in `cerveceria-101-interior`, positioned behind the existing bar counter with correct foot anchoring and counter occlusion.
+- [ ] Author her LOOK/TALK dialogue and any bar-service interactions only after the user defines the character voice and gameplay role.
+- [ ] Test actor rendering, interaction approach, dialogue portrait, scene re-entry and save/load behaviour. Preserve the current Cervecería scene geometry unless a verified placement issue requires a targeted change.
