@@ -6,6 +6,7 @@
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
    this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
+  readSceneRideScale(scene){const value=scene?.scooter?.riderScale;return Number.isFinite(value)&&value>0&&value<=2?value:0.9;}
   load(path){const image=new Image();image.src=this.assetUrl(path);return image;}
   waitForImage(image){
    if(image.complete)return image.naturalWidth?Promise.resolve(image):Promise.reject(new Error('Patinete image failed to load: '+image.src));
@@ -18,7 +19,7 @@
    const card=this.card.createTravelCard();
    const scooter=scene.scooter,player=this.getPlayer();
    this.starting=true;
-   this.sceneId=sceneId;this.scene=scene;this.location=location;this.scooter=scooter;this.savedPlayer={...player};this.travelCard=card;
+   this.sceneId=sceneId;this.scene=scene;this.location=location;this.scooter=scooter;this.sceneRideScale=this.readSceneRideScale(scene);this.savedPlayer={...player};this.travelCard=card;
    try{
     this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background))];
     this.parked=this.load(scooter.asset);
@@ -26,7 +27,7 @@
     const reyesDef=scene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false);
     if(reyesDef?.sprite?.idle)this.preservedNpc={def:reyesDef,image:this.load(reyesDef.sprite.idle)};
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
-    const rideScale=Number.isFinite(this.getRideScale())?this.getRideScale():0.85;
+    const rideScale=this.sceneRideScale;
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path)),scale:rideScale});
     this.ride.setScale(rideScale);
     await Promise.all([...this.backgrounds,this.parked,...(this.preservedNpc?[this.preservedNpc.image]:[]),...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
@@ -46,7 +47,7 @@
     onTransitScene:p=>this.transit(p),
     onSceneTransition:p=>this.transitionToDestination(p),
     onArrival:p=>this.arrival(p),
-    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
+    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.ride.setScale(this.destinationRideScale??this.readSceneRideScale(destinationScene)||0.9);this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
     onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.setPlayer({x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y,facing:'right'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
     onError:e=>this.fail(e)
    });
@@ -67,7 +68,7 @@
    this.raf=root.requestAnimationFrame(tick);
   }
   transit(p){
-   this.phase='transit';this.stage=p.stage;this.backgroundIndex=1+LSJPatineteTravel.TRANSIT_STAGES.findIndex(s=>s.id===p.stage.id);this.x=p.stage.entryEdge==='right'?1120:-160;this.y=510;this.last=0;this.ride.reset();
+   this.phase='transit';this.ride.setScale(0.9);this.stage=p.stage;this.backgroundIndex=1+LSJPatineteTravel.TRANSIT_STAGES.findIndex(s=>s.id===p.stage.id);this.x=p.stage.entryEdge==='right'?1120:-160;this.y=510;this.last=0;this.ride.reset();
    const direction=p.stage.direction==='left'?-1:1;
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=direction*.374*dt;this.draw();if((direction<0&&this.x<-180)||(direction>0&&this.x>1140)){this.last=0;p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
@@ -80,7 +81,7 @@
     const destinationBackground=this.load(destinationScene.background.src);
     await this.waitForImage(destinationBackground);
     if(!this.active)return;
-    this.destinationScene=destinationScene;
+    this.destinationScene=destinationScene;this.destinationRideScale=this.readSceneRideScale(destinationScene);
     const destinationReyes=destinationScene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false&&character.sprite?.idle);
     const destinationReyesState=destinationReyes?this.getSceneActorPosition(destinationScene.id,'reyes'):null;
     this.destinationNpc=destinationReyes&&!destinationReyesState?.hidden?{def:destinationReyes,image:this.load(destinationReyes.sprite.idle),...(destinationReyesState||{})}:null;
@@ -92,7 +93,7 @@
    }catch(error){this.fail(error);}
   }
   arrival(p){
-   this.phase='arrival';this.stage=null;this.backgroundIndex=this.backgrounds.length-1;this.x=-160;this.y=p.plan.arrival.anchor.y;this.last=0;this.ride.reset();
+   this.phase='arrival';this.ride.setScale(this.destinationRideScale??0.9);this.stage=null;this.backgroundIndex=this.backgrounds.length-1;this.x=-160;this.y=p.plan.arrival.anchor.y;this.last=0;this.ride.reset();
    const target=p.plan.arrival.anchor.x;
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=.374*dt;this.draw();if(this.x>=target){this.x=target;this.last=0;this.draw();p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
