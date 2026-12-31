@@ -50,7 +50,7 @@
       return (source.connections||[]).filter(connection=>{
         if(connection.travelMode!=='scooter')return false;
         const target=this.get(connection.to);
-        if(!target)return false;
+        if(!target||target.id===source.id)return false;
         if(connection.requiresDiscovery!==false&&!discovered.has(target.id))return false;
         if((connection.requiresFlags||[]).some(flag=>storyFlags[flag]!==true))return false;
         if(connection.travelMode==='scooter'&&(!source.scooterAccess||source.environment!=='outdoor'||target.environment!=='outdoor'))return false;
