@@ -3915,3 +3915,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause confirmed: `scene-world-index.js` resolves `worldLocation.connections[].to` against `worldLocation.id` values, not scene IDs. The exterior scene ID is `cerveceria-101-exterior`, but its actual world location ID is `cerveceria-101`. The interior return connection incorrectly used the scene ID.
 - Corrected `data/scenes/scenes.js` so the interior connection targets world location `cerveceria-101`, retaining target entry point `from-interior` and walk travel mode. Commit: `a633bdae`.
 - This fixes the invalid world-registry reference at source. Verify the Pages deployment and reload the game to confirm the startup error is gone and the interior-to-exterior walking exit works. No Cloudflare Worker production deployment is required for this static source correction.
+
+## Saved-game scene loading animation — 31 Dec 2026
+
+- Updated `loadGame()` in `index.html` (commit `b56ab3e`) so loading a save from a different scene uses the same in-viewport purple/gold `scene-load-panel` and `ensureSceneAssetsReady()` pipeline as normal scene transitions. The saved scene's artwork is prepared before the save state and Juan's saved position are activated; gameplay input is locked during preparation and the panel is hidden/unlocked in `finally` on success or failure.
+- Loading a save within the already active scene remains immediate because no scene transition or new scene artwork preparation is required. Automated/browser validation and Pages deployment are not yet confirmed.
