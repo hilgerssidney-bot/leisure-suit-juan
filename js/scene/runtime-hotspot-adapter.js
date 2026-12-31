@@ -78,7 +78,8 @@
           regions:Array.isArray(source.regions)?source.regions.map(r=>({x:r.x,y:r.y,w:r.width,h:r.height})):undefined,
           stateKey:source.stateKey,lookState:source.lookState,actions:{...(source.actions||{})},itemActions:{...(source.itemActions||{})},source:'scene-registry',canonicalId:source.id};
       });
-      ensureScooterHotspot(sceneDefinition,result);\n      return useExitBounds?syncExitBounds(sceneDefinition,result):result;
+      ensureScooterHotspot(sceneDefinition,result);
+      return useExitBounds?syncExitBounds(sceneDefinition,result):result;
     }
     if(!Array.isArray(legacyHotspots))throw new Error("Legacy hotspot descriptors must be an array");
     const canonicalById=new Map((sceneDefinition.hotspots||[]).map(h=>[h.id,h]));
