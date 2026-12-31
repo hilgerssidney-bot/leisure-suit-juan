@@ -4165,3 +4165,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Do not invent Begoña's personality, dialogue, backstory, relationships, menu/service mechanics or puzzle role. These remain to be authored.
 - This assignment is documented in NPC_BIBLE.md and SCENE_BIBLE.md. It does not mean Begoña is already rendered or interactive in the game.
 - Next implementation work: inspect the actor/runtime schema and actual available Begoña sprite assets; then plan actor placement behind the counter, foot/depth anchoring and counter occlusion, speaker portrait, LOOK/TALK interactions and QA. Do not wire placeholder art or fabricate asset paths.
+
+
+## Begoña expanded bartender brief — 31 Dec 2026
+
+- Begoña (NPC-013) stands behind the bar counter in Cervecería 101 Interior as her normal work position.
+- Visual brief: high heels, nylon stockings and pronounced/full bust. Keep her clearly adult and faithful to the existing Begoña stylesheet identity.
+- Terrace service: she walks out of the bar and crosses the exterior terrace to take orders. The interior/exterior movement must be visibly continuous through the authored doorway/scene transition, not a teleport or unexplained pop-in/out. Preserve walk-cycle foot anchoring, scene depth and counter occlusion while she is behind the bar.
+- Exact dialogue, service timing, menu, customers, payment and puzzle mechanics have not been defined. Do not invent them.
+- Current GitHub scene definitions contain the Cervecería interior/exterior and their reciprocal door exits; Begoña actor/animation integration remains pending. Before coding, inspect the current actor runtime and verify actual Begoña assets. Add regression tests for cross-scene actor continuity and correct bar/terrace placement.
