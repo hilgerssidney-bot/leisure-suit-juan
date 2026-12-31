@@ -640,3 +640,10 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - `PatineteRuntimeBridge.runTransitStage()` now passes the selected destination through each transit-stage callback. `PatineteGameRuntime.transit()` starts a shared destination preload while the transit animation is playing. The preload covers destination background and enabled Reyes idle sprite, plus destination rider scale metadata.
 - `transitionToDestination()` awaits and reuses that same preload result instead of creating/loading destination assets at the end of transit. The active transit animation continues while network/image loading happens; only the final scene switch waits for completion. If there are no transit stages, transition fallback starts the preload there.
 - Regression test verifies destination propagation into transit, preload start during transit, and reuse at transition. Browser timing/performance QA remains required.
+
+
+## Exclude current location from City Rides destinations — 31 Dec 2026
+
+- Outside Juan's Garden retained a same-location scooter connection for its original test-loop behaviour. `WorldRegistry.getAvailableDestinations()` previously returned that self-link as a destination, so City Rides listed the place Juan was already standing.
+- Available scooter destinations now reject any connection whose target ID equals the source location ID, while preserving all links to other locations and the designated return-location rule.
+- Added regression test with a self-link plus a real destination, asserting only the other location is returned.
