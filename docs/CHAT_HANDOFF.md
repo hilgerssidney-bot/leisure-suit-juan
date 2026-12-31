@@ -3961,3 +3961,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Runtime now receives getSafeDismountPosition from the main scene navigator. Arrival animation travels to the same collision-aware safe point used by dismount and normal player placement. This keeps the final visual position and gameplay coordinates aligned.
 - Runtime changes: 2e3e47432782c2af1c12ffce2169780a35235233; index integration: 06f72987e7cae64c54475b3deb79712cd52f2424; regression test and documentation commits follow.
 - Automated workflow and hosted browser QA pending. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería 101 scooter interaction ID fix — 31 Dec 2026
+
+- User reported the patinete is visible at Cervecería 101 Exterior, but USE does not mount Juan or start the travel sequence.
+- Root cause: `performAction()` in `index.html` starts the scooter runtime only when the clicked hotspot ID is `rental-patinete`. Cervecería's scooter scene object and hotspot still used `cerveceria-patinete`, despite the scooter data itself already using the canonical `rental-patinete` identity.
+- Updated both the Cervecería scooter scene object and hotspot IDs to `rental-patinete`; LOOK/USE verbs, hotspot bounds and approach points remain unchanged. Added regression assertions for the canonical ID across scooter record, scene object and USE hotspot.
+- Scene data commit: f79e2c4eee21c7cf83eb85bf45daccecd01c4961; regression test commit: ccc4919233b04aebe9faa240a122049d693b3b42; documentation commit follows. Hosted browser QA and Pages workflow confirmation pending. No Cloudflare Worker production deployment was requested or performed.
