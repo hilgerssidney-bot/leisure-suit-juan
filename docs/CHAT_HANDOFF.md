@@ -4035,3 +4035,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The game recognises this explicit test-only URL mode, starts Juan at the selected scene's authored `patinete-arrival` entry point when present (otherwise its first authored entry point), and grants a temporary Patinete card with 25 credits only when the selected scene has a present scooter.
 - Test setup exists only in the new tab's in-memory game state. It does not write or overwrite normal save slots, story progress, or inventory persistence. Normal game launches without the query parameters are unchanged.
 - Added regression coverage for the Scene Lab button, URL parameters, scene spawn and temporary card access. Await validation and Pages deployment before use.
+
+
+## Scene Lab game launcher fully stocked inventory — 31 Dec 2026
+
+- User confirmed the PLAY THIS SCENE launcher should provide a stacked/full inventory.
+- In explicit `sceneLabTest=1` launcher mode, the playable game now grants every canonical item currently mapped by the Production inventory renderer: Lottery Ticket Coupon, Brass key, Orange, Ring, Crowbar, Rope, Scissors, Carving tool, Patinete card, Ingredient note, Adjustable Wrench, Pliers, Screwdriver, Red Paint, Metal Bucket, Utility Rope, Orange-blossom essence, Aged wine vinegar, Coarse sea salt and Honey.
+- Patinete card test state is also enabled with 25 credits. Items are added uniquely; normal launches and saved inventory are unchanged because this only runs in the isolated launcher URL mode.
+- Regression test updated to assert the complete canonical inventory list and card flags. Await validation and Pages deployment.
