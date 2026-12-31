@@ -3944,3 +3944,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Changed Cervecería 101 Exterior to use `rental-patinete`. Its authored parking `(835,465)`, approach `(790,470)`, arrival anchor, service-area connections and interior walking-only status are unchanged.
 - Added regression assertions that Cervecería uses `rental-patinete` and every present scooter across the canonical scene set shares that identity.
 - Browser QA still required: load Cervecería 101 Exterior, use the scooter, confirm Juan walks to it and completes the mount/navigation sequence. No Cloudflare Worker production deployment is needed or authorized for this static source correction.
+
+
+## Cervecería 101 scooter arrival walkability fix — 31 Dec 2026
+
+- Follow-up user report: Juan could not walk after arrival at Cervecería 101. Root cause in `index.html` scooter completion handler: it placed Juan at `destinationScene.scooter.approach.x - 55`. Cervecería's approach is `(790,470)`, making the player position `(735,470)`, exactly on the left edge of the bollard obstacle spanning x=700..735. With the 12 px actor collision radius, that spawn is not walkable.
+- Updated scooter arrival completion to ask the destination `SceneNavigator` for the nearest walkable point around the preferred dismount position, using actorRadius 12. The destination arrival anchor is the fallback search origin; if neither yields a safe position, the callback raises a clear error instead of silently trapping Juan.
+- Added regression assertions proving the old Cervecería position is blocked and the resolved dismount position is walkable. No obstacle, scooter, approach or scene artwork coordinates changed.
+- Commit/CI/Pages deployment and live browser QA pending. No Cloudflare Worker production deployment is needed or authorized for this static runtime correction.
