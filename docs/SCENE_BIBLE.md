@@ -399,3 +399,12 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Her first appearance and canonical placement are in `cerveceria-101-interior`, behind the existing bar counter.
 - Preserve the current Cervecería 101 scene layout and Begoña's existing Library stylesheet. Do not redesign the character or invent personality, dialogue, menu/service mechanics or puzzle dependencies as part of this assignment.
 - This is a cast/scene assignment, not evidence of runtime integration. Production-ready transparent sprites, animation, speaker portrait, actor placement/occlusion, LOOK/TALK interactions and browser QA remain to be completed.
+
+
+## Begoña bartender presentation and terrace service — 31 Dec 2026
+
+- Begoña (NPC-013) normally stands behind the counter in `cerveceria-101-interior`.
+- Her visual brief includes high heels, nylon stockings and a pronounced/full bust. Preserve her established stylesheet identity; do not redesign her face or invent extra outfit states.
+- For terrace service she walks from the interior across the exterior terrace to take customers' orders. This requires a visible, continuous walk/door transition between `cerveceria-101-interior` and `cerveceria-101-exterior`, with scene-aware actor persistence and correct foot/depth anchoring. Do not teleport her between scenes.
+- The service behaviour is established, but menu contents, order dialogue, timing, customer identities and payment/gameplay mechanics remain unspecified. Do not invent these details.
+- Runtime implementation and browser QA remain pending; this brief does not imply that Begoña's sprites or actor are already integrated.
