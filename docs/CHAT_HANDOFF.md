@@ -4059,3 +4059,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Hardened the interaction entry point: when the canonical patinete hotspot is clicked with USE, OPEN or CLOSE active, the handler normalizes the action to USE, updates the action HUD/highlight, and immediately dispatches to the patinete runtime before generic object handling. The performAction guard also accepts the normalized scooter action. Other objects' OPEN/CLOSE behaviour is unchanged.
 - Reduced the inventory tray (`#inventory`) height by exactly 10 CSS pixels using `calc(53% - 10px)`; its top, width, horizontal scroll and item sizing remain unchanged.
 - Added regression assertions for scooter action normalization and inventory tray height. This commit is newer than the last Cloudflare Worker production deployment and must be deployed to the Worker before the live game reflects it. No claim of live fix until a new Worker deployment succeeds and user retests.
+
+
+## Cervecería scooter canonical hit-test priority — 31 Dec 2026
+
+- User reports that after Worker deployment of action normalization, clicking the scooter still falls through to the generic “That does not seem to open” response.
+- Source trace confirms that message is emitted only by the generic `performAction()` fallback when the hit is not routed to the patinete runtime. The previous action normalization still depended on the returned published hotspot having an ID/name recognisable as the scooter.
+- Added a higher-priority hit test in `hitAt()` for Cervecería 101 exterior. It checks the click coordinates against the canonical scooter hotspot bounds in `LSJSceneData` and returns a canonical `rental-patinete` hit before actor or published-hotspot hit testing. This prevents stale published hotspot IDs or overlapping generic hit targets from intercepting scooter clicks.
+- Added a regression assertion for canonical scene hotspot priority. Must deploy this newer commit to the production Cloudflare Worker before retesting. No deployment claim until workflow succeeds.
