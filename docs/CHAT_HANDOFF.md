@@ -3926,3 +3926,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added `scooter.riderScale` as a scene-authored multiplier, defaulting to `0.9` (90%). Scene Lab now exposes a dedicated `SCOOTER RIDER` percentage slider for each scene with a present scooter; it updates the same scooter metadata already included in scene draft autosave and PUBLISH ALL.
 - Production patinete runtime reads the source scene's riderScale for approach/mount/departure and switches to the destination scene's riderScale for arrival/dismount. Intermediate transit stages explicitly use 90%, independent of either endpoint.
 - Commits: `9323c81` and `8056cc9` runtime; `4904116` Scene Lab. Automated syntax/browser testing and Pages deployment still need confirmation. Existing scene data without riderScale uses 90% fallback.
+
+ 
+## Cervecería 101 added to the scooter service area — 31 Dec 2026
+
+- Added reciprocal scooter destination links among the three currently authored outdoor scooter locations: `outside-juans-garden`, `ferri`, and `cerveceria-101`.
+- Each direction targets the destination scene's existing `patinete-arrival` entry point. The existing Outside Juan's Garden ↔ Ferri route remains intact; both now also connect to Cervecería 101.
+- Cervecería 101 Exterior remains scooter-enabled and retains its current parking position (835,465) and approach (790,470). Cervecería 101 Interior remains scooter-disabled and connected to the exterior by walking only.
+- Added canonical scene-schema assertions for all reciprocal links and the indoor exclusion. No extra scooter object was created; the one-world-scooter rule remains unchanged.
+- Pending: automated workflow results and Pages deployment check, then in-game QA of each route direction, arrival landing and the ride-card/credit destination filters. No Cloudflare Worker production deployment was requested or performed.

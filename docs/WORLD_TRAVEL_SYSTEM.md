@@ -578,3 +578,12 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - GitHub Pages deployment completed successfully for the same commit (workflow run 1482).
 - The two stale regression assertions encountered during integration were corrected: the actor timing test now uses the dedicated talk cadence/duration, and the Scene Lab sprite-path audit permits the dedicated Sergio inventory-card icon while continuing to reject hardcoded character sprite paths.
 - The production patinete flow is deployed. In-game browser QA of asset loading, ride presentation, cancellation and credit persistence remains to be performed.
+
+ 
+## Cervecería 101 service-area connection — 31 Dec 2026
+
+- Added `cerveceria-101` as an explicitly scooter-enabled outdoor world location. The exterior scene's existing scooter parking coordinates and `patinete-arrival` entry anchor are reused; no scene geometry or placement was changed.
+- Authored reciprocal scooter links between Cervecería 101, Ferri and Outside Juan's Garden. From each of these three outdoor scooter locations, the other two are graph destinations. Every link targets the destination scene's explicit `patinete-arrival` entry point and uses `requiresDiscovery: false`, matching the already-authored Ferri/Outside Garden links.
+- The Cervecería interior remains indoor and scooter-disabled. Its existing exterior door connection remains a walking transition, not a scooter route.
+- The graph connection does not bypass Sergio's ride-card requirement, ride-credit rules, discovery/story filters, or the single physical patinete rule.
+- Validation added to `tests/scene-schema.test.mjs` for all three reciprocal destination lists and the indoor exclusion. Automated tests and deployment status must be checked after the commit; browser travel QA remains separate.

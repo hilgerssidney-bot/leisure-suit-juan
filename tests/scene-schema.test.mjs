@@ -93,7 +93,7 @@ test('canonical world-location metadata classifies all scenes and registers only
   const outside=scenes.find(item=>item.id==='outside-juans-garden');
   assert.ok(outside.entryPoints.some(point=>point.id==='from-juans-garden'&&point.x===505&&point.y===500&&point.facing==='down'),'Sergio return must reuse the exact existing Outside Juan’s Garden arrival anchor');
   assert.ok(outside.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x===800&&point.y===500&&point.facing==='right'),'Patinete arrival must use the authored scooter approach anchor, not the garden-gate entry');
-  assert.deepEqual(JSON.parse(JSON.stringify(outside.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
+  assert.deepEqual(JSON.parse(JSON.stringify(outside.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'cerveceria-101',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(outside.worldLocation.scooterAccess,true);
   assert.equal(outside.scooter.id,'rental-patinete');
   assert.equal(outside.scooter.present,true);
@@ -107,6 +107,7 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.equal(ferri.worldLocation.id,'ferri');
   assert.equal(ferri.worldLocation.scooterAccess,true);
   assert.ok(ferri.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x>700));
+  assert.deepEqual(JSON.parse(JSON.stringify(ferri.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'cerveceria-101',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(ferri.scooter.position.x,850);
   assert.ok(ferri.exits.some(exit=>exit.destinationSceneId==='ferri-interior'));
   assert.ok(ferriInterior.exits.some(exit=>exit.destinationSceneId==='ferri-exterior'));
@@ -126,6 +127,10 @@ test('Cervecería 101 exterior and interior drafts have reciprocal walkable door
   assert.equal(interior.background.src,'assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png');
   assert.ok(exterior.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x===120),'arrival remains on the left but clears the left planter');
   assert.ok(exterior.scooter.position.x>750,'the patinete parking position remains on the right');
+  assert.equal(exterior.worldLocation.id,'cerveceria-101');
+  assert.equal(exterior.worldLocation.scooterAccess,true);
+  assert.deepEqual(JSON.parse(JSON.stringify(exterior.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
+  assert.equal(interior.worldLocation.scooterAccess,false,'the indoor bar remains outside the scooter network');
   assert.ok(exterior.exits.some(exit=>exit.destinationSceneId===interior.id&&exit.targetEntryPointId==='from-exterior'));
   assert.ok(interior.exits.some(exit=>exit.destinationSceneId===exterior.id&&exit.targetEntryPointId==='from-interior'));
   assert.equal(interior.entryPoints.find(point=>point.id==='from-exterior').x,200,'interior spawn clears the left barrel obstacle');

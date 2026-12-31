@@ -384,3 +384,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Added José's cheeky stockroom-door line to `open-stockroom-door`: “You can go in, amigo... but mind where you put your hands. Some things back there are very delicate, and I don’t want you getting into a tight spot.” This triggers on opening the stockroom door, not on unrelated inventory use.
 - Commits: scene data `8c5522e962a8a9e46604d716ef929876dcf83511`; Production reveal `67d1cf621fdf46ff8866bde1b83afc470932bc4d`.
 - Syntax checks pass: scene data (0 script syntax errors) and index.html inline scripts (0 syntax errors). Need visual QA for Reyes scale/grounding and stockroom line trigger. The uploaded sprite paths were confirmed by Upload Manager but were not present in the GitHub tree listing at the time of this update; verify the runtime asset resolver serves them.
+
+ 
+## Cervecería 101 joins the patinete service network — 31 Dec 2026
+
+- `cerveceria-101-exterior` is an outdoor scooter location with an explicitly authored patinete parking position and `patinete-arrival` entry anchor. Its world location `cerveceria-101` is now connected by scooter to `outside-juans-garden` and `ferri`.
+- The network links are reciprocal: Outside Juan's Garden and Ferri also list Cervecería 101 as a scooter destination, each targeting Cervecería's authored `patinete-arrival` entry point. The existing Outside Juan's Garden ↔ Ferri connection is preserved.
+- `cerveceria-101-interior` remains indoor with `scooterAccess: false`; its existing walking connection to the exterior is unchanged.
+- This adds authored graph connectivity only. It does not add another physical patinete: the one-world-scooter rule remains in force. Travel still requires the valid Sergio ride card and the destination unlock/credit filters.

@@ -165,7 +165,7 @@
       depth:{scaleByFootY:[{y:365,scale:.72},{y:540,scale:.98}],actorScaleMultiplier:1,npcScaleMultiplier:1.1,layers:["background","behind-characters","characters","foreground"]}
     },
     {
-      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"ferri",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:875,y:500},approach:{x:800,y:500}},
+      id:"outside-juans-garden",name:"Outside Juan's Garden · Villena",size:{width:960,height:540},worldLocation:{id:"outside-juans-garden",name:"Outside Juan’s Garden",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"ferri",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"cerveceria-101",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},scooter:{id:"rental-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:875,y:500},approach:{x:800,y:500}},
       background:{src:"assets/scenes/scene-04-outside-juans-garden/SC04_Outside_Juans_Garden_Base.png"},
       walkable:[poly("outside-garden-street",[{x:0,y:385},{x:960,y:385},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
@@ -198,7 +198,8 @@
       id:"ferri-exterior",name:"Ferri · Exterior",size:{width:960,height:540},
       characters:[{id:"reyes",name:"Reyes",enabled:true,spawn:{x:270,y:425,facing:"right"},roaming:{enabled:false},sprite:{idle:"assets/characters/reyes/reyes-idle-clothed-master-v01.png",portrait:"assets/characters/reyes/reyes-idle-clothed-master-v01.png",portraits:{look:"assets/characters/reyes/reyes-idle-clothed-master-v01.png",talk:"assets/characters/reyes/reyes-idle-clothed-master-v01.png"},walkFrames:["assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-01.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-02.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-03.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-04.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-05.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-06.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-07.png","assets/characters/reyes/walk/lingerie/reyes-lingerie-walk-08.png"],frameMs:150,idleFacingIntervalMs:4000},scale:{height:245},interaction:{verbs:["LOOK","TALK"],look:"A short, scruffy man in black, with messy grey hair, round glasses and a single tooth. He stands in front of the yellow garden hose in Ferri’s display window.",talk:"Reyes: “Buenas. Got a little change to spare?”"}}],
       worldLocation:{id:"ferri",name:"Ferri",environment:"outdoor",scooterAccess:true,connections:[
-        {to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}
+        {to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},
+        {to:"cerveceria-101",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}
       ]},
       scooter:{id:"rental-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:850,y:475},approach:{x:790,y:475}},
       background:{src:"assets/scenes/ferri-exterior/Ferri_Exterior_Base.png"},
@@ -287,7 +288,7 @@
     ,
     {
       id:"cerveceria-101-exterior",name:"Cervecería 101 · Exterior",size:{width:960,height:540},
-      worldLocation:{id:"cerveceria-101",name:"Cervecería 101",environment:"outdoor",scooterAccess:true,connections:[]},
+      worldLocation:{id:"cerveceria-101",name:"Cervecería 101",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"ferri",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},
       scooter:{id:"cerveceria-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:835,y:465},approach:{x:790,y:470}},
       background:{src:"assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Day.png"},
       performanceBackground:{src:"assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png",activation:"future-meeting-milestone-tbd"},
