@@ -10,6 +10,7 @@ test('production runtime loads the canonical patinete host and world index',()=>
  assert.equal(typeof window.LSJPatineteGameRuntime.PatineteGameRuntime,'function');
  assert.match(html,/<script src="js\/scene\/scene-world-index\.js"><\/script>/);
  assert.match(html,/<script src="js\/scene\/patinete-game-runtime\.js(?:\?[^"]*)?"><\/script>/);
+ assert.match(html,/patinete-game-runtime\.js\?v=20261231-cerveceria-boarding-fix/,'boarding runtime must use a fresh cache key after the route fix');
 });
 test('USE on the authored rental patinete starts the real card-backed journey',()=>{
  assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/);
