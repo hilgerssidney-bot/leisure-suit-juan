@@ -3818,3 +3818,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The table and chairs intended for Juan's meeting must be implemented as a removable furniture group/state, not permanently baked into the normal background. Performance mode must hide all furniture and use separate band/audience sprites. The scooter bay must remain clear.
 - The ZIP is prepared but has NOT yet been imported through Production Upload Manager. Do not claim assets are published/live until the user imports the package and the exact paths are verified in the project.
 - This is exterior artwork only. No `cerveceria-101-exterior`/interior scene definitions, walk polygons, collision geometry, entry/exit anchors, hotspots, scooter route, or runtime mode switching have been authored yet. Do not mark the scene active or playable. Next: import the ZIP, then author the exterior draft and its two background states in Scene Lab; build the interior as a separate scene after its artwork is approved.
+
+
+## Cervecería 101 mode trigger clarified — 31 Dec 2026
+
+- User clarified that the daytime/basic exterior is the default scene state during normal gameplay.
+- The performance-night exterior is conditional and must only be activated when the player reaches a future, currently undetermined game level/meeting milestone. Do not trigger it merely by entering Cervecería 101, by time of day, or by an arbitrary scene flag.
+- The exact level/meeting condition is intentionally TBD. Keep the performance background and furniture/crowd/band state switch available as a future gated event, but do not invent the trigger or activate performance mode until the user defines the milestone.
+- Default entry, scooter arrival/parking, NPC meeting table and normal daytime terrace all remain in the basic mode.
