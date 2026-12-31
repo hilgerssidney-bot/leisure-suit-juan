@@ -3883,3 +3883,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added regression checks for both spawn points and paths to exterior entrance, meeting table and scooter, plus left/centre/right bar approach points.
 - Commits: `bb732515` (spawn correction), `ef2ed100` (navigation regression tests).
 - Awaiting CI result and browser confirmation. No unrelated scene geometry changed.
+
+
+## Scooter dragging enabled for Outside Juan's Garden — 31 Dec 2026
+
+- User reported the scooter could be dragged in Cervecería 101 Exterior but not in Outside Juan's Garden patio.
+- Root cause in `scene-lab.html`: the shared pointerdown handler explicitly returned unless `sceneIds[scene] === 'cerveceria-101-exterior'`, despite Outside Juan's Garden having a canonical `scooter.present: true` definition.
+- Removed the scene-ID restriction. Any scene with a present scooter can now drag the parked scooter, and its approach point moves with it. Existing Cloudflare draft autosave/readback and publish payload apply across scenes.
+- Commits: `663bf3d6` (fix), `04a66956` (regression test).
+- Awaiting CI and Pages deployment. User should open Outside Juan's Garden in Scene Lab, drag the scooter, then refresh to confirm Cloudflare persistence. Do not claim browser QA until confirmed.
