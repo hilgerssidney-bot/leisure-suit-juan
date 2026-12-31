@@ -3805,3 +3805,16 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause confirmed in current `index.html`: scene backgrounds are now lazy-loaded, so the `bg` array intentionally contains `null` for scenes not yet requested. The legacy startup handler spread all `bg` entries and assigned `img.onload` without filtering null entries.
 - Fixed the handler to operate only on actual `HTMLImageElement` instances and made the error filename fallback safe. This preserves lazy per-scene loading and does not eagerly recreate every background image.
 - Fix commit: `c04d44fe`. Verify Pages deployment and mobile hard-refresh. If another engine error appears, diagnose that exact error rather than altering the progress calculation again.
+
+
+## Cervecería 101 exterior art modes prepared — 31 Dec 2026
+
+- User approved two exterior visual states for the new Cervecería 101 location in Villena: `day` (normal terrace) and `performance-night` (Vicente's band event).
+- Prepared both backgrounds in one Production Upload Manager package: `Cerveceria_101_Both_Modes_assets_v01.zip`.
+- Canonical asset paths inside the ZIP:
+  - `assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Day.png`
+  - `assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png`
+- Both PNGs are 1920×1080. Day mode retains the left meeting table and the two decorative seated Spaniards at their separate table; performance-night mode removes all tables/chairs and those daytime background patrons, changes the scene to night, and adds party string lighting. The scooter bay remains on the right in both modes.
+- The table and chairs intended for Juan's meeting must be implemented as a removable furniture group/state, not permanently baked into the normal background. Performance mode must hide all furniture and use separate band/audience sprites. The scooter bay must remain clear.
+- The ZIP is prepared but has NOT yet been imported through Production Upload Manager. Do not claim assets are published/live until the user imports the package and the exact paths are verified in the project.
+- This is exterior artwork only. No `cerveceria-101-exterior`/interior scene definitions, walk polygons, collision geometry, entry/exit anchors, hotspots, scooter route, or runtime mode switching have been authored yet. Do not mark the scene active or playable. Next: import the ZIP, then author the exterior draft and its two background states in Scene Lab; build the interior as a separate scene after its artwork is approved.
