@@ -62,7 +62,8 @@
       const stages=plan.transitStages||[];
       if(index<stages.length){
         const stage=stages[index];
-        this.hooks.onTransitScene({stage,index,total:stages.length,plan,complete:()=>this.runTransitStage(index+1)});
+        const destination=this.travel.world.get(this.travel.session.destinationLocationId);
+        this.hooks.onTransitScene({stage,index,total:stages.length,plan,destination,complete:()=>this.runTransitStage(index+1)});
         return;
       }
       const destination=this.travel.world.get(this.travel.session.destinationLocationId);
