@@ -4027,3 +4027,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added `walkCloserToExit(exit, complete)` in `index.html`. It evaluates four nearby positions around the exit bounds, resolves each to a walkable point with actor radius 12, calculates a route from Juan's current position, and selects the nearest reachable candidate. Juan walks there before `transitionToScene()` is called. If already close enough, transition proceeds without an extra step.
 - Applies to the existing generic walking-exit path, so authored door/gate exits share the behaviour. Existing exit availability checks and Ferri confiscation flow remain in place.
 - Added a regression assertion and documented the rule in `docs/PRODUCTION_RULEBOOK.md`. Pages deployment and automated validation must be checked; in-game QA remains outstanding.
+
+
+## Scene Lab playable game launcher — 31 Dec 2026
+
+- Added `PLAY THIS SCENE` to the Scene Lab toolbar. It opens the real `index.html` game in a new tab for the currently selected Scene Lab scene, passing `sceneLabTest=1` and the selected scene ID.
+- The game recognises this explicit test-only URL mode, starts Juan at the selected scene's authored `patinete-arrival` entry point when present (otherwise its first authored entry point), and grants a temporary Patinete card with 25 credits only when the selected scene has a present scooter.
+- Test setup exists only in the new tab's in-memory game state. It does not write or overwrite normal save slots, story progress, or inventory persistence. Normal game launches without the query parameters are unchanged.
+- Added regression coverage for the Scene Lab button, URL parameters, scene spawn and temporary card access. Await validation and Pages deployment before use.
