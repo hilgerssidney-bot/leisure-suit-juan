@@ -19,7 +19,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-010 | Leo | Bon vivant; drinks, music and fiesta; friend of Juan and Sergio | To be documented | Concept sheet created; canon entry added |
 | NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
 | NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
-| NPC-013 | Begoña | Existing character; details to be transcribed from Library stylesheet | To be documented | Existing stylesheet found; register entry added |
+| NPC-013 | Begoña | Bartender at Cervecería 101 | Cervecería 101 · Interior · Villena | Existing stylesheet found; bartender role assigned; game implementation pending |
 | NPC-014 | José | Ferri hardware-store owner/shopkeeper; underappreciated member of the Vicentes band | Ferri · Villena | Character design approved; master pose produced; animation package in production |
 
 ### NPC-001 — Nigel
@@ -352,17 +352,17 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 **Core identity**
 - Name: Begoña.
-- NPC ID in the current canonical register: NPC-013.
+- Canonical NPC ID: NPC-013. The Library stylesheet filename carries the legacy label NPC-005; do not renumber or displace Sergio.
 - Age: 55 (from the Library stylesheet).
-- Role in the story: To be documented from the approved stylesheet and existing story material.
-- First appearance / scene: To be documented.
-- Status: Existing Library character stylesheet found; detailed record and gameplay role not yet transcribed.
+- Role: Bartender at Cervecería 101.
+- First scene/location: Cervecería 101 · Interior · Villena.
+- Status: Existing Library character stylesheet found; bartender role and scene assignment confirmed by the user on 31 December 2026. In-game actor, dialogue and interaction implementation are not yet confirmed.
 
-**Visual production**
-- Reference: Library file `NPC-005 Begona - Stylesheet.png`.
-- The filename carries the legacy label NPC-005. This conflicts with the current NPC Bible, which already assigns NPC-005 to Sergio. Preserve Sergio's established ID and use NPC-013 for Begoña in the canonical register; do not rename or renumber existing NPCs.
-- The Library stylesheet is the visual reference. Do not invent missing personality, relationships, occupation, outfits or gameplay details.
-
+**Character and production**
+- Visual reference: Library file `NPC-005 Begona - Stylesheet.png`.
+- Preserve the existing approved/reference design. Assigning Begoña as the bartender does not authorize redesigning her appearance or inventing additional outfit states.
+- Personality, personal history, relationships, dialogue, service/menu interactions and any puzzle role remain unspecified until authored.
+- The stylesheet is a character reference, not proof that production-ready transparent sprites, animation frames or a speaker portrait are integrated into the game.
 
 ## ID and status conventions
 
@@ -788,3 +788,6 @@ Copy this section for each new NPC.
 
 - After José takes back the unpaid tool and Juan admits he only wanted something he could use, José responds conversationally: “You want something, but you don't have the money? Maybe we can work something out. Here, let me give you a note. It's got four ingredients on it. Bring them to me one at a time, and I'll fix you up with a tool for each.”
 - This is the existing four-ingredient exchange, not a new quest or altered reward structure. The four clue lines and one-tool-per-ingredient order remain unchanged.
+
+
+- 2026-12-31: User assigned Begoña (NPC-013) as the bartender at Cervecería 101. Her first scene is Cervecería 101 · Interior. Existing Library design remains the reference; dialogue, personality and runtime asset/actor integration remain to be authored and verified.
