@@ -4122,3 +4122,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - `PatineteRuntimeBridge.runTransitStage()` now supplies the selected destination to the transit callback. At the start of the transit animation, `PatineteGameRuntime.transit()` begins a single shared preload promise for destination background and enabled Reyes idle sprite; it also resolves destination rider scale metadata.
 - `transitionToDestination()` awaits/reuses the same preload promise and no longer starts a fresh load after transit. Transit visuals continue while assets load; final scene switch occurs once ready. No transit-stage path is changed.
 - Regression test added in `tests/patinete-game-runtime.test.mjs`; implementation and world-travel documentation updated. Commits: `5a664c9` bridge, `44f5dd0` runtime, `2be4580` test, `a56d425` world travel docs. Pending handoff commit, workflow validation and deployment.
+
+
+## City Rides self-destination filtered — 31 Dec 2026
+
+- User reported Outside Juan's Garden appears in its own City Rides available destination list. Root cause: an intentionally retained same-location scooter test-loop connection was being returned by `WorldRegistry.getAvailableDestinations()`.
+- `js/scene/world-registry.js` now filters `target.id===source.id` before discovery/flag/ride checks. Other authored destinations and last-credit return logic remain unchanged.
+- Added regression test in `tests/world-registry.test.mjs` asserting a self-link is omitted while a real destination remains.
+- Commits: `fb3178d` implementation, `1457653` test, `04ba3a8` world travel documentation. Await workflow validation and deployment.
