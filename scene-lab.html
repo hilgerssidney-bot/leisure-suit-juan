@@ -223,11 +223,12 @@ async function loadSceneHotspotDraft(sceneId){
   let result={};try{result=await response.json()}catch{}
   if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
   if(currentSceneDefinition()?.id!==sceneId)return;
-  if(result.exists&&Array.isArray(result.draft?.hotspots)){
-   currentSceneDefinition().hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));
-   syncSceneLabHotspotRuntime(sceneId);
-   window.lsjHotspotEditor?.refresh();
-   scenePublishStatus('Loaded saved hotspot draft from Cloudflare · '+currentSceneDefinition().name+' · '+JSON.stringify((result.draft.hotspots||[]).map(h=>({id:h.id,x:h.bounds?.x,y:h.bounds?.y,width:h.bounds?.width,height:h.bounds?.height}))));
+  if(result.exists){
+   const def=currentSceneDefinition();
+   if(Array.isArray(result.draft?.hotspots)){def.hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));syncSceneLabHotspotRuntime(sceneId);window.lsjHotspotEditor?.refresh();}
+   if(result.draft?.scooter&&def.scooter)def.scooter=JSON.parse(JSON.stringify(result.draft.scooter));
+   if(result.draft?.worldLocation&&def.worldLocation)def.worldLocation=JSON.parse(JSON.stringify(result.draft.worldLocation));
+   scenePublishStatus('Loaded saved scene draft from Cloudflare · '+def.name+(def.scooter?.present?' · scooter position '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):''));
   }else{
    scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
   }
@@ -301,15 +302,15 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   try{
    const headers={'x-asset-admin-password':password,'content-type':'application/json'};
    const jobs=[
-    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[]))})}),
+    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),worldLocation:def.worldLocation??null,scooter:def.scooter??null})}),
     fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}})})
    ];
    const responses=await Promise.all(jobs);for(const response of responses){let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));}
    const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
    let verified={};try{verified=await verifyResponse.json()}catch{}
    if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
-   if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[]))throw new Error('Cloudflare accepted the save but the hotspot read-back does not match. Draft not verified.');
-   scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots.');
+   if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[])||(def.scooter?.present&&JSON.stringify(verified.draft?.scooter)!==JSON.stringify(def.scooter)))throw new Error('Cloudflare accepted the save but scene geometry read-back does not match. Draft not verified.');
+   scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots'+(def.scooter?.present?' · scooter '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):'')+'.');
   }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
   finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
  }
@@ -352,7 +353,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   try{
    const payload={exits:JSON.parse(JSON.stringify(exitEditor.scene.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')},worldLocation:def.worldLocation??null,scooter:def.scooter??null};
    scenePublishStatus('Saving and verifying the latest hotspot draft before publishing…');
-   const draftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify({exits:payload.exits,obstacles:payload.obstacles,hotspots:payload.hotspots})});
+   const draftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify({exits:payload.exits,obstacles:payload.obstacles,hotspots:payload.hotspots,worldLocation:payload.worldLocation,scooter:payload.scooter})});
    let draftResult={};try{draftResult=await draftResponse.json()}catch{}
    if(!draftResponse.ok)throw new Error('Draft save failed: '+(draftResult.error||('HTTP '+draftResponse.status)));
    const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
@@ -702,6 +703,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  if(sceneDef&&sceneDef.scooter&&sceneDef.scooter.present&&parkedPatinete.complete&&parkedPatinete.naturalWidth>0){
   const scooter=sceneDef.scooter,footY=scooter.position.y,sh=220*characterScale(footY),sw=sh*(parkedPatinete.naturalWidth/parkedPatinete.naturalHeight);
   actors.push({footY,draw(){ctx.drawImage(parkedPatinete,scooter.position.x-sw/2,footY-sh,sw,sh);}});
+  if(sceneId==='cerveceria-101-exterior'){ctx.save();ctx.strokeStyle='rgba(255,218,120,.95)';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(scooter.position.x-sw/2-3,footY-sh-3,sw+6,sh+6);ctx.restore();}
  }
  maricarmenWalkTest.disabled=sceneIds[scene]!=='juans-garden'||!!maricarmen.walkPreview;
  reyesLingerieWalkTest.disabled=sceneIds[scene]!=='ferri-exterior'||!runtimeSceneActors.load('ferri-exterior').some(actor=>actor.def.id==='reyes'&&!actor.hidden);
@@ -824,7 +826,14 @@ function beginInteraction(hit,isKey){
  if(!walking)interactionSession.complete()
  else say('Juan walks over to '+hit.name+'…');
 }
-c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
+let scooterDrag=null,suppressSceneClick=false;
+function sceneCanvasPoint(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*540/r.height}}
+function parkedScooterBounds(def){if(!def?.scooter?.present||!parkedPatinete.complete||!parkedPatinete.naturalWidth)return null;const p=def.scooter.position,sh=220*characterScale(p.y),sw=sh*(parkedPatinete.naturalWidth/parkedPatinete.naturalHeight);return{x:p.x-sw/2,y:p.y-sh,width:sw,height:sh}}
+c.addEventListener('pointerdown',e=>{const def=currentSceneDefinition();if(!def?.scooter?.present||sceneIds[scene]!=='cerveceria-101-exterior')return;const p=sceneCanvasPoint(e),b=parkedScooterBounds(def);if(!b||p.x<b.x-10||p.x>b.x+b.width+10||p.y<b.y-10||p.y>b.y+b.height+10)return;scooterDrag={pointerId:e.pointerId,start:p,origin:{position:{...def.scooter.position},approach:{...def.scooter.approach}},moved:false};c.setPointerCapture(e.pointerId);c.style.cursor='grabbing';e.preventDefault()});
+c.addEventListener('pointermove',e=>{if(!scooterDrag||scooterDrag.pointerId!==e.pointerId)return;const def=currentSceneDefinition(),p=sceneCanvasPoint(e),dx=p.x-scooterDrag.start.x,dy=p.y-scooterDrag.start.y;if(Math.abs(dx)+Math.abs(dy)>1)scooterDrag.moved=true;def.scooter.position.x=Math.max(0,Math.min(960,scooterDrag.origin.position.x+dx));def.scooter.position.y=Math.max(0,Math.min(540,scooterDrag.origin.position.y+dy));def.scooter.approach.x=Math.max(0,Math.min(960,scooterDrag.origin.approach.x+dx));def.scooter.approach.y=Math.max(0,Math.min(540,scooterDrag.origin.approach.y+dy));hoverName.textContent='Juan’s patinete · '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y);hoverName.style.display='block';return});
+c.addEventListener('pointerup',e=>{if(!scooterDrag||scooterDrag.pointerId!==e.pointerId)return;const changed=scooterDrag.moved;scooterDrag=null;c.style.cursor='';if(changed){suppressSceneClick=true;scenePublishStatus('Patinete moved · saving parking and approach position…');scheduleSceneDraftAutosave();setTimeout(()=>{suppressSceneClick=false},0)}});
+c.addEventListener('pointercancel',e=>{if(scooterDrag?.pointerId===e.pointerId){scooterDrag=null;c.style.cursor='';scenePublishStatus('Patinete placement cancelled.')}});
+c.addEventListener('pointermove',e=>{if(scooterDrag)return;const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height,name=objectAt(mx,my);if(!name){hoverName.style.display='none';return}hoverName.textContent=name;hoverName.style.display='block';hoverName.style.left=Math.min(r.width-110,Math.max(4,e.clientX-r.left+12))+'px';hoverName.style.top=Math.min(r.height-30,Math.max(4,e.clientY-r.top+12))+'px'});
 c.addEventListener('pointerleave',()=>{hoverName.style.display='none'});
 c.addEventListener('contextmenu',e=>{
  e.preventDefault();
@@ -835,6 +844,7 @@ c.addEventListener('contextmenu',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
+if(suppressSceneClick){suppressSceneClick=false;return}
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const pickup=(sceneRegistry.get(sceneIds[scene])?.pickups||[]).find(item=>item.id==='brass-key'),keyHit=pickup&&runtimeSceneActions.isPickupAvailable(sceneIds[scene],pickup,{flags,isOpen:isLabSceneObjectOpen})&&mx>=pickup.position.x&&mx<=pickup.position.x+pickup.size.width&&my>=pickup.position.y&&my<=pickup.position.y+pickup.size.height?labPickupHit(pickup):null;
 const runtimeActorHit=runtimeSceneActors.hitTest(sceneIds[scene],mx,my,characterScale);const hit=runtimeActorHit||keyHit||hotspots[scene].filter(o=>hotspotContains(o,mx,my)).sort((a,b)=>(a.w*a.h)-(b.w*b.h))[0];
