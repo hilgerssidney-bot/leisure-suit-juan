@@ -3864,3 +3864,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Activation commit: `9957d586`.
 - Important QA qualification: GitHub Pages deploy succeeded for the preceding code/test commits, but the latest Scene Lab validation run for `c8378e25` still failed 5 tests (4 existing unrelated runtime/patinete/José assertions plus the stale scene count assertion, which was corrected in that commit). The activation itself is a catalog status change; it is not evidence that visual/browser path testing or uploaded-asset readback has passed. Verify actual scene rendering and walk routes in Scene Lab/game next.
 - Performance-night background remains reserved for the future meeting/game milestone TBD; activation does not enable performance mode.
+
+
+## Draggable Cervecería 101 scooter placement in Scene Lab — 31 Dec 2026
+
+- Added direct canvas drag placement for the parked patinete on `cerveceria-101-exterior` in Scene Lab (`scene-lab.html`, commit `6b5773dd`). Drag the visible parked scooter to move it. Its authored `scooter.position` updates in 960x540 scene coordinates; the `scooter.approach` point moves by the same delta so Juan's parking approach remains aligned.
+- Added a gold dashed selection outline while rendering the scooter in the Cervecería exterior Scene Lab preview.
+- Cloudflare scene draft autosave now includes `worldLocation` and `scooter`, verifies scooter read-back, and reloads saved scooter coordinates after scene refresh. PUBLISH ALL SCENE CHANGES sends the same scooter metadata into the published gameplay record.
+- Added a Scene Lab regression test for drag, approach-point movement, autosave/readback and reload hydration (`c5af80e5`).
+- Needs user browser QA: open Cervecería 101 Exterior in Scene Lab, drag the scooter to the desired parking location, confirm the status reports Cloudflare verification, refresh, and confirm the scooter remains there. Then use PUBLISH ALL SCENE CHANGES to publish the final placement. Do not claim browser-tested until user confirms.
