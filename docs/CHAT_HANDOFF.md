@@ -4051,3 +4051,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause: test-mode setup read `sceneIds` immediately after navigator construction, but the `const sceneIds` declaration appeared later in the script. This triggered the temporal-dead-zone ReferenceError before gameplay startup.
 - Moved the complete Scene Lab test-mode setup block to immediately after the `sceneIds` declaration. It still runs before gameplay input and renderer startup, and retains selected-scene spawn plus full temporary inventory/card setup.
 - Added regression assertion that the `sceneIds` declaration precedes `sceneLabTestParams` initialization. Pages deployment and validation must be checked before launcher retest.
+
+
+## Scooter action normalization and inventory tray height — 31 Dec 2026
+
+- User reports that tapping the Cervecería scooter still produces the generic “That does not seem to open” response after the first Worker production deployment.
+- Hardened the interaction entry point: when the canonical patinete hotspot is clicked with USE, OPEN or CLOSE active, the handler normalizes the action to USE, updates the action HUD/highlight, and immediately dispatches to the patinete runtime before generic object handling. The performAction guard also accepts the normalized scooter action. Other objects' OPEN/CLOSE behaviour is unchanged.
+- Reduced the inventory tray (`#inventory`) height by exactly 10 CSS pixels using `calc(53% - 10px)`; its top, width, horizontal scroll and item sizing remain unchanged.
+- Added regression assertions for scooter action normalization and inventory tray height. This commit is newer than the last Cloudflare Worker production deployment and must be deployed to the Worker before the live game reflects it. No claim of live fix until a new Worker deployment succeeds and user retests.
