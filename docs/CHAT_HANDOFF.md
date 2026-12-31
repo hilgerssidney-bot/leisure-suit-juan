@@ -4150,3 +4150,9 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 ## Inventory tray width adjustment — 31 Dec 2026
 
 - User requested inventory container width 28.5%. Updated `#inventory` width from 27.5% to 28.5%; retained its lowered top position, height, item sizing and smooth image rendering. Commit `01563352091e753e6dfbe52520aa8019ae53fce9`.
+
+
+## Inventory tray fixed-pixel geometry — 31 Dec 2026
+
+- User rejected percentage sizing for the inventory tray. Replaced its percentage geometry with equivalent fixed pixel values in the 1672×237 authored controls-panel coordinate space: left 1074px, top 77px (includes 20px downward adjustment), width 476px (equivalent to 28.5% of 1672px), height 105px. Item sizing and smooth image rendering are unchanged. Commit `a2c43dc54c94b7de208028dd7ebdd322d080d49f`.
+- Note: because `#controls` itself is responsive, verify that fixed CSS pixels align with the rendered panel at the target game size; if scaling is required, use a transform/scale-aware coordinate layer rather than reverting to independent percentage placement.
