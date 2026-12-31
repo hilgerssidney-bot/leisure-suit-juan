@@ -22,7 +22,7 @@ test('USE on the authored rental patinete starts the real card-backed journey',(
 test('production journey retains transit stages and uses the universal 85 percent ride scale',()=>{
  assert.match(source,/LSJPatineteTravel\.TRANSIT_STAGES/);
  assert.match(source,/getRideScale=\(\)=>0\.85/);
- assert.match(source,/const rideScale=Number\.isFinite\(this\.getRideScale\(\)\)\?this\.getRideScale\(\):0\.65;/);
+ assert.match(source,/this\.sceneRideScale=this\.readSceneRideScale\(scene\)/);
  assert.match(html,/getRideScale:\(\)=>0\.85/);
  assert.match(html,/patineteRideAnimation\.setScale\(0\.85\)/);
  assert.match(source,/this\.ride\.setScale\(rideScale\)/);
