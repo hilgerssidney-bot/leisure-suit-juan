@@ -4137,3 +4137,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User clarified inventory item icon size was correct and must not change. The inventory tray container was positioned too high, causing item art to overlap Save/Load controls, and its right edge intruded into the next/scroll button lane.
 - Updated only `#inventory` geometry in `index.html`: top moved down 20px (`calc(24% + 20px)`), width reduced from 30.3% to 27.5%, and container height adjusted from `calc(53% - 10px)` to `calc(53% - 20px)`. Individual `.item-btn` sizing and icon rendering are unchanged. Existing arrow positions unchanged, now have a clear right-side lane.
 - Commit: `d3d2305e3a28997d5fd714b5f2c4df7faa79988c`. Visual QA at desktop/mobile still required.
+
+
+## Inventory icon smoothing — 31 Dec 2026
+
+- User reports inventory item art appears jagged/not smoothly rendered. Item size and position are correct and must remain unchanged.
+- Root cause in `index.html`: `.item-btn img` explicitly forced `image-rendering:pixelated`, which preserves hard pixel edges when the inventory source art is scaled to its CSS box.
+- Changed only this property to `image-rendering:auto`; retained width, height, object-fit, filter and all layout geometry. Commit `1ae5c38ecb4a7321b332580af2e6d2e9197ce4fe`.
+- Visual QA still required after Pages deployment, particularly on mobile high-DPI screens.
