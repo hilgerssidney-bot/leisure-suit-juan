@@ -124,16 +124,21 @@ test('Cervecería 101 exterior and interior drafts have reciprocal walkable door
   assert.equal(exterior.performanceBackground.src,'assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png');
   assert.equal(exterior.performanceBackground.activation,'future-meeting-milestone-tbd');
   assert.equal(interior.background.src,'assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png');
-  assert.ok(exterior.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x<100));
+  assert.ok(exterior.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x===120),'arrival remains on the left but clears the left planter');
   assert.ok(exterior.scooter.position.x>750,'the patinete parking position remains on the right');
   assert.ok(exterior.exits.some(exit=>exit.destinationSceneId===interior.id&&exit.targetEntryPointId==='from-exterior'));
   assert.ok(interior.exits.some(exit=>exit.destinationSceneId===exterior.id&&exit.targetEntryPointId==='from-interior'));
-  assert.equal(interior.entryPoints.find(point=>point.id==='from-exterior').x,150);
+  assert.equal(interior.entryPoints.find(point=>point.id==='from-exterior').x,200,'interior spawn clears the left barrel obstacle');
   assert.ok(interior.hotspots.some(hit=>hit.id==='cerveceria-bar-counter'&&hit.approach.length>=2));
   assert.ok(interior.hotspots.some(hit=>hit.id==='cerveceria-bar-stools'));
   const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
   for(const scene of [exterior,interior])assert.ok(navigator.isWalkable(scene,scene.entryPoints[0]),scene.id+' entry point is walkable');
-  assert.ok(navigator.findPath(interior,interior.entryPoints[0],{x:620,y:430}).length>0,'Juan can reach the bar approach area');
+  assert.ok(navigator.findPath(interior,interior.entryPoints[0],{x:425,y:430}).length>0,'Juan can reach the left bar approach');
+  assert.ok(navigator.findPath(interior,interior.entryPoints[0],{x:620,y:430}).length>0,'Juan can reach the central bar approach');
+  assert.ok(navigator.findPath(interior,interior.entryPoints[0],{x:760,y:430}).length>0,'Juan can reach the right bar approach');
+  assert.ok(navigator.findPath(exterior,exterior.entryPoints[0],{x:470,y:455}).length>0,'Juan can reach the terrace entrance');
+  assert.ok(navigator.findPath(exterior,exterior.entryPoints[0],{x:285,y:455}).length>0,'Juan can reach the meeting table');
+  assert.ok(navigator.findPath(exterior,exterior.entryPoints[0],exterior.scooter.approach).length>0,'Juan can reach the parked scooter');
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
