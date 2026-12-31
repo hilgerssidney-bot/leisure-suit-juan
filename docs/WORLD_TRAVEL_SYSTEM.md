@@ -600,14 +600,14 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 
 - Scooter arrivals must not assume a fixed offset from the authored parking approach is walkable. The runtime now resolves the preferred dismount position through the destination scene's `SceneNavigator.findNearestWalkable` using Juan's 12 px collision radius.
 - If that preferred point is blocked, the nearest safe walkable point is used; the destination arrival anchor is the fallback search origin. If no safe point exists, the runtime reports a clear arrival error rather than leaving Juan embedded in an obstacle.
-- Cervecería 101 exposed the issue: its preferred arrival x-coordinate (approach.x - 55 = 735) lies on the left edge of the scooter bollard obstacle (x=700..735), so Juan's collision footprint overlaps it. This change keeps the authored scooter and obstacle geometry unchanged.
+- Earlier Cervecería notes about a scooter-bollard collision polygon are superseded: the bollards have been removed from the scene artwork and must not remain as invisible collision geometry. The preferred dismount point (735,470) is expected to be walkable.
 
 
 ## Scooter arrival and dismount continuity — 31 Dec 2026
 
 - Fixed the two-stage placement mismatch reported during Cervecería 101 scooter travel. The riding overlay previously stopped at the destination's left arrival anchor, then the dismount handler teleported Juan to a fixed offset beside the parked scooter. The normal gameplay completion callback then placed him again, causing a visible skip and allowing the blocked offset to override the earlier safe-placement fix.
 - The arrival animation now travels across the destination scene to the collision-aware safe dismount point beside its parked scooter. The dismount overlay and normal gameplay player both use that same resolved point, calculated by the scene navigator with Juan's 12 px collision radius.
-- The destination scene's authored scooter, approach point, bollards and entry point are unchanged. Added regression coverage for arrival target, shared dismount position and navigator injection.
+- The destination scene's authored scooter, approach point and entry point remain unchanged. The obsolete bollard collision polygon has since been removed; tests now assert the preferred dismount point is walkable. Added regression coverage for arrival target, shared dismount position and navigator injection.
 - Browser QA is still required to confirm the visible arrival/dismount animation in the hosted game. No Cloudflare Worker production deployment was requested or performed.
 
 
@@ -624,3 +624,11 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - USE on the canonical rental-patinete now starts the patinete runtime directly. The runtime obtains a collision-aware route from the active SceneNavigator for both the walk to the authored scooter approach and the final movement to the scooter parking position.
 - Added regression coverage for the direct USE handoff and walkable routes from the Cervecería arrival entry to approach and from approach to parked scooter. Scooter, parking, approach and bollard coordinates remain unchanged.
 - Automated checks and hosted browser QA are required before considering the mount flow verified. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería 101 obsolete bollard collision removal — 31 Dec 2026
+
+- User confirmed the scooter bollards had already been removed from the Cervecería 101 exterior artwork. The canonical scene data still contained an invisible collision polygon named `cerveceria-right-scooter-bollards`, which did not match the current artwork.
+- Removed only that obsolete collision polygon. The building/wall and left planter collision geometry, scooter placement, approach point, hotspot and walkable floor remain unchanged.
+- Updated navigation regression coverage to assert that no bollard collision polygon remains and that the preferred scooter dismount position (735,470) is walkable for Juan's 12 px collision radius.
+- The scooter-specific USE bypass and navigator-based boarding path remain in place. Browser QA and current workflow results must be checked before calling the hosted fix complete.
