@@ -34,7 +34,7 @@ test('production journey retains transit stages and uses the universal 85 percen
  assert.match(source,/onArrival:p=>this\.arrival\(p\)/);
  assert.match(source,/querySelectorAll\?\.\('\.patinete-game-layer'\)/);
  assert.match(source,/this\.ride=null;this\.parked=null/);
- assert.match(source,/setPlayer\(\{x:r\.plan\.arrival\.anchor\.x-55,y:r\.plan\.arrival\.anchor\.y,facing:'right'\}\)/);
+ assert.match(source,/finalPosition=this\.dismountPosition/);
 });
 
 test('production ride renderer anchors the approved v05 frames to their shared wheel baseline',()=>{
@@ -88,8 +88,8 @@ test('destination Reyes respects the live scene actor hidden state during scoote
 
 test('Cervecería scooter USE bypasses generic hotspot approach planning and runtime walks via SceneNavigator paths',()=>{
  assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/);
- assert.match(html,/getWalkPath:\\(sourceScene,from,to\\)=>navigator\\.findPath\\(sourceScene,from,to,\\{actorRadius:12\\}\\)/);
- assert.match(source,/onApproach:done=>this\\.animateAlongPath\\(scooter\\.approach\\.x,scooter\\.approach\\.y,done\\)/);
- assert.match(source,/this\\.animateAlongPath\\(mountX,mountY/);
+ assert.match(html,/getWalkPath:\(sourceScene,from,to\)=>navigator\.findPath\(sourceScene,from,to,\{actorRadius:12\}\)/);
+ assert.match(source,/onApproach:done=>this\.animateAlongPath\(scooter\.approach\.x,scooter\.approach\.y,done\)/);
+ assert.match(source,/this\.animateAlongPath\(mountX,mountY/);
  assert.match(source,/No walkable route to the patinette/);
 });
