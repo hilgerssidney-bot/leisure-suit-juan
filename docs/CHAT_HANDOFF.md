@@ -3907,3 +3907,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Fixed the mount transition in `js/scene/patinete-game-runtime.js` (commit `5554014`). After Juan reaches the authored `scooter.approach` point, the mounting sequence now animates him with the existing walking movement to the authored `scooter.position` before switching to the mounted ride frames. The mounted ride therefore starts from the same scene-authored position as the parked scooter instead of snapping Juan there at mount-animation start.
 - The two-second mounted pose hold remains unchanged. The approach point remains independently authored; changing the scooter position in Scene Lab changes the destination of the mount movement when that scene data is published.
 - Automated/browser validation has not yet been confirmed. Check the commit's CI and perform visual QA in the game before calling the transition fully verified.
+
+
+## Cervecería 101 world-registry startup error — 31 Dec 2026
+
+- User screenshot showed startup stopping at 0% with `ENGINE ERROR: Uncaught Error: Patinete world data: cerveceria-101-interior.worldLocation.connections[0] references unknown target location cerveceria-101-exterior`.
+- Root cause confirmed: `scene-world-index.js` resolves `worldLocation.connections[].to` against `worldLocation.id` values, not scene IDs. The exterior scene ID is `cerveceria-101-exterior`, but its actual world location ID is `cerveceria-101`. The interior return connection incorrectly used the scene ID.
+- Corrected `data/scenes/scenes.js` so the interior connection targets world location `cerveceria-101`, retaining target entry point `from-interior` and walk travel mode. Commit: `a633bdae`.
+- This fixes the invalid world-registry reference at source. Verify the Pages deployment and reload the game to confirm the startup error is gone and the interior-to-exterior walking exit works. No Cloudflare Worker production deployment is required for this static source correction.
