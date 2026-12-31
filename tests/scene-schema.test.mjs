@@ -130,6 +130,8 @@ test('Cervecería 101 exterior and interior drafts have reciprocal walkable door
   assert.equal(exterior.worldLocation.id,'cerveceria-101');
   assert.equal(exterior.worldLocation.scooterAccess,true);
   assert.equal(exterior.scooter.id,'rental-patinete','Cervecería uses the single canonical world patinete, not a second local scooter identity');
+  assert.ok(exterior.hotspots.some(hit=>hit.id===exterior.scooter.id&&hit.verbs.includes('USE')),'Cervecería visible scooter hotspot must use the canonical runtime interaction ID');
+  assert.ok(exterior.objects.some(object=>object.id===exterior.scooter.id),'Cervecería scooter scene object must share the canonical interaction ID');
   for(const scene of scenes.filter(item=>item.scooter?.present)) assert.equal(scene.scooter.id,'rental-patinete',scene.id+' references the one canonical rental patinete');
   assert.deepEqual(JSON.parse(JSON.stringify(exterior.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(interior.worldLocation.scooterAccess,false,'the indoor bar remains outside the scooter network');
