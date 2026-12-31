@@ -148,3 +148,13 @@ test('patinete walk path recovers from a blocked exact start and resolves a safe
 test('Scene Lab Parked Patinette hotspot name is canonicalized to scooter runtime ID',()=>{
  assert.match(html,/\/patinet\{1,2\}e\/i\.test\(hit\.name\|\|''\)/);
 });
+
+test('destination scene assets preload during transit and are reused at scene transition',()=>{
+ const bridge=fs.readFileSync(new URL('../js/scene/patinete-runtime-bridge.js',import.meta.url),'utf8');
+ assert.match(bridge,/onTransitScene\(\{stage,index,total:stages\.length,plan,destination,complete:/);
+ assert.match(source,/if\(p\.destination\)this\.preloadDestination\(p\.destination\)\.catch\(error=>this\.fail\(error\)\)/);
+ assert.match(source,/preloadDestination\(destination\)/);
+ assert.match(source,/const preloaded=await this\.preloadDestination\(p\.destination\)/);
+ assert.match(source,/this\.backgrounds\.push\(preloaded\.background\)/);
+ assert.doesNotMatch(source,/async transitionToDestination\(p\)\{[\s\S]{0,800}const destinationBackground=this\.load/);
+});
