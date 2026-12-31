@@ -129,6 +129,8 @@ test('Cervecería 101 exterior and interior drafts have reciprocal walkable door
   assert.ok(exterior.scooter.position.x>750,'the patinete parking position remains on the right');
   assert.equal(exterior.worldLocation.id,'cerveceria-101');
   assert.equal(exterior.worldLocation.scooterAccess,true);
+  assert.equal(exterior.scooter.id,'rental-patinete','Cervecería uses the single canonical world patinete, not a second local scooter identity');
+  for(const scene of scenes.filter(item=>item.scooter?.present)) assert.equal(scene.scooter.id,'rental-patinete',scene.id+' references the one canonical rental patinete');
   assert.deepEqual(JSON.parse(JSON.stringify(exterior.worldLocation.connections)),[{to:'outside-juans-garden',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false},{to:'ferri',entryPointId:'patinete-arrival',travelMode:'scooter',requiresDiscovery:false}]);
   assert.equal(interior.worldLocation.scooterAccess,false,'the indoor bar remains outside the scooter network');
   assert.ok(exterior.exits.some(exit=>exit.destinationSceneId===interior.id&&exit.targetEntryPointId==='from-exterior'));
