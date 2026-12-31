@@ -130,3 +130,9 @@ test('Scene Lab launches the playable game at the selected scene with isolated s
  assert.match(html,/flags\.sergioCardIssued=true/);
  assert.match(html,/flags\.patineteCredits=25/);
 });
+
+test('Cervecería scooter hit detection prioritizes canonical scene hotspot bounds',()=>{
+ assert.match(html,/function hitAt\(mx,my\)\{if\(sceneIds\[scene\]==='cerveceria-101-exterior'\)/);
+ assert.match(html,/scooterHotspot=canonicalScene\?\.hotspots\?\.find\(h=>h\.id===canonicalScene\?\.scooter\?\.id\)/);
+ assert.match(html,/return \{id:canonicalScene\.scooter\.id,name:scooterHotspot\.name/);
+});
