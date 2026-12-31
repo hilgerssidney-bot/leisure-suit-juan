@@ -43,7 +43,7 @@ test('canonical action IDs survive runtime hotspot adaptation',()=>{
 test('runtime consumes canonical hotspots for every registered scene',()=>{
  for(const scene of scenes){
   const result=adapter.buildRuntimeHotspots(scene.id,scene);
-  assert.equal(result.length,scene.hotspots.length,scene.id);
+  assert.equal(result.length,scene.hotspots.length+(scene.scooter?.present&&!scene.hotspots.some(h=>h.id===scene.scooter.id||/patinet{1,2}e/i.test(h.name||''))?1:0),scene.id);
   result.forEach((hotspot,index)=>{
    const source=scene.hotspots[index];
    assert.equal(hotspot.canonicalId,source.id);
@@ -138,4 +138,24 @@ test('bedroom door hotspot retains explicit key-use and OPEN action metadata',()
  assert.equal(door.actions.OPEN,'open-bedroom-door');
  assert.equal(door.itemActions['Brass key'],'bedroom-door-transition');
  assert.deepEqual(JSON.parse(JSON.stringify(door.approach)),[{x:780,y:470},{x:780,y:510}]);
+});
+
+test('a physically present scooter automatically creates a canonical clickable hotspot without a manual hotspot',()=>{
+ const cerveceria=scenes.find(s=>s.id==='cerveceria-101-exterior');
+ const noManualHotspot={...cerveceria,hotspots:cerveceria.hotspots.filter(h=>h.id!==cerveceria.scooter.id)};
+ const hotspots=adapter.buildRuntimeHotspots('cerveceria-101-exterior',noManualHotspot);
+ const scooter=hotspots.find(h=>h.id==='rental-patinete');
+ assert.ok(scooter,'scooter hotspot is generated from scooter data');
+ assert.equal(scooter.source,'scene-scooter');
+ assert.equal(scooter.canonicalId,'rental-patinete');
+ assert.deepEqual([scooter.x,scooter.y,scooter.w,scooter.h],[685,350,300,170]);
+ assert.deepEqual(JSON.parse(JSON.stringify(scooter.approach)),[{x:790,y:470},{x:890,y:475}]);
+ assert.deepEqual(JSON.parse(JSON.stringify(scooter.verbs)),['LOOK','USE']);
+ assert.equal(adapter.hitTest(hotspots,835,465).id,'rental-patinete');
+});
+test('a scene without a physically present scooter does not get a generated scooter hotspot',()=>{
+ const cerveceria=scenes.find(s=>s.id==='cerveceria-101-exterior');
+ const noScooter={...cerveceria,scooter:{...cerveceria.scooter,present:false},hotspots:cerveceria.hotspots.filter(h=>h.id!==cerveceria.scooter.id)};
+ const hotspots=adapter.buildRuntimeHotspots('cerveceria-101-exterior',noScooter);
+ assert.equal(hotspots.some(h=>h.id==='rental-patinete'),false);
 });
