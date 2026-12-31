@@ -598,7 +598,7 @@ function useInventoryItem(item,hit){
  }
  sayLook('Juan tries '+item+' on '+hit.name+'. “Nope. That combination is not going to help anyone.”');
 }
-function canonicalPatineteHit(hit){const sceneId=sceneIds[scene],sceneDef=sceneRegistry.get(sceneId),canonicalId=LSJSceneData.find(def=>def.id===sceneId)?.scooter?.id;if(!hit||sceneId!=='cerveceria-101-exterior'||!sceneDef?.scooter?.present||!canonicalId)return hit;const isPatinete=hit.id===canonicalId||hit.id==='cerveceria-patinete'||/patinete/i.test(hit.name||'');return isPatinete?{...hit,id:canonicalId}:hit;}
+function canonicalPatineteHit(hit){const sceneId=sceneIds[scene],sceneDef=sceneRegistry.get(sceneId),canonicalId=LSJSceneData.find(def=>def.id===sceneId)?.scooter?.id;if(!hit||sceneId!=='cerveceria-101-exterior'||!sceneDef?.scooter?.present||!canonicalId)return hit;const isPatinete=hit.id===canonicalId||hit.id==='cerveceria-patinete'||/patinet{1,2}e/i.test(hit.name||'');return isPatinete?{...hit,id:canonicalId}:hit;}
 function beginInteraction(hit,isKey){
  hit=canonicalPatineteHit(hit);
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
