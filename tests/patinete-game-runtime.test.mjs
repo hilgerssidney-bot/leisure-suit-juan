@@ -90,8 +90,11 @@ test('destination Reyes respects the live scene actor hidden state during scoote
 test('Cervecería scooter USE bypasses generic hotspot approach planning and runtime walks via SceneNavigator paths',()=>{
  assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/,'USE bypasses generic hotspot approach planning for the patinete');
  assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{/,'the action dispatcher routes USE into the patinete runtime');
- assert.match(html,/legacyPatineteId=live\.id==='cerveceria-101-exterior'&&hotspot\.id==='cerveceria-patinete'/,'stale published Cervecería hotspot IDs are normalized to the scene scooter ID');
- assert.match(html,/legacyPatineteId&&live\.scooter\?\.present\?\{\.\.\.hotspot,id:live\.scooter\.id\}:hotspot/);
+ assert.match(html,/canonicalScooterId=def\.scooter\?\.id/,'published scooter IDs are reset to the canonical GitHub scene identity');
+ assert.match(html,/live\.scooter=\{\.\.\.live\.scooter,id:canonicalScooterId\}/);
+ assert.match(html,/hotspot\.id==='cerveceria-patinete'\|\|hotspot\.id===published\.scooter\?\.id\|\|\/patinete\/i\.test\(hotspot\.name\|\|'\'\)/,'stale published scooter hotspot identities are normalized');
+ assert.match(html,/function canonicalPatineteHit\(hit\)/,'the click dispatcher canonicalizes the Cervecería scooter hit before action routing');
+ assert.match(html,/hit=canonicalPatineteHit\(hit\);/);
  assert.match(html,/getWalkPath:\(sourceScene,from,to\)=>navigator\.findPath\(sourceScene,from,to,\{actorRadius:12\}\)/);
  assert.match(source,/onApproach:done=>this\.animateAlongPath\(scooter\.approach\.x,scooter\.approach\.y,done\)/);
  assert.match(source,/this\.animateAlongPath\(mountX,mountY/);
