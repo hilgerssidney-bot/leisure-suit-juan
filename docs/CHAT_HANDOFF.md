@@ -4115,3 +4115,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User clarified the mounted scooter navigation should show only locations Juan can travel to. The current location must not be shown in the navigation header or repeated in the destination list.
 - `js/scene/patinete-navigation.js` now always labels the header `CHOOSE YOUR DESTINATION` and no longer renders `CURRENT LOCATION · <name>`. The source location remains in the navigation model for internal context only; the destination list is still populated by `TravelManager.destinations()` / `WorldRegistry.getAvailableDestinations()` and therefore remains limited to authored available connections.
 - Added regression test confirming the current-location label is absent. Commits: `62d0b1a` (navigation UI), `687188f` (test).
+
+## Scooter destination preload overlaps transit animation — 31 Dec 2026
+
+- User requested destination preloading to happen while the scooter transit scene is playing, rather than waiting until transit ends and then loading the destination.
+- `PatineteRuntimeBridge.runTransitStage()` now supplies the selected destination to the transit callback. At the start of the transit animation, `PatineteGameRuntime.transit()` begins a single shared preload promise for destination background and enabled Reyes idle sprite; it also resolves destination rider scale metadata.
+- `transitionToDestination()` awaits/reuses the same preload promise and no longer starts a fresh load after transit. Transit visuals continue while assets load; final scene switch occurs once ready. No transit-stage path is changed.
+- Regression test added in `tests/patinete-game-runtime.test.mjs`; implementation and world-travel documentation updated. Commits: `5a664c9` bridge, `44f5dd0` runtime, `2be4580` test, `a56d425` world travel docs. Pending handoff commit, workflow validation and deployment.
