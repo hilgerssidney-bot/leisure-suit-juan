@@ -3952,3 +3952,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Updated scooter arrival completion to ask the destination `SceneNavigator` for the nearest walkable point around the preferred dismount position, using actorRadius 12. The destination arrival anchor is the fallback search origin; if neither yields a safe position, the callback raises a clear error instead of silently trapping Juan.
 - Added regression assertions proving the old Cervecería position is blocked and the resolved dismount position is walkable. No obstacle, scooter, approach or scene artwork coordinates changed.
 - Commit/CI/Pages deployment and live browser QA pending. No Cloudflare Worker production deployment is needed or authorized for this static runtime correction.
+
+
+## Scooter arrival and dismount continuity — 31 Dec 2026
+
+- User reported that scooter arrival animation stopped at the left side then Juan snapped to the right, and dismount left him stuck/twitching.
+- Root cause: arrival animated only to the destination arrival anchor. The dismount handler then teleported the overlay to scooter approach x minus 55, and completion reset the normal player to arrival anchor x minus 55. The index completion callback subsequently resolved another safe parking position. These competing placements caused the visible snap and the blocked Cervecería dismount coordinate.
+- Runtime now receives getSafeDismountPosition from the main scene navigator. Arrival animation travels to the same collision-aware safe point used by dismount and normal player placement. This keeps the final visual position and gameplay coordinates aligned.
+- Runtime changes: 2e3e47432782c2af1c12ffce2169780a35235233; index integration: 06f72987e7cae64c54475b3deb79712cd52f2424; regression test and documentation commits follow.
+- Automated workflow and hosted browser QA pending. No Cloudflare Worker production deployment was requested or performed.
