@@ -136,3 +136,9 @@ test('Cervecería scooter hit detection prioritizes canonical scene hotspot boun
  assert.match(html,/scooterHotspot=canonicalScene\?\.hotspots\?\.find\(h=>h\.id===canonicalScene\?\.scooter\?\.id\)/);
  assert.match(html,/return \{id:canonicalScene\.scooter\.id,name:scooterHotspot\.name/);
 });
+
+test('patinete walk path recovers from a blocked exact start and resolves a safe target',()=>{
+ assert.match(html,/getWalkPath:\(sourceScene,from,to\)=>\{const start=navigator\.isWalkable\(sourceScene,from,12\)\?from:navigator\.findNearestWalkable\(sourceScene,from,\{actorRadius:12,maxRadius:96\}\)/);
+ assert.match(html,/const target=navigator\.findNearestWalkable\(sourceScene,to,\{actorRadius:12,maxRadius:96\}\)/);
+ assert.match(html,/return route\.length\?route:/);
+});
