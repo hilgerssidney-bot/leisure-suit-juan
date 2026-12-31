@@ -3892,3 +3892,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Removed the scene-ID restriction. Any scene with a present scooter can now drag the parked scooter, and its approach point moves with it. Existing Cloudflare draft autosave/readback and publish payload apply across scenes.
 - Commits: `663bf3d6` (fix), `04a66956` (regression test).
 - Awaiting CI and Pages deployment. User should open Outside Juan's Garden in Scene Lab, drag the scooter, then refresh to confirm Cloudflare persistence. Do not claim browser QA until confirmed.
+
+
+## Ferri exterior scooter drag target follow-up — 31 Dec 2026
+
+- User reports the parked scooter outside Ferri still cannot be dragged, although the scene-agnostic pointer handler is present.
+- Confirmed `ferri-exterior` has `scooter.present: true` and a valid parked patinete definition. The generic handler now permits it, so there is no remaining scene-ID restriction.
+- Hardened hit testing for the visible sprite: `parkedScooterBounds()` now adds a generous 22% horizontal / 16% vertical (minimum 24/20 scene px) drag margin. Added `touch-action:none` to the scene canvas to prevent mobile browser panning from cancelling pointer drags.
+- Commits: `e6e3283b` (hit target/touch handling), `b4ead70f` (regression test).
+- Needs deployment and user QA specifically on Ferri exterior. The earlier generic drag commit did not establish the Ferry fix from browser testing; confirm user can grab the scooter body/wheels and drag it, then refresh to confirm save.
