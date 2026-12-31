@@ -12,7 +12,7 @@ const scenes=context.window.LSJSceneData;
 
 test('canonical scene data registers and validates',()=>{
   const registry=new SceneRegistry();
-  assert.equal(scenes.length,6,'four active Villena scenes plus the two Ferri draft scenes');
+  assert.equal(scenes.length,8,'four active Villena scenes, two Ferri scenes and two Cervecería 101 drafts');
   assert.equal(scenes.some(scene=>scene.id==='el-pirata'),false,'El Pirata is fully removed from the canonical scene registry');
   for(const scene of scenes)assert.equal(registry.register(scene).id,scene.id);
 });
@@ -112,6 +112,28 @@ test('canonical world-location metadata classifies all scenes and registers only
   assert.ok(ferriInterior.exits.some(exit=>exit.destinationSceneId==='ferri-exterior'));
   assert.equal(ferriInterior.worldLocation.scooterAccess,false);
 
+});
+
+test('Cervecería 101 exterior and interior drafts have reciprocal walkable door routes and authored assets',()=>{
+  const exterior=scenes.find(scene=>scene.id==='cerveceria-101-exterior');
+  const interior=scenes.find(scene=>scene.id==='cerveceria-101-interior');
+  assert.ok(exterior&&interior);
+  assert.equal(SceneRegistry.validate(exterior).length,0);
+  assert.equal(SceneRegistry.validate(interior).length,0);
+  assert.equal(exterior.background.src,'assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Day.png');
+  assert.equal(exterior.performanceBackground.src,'assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png');
+  assert.equal(exterior.performanceBackground.activation,'future-meeting-milestone-tbd');
+  assert.equal(interior.background.src,'assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png');
+  assert.ok(exterior.entryPoints.some(point=>point.id==='patinete-arrival'&&point.x<100));
+  assert.ok(exterior.scooter.position.x>750,'the patinete parking position remains on the right');
+  assert.ok(exterior.exits.some(exit=>exit.destinationSceneId===interior.id&&exit.targetEntryPointId==='from-exterior'));
+  assert.ok(interior.exits.some(exit=>exit.destinationSceneId===exterior.id&&exit.targetEntryPointId==='from-interior'));
+  assert.equal(interior.entryPoints.find(point=>point.id==='from-exterior').x,150);
+  assert.ok(interior.hotspots.some(hit=>hit.id==='cerveceria-bar-counter'&&hit.approach.length>=2));
+  assert.ok(interior.hotspots.some(hit=>hit.id==='cerveceria-bar-stools'));
+  const navigator=new context.window.LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+  for(const scene of [exterior,interior])assert.ok(navigator.isWalkable(scene,scene.entryPoints[0]),scene.id+' entry point is walkable');
+  assert.ok(navigator.findPath(interior,interior.entryPoints[0],{x:620,y:430}).length>0,'Juan can reach the bar approach area');
 });
 
 test('registry rejects duplicate hotspot IDs and invalid bounds',()=>{
