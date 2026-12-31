@@ -2,9 +2,9 @@
 (function(root){
  'use strict';
  class PatineteGameRuntime{
-  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.85,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
+  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.85,getSafeDismountPosition=()=>null,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
-   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
+   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.getSafeDismountPosition=getSafeDismountPosition;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
   readSceneRideScale(scene){const value=scene?.scooter?.riderScale;return Number.isFinite(value)&&value>0&&value<=2?value:0.9;}
   load(path){const image=new Image();image.src=this.assetUrl(path);return image;}
@@ -47,8 +47,8 @@
     onTransitScene:p=>this.transit(p),
     onSceneTransition:p=>this.transitionToDestination(p),
     onArrival:p=>this.arrival(p),
-    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.ride.setScale((this.destinationRideScale??this.readSceneRideScale(destinationScene)??0.9));this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
-    onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.setPlayer({x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y,facing:'right'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
+    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.ride.setScale((this.destinationRideScale??this.readSceneRideScale(destinationScene)??0.9));const preferred={x:this.scooter.approach.x-55,y:this.scooter.approach.y};this.dismountPosition=this.getSafeDismountPosition(destinationScene,preferred)||this.getSafeDismountPosition(destinationScene,p.plan?.arrival?.anchor)||preferred;this.x=this.dismountPosition.x;this.y=this.dismountPosition.y;this.draw();p.complete();},
+    onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);const finalPosition=this.dismountPosition||{x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y};this.setPlayer({x:finalPosition.x,y:finalPosition.y,facing:'left'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
     onError:e=>this.fail(e)
    });
    try{
@@ -94,7 +94,7 @@
   }
   arrival(p){
    this.phase='arrival';this.ride.setScale(this.destinationRideScale??0.9);this.stage=null;this.backgroundIndex=this.backgrounds.length-1;this.x=-160;this.y=p.plan.arrival.anchor.y;this.last=0;this.ride.reset();
-   const target=p.plan.arrival.anchor.x;
+   const preferred={x:this.destinationScene?.scooter?.approach?.x-55??p.plan.arrival.anchor.x,y:this.destinationScene?.scooter?.approach?.y??p.plan.arrival.anchor.y};const safe=this.getSafeDismountPosition(this.destinationScene,preferred)||this.getSafeDismountPosition(this.destinationScene,p.plan.arrival.anchor)||preferred;this.dismountPosition=safe;const target=safe.x;this.y=safe.y;
    const tick=now=>{if(!this.active)return;const dt=this.last?Math.min(50,now-this.last):0;this.last=now;this.ride.update(dt);this.x+=.374*dt;this.draw();if(this.x>=target){this.x=target;this.last=0;this.draw();p.complete();return;}this.raf=root.requestAnimationFrame(tick);};
    this.raf=root.requestAnimationFrame(tick);
   }
