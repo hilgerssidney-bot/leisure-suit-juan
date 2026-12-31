@@ -135,6 +135,7 @@ test('Scene Lab launches the playable game at the selected scene with isolated s
 test('Cervecería patinete uses authored sprite-sized hotspot instead of hardcoded parking-bay hit testing',()=>{
  assert.doesNotMatch(html,/function hitAt\\(mx,my\\)\\{if\\(sceneIds\\[scene\\]==='cerveceria-101-exterior'\\)/);
  assert.match(sceneData,/rect\\(\"rental-patinete\",\"Juan's patinete\",585,350,305,185/);
+ assert.match(sceneData,/regions:\[\{x:720,y:435,width:190,height:100\},\{x:785,y:350,width:65,height:100\}\]/);
  assert.doesNotMatch(sceneData,/Patinete parking bay/);
 });
 
