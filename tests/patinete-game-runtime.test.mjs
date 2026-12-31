@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../js/scene/patinete-game-runtime.js',import.meta.url),'utf8');
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const sceneData=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
 test('production runtime loads the canonical patinete host and world index',()=>{
  const window={};
  assert.doesNotThrow(()=>vm.runInNewContext(source,{window}));
@@ -131,10 +132,10 @@ test('Scene Lab launches the playable game at the selected scene with isolated s
  assert.match(html,/flags\.patineteCredits=25/);
 });
 
-test('Cervecería scooter hit detection prioritizes canonical scene hotspot bounds',()=>{
- assert.match(html,/function hitAt\(mx,my\)\{if\(sceneIds\[scene\]==='cerveceria-101-exterior'\)/);
- assert.match(html,/scooterHotspot=canonicalScene\?\.hotspots\?\.find\(h=>h\.id===canonicalScene\?\.scooter\?\.id\)/);
- assert.match(html,/return \{id:canonicalScene\.scooter\.id,name:scooterHotspot\.name/);
+test('Cervecería patinete uses authored sprite-sized hotspot instead of hardcoded parking-bay hit testing',()=>{
+ assert.doesNotMatch(html,/function hitAt\\(mx,my\\)\\{if\\(sceneIds\\[scene\\]==='cerveceria-101-exterior'\\)/);
+ assert.match(sceneData,/rect\\(\"rental-patinete\",\"Juan's patinete\",585,350,305,185/);
+ assert.doesNotMatch(sceneData,/Patinete parking bay/);
 });
 
 test('patinete walk path recovers from a blocked exact start and resolves a safe target',()=>{
