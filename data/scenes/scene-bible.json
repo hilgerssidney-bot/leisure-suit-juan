@@ -50,6 +50,13 @@
       "status": "draft",
       "region": "Villena",
       "environment": "outdoor"
+    },
+    {
+      "id": "cerveceria-101-interior",
+      "name": "Cervecería 101 · Interior",
+      "status": "draft",
+      "region": "Villena",
+      "environment": "indoor"
     }
   ]
 }
