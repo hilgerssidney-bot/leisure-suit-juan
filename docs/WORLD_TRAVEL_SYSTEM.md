@@ -609,3 +609,10 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - The arrival animation now travels across the destination scene to the collision-aware safe dismount point beside its parked scooter. The dismount overlay and normal gameplay player both use that same resolved point, calculated by the scene navigator with Juan's 12 px collision radius.
 - The destination scene's authored scooter, approach point, bollards and entry point are unchanged. Added regression coverage for arrival target, shared dismount position and navigator injection.
 - Browser QA is still required to confirm the visible arrival/dismount animation in the hosted game. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería scooter interaction identity — 31 Dec 2026
+
+- Fixed the visible scooter interaction at Cervecería 101 Exterior. Its scene object and hotspot had the local ID `cerveceria-patinete`, while the production USE handler starts the patinete runtime only for the canonical `rental-patinete` ID. The scooter was visible and authored correctly, but USE never entered the mount/travel flow.
+- Both the Cervecería scooter scene object and hotspot now use `rental-patinete`, matching the scene scooter record and the shared world scooter identity. The hotspot retains LOOK and USE and its existing bounds/approach points are unchanged.
+- Added regression assertions that the scooter record, scene object and USE hotspot share the canonical ID. Browser QA still required; no Cloudflare Worker production deployment was requested or performed.
