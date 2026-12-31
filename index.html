@@ -448,7 +448,7 @@ function performAction(hit,isKey){
  if(patineteInputLocked)return;
  if(dialogueEngine.active)dialogueEngine.end();
  if(verb==='USE'&&hit?.id==='ferri-counter'&&flags.ferriJoseDistractionUsed){sayLook('José has already gone to the stockroom once. Juan has used his one chance.','SYSTEM');return;}
- if(verb==='USE'&&hit?.id==='rental-patinete'){
+ if((verb==='USE'||verb==='OPEN')&&hit?.id==='rental-patinete'){
   patineteGameRuntime.start().catch(error=>sayLook(error.message||'I can\'t use the patinette right now.','SYSTEM'));
   return;
  }
@@ -553,7 +553,7 @@ function useInventoryItem(item,hit){
 }
 function beginInteraction(hit,isKey){
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
- if(verb==='USE'&&hit?.id==='rental-patinete'){performAction(hit,isKey);return}
+ if((verb==='USE'||verb==='OPEN')&&hit?.id==='rental-patinete'){performAction(hit,isKey);return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
  const plan=interactionCoordinator.plan({sceneId:sceneIds[scene],hit,player:{x,y},isCharacter:!!(hit?.id&&hit?.sprite),findPath:makePath});
  if(!plan){for(const id of ['bobi','nigel'])runtimeSceneActors.setPaused(sceneIds[scene],id,false,performance.now());sayLook('Juan cannot find a clear way to get close enough.');return}
