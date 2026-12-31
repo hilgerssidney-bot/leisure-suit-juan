@@ -100,3 +100,12 @@ test('Cervecería scooter USE bypasses generic hotspot approach planning and run
  assert.match(source,/this\.animateAlongPath\(mountX,mountY/);
  assert.match(source,/No walkable route to the patinette/);
 });
+
+
+test('walking exits move Juan to a nearby walkable point before changing scenes',()=>{
+ assert.match(html,/function walkCloserToExit\(exit,complete\)/);
+ assert.match(html,/const cx=b\.x\+b\.width\/2,cy=b\.y\+b\.height\/2,offset=18/);
+ assert.match(html,/navigator\.findNearestWalkable\(sceneRegistry\.get\(sceneIds\[scene\]\),candidate,\{actorRadius:12,maxRadius:60\}\)/);
+ assert.match(html,/walkCloserToExit\(exit,\(\)=>\{if\(!transitionToScene\(exit\.destinationSceneId,exit\.targetEntryPointId/);
+ assert.match(html,/Juan walks closer to the exit/);
+});
