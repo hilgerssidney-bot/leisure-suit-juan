@@ -313,9 +313,40 @@
         rect("cerveceria-background-guests","Two locals enjoying a beer",700,270,190,150,"Two regulars are deep in conversation. They look perfectly content to stay out of Juan's business.",["LOOK"]),
         rect("cerveceria-patinete","Patinete parking bay",790,380,150,145,"A marked parking bay for Juan's patinete, safely out of the terrace's main walking route.",["LOOK","USE"],{approach:[{x:780,y:470},{x:900,y:475}]})
       ],
-      exits:[],
+      exits:[{id:"exit-cerveceria-interior",name:"Enter Cervecería 101",bounds:{x:510,y:125,width:190,height:255},destinationSceneId:"cerveceria-101-interior",targetEntryPointId:"from-exterior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The bar entrance is not available right now."}],
       states:{},
       depth:{scaleByFootY:[{y:365,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
     }
+    ,
+    {
+      id:"cerveceria-101-interior",name:"Cervecería 101 · Interior",size:{width:960,height:540},
+      worldLocation:{id:"cerveceria-101-interior",name:"Cervecería 101 Interior",environment:"indoor",scooterAccess:false,connections:[{to:"cerveceria-101-exterior",entryPointId:"from-interior",travelMode:"walk",requiresDiscovery:false}]},
+      background:{src:"assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png"},
+      walkable:[poly("cerveceria-interior-open-floor",[{x:0,y:390},{x:960,y:390},{x:960,y:540},{x:0,y:540}])],
+      obstacles:[
+        poly("cerveceria-left-door-frame-and-wall",[{x:0,y:0},{x:80,y:0},{x:80,y:390},{x:0,y:390}]),
+        poly("cerveceria-back-bar-counter",[{x:350,y:250},{x:875,y:250},{x:875,y:390},{x:350,y:390}]),
+        poly("cerveceria-left-barrel-decor",[{x:0,y:430},{x:170,y:430},{x:170,y:540},{x:0,y:540}]),
+        poly("cerveceria-right-side-table-decor",[{x:790,y:455},{x:960,y:455},{x:960,y:540},{x:790,y:540}])
+      ],
+      entryPoints:[{id:"from-exterior",x:150,y:455,facing:"right"}],
+      objects:[
+        {id:"cerveceria-bar-counter",name:"Spanish bar counter",anchor:{x:620,y:320},interactionPoints:[{x:425,y:430},{x:620,y:430},{x:760,y:430}],layer:"background",verbs:["LOOK","USE"]},
+        {id:"cerveceria-bar-stools",name:"Two bar stools",anchor:{x:520,y:370},interactionPoints:[{x:450,y:430},{x:585,y:430}],layer:"background",verbs:["LOOK"]},
+        {id:"cerveceria-left-barrel",name:"Barrel table and lantern",anchor:{x:95,y:480},interactionPoints:[{x:190,y:485}],layer:"background",verbs:["LOOK"]},
+        {id:"cerveceria-right-side-table",name:"Ceramic jug and flowers",anchor:{x:865,y:485},interactionPoints:[{x:775,y:485}],layer:"background",verbs:["LOOK"]}
+      ],
+      hotspots:[
+        rect("cerveceria-interior-exit","Terrace entrance",0,70,220,360,"The open wooden doors lead straight back to the terrace.",["LOOK","USE"],{approach:[{x:150,y:455}]}),
+        rect("cerveceria-bar-counter","Spanish bar counter",350,205,535,190,"A proper Spanish bar counter, with beer taps, bottles, glasses and a well-used coffee machine.",["LOOK","USE"],{approach:[{x:425,y:430},{x:620,y:430},{x:760,y:430}]}),
+        rect("cerveceria-bar-stools","Two bar stools",445,325,190,115,"Two red-topped stools sit at the counter. Just enough room for a couple of customers.",["LOOK"],{approach:[{x:425,y:430},{x:620,y:430}]}),
+        rect("cerveceria-left-barrel","Barrel table and lantern",0,415,170,125,"A small barrel table with a checkered cloth, olives and a lantern. A cosy corner, well away from the main route.",["LOOK"],{approach:[{x:190,y:485}]}),
+        rect("cerveceria-right-side-table","Ceramic jug and flowers",790,430,170,110,"A little side table with a ceramic jug, lemons and bright flowers.",["LOOK"],{approach:[{x:775,y:485}]})
+      ],
+      exits:[{id:"exit-cerveceria-terrace",name:"Return to terrace",bounds:{x:0,y:70,width:220,height:360},destinationSceneId:"cerveceria-101-exterior",targetEntryPointId:"from-interior",exitType:"door",travelMode:"walk",directionality:"two-way-explicit",availability:"always",unavailableFeedback:"The terrace entrance is not available right now."}],
+      states:{},
+      depth:{scaleByFootY:[{y:390,scale:.82},{y:540,scale:1}],actorScaleMultiplier:1,npcScaleMultiplier:1,layers:["background","behind-characters","characters","foreground"]}
+    }
+
   ];
 })(window);
