@@ -3826,3 +3826,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - The performance-night exterior is conditional and must only be activated when the player reaches a future, currently undetermined game level/meeting milestone. Do not trigger it merely by entering Cervecería 101, by time of day, or by an arbitrary scene flag.
 - The exact level/meeting condition is intentionally TBD. Keep the performance background and furniture/crowd/band state switch available as a future gated event, but do not invent the trigger or activate performance mode until the user defines the milestone.
 - Default entry, scooter arrival/parking, NPC meeting table and normal daytime terrace all remain in the basic mode.
+
+
+## Cervecería 101 exterior first integration — 31 Dec 2026
+
+- User confirmed the two exterior PNGs were uploaded. Added canonical Scene Lab draft `cerveceria-101-exterior` in `data/scenes/scenes.js` and registered it as `draft` in `data/scenes/scene-bible.json`.
+- Default background path: `assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Day.png`.
+- Reserved performance-night asset path: `assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png`; intended trigger remains a future meeting/game milestone TBD. The scene definition records this as `performanceBackground` metadata, but the current runtime does not yet implement a background-state switch. Do not claim performance mode is playable until renderer/state handling is added and tested.
+- Added provisional 960x540 walk plane, building/planter/bollard obstacles, left-side patinete arrival entry point, right-side parked patinete anchor, meeting-table hotspot/approach points, decorative two-locals hotspot, and visible entrance hotspot. No interior destination/exit has been assigned because no Cervecería 101 interior scene definition/artwork exists yet.
+- Scene source commit `8ca3781c`; Scene Bible registration commit `73e7bd00`.
+- Status remains `draft`, not active/playable. Need verify uploaded asset URLs resolve in Scene Lab, review geometry against actual 1920x1080 artwork at 960x540 logical scale, refine collision/approach points, add removable furniture layer/state handling (day table is baked into day background; performance-night background has no furniture), create the interior scene and reciprocal door exits, then implement the milestone-gated performance background switch and band/audience sprites. Only after visual/gameplay QA promote the scene to active.
