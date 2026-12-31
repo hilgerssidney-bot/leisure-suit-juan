@@ -733,3 +733,9 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Production runtime reads published hotspot snapshots and rebuilds runtime hotspot adapters from the published canonical definitions. Scenes without a published hotspot snapshot continue to use GitHub canonical scene data.
 - This integration is committed to GitHub `main`. The GitHub Pages interface and Cloudflare Worker are separate deployments. Pages deployment can publish the editor UI; the Worker code change still requires the approved `deploy-worker.yml` production deployment before the new hotspot publish API is available. Do not claim Worker deployment until its workflow succeeds.
 - Browser QA is still required: edit a hotspot in Scene Lab, publish the scene, then verify the same hotspot geometry and interaction in Production. Confirm existing puzzle actions/itemActions remain intact through the round trip.
+
+
+## Exit approach distance
+
+- When Juan uses a walking exit, he should first move closer to the actual exit before the scene transition. The final approach target must be a walkable point just outside the exit bounds, with collision radius respected; do not place Juan inside a door, wall or gate polygon.
+- Resolve a nearby walkable point around the exit and choose a reachable approach from Juan's current position. Only transition after the approach movement completes. If Juan is already close enough, transition without an unnecessary extra step.
