@@ -164,6 +164,13 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
 })).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
 
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
+
+// Load authored walkable masks where supplied; polygons remain the explicit fallback for scenes without a mask or when an asset is unavailable.
+const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl}))).then(results=>{results.forEach((result,index)=>{if(result.status==='rejected')console.warn('Walkability mask fallback:',result.reason?.message||result.reason);});return results;});
+// Do not accept gameplay input until published scene snapshots and walkability masks have settled.
+let gameplaySceneReady=false;
+const gameplaySceneReadyPromise=Promise.all([gameplaySceneDataLoad,walkabilityMaskLoad]).then(()=>{gameplaySceneReady=true;return true;});
+const sceneIds=LSJSceneData.map(def=>def.id);
 const sceneLabTestParams=new URLSearchParams(window.location.search);
 const sceneLabTestMode=sceneLabTestParams.get('sceneLabTest')==='1';
 if(sceneLabTestMode){
@@ -180,12 +187,6 @@ if(sceneLabTestMode){
   flags.patineteCredits=25;
  }
 }
-// Load authored walkable masks where supplied; polygons remain the explicit fallback for scenes without a mask or when an asset is unavailable.
-const walkabilityMaskLoad=Promise.allSettled(LSJSceneData.filter(def=>def.maps?.walkable).map(def=>navigator.loadWalkabilityMask(def.id,def.maps.walkable,{assetUrl}))).then(results=>{results.forEach((result,index)=>{if(result.status==='rejected')console.warn('Walkability mask fallback:',result.reason?.message||result.reason);});return results;});
-// Do not accept gameplay input until published scene snapshots and walkability masks have settled.
-let gameplaySceneReady=false;
-const gameplaySceneReadyPromise=Promise.all([gameplaySceneDataLoad,walkabilityMaskLoad]).then(()=>{gameplaySceneReady=true;return true;});
-const sceneIds=LSJSceneData.map(def=>def.id);
 const runtimeSceneState=new LSJRuntimeSceneState.RuntimeSceneState({sceneRegistry,sceneIds});
 let runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id)));
 gameplaySceneDataLoad.then(publishedIds=>{const published=new Set(publishedIds);runtimeHotspots=sceneIds.map(id=>LSJRuntimeHotspotAdapter.buildRuntimeHotspots(id,sceneRegistry.get(id),undefined,{syncExitBounds:published.has(id)}));});
