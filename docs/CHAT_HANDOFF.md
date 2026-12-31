@@ -3977,3 +3977,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production now hands USE on rental-patinete directly to PatineteGameRuntime. The runtime uses SceneNavigator.findPath for both the walk from Juan's current position to scooter.approach and the final walk to scooter.position, rather than a straight-line animation through scene obstacles.
 - Added tests for direct USE dispatch, navigator injection and both Cervecería path segments. Scene coordinates and artwork were not changed.
 - Pending automated workflow and hosted browser validation. No Cloudflare Worker production deployment was requested or performed.
+
+
+## Cervecería 101 removed-bollard collision sync — 31 Dec 2026
+
+- User corrected the earlier boarding diagnosis: the bollards had already been removed from the exterior artwork. Current `data/scenes/scenes.js` still contained the stale invisible collision polygon `cerveceria-right-scooter-bollards` spanning x=700..735.
+- Removed that obsolete polygon so scene collision data matches the current artwork. Kept the building/wall and left planter obstacles, scooter coordinates, approach point, entry point and hotspot unchanged.
+- Updated scene-schema regression coverage: no bollard collision polygon may remain, and the preferred dismount point (735,470) must be walkable with actorRadius 12.
+- The patinete USE bypass and path-based approach/mount logic remain. CI and Pages deployment need confirmation; hosted browser QA is still required. No Cloudflare Worker production deployment was requested or performed.
