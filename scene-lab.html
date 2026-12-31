@@ -273,10 +273,11 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   '<div class="scale-head"><strong>CHARACTER SCALE</strong><span id="scale-scene-name"></span></div>'+
   '<div class="scale-row"><label for="juan-scale">JUAN</label><input id="juan-scale" type="range" min="50" max="180" step="5" value="100"><output id="juan-scale-value">100%</output></div>'+
   '<div class="scale-row"><label for="npc-scale">NPCs</label><input id="npc-scale" type="range" min="50" max="180" step="5" value="100"><output id="npc-scale-value">100%</output></div>'+
+  '<div class="scale-row"><label for="scooter-rider-scale">SCOOTER RIDER</label><input id="scooter-rider-scale" type="range" min="40" max="160" step="5" value="90"><output id="scooter-rider-scale-value">90%</output></div>'+
   '<div class="scale-actions"><input id="scale-cloud-password" type="password" autocomplete="current-password" placeholder="Upload Manager password" aria-label="Upload Manager password" style="min-width:190px;padding:7px;background:#120d1b;color:#f3e4c4;border:1px solid #87643e"><button type="button" id="scale-cloud-load">LOAD CLOUD SCALE</button><button type="button" id="scale-cloud-save">SAVE TO CLOUD</button><button type="button" id="cloud-export-all">EXPORT ALL CLOUD DRAFTS</button></div>'+
   '<p id="scale-cloud-status" class="scale-note" role="status">Scale changes are temporary until saved to the protected Cloudflare scene draft.</p>'+
   '<p class="scale-note">Save stores Juan and NPC multipliers per scene in Cloudflare. It does not change canonical GitHub scene data or player saves.</p>'+
-  '<p class="scale-note">Mounted scooter ride scale is global and fixed at 65%; it is not adjusted per scene. Juan and NPC standing/walking scales remain scene-specific.</p>';
+  '<p class="scale-note">Scooter rider scale is per scene. Intermediate travel cutscenes always use 90%. Juan and NPC standing/walking scales remain separate.</p>';
  exitEditor.panel.insertAdjacentElement('afterend',scaleEditor);
 
  const scenePublishPanel=document.createElement('section');scenePublishPanel.id='scene-publish-panel';
@@ -491,12 +492,13 @@ const labToolbar=document.getElementById('lab-tools');
 if(labToolbar&&view) view.insertAdjacentElement('afterend',labToolbar);
 
 
- const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale');
+ const juanScaleInput=scaleEditor.querySelector('#juan-scale'),npcScaleInput=scaleEditor.querySelector('#npc-scale'),scooterRiderScaleInput=scaleEditor.querySelector('#scooter-rider-scale');
  function sceneScale(kind){const depth=currentSceneDefinition()?.depth||{};return kind==='npc'?(depth.npcScaleMultiplier??1):(depth.actorScaleMultiplier??1);}
- function renderScaleEditor(){const def=currentSceneDefinition();if(!def)return;const juan=Math.round(sceneScale('juan')*100),npc=Math.round(sceneScale('npc')*100);juanScaleInput.value=String(juan);npcScaleInput.value=String(npc);scaleEditor.querySelector('#juan-scale-value').textContent=juan+'%';scaleEditor.querySelector('#npc-scale-value').textContent=npc+'%';scaleEditor.querySelector('#scale-scene-name').textContent=def.id.toUpperCase();}
+ function renderScaleEditor(){const def=currentSceneDefinition();if(!def)return;const juan=Math.round(sceneScale('juan')*100),npc=Math.round(sceneScale('npc')*100),rider=Math.round((def.scooter?.riderScale??0.9)*100);juanScaleInput.value=String(juan);npcScaleInput.value=String(npc);scooterRiderScaleInput.value=String(rider);scaleEditor.querySelector('#juan-scale-value').textContent=juan+'%';scaleEditor.querySelector('#npc-scale-value').textContent=npc+'%';scaleEditor.querySelector('#scooter-rider-scale-value').textContent=rider+'%';scaleEditor.querySelector('#scale-scene-name').textContent=def.id.toUpperCase();}
  function updateSceneScale(kind,value){const def=currentSceneDefinition();if(!def)return;def.depth=def.depth||{};def.depth[kind==='npc'?'npcScaleMultiplier':'actorScaleMultiplier']=value/100;renderScaleEditor();}
  juanScaleInput.addEventListener('input',()=>updateSceneScale('juan',Number(juanScaleInput.value)));
  npcScaleInput.addEventListener('input',()=>updateSceneScale('npc',Number(npcScaleInput.value)));
+ scooterRiderScaleInput.addEventListener('input',()=>{const def=currentSceneDefinition();if(!def?.scooter?.present)return;def.scooter.riderScale=Number(scooterRiderScaleInput.value)/100;scaleEditor.querySelector('#scooter-rider-scale-value').textContent=scooterRiderScaleInput.value+'%';scheduleSceneDraftAutosave();});
  let scaleCloudPassword='';
  const scaleCloudStatus=message=>{scaleEditor.querySelector('#scale-cloud-status').textContent=message};
  async function scaleCloudRequest(method){
