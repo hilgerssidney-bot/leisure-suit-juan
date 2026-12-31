@@ -184,6 +184,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
  getSceneId:()=>sceneIds[scene],
  getRideScale:()=>0.85,
+ getSafeDismountPosition:(destinationScene,preferred)=>navigator.findNearestWalkable(destinationScene,preferred,{actorRadius:12,maxRadius:72}),
  getPlayer:()=>({x,y}),
  getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,hidden:actor.hidden,renderOffsetY:actor.walkingOff?20:0}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
