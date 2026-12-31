@@ -135,6 +135,13 @@ test('Cerveceria 101 parked patinete can be dragged and its parking and approach
  assert.match(html,/scooter:payload\.scooter/);
 });
 
+test('parked scooter drag is enabled on every scene that defines a scooter',()=>{
+ assert.match(html,/if\(!def\?\.scooter\?\.present\)return;const p=sceneCanvasPoint\(e\),b=parkedScooterBounds\(def\)/);
+ assert.doesNotMatch(html,/sceneIds\[scene\]!=='cerveceria-101-exterior'/);
+ assert.match(html,/def\.scooter\.position\.x=Math\.max/);
+ assert.match(html,/def\.scooter\.approach\.x=Math\.max/);
+});
+
 test('Scene Lab does not read or write player save storage',()=>{
   assert.ok(!html.includes('localStorage'));
   assert.ok(!html.includes('sessionStorage'));
