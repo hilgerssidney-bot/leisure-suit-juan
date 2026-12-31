@@ -4019,3 +4019,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Hydration now restores the canonical scooter ID from the GitHub scene definition after applying published scooter data, and normalizes the published Cervecería hotspot when its ID matches either the legacy ID, the published scooter ID, or its Patinete name.
 - Added `canonicalPatineteHit()` at both `beginInteraction()` and `performAction()` so a stale Cervecería scooter hotspot ID is normalized immediately before USE dispatch. Only USE starts the runtime; no OPEN alias.
 - Regression assertions updated. Await Pages deployment and validation, then retest the hosted game. This still does not constitute a confirmed in-game fix until user retest.
+
+
+## Closer approach before walking exits — 31 Dec 2026
+
+- User requested that Juan walk a little closer to an exit before using it.
+- Added `walkCloserToExit(exit, complete)` in `index.html`. It evaluates four nearby positions around the exit bounds, resolves each to a walkable point with actor radius 12, calculates a route from Juan's current position, and selects the nearest reachable candidate. Juan walks there before `transitionToScene()` is called. If already close enough, transition proceeds without an extra step.
+- Applies to the existing generic walking-exit path, so authored door/gate exits share the behaviour. Existing exit availability checks and Ferri confiscation flow remain in place.
+- Added a regression assertion and documented the rule in `docs/PRODUCTION_RULEBOOK.md`. Pages deployment and automated validation must be checked; in-game QA remains outstanding.
