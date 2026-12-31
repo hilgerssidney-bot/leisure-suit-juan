@@ -1145,3 +1145,14 @@ Last reconciled: 2026-12-27
 - [ ] Add Begoña (NPC-013) as the bartender in `cerveceria-101-interior`, positioned behind the existing bar counter with correct foot anchoring and counter occlusion.
 - [ ] Author her LOOK/TALK dialogue and any bar-service interactions only after the user defines the character voice and gameplay role.
 - [ ] Test actor rendering, interaction approach, dialogue portrait, scene re-entry and save/load behaviour. Preserve the current Cervecería scene geometry unless a verified placement issue requires a targeted change.
+
+
+## Begoña bartender animation and terrace service
+
+- [ ] Verify Begoña's existing stylesheet and available production sprite/animation assets; preserve her established identity.
+- [ ] Produce/integrate the approved bartender appearance: high heels, nylon stockings and pronounced/full bust, with consistent transparent sprite proportions and foot anchor.
+- [ ] Place her standing behind the Cervecería 101 Interior bar counter; verify counter occlusion and depth sorting.
+- [ ] Implement her walk from the interior through the doorway and across the exterior terrace to take orders. Preserve her actor identity and animation continuously across scene changes; no teleport/pop-in.
+- [ ] Add LOOK/TALK presentation and speaker portrait once verified assets are available.
+- [ ] Leave exact dialogue, menu, order/payment mechanics and puzzle dependencies for explicit design; do not invent them.
+- [ ] Test interior idle placement, door traversal, terrace walk path, order-taking position, return to bar, scene re-entry and save/load.
