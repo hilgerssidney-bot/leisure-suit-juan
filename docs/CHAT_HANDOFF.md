@@ -3873,3 +3873,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Cloudflare scene draft autosave now includes `worldLocation` and `scooter`, verifies scooter read-back, and reloads saved scooter coordinates after scene refresh. PUBLISH ALL SCENE CHANGES sends the same scooter metadata into the published gameplay record.
 - Added a Scene Lab regression test for drag, approach-point movement, autosave/readback and reload hydration (`c5af80e5`).
 - Needs user browser QA: open Cervecería 101 Exterior in Scene Lab, drag the scooter to the desired parking location, confirm the status reports Cloudflare verification, refresh, and confirm the scooter remains there. Then use PUBLISH ALL SCENE CHANGES to publish the final placement. Do not claim browser-tested until user confirms.
+
+
+## Cervecería 101 blocked walking routes fixed — 31 Dec 2026
+
+- User reported Juan could not find a clear path in both the exterior and interior.
+- Root cause confirmed in canonical `data/scenes/scenes.js`: exterior scooter arrival spawn `(40,485)` was inside the left planter obstacle (`x=0..105`); interior entry spawn `(150,455)` overlapped the barrel/decor obstacle (`x=0..170`). With actor radius 12, both starts failed `SceneNavigator.isWalkable`, so pathfinding immediately returned no route.
+- Moved exterior arrival spawn to `(120,485)` (still left-side arrival, now clear of planter) and interior `from-exterior` spawn to `(200,455)` (clear of barrel obstacle). Kept scooter parking at right and other scene layout unchanged.
+- Added regression checks for both spawn points and paths to exterior entrance, meeting table and scooter, plus left/centre/right bar approach points.
+- Commits: `bb732515` (spawn correction), `ef2ed100` (navigation regression tests).
+- Awaiting CI result and browser confirmation. No unrelated scene geometry changed.
