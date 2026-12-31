@@ -3855,3 +3855,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Regression-test commit: `c8378e25`. CI is running; inspect results before claiming validation passes.
 - Uploaded binary availability has not been independently checked via authenticated Upload Manager listing in this chat. User confirmation is recorded, but a successful public asset fetch could not be established through the available GitHub fetch interface. Verify in Scene Lab/browser before promoting scenes to active.
 - Do not activate scenes yet. Need visual browser QA for collision geometry, entry/exit placement, approach to both bar stools/counter and correct rendered asset. Performance mode remains inactive until the future meeting milestone is defined.
+
+
+## Cervecería 101 activation — 31 Dec 2026
+
+- User explicitly requested activation of both Cervecería 101 scenes. Updated `data/scenes/scene-bible.json`: `cerveceria-101-exterior` and `cerveceria-101-interior` are now `active`.
+- The two scene definitions, reciprocal walking exits, scooter arrival/parking setup and interior bar approach remain as authored in `data/scenes/scenes.js`.
+- Activation commit: `9957d586`.
+- Important QA qualification: GitHub Pages deploy succeeded for the preceding code/test commits, but the latest Scene Lab validation run for `c8378e25` still failed 5 tests (4 existing unrelated runtime/patinete/José assertions plus the stale scene count assertion, which was corrected in that commit). The activation itself is a catalog status change; it is not evidence that visual/browser path testing or uploaded-asset readback has passed. Verify actual scene rendering and walk routes in Scene Lab/game next.
+- Performance-night background remains reserved for the future meeting/game milestone TBD; activation does not enable performance mode.
