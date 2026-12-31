@@ -75,3 +75,14 @@ test('patinete destination list excludes explicitly authored walking connections
   });
   assert.deepEqual(destinations.map(item=>item.id).join(','),'harbour');
 });
+
+test('available scooter destinations never include the current world location',()=>{
+ const world=setup();
+ world.registerLocation(location('garden','home','outdoor',true,[
+  {to:'garden',entryPointId:'start',travelMode:'scooter',requiresDiscovery:false},
+  {to:'ferri',entryPointId:'start',travelMode:'scooter',requiresDiscovery:false}
+ ]));
+ world.registerLocation(location('ferri','square','outdoor',true));
+ const destinations=world.getAvailableDestinations('garden',{ridesRemaining:3});
+ assert.deepEqual(destinations.map(item=>item.id),['ferri']);
+});
