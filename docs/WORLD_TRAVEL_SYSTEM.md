@@ -632,3 +632,11 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Removed only that obsolete collision polygon. The building/wall and left planter collision geometry, scooter placement, approach point, hotspot and walkable floor remain unchanged.
 - Updated navigation regression coverage to assert that no bollard collision polygon remains and that the preferred scooter dismount position (735,470) is walkable for Juan's 12 px collision radius.
 - The scooter-specific USE bypass and navigator-based boarding path remain in place. Browser QA and current workflow results must be checked before calling the hosted fix complete.
+
+
+## Destination asset preloading during scooter transit — 31 Dec 2026
+
+- Previously, `PatineteGameRuntime.transitionToDestination()` began loading the destination background and Reyes sprite only after all transit stages had completed. This could leave the transition feeling like it returned to a loading/departure state before the destination appeared.
+- `PatineteRuntimeBridge.runTransitStage()` now passes the selected destination through each transit-stage callback. `PatineteGameRuntime.transit()` starts a shared destination preload while the transit animation is playing. The preload covers destination background and enabled Reyes idle sprite, plus destination rider scale metadata.
+- `transitionToDestination()` awaits and reuses that same preload result instead of creating/loading destination assets at the end of transit. The active transit animation continues while network/image loading happens; only the final scene switch waits for completion. If there are no transit stages, transition fallback starts the preload there.
+- Regression test verifies destination propagation into transit, preload start during transit, and reuse at transition. Browser timing/performance QA remains required.
