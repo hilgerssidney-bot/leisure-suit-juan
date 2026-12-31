@@ -289,7 +289,7 @@
     {
       id:"cerveceria-101-exterior",name:"Cervecería 101 · Exterior",size:{width:960,height:540},
       worldLocation:{id:"cerveceria-101",name:"Cervecería 101",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"ferri",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},
-      scooter:{id:"cerveceria-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:835,y:465},approach:{x:790,y:470}},
+      scooter:{id:"rental-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:835,y:465},approach:{x:790,y:470}},
       background:{src:"assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Day.png"},
       performanceBackground:{src:"assets/scenes/scene-07-cerveceria-101/SC07_Cerveceria_101_Exterior_Performance_Night.png",activation:"future-meeting-milestone-tbd"},
       walkable:[poly("cerveceria-terrace-floor",[{x:0,y:365},{x:960,y:365},{x:960,y:540},{x:0,y:540}])],
