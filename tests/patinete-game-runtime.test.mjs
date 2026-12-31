@@ -87,7 +87,7 @@ test('destination Reyes respects the live scene actor hidden state during scoote
 
 
 test('Cervecería scooter USE bypasses generic hotspot approach planning and runtime walks via SceneNavigator paths',()=>{
- assert.match(html,/if\\(verb==='USE'&&hit\\?\\.id==='rental-patinete'\\)\\{performAction\\(hit,isKey\\);return\\}/);
+ assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/);
  assert.match(html,/getWalkPath:\\(sourceScene,from,to\\)=>navigator\\.findPath\\(sourceScene,from,to,\\{actorRadius:12\\}\\)/);
  assert.match(source,/onApproach:done=>this\\.animateAlongPath\\(scooter\\.approach\\.x,scooter\\.approach\\.y,done\\)/);
  assert.match(source,/this\\.animateAlongPath\\(mountX,mountY/);
