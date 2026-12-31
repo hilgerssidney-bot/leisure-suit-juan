@@ -43,6 +43,13 @@
       "status": "active",
       "region": "Villena",
       "environment": "indoor"
+    },
+    {
+      "id": "cerveceria-101-exterior",
+      "name": "Cervecería 101 · Exterior",
+      "status": "draft",
+      "region": "Villena",
+      "environment": "outdoor"
     }
   ]
 }
