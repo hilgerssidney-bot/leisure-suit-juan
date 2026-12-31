@@ -2,9 +2,9 @@
 (function(root){
  'use strict';
  class PatineteGameRuntime{
-  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.85,getSafeDismountPosition=()=>null,setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
+  constructor({host,assetUrl,sceneRegistry,worldRegistry,rideCardState,getSceneId,getPlayer,getSceneActorPosition=()=>null,getRideScale=()=>0.85,getSafeDismountPosition=()=>null,getWalkPath=()=>[],setPlayer=()=>{},onLock=()=>{},onUnlock=()=>{},onStatus=()=>{},onComplete=()=>{},onError=()=>{},document:doc=root.document}={}){
    if(!host||!assetUrl||!sceneRegistry||!worldRegistry||!rideCardState||!getSceneId||!getPlayer)throw new Error('Patinete game runtime dependencies are required');
-   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.getSafeDismountPosition=getSafeDismountPosition;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
+   this.host=host;this.assetUrl=assetUrl;this.scenes=sceneRegistry;this.world=worldRegistry;this.card=rideCardState;this.getSceneId=getSceneId;this.getPlayer=getPlayer;this.getSceneActorPosition=getSceneActorPosition;this.getRideScale=getRideScale;this.getSafeDismountPosition=getSafeDismountPosition;this.getWalkPath=getWalkPath;this.setPlayer=setPlayer;this.onLock=onLock;this.onUnlock=onUnlock;this.onStatus=onStatus;this.onComplete=onComplete;this.onError=onError;this.document=doc;this.active=false;this.starting=false;this.raf=0;this.timer=0;this.last=0;this.phase='idle';this.backgroundIndex=0;this.stage=null;this.x=0;this.y=0;this.baseY=500;this.walkFrames=[];this.images=[];this.ride=null;this.layer=null;this.ctx=null;this.bridge=null;this.navigation=null;
   }
   readSceneRideScale(scene){const value=scene?.scooter?.riderScale;return Number.isFinite(value)&&value>0&&value<=2?value:0.9;}
   load(path){const image=new Image();image.src=this.assetUrl(path);return image;}
@@ -40,8 +40,8 @@
    this.x=player.x;this.y=player.y;this.baseY=scooter.position.y;this.backgroundIndex=0;this.phase='approach';
    this.navigation=new LSJPatineteNavigation.MountedNavigation({document:this.document,onConfirm:id=>this.bridge.confirm(id),onCancel:()=>this.cancel()});
    this.bridge=new LSJPatineteRuntime.PatineteRuntimeBridge({travelManager:new LSJTravelManager.TravelManager({worldRegistry:this.world,sceneRegistry:this.scenes}),navigation:this.navigation,
-    onApproach:done=>this.animateTo(scooter.approach.x,scooter.approach.y,done),
-    onMountAnimation:({complete})=>{const mountX=scooter.position.x,mountY=scooter.position.y;this.animateTo(mountX,mountY,()=>{if(!this.active)return;this.phase='mounted';this.draw();this.timer=root.setTimeout(()=>{this.timer=0;complete();},2000);});},
+    onApproach:done=>this.animateAlongPath(scooter.approach.x,scooter.approach.y,done),
+    onMountAnimation:({complete})=>{const mountX=scooter.position.x,mountY=scooter.position.y;this.animateAlongPath(mountX,mountY,()=>{if(!this.active)return;this.phase='mounted';this.draw();this.timer=root.setTimeout(()=>{this.timer=0;complete();},2000);});},
     onMount:()=>{this.phase='mounted';this.draw();},
     onDeparture:p=>{this.backgroundIndex=0;this.animateTo(-180,this.y,p.complete);this.phase='departure';},
     onTransitScene:p=>this.transit(p),
@@ -61,6 +61,28 @@
   mountLayer(){
    const canvas=this.document.createElement('canvas');canvas.width=960;canvas.height=540;canvas.className='patinete-game-layer';canvas.setAttribute('aria-label','Patinete journey animation');
    this.host.append(canvas);this.layer=canvas;this.ctx=canvas.getContext('2d');this.ctx.imageSmoothingEnabled=false;this.layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:auto;image-rendering:pixelated;';
+  }
+  animateAlongPath(targetX,targetY,complete){
+   const route=this.getWalkPath(this.scene,{x:this.x,y:this.y},{x:targetX,y:targetY});
+   if(!Array.isArray(route))throw new Error('Could not calculate a walkable route to the patinette');
+   const points=route.length?[...route]:[{x:targetX,y:targetY}];
+   if(!route.length&&Math.hypot(targetX-this.x,targetY-this.y)>12)throw new Error('No walkable route to the patinette');
+   let index=0;this.phase='approach';this.last=0;this.ride?.reset();
+   const tick=now=>{
+    if(!this.active)return;
+    const dt=this.last?Math.min(50,now-this.last):0;this.last=now;
+    let remaining=.374*dt;
+    while(remaining>0&&index<points.length){
+     const point=points[index],dx=point.x-this.x,dy=point.y-this.y,d=Math.hypot(dx,dy);
+     if(d<=remaining||d<1){this.x=point.x;this.y=point.y;remaining-=d;index++;continue;}
+     this.x+=dx/d*remaining;this.y+=dy/d*remaining;remaining=0;
+    }
+    this.draw();
+    if(index>=points.length){this.x=targetX;this.y=targetY;this.last=0;this.draw();complete();return;}
+    this.raf=root.requestAnimationFrame(tick);
+   };
+   if(!points.length){complete();return;}
+   this.raf=root.requestAnimationFrame(tick);
   }
   animateTo(targetX,targetY,complete){
    this.phase=this.phase==='departure'?'departure':'approach';this.last=0;this.ride?.reset();
