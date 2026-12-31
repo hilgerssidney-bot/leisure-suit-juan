@@ -587,3 +587,10 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - The Cervecería interior remains indoor and scooter-disabled. Its existing exterior door connection remains a walking transition, not a scooter route.
 - The graph connection does not bypass Sergio's ride-card requirement, ride-credit rules, discovery/story filters, or the single physical patinete rule.
 - Validation added to `tests/scene-schema.test.mjs` for all three reciprocal destination lists and the indoor exclusion. Automated tests and deployment status must be checked after the commit; browser travel QA remains separate.
+
+
+## One canonical scooter identity across outdoor scenes — 31 Dec 2026
+
+- Every outdoor scene where the same physical rental patinete is parked must reference the stable object ID `rental-patinete`. Scene-local parking position and approach coordinates may differ, but a new venue must not invent a second scooter identity.
+- Cervecería 101 Exterior had been authored with `scooter.id: "cerveceria-patinete"`. The scooter service network could list the location, but the ride runtime expects the shared rental patinete identity. This mismatch prevented mounting/starting a journey there.
+- Corrected Cervecería 101 Exterior to use `rental-patinete`; added a schema regression assertion that all present scooter definitions share that ID. No placement, scene geometry, route or indoor scooter-access setting changed.
