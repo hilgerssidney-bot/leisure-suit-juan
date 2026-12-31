@@ -4145,3 +4145,8 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause in `index.html`: `.item-btn img` explicitly forced `image-rendering:pixelated`, which preserves hard pixel edges when the inventory source art is scaled to its CSS box.
 - Changed only this property to `image-rendering:auto`; retained width, height, object-fit, filter and all layout geometry. Commit `1ae5c38ecb4a7321b332580af2e6d2e9197ce4fe`.
 - Visual QA still required after Pages deployment, particularly on mobile high-DPI screens.
+
+
+## Inventory tray width adjustment — 31 Dec 2026
+
+- User requested inventory container width 28.5%. Updated `#inventory` width from 27.5% to 28.5%; retained its lowered top position, height, item sizing and smooth image rendering. Commit `01563352091e753e6dfbe52520aa8019ae53fce9`.
