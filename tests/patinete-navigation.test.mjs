@@ -22,3 +22,10 @@ test('navigation model safely handles no destinations and no fabricated map posi
  assert.equal(model.source,null);
  assert.equal(model.ridesRemaining,null);
 });
+
+test('City Rides header shows destinations only and never displays the current location',()=>{
+ const source=fs.readFileSync(new URL('../js/scene/patinete-navigation.js',import.meta.url),'utf8');
+ assert.match(source,/subtitle\.textContent='CHOOSE YOUR DESTINATION'/);
+ assert.doesNotMatch(source,/CURRENT LOCATION/);
+ assert.doesNotMatch(source,/this\.model\.source\?['"]CURRENT LOCATION/);
+});
