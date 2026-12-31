@@ -601,3 +601,11 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Scooter arrivals must not assume a fixed offset from the authored parking approach is walkable. The runtime now resolves the preferred dismount position through the destination scene's `SceneNavigator.findNearestWalkable` using Juan's 12 px collision radius.
 - If that preferred point is blocked, the nearest safe walkable point is used; the destination arrival anchor is the fallback search origin. If no safe point exists, the runtime reports a clear arrival error rather than leaving Juan embedded in an obstacle.
 - Cervecería 101 exposed the issue: its preferred arrival x-coordinate (approach.x - 55 = 735) lies on the left edge of the scooter bollard obstacle (x=700..735), so Juan's collision footprint overlaps it. This change keeps the authored scooter and obstacle geometry unchanged.
+
+
+## Scooter arrival and dismount continuity — 31 Dec 2026
+
+- Fixed the two-stage placement mismatch reported during Cervecería 101 scooter travel. The riding overlay previously stopped at the destination's left arrival anchor, then the dismount handler teleported Juan to a fixed offset beside the parked scooter. The normal gameplay completion callback then placed him again, causing a visible skip and allowing the blocked offset to override the earlier safe-placement fix.
+- The arrival animation now travels across the destination scene to the collision-aware safe dismount point beside its parked scooter. The dismount overlay and normal gameplay player both use that same resolved point, calculated by the scene navigator with Juan's 12 px collision radius.
+- The destination scene's authored scooter, approach point, bollards and entry point are unchanged. Added regression coverage for arrival target, shared dismount position and navigator injection.
+- Browser QA is still required to confirm the visible arrival/dismount animation in the hosted game. No Cloudflare Worker production deployment was requested or performed.
