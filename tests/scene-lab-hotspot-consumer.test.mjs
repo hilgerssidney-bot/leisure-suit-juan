@@ -123,6 +123,18 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(sceneData.includes('interactionPoints:[{x:540,y:470},{x:560,y:490}]'));
 });
 
+test('Cerveceria 101 parked patinete can be dragged and its parking and approach coordinates persist',()=>{
+ assert.match(html,/function parkedScooterBounds\(def\)/);
+ assert.match(html,/c\.addEventListener\('pointerdown',e=>\{const def=currentSceneDefinition\(\);if\(!def\?\.scooter\?\.present\|\|sceneIds\[scene\]!=='cerveceria-101-exterior'\)return/);
+ assert.match(html,/def\.scooter\.position\.x=Math\.max/);
+ assert.match(html,/def\.scooter\.approach\.x=Math\.max/);
+ assert.match(html,/Patinete moved · saving parking and approach position/);
+ assert.match(html,/worldLocation:def\.worldLocation\?\?null,scooter:def\.scooter\?\?null/);
+ assert.match(html,/JSON\.stringify\(verified\.draft\?\.scooter\)!==JSON\.stringify\(def\.scooter\)/);
+ assert.match(html,/if\(result\.draft\?\.scooter&&def\.scooter\)def\.scooter=JSON\.parse\(JSON\.stringify\(result\.draft\.scooter\)\)/);
+ assert.match(html,/scooter:payload\.scooter/);
+});
+
 test('Scene Lab does not read or write player save storage',()=>{
   assert.ok(!html.includes('localStorage'));
   assert.ok(!html.includes('sessionStorage'));
