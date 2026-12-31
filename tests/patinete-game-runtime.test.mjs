@@ -58,7 +58,7 @@ test('Ferri automatic arrival derives its walking target from the authored entra
 test('completed scooter journey activates destination scene and uses its authored parking position',()=>{
  const completion=html.slice(html.indexOf('const patineteGameRuntime='),html.indexOf('const runtimeSceneVisuals='));
  assert.match(completion,/patineteWorldBuild\.world\.get\(result\.destinationLocationId\)/);
- assert.match(completion,/transitionToScene\(destinationScene\.id,entryPoint\.id\)/);
+ assert.match(completion,/transitionToScene\(destinationScene\.id,entryPoint\.id,finishArrival\)/);
  assert.match(completion,/destinationScene\.scooter\.approach\.x-55/);
  assert.match(completion,/destinationScene\.scooter\.approach\.y/);
 });
