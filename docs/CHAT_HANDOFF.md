@@ -4067,3 +4067,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Source trace confirms that message is emitted only by the generic `performAction()` fallback when the hit is not routed to the patinete runtime. The previous action normalization still depended on the returned published hotspot having an ID/name recognisable as the scooter.
 - Added a higher-priority hit test in `hitAt()` for Cervecería 101 exterior. It checks the click coordinates against the canonical scooter hotspot bounds in `LSJSceneData` and returns a canonical `rental-patinete` hit before actor or published-hotspot hit testing. This prevents stale published hotspot IDs or overlapping generic hit targets from intercepting scooter clicks.
 - Added a regression assertion for canonical scene hotspot priority. Must deploy this newer commit to the production Cloudflare Worker before retesting. No deployment claim until workflow succeeds.
+
+
+## Patinete walk-path recovery after scooter hit fix — 31 Dec 2026
+
+- User confirmed the scooter action is attached to the parking-bay hotspot rather than the rendered patinete itself, and the next runtime error was `No walkable route to the patinette`.
+- Root cause: `getWalkPath` passed Juan's exact current coordinates straight into `SceneNavigator.findPath()`. That API returns no path when the exact start is blocked by the walkability mask, even if a nearby valid start exists. Updated the production adapter to resolve both start and target to nearest walkable points (actorRadius 12, maxRadius 96) before pathfinding, and accept a near-zero route only when points are within 12px.
+- Added regression assertions for safe start/target resolution. Must deploy this commit to Cloudflare Worker and retest actual mounting. No production deployment performed by this commit.
