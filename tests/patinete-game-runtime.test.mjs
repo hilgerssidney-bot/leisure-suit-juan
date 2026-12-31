@@ -144,3 +144,7 @@ test('patinete walk path recovers from a blocked exact start and resolves a safe
  assert.match(html,/const target=navigator\.findNearestWalkable\(sourceScene,to,\{actorRadius:12,maxRadius:96\}\)/);
  assert.match(html,/return route\.length\?route:/);
 });
+
+test('Scene Lab Parked Patinette hotspot name is canonicalized to scooter runtime ID',()=>{
+ assert.match(html,/\/patinet\{1,2\}e\/i\.test\(hit\.name\|\|''\)/);
+});
