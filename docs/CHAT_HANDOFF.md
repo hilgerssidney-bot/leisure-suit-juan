@@ -4099,3 +4099,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Root cause of generic OPEN response: `canonicalPatineteHit()` only recognized hotspot names matching `/patinete/i` (single `t`), while the actual Scene Lab hotspot is spelled `Patinette` (double `t`). Its custom ID is not the canonical `rental-patinete`, so it passed through as a generic object.
 - Updated canonicalization to recognize both `patinete` and `patinette` using `/patinet{1,2}e/i`, then remap that custom hotspot to the canonical scooter ID before the USE action dispatch. Added a regression test for the Scene Lab spelling.
 - This fixes the actual authored Scene Lab hotspot identity path; no hidden parking-bay injection is required. Deploy current `main` to the production Worker before retesting. Route recovery remains a separate runtime concern if it still reports no walkable route.
+
+
+## Automatic scooter hotspot generation from World Location & Patinete — 31 Dec 2026
+
+- User removed the manual Scene Lab hotspot and confirmed the scene's World Location & Patinete panel already contains the required scooter configuration: `present`, canonical object ID, position X/Y and approach X/Y.
+- `js/scene/runtime-hotspot-adapter.js` now calls `ensureScooterHotspot()` while building canonical runtime hotspots. When `sceneDefinition.scooter.present` is true, it generates/replaces a hotspot using the scooter's canonical ID, position, default 300×170 hit bounds centred on its configured position, LOOK/USE verbs, and approach points derived from the configured approach plus a safe opposite-side fallback. It uses `source:'scene-scooter'` and `canonicalId` equal to the scooter ID.
+- When the scooter is absent, no generated scooter hotspot is added. A manually authored duplicate is no longer required. The normal adapter hit test and existing patinete canonical dispatch consume this generated hotspot.
+- Updated `tests/runtime-hotspot-adapter.test.mjs`: tests auto-generation when the manual hotspot is removed, checks hit testing/approach/verbs/canonical ID, and checks no generated hotspot when `present:false`. Updated all-scene count expectation to account for generated scooter targets.
+- GitHub commits: adapter `01bd582`, tests `2217469`. Pending final documentation commit, workflow validation, and production Worker deployment. Do not claim hosted fix until Worker deploy succeeds.
