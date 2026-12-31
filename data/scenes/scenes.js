@@ -320,7 +320,7 @@
     ,
     {
       id:"cerveceria-101-interior",name:"Cervecería 101 · Interior",size:{width:960,height:540},
-      worldLocation:{id:"cerveceria-101-interior",name:"Cervecería 101 Interior",environment:"indoor",scooterAccess:false,connections:[{to:"cerveceria-101-exterior",entryPointId:"from-interior",travelMode:"walk",requiresDiscovery:false}]},
+      worldLocation:{id:"cerveceria-101-interior",name:"Cervecería 101 Interior",environment:"indoor",scooterAccess:false,connections:[{to:"cerveceria-101",entryPointId:"from-interior",travelMode:"walk",requiresDiscovery:false}]},
       background:{src:"assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png"},
       walkable:[poly("cerveceria-interior-open-floor",[{x:0,y:390},{x:960,y:390},{x:960,y:540},{x:0,y:540}])],
       obstacles:[
