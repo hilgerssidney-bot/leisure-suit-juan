@@ -4156,3 +4156,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 
 - User rejected percentage sizing for the inventory tray. Replaced its percentage geometry with equivalent fixed pixel values in the 1672×237 authored controls-panel coordinate space: left 1074px, top 77px (includes 20px downward adjustment), width 476px (equivalent to 28.5% of 1672px), height 105px. Item sizing and smooth image rendering are unchanged. Commit `a2c43dc54c94b7de208028dd7ebdd322d080d49f`.
 - Note: because `#controls` itself is responsive, verify that fixed CSS pixels align with the rendered panel at the target game size; if scaling is required, use a transform/scale-aware coordinate layer rather than reverting to independent percentage placement.
+
+## Begoña assigned as Cervecería 101 bartender — 31 Dec 2026
+
+- User decision: Begoña (NPC-013) is the bartender at Cervecería 101.
+- Canonical placement: `cerveceria-101-interior`, behind the existing bar counter. Her first appearance is inside the bar, not on the terrace.
+- Keep her existing Library stylesheet `NPC-005 Begona - Stylesheet.png` as the visual reference. The legacy NPC-005 label on that file does not change her canonical NPC-013 ID; Sergio retains NPC-005.
+- Do not invent Begoña's personality, dialogue, backstory, relationships, menu/service mechanics or puzzle role. These remain to be authored.
+- This assignment is documented in NPC_BIBLE.md and SCENE_BIBLE.md. It does not mean Begoña is already rendered or interactive in the game.
+- Next implementation work: inspect the actor/runtime schema and actual available Begoña sprite assets; then plan actor placement behind the counter, foot/depth anchoring and counter occlusion, speaker portrait, LOOK/TALK interactions and QA. Do not wire placeholder art or fabricate asset paths.
