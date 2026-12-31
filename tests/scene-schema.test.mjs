@@ -253,3 +253,14 @@ test('Ferri Interior hotspots follow the visible shop layout and expose a proper
  assert.equal(ferri.states.stockroomDoor.initial,'closed');
  assert.ok(byId('ferri-stockroom-door').actions.OPEN&&byId('ferri-stockroom-door').actions.CLOSE);
 });
+
+
+test('scooter arrival animates to the safe dismount point and preserves that position after the overlay closes',()=>{
+  const runtime=fs.readFileSync(new URL('../js/scene/patinete-game-runtime.js',import.meta.url),'utf8');
+  const index=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(runtime,/getSafeDismountPosition=\(\)=>null/,'runtime accepts the shared collision-aware dismount resolver');
+  assert.match(runtime,/const target=safe\.x;this\.y=safe\.y/,'arrival animation travels to the resolved dismount position instead of stopping at the left entry anchor');
+  assert.match(runtime,/this\.dismountPosition=this\.getSafeDismountPosition/,'dismount uses the same resolved walkable position');
+  assert.match(runtime,/finalPosition=this\.dismountPosition/,'normal gameplay player inherits the animated dismount position');
+  assert.match(index,/getSafeDismountPosition:\(destinationScene,preferred\)=>navigator\.findNearestWalkable/,'the runtime uses the scene navigator collision check');
+});
