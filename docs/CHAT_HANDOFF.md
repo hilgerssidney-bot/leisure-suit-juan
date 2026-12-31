@@ -3836,3 +3836,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added provisional 960x540 walk plane, building/planter/bollard obstacles, left-side patinete arrival entry point, right-side parked patinete anchor, meeting-table hotspot/approach points, decorative two-locals hotspot, and visible entrance hotspot. No interior destination/exit has been assigned because no Cervecería 101 interior scene definition/artwork exists yet.
 - Scene source commit `8ca3781c`; Scene Bible registration commit `73e7bd00`.
 - Status remains `draft`, not active/playable. Need verify uploaded asset URLs resolve in Scene Lab, review geometry against actual 1920x1080 artwork at 960x540 logical scale, refine collision/approach points, add removable furniture layer/state handling (day table is baked into day background; performance-night background has no furniture), create the interior scene and reciprocal door exits, then implement the milestone-gated performance background switch and band/audience sprites. Only after visual/gameplay QA promote the scene to active.
+
+
+## Cervecería 101 interior scene draft — 31 Dec 2026
+
+- User approved adding tasteful interior foreground dressing while preserving a broad central walking corridor to the bar.
+- Prepared `Cerveceria_101_Interior_assets_v01.zip` containing `assets/scenes/scene-08-cerveceria-101-interior/SC08_Cerveceria_101_Interior_Base.png` at 1920x1080. Artwork includes a small barrel/checkered-cloth/olives/lantern vignette at lower left and a narrow ceramic-jug/lemons/flowers side table at lower right. The central tiled floor remains clear. Interior art is prepared but not yet confirmed uploaded to Production Upload Manager.
+- Added `cerveceria-101-interior` as a draft in `data/scenes/scenes.js` and `data/scenes/scene-bible.json`. It has an open floor walk plane, counter/stool obstacles and interaction points, side décor obstacles, an entry point from exterior, and a reciprocal door exit to the exterior. Exterior now has the matching entrance exit to interior.
+- Commits: scene source `ac770645`, scene bible `80f817c2`.
+- Both scenes remain drafts. Need upload interior ZIP, confirm asset resolution, test walk paths/door transitions and collision in Scene Lab and game. Existing exterior furniture is currently baked into daytime background and performance-night art has no furniture; removable furniture state still needs separate prop/layer handling. Performance night remains gated by the future meeting milestone TBD.
