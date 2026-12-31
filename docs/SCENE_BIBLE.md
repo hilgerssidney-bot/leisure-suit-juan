@@ -392,3 +392,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The network links are reciprocal: Outside Juan's Garden and Ferri also list Cervecería 101 as a scooter destination, each targeting Cervecería's authored `patinete-arrival` entry point. The existing Outside Juan's Garden ↔ Ferri connection is preserved.
 - `cerveceria-101-interior` remains indoor with `scooterAccess: false`; its existing walking connection to the exterior is unchanged.
 - This adds authored graph connectivity only. It does not add another physical patinete: the one-world-scooter rule remains in force. Travel still requires the valid Sergio ride card and the destination unlock/credit filters.
+
+## Cervecería 101 bartender assignment — 31 Dec 2026
+
+- Begoña (NPC-013) is the bartender at Cervecería 101.
+- Her first appearance and canonical placement are in `cerveceria-101-interior`, behind the existing bar counter.
+- Preserve the current Cervecería 101 scene layout and Begoña's existing Library stylesheet. Do not redesign the character or invent personality, dialogue, menu/service mechanics or puzzle dependencies as part of this assignment.
+- This is a cast/scene assignment, not evidence of runtime integration. Production-ready transparent sprites, animation, speaker portrait, actor placement/occlusion, LOOK/TALK interactions and browser QA remain to be completed.
