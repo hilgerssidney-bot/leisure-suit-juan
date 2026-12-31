@@ -3993,3 +3993,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Inspection found `index.html` still referenced `js/scene/patinete-game-runtime.js?v=20261229-scale-fix2`, even though the runtime file had since changed to use navigator-based boarding paths. A browser cache could therefore keep serving the older runtime under the unchanged URL.
 - Updated the script URL to `?v=20261231-cerveceria-boarding-fix` and added a regression assertion that the current cache key is present. No gameplay logic or scene geometry changed in this cache-bust pass.
 - Pages deployment and user-side browser verification are pending. The current canonical Cervecería scene has no scooter-bollard collision polygon; its route and dismount positions should be walkable.
+
+
+## Cervecería patinete OPEN verb dispatch — 31 Dec 2026
+
+- User clarified the failed interaction displays the generic “does not seem to open” response rather than Juan moving towards the scooter.
+- Root cause in the current production source: the scooter runtime handoff was guarded by `verb === 'USE'` only. If OPEN was the active action, the scooter hotspot fell through to the generic interaction/action handler and never reached the patinete runtime.
+- Updated both `beginInteraction()` and `performAction()` so OPEN and USE on the canonical `rental-patinete` hotspot enter the same patinete runtime. This is a scooter-specific alias; other scene objects retain their existing OPEN/USE behaviour.
+- Added regression assertions for both dispatch points. Automated validation and Pages deployment must be checked before hosted behaviour is considered verified. No Cloudflare Worker production deployment was requested or performed.
