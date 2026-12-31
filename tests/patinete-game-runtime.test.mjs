@@ -13,7 +13,7 @@ test('production runtime loads the canonical patinete host and world index',()=>
  assert.match(html,/patinete-game-runtime\.js\?v=20261231-cerveceria-boarding-fix/,'boarding runtime must use a fresh cache key after the route fix');
 });
 test('USE on the authored rental patinete starts the real card-backed journey',()=>{
- assert.match(html,/\(verb==='USE'\|\|verb==='OPEN'\)&&hit\?\.id==='rental-patinete'/,'the scooter action is accepted through USE and OPEN');
+ assert.match(html,/verb==='USE'&&hit\?\.id==='rental-patinete'/,'the scooter action is accepted through USE');
  assert.match(html,/patineteGameRuntime\.start\(\)/);
  assert.match(source,/createTravelCard\(\)/);
  assert.match(source,/commitCompletedRide\(this\.travelCard\)/);
@@ -88,8 +88,10 @@ test('destination Reyes respects the live scene actor hidden state during scoote
 
 
 test('Cervecería scooter USE bypasses generic hotspot approach planning and runtime walks via SceneNavigator paths',()=>{
- assert.match(html,/if\(\(verb==='USE'\|\|verb==='OPEN'\)&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/,'USE and OPEN both bypass generic hotspot approach planning for the patinete');
- assert.match(html,/if\(\(verb==='USE'\|\|verb==='OPEN'\)&&hit\?\.id==='rental-patinete'\)\{/,'the action dispatcher routes both verbs into the patinete runtime');
+ assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{performAction\(hit,isKey\);return\}/,'USE bypasses generic hotspot approach planning for the patinete');
+ assert.match(html,/if\(verb==='USE'&&hit\?\.id==='rental-patinete'\)\{/,'the action dispatcher routes USE into the patinete runtime');
+ assert.match(html,/legacyPatineteId=live\.id==='cerveceria-101-exterior'&&hotspot\.id==='cerveceria-patinete'/,'stale published Cervecería hotspot IDs are normalized to the scene scooter ID');
+ assert.match(html,/legacyPatineteId&&live\.scooter\?\.present\?\{\.\.\.hotspot,id:live\.scooter\.id\}:hotspot/);
  assert.match(html,/getWalkPath:\(sourceScene,from,to\)=>navigator\.findPath\(sourceScene,from,to,\{actorRadius:12\}\)/);
  assert.match(source,/onApproach:done=>this\.animateAlongPath\(scooter\.approach\.x,scooter\.approach\.y,done\)/);
  assert.match(source,/this\.animateAlongPath\(mountX,mountY/);
