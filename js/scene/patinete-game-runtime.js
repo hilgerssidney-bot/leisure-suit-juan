@@ -47,7 +47,7 @@
     onTransitScene:p=>this.transit(p),
     onSceneTransition:p=>this.transitionToDestination(p),
     onArrival:p=>this.arrival(p),
-    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.ride.setScale(this.destinationRideScale??this.readSceneRideScale(destinationScene)||0.9);this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
+    onDismount:p=>{this.phase='dismounted';const destinationScene=this.scenes.get(p.destination.sceneId);this.scooter=destinationScene?.scooter||this.scooter;this.ride.setScale((this.destinationRideScale??this.readSceneRideScale(destinationScene)??0.9));this.x=this.scooter.approach.x-55;this.y=this.scooter.approach.y;this.draw();p.complete();},
     onComplete:r=>{try{this.card.commitCompletedRide(this.travelCard);this.setPlayer({x:r.plan.arrival.anchor.x-55,y:r.plan.arrival.anchor.y,facing:'right'});this.finish();this.onComplete(r);}catch(e){this.fail(e);}},
     onError:e=>this.fail(e)
    });
