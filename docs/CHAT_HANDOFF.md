@@ -4074,3 +4074,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User confirmed the scooter action is attached to the parking-bay hotspot rather than the rendered patinete itself, and the next runtime error was `No walkable route to the patinette`.
 - Root cause: `getWalkPath` passed Juan's exact current coordinates straight into `SceneNavigator.findPath()`. That API returns no path when the exact start is blocked by the walkability mask, even if a nearby valid start exists. Updated the production adapter to resolve both start and target to nearest walkable points (actorRadius 12, maxRadius 96) before pathfinding, and accept a near-zero route only when points are within 12px.
 - Added regression assertions for safe start/target resolution. Must deploy this commit to Cloudflare Worker and retest actual mounting. No production deployment performed by this commit.
+
+
+## Cervecería patinete hotspot is now sprite-sized and data-authored — 31 Dec 2026
+
+- Removed the Cervecería-only hardcoded branch from production `hitAt()`. Production no longer manufactures a scooter hit from the old parking-bay bounds.
+- Changed the canonical Cervecería scene object and hotspot name from “patinete parking spot/bay” to “Juan's patinete”. The hotspot bounds now cover the visible scooter sprite (authored rect x=585, y=350, width=305, height=185) rather than the parking sign/bay region; approach candidates remain on the walkable terrace.
+- The ordinary shared runtime hotspot adapter now resolves this authored hotspot just like other scene objects. Scene Lab's data view and production use the same scene definition, removing the hidden special-case discrepancy.
+- Existing safe-start/safe-target path recovery remains in the current production adapter. Tests updated to assert the hardcoded hit branch is absent and the scene-authored sprite bounds are present.
+- Commits: `ed81f16` (remove hardcoded branch), `41236c0` (scene hotspot bounds/name), `e872820` and `ac16a81` (tests).
+- Must deploy the final `main` commit to Cloudflare Worker and verify in the hosted game. No production deployment has been triggered by these changes.
