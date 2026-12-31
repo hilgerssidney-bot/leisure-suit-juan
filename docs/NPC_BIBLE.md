@@ -361,7 +361,9 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 **Character and production**
 - Visual reference: Library file `NPC-005 Begona - Stylesheet.png`.
 - Preserve the existing approved/reference design. Assigning Begoña as the bartender does not authorize redesigning her appearance or inventing additional outfit states.
-- Personality, personal history, relationships, dialogue, service/menu interactions and any puzzle role remain unspecified until authored.
+- Visual presentation: pronounced/full bust, nylon stockings and high heels. Keep her clearly adult and preserve the established Begoña face, proportions and visual identity from the existing stylesheet. The user explicitly requested these wardrobe/body traits on 31 December 2026.
+- Work behaviour: Begoña normally stands behind the bar counter inside Cervecería 101. When attending terrace customers, she walks out from the interior and crosses the exterior terrace to take orders. Her movement between the two scenes must be visibly continuous and use the authored door/scene transition, not teleport or appear/disappear without a transition.
+- Personality, personal history, relationships, exact dialogue, order-taking interaction flow and any puzzle role remain unspecified until authored. The terrace order-taking behaviour is established, but no menu, payment or inventory mechanics are implied.
 - The stylesheet is a character reference, not proof that production-ready transparent sprites, animation frames or a speaker portrait are integrated into the game.
 
 ## ID and status conventions
@@ -791,3 +793,6 @@ Copy this section for each new NPC.
 
 
 - 2026-12-31: User assigned Begoña (NPC-013) as the bartender at Cervecería 101. Her first scene is Cervecería 101 · Interior. Existing Library design remains the reference; dialogue, personality and runtime asset/actor integration remain to be authored and verified.
+
+
+- 2026-12-31: User specified Begoña's bartender presentation and behaviour: she stands behind the interior bar; wears high heels and nylon stockings; has a pronounced/full bust; and walks across the terrace to take orders. Preserve the existing adult character design. Cross-scene walking must be animated through the existing door connection. Exact dialogue and order mechanics remain unspecified.
