@@ -4084,3 +4084,10 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Existing safe-start/safe-target path recovery remains in the current production adapter. Tests updated to assert the hardcoded hit branch is absent and the scene-authored sprite bounds are present.
 - Commits: `ed81f16` (remove hardcoded branch), `41236c0` (scene hotspot bounds/name), `e872820` and `ac16a81` (tests).
 - Must deploy the final `main` commit to Cloudflare Worker and verify in the hosted game. No production deployment has been triggered by these changes.
+
+
+## Cervecería patinete hotspot overlap refinement — 31 Dec 2026
+
+- User screenshot still showed generic “That does not seem to open.” after the rectangular hotspot change. Current canonical hit-test sorts overlapping hotspots by area; the broad scooter rectangle overlapped the background guests' table hotspot, which is smaller and therefore won hit-test priority in the shared adapter.
+- Refined the patinete hotspot with two regions matching the visible scooter silhouette: deck/rear+front wheel area `{x:720,y:435,width:190,height:100}` and stem/handlebar area `{x:785,y:350,width:65,height:100}`. Combined region area is smaller than the overlapping guest hotspot area, so it wins when clicking the scooter itself while leaving the guest/table hit area intact elsewhere.
+- Added regression assertion for the two authored regions. Hardcoded Cervecería hit-test remains removed. Deploy latest main to Worker and retest after successful workflow.
