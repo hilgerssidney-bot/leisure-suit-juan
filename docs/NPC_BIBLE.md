@@ -849,3 +849,9 @@ Copy this section for each new NPC.
 - The exterior actor starts hidden; the interior actor is hidden at handoff. The six imported walk frames are used while she moves, with the existing mirrored idle master retained when stopped.
 - The same interaction is wired into Production and Scene Lab. No menu, order, payment, inventory, puzzle flag or further dialogue is introduced. This is a movement test, not a finished bar-service system.
 - Automated regression coverage was added for hidden actor defaults, actor positioning and one-way scripted walking. Live browser QA, scene re-entry and save/load persistence remain outstanding.
+
+### NPC-013 — Begoña terrace order and payment beat — 1 Jan 2027
+- When Begoña and Juan have both reached the exterior meeting table, she automatically starts the terrace order dialogue.
+- The authored order is a deliberately silly horchata request: champagne glass and tiny umbrella. Begoña quotes €4.50 and requires payment before serving. Juan says he has no money. Begoña replies: “Then you have successfully ordered yourself absolutely nothing.”
+- After the player closes the final line, Begoña walks back inside using the editable `begona-terrace-return` route and resumes her behind-the-bar position. No drink is served, no money is deducted, and no inventory or puzzle flags are changed.
+- Implemented in shared canonical dialogue data and the production runtime. Browser QA and deployment verification remain required.
