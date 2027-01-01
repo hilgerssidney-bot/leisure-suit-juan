@@ -260,7 +260,7 @@ test('Cerveceria 101 exterior registers Juan terrace seat as a canonical Scene L
  const exterior=scenes.slice(start,end);
  assert.match(exterior,/characters:\\[\\{id:"begona"[\\s\\S]*?\\},\\{id:"juan-terrace-seat"/);
  assert.match(exterior,/id:"juan-terrace-seat",name:"Juan \\(seated at terrace table\\)",enabled:true,hidden:true/);
- assert.match(exterior,/sprite:\\{idle:"assets\\/characters\\/juan\\/cerveceria-101\\/juan-101-seated-right-stool-v03\\.png"\\}/);
+ assert.ok(exterior.includes('sprite:{idle:"assets/characters/juan/cerveceria-101/juan-101-seated-right-stool-v03.png"}'));
 });
 
 test('Scene Lab reloads the newest NPC snapshot so a newer draft height is not overwritten by stale published data',()=>{
