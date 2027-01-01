@@ -72,7 +72,7 @@ test('Scene Lab builds hotspots from canonical scene data',()=>{
   assert.ok(html.includes('id="scale-cloud-save"'));
   assert.ok(html.includes("scaleCloudRequest('PUT')"));
   assert.ok(html.includes("sceneScale('npc')"));
-  assert.ok(html.includes("const bg=LSJSceneData.map(def=>"));
+  assert.ok(html.includes("const bg=new Map(LSJSceneData.map(def=>"));
   assert.ok(html.includes('const maricarmenSprite=maricarmenDef?.sprite||{}'));
   assert.ok(html.includes('new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl})'));
   assert.ok(sceneData.includes('glamourWalkFrames:{right:Array.from'));
