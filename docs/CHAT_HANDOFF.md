@@ -4831,3 +4831,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression coverage for all three diagnostic branches.
 - Runtime commit: `fbb7bbaef09b7338e72a30e9a65efc6e46f21f8a`; test commit: `180ae10e50082dd8081c04e80991ed475e71fbc3`.
 - Next verification: open the live game, click an empty floor location once, and capture the exact MOVEMENT DIAGNOSTIC status. That identifies the failing production branch without further speculative movement changes.
+
+
+## Begoña terrace transition refusal diagnosis — 1 Jan 2027
+
+- User screenshot confirms the generic “terrace entrance is unavailable” message, which is emitted only when `transitionToScene(...)` returns false.
+- The transition helper can return false for an invalid destination/entry, a destination entry with no walkable recovery point, or an active transition lock. Begoña's caller already checks the lock before invoking it, so the exact failing precondition needs to be surfaced.
+- Updated the Begoña failure branch to retry if a lock is observed after the attempted transition, and otherwise log/report the precise refusal reason: missing destination, missing `from-interior` entry, non-walkable entry, or refusal without an active lock. It logs the entry/safe-entry and both lock states for diagnosis.
+- Added regression coverage for lock retry and refusal-reason reporting.
+- Runtime commit: `8a2d1a1aa78600967cd99b0bcf62830d9924ae1f`; test commit: `62c456d980853a247ef6972cbf15a5e419b3ba73`.
+- Verify the new on-screen reason before changing entry geometry or pathfinding. The previous generic error is not enough to justify another speculative fix.
