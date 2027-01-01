@@ -1,4 +1,5 @@
 // Unified scene publish snapshots include exits, collision polygons and character depth scaling.
+// NPC placement snapshots are validated by stable character ID and 960x540 foot-anchor bounds.
 import { handleDropbox } from "./dropbox-integration.js";
 
 const ALLOWED = new Set(["juan-idle-front.png", "juan-walk.gif", "juan-walk.png"]);
