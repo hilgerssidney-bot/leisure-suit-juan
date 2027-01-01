@@ -207,3 +207,9 @@ test('scripted route waypoint drag takes capture priority over competing scene c
   assert.match(lab,/event\.stopImmediatePropagation\(\)/);
   assert.match(lab,/if\(event\.target!==c\)return/);
 });
+test('Gameplay rejects published obstacle snapshots that block authored scene entrances',()=>{
+ const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(game,/const publishedCollision=\{\.\.\.live,obstacles:published\.obstacles\}/);
+ assert.match(game,/entries\.every\(entry=>navigator\.isWalkable\(publishedCollision,\{x:entry\.x,y:entry\.y\},12\)\)/);
+ assert.match(game,/Published obstacle draft rejected for '\+def\.id\+': it blocks an authored scene entry point/);
+});
