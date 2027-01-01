@@ -4480,3 +4480,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause: published NPC coordinates were correctly read and merged into `sceneRegistry` asynchronously, but `RuntimeSceneActors` caches actor instances by scene ID. If an actor had already been instantiated before the publish fetch completed, its cached `x/y` remained at the old spawn even though `def.spawn` had been updated. A browser refresh therefore could still render the stale cached actor.
 - Production now resets the runtime actor cache for every scene whose published snapshot loaded successfully, after the async published data merge completes. Subsequent actor loads are rebuilt from the updated canonical scene definitions. The existing gameplay-ready barrier already waits for `gameplaySceneDataLoad`, so player input is not enabled before this cache refresh.
 - Added regression assertion in `tests/npc-placer.test.mjs`. Production commit `c36d894c`; test commit `9685bcd1`. Syntax check passed; deployment and browser refresh verification pending.
+
+
+## Scene Lab NPC placement reload rollback correction — 1 Jan 2027
+
+- Scene Lab previously hydrated NPC positions only from the authoring draft endpoint. A live gameplay publish could contain a newer verified NPC placement than the draft record; on refresh the editor then restored the older draft/canonical spawn and appeared to lose the saved placement.
+- Scene Lab now reads both the saved draft and published gameplay snapshot and compares their timestamps. It hydrates NPC spawn/facing/hidden state from whichever persisted record is newer, then resets the runtime actor cache and refreshes the NPC Placer. The status log identifies whether the draft or published snapshot supplied the restored NPC positions and prints their coordinates.
+- Added regression test in `tests/npc-placer.test.mjs`. Scene Lab commit `53b9f2c4`; test commit `2ac91078`. Syntax check passed; deployment pending.
