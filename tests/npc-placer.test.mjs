@@ -192,6 +192,18 @@ test('NPC draft and live publish verification compare and report height as well 
  assert.equal((lab.match(/height:item\\.scale\\?\\.height\\?\\?100/g)||[]).length,3);
 });
 
+test('Begoña terrace service reveals her outside, walks to the order side, and Juan follows to the authored chair',()=>{
+ const game=read('index.html');
+ const start=game.indexOf("if(sceneIds[scene]==='cerveceria-101-interior'&&target.id==='begona')");
+ const end=game.indexOf("if(sceneIds[scene]==='ferri-interior'&&target.id==='jose')",start);
+ const handler=game.slice(start,end);
+ assert.match(handler,/setHidden\(destination,'begona',false\)/);
+ assert.match(handler,/walkTo\(destination,'begona',[\s\S]*?\[\{x:300,y:465\}\]/);
+ assert.match(handler,/const seat=runtimeSceneActors\.load\(destination\)\.find\(item=>item\.def\.id==='juan-terrace-seat'\)/);
+ assert.match(handler,/const target=\{x:seat\.def\.spawn\.x,y:seat\.def\.spawn\.y\}/);
+ assert.match(handler,/interactionSession\.schedule\(sitDown\)/);
+ assert.match(handler,/setHidden\(destination,'juan-terrace-seat',false\)/);
+});
 test('Terrace seating uses the Scene Lab-authored Juan chair spawn instead of hardcoded coordinates',()=>{
  const game=read('index.html');
  const start=game.indexOf("if(sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table'");
