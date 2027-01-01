@@ -1095,7 +1095,7 @@ function performAction(hit,isKey){
   if(!started)say('Begoña cannot leave the bar right now.','SYSTEM');
  },650);
  return true;
-}target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation();return true;}if(target.id==='sergio'){openSergioConversation();return true;}if(target.id==='maricarmen'){openMariCarmenConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker)=>say(text,speaker),showStatus:text=>say(text,'JUAN'),setSpeaker});return;}
+}if(target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],'jose',performance.now());openJoseConversation();return true;}if(target.id==='sergio'){openSergioConversation();return true;}if(target.id==='maricarmen'){openMariCarmenConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker)=>say(text,speaker),showStatus:text=>say(text,'JUAN'),setSpeaker});return;}
  if(hit?.stateKey&&(verb==='OPEN'||verb==='CLOSE')){const desired=isLabSceneObjectOpen(sceneIds[scene],hit.stateKey)?'CLOSE':'OPEN';if(verb!==desired){verb=desired;[...verbs.children].forEach(b=>b.classList.toggle('active',b.dataset.verbs.split('|').includes(verb)));updateHud();}}
  const actionId=hit?.actions?.[verb]||null;
  if(['USE','OPEN','CLOSE','PULL','PUSH'].includes(verb)&&actionId){
