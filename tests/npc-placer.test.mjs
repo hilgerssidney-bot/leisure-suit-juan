@@ -222,3 +222,10 @@ test('NPC dragging does not depend on image loading or authored render clip boun
  assert.match(lab,/hitTop=actor\.y-height-hitPadding,hitBottom=actor\.y\+hitPadding/);
  assert.doesNotMatch(lab,/clip=selected\.clip;if\(p\.x<hitLeft/);
 });
+
+test('NPC Placer can select and drag any visible NPC by clicking its canvas sprite, not only the dropdown selection',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/actors=runtimeSceneActors\.load\(def\.id\)\.filter\(item=>!item\.hidden\)/);
+ assert.match(lab,/if\(npcSelect\.value!==target\.def\.id\)\{npcSelect\.value=target\.def\.id/);
+ assert.match(lab,/actorId:target\.def\.id/);
+});
