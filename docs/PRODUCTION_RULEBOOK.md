@@ -769,3 +769,13 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - The agreed character source-detail target is approximately 180% of average rendered on-screen character height. This is a detail target, not a universal canvas size. Determine the registered canvas for each animation class from actual Begoña source and renderer measurements; do not blindly copy José or Juan dimensions.
 - Do not invent animation timing, frame count, movement route or service beats. The next animation type and movement specifics must be established from the user's direction before batch production. The previously approved master remains a mirrored idle source until a multi-frame idle cycle is explicitly designed and approved.
 - Keep Begoña's bar-front and beer-draft per-mask NPC ordering intact. Animation work must not alter any foreground mask geometry or actorOrder assignments. Scene Lab and Production must remain gameplay-identical.
+
+
+## NPC placement in Scene Lab
+
+- Scene Lab must provide an NPC Placer for every enabled NPC in the selected scene.
+- NPC placement uses the sprite's foot anchor on the canonical 960×540 scene canvas. Dragging, numeric X/Y entry and facing selection must update the same canonical `character.spawn` definition.
+- NPC Placer drag mode is opt-in and must not intercept normal gameplay clicks when disabled. Hidden NPCs remain selectable in the placer and can be temporarily shown for positioning.
+- Placement drafts and published gameplay snapshots store only stable NPC ID, spawn x/y/facing and visibility. They must not overwrite sprite assets, scale, dialogue, interaction, roaming, collision or other character-authored data.
+- Production must apply published placements by matching stable NPC IDs against canonical scene character definitions. Scene Lab and Production must render the same authored spawn and visibility.
+- QA must verify select NPC → drag or enter coordinates → autosave → refresh Scene Lab → publish → read back live snapshot → reload Production. Check foot anchoring, facing, visibility, foreground occlusion and NPC scale.
