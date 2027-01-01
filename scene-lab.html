@@ -650,9 +650,8 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  const loadHotspotDraftForCurrentScene=async()=>{const sceneId=sceneIds[scene];if(!sceneId)return;refreshNpcPlacer(null,sceneId);await loadSceneHotspotDraft(sceneId);if(sceneIds[scene]===sceneId)refreshNpcPlacer(null,sceneId);};
  scenePublishPassword.addEventListener('change',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('change',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
- labSceneSelect.addEventListener('change',loadHotspotDraftForCurrentScene);
- // resetLabScene refreshes the NPC list after updating the active scene index.
- labSceneSelect.addEventListener('change',()=>sceneMaskEditor.refresh());
+ // The single scene-change handler below calls resetLabScene first; that function
+ // loads the new scene draft and refreshes the NPC placer after hydration.
  loadHotspotDraftForCurrentScene();
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
@@ -918,7 +917,7 @@ function loadGame(){say('Scene Lab test state is isolated. Player save slots are
 document.querySelector('#save').addEventListener('click',saveGame);
 document.querySelector('#load').addEventListener('click',loadGame);
 document.querySelector('#lab-reset').addEventListener('click',()=>resetLabScene(scene));
-labSceneSelect.addEventListener('change',()=>resetLabScene(labSceneSelect.value));
+labSceneSelect.addEventListener('change',()=>{const requestedScene=Number(labSceneSelect.value);resetLabScene(requestedScene);sceneMaskEditor.refresh();});
  renderScaleEditor();refreshNpcPlacer(null,sceneIds[scene]);
 function setSpeaker(name){if(!portrait||!speakerName)return;activeSpeaker=name;const isBobi=name==='BOBI',isNigel=name==='NIGEL',isMari=name==='MARICARMEN',isSergio=name==='SERGIO',isJose=name==='JOSE';const who=isBobi?'BÓBI':isNigel?'NIGEL':isMari?'MARICARMEN':isSergio?'SERGIO':isJose?'JOSÉ':'JUAN';speakerName.textContent=who;const mariState=isMari?(maricarmen.interaction?(maricarmen.resumeAt?'look':'talk'):'return'):'';const mariImage=mariState?maricarmenPortraits[mariState]:null;portrait.src=isMari&&mariImage&&mariImage.complete&&mariImage.naturalWidth?mariImage.src:isBobi?portraitBobi.src:isNigel?portraitNigel.src:isSergio?portraitSergio.src:isJose?portraitJose.src:portraitJuan.src;portrait.style.objectPosition=isMari?'50% 50%':isBobi?'50% 100%':isNigel?'50% 50%':isJose?'50% 0%':'50% 10%';portrait.style.objectFit='cover'}
 const joseDialogue=document.querySelector('#jose-dialogue');
