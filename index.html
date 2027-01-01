@@ -616,7 +616,22 @@ function performAction(hit,isKey){
    runtimeSceneActors.setHidden(source,'begona',true);
    const entered=transitionToScene(destination,'from-interior',()=>{
     runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());
-    runtimeSceneActors.walkTo(destination,'begona',performance.now(),[{x:395,y:465}],()=>{});
+    runtimeSceneActors.setHidden(destination,'begona',false);
+    // Begoña takes the left-side order position; Juan follows to the authored right-hand chair.
+    runtimeSceneActors.walkTo(destination,'begona',performance.now(),[{x:300,y:465}],()=>{
+     sayLook('Begoña is ready to take the terrace order.','BEGOÑA');
+    });
+    const seat=runtimeSceneActors.load(destination).find(item=>item.def.id==='juan-terrace-seat');
+    if(!seat){sayLook('Juan cannot find the terrace chair.','SYSTEM');return;}
+    const target={x:seat.def.spawn.x,y:seat.def.spawn.y};
+    const route=makePath(target.x,target.y);
+    const sitDown=()=>{
+     x=target.x;y=target.y;targetX=x;targetY=y;facing=seat.def.spawn.facing||'left';path=[];walking=false;juanSeatedAtTerrace=true;
+     runtimeSceneActors.setPosition(destination,'juan-terrace-seat',{x:target.x,y:target.y,facing},performance.now());
+     runtimeSceneActors.setHidden(destination,'juan-terrace-seat',false);
+     sayLook('Juan takes the right-hand chair while Begoña comes over to take the order.','JUAN');
+    };
+    if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);}else sitDown();
    });
    if(!entered){runtimeSceneActors.setHidden(source,'begona',false);say('Begoña cannot get through the entrance right now.','SYSTEM');}
   });
