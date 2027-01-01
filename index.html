@@ -626,12 +626,13 @@ function performAction(hit,isKey){
     const target={x:seat.def.spawn.x,y:seat.def.spawn.y};
     const route=makePath(target.x,target.y);
     const sitDown=()=>{
-     x=target.x;y=target.y;targetX=x;targetY=y;facing=seat.def.spawn.facing||'left';path=[];walking=false;juanSeatedAtTerrace=true;
+     // Finalize at the authored chair anchor and clear any stale interaction callback.
+     x=target.x;y=target.y;targetX=x;targetY=y;facing=seat.def.spawn.facing||'left';path=[];walking=false;interactionSession.cancel();juanSeatedAtTerrace=true;
      runtimeSceneActors.setPosition(destination,'juan-terrace-seat',{x:target.x,y:target.y,facing},performance.now());
      runtimeSceneActors.setHidden(destination,'juan-terrace-seat',false);
      sayLook('Juan takes the right-hand chair while Begoña comes over to take the order.','JUAN');
     };
-    if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);}else sitDown();
+    if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);sayLook('Juan follows Begoña to the terrace table…','JUAN');}else sitDown();
    });
    if(!entered){runtimeSceneActors.setHidden(source,'begona',false);say('Begoña cannot get through the entrance right now.','SYSTEM');}
   });
