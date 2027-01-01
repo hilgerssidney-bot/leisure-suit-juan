@@ -26,12 +26,12 @@ test('scene-authored render layers filter actors and player without breaking foo
  assert.deepEqual(calls,['player','front-near']);
 });
 
-test('Cerveceria declares Begoña behind a foreground counter and Juan on the customer side',()=>{
+test('Cerveceria dynamically layers Begoña behind the counter only while she is in the bar zone',()=>{
  const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
  const start=scenes.indexOf('id:"cerveceria-101-interior"');
  const end=scenes.indexOf('\n    }',start);
  const source=scenes.slice(start,end);
- assert.match(source,/renderLayer:"behind-counter"/);
+ assert.match(source,/actorLayerZones:\[\{actorId:"begona",layerId:"behind-counter"/);
  assert.match(source,/playerLayer:"customer-side"/);
  assert.match(source,/passes:\[\{id:"behind-counter",type:"actors"\},\{id:"counter-foreground",type:"foreground"\},\{id:"customer-side",type:"actors"\}\]/);
  assert.doesNotMatch(source,/clip:\{/);
