@@ -159,7 +159,16 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   const result=await response.json();const published=result.published;if(!published||published.format!=='lsj-gameplay-scene-v1')return null;
   const live=sceneRegistry.get(def.id);
   if(Array.isArray(published.exits))live.exits=published.exits;
-  if(Array.isArray(published.obstacles))live.obstacles=published.obstacles;
+  if(Array.isArray(published.obstacles)){
+   // Published collision drafts are allowed to refine a scene, but never to
+   // invalidate its authored entrances. A stale/oversized obstacle snapshot
+   // must not strand the player at a scene transition.
+   const publishedCollision={...live,obstacles:published.obstacles};
+   const entries=live.entryPoints||[];
+   const entriesRemainReachable=entries.every(entry=>navigator.isWalkable(publishedCollision,{x:entry.x,y:entry.y},12));
+   if(entriesRemainReachable)live.obstacles=published.obstacles;
+   else console.warn('Published obstacle draft rejected for '+def.id+': it blocks an authored scene entry point; using canonical collision geometry.');
+  }
   if(published.depth&&Number.isFinite(published.depth.actorScaleMultiplier)&&Number.isFinite(published.depth.npcScaleMultiplier))live.depth={...(live.depth||{}),...published.depth};
   if(published.worldLocation!==null)live.worldLocation=published.worldLocation;
   if(published.scooter!==null)live.scooter=published.scooter;
