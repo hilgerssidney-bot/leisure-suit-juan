@@ -229,3 +229,9 @@ test('NPC Placer can select and drag any visible NPC by clicking its canvas spri
  assert.match(lab,/if\(npcSelect\.value!==target\.def\.id\)\{npcSelect\.value=target\.def\.id/);
  assert.match(lab,/actorId:target\.def\.id/);
 });
+
+test('NPC placer selection zone accommodates tall or differently framed NPC artwork such as Reyes',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/hitWidth=Math\.max\(width,150\),hitLeft=actor\.x-hitWidth\/2-35,hitRight=actor\.x\+hitWidth\/2\+35,hitTop=actor\.y-Math\.max\(height,360\)-35,hitBottom=actor\.y\+35/);
+ assert.match(lab,/\.sort\(\(a,b\)=>\(a\.actor\.def\.id===selectedId\?-100000:0\)\+a\.distance-/);
+});
