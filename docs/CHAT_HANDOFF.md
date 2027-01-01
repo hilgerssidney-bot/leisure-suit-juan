@@ -4294,3 +4294,14 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Updated `data/scenes/scenes.js` commit `f649bf421bccf7da88fc8ba81f813da77fe6d219`: Begoña's existing idle master is preserved; `walkFrames` now references 01–06 in order and loops with `frameMs:170`.
 - Existing shared `RuntimeSceneActors` already switches to walk frames while the actor is walking and falls back to the existing idle image when she stops. No renderer change was required.
 - Next QA: hard-refresh game, open Cervecería 101 interior, trigger Begoña movement, inspect foot baseline/scale/facing/frame continuity, confirm idle return, then repeat in Scene Lab and verify asset requests return successfully. Animation is wired but not yet browser-verified.
+
+
+## Begoña continuous bar-to-terrace movement test — 1 Jan 2027
+
+- Implemented a temporary TALK-triggered sequence in both Production (`index.html`) and Scene Lab (`scene-lab.html`). Juan says: “My friend outside wants to order a drink.” Begoña walks from her interior bar position to the doorway, transfers to a hidden exterior actor instance at the matching doorway-side position, then walks to the terrace meeting-table approach.
+- Added shared runtime APIs `walkTo` (one-way scripted path) and `setPosition` (scene handoff positioning); authored hidden actor defaults are preserved on reset. Runtime source: `js/scene/runtime-scene-actors.js`.
+- Added a hidden Begoña actor definition to `cerveceria-101-exterior`, reusing the existing idle, six walk frames, portrait and scale. No scene geometry or occlusion polygons were changed.
+- Added regression test coverage in `tests/runtime-scene-actors.test.mjs` for one-way movement and hidden actor state.
+- This is a movement test, not a finished order/service feature. No new persistent flags, menu, payment, inventory or puzzle logic. No return-to-bar behaviour yet.
+- Next: run the full Node test suite/CI, then hard-refresh and browser-test the exact sequence in Production and Scene Lab. Verify door handoff is visually continuous, feet stay grounded, walk frames loop, Begoña stops at the table, and scene re-entry/save-load does not duplicate or strand her.
+- Commits: runtime `4dc19dba`, scene data `e658e551`, Production/Scene Lab handlers `ed4ee135` / `42cd06cd`, follow-up parity/dialogue scope `39e9f347` / `f3c01013`, runtime hidden-reset fix `56e90c25`, test `1f02b89f`.
