@@ -197,3 +197,13 @@ test('Scene Lab and Production share Ring and Orange progression transactions',(
  const production=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.ok(production.includes('LSJProgressionTransactions.apply({sceneId:sceneIds[scene],item,targetId:hit?.id,inventory:items,flags})'));
 });
+
+
+test('scripted route waypoint drag takes capture priority over competing scene canvas editors',()=>{
+  const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  assert.match(lab,/window\.addEventListener\('pointerdown',beginScriptRouteDrag,\{capture:true\}\)/);
+  assert.match(lab,/window\.addEventListener\('pointermove',moveScriptRouteDrag,\{capture:true\}\)/);
+  assert.match(lab,/window\.addEventListener\('pointerup',finishScriptRouteDrag,\{capture:true\}\)/);
+  assert.match(lab,/event\.stopImmediatePropagation\(\)/);
+  assert.match(lab,/if\(event\.target!==c\)return/);
+});
