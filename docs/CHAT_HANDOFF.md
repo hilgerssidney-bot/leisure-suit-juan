@@ -4794,3 +4794,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Route data and gameplay behaviour are unchanged.
 - Added regression coverage for capture-phase pointerdown/move/up, event propagation blocking and canvas-target guard.
 - Browser QA and successful Pages deployment still need confirmation. Test both Begoña exterior route handles, then confirm NPC and scooter dragging still work away from route handles.
+
+## Begoña terrace transition failure recovery — 1 Jan 2027
+
+- Traced Begoña's interior-to-exterior scripted walk in `index.html`. The source actor was hidden as soon as the route completed, before the destination scene's artwork had finished loading. If destination preparation failed, the transition catch reported the load error but had no actor rollback, leaving Begoña hidden in the interior while the terrace never appeared.
+- Added an optional failure callback to `transitionToScene()`. Begoña's scripted exit now restores her to her original behind-the-bar position if the exterior scene fails to load or the entrance remains unavailable after retries. Successful scene activation and route behavior are unchanged.
+- Commit: `7e57982c`. Validation and Pages deployment still need to complete; do not call this live until the workflow and in-game transition are verified.
