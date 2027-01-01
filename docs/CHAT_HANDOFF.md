@@ -4507,3 +4507,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - User clarified the request: move the downward turn in Begoña's interior walk 100px earlier toward the exit, not change her NPC spawn position.
 - Restored Begoña's authored interior spawn to x=735,y=395. Changed the two walk waypoints in both Production and Scene Lab from x=205 to x=105, preserving her current Y on the horizontal leg and turning down at y=415. This is exactly 100px earlier along her leftward walk.
 - Regression test updated to assert x=105 route parity and the restored x=735 NPC spawn. Commits: scene data `850ceb06`, Production `e5f70d83`, Scene Lab `c25fbdc3`, test `fa62d8e5`. Deployment pending.
+
+
+## NPC placement draft/publish sync and Begoña route correction — 1 Jan 2027
+
+- Root cause of Scene Lab reverting to old NPC coordinates: the publish worker wrote the new NPC coordinates to the live `scene-gameplay` snapshot but built the synchronized `scene-exit-draft` record without copying `published.characters`. Production therefore loaded the new published positions while Scene Lab draft GET still returned old NPC positions. Timestamp-based selection was not sufficient because the draft timestamp was advanced to the publish time even though its `characters` field remained stale.
+- Fixed `worker.js` so publishing copies `published.characters` into the saved Scene Lab draft record as well as the live gameplay snapshot. This makes both surfaces persist the same NPC placements and removes the split-brain source of truth.
+- Separately corrected Begoña's requested downward-turn waypoint from x=105 to x=305 in both Production and Scene Lab. Her horizontal leg preserves her current Y; the downward leg remains y=415. This is the requested 100px later relative to x=205, as clarified in the latest message.
+- Added regression test. Commits: worker `fbe95d7a`, Production `8ebbb8d3`, Scene Lab `37fb8b9d`, test `ad274987`. Deployment/validation pending.
