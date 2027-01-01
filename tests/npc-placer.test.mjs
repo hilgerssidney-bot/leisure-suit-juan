@@ -47,3 +47,10 @@ test('NPC Placer rebuilds its choices from the active scene only',()=>{
  assert.match(lab,/refreshNpcPlacer\(null,destinationSceneId\)/);
  assert.doesNotMatch(lab,/placeBobiForScene\(\)|placeNigelForScene\(\)/);
 });
+
+test('NPC Placer refreshes after asynchronous scene draft hydration',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/finally\{if\(sceneIds\[scene\]===sceneId\)refreshNpcPlacer\(null,sceneId\);\}/);
+ assert.match(lab,/const loadHotspotDraftForCurrentScene=async\(\)=>\{const sceneId=sceneIds\[scene\]/);
+ assert.match(lab,/await loadSceneHotspotDraft\(sceneId\);if\(sceneIds\[scene\]===sceneId\)refreshNpcPlacer\(null,sceneId\)/);
+});
