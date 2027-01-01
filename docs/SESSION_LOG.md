@@ -507,3 +507,12 @@ Found that Sergio's rendered actor hid correctly after the Orange-for-card hando
 - Added regression test for a published Ferri exit rectangle that is disjoint from the old canonical hotspot.
 - Commits: adapter `1aa91b368bed4d5b12f0d62a05dcca9ab1b215d8`; test `2bcb2e20496127d6ef09c7a9591d388ab61ed9c1`.
 - Pending: validation workflow #639 and Pages deployment #1835; verify both before calling the runtime fix live. Also obtain/inspect the actual Ferri Interior base image and align the entrance, stockroom door, counter and walkable approaches to visible artwork. Do not invent coordinates without that image.
+
+
+## 2027-01-01 — Begoña conversation approach distance
+
+- Inspected current main source for the canonical Cervecería 101 interior Begoña actor and shared runtime actor hit testing.
+- Added authored side approach points (665,410) and (805,410) for Begoña, 20 px closer than the generic 90 px interaction offset, without moving her spawn or changing other NPCs.
+- Shared actor hit testing now consumes canonical per-character interaction points when present and retains the previous fallback for all other characters.
+- Added regression coverage for authored approach-point overrides and preserved the default NPC interaction-distance assertion.
+- Pending: automated CI result, Pages deployment status and live browser visual QA.
