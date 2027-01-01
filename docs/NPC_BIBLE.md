@@ -29,7 +29,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Species: Coton de Tuléar.
 - Role in the story: Recurring sidekick; commentary, humour and hints.
 - First appearance / scene: To be documented.
-- Status: Design approved. Full asset production awaits the user's explicit GO.
+- Status: Design approved. Full asset production has started with the user's explicit GO; the Cervecería 101 seated dream-look and two-frame foot-dangle concept are prepared, with runtime integration and browser QA in progress.
 
 **Character**
 - Personality: Lazy, somewhat fussy/effete, easily irritated.
@@ -103,7 +103,14 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
-### NPC-004 — MariCarmen
+### Clara — Cervecería 101 seated appearance — 1 January 2027
+
+- User approved a native photorealistic red-glamour dream-look based on Clara's approved stylesheet, with shoulder-length straight blonde hair and a centre part, black rectangular glasses, black stockings and red heels.
+- The user then requested a seated, mostly front-facing pose for the left stool at Cervecería 101 · Interior, with legs crossed and no stool baked into the sprite. A second frame raises the right foot slightly for a subtle dangling idle.
+- Canonical asset paths: `assets/characters/clara/101/clara-101-seated-01.png` and `assets/characters/clara/101/clara-101-seated-02.png`. The two frames use the same 1024×1536 canvas. The corrected ZIP v02 contains genuine alpha transparency on both frames; import is required before live asset verification.
+- Runtime source adds Clara as a non-roaming seated actor at the left stool, alternating the two idle frames every 850 ms. Browser positioning, foot alignment, transparency and animation QA remain pending.
+
+## NPC-004 — MariCarmen
 
 **Garden bikini dream-look reveal — 1 January 2027**
 
