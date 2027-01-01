@@ -209,6 +209,13 @@ const patineteWorldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
 if(patineteWorldBuild.errors.length)throw new Error('Patinete world data: '+patineteWorldBuild.errors.join('; '));
 let patineteInputLocked=false;
  let juanSeatedAtBar=false;
+ const standJuanFromBar=()=>{
+  if(!juanSeatedAtBar)return false;
+  juanSeatedAtBar=false;
+  const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-right-stool');
+  if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-right-stool',true);
+  return true;
+ };
 let runtimeSceneActors=null;
 const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  host:view,assetUrl,sceneRegistry,worldRegistry:patineteWorldBuild.world,rideCardState:patinetePlayerState,
@@ -658,6 +665,7 @@ function performAction(hit,isKey){
  if(verb==='PULL'){sayLook('Juan gives '+hit.name+' a tug. Nothing useful happens.');return}
 }
 function walkCloserToExit(exit,complete){
+ standJuanFromBar();
  const b=exit?.bounds;if(!b)return complete();
  const cx=b.x+b.width/2,cy=b.y+b.height/2,offset=18;
  const candidates=[
@@ -732,6 +740,10 @@ function useInventoryItem(item,hit){
 function canonicalPatineteHit(hit){const sceneId=sceneIds[scene],sceneDef=sceneRegistry.get(sceneId),canonicalId=LSJSceneData.find(def=>def.id===sceneId)?.scooter?.id;if(!hit||sceneId!=='cerveceria-101-exterior'||!sceneDef?.scooter?.present||!canonicalId)return hit;const isPatinete=hit.id===canonicalId||hit.id==='cerveceria-patinete'||/patinet{1,2}e/i.test(hit.name||'');return isPatinete?{...hit,id:canonicalId}:hit;}
 function beginInteraction(hit,isKey){
  hit=canonicalPatineteHit(hit);
+ // Direct interactions do not make Juan leave the stool.
+ if(juanSeatedAtBar&&!(sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'&&verb==='USE')){
+  performAction(hit,isKey);return;
+ }
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
  if((verb==='USE'||verb==='OPEN'||verb==='CLOSE')&&hit?.id==='rental-patinete'){verb='USE';[...verbs.children].forEach(button=>button.classList.toggle('active',button.dataset.verbs.split('|').includes(verb)));updateHud();performAction(hit,isKey);return}
  const actorSceneId=sceneIds[scene],now=performance.now();for(const actor of runtimeSceneActors.load(actorSceneId)){if(['bobi','nigel'].includes(actor.def.id))runtimeSceneActors.setPaused(actorSceneId,actor.def.id,actor.def.id===hit?.id,now);}
@@ -758,8 +770,8 @@ if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYS
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
-if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
-if(verb==='WALK'&&!selectedItem){interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(verb==='WALK'&&!selectedItem){standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
