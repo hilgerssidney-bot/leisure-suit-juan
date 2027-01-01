@@ -578,8 +578,10 @@ function performAction(hit,isKey){
   const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-terrace-seat');
   if(juanSeatedAtTerrace){juanSeatedAtTerrace=false;if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',true);sayLook('Juan gets up from the terrace chair.','JUAN');return;}
   standJuanFromBar();
-  const target={x:395,y:465},route=makePath(target.x,target.y);
-  const sitDown=()=>{x=target.x;y=target.y;targetX=x;targetY=y;facing='left';path=[];walking=false;juanSeatedAtTerrace=true;if(seated){runtimeSceneActors.setPosition(sceneIds[scene],'juan-terrace-seat',{x:target.x,y:target.y,facing:'left'},performance.now());runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',false);}sayLook('Juan takes the right-hand chair at the terrace table.','JUAN');};
+  if(!seated){sayLook('Juan cannot find the terrace chair.','SYSTEM');return;}
+  // The Scene Lab actor spawn is the single source of truth for the chair's foot anchor.
+  const target={x:seated.def.spawn.x,y:seated.def.spawn.y},route=makePath(target.x,target.y);
+  const sitDown=()=>{x=target.x;y=target.y;targetX=x;targetY=y;facing=seated.def.spawn.facing||'left';path=[];walking=false;juanSeatedAtTerrace=true;runtimeSceneActors.setPosition(sceneIds[scene],'juan-terrace-seat',{x:target.x,y:target.y,facing},performance.now());runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',false);sayLook('Juan takes the right-hand chair at the terrace table.','JUAN');};
   if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);}else sitDown();
   return;
  }
