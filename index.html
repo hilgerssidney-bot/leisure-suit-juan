@@ -493,7 +493,28 @@ function performAction(hit,isKey){
  }
  if(!hit)return;
  if(verb==='LOOK'){characterInteractionRuntime.look({sceneId:sceneIds[scene],hit,ambient:LSJDialogueData.ambient,onBefore:target=>{if(sceneIds[scene]==='ferri-interior'&&target.id==='ferri-bucket'){flags.ferriWasteBinInspected=true;runtimeGameplayState.state.set('flags',{...flags});}},describe:target=>runtimeSceneActions.describe(sceneIds[scene],target,{isOpen:isSceneObjectOpen}),show:(text,speaker,portrait)=>sayLook(text,speaker,portrait)});return}
- if(verb==='TALK'){characterInteractionRuntime.talk({sceneId:sceneIds[scene],hit,ambient:LSJDialogueData.ambient,handleSpecial:target=>{if(sceneIds[scene]==='outside-juans-garden'&&target.id==='sergio'){startSergioConversation();return true;}if(sceneIds[scene]==='juans-garden'&&target.id==='maricarmen'){startMariCarmenDialogue();return true;}if(sceneIds[scene]==='ferri-exterior'&&target.id==='reyes'){startReyesConversation();return true;}if(sceneIds[scene]==='ferri-interior'&&target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now());startJoseConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker,portrait)=>say(text,speaker,portrait),showStatus:text=>sayLook(text),setSpeaker});return}
+ if(verb==='TALK'){characterInteractionRuntime.talk({sceneId:sceneIds[scene],hit,ambient:LSJDialogueData.ambient,handleSpecial:target=>{if(sceneIds[scene]==='outside-juans-garden'&&target.id==='sergio'){startSergioConversation();return true;}if(sceneIds[scene]==='juans-garden'&&target.id==='maricarmen'){startMariCarmenDialogue();return true;}if(sceneIds[scene]==='ferri-exterior'&&target.id==='reyes'){startReyesConversation();return true;}if(sceneIds[scene]==='cerveceria-101-interior'&&target.id==='begona'){
+ const source='cerveceria-101-interior',destination='cerveceria-101-exterior',now=performance.now();
+ const actor=runtimeSceneActors.load(source).find(item=>item.def.id==='begona');
+ if(!actor||actor.hidden||actor.walking||actor.scriptedSequence){say('Begoña is already on her way.','BEGOÑA');return true;}
+ say('Juan: “My friend outside wants to order a drink.”','JUAN');
+ setTimeout(()=>{
+  say('Begoña: “Of course. I’ll take care of it.”','BEGOÑA',actor.def.sprite.portrait);
+  const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:205,y:415}],()=>{
+   runtimeSceneActors.setHidden(source,'begona',true);
+   const entered=transitionToScene(destination,'from-interior',()=>{
+    runtimeSceneActors.setPosition(destination,'begona',{x:535,y:455,facing:'left'},performance.now());
+    const moved=runtimeSceneActors.walkTo(destination,'begona',performance.now(),[{x:395,y:465}],()=>{
+     say('Begoña: “What can I get you?”','BEGOÑA',runtimeSceneActors.load(destination).find(item=>item.def.id==='begona')?.def.sprite.portrait);
+    });
+    if(!moved)say('Begoña has reached the terrace.','BEGOÑA');
+   });
+   if(!entered){runtimeSceneActors.setHidden(source,'begona',false);say('Begoña cannot get through the entrance right now.','SYSTEM');}
+  });
+  if(!started)say('Begoña cannot leave the bar right now.','SYSTEM');
+ },850);
+ return true;
+}if(sceneIds[scene]==='ferri-interior'&&target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now());startJoseConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker,portrait)=>say(text,speaker,portrait),showStatus:text=>sayLook(text),setSpeaker});return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
