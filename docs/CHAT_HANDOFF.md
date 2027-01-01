@@ -4487,3 +4487,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Scene Lab previously hydrated NPC positions only from the authoring draft endpoint. A live gameplay publish could contain a newer verified NPC placement than the draft record; on refresh the editor then restored the older draft/canonical spawn and appeared to lose the saved placement.
 - Scene Lab now reads both the saved draft and published gameplay snapshot and compares their timestamps. It hydrates NPC spawn/facing/hidden state from whichever persisted record is newer, then resets the runtime actor cache and refreshes the NPC Placer. The status log identifies whether the draft or published snapshot supplied the restored NPC positions and prints their coordinates.
 - Added regression test in `tests/npc-placer.test.mjs`. Scene Lab commit `53b9f2c4`; test commit `2ac91078`. Syntax check passed; deployment pending.
+
+
+## Begoña bar exit path adjustment — 1 Jan 2027
+
+- Updated the Begoña service sequence in both Production and Scene Lab identically. Her interior walk now uses two explicit waypoints: first horizontally left to x=205 while preserving her current foot-anchor Y, then vertically down to y=415 at the terrace entrance. This keeps her behind the bar for the horizontal section and turns her down only at the left end of the counter before the cross-scene handoff.
+- Added a parity regression test in `tests/npc-placer.test.mjs`. Commits: Production `3e5af0d0`, Scene Lab `ca2388da`, test `2348ea22`. Both host scripts passed syntax checks. Deployment pending.
