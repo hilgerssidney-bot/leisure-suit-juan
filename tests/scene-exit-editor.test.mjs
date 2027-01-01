@@ -332,3 +332,13 @@ test('player movement uses the same walkability masks and collision checks as pa
  assert.match(game,/navigator\.findNearestWalkable\(destination,\{x:entry\.x,y:entry\.y\},\{actorRadius:12\}\)/);
  assert.doesNotMatch(game,/sceneRegistry\.isWalkable\(sceneId,\{x:nextX,y:nextY\},12\)/);
 });
+
+
+test('Scene Lab overlay selector includes exits and toggles the exit geometry overlay',()=>{
+  const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+  const editor=fs.readFileSync(new URL('../js/scene/exit-editor.js',import.meta.url),'utf8');
+  assert.match(lab,/<option value="exits">EXITS<\/option>/);
+  assert.match(lab,/exitEditor\.setOverlayVisible\(mode==='exits'\)/);
+  assert.match(lab,/exits:'Showing authored scene exits only\.'/);
+  assert.match(editor,/setOverlayVisible\(visible\)\{this\.overlay\.style\.display=visible\?'block':'none';\}/);
+});
