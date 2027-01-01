@@ -748,3 +748,13 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Characters behind counters, desks, windowsills or other foreground structures belong in an earlier actor pass. Characters and the player on the camera side belong in a later actor pass. Actors within each pass remain sorted by footY.
 - Scene Lab and Production must consume the same scene-layer definitions and shared actor runtime. Do not add scene-specific hardcoded draw-order branches in either host.
 - Scenes without a `layering.passes` definition retain the existing default render path. New layered scenes require regression coverage for actor filtering, player placement, foreground order and Scene Lab/Production parity.
+
+## Scene Lab mask editor and published occlusion data — 1 Jan 2027
+
+- Scene Lab includes a visual polygon mask editor for foreground occlusion regions and actor-layer zones. Masks are authored in the canonical scene coordinate system (960×540).
+- Edit vertices by dragging handles; add a vertex by selecting ADD EDGE POINT then clicking an edge; remove a vertex by selecting REMOVE POINT then clicking a handle. Polygon IDs can be renamed; polygons can be duplicated, deleted and reordered. Snap steps are 1, 2, 5 or 10 scene pixels. Zoom controls enlarge the canvas and the Scene Lab viewport scrollbars provide pan.
+- Mask outlines and translucent fills are editor-only overlays. They must never be baked into the scene artwork or gameplay render.
+- Mask and actor-layer data is included in the existing central PUBLISH ALL SCENE CHANGES snapshot, validated and stored by the Worker, read back for verification, and then consumed by Production from the published gameplay record.
+- Keep the same scene definition and shared renderer in Scene Lab and Production. Do not introduce a separate editor-only mask data path.
+- Polygon geometry is limited to 3–64 vertices within the 960×540 scene. IDs must be unique; actor layer zones require actorId and layerId. Keep at least three vertices when editing.
+- Browser QA is still required for pointer editing at responsive canvas sizes, zoom/pan, save/read-back, and Scene Lab/Production parity before treating the editor as fully production-verified.
