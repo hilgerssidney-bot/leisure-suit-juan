@@ -180,6 +180,12 @@ test('Publishing NPC placements also persists the same characters into the Scene
  assert.match(worker,/const exitDraft=\{sceneId,\.\.\.draft,[\s\S]*?characters:published\.characters\?\?undefined,updatedAt:published\.publishedAt\}/);
 });
 
+test('Production gameplay reports whether canvas movement is blocked by locks or pathfinding',()=>{
+ const game=read('index.html');
+ assert.match(game,/MOVEMENT DIAGNOSTIC · input blocked:/);
+ assert.match(game,/MOVEMENT DIAGNOSTIC · gameplay scene data is not ready yet/);
+ assert.match(game,/MOVEMENT DIAGNOSTIC · no route from/);
+});
 test('Player movement supports exact click targets within the same navigation grid cell',()=>{
  const game=read('index.html');
  const makePath=game.match(/function makePath\(tx,ty\)\{[\s\S]*?\n\}/);
