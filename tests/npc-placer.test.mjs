@@ -169,7 +169,7 @@ test('Begoña walks horizontally behind the bar before turning down to the terra
 
 test('Begoña interior authored NPC position is moved 10px left without changing the walk route',()=>{
  const scenes=read('data/scenes/scenes.js'),game=read('index.html'),lab=read('scene-lab.html');
- assert.match(scenes,/id:"begona",name:"Begoña",enabled:true,spawn:\{x:725,y:395,facing:"left"\}/);
+ assert.match(scenes,/id:"begona",name:"Begoña",enabled:true,spawn:\{x:635,y:395,facing:"left"\}/);
  const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:205,y:actor.y},{x:205,y:415}],()=>{";
  assert.ok(game.includes(route));assert.ok(lab.includes(route));
 });
