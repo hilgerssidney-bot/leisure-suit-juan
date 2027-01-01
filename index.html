@@ -208,12 +208,12 @@ const runtimeSceneExitAdapter=new LSJRuntimeSceneExitAdapter.RuntimeSceneExitAda
 const patineteWorldBuild=LSJSceneWorldIndex.buildWorldRegistry(sceneRegistry);
 if(patineteWorldBuild.errors.length)throw new Error('Patinete world data: '+patineteWorldBuild.errors.join('; '));
 let patineteInputLocked=false;
- let juanSeatedAtBar=false;
+ let juanSeatedAtBar=false,juanSeatedAtTerrace=false;
  const standJuanFromBar=()=>{
-  if(!juanSeatedAtBar)return false;
-  juanSeatedAtBar=false;
-  const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-right-stool');
-  if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-right-stool',true);
+  if(!juanSeatedAtBar&&!juanSeatedAtTerrace)return false;
+  const sceneId=sceneIds[scene];
+  if(juanSeatedAtBar){juanSeatedAtBar=false;runtimeSceneActors.setHidden(sceneId,'juan-right-stool',true);}
+  if(juanSeatedAtTerrace){juanSeatedAtTerrace=false;runtimeSceneActors.setHidden(sceneId,'juan-terrace-seat',true);}
   return true;
  };
 let runtimeSceneActors=null;
@@ -538,7 +538,7 @@ const keyPickup=playerScenePickup(sceneIds[scene],'brass-key');if(keyPickup&&run
 const renderDelta=lastRenderTimestamp===null?0:Math.max(0,Math.min(100,timestamp-lastRenderTimestamp));
 lastRenderTimestamp=timestamp;
 const playerScene=sceneRegistry.get(sceneIds[scene]);patineteRideAnimation.setScale(0.85);const playerScale=characterScale(y)*((playerScene.depth&&playerScene.depth.actorScaleMultiplier)||1),juanFrames=juanWalkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),juanSprite=walking&&juanFrames.length?juanFrames[Math.floor(timestamp/140)%juanFrames.length]:juanIdle,juanHeight=460*playerScale*.81;
-const drawPlayer=()=>{if(juanSeatedAtBar)return;patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
+const drawPlayer=()=>{if(juanSeatedAtBar||juanSeatedAtTerrace)return;patineteActorRenderer.draw({mode:actorRenderMode,context:ctx,deltaMs:renderDelta,
  ride:{centerX:x,footY:y,height:juanHeight},
  walk:()=>{
   if(!juanSprite.complete||!juanSprite.naturalWidth)return;
@@ -574,6 +574,15 @@ function performAction(hit,isKey){
   return;
  }
  setSpeaker();
+ if(sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table'&&verb==='USE'){
+  const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-terrace-seat');
+  if(juanSeatedAtTerrace){juanSeatedAtTerrace=false;if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',true);sayLook('Juan gets up from the terrace chair.','JUAN');return;}
+  standJuanFromBar();
+  const target={x:395,y:465},route=makePath(target.x,target.y);
+  const sitDown=()=>{x=target.x;y=target.y;targetX=x;targetY=y;facing='left';path=[];walking=false;juanSeatedAtTerrace=true;if(seated){runtimeSceneActors.setPosition(sceneIds[scene],'juan-terrace-seat',{x:target.x,y:target.y,facing:'left'},performance.now());runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',false);}sayLook('Juan takes the right-hand chair at the terrace table.','JUAN');};
+  if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);}else sitDown();
+  return;
+ }
  if(sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'&&verb==='USE'){
   const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-right-stool');
   if(juanSeatedAtBar){juanSeatedAtBar=false;if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-right-stool',true);sayLook('Juan gets back off the stool.','JUAN');return;}
@@ -745,7 +754,7 @@ function canonicalPatineteHit(hit){const sceneId=sceneIds[scene],sceneDef=sceneR
 function beginInteraction(hit,isKey){
  hit=canonicalPatineteHit(hit);
  // Direct interactions do not make Juan leave the stool.
- if(juanSeatedAtBar&&!(sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'&&verb==='USE')){
+ if((juanSeatedAtBar||juanSeatedAtTerrace)&&!((sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'||sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table')&&verb==='USE')){
   performAction(hit,isKey);return;
  }
  if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
