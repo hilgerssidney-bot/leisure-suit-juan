@@ -737,7 +737,7 @@ function performAction(hit,isKey){
      return;
     }
    }
-   walkCloserToExit(exit,()=>{if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId,()=>sayLook('Juan goes through '+exit.name+'.'))){sayLook('Juan cannot get through that exit right now.');}});
+   const completeExit=()=>{if(sceneTransitionLocked){setTimeout(completeExit,150);return;}if(!transitionToScene(exit.destinationSceneId,exit.targetEntryPointId,()=>sayLook('Juan goes through '+exit.name+'.'))){const destination=sceneRegistry.get(exit.destinationSceneId),entry=destination?.entryPoints?.find(point=>point.id===exit.targetEntryPointId),safeEntry=destination&&entry?[12,10,8,6].map(actorRadius=>navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius,maxRadius:180})).find(Boolean):null;console.error('Exit transition refused',{exit,destinationFound:!!destination,entry,safeEntry,sceneTransitionLocked,patineteInputLocked,assetsReady:readySceneAssets.has(exit.destinationSceneId)});sayLook(!destination?'Juan cannot find the destination scene.':!entry?'Juan cannot find the entrance point.':!safeEntry?'Juan cannot find a walkable arrival point.':sceneTransitionLocked?'The scene is still changing. Please try again.':'Juan cannot enter right now.','JUAN');}};walkCloserToExit(exit,completeExit);
    return;
   }
  }
@@ -784,8 +784,8 @@ function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{},
  const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
  const nextIndex=sceneIds.indexOf(destinationSceneId);
  if(!destination||!entry||nextIndex<0)return false;
- const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12,maxRadius:120});
- if(!safeEntry)return false;
+ const safeEntry=[12,10,8,6].map(actorRadius=>navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius,maxRadius:180})).find(Boolean);
+ if(!safeEntry){console.error('Scene transition refused: no walkable arrival point',{destinationSceneId,targetEntryPointId,entry,sceneTransitionLocked,patineteInputLocked});return false;}
  // A seated Juan is a scene-local actor. Always stand him up and hide that
  // stool actor in the source scene before changing scenes, so it can never
  // remain visible alongside a seated Juan in another location.
