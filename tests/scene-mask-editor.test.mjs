@@ -15,6 +15,8 @@ test('Scene Lab loads an interactive polygon mask editor and draws its overlay',
  assert.match(lab,/layer:actorLayerAt\(actor\)/);
  assert.match(editor,/pointerdown/);
  assert.match(editor,/pointermove/);
+ assert.match(editor,/canvas\.addEventListener\('click',[\s\S]*?if\(!this\.enabled\)return/);
+ assert.match(editor,/e\.stopImmediatePropagation\(\)/);
  assert.match(editor,/NEW POLYGON/);
  assert.match(editor,/MOVE UP/);
  assert.match(editor,/MOVE DOWN/);
