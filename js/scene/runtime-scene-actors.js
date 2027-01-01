@@ -29,6 +29,7 @@
    const scene=this.registry.get(sceneId);if(!scene)return;
    for(const actor of this.load(sceneId)){
     if(actor.hidden&&!actor.scriptedSequence)continue;
+    if(actor.placementEditing)continue;
     if(actor.paused&&!actor.scriptedSequence)continue;
     const cfg=actor.def.roaming||{};
     // A scripted walk-off intentionally leaves the authored walkable floor. Keep it
