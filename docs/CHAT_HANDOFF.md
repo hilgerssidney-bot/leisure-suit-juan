@@ -4802,3 +4802,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Fixed in commit `d579dd4f`: after reaching the doorway, Begoña now waits for an already-running scene load to release its lock, then starts the terrace transition. The previous 12-second retry cap is removed. If the transition is still rejected when no other load is active, she is restored with a clear message.
 - Follow-up clarification: the loading bar must appear while Begoña is still walking, not only after she reaches the doorway. Commit `a39ef074` starts `ensureSceneAssetsReady('cerveceria-101-exterior')` as soon as her scripted walk begins and feeds progress into the existing scene-load panel. Once she reaches the exit, the transition waits for that preparation (and any other active scene lock), then activates the already-prepared exterior immediately. The panel is hidden after activation or on a real failure.
 - Added regression coverage that asserts preload starts before the scripted walk and the transition waits for readiness. Validate CI and Pages deployment, then test the full walk with both fast and slow asset loading.
+
+
+## Juan input lock after Cervecería 101 scene activation — 1 Jan 2027
+
+- Screenshot and reproduction clarification: Juan is already standing at the Cervecería 101 interior entry point immediately after scene load, but player clicks do not move him.
+- Traced the scene activation callback in `index.html`. The destination activation set Juan's position and cleared his path, but did not itself release `sceneTransitionLocked` and `patineteInputLocked`. The async loading branch normally clears these in `finally`, while the already-prepared-scene branch returns directly from activation. A stale lock could therefore leave the player immobile after an already-prepared scene activation.
+- Updated the shared activation callback to release both input locks whenever the destination scene is actually activated. This covers both prepared and newly-loaded scene paths; the existing `finally` cleanup remains as a second safeguard.
+- Added regression test: `Scene activation always releases Juan input locks, including already-prepared scenes`.
+- Runtime commit: `4f658c86ce750a08914577a2f1136f11c8dcf534`; test commit: `4f264636b68624319e03636bcfc024b9dc38bad7`.
+- Automated validation and production deployment must pass before live status is claimed. Verify Juan can walk immediately after entering the interior, then verify the Begoña scripted terrace sequence remains intact.
