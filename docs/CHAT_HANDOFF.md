@@ -4437,3 +4437,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Previous fix only suppressed floor correction during the pointer drag. On pointer-up, normal runtime updates resumed and immediately snapped stationary Begoña back to the walkable polygon. The regression test inadvertently encoded that incorrect post-release snap.
 - Corrected the underlying runtime rule: automatic floor correction now applies only to NPCs with roaming enabled. Non-roaming NPCs retain their authored spawn/placement coordinates, including positions behind counters and other scenery outside Juan's walkable navigation plane. Scripted sequences remain exempt as before.
 - Updated regression test to assert the stationary NPC remains at its authored off-floor coordinate after placement editing ends. Runtime commit `011ff367`; test commit `be08cc0d`. Deployment and validation pending.
+
+
+## NPC placement save correction — 1 Jan 2027
+
+- Root cause: NPC drag updated the actor's spawn in the dragged scene but scheduled the generic autosave, which resolved `currentSceneDefinition()` later when the 900ms debounce fired. This could save a different active scene or report a save without clearly confirming the NPC coordinates.
+- Autosave now accepts an explicit scene ID, resolves the scene from the registry using that ID, and NPC pointer-up passes the dragged scene ID through. Missing credentials now explicitly report `NPC placement NOT SAVED`. Successful draft read-back reports the exact NPC ID and saved foot-anchor coordinates.
+- Regression test added. Code commit `9d8c5539`; test commit `0f79854e`. Syntax check passed; automated validation and deployment pending.
