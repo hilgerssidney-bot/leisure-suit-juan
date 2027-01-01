@@ -180,6 +180,11 @@ test('Publishing NPC placements also persists the same characters into the Scene
  assert.match(worker,/const exitDraft=\{sceneId,\.\.\.draft,[\s\S]*?characters:published\.characters\?\?undefined,updatedAt:published\.publishedAt\}/);
 });
 
+test('Scene activation always releases Juan input locks, including already-prepared scenes',()=>{
+ const activate=game.match(/const activate=\(\)=>\{[\s\S]*?onReady\(\);\n \};/);
+ assert.ok(activate,'scene activation callback exists');
+ assert.match(activate[0],/sceneTransitionLocked=false;patineteInputLocked=false;/);
+});
 test('Begoña terrace assets preload and show progress while she walks to the exit',()=>{
  const game=read('index.html');
  const preload=game.indexOf('const terraceAssetsReady=ensureSceneAssetsReady(destination,progress=>showSceneLoadProgress(progress));');
