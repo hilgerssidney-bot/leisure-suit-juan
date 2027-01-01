@@ -4859,3 +4859,14 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Moved the exterior arrival anchor further into the open terrace floor, from `(485,495)` to `(600,500)`, away from the doorway/wall boundary and left-side planter. The transition still uses the shared safe-entry recovery search, now with a 120px search radius.
 - Updated the regression expectation accordingly. The remaining possible cause is a published Scene Lab obstacle snapshot overlaying the canonical exterior obstacles; if the new anchor is still rejected, inspect the published obstacle snapshot rather than continuing to move the entry point blindly.
 - Runtime scene data commit: `f3b7155cfdd88a538150d1012b7c5790e386d413`; test commit: `668e074a8ccd50ea52c996c8b235440e9866f8ff`.
+
+
+## Juan cannot get through Cervecería 101 exit — 1 Jan 2027
+
+- User reports the production game now says: `JUAN: Juan cannot get through that exit right now.`
+- Traced this to the shared exit handler. It calls `transitionToScene` immediately after Juan approaches the exit; that helper can refuse when the destination's authored entry point cannot be resolved to a walkable arrival position under the 12px actor footprint, or when another transition still holds the scene lock.
+- Updated arrival resolution to try actor radii 12, 10, 8 and 6 pixels, each with a 180px search radius, choosing the first safe candidate. This accommodates narrow doorways and published obstacle overlays while retaining collision checks.
+- Updated the generic exit handler to wait/retry if a scene transition lock is active rather than showing a false unavailable message. If a transition still fails, console diagnostics now report destination, entry point, safe arrival, lock state and asset readiness, and the player receives a more specific status.
+- Added regression test: `Scene exits retry active transition locks and search safe arrivals with smaller actor footprints`.
+- Runtime commit: `481adbfab9d4e459dff682de3b75f4eba9e0b83f`; test commit: `b66af17e2d57f06bcfb0abcf73f01d4ab7b4d01a`.
+- Verify the live build, then test both directions between Cervecería 101 interior and exterior. Do not mark resolved until both directions work in production.
