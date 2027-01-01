@@ -598,3 +598,10 @@ The four literal clue texts, ingredient identities and their world locations hav
 - USE Scissors on the flower hotspot grants one inventory item, `Hibiscus`, and sets the persistent one-time flag `gardenHibiscusHarvested`.
 - This flower harvest is independent of the heavy terracotta-pot / Ring puzzle. The pot hotspot and its Crowbar/lever progression remain unchanged.
 - Scene data implementation commit: `4dd030144d9a4a9db08851b1d54a76a5d6364bcc`. Automated and in-game visual QA remain pending.
+
+
+## Begoña animation continuity boundary — 1 Jan 2027
+
+- Begoña's bartender role and terrace-service movement intent are established, but no order, payment, menu, customer or puzzle sequence is defined by the animation brief.
+- Animation production must not create new story flags, dialogue, service timing, customer identities or puzzle dependencies. Keep animation presentation separate from gameplay until those mechanics are explicitly authored.
+- Any later terrace walk must preserve continuity between Cervecería 101 Interior and Exterior; the exact route and service beats remain unspecified.
