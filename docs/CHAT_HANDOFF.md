@@ -4515,3 +4515,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Fixed `worker.js` so publishing copies `published.characters` into the saved Scene Lab draft record as well as the live gameplay snapshot. This makes both surfaces persist the same NPC placements and removes the split-brain source of truth.
 - Separately corrected Begoña's requested downward-turn waypoint from x=105 to x=305 in both Production and Scene Lab. Her horizontal leg preserves her current Y; the downward leg remains y=415. This is the requested 100px later relative to x=205, as clarified in the latest message.
 - Added regression test. Commits: worker `fbe95d7a`, Production `8ebbb8d3`, Scene Lab `37fb8b9d`, test `ad274987`. Deployment/validation pending.
+
+
+## Begoña doorway approach refinement — 1 Jan 2027
+
+- Begoña now completes an additional interior approach leg after the horizontal bar walk and downward turn: she walks from (305,415) to (170,455), closer to the terrace doorway, before the scene transition.
+- On the exterior, her transferred actor position is now (510,455), moved from (535,455) to start immediately beside the entrance rather than farther across the terrace. She then continues toward the table at (395,465).
+- Applied identically in Production and Scene Lab. Both host scripts passed syntax checks. Added parity regression test. Commits: Production `2122b03e`, Scene Lab `2d78ff8b`, test `623494a3`. Deployment pending.
