@@ -815,3 +815,11 @@ Copy this section for each new NPC.
 - User's agreed source-detail target is approximately 180% of average rendered on-screen character height; choose canvas per animation class after measuring source and runtime, not by copying another NPC's canvas.
 - First animation type, exact action, frame count, timing and route are not yet specified. Ask before committing to those details; do not invent terrace service choreography.
 - Do not modify Cervecería masks, polygon points or per-mask actorOrder while producing character frames.
+
+
+### NPC-013 — Begoña (animation implementation update, 1 Jan 2027)
+
+- Six individual transparent walk frames have been imported through the game Upload Manager at `assets/characters/begona/walk/begona-walk-01.png` through `begona-walk-06.png`.
+- Canonical Cervecería 101 interior scene config now references the six frames in order, looping at `frameMs:170`.
+- Existing single-image mirrored idle remains unchanged; runtime selects walk frames only while moving and returns to idle when movement stops.
+- Runtime/browser visual QA is still required after refreshing the game. Do not mark the animation fully verified until both Scene Lab and Production have been checked.
