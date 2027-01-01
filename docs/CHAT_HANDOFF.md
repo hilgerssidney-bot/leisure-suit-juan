@@ -4313,3 +4313,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Removed the duplicate block, restored the existing José/Sergio/MariCarmen TALK conditionals, and syntax-compiled all JavaScript script blocks in `index.html` and `scene-lab.html` plus `runtime-scene-actors.js` and `scenes.js` using the JavaScript parser. All actual JavaScript blocks passed; Scene Lab's HTML-template script was excluded from JS parsing as expected.
 - Fix commits: Production `163e5edb`, Scene Lab `e10954fa`. A fresh validation and Pages deployment are running for `e10954fa` at time of handoff.
 - The earlier validation failures were caused by this malformed TALK handler. Do not treat the original movement-test commit as verified. Once the new validation/deployment completes, hard-refresh and confirm the loader advances beyond 0%, then test Begoña's route.
+
+
+## Begoña dialogue pacing update — 1 Jan 2027
+
+- The Begoña interaction now uses the existing dialogue overlay in both Production and Scene Lab. First Juan's line appears with Continue: “My friend outside wants to order a drink.” After Continue, Begoña replies: “All right. I'll go and take his order.” Her walk does not begin until the player clicks Continue on her reply.
+- The previous automatic timeout has been removed. The same interior doorway → exterior terrace table movement remains unchanged after the second Continue.
+- JavaScript syntax validation passed for all Production script blocks. Scene Lab contains a non-JavaScript/template script block; its executable JavaScript blocks other than that template were previously syntax checked, and the dialogue branch has matching structure. Deployment verification is pending.
