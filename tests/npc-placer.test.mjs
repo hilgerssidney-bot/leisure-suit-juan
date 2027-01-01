@@ -162,7 +162,7 @@ test('Scene Lab refresh hydrates NPC placement from the newest draft or publishe
 
 test('Begoña walks horizontally behind the bar before turning down to the terrace exit in both hosts',()=>{
  const game=read('index.html'),lab=read('scene-lab.html');
- const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:305,y:actor.y},{x:305,y:415}],()=>{";
+ const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{";
  assert.ok(game.includes(route));
  assert.ok(lab.includes(route));
 });
@@ -170,11 +170,18 @@ test('Begoña walks horizontally behind the bar before turning down to the terra
 test('Begoña interior authored NPC position is moved 10px left without changing the walk route',()=>{
  const scenes=read('data/scenes/scenes.js'),game=read('index.html'),lab=read('scene-lab.html');
  assert.match(scenes,/id:"begona",name:"Begoña",enabled:true,spawn:\{x:735,y:395,facing:"left"\}/);
- const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:305,y:actor.y},{x:305,y:415}],()=>{";
+ const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{";
  assert.ok(game.includes(route));assert.ok(lab.includes(route));
 });
 
 test('Publishing NPC placements also persists the same characters into the Scene Lab draft',()=>{
  const worker=read('worker.js');
  assert.match(worker,/const exitDraft=\{sceneId,\.\.\.draft,[\s\S]*?characters:published\.characters\?\?undefined,updatedAt:published\.publishedAt\}/);
+});
+
+test('Begoña reaches the interior doorway and starts the exterior walk beside the door in both hosts',()=>{
+ const game=read('index.html'),lab=read('scene-lab.html');
+ const interior="[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}]";
+ const exterior="runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());";
+ for(const host of [game,lab]){assert.ok(host.includes(interior));assert.ok(host.includes(exterior));}
 });
