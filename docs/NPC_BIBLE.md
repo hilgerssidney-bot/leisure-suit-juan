@@ -19,7 +19,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 | NPC-010 | Leo | Bon vivant; drinks, music and fiesta; friend of Juan and Sergio | To be documented | Concept sheet created; canon entry added |
 | NPC-011 | Nico | Friend of Juan and Sergio; sociable local regular | To be documented | Concept sheet created; canon entry added |
 | NPC-012 | Bimba | Sergio's female brown galgo; recurring escape artist | Sergio's surroundings (exact first scene TBD) | Concept sheet created; canon entry added |
-| NPC-013 | Begoña | Bartender at Cervecería 101 | Cervecería 101 · Interior · Villena | Existing stylesheet found; bartender role assigned; game implementation pending |
+| NPC-013 | Begoña | Bartender at Cervecería 101 | Cervecería 101 · Interior · Villena | Actor, walk cycle and temporary terrace-service test sequence implemented; browser QA pending |
 | NPC-014 | José | Ferri hardware-store owner/shopkeeper; underappreciated member of the Vicentes band | Ferri · Villena | Character design approved; master pose produced; animation package in production |
 
 ### NPC-001 — Nigel
@@ -356,7 +356,7 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 - Age: 55 (from the Library stylesheet).
 - Role: Bartender at Cervecería 101.
 - First scene/location: Cervecería 101 · Interior · Villena.
-- Status: Existing Library character stylesheet found; bartender role and scene assignment confirmed by the user on 31 December 2026. In-game actor, dialogue and interaction implementation are not yet confirmed.
+- Status: Existing Library stylesheet and actor integrated. Six-frame walk cycle is wired. A temporary TALK test now sends Begoña from the interior bar through the scene transition to the exterior terrace table in both Production and Scene Lab; browser QA remains pending.
 
 **Character and production**
 - Visual reference: Library file `NPC-005 Begona - Stylesheet.png`.
@@ -823,3 +823,12 @@ Copy this section for each new NPC.
 - Canonical Cervecería 101 interior scene config now references the six frames in order, looping at `frameMs:170`.
 - Existing single-image mirrored idle remains unchanged; runtime selects walk frames only while moving and returns to idle when movement stops.
 - Runtime/browser visual QA is still required after refreshing the game. Do not mark the animation fully verified until both Scene Lab and Production have been checked.
+
+
+### NPC-013 — Begoña (temporary terrace movement test, 1 Jan 2027)
+
+- TALK TO Begoña in `cerveceria-101-interior` displays Juan's specified line: “My friend outside wants to order a drink.”
+- Begoña then walks from behind the bar to the interior doorway, transfers to the exterior actor instance at the doorway-side terrace position, and continues to the meeting table.
+- The exterior actor starts hidden; the interior actor is hidden at handoff. The six imported walk frames are used while she moves, with the existing mirrored idle master retained when stopped.
+- The same interaction is wired into Production and Scene Lab. No menu, order, payment, inventory, puzzle flag or further dialogue is introduced. This is a movement test, not a finished bar-service system.
+- Automated regression coverage was added for hidden actor defaults, actor positioning and one-way scripted walking. Live browser QA, scene re-entry and save/load persistence remain outstanding.
