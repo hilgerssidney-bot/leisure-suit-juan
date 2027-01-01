@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+
+test('Scene Lab NPC placer edits foot anchors and supports drag, facing and visibility',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/id='npc-placer'/);
+ assert.match(lab,/NPC PLACER/);
+ assert.match(lab,/id='npc-placer-x'/);
+ assert.match(lab,/id='npc-placer-y'/);
+ assert.match(lab,/id='npc-placer-facing'/);
+ assert.match(lab,/id='npc-placer-enabled'/);
+ assert.match(lab,/runtimeSceneActors\.hitTest\(def\.id,p\.x,p\.y,characterScale\)/);
+ assert.match(lab,/actor\.def\.spawn=\{\.\.\.actor\.def\.spawn,x:actor\.x,y:actor\.y,facing:actor\.facing\}/);
+});
+
+test('NPC placements are included in draft save, read-back and publish verification',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/characters:npcPlacementsForScene\(def\)/);
+ assert.match(lab,/verified\.draft\?\.characters/);
+ assert.match(lab,/liveResult\.published\.characters/);
+});
+
+test('Worker validates stable NPC IDs and bounded foot anchors before storing placements',()=>{
+ const worker=read('worker.js');
+ assert.match(worker,/value\.characters!==undefined/);
+ assert.match(worker,/spawn\.x<0\|\|spawn\.x>960\|\|spawn\.y<0\|\|spawn\.y>540/);
+ assert.match(worker,/merged\.characters=body\.characters/);
+ assert.match(worker,/characters:payload\.characters\?\?draft\.characters\?\?null/);
+});
+
+test('Production applies published NPC placement to canonical scene actors by ID',()=>{
+ const game=read('index.html');
+ assert.match(game,/published\.characters/);
+ assert.match(game,/placements\.get\(actor\.id\)/);
+ assert.match(game,/actor\.spawn=\{\.\.\.actor\.spawn,\.\.\.placement\.spawn\}/);
+});
