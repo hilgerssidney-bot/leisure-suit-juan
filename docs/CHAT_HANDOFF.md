@@ -4556,3 +4556,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 
 - User confirmed the previous drag fix did not work live. Removed the fragile dependency on successfully loaded idle-image dimensions and `selected.clip` bounds from NPC pointer-down hit testing. The drag target now uses the authored NPC scale/scene scale and a generous padded box centred on the NPC foot anchor, so sprite loading state and decorative/render clipping cannot prevent selecting Sergio or Reyes.
 - Pointer capture and movement still use the same actor ID and foot-anchor coordinate system. Added regression test. Scene Lab commit `145fc497`; test commit `1b0cc467`. Syntax check passed; deployment pending. Do not mark as live-fixed until user verifies.
+
+
+## NPC Placer canvas selection for non-selected actors — 1 Jan 2027
+
+- Sergio was draggable but Reyes still was not. The previous pointer handler only ever tested the NPC currently selected in the dropdown. If the user clicked another visible NPC without first changing the dropdown, the handler ignored that sprite entirely. This was especially confusing because drag selection was not automatic.
+- Pointer-down now hit-tests all visible actors in the current scene using the robust padded foot-anchor hitbox, prioritizes the currently selected actor if hitboxes overlap, and otherwise selects the NPC under the pointer in the dropdown before starting the drag. This makes the canvas itself select the actor being dragged.
+- Added regression test. Scene Lab commit `2caac39d`; test commit `2d9e3642`. Syntax check passed; deployment pending. User verification required.
