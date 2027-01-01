@@ -33,7 +33,7 @@ button.active .verb-mark{color:#382536}
 #begona-dream-overlay[hidden]{display:none}
 #begona-dream-overlay:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.6)}
 #begona-dream-scroll{position:relative;z-index:1;width:min(500px,calc(100vw - 32px));height:min(500px,calc(100vh - 32px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8b46b #160b16;touch-action:pan-y;background:#170d25;border:2px ridge #d8b46b;box-shadow:0 8px 28px #000c,inset 0 0 0 1px #fff2}
-#begona-dream-image{display:block;width:100%;height:auto;max-width:none;filter:none;opacity:1;user-select:none;-webkit-user-drag:none}
+#begona-dream-image{display:block;width:100%;height:auto;max-width:none;filter:none;opacity:0;transition:opacity 1.2s ease;user-select:none;-webkit-user-drag:none}
 #begona-dream-close{position:absolute;z-index:2;top:max(12px,calc(50% - 250px));right:max(12px,calc(50% - 250px));padding:8px 13px;background:linear-gradient(180deg,#6a3b65,#2a1731);border:1px solid #e8c879;color:#ffe9bf;font:12px Georgia,serif;letter-spacing:1px}
 @media(max-width:560px){#begona-dream-close{top:18px;right:18px}}
 #scene-load-track{height:12px;margin:8px 0 5px;padding:2px;border:1px solid #d8b46b;background:#100b18}
@@ -388,6 +388,7 @@ function showBegonaDreamLook(){
  if(dialogueEngine?.active)dialogueEngine.end();
  closeBegonaDreamLook();
  begonaDreamOverlay.hidden=false;
+ begonaDreamImage.style.opacity='0';
  begonaDreamScroll.style.overflowY='hidden';
  let scrollStarted=false;
  const startScroll=()=>{
@@ -398,17 +399,24 @@ function showBegonaDreamLook(){
    begonaDreamScroll.scrollTop=maxScroll;
    void begonaDreamScroll.scrollTop;
    begonaDreamScroll.style.overflowY='hidden';
-   const start=performance.now(),duration=10000;
-   const animate=now=>{
-    if(begonaDreamOverlay.hidden)return;
-    const progress=Math.min(1,(now-start)/duration);
-    const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
-    begonaDreamScroll.scrollTop=maxScroll*(1-eased);
-    if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
-    begonaDreamFrame=0;
-    begonaDreamCloseTimer=window.setTimeout(closeBegonaDreamLook,2000);
-   };
-   begonaDreamFrame=requestAnimationFrame(animate);
+   // Fade the feet-first image in from black before beginning the upward reveal.
+   requestAnimationFrame(()=>{
+    begonaDreamImage.style.opacity='1';
+    begonaDreamCloseTimer=window.setTimeout(()=>{
+     if(begonaDreamOverlay.hidden)return;
+     const start=performance.now(),duration=10000;
+     const animate=now=>{
+      if(begonaDreamOverlay.hidden)return;
+      const progress=Math.min(1,(now-start)/duration);
+      const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+      begonaDreamScroll.scrollTop=maxScroll*(1-eased);
+      if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
+      begonaDreamFrame=0;
+      begonaDreamCloseTimer=window.setTimeout(closeBegonaDreamLook,2000);
+     };
+     begonaDreamFrame=requestAnimationFrame(animate);
+    },1200);
+   });
   });
  };
  begonaDreamImage.onload=startScroll;
