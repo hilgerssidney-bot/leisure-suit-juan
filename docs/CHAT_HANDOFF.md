@@ -4763,3 +4763,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Fixed the seated-state exit path so any normal Juan departure from the terrace chair (walking away, selecting another interaction, or transitioning away) hides the terrace seat and starts Begoña's return choreography. The helper uses the editable exterior `begona-terrace-return` route, then hides her exterior actor and restores her interior actor at the canonical behind-the-bar spawn. The existing meeting-table stand-up path remains compatible.
 - Extended the dedicated Begoña dream-look interaction to both `cerveceria-101-interior` and `cerveceria-101-exterior`; LOOK now invokes the same full-view dream animation from either scene.
 - Added regression tests for both behaviours. Commit: `27c7e3ac` (runtime), `c3dac013` (tests). Awaiting automated validation and production deployment confirmation.
+
+
+## Scripted Routes drag usability — 1 Jan 2027
+
+- Increased waypoint grab radius from 14px to 34px in scene coordinates, and made the visible waypoint target a 20px halo around a 13px numbered handle with a contrasting outline. This makes the drag target much easier to acquire without changing authored waypoint coordinates or route geometry.
+- Added pointer-cancel and lost-pointer-capture cleanup so interrupted drags do not leave the editor stuck in dragging mode. Touch action is disabled only during an active drag.
+- Added regression coverage for hit radius, target size and pointer cleanup. Commits: `91cfa9f8` (Scene Lab), `bc5dfa4a` (test). Awaiting automated validation and production deployment.
