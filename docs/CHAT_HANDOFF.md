@@ -4334,3 +4334,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 
 - Adjusted the interior Begoña spawn foot anchor from Y=405 to Y=395, a further 10 scene pixels upward. X remains 735 and facing remains left. This is the current authored position behind the counter.
 - Commit: `1c8a8b0f`.
+
+
+## Begoña live-game / Scene Lab position sync — 1 Jan 2027
+
+- Canonical interior spawn remains `x:735, y:395, facing:left`. The game and Scene Lab both use the same actor runtime and depth scaling for this NPC.
+- The production game loaded `data/scenes/scenes.js` without a cache-busting version, while Scene Lab retained an old `20261220` query string. Bumped both hosts to `20270101-begona-placement-sync` so stale cached scene data cannot leave Begoña at an older spawn position.
+- No extra coordinate compensation was applied; avoid shifting Begoña again until the refreshed production and Scene Lab renderings are compared.
