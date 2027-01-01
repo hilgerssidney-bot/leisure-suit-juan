@@ -186,12 +186,14 @@ test('Begoña reaches the interior doorway and starts the exterior walk beside t
  for(const host of [game,lab]){assert.ok(host.includes(interior));assert.ok(host.includes(exterior));}
 });
 
-test('Scene Lab always prefers published NPC coordinates because those are the values Production renders',()=>{
+test('Scene Lab reloads the newest NPC snapshot so a newer draft height is not overwritten by stale published data',()=>{
  const lab=read('scene-lab.html');
- assert.match(lab,/savedNpcSource='live gameplay';savedNpcPlacements=publishedResult\.published\.characters/);
- assert.doesNotMatch(lab,/publishedAt>savedNpcTimestamp/);
+ assert.match(lab,/draftNpcTime=Date\\.parse\\(result\\.draft\\?\\.updatedAt\\|\\|'?'?\\)\\|\\|0/);
+ assert.match(lab,/publishedNpcTime>=draftNpcTime/);
+ assert.match(lab,/savedNpcPlacements=publishedResult\\.published\\.characters/);
+ assert.match(lab,/scale:\\{height:actor\\.scale\\?\\.height\\|\\|100/);
+ assert.match(lab,/verifiedSelected\\.scale\\?\\.height/);
 });
-
 test('Scene Lab applies asynchronously loaded published NPC placements to the requested scene, not whichever scene is currently selected',()=>{
  const lab=read('scene-lab.html');
  assert.match(lab,/const def=sceneRegistry\.get\(sceneId\);if\(!def\)return/);
