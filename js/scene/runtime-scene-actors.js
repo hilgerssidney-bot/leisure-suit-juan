@@ -121,7 +121,7 @@
     const talking=now<actor.talkUntil&&actor.talk.length,walkFrames=Array.isArray(actor.walk)?actor.walk:actor.facing==='left'?(actor.walkLeft||[]):(actor.walkRight||[]),images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[];
     const idleFrames=actor.idleFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),image=images.length?images[actor.frame%images.length]:idleFrames.length?idleFrames[actor.frame%idleFrames.length]:actor.idle;
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
-    const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1);
+    const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*(actor.def.scale?.useSceneNpcScale===false?1:((scene.depth&&scene.depth.npcScaleMultiplier)||1));
     const width=height*image.naturalWidth/image.naturalHeight;
     ctx.save();const activeClip=actor.scriptedSequence?(actor.def.scriptedClip||actor.def.clip):actor.def.clip;if(activeClip){const clip=activeClip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
@@ -139,14 +139,14 @@
     if(item.kind==='prop'){drawProp();return;}
     const actor=item.actor,talking=now<actor.talkUntil&&actor.talk.length,walkFrames=Array.isArray(actor.walk)?actor.walk:actor.facing==='left'?(actor.walkLeft||[]):(actor.walkRight||[]),images=talking?actor.talk.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):actor.walking?walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0):[],idleFrames=actor.idleFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0),image=images.length?images[actor.frame%images.length]:idleFrames.length?idleFrames[actor.frame%idleFrames.length]:actor.idle;
     if(!image||!image.complete||!image.naturalWidth||!image.naturalHeight)return;
-    const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),width=height*image.naturalWidth/image.naturalHeight;
+    const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*(actor.def.scale?.useSceneNpcScale===false?1:((scene.depth&&scene.depth.npcScaleMultiplier)||1)),width=height*image.naturalWidth/image.naturalHeight;
     ctx.save();if(actor.def.clip){const clip=actor.def.clip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
   hitTest(sceneId,mx,my,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return null;
    const actors=this.load(sceneId).filter(actor=>!actor.hidden).slice().reverse();
-   for(const actor of actors){const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*((scene.depth&&scene.depth.npcScaleMultiplier)||1),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8,left=actor.x-width/2,top=actor.y-height;if(mx>=left&&mx<=left+width&&my>=top&&my<=actor.y){const clip=actor.scriptedSequence?(actor.def.scriptedClip||actor.def.clip):actor.def.clip;if(clip&&(mx<clip.x||mx>clip.x+clip.width||my<clip.y||my>clip.y+clip.height))continue;return {...actor.def,x:left,y:top,w:width,h:height,interactionPoints:[{x:actor.x-90,y:actor.y},{x:actor.x+90,y:actor.y}]};}}
+   for(const actor of actors){const height=(actor.def.scale&&actor.def.scale.height||100)*(actor.def.scale&&actor.def.scale.multiplier||1)*scaleAt(actor.y)*(actor.def.scale?.useSceneNpcScale===false?1:((scene.depth&&scene.depth.npcScaleMultiplier)||1)),image=actor.idle,width=image&&image.naturalHeight?height*image.naturalWidth/image.naturalHeight:height*.8,left=actor.x-width/2,top=actor.y-height;if(mx>=left&&mx<=left+width&&my>=top&&my<=actor.y){const clip=actor.scriptedSequence?(actor.def.scriptedClip||actor.def.clip):actor.def.clip;if(clip&&(mx<clip.x||mx>clip.x+clip.width||my<clip.y||my>clip.y+clip.height))continue;return {...actor.def,x:left,y:top,w:width,h:height,interactionPoints:[{x:actor.x-90,y:actor.y},{x:actor.x+90,y:actor.y}]};}}
    return null;
   }
  }
