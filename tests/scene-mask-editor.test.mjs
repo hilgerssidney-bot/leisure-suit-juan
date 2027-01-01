@@ -5,6 +5,7 @@ import fs from 'node:fs';
 const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
 const editor=fs.readFileSync(new URL('../js/scene/scene-mask-editor.js',import.meta.url),'utf8');
 const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 
 test('Scene Lab loads an interactive polygon mask editor and draws its overlay',()=>{
  assert.match(lab,/scene-mask-editor\.js/);
@@ -34,4 +35,6 @@ test('mask and layer data are saved, loaded and verified through the central sce
  assert.match(worker,/merged\.layering=body\.layering/);
  assert.match(worker,/foregroundOcclusion:payload\.foregroundOcclusion/);
  assert.match(worker,/layering:payload\.layering/);
+ assert.match(game,/live\.foregroundOcclusion=published\.foregroundOcclusion/);
+ assert.match(game,/live\.layering=published\.layering/);
 });
