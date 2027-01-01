@@ -796,3 +796,10 @@ Copy this section for each new NPC.
 
 
 - 2026-12-31: User specified Begoña's bartender presentation and behaviour: she stands behind the interior bar; wears high heels and nylon stockings; has a pronounced/full bust; and walks across the terrace to take orders. Preserve the existing adult character design. Cross-scene walking must be animated through the existing door connection. Exact dialogue and order mechanics remain unspecified.
+
+
+### Begoña speaker portrait integration — 1 Jan 2027
+
+- Wired the uploaded dedicated portrait `assets/characters/begona/portraits/begona-speaker-portrait.png` into NPC-013 Begoña's `sprite.portrait` field in the Cervecería 101 Interior scene definition.
+- Existing LOOK/TALK interaction runtime already passes `sprite.portrait` into the shared speaker panel, so no separate portrait renderer or dialogue special case is required.
+- Asset was confirmed processed by Upload Manager (43,342 bytes). GitHub repository contents does not contain this uploaded asset path; it is supplied by the game's asset upload pipeline. Refresh the game to load the updated scene definition and portrait.
