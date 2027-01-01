@@ -1164,4 +1164,6 @@ Last reconciled: 2026-12-27
 - [x] Make Production consume published foregroundOcclusion and layering fields from the same gameplay snapshot. Commit: `8a73d0dd`.
 - [x] Add regression tests and CI coverage for the editor and shared publish/consume path. Commits: `a633ac1d`, `ec94f370`, `5bb61489`.
 - [ ] Browser-test editing at desktop and mobile canvas sizes, zoom/pan and vertex hit targets; verify autosave and central publish/read-back in Cloudflare.
-- [ ] Use Cervecería 101 Interior as the acceptance scene: tune Begoña behind the beer-draft tower, in front of the coffee machine and behind the bar front; verify her layer zone changes when she leaves the counter. Verify Ferri Interior is unaffected.
+- [x] Add NPC selector and render-order selector to actor-layer-zone editor; options are populated from the current scene's character definitions and actor render passes, with clear behind/in-front-of-foreground labels.
+- [x] Make Scene Lab preview apply actorLayerZones to NPCs using their foot position, matching Production's zone-resolution rule.
+- [ ] Browser-test the new selectors and zone preview at desktop/mobile sizes. Acceptance: assign Begoña to behind-counter, move her outside the zone and confirm customer-side; verify her depth relative to the foreground pass and confirm Ferri Interior is unaffected.
