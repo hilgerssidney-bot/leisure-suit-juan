@@ -4394,3 +4394,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause: the placer was resolving its active scene through the SceneRegistry and filtering out any character without a truthy sprite object. The first implementation also did not run an initial refresh during page startup, so the list could remain empty until a scene reset.
 - Fixed lookup to use the canonical `LSJSceneData` record for the active scene ID, list all enabled characters with a spawn (sprite availability is not a criterion for placement), and run an initial refresh on startup. Scene changes continue to refresh via `resetLabScene`.
 - Added regression assertions for initial population and direct canonical scene lookup. Scene Lab inline JavaScript syntax check passed; automated test and Pages deployment pending.
+
+
+## NPC Placer post-load refresh correction — 1 Jan 2027
+
+- Added a second, scene-ID-guarded NPC Placer refresh after the asynchronous Cloudflare scene-draft GET completes. The scene selector handler now awaits draft hydration and refreshes again only if that scene remains active. Draft hydration also refreshes in `finally`, including when no draft exists or the request fails.
+- This prevents the dropdown retaining the previous scene's NPC list while scene-specific placements are being hydrated. Added regression coverage for post-hydration refresh. Commit `bdefb0f6` plus test commit above. Deployment pending.
