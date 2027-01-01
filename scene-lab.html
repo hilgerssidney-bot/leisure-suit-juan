@@ -615,9 +615,9 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  };
  let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false,sceneCloudAuthPassword='';
  function rememberSceneCloudPassword(value){const normalized=String(value||'').trim();if(normalized)sceneCloudAuthPassword=normalized;return sceneCloudAuthPassword}
- async function autosaveSceneDrafts(){
+ async function autosaveSceneDrafts(sceneId=sceneIds[scene]){
   const password=rememberSceneCloudPassword(scenePublishPassword?.value||scaleCloudPasswordInput?.value||scaleCloudPassword||document.querySelector('#upload-password')?.value||document.querySelector('#asset-admin-password')?.value||sceneCloudAuthPassword);
-  const def=currentSceneDefinition();if(!def)return;if(!password){scenePublishStatus('Hotspot changes are waiting. Enter the Upload Manager password to save this scene draft.');return}
+  const def=sceneRegistry.get(sceneId);if(!def)return;if(!password){scenePublishStatus('NPC placement NOT SAVED · enter the Upload Manager password to save '+def.name+'.');npcPlacerStatus.textContent='Not saved · Upload Manager password required.';return}
   if(sceneDraftBusy){sceneDraftQueued=true;return}
   sceneDraftBusy=true;
   try{
@@ -631,11 +631,11 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    let verified={};try{verified=await verifyResponse.json()}catch{}
    if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
    if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[])||JSON.stringify(verified.draft?.foregroundOcclusion||[])!==JSON.stringify(def.foregroundOcclusion||[])||JSON.stringify(verified.draft?.layering||null)!==JSON.stringify(def.layering||null)||JSON.stringify(verified.draft?.characters||[])!==JSON.stringify(npcPlacementsForScene(def))||(def.scooter?.present&&JSON.stringify(verified.draft?.scooter)!==JSON.stringify(def.scooter)))throw new Error('Cloudflare accepted the save but scene geometry read-back does not match. Draft not verified.');
-   scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots'+(def.scooter?.present?' · scooter '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):'')+'.');
+   const savedPlacement=(verified.draft?.characters||[]).find(item=>item.id===npcSelect.value);scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots'+(savedPlacement?.spawn?' · '+savedPlacement.id+' at '+Math.round(savedPlacement.spawn.x)+', '+Math.round(savedPlacement.spawn.y):'')+'.');if(savedPlacement?.spawn)npcPlacerStatus.textContent=(savedPlacement.id)+' · saved at '+Math.round(savedPlacement.spawn.x)+', '+Math.round(savedPlacement.spawn.y);
   }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
   finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
  }
- function scheduleSceneDraftAutosave(){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(autosaveSceneDrafts,900);}
+ function scheduleSceneDraftAutosave(sceneId=sceneIds[scene]){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(()=>autosaveSceneDrafts(sceneId),900);}
  window.addEventListener('lsj-hotspot-change',scheduleSceneDraftAutosave);
  const scenePublishPassword=scenePublishPanel.querySelector('#scene-publish-password');
  const scaleCloudPasswordInput=scaleEditor.querySelector('#scale-cloud-password');
@@ -1187,7 +1187,7 @@ function beginInteraction(hit,isKey){
 let scooterDrag=null,suppressSceneClick=false;
 c.addEventListener('pointerdown',e=>{if(!npcEnabled.checked)return;const def=currentSceneDefinition(),selected=currentNpcActor();if(!def||!selected)return;const p=sceneCanvasPoint(e),hit=runtimeSceneActors.hitTest(def.id,p.x,p.y,characterScale);if(!hit||hit.id!==selected.id)return;const actor=runtimeSceneActors.load(def.id).find(item=>item.def.id===selected.id);if(!actor)return;npcDrag={pointerId:e.pointerId,sceneId:def.id,actorId:selected.id,start:p,origin:{x:actor.x,y:actor.y},moved:false};actor.placementEditing=true;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing';e.preventDefault();});
 c.addEventListener('pointermove',e=>{if(!npcDrag||npcDrag.pointerId!==e.pointerId)return;const p=sceneCanvasPoint(e),actor=runtimeSceneActors.load(npcDrag.sceneId).find(item=>item.def.id===npcDrag.actorId);if(!actor)return;const dx=p.x-npcDrag.start.x,dy=p.y-npcDrag.start.y;if(Math.abs(dx)+Math.abs(dy)>.5)npcDrag.moved=true;actor.x=Math.max(0,Math.min(960,npcDrag.origin.x+dx));actor.y=Math.max(0,Math.min(540,npcDrag.origin.y+dy));npcX.value=Math.round(actor.x);npcY.value=Math.round(actor.y);npcPlacerStatus.textContent=(actor.def.name||actor.def.id)+' · foot anchor '+npcX.value+', '+npcY.value;});
-c.addEventListener('pointerup',e=>{if(!npcDrag||npcDrag.pointerId!==e.pointerId)return;const drag=npcDrag;npcDrag=null;c.style.cursor='';const actor=runtimeSceneActors.load(drag.sceneId).find(item=>item.def.id===drag.actorId);if(actor)actor.placementEditing=false;if(actor&&drag.moved){actor.def.spawn={...actor.def.spawn,x:actor.x,y:actor.y,facing:actor.facing};suppressSceneClick=true;npcPlacerStatus.textContent=(actor.def.name||actor.def.id)+' · placement changed · saving draft…';scheduleSceneDraftAutosave();setTimeout(()=>{suppressSceneClick=false},0);}});
+c.addEventListener('pointerup',e=>{if(!npcDrag||npcDrag.pointerId!==e.pointerId)return;const drag=npcDrag;npcDrag=null;c.style.cursor='';const actor=runtimeSceneActors.load(drag.sceneId).find(item=>item.def.id===drag.actorId);if(actor)actor.placementEditing=false;if(actor&&drag.moved){actor.def.spawn={...actor.def.spawn,x:actor.x,y:actor.y,facing:actor.facing};suppressSceneClick=true;npcPlacerStatus.textContent=(actor.def.name||actor.def.id)+' · placement changed · saving draft…';scheduleSceneDraftAutosave(drag.sceneId);setTimeout(()=>{suppressSceneClick=false},0);}});
 c.addEventListener('pointercancel',e=>{if(npcDrag?.pointerId===e.pointerId){const drag=npcDrag;npcDrag=null;c.style.cursor='';const actor=runtimeSceneActors.load(drag.sceneId).find(item=>item.def.id===drag.actorId);if(actor){actor.placementEditing=false;actor.x=drag.origin.x;actor.y=drag.origin.y;}refreshNpcPlacer();}});
 
 function sceneCanvasPoint(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*540/r.height}}
