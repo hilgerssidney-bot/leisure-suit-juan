@@ -4473,3 +4473,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Further inspection found the generic canvas `pointerup` and `pointercancel` listeners passed the PointerEvent object directly to `scheduleSceneDraftAutosave`, whose argument is a scene ID. These listeners were redundant for NPC dragging and could schedule invalid scene lookups. The NPC drag completion handler already captures the correct `drag.sceneId`.
 - Removed the generic canvas pointer listeners and now call `autosaveSceneDrafts(drag.sceneId)` directly on successful NPC drag completion, avoiding debounce and ensuring the save starts immediately against the captured scene. Pointer-cancel does not save.
 - Added regression test. Scene Lab commit `f5c9190d`; test commit `b366c1a2`. Syntax check passed; deployment pending.
+
+
+## Production NPC placement refresh after browser reload — 1 Jan 2027
+
+- Root cause: published NPC coordinates were correctly read and merged into `sceneRegistry` asynchronously, but `RuntimeSceneActors` caches actor instances by scene ID. If an actor had already been instantiated before the publish fetch completed, its cached `x/y` remained at the old spawn even though `def.spawn` had been updated. A browser refresh therefore could still render the stale cached actor.
+- Production now resets the runtime actor cache for every scene whose published snapshot loaded successfully, after the async published data merge completes. Subsequent actor loads are rebuilt from the updated canonical scene definitions. The existing gameplay-ready barrier already waits for `gameplaySceneDataLoad`, so player input is not enabled before this cache refresh.
+- Added regression assertion in `tests/npc-placer.test.mjs`. Production commit `c36d894c`; test commit `9685bcd1`. Syntax check passed; deployment and browser refresh verification pending.
