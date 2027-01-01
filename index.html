@@ -31,7 +31,7 @@ button.active .verb-mark{color:#382536}
 #scene-load-panel[hidden]{display:none}
 #begona-dream-overlay{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
 #begona-dream-overlay[hidden]{display:none}
-#begona-dream-overlay:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.6)}
+#begona-dream-overlay:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.7)}
 #begona-dream-scroll{position:relative;z-index:1;width:min(500px,calc(100vw - 32px));height:min(500px,calc(100vh - 32px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8b46b #160b16;touch-action:pan-y;background:#170d25;border:2px ridge #d8b46b;box-shadow:0 8px 28px #000c,inset 0 0 0 1px #fff2}
 #begona-dream-image{display:block;width:100%;height:auto;max-width:none;filter:none;opacity:0;transition:opacity 1.2s ease;user-select:none;-webkit-user-drag:none}
 #begona-dream-close{position:absolute;z-index:2;top:max(12px,calc(50% - 250px));right:max(12px,calc(50% - 250px));padding:8px 13px;background:linear-gradient(180deg,#6a3b65,#2a1731);border:1px solid #e8c879;color:#ffe9bf;font:12px Georgia,serif;letter-spacing:1px}
@@ -404,7 +404,7 @@ function showBegonaDreamLook(){
     begonaDreamImage.style.opacity='1';
     begonaDreamCloseTimer=window.setTimeout(()=>{
      if(begonaDreamOverlay.hidden)return;
-     const start=performance.now(),duration=10000;
+     const start=performance.now(),duration=8500;
      const animate=now=>{
       if(begonaDreamOverlay.hidden)return;
       const progress=Math.min(1,(now-start)/duration);
