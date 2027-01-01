@@ -197,3 +197,14 @@ test('Scene Lab applies asynchronously loaded published NPC placements to the re
  assert.match(lab,/const def=sceneRegistry\.get\(sceneId\);if\(!def\)return/);
  assert.match(lab,/if\(currentSceneDefinition\(\)\?\.id===sceneId\)\{refreshNpcPlacer/);
 });
+
+test('Every Scene Lab draft loader copy hydrates the published NPC snapshot and resets actor coordinates',()=>{
+ const lab=read('scene-lab.html');
+ const loaders=[...lab.matchAll(/async function loadSceneHotspotDraft\(sceneId\)\{[\s\S]*?\n\}/g)].map(match=>match[0]);
+ assert.ok(loaders.length>=1);
+ for(const loader of loaders){
+  assert.match(loader,/savedNpcSource='live gameplay';savedNpcPlacements=publishedResult\.published\.characters/);
+  assert.match(loader,/runtimeSceneActors\.reset\(sceneId\)/);
+  assert.match(loader,/refreshNpcPlacer\(null,sceneId\)/);
+ }
+});
