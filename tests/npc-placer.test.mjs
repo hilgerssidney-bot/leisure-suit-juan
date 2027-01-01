@@ -233,6 +233,13 @@ test('Scripted Routes editor draws ordered paths and supports direct waypoint dr
  assert.match(lab,/refreshScriptRouteEditor\(\);\}\);/);
  assert.match(game,/if\(Array\.isArray\(published\.scriptedRoutes\)\)live\.scriptedRoutes=published\.scriptedRoutes/);
 });
+test('Cervecería 101 exterior has the from-interior entry required by Begoña transition',()=>{
+ const scenes=read('data/scenes/scenes.js');
+ const start=scenes.indexOf('id:"cerveceria-101-exterior"');
+ const end=scenes.indexOf('id:"cerveceria-101-interior"',start);
+ const exterior=scenes.slice(start,end);
+ assert.match(exterior,/entryPoints:\[\{id:"from-interior",x:510,y:455,facing:"left"\}\]/);
+});
 test('Begoña terrace choreography consumes canonical editable scripted routes',()=>{
  const game=read('index.html'),scenes=read('data/scenes/scenes.js'),lab=read('scene-lab.html'),worker=read('worker.js');
  assert.match(scenes,/id:"begona-terrace-exit",actorId:"begona",trigger:"talk",waypoints:/);
