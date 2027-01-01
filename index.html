@@ -344,12 +344,24 @@ function makePath(tx,ty){
  if(!def)return [];
  const destination=navigator.findNearestWalkable(def,{x:tx,y:ty},{actorRadius:12,maxRadius:120});
  if(!destination)return [];
- const start={x,y};
- if(navigator.isWalkable(def,start,12))return navigator.findPath(def,start,destination,{actorRadius:12});
+ const start={x,y},clearSegment=(from,to)=>{
+  const distance=Math.hypot(to.x-from.x,to.y-from.y),steps=Math.max(2,Math.ceil(distance/4));
+  for(let i=1;i<=steps;i++){const t=i/steps;if(!navigator.isWalkable(def,{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t},12))return false;}
+  return true;
+ };
+ if(navigator.isWalkable(def,start,12)){
+  const route=navigator.findPath(def,start,destination,{actorRadius:12});
+  // A* returns an empty route when start and destination occupy the same grid
+  // cell. Still allow a short, collision-checked walk to the exact click point.
+  return route.length?route:(Math.hypot(destination.x-start.x,destination.y-start.y)>3&&clearSegment(start,destination)?[destination]:[]);
+ }
  const safeStart=navigator.findNearestWalkable(def,start,{actorRadius:12,maxRadius:72});
  if(!safeStart)return [];
  const recovery=navigator.findPath(def,safeStart,destination,{actorRadius:12});
- return recovery.length?[safeStart,...recovery]:[];
+ if(recovery.length)return [safeStart,...recovery];
+ // Recover actors placed just outside the walkable boundary when both the
+ // recovery point and requested destination fall inside the same A* grid cell.
+ return Math.hypot(destination.x-safeStart.x,destination.y-safeStart.y)>3&&clearSegment(safeStart,destination)?[safeStart,destination]:[];
 }
 function saveGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active)return;const objectStates=runtimeObjectState.serialize();const gameplaySnapshot=runtimeGameplayState.capture({inventory:items,flags,objectStates});const data={...runtimeSceneState.createSaveFields(scene),items,x,y,score,flags,objectStates,gameplayState:gameplaySnapshot};localStorage.setItem(SAVE_KEY,JSON.stringify(data));sayLook('Game saved.','SYSTEM');}
 async function loadGame(){if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}if(dialogueEngine.active||sceneTransitionLocked)return;let d,nextIndex;try{d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(!d)throw new Error('No save data');nextIndex=runtimeSceneState.resolveIndex(d);if(!Number.isInteger(nextIndex)||!sceneIds[nextIndex])throw new Error('Saved scene is unavailable');}catch(e){sayLook('No saved game found: '+(e.message||'Save data is invalid'),'SYSTEM');return;}const destinationSceneId=sceneIds[nextIndex],previousIndex=scene;const activate=()=>{scene=nextIndex;const restored=runtimeGameplayState.restore(d.gameplayState||null,d);items=restored.inventory;Object.keys(flags).forEach(key=>delete flags[key]);Object.assign(flags,restored.flags);runtimeSceneActors.setHidden('outside-juans-garden','sergio',!!flags.sergioDeparted);runtimeSceneActors.setHidden('ferri-exterior','reyes',!flags.reyesAppeared);const savedPosition={x:Number.isFinite(d.x)?d.x:470,y:Number.isFinite(d.y)?d.y:440};if(navigator.isWalkable(sceneRegistry.get(destinationSceneId),savedPosition,12)){x=savedPosition.x;y=savedPosition.y;}else{const entry=sceneRegistry.get(destinationSceneId).entryPoints?.[0]||{x:470,y:440};x=entry.x;y=entry.y;sayLook('Saved position was outside the walkable area. Juan has been moved to the scene entrance.');}targetX=x;targetY=y;score=d.score||0;runtimeObjectState.restore(restored.objectStates,restored.flags);syncLegacyObjectFlags();path=[];walking=false;interactionSession.cancel();renderInventory();updateHud();sayLook('Saved game loaded.','SYSTEM');};if(nextIndex===previousIndex){activate();return;}sceneTransitionLocked=true;patineteInputLocked=true;walking=false;path=[];interactionSession.cancel();showSceneLoadProgress(0);try{const result=await ensureSceneAssetsReady(destinationSceneId,progress=>showSceneLoadProgress(progress));activate();if(result.failed)console.warn('Loaded save scene '+destinationSceneId+': '+result.failed+' artwork asset(s) failed to load.');}catch(e){console.error('Saved-game scene loading failed:',e);sayLook('The saved scene could not be loaded. Please try again.','SYSTEM');}finally{hideSceneLoadProgress();sceneTransitionLocked=false;patineteInputLocked=false;}}
