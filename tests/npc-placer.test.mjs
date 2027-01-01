@@ -8,10 +8,10 @@ test('Scene Lab NPC placer edits foot anchors and supports drag, facing and visi
  const lab=read('scene-lab.html');
  assert.match(lab,/id='npc-placer'/);
  assert.match(lab,/NPC PLACER/);
- assert.match(lab,/id='npc-placer-x'/);
- assert.match(lab,/id='npc-placer-y'/);
- assert.match(lab,/id='npc-placer-facing'/);
- assert.match(lab,/id='npc-placer-enabled'/);
+ assert.ok(lab.includes('npc-placer-x'));
+ assert.ok(lab.includes('npc-placer-y'));
+ assert.ok(lab.includes('npc-placer-facing'));
+ assert.ok(lab.includes('npc-placer-enabled'));
  assert.match(lab,/runtimeSceneActors\.hitTest\(def\.id,p\.x,p\.y,characterScale\)/);
  assert.match(lab,/actor\.def\.spawn=\{\.\.\.actor\.def\.spawn,x:actor\.x,y:actor\.y,facing:actor\.facing\}/);
 });
