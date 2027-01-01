@@ -4786,3 +4786,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Selecting EXITS displays the current scene's authored exit rectangles; selecting NONE or another overlay hides them. Exit Editor authoring, selection, editing and persistence remain unchanged.
 - Added regression coverage for the selector option, visibility wiring and status label.
 - Source/test commits are recorded in GitHub history. Production deployment and browser QA remain to be confirmed; do not describe the change as live until Pages deployment succeeds and the selector is checked in Scene Lab.
+
+
+## Cervecería 101 exterior waypoint drag priority fix — 1 Jan 2027
+
+- Fixed scripted-route waypoint dragging in Scene Lab by moving route pointer handling to window capture phase. A waypoint press on the scene canvas is now claimed before NPC/scooter/exit/mask/hotspot canvas handlers can intercept it; pointer movement and release are also captured for the active drag.
+- Route data and gameplay behaviour are unchanged.
+- Added regression coverage for capture-phase pointerdown/move/up, event propagation blocking and canvas-target guard.
+- Browser QA and successful Pages deployment still need confirmation. Test both Begoña exterior route handles, then confirm NPC and scooter dragging still work away from route handles.
