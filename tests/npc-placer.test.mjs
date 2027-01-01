@@ -216,6 +216,13 @@ test('LOOK at Begoña opens her dream-look animation in both Cervecería 101 sce
  const game=read('index.html');
  assert.match(game,/\['cerveceria-101-interior','cerveceria-101-exterior'\]\.includes\(sceneIds\[scene\]\)&&hit\?\.id==='begona'\)\{showBegonaDreamLook\(\);return\}/);
 });
+test('Scripted Route waypoint handles have a forgiving grab radius and visible touch targets',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/let nearest=-1,distance=34/);
+ assert.match(lab,/ctx\.arc\(point\.x,point\.y,20,0,Math\.PI\*2\)/);
+ assert.match(lab,/c\.addEventListener\('pointercancel',finishScriptRouteDrag\)/);
+ assert.match(lab,/c\.addEventListener\('lostpointercapture',finishScriptRouteDrag\)/);
+});
 test('Scripted Routes editor draws ordered paths and supports direct waypoint dragging and route management',()=>{
  const lab=read('scene-lab.html'),game=read('index.html');
  assert.match(lab,/scriptRouteDrag=\{pointerId:event\.pointerId,routeId:route\.id,index:nearest\}/);
