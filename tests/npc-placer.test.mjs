@@ -61,3 +61,10 @@ test('Scene selector resets active scene before starting NPC draft hydration',()
  assert.match(lab,/labSceneSelect\.addEventListener\('change',\(\)=>\{const requestedScene=Number\(labSceneSelect\.value\);resetLabScene\(requestedScene\);sceneMaskEditor\.refresh\(\);\}\)/);
  assert.match(lab,/finally\{if\(sceneIds\[scene\]===sceneId\)refreshNpcPlacer\(null,sceneId\);\}/);
 });
+
+test('Scene Lab scene selection resolves a stable scene ID before refreshing NPCs',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/option\.dataset\.sceneId=id/);
+ assert.match(lab,/requestedId=typeof nextScene==='string'&&!\/\^\\d\+\$\//);
+ assert.match(lab,/requestedScene=selectedOption\?\.dataset\?\.sceneId\|\|labSceneSelect\.value/);
+});
