@@ -357,7 +357,7 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
-const sceneMaskEditor=new LSJSceneMaskEditor.SceneMaskEditor({canvas:c,view,sceneProvider:()=>sceneRegistry.get(sceneIds[scene]),onChange:()=>scheduleSceneDraftAutosave()});
+const sceneMaskEditor=new window.LSJSceneMaskEditor.SceneMaskEditor({canvas:c,view,sceneProvider:()=>sceneRegistry.get(sceneIds[scene]),onChange:()=>scheduleSceneDraftAutosave()});
 <!-- LSJ unified scene publish workflow v1 -->
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -708,7 +708,7 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
-const sceneMaskEditor=new LSJSceneMaskEditor.SceneMaskEditor({canvas:c,view,sceneProvider:()=>sceneRegistry.get(sceneIds[scene]),onChange:()=>scheduleSceneDraftAutosave()});
+const sceneMaskEditor=new window.LSJSceneMaskEditor.SceneMaskEditor({canvas:c,view,sceneProvider:()=>sceneRegistry.get(sceneIds[scene]),onChange:()=>scheduleSceneDraftAutosave()});
 const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Scene Lab and Production share the canonical actor runtime and sprite definitions.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
