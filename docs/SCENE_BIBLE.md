@@ -449,3 +449,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Route waypoint drag now claims pointer input at window capture phase when the event begins on the scene canvas and is within the waypoint hit radius. It stops competing handlers for the duration of that drag, then releases normally. Other canvas tools remain available away from route handles.
 - This is an editor-only interaction fix; authored route coordinates and gameplay route behaviour are unchanged.
 - Browser QA is still required on Cervecería 101 exterior, especially both Begoña route handles.
+
+## Begoña terrace order interaction — 1 Jan 2027
+- The temporary terrace movement test is now a service interaction: after Juan is seated and Begoña reaches the table, the order dialogue starts automatically.
+- The unpaid-order exchange is authored in `data/dialogue/dialogues.js`. Once the final line is closed, Begoña returns to the bar using the exterior scene's editable `begona-terrace-return` scripted route.
+- This is a narrative beat only. It does not create an inventory item, charge currency, alter progression flags or add a new puzzle dependency.
+- Production and Scene Lab should use the same runtime interaction. Verify both after deployment.
