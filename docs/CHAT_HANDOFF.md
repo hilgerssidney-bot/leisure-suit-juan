@@ -4705,3 +4705,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Regression test added in `tests/npc-placer.test.mjs`.
 - Commits: `66be3e7a725a006bef2f65d7f24a7c693fdda548`, test `0672b4f0f9815892995dddb98b9849368e167851`.
 - Validation/deployment pending at time of handoff.
+
+
+## Terrace seating follows Scene Lab position — 1 Jan 2027
+
+- Root cause: the exterior meeting-table USE handler in `index.html` hardcoded Juan's walk-to and seated position to `{x:395,y:465}`, ignoring the `juan-terrace-seat` actor spawn edited in Scene Lab.
+- Updated the handler to use `seated.def.spawn.x/y/facing` for both the walk destination and seated actor/player position. If the actor is missing, it now reports the missing chair instead of silently using a fallback coordinate.
+- Added regression test asserting the terrace USE handler consumes the Scene Lab actor spawn and contains no hardcoded terrace coordinate.
+- Commits: `04347a068dda91b12ab321ee40c7ac7b5685be4c`; test `5bb7fcc940734969ec7e191c1175e294ed69e3ac`.
+- Validation/deployment pending.
