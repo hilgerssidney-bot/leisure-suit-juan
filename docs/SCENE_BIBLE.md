@@ -408,3 +408,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - For terrace service she walks from the interior across the exterior terrace to take customers' orders. This requires a visible, continuous walk/door transition between `cerveceria-101-interior` and `cerveceria-101-exterior`, with scene-aware actor persistence and correct foot/depth anchoring. Do not teleport her between scenes.
 - The service behaviour is established, but menu contents, order dialogue, timing, customer identities and payment/gameplay mechanics remain unspecified. Do not invent these details.
 - Runtime implementation and browser QA remain pending; this brief does not imply that Begoña's sprites or actor are already integrated.
+
+
+## Begoña animation integration constraints — 1 Jan 2027
+
+- Begoña's current Cervecería 101 Interior actor remains positioned behind the bar, with her existing per-mask ordering assignments on the beer-draft and bar-front masks. These assignments and polygon geometry are protected during animation work.
+- Her approved master is the mirrored idle source; this does not imply a multi-frame idle cycle or a completed walk cycle. The uploaded speaker portrait is separately wired for LOOK/TALK.
+- Any later walk/movement integration must preserve foot anchoring, scene depth, the per-mask occlusion behaviour and continuous actor identity across the interior/exterior door. Do not implement or invent a terrace route or customer-service choreography until specified.
+- Scene Lab and Production must render the same approved frames and use the same timing and actor data. Animation changes must not introduce gameplay differences between the two environments.
