@@ -40,7 +40,9 @@ test('Production applies published NPC placement to canonical scene actors by ID
 
 test('NPC Placer rebuilds its choices from the active scene only',()=>{
  const lab=read('scene-lab.html');
- assert.match(lab,/function refreshNpcPlacer\(preferredId=null,sceneId=sceneIds\[scene\]\)\{const def=sceneRegistry\.get\(sceneId\)/);
+ assert.match(lab,/function refreshNpcPlacer\(preferredId=null,sceneId=sceneIds\[scene\]\)\{const def=LSJSceneData\.find\(item=>item\.id===sceneId\)/);
+ assert.match(lab,/renderScaleEditor\(\);refreshNpcPlacer\(null,sceneIds\[scene\]\)/);
+ assert.match(lab,/filter\(item=>item\.enabled!==false&&item\.spawn\)/);
  assert.match(lab,/runtimeSceneActors\.load\(sceneId\)/);
  assert.match(lab,/refreshNpcPlacer\(null,destinationSceneId\)/);
  assert.doesNotMatch(lab,/placeBobiForScene\(\)|placeNigelForScene\(\)/);
