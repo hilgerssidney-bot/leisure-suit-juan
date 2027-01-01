@@ -510,7 +510,7 @@ function performAction(hit,isKey){
   if(!started)say('Begoña cannot leave the bar right now.','SYSTEM');
  },650);
  return true;
-}sceneIds[scene]==='ferri-interior'&&target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now());startJoseConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker,portrait)=>say(text,speaker,portrait),showStatus:text=>sayLook(text),setSpeaker});return}
+}if(sceneIds[scene]==='ferri-interior'&&target.id==='jose'){runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now());startJoseConversation();return true;}return false;},actorTalk:target=>runtimeSceneActors.talk(sceneIds[scene],target.id,performance.now()),show:(text,speaker,portrait)=>say(text,speaker,portrait),showStatus:text=>sayLook(text),setSpeaker});return}
  if(['USE','OPEN'].includes(verb)){
   const exit=runtimeSceneExitAdapter.findForHotspot(sceneIds[scene],hit);
   if(exit){
