@@ -23,6 +23,19 @@
    const background=this.image(scene.background&&scene.background.src);if(!background||!background.complete||!background.naturalWidth)return;
    (scene.foregroundOcclusion||[]).filter(region=>!regionId||region.id===regionId).forEach(region=>{if(!Array.isArray(region.points)||region.points.length<3)return;ctx.save();ctx.beginPath();region.points.forEach((point,index)=>index?ctx.lineTo(point.x,point.y):ctx.moveTo(point.x,point.y));ctx.closePath();ctx.clip();ctx.drawImage(background,0,0,scene.size.width,scene.size.height);ctx.restore();});
   }
+  drawMaskOrderedActors(ctx,sceneId,drawActor){
+   const scene=this.registry.get(sceneId);if(!scene)return;
+   const actors=(scene.characters||[]).filter(actor=>actor.enabled!==false&&actor.spawn);
+   const masks=(scene.foregroundOcclusion||[]).filter(mask=>Array.isArray(mask.points)&&mask.points.length>=3);
+   const nodes=[...actors.map(actor=>({type:'actor',id:actor.id})),...masks.map(mask=>({type:'mask',id:mask.id}))];
+   const edges=new Map(nodes.map(node=>[node.id+'|'+node.type,[]])),indegree=new Map(nodes.map(node=>[node.id+'|'+node.type,0]));
+   const link=(from,to)=>{const a=from.id+'|'+from.type,b=to.id+'|'+to.type;if(!edges.has(a)||!indegree.has(b))return;edges.get(a).push(b);indegree.set(b,indegree.get(b)+1);};
+   masks.forEach(mask=>actors.forEach(actor=>{const side=mask.actorOrder?.[actor.id];link(side==='front'?{type:'mask',id:mask.id}:{type:'actor',id:actor.id},side==='front'?{type:'actor',id:actor.id}:{type:'mask',id:mask.id});}));
+   const queue=nodes.filter(node=>indegree.get(node.id+'|'+node.type)===0),ordered=[];
+   while(queue.length){const node=queue.shift(),key=node.id+'|'+node.type;ordered.push(node);for(const next of edges.get(key)||[]){indegree.set(next,indegree.get(next)-1);if(indegree.get(next)===0){const split=next.lastIndexOf('|');queue.push({id:next.slice(0,split),type:next.slice(split+1)});}}}
+   if(ordered.length!==nodes.length){console.warn('Conflicting per-mask NPC ordering in '+sceneId+'; using actors behind all masks.');actors.forEach(actor=>drawActor(actor.id));masks.forEach(mask=>this.drawForeground(ctx,sceneId,mask.id));return;}
+   ordered.forEach(node=>{if(node.type==='actor')drawActor(node.id);else this.drawForeground(ctx,sceneId,node.id);});
+  }
   drawCharacters(ctx,sceneId,scaleAt=()=>1){
    const scene=this.registry.get(sceneId);if(!scene)return;
    (scene.characters||[]).filter(character=>character.enabled!==false&&character.spawn&&character.sprite&&character.sprite.idle).forEach(character=>{
