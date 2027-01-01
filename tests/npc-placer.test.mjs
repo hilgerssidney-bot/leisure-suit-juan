@@ -240,6 +240,12 @@ test('Cervecería 101 exterior has the from-interior entry required by Begoña t
  const exterior=scenes.slice(start,end);
  assert.match(exterior,/entryPoints:\[\{id:"from-interior",x:510,y:455,facing:"left"\}\]/);
 });
+test('Begoña retries terrace entry while another scene transition holds the loading lock',()=>{
+ const game=read('index.html');
+ assert.match(game,/const enterTerrace=\(attempt=0\)=>\{/);
+ assert.match(game,/if\(!entered\)\{\s*if\(attempt<80\)\{setTimeout\(\(\)=>enterTerrace\(attempt\+1\),150\)/);
+ assert.match(game,/The terrace entrance is still unavailable\. Begoña returns to her place behind the bar\./);
+});
 test('Begoña terrace choreography consumes canonical editable scripted routes',()=>{
  const game=read('index.html'),scenes=read('data/scenes/scenes.js'),lab=read('scene-lab.html'),worker=read('worker.js');
  assert.match(scenes,/id:"begona-terrace-exit",actorId:"begona",trigger:"talk",waypoints:/);
