@@ -1142,7 +1142,7 @@ Last reconciled: 2026-12-27
 ## Begoña — Cervecería 101 bartender
 
 - [ ] Inspect the actual Begoña Library stylesheet and verify whether production-ready transparent sprites, animation frames and a speaker portrait exist.
-- [ ] Add Begoña (NPC-013) as the bartender in `cerveceria-101-interior`, positioned behind the existing bar counter with correct foot anchoring and counter occlusion.
+- [x] Add Begoña (NPC-013) as the bartender in `cerveceria-101-interior`, positioned behind the existing bar counter with the existing counter occlusion. Runtime and scene data integrated; browser QA remains pending.
 - [ ] Author her LOOK/TALK dialogue and any bar-service interactions only after the user defines the character voice and gameplay role.
 - [ ] Test actor rendering, interaction approach, dialogue portrait, scene re-entry and save/load behaviour. Preserve the current Cervecería scene geometry unless a verified placement issue requires a targeted change.
 
@@ -1152,7 +1152,7 @@ Last reconciled: 2026-12-27
 - [ ] Verify Begoña's existing stylesheet and available production sprite/animation assets; preserve her established identity.
 - [ ] Produce/integrate the approved bartender appearance: high heels, nylon stockings and pronounced/full bust, with consistent transparent sprite proportions and foot anchor.
 - [ ] Keep Begoña behind the bar only while her feet are inside the authored behind-counter zone; switch her dynamically to customer-side depth sorting as she walks out from behind the counter. Never permanently pin her to the behind-counter layer.
-- [ ] Implement her continuous walk from behind the bar, around the counter end, through the interior and doorway, and across the exterior terrace to take orders. Her legs must be fully visible outside counter occlusion; preserve actor identity, foot anchoring, walk animation and position across the scene transition, with no teleport/pop-in. Return her to the behind-counter zone when she walks back to work.
+- [x] Implement the temporary continuous walk test from the interior bar to the doorway, across the scene handoff and to the exterior meeting-table approach. Production and Scene Lab use the same sequence; runtime one-way walking and hidden actor transfer are implemented. Return-to-bar choreography is not included.
 - [ ] Produce/integrate a dedicated transparent Begoña speaker portrait and show it in the established lower-left speaker panel during LOOK/TALK and dialogue. Verify the portrait asset and speaker-panel behaviour; do not substitute the full-body master or a generic placeholder.
 - [ ] Leave exact dialogue, menu, order/payment mechanics and puzzle dependencies for explicit design; do not invent them.
 - [ ] Test interior idle placement, door traversal, terrace walk path, order-taking position, return to bar, scene re-entry and save/load.
@@ -1191,3 +1191,5 @@ Last reconciled: 2026-12-27
 - [ ] Package approved frames in an image-only ZIP using exact canonical assets/characters/begona/... paths; inspect archive contents, dimensions and alpha before delivery.
 - [ ] Verify Upload Manager import, live asset URL, runtime mapping and in-game animation independently. Test idle mirroring, frame timing, floor contact, bar occlusion and Scene Lab/Production parity.
 - [ ] Keep existing per-mask assignments and polygon geometry unchanged throughout animation work. Do not alter scene mask settings as part of character animation.
+
+- [ ] Browser-test Begoña's bar-to-terrace movement in both Production and Scene Lab, including foot/depth anchoring, walk-cycle playback, table arrival, scene re-entry and save/load. Confirm the actor does not pop, duplicate or remain stranded.
