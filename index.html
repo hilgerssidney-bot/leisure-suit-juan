@@ -380,28 +380,34 @@ function setSpeaker(name='JUAN',portraitPath=null){
 // Spoken lines always use the upper floating dialogue overlay; LOOK descriptions use the lower status strip.
 function say(s,speaker='JUAN',portraitPath=null){const label=String(speaker||'JUAN').toUpperCase()==='SYSTEM'?'GAME SYSTEM':String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent='';if(typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(label,s,{portrait:portraitPath});return;}}
 function sayLook(s,speaker='JUAN',portraitPath=null){if(dialogueEngine?.active)dialogueEngine.end();const label=String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent=String(s||'');}
-function closeBegonaDreamLook(){if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;if(begonaDreamOverlay)begonaDreamOverlay.hidden=true;}
+function closeBegonaDreamLook(){if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;if(begonaDreamOverlay)begonaDreamOverlay.hidden=true;if(begonaDreamScroll)begonaDreamScroll.style.overflowY='auto';}
 function showBegonaDreamLook(){
  if(!begonaDreamOverlay||!begonaDreamScroll||!begonaDreamImage)return;
  if(dialogueEngine?.active)dialogueEngine.end();
  if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);
  begonaDreamOverlay.hidden=false;
- begonaDreamImage.src=assetUrl('assets/characters/begona/begona-dream-look.png');
- requestAnimationFrame(()=>{
-  const maxScroll=Math.max(0,begonaDreamScroll.scrollHeight-begonaDreamScroll.clientHeight);
-  begonaDreamScroll.scrollTop=maxScroll;
-  const start=performance.now(),duration=10000;
-  const animate=now=>{
-   if(begonaDreamOverlay.hidden)return;
-   const progress=Math.min(1,(now-start)/duration);
-   const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
-   begonaDreamScroll.scrollTop=maxScroll*(1-eased);
-   if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
-   begonaDreamFrame=0;
-   window.setTimeout(()=>{},2000);
-  };
-  begonaDreamFrame=requestAnimationFrame(animate);
- });
+ begonaDreamScroll.style.overflowY='hidden';
+ const startScroll=()=>{
+  requestAnimationFrame(()=>{
+   const maxScroll=Math.max(0,begonaDreamScroll.scrollHeight-begonaDreamScroll.clientHeight);
+   begonaDreamScroll.scrollTop=maxScroll;
+   const start=performance.now(),duration=10000;
+   const animate=now=>{
+    if(begonaDreamOverlay.hidden)return;
+    const progress=Math.min(1,(now-start)/duration);
+    const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
+    begonaDreamScroll.scrollTop=maxScroll*(1-eased);
+    if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
+    begonaDreamFrame=0;
+    window.setTimeout(()=>{if(!begonaDreamOverlay.hidden)begonaDreamScroll.style.overflowY='auto';},2000);
+   };
+   begonaDreamFrame=requestAnimationFrame(animate);
+  });
+ };
+ begonaDreamImage.onload=startScroll;
+ begonaDreamImage.onerror=()=>{begonaDreamScroll.style.overflowY='auto';sayLook('Begoña’s dream-look image could not be loaded.','SYSTEM');};
+ begonaDreamImage.src=assetUrl('assets/characters/begona/begona-dream-look.png')+'&dream=20270101';
+ if(begonaDreamImage.complete&&begonaDreamImage.naturalWidth)startScroll();
 }
 begonaDreamClose?.addEventListener('click',closeBegonaDreamLook);
 begonaDreamScroll?.addEventListener('wheel',()=>{if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}},{passive:true});
