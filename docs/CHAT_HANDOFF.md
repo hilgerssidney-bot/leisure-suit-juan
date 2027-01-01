@@ -4286,3 +4286,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Docs updated in this documentation-first pass: PRODUCTION_RULEBOOK.md commit 012e0b48; OPEN_TASKS.md c173db5d; NPC_BIBLE.md a8e40a97; SCENE_BIBLE.md 8ce3738d; PUZZLE_PLOT_BIBLE.md 966e328a; NPC_ANIMATION_PRODUCTION_PIPELINE.md 9093fae1; CHAT_HANDOFF.md update follows this entry.
 - Repository audit still shows docs/MASTER_PROJECT.md and docs/CHARACTER_BIBLE.md absent (404). Do not pretend they were updated or create replacements without checking project history/intent.
 - No animation frames or runtime code were changed in this pass. This is the documented production baseline only.
+
+
+## Begoña walk animation wired to uploaded assets — 1 Jan 2027
+
+- Upload Manager confirmed six imported PNG assets under `assets/characters/begona/walk/` (all six paths acknowledged as processed).
+- Updated `data/scenes/scenes.js` commit `f649bf421bccf7da88fc8ba81f813da77fe6d219`: Begoña's existing idle master is preserved; `walkFrames` now references 01–06 in order and loops with `frameMs:170`.
+- Existing shared `RuntimeSceneActors` already switches to walk frames while the actor is walking and falls back to the existing idle image when she stops. No renderer change was required.
+- Next QA: hard-refresh game, open Cervecería 101 interior, trigger Begoña movement, inspect foot baseline/scale/facing/frame continuity, confirm idle return, then repeat in Scene Lab and verify asset requests return successfully. Animation is wired but not yet browser-verified.
