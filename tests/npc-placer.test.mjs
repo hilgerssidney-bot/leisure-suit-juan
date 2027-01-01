@@ -128,3 +128,13 @@ test('NPC Placer drag hit area does not depend on runtime actor hitTest or loade
  assert.match(lab,/image\?\.naturalWidth&&image\?\.naturalHeight/);
  assert.doesNotMatch(lab,/const p=sceneCanvasPoint\(e\),hit=runtimeSceneActors\.hitTest/);
 });
+
+test('NPC draft saves are serialized per scene and success reports Cloudflare-read-back coordinates',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/let sceneDraftTimer=null,sceneDraftQueues=new Map\(\)/);
+ assert.match(lab,/async function saveSceneDraftNow\(sceneId\)/);
+ assert.match(lab,/const previous=sceneDraftQueues\.get\(sceneId\)\|\|Promise\.resolve\(\)/);
+ assert.match(lab,/NPC PLACEMENT SAVED & READ BACK/);
+ assert.match(lab,/coordinates were not persisted/);
+ assert.doesNotMatch(lab,/sceneDraftBusy|sceneDraftQueued/);
+});
