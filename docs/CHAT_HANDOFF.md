@@ -4902,3 +4902,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - No drink, currency, inventory or progression flag is changed. Dialogue is canonical in `data/dialogue/dialogues.js`; the arrival synchronization and return choreography are in `index.html`.
 - Commits: runtime `e406462c`; dialogue `af3c1729`.
 - Validation and Pages deployment must pass before calling this live. Browser QA should confirm the order begins after both characters arrive, the final line closes cleanly, and Begoña returns behind the bar in Production and Scene Lab.
+
+
+## Begoña terrace drink choice expansion — 1 Jan 2027
+
+- Expanded Juan's opening order choice from one silly drink to three: horchata in a champagne glass with a tiny umbrella; a gazpacho martini with extra olives; or café con leche served in a coconut.
+- Each choice has its own Begoña reaction and Juan response, then converges on the existing €4.50 prepayment beat and the established no-money punchline.
+- The existing arrival synchronization and Begoña return-to-bar choreography are unchanged. No drink, currency, inventory or progression state is changed.
+- Dialogue commit: `0eb50a7a`.
+- Deployment and browser QA are pending; verify all three choices reach the same payment/no-money ending and Begoña returns behind the bar.
