@@ -675,10 +675,18 @@ function performAction(hit,isKey){
      say('The terrace could not be loaded. Begoña returns behind the bar. Please try the door again.','SYSTEM');
     });
     if(entered)hideSceneLoadProgress();
-    else{
+    else if(sceneTransitionLocked){
+     // A transition acquired the lock between the preflight check and activation.
+     // Keep Begoña at the exit and retry instead of sending her back behind the bar.
+     setTimeout(enterTerrace,150);
+    }else{
      hideSceneLoadProgress();
      restoreBegoña();
-     say('The terrace entrance is unavailable. Begoña returns to her place behind the bar. Please try again.','SYSTEM');
+     const destinationDef=sceneRegistry.get(destination),entry=destinationDef?.entryPoints?.find(point=>point.id==='from-interior');
+     const safeEntry=destinationDef&&entry?navigator.findNearestWalkable(destinationDef,{x:entry.x,y:entry.y},{actorRadius:12}):null;
+     const reason=!destinationDef?'destination scene missing':!entry?'from-interior entry point missing':!safeEntry?'from-interior entry point is not walkable':'transition refused without an active lock';
+     console.error('Begoña terrace transition refused:',{reason,destination,sceneTransitionLocked,patineteInputLocked,entry,safeEntry});
+     say('Terrace transition refused: '+reason+'. Begoña returns behind the bar.','SYSTEM');
     }
    };
    terraceAssetsReady.then(()=>enterTerrace()).catch(error=>{
