@@ -245,3 +245,17 @@ test('shared actor runtime draws one actor using its canonical sprite and scale'
  assert.equal(calls.length,1);assert.equal(calls[0][0].src,actors.load('room')[0].idleFrames[0].src);assert.equal(calls[0][3],20*(scene.characters[0].scale.multiplier||1));
  assert.equal(actors.drawActor(ctx,'room','missing',()=>1,0),false);
 });
+
+test('one-way scripted walks stop at destination and preserve authored hidden actors',()=>{
+ const exterior={...scene,id:'exterior',characters:[{id:'begona',enabled:true,hidden:true,spawn:{x:50,y:50,facing:'left'},roaming:{enabled:false},sprite:{idle:'idle.png',walkFrames:['walk.png'],frameMs:170},scale:{height:20}}]};
+ const scenes=new Map([['room',scene],['exterior',exterior]]);
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>scenes.get(id)||null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const npc=actors.load('exterior')[0];assert.equal(npc.hidden,true);
+ let completed=false;
+ assert.equal(actors.walkTo('exterior','begona',0,[{x:60,y:50}],()=>{completed=true;}),false);
+ assert.equal(actors.setPosition('exterior','begona',{x:50,y:50,facing:'right'},0),true);
+ assert.equal(actors.walkTo('exterior','begona',0,[{x:60,y:50}],()=>{completed=true;}),true);
+ for(let now=20;now<2000&&!completed;now+=20)actors.update('exterior',now,navigator);
+ assert.equal(completed,true);assert.equal(npc.x,60);assert.equal(npc.walking,false);assert.equal(npc.scriptedSequence,null);
+ actors.reset('exterior','begona');assert.equal(npc.hidden,true);
+});
