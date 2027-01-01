@@ -82,3 +82,12 @@ test('NPC Placer reads the active registered scene and refreshes from the select
  assert.match(lab,/function refreshNpcPlacer\(preferredId=null,sceneId=sceneIds\[scene\]\)\{const def=sceneRegistry\.get\(sceneId\)/);
  assert.match(lab,/resetLabScene\(requestedSceneId\);sceneMaskEditor\.refresh\(\);refreshNpcPlacer\(null,requestedSceneId\)/);
 });
+
+test('Scene Lab selector keeps numeric indexes for scene reset and game launch',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/option\.value=String\(index\)/);
+ assert.match(lab,/labSceneSelect\.value=String\(scene\)/);
+ assert.match(lab,/const requestedIndex=Number\(labSceneSelect\.value\)/);
+ assert.match(lab,/resetLabScene\(requestedIndex\)/);
+ assert.match(lab,/sceneIds\[Number\(labSceneSelect\.value\)\]/);
+});
