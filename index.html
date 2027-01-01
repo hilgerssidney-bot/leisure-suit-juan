@@ -628,6 +628,9 @@ function performAction(hit,isKey){
  let step=0;
  const beginWalk=()=>{
   const interiorRoute=sceneRegistry.get(source)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-exit');
+  // Prepare the terrace while Begoña is walking, keeping the progress bar
+  // visible during her approach instead of starting the load only at the door.
+  const terraceAssetsReady=ensureSceneAssetsReady(destination,progress=>showSceneLoadProgress(progress));
   const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),interiorRoute?.waypoints||[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{
    runtimeSceneActors.setHidden(source,'begona',true);
    const restoreBegoña=()=>{runtimeSceneActors.setPosition(source,'begona',barPosition,performance.now());runtimeSceneActors.setHidden(source,'begona',false);};
@@ -659,12 +662,19 @@ function performAction(hit,isKey){
      restoreBegoña();
      say('The terrace could not be loaded. Begoña returns behind the bar. Please try the door again.','SYSTEM');
     });
-    if(!entered){
+    if(entered)hideSceneLoadProgress();
+    else{
+     hideSceneLoadProgress();
      restoreBegoña();
      say('The terrace entrance is unavailable. Begoña returns to her place behind the bar. Please try again.','SYSTEM');
     }
    };
-   enterTerrace();
+   terraceAssetsReady.then(()=>enterTerrace()).catch(error=>{
+    hideSceneLoadProgress();
+    restoreBegoña();
+    console.error('Terrace preparation failed:',error);
+    say('The terrace could not be prepared. Begoña returns behind the bar. Please try again.','SYSTEM');
+   });
   });
   if(!started)say('Begoña cannot leave the bar right now.','SYSTEM');
  };
