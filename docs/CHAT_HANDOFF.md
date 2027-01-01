@@ -4259,3 +4259,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production and Scene Lab call the shared renderer. Juan is drawn after the mask stack where foreground masks exist.
 - Cervecería 101 Interior assigns Begoña behind cerveceria-beer-draft and cerveceria-bar-front; original polygon points are preserved. Legacy actorLayerZones and Cervecería pass config removed.
 - Code commits in this implementation slice: editor c8f093c7, selected actor rendering 8d305ecb, individual mask rendering 7294cc01, shared ordering 90c042fe, Production c3df0ed1, Scene Lab 97499326, scene assignments 39c4361f, legacy zone removal 609cabda, tests 592f9d39 and 14aac4e2. CI/deployment/browser QA pending.
+
+
+## Begoña speaker portrait wired — 1 Jan 2027
+
+- User confirmed Upload Manager processed `assets/characters/begona/portraits/begona-speaker-portrait.png` (43,342 bytes).
+- Added this exact path to `cerveceria-101-interior` Begoña `sprite.portrait` in `data/scenes/scenes.js` (commit 8e90ad38). The existing character interaction runtime already forwards `sprite.portrait` for LOOK and TALK, and the shared speaker panel loads it via `assetUrl`; no special-case UI changes were needed.
+- Added a regression assertion in `tests/scene-layering.test.mjs` (commit eaf75a98).
+- Upload Manager reports the asset processed. GitHub contents lookup for the path returns 404 because uploaded assets are supplied by the separate asset pipeline, so do not claim a GitHub-tracked binary. User should refresh the game to load the updated scene data and portrait.
