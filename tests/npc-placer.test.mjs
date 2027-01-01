@@ -103,3 +103,12 @@ test('Scene Lab uses scene-aware lazy loading instead of preloading every scene'
  assert.match(lab,/runtimeSceneActors\.preload\(sceneId\)/);
  assert.match(lab,/ensureLabSceneReady\(activeSceneId\)/);
 });
+
+test('NPC drag autosaves against the scene being dragged and reports saved coordinates',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/async function autosaveSceneDrafts\(sceneId=sceneIds\[scene\]\)/);
+ assert.match(lab,/const def=sceneRegistry\.get\(sceneId\)/);
+ assert.match(lab,/scheduleSceneDraftAutosave\(drag\.sceneId\)/);
+ assert.match(lab,/NPC placement NOT SAVED · enter the Upload Manager password/);
+ assert.match(lab,/savedPlacement\.spawn\.x/);
+});
