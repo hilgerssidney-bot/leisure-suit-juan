@@ -4444,3 +4444,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause: NPC drag updated the actor's spawn in the dragged scene but scheduled the generic autosave, which resolved `currentSceneDefinition()` later when the 900ms debounce fired. This could save a different active scene or report a save without clearly confirming the NPC coordinates.
 - Autosave now accepts an explicit scene ID, resolves the scene from the registry using that ID, and NPC pointer-up passes the dragged scene ID through. Missing credentials now explicitly report `NPC placement NOT SAVED`. Successful draft read-back reports the exact NPC ID and saved foot-anchor coordinates.
 - Regression test added. Code commit `9d8c5539`; test commit `0f79854e`. Syntax check passed; automated validation and deployment pending.
+
+
+## Explicit NPC coordinate publish verification — 1 Jan 2027
+
+- Scene Lab publish log now emits exact NPC placement digests (stable NPC ID, X, Y, facing and hidden state) after Cloudflare draft read-back and after live gameplay snapshot read-back.
+- Draft and live verification compare normalized NPC placement records separately from hotspot/foreground checks. A mismatch now fails with a specific `NPC DRAFT SAVE MISMATCH` or `LIVE NPC PLACEMENT MISMATCH` message and includes both editor and Cloudflare values. The final live confirmation reports the number of NPC placements.
+- Added regression test in `tests/npc-placer.test.mjs`. Code commit `65d23b6d`; test commit `711aa71e`. Syntax check passed; automated validation and Pages deployment pending.
