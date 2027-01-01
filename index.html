@@ -699,6 +699,10 @@ function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{})
  if(!destination||!entry||nextIndex<0)return false;
  const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12});
  if(!safeEntry)return false;
+ // A seated Juan is a scene-local actor. Always stand him up and hide that
+ // stool actor in the source scene before changing scenes, so it can never
+ // remain visible alongside a seated Juan in another location.
+ standJuanFromBar();
  const activate=()=>{
   const previousSceneId=sceneIds[scene];
   scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;interactionSession.cancel();
