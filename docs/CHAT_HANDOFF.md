@@ -4249,3 +4249,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Scene Lab's local actor preview now resolves `layering.actorLayerZones` using each NPC's current foot position, matching the Production actor-layer resolver. This closes the previous preview mismatch where the editor changed zone data but Scene Lab continued using only the NPC's fixed renderLayer/default layer.
 - Regression assertions added for dropdown population, relative layer labels and Scene Lab actor-zone preview. Browser interaction and visual acceptance remain unverified; do not claim final visual QA complete.
 - Cervecería 101 Interior already has Begoña's zone and the `behind-counter` / `customer-side` actor passes. The editor now exposes these as readable options without requiring the user to type IDs. To assign: select **Actor layer zone**, choose Begoña, choose the desired pass, then edit the zone polygon around the floor area where that assignment should apply.
+
+
+## Handoff — per-mask NPC ordering replaces actor zones — 1 Jan 2027
+
+- User decision: remove Actor Layer Zone from Mask & Occlusion Editor. Each foreground mask now lists the scene NPCs and lets the user assign each one BEHIND or IN FRONT of that specific mask.
+- Assignment data is stored on the foreground mask as actorOrder: { npcId: behind | front }. Polygon geometry remains independent and must not be changed unless the user asks.
+- Editor now has foreground-mask selection plus per-NPC order controls. Shared renderer drawMaskOrderedActors topologically orders NPCs and masks so multiple masks can define independent depth relationships. Conflicting cyclic assignments log a warning and fall back to NPCs behind all masks.
+- Production and Scene Lab call the shared renderer. Juan is drawn after the mask stack where foreground masks exist.
+- Cervecería 101 Interior assigns Begoña behind cerveceria-beer-draft and cerveceria-bar-front; original polygon points are preserved. Legacy actorLayerZones and Cervecería pass config removed.
+- Code commits in this implementation slice: editor c8f093c7, selected actor rendering 8d305ecb, individual mask rendering 7294cc01, shared ordering 90c042fe, Production c3df0ed1, Scene Lab 97499326, scene assignments 39c4361f, legacy zone removal 609cabda, tests 592f9d39 and 14aac4e2. CI/deployment/browser QA pending.
