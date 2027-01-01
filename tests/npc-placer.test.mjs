@@ -192,6 +192,18 @@ test('NPC draft and live publish verification compare and report height as well 
  assert.equal((lab.match(/height:item\\.scale\\?\\.height\\?\\?100/g)||[]).length,3);
 });
 
+test('Begoña terrace choreography consumes canonical editable scripted routes',()=>{
+ const game=read('index.html'),scenes=read('data/scenes/scenes.js'),lab=read('scene-lab.html'),worker=read('worker.js');
+ assert.match(scenes,/id:"begona-terrace-exit",actorId:"begona",trigger:"talk",waypoints:/);
+ assert.match(scenes,/id:"begona-terrace-service",actorId:"begona",trigger:"talk",waypoints:/);
+ assert.match(game,/interiorRoute\?\.waypoints\|\|\[/);
+ assert.match(game,/exteriorRoute\?\.waypoints\|\|\[/);
+ assert.match(lab,/SCRIPTED ROUTES/);
+ assert.match(lab,/scriptAddByCanvas/);
+ assert.match(lab,/scriptedRoutes:JSON\.parse\(JSON\.stringify\(def\.scriptedRoutes\|\|\[\]\)\)/);
+ assert.match(worker,/Expected at most 100 scripted routes/);
+ assert.match(worker,/merged\.scriptedRoutes=body\.scriptedRoutes/);
+});
 test('Begoña terrace service reveals her outside, walks to the order side, and Juan follows to the authored chair',()=>{
  const game=read('index.html');
  const start=game.indexOf("if(sceneIds[scene]==='cerveceria-101-interior'&&target.id==='begona')");
