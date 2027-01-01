@@ -4660,3 +4660,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - GitHub Pages production deployment #3021 completed successfully.
 - Validate Scene Lab workflow #1357 failed; full suite remains not green and needs separate diagnosis. Browser verification of the user's session is outstanding.
 - Ask user to hard-refresh the Scene Lab page, not the normal game page. If the error persists, capture the page URL and console network result for `scene-mask-editor.js?v=20270101-mask-editor-fix2`.
+
+## Rosa Dreamquest ZIP path correction — 1 Jan 2027
+
+- User flagged the unsafe ZIP member path `NPC-009_Rosa_Dreamquest_v6.png`.
+- Root cause: the delivered ZIP stored the PNG at the archive root. This violates `docs/NPC_ASSET_PRODUCTION_STANDARD.md` §10, which requires every ZIP member to retain its exact project-relative path beginning with `assets/`, with no wrapper folder and no flattened root-level filename.
+- Correct path for this asset in future/rebuilt ZIPs: `assets/characters/rosa/dreamquest/NPC-009_Rosa_Dreamquest_v6.png`.
+- Rebuild ZIPs with the full project-relative path, then reopen and inspect every archive member before delivery. Keep the image-only rule: one PNG, no manifest/readme/metadata.
+- Do not repeat root-level PNG packaging for Dreamquest or other NPC assets. Follow §6 and §10 of `docs/NPC_ASSET_PRODUCTION_STANDARD.md`.
