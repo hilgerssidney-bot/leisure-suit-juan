@@ -605,3 +605,10 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Begoña's bartender role and terrace-service movement intent are established, but no order, payment, menu, customer or puzzle sequence is defined by the animation brief.
 - Animation production must not create new story flags, dialogue, service timing, customer identities or puzzle dependencies. Keep animation presentation separate from gameplay until those mechanics are explicitly authored.
 - Any later terrace walk must preserve continuity between Cervecería 101 Interior and Exterior; the exact route and service beats remain unspecified.
+
+
+## Begoña terrace movement test — 1 Jan 2027
+
+- Temporary TALK test: Juan tells Begoña, “My friend outside wants to order a drink.” Begoña then walks through the interior doorway and across the exterior terrace to the meeting-table approach.
+- This is a presentation/movement test only. It creates no plot thread, persistent flag, inventory change, order, payment, menu, customer dialogue or puzzle dependency.
+- The route is implemented in both Production and Scene Lab. Automated one-way actor-walk coverage was added; browser verification and scene re-entry/save-load behaviour remain outstanding.
