@@ -4812,3 +4812,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test: `Scene activation always releases Juan input locks, including already-prepared scenes`.
 - Runtime commit: `4f658c86ce750a08914577a2f1136f11c8dcf534`; test commit: `4f264636b68624319e03636bcfc024b9dc38bad7`.
 - Automated validation and production deployment must pass before live status is claimed. Verify Juan can walk immediately after entering the interior, then verify the Begoña scripted terrace sequence remains intact.
+
+
+## Juan cannot move immediately after Cervecería 101 scene load — follow-up, 1 Jan 2027
+
+- User confirmed Juan remains unable to move immediately after the previous input-lock fix. Do not treat the lock fix as sufficient.
+- Inspected the shared A* navigation implementation. It returns an empty route when the player's start and destination map to the same 12px navigation cell, even when the exact click point is several pixels away. The path helper also discarded the recovery route when an actor's starting point was just outside the walkable boundary and the recovery point and target occupied the same cell.
+- Updated `makePath` in `index.html`: when A* returns no route for a same-cell click, it now creates a short direct route only after checking the entire segment against the scene's walkable polygons and obstacles. The same collision-checked fallback is used after nearest-walkable recovery.
+- Added regression test: `Player movement supports exact click targets within the same navigation grid cell`.
+- Runtime commit: `93e06358ee2fc24d2050686667a64826dd3c0d8b`; test commit: `96a00df0254301eeae1e590639c720375bc0beb7`.
+- The earlier input-lock release remains in place. Validate the new movement path and confirm Juan can move from the interior entry point before considering this resolved.
