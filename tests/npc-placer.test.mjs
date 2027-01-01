@@ -200,6 +200,12 @@ test('Scene activation always releases Juan input locks, including already-prepa
  assert.ok(activate,'scene activation callback exists');
  assert.match(activate[0],/sceneTransitionLocked=false;patineteInputLocked=false;/);
 });
+test('Begoña terrace transition retries a newly acquired lock and reports precise refusal reasons',()=>{
+ const game=read('index.html');
+ assert.match(game,/else if\(sceneTransitionLocked\)\{[\s\S]*?setTimeout\(enterTerrace,150\)/);
+ assert.match(game,/const reason=!destinationDef\?'destination scene missing':!entry\?'from-interior entry point missing':!safeEntry\?'from-interior entry point is not walkable'/);
+ assert.match(game,/Begoña terrace transition refused:/);
+});
 test('Begoña terrace assets preload and show progress while she walks to the exit',()=>{
  const game=read('index.html');
  const preload=game.indexOf('const terraceAssetsReady=ensureSceneAssetsReady(destination,progress=>showSceneLoadProgress(progress));');
