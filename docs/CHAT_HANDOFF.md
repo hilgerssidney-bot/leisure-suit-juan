@@ -4614,3 +4614,20 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Updated the Scene Lab script cache version so browsers load the new editor module.
 - Commits: `a319a7f0` (collapsible editor), `61be06eb` (asset cache refresh).
 - QA still required in the production Scene Lab: confirm the panel opens/closes and that polygon selection, vertex dragging and autosave remain unchanged.
+
+
+## Per-NPC scene scaling persistence — 1 Jan 2027
+
+- Scene Lab NPC Placer already serializes each placement's `scale` object (height, multiplier and scene-scale inheritance) alongside ID, spawn and hidden state.
+- The Cloudflare Worker previously rejected the `scale` property in NPC placement payloads. Updated `worker.js` to validate and accept it:
+  - height: 40–600 pixels
+  - multiplier: 0.1–3
+  - useSceneNpcScale: boolean
+  - unknown scale properties remain rejected.
+- Draft merge and gameplay publish already preserve the complete validated `characters` array, so allowing the field makes per-NPC scale persist in both draft and published gameplay snapshots.
+- Added `tests/worker-npc-scale.test.mjs` covering draft save/reload, publish persistence, and invalid-height rejection; wired it into the Scene Lab validation workflow.
+- Commits:
+  - Worker validation: `7c03704736ade4963587ff3c13bf97d533ee39d8`
+  - Regression tests: `d5d6ad11cb3a0ff3632f0dcf307ed88fc753c025`
+  - Workflow test registration: `75225929202e9b67abe236233fc66c2e1673a3aa`
+- Deployment status: GitHub's configured Cloudflare Worker workflow is manual and defaults to validation-only; its production deployment input must be explicitly enabled. No workflow dispatch/deploy action is available in this session, and no production deployment has been confirmed. Do not treat this as live until the Worker deployment run succeeds and draft/publish round-trip is verified against production.
