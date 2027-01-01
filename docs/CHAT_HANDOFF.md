@@ -4894,3 +4894,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Applied to Begoña, MariCarmen and Clara. Their existing fade-in, initial delay, easing, close delay and overlay behavior remain unchanged.
 - Runtime commit: `14f326871612586d34167ce03d34470dc543771a`.
 - GitHub Actions runs were not yet returned when this handoff was updated; verify validation and Pages deployment before claiming the change is live.
+
+## Begoña terrace order and unpaid-drink beat — 1 Jan 2027
+- Replaced the temporary “ready to take the terrace order” status with an automatic dialogue that starts only after both Juan is seated and Begoña has completed her table approach. This avoids starting the conversation while either character is still walking.
+- Dialogue: Begoña asks what Juan wants; Juan orders a horchata in a champagne glass with a tiny umbrella; Begoña quotes €4.50 and requires payment first; Juan admits he has no money; Begoña says, “Then you have successfully ordered yourself absolutely nothing.”
+- Closing the final line restores the previous dialogue end handler and calls the existing `returnBegonaToBar()` helper, which uses the editable `begona-terrace-return` route before restoring her interior bar actor.
+- No drink, currency, inventory or progression flag is changed. Dialogue is canonical in `data/dialogue/dialogues.js`; the arrival synchronization and return choreography are in `index.html`.
+- Commits: runtime `e406462c`; dialogue `af3c1729`.
+- Validation and Pages deployment must pass before calling this live. Browser QA should confirm the order begins after both characters arrive, the final line closes cleanly, and Begoña returns behind the bar in Production and Scene Lab.
