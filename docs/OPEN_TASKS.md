@@ -1167,3 +1167,13 @@ Last reconciled: 2026-12-27
 - [x] Add NPC selector and render-order selector to actor-layer-zone editor; options are populated from the current scene's character definitions and actor render passes, with clear behind/in-front-of-foreground labels.
 - [x] Make Scene Lab preview apply actorLayerZones to NPCs using their foot position, matching Production's zone-resolution rule.
 - [ ] Browser-test the new selectors and zone preview at desktop/mobile sizes. Acceptance: assign Begoña to behind-counter, move her outside the zone and confirm customer-side; verify her depth relative to the foreground pass and confirm Ferri Interior is unaffected.
+
+
+## Replace actor zones with per-mask NPC ordering — 1 Jan 2027
+
+- User explicitly directed that the Actor Layer Zone setting be removed and replaced with per-foreground-mask NPC ordering.
+- Mask & Occlusion Editor now exposes foreground masks only. Selecting a mask shows every enabled NPC in the scene with a BEHIND / IN FRONT assignment stored on that mask as actorOrder.
+- The old separate actor-zone polygon workflow is removed from the editor. Existing foreground polygon points and IDs are preserved.
+- Production and Scene Lab use the shared drawMaskOrderedActors renderer, which topologically orders NPCs and foreground masks from their per-mask assignments. Juan remains drawn after the mask stack in scenes using foreground masks.
+- Cervecería 101 Interior Begoña is assigned behind both existing masks (beer-draft and bar-front). Their geometry is unchanged. The obsolete Cervecería actorLayerZones entry and render-pass configuration were removed.
+- Regression tests updated for per-mask assignments. Browser QA and CI/deployment are still required; do not call this live or visually verified until both complete.
