@@ -4870,3 +4870,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test: `Scene exits retry active transition locks and search safe arrivals with smaller actor footprints`.
 - Runtime commit: `481adbfab9d4e459dff682de3b75f4eba9e0b83f`; test commit: `b66af17e2d57f06bcfb0abcf73f01d4ab7b4d01a`.
 - Verify the live build, then test both directions between Cervecería 101 interior and exterior. Do not mark resolved until both directions work in production.
+
+## Cervecería 101 arrival collision guard — 1 Jan 2027
+
+- Root cause isolated in the gameplay loader: published Scene Lab obstacle polygons replace canonical scene obstacles before navigation. A stale/oversized published obstacle snapshot can therefore make a valid authored entry point fail `findNearestWalkable`, producing “Juan cannot find a walkable arrival point.”
+- Gameplay now accepts published obstacle geometry only when every canonical authored entry point remains walkable for Juan's 12px collision radius. If a published snapshot blocks any entry, it is rejected for that scene and canonical obstacle geometry remains active. This retains canonical walkable polygons and entry-point coordinates, and avoids disabling collision globally.
+- Added a Scene Lab/gameplay consumer regression assertion for the guard.
+- Commits: `9313559c` (runtime guard), `26e76b1f` (regression assertion).
+- Verification still required: run focused tests and check the new GitHub Actions validation + Pages deployment. Previous validation had 40 failures (367 total, 327 passing); the previous Pages run failed while retrieving the uploaded artifact. Do not claim this fix is live until both workflows succeed. Then inspect the live published Cervecería obstacle snapshot and verify interior ↔ terrace transitions in production gameplay.
