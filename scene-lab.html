@@ -156,6 +156,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/ferri-shop-ledger.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/avoid-editor.js?v=20261227-collision-editor"></script>
+<script src="js/scene/scene-mask-editor.js?v=20270101-mask-editor"></script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
@@ -237,6 +238,9 @@ async function loadSceneHotspotDraft(sceneId){
    if(Array.isArray(result.draft?.hotspots)){def.hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));syncSceneLabHotspotRuntime(sceneId);window.lsjHotspotEditor?.refresh();}
    if(result.draft?.scooter&&def.scooter)def.scooter=JSON.parse(JSON.stringify(result.draft.scooter));
    if(result.draft?.worldLocation&&def.worldLocation)def.worldLocation=JSON.parse(JSON.stringify(result.draft.worldLocation));
+   if(Array.isArray(result.draft?.foregroundOcclusion))def.foregroundOcclusion=JSON.parse(JSON.stringify(result.draft.foregroundOcclusion));
+   if(result.draft?.layering)def.layering=JSON.parse(JSON.stringify(result.draft.layering));
+   sceneMaskEditor.refresh();
    scenePublishStatus('Loaded saved scene draft from Cloudflare · '+def.name+(def.scooter?.present?' · scooter position '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):''));
   }else{
    scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
@@ -265,6 +269,7 @@ const sceneRegistry=new LSJSceneRegistry.SceneRegistry();
 const sceneVisuals=new LSJRuntimeSceneVisuals.RuntimeSceneVisuals({sceneRegistry,assetUrl});
 LSJSceneData.forEach(def=>sceneRegistry.register(def));
 const runtimeSceneActors=new LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry,assetUrl});
+const sceneMaskEditor=new LSJSceneMaskEditor.SceneMaskEditor({canvas:c,view,sceneProvider:()=>sceneRegistry.get(sceneIds[scene]),onChange:()=>scheduleSceneDraftAutosave()});
 const interactionCoordinator=new LSJRuntimeInteractionCoordinator.InteractionCoordinator();
 // Scene Lab and Production share the canonical actor runtime and sprite definitions.
 const ferriJoseSpritesReady=runtimeSceneActors.preload('ferri-interior');
@@ -312,7 +317,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   try{
    const headers={'x-asset-admin-password':password,'content-type':'application/json'};
    const jobs=[
-    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),worldLocation:def.worldLocation??null,scooter:def.scooter??null})}),
+    fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),worldLocation:def.worldLocation??null,scooter:def.scooter??null,foregroundOcclusion:def.foregroundOcclusion??[],layering:def.layering??null})}),
     fetch(ASSET_BASE+'/__updates/api/scales/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')}})})
    ];
    const responses=await Promise.all(jobs);for(const response of responses){let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));}
@@ -340,6 +345,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  scenePublishPassword.addEventListener('change',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('change',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
  labSceneSelect.addEventListener('change',loadHotspotDraftForCurrentScene);
+ labSceneSelect.addEventListener('change',()=>sceneMaskEditor.refresh());
  loadHotspotDraftForCurrentScene();
  c.addEventListener('pointerup',scheduleSceneDraftAutosave);
  c.addEventListener('pointercancel',scheduleSceneDraftAutosave);
@@ -361,9 +367,9 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   const button=scenePublishPanel.querySelector('#scene-publish-now');button.disabled=true;button.textContent='VALIDATING & PUBLISHING…';
   scenePublishStatus('Validating exits, collision polygons and scale for '+def.name+'…');
   try{
-   const payload={exits:JSON.parse(JSON.stringify(exitEditor.scene.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')},worldLocation:def.worldLocation??null,scooter:def.scooter??null};
+   const payload={exits:JSON.parse(JSON.stringify(exitEditor.scene.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),depth:{actorScaleMultiplier:sceneScale('juan'),npcScaleMultiplier:sceneScale('npc')},worldLocation:def.worldLocation??null,scooter:def.scooter??null,foregroundOcclusion:JSON.parse(JSON.stringify(def.foregroundOcclusion||[])),layering:def.layering?JSON.parse(JSON.stringify(def.layering)):null};
    scenePublishStatus('Saving and verifying the latest hotspot draft before publishing…');
-   const draftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify({exits:payload.exits,obstacles:payload.obstacles,hotspots:payload.hotspots,worldLocation:payload.worldLocation,scooter:payload.scooter})});
+   const draftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers:{'x-asset-admin-password':password,'content-type':'application/json'},body:JSON.stringify({exits:payload.exits,obstacles:payload.obstacles,hotspots:payload.hotspots,worldLocation:payload.worldLocation,scooter:payload.scooter,foregroundOcclusion:payload.foregroundOcclusion,layering:payload.layering})});
    let draftResult={};try{draftResult=await draftResponse.json()}catch{}
    if(!draftResponse.ok)throw new Error('Draft save failed: '+(draftResult.error||('HTTP '+draftResponse.status)));
    const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
@@ -757,6 +763,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   fctx.clearRect(0,0,960,540);
   sceneVisuals.drawForeground(fctx,sceneId);
  }
+sceneMaskEditor.draw(ctx);
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
