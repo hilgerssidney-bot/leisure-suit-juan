@@ -381,6 +381,7 @@ function setSpeaker(name='JUAN',portraitPath=null){
 function say(s,speaker='JUAN',portraitPath=null){const label=String(speaker||'JUAN').toUpperCase()==='SYSTEM'?'GAME SYSTEM':String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent='';if(typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(label,s,{portrait:portraitPath});return;}}
 function sayLook(s,speaker='JUAN',portraitPath=null){if(dialogueEngine?.active)dialogueEngine.end();const label=String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent=String(s||'');}
 function closeBegonaDreamLook(){if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);if(begonaDreamCloseTimer)clearTimeout(begonaDreamCloseTimer);begonaDreamFrame=0;begonaDreamCloseTimer=0;if(begonaDreamOverlay)begonaDreamOverlay.hidden=true;if(begonaDreamScroll)begonaDreamScroll.style.overflowY='auto';}
+function allowManualControl(){if(begonaDreamCloseTimer){clearTimeout(begonaDreamCloseTimer);begonaDreamCloseTimer=0;}if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}if(begonaDreamScroll)begonaDreamScroll.style.overflowY='auto';}
 function showBegonaDreamLook(){
  if(!begonaDreamOverlay||!begonaDreamScroll||!begonaDreamImage)return;
  if(dialogueEngine?.active)dialogueEngine.end();
@@ -388,7 +389,6 @@ function showBegonaDreamLook(){
  begonaDreamOverlay.hidden=false;
  begonaDreamScroll.style.overflowY='hidden';
  let scrollStarted=false;
- const allowManualControl=()=>{if(begonaDreamCloseTimer){clearTimeout(begonaDreamCloseTimer);begonaDreamCloseTimer=0;}if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}begonaDreamScroll.style.overflowY='auto';};
  const startScroll=()=>{
   if(scrollStarted)return;scrollStarted=true;
   requestAnimationFrame(()=>{
