@@ -1127,7 +1127,7 @@ function performAction(hit,isKey){
  const engine=joseDialogueEngine,previousOnEnd=engine.onEnd;
  let step=0;
  const beginWalk=()=>{
-  const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:105,y:actor.y},{x:105,y:415}],()=>{
+  const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:305,y:actor.y},{x:305,y:415}],()=>{
    runtimeSceneActors.setHidden(source,'begona',true);
    const entered=transitionToScene(destination,'from-interior',()=>{
     runtimeSceneActors.setPosition(destination,'begona',{x:535,y:455,facing:'left'},performance.now());
