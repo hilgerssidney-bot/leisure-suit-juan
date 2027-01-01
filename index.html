@@ -453,15 +453,14 @@ const drawPlayer=()=>patineteActorRenderer.draw({mode:actorRenderMode,context:ct
   ctx.save();if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-juanHeight,dw,juanHeight)}else ctx.drawImage(juanSprite,x-dw/2,y-juanHeight,dw,juanHeight);ctx.restore();
  }
 });
-const sceneLayering=playerScene.layering;
-if(sceneLayering&&Array.isArray(sceneLayering.passes)){
- sceneLayering.passes.forEach(pass=>{
-  if(pass.type==='foreground'){runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);return;}
-  if(pass.type==='actors')runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,{footY:y},drawPlayer,()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale),{layerId:pass.id});
- });
+const sceneMasks=playerScene.foregroundOcclusion||[];
+if(sceneMasks.length){
+ runtimeSceneVisuals.drawMaskOrderedActors(ctx,sceneIds[scene],actorId=>runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,null,null,null,{actorIds:[actorId]}));
+ sceneMasks.forEach(mask=>{}); // masks are drawn by the shared per-mask ordering renderer
+ drawPlayer();
+ runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale);
 }else{
  runtimeSceneActors.drawDepthSorted(ctx,sceneIds[scene],characterScale,timestamp,{footY:y},drawPlayer,()=>runtimeSceneVisuals.drawProps(ctx,sceneIds[scene],characterScale));
- runtimeSceneVisuals.drawForeground(ctx,sceneIds[scene]);
 }
 if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<4){x=p.x;y=p.y;path.shift();if(!path.length){walking=false;interactionSession.complete()}}else{if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';const step=Math.min(3.2,d),nextX=x+dx/d*step,nextY=y+dy/d*step,sceneId=sceneIds[scene];if(!navigator.isWalkable(sceneRegistry.get(sceneId),{x:nextX,y:nextY},12)){path=[];walking=false;interactionSession.cancel();}else{x=nextX;y=nextY;frame=(frame+.22)%8}}}else walking=false;
 requestAnimationFrame(draw)
