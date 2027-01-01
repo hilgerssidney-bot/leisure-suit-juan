@@ -4822,3 +4822,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test: `Player movement supports exact click targets within the same navigation grid cell`.
 - Runtime commit: `93e06358ee2fc24d2050686667a64826dd3c0d8b`; test commit: `96a00df0254301eeae1e590639c720375bc0beb7`.
 - The earlier input-lock release remains in place. Validate the new movement path and confirm Juan can move from the interior entry point before considering this resolved.
+
+
+## Production-only Juan movement diagnostic — 1 Jan 2027
+
+- User clarified Scene Lab movement works, while the actual game remains stuck at the Cervecería 101 interior entrance. This isolates the failure to the production gameplay host/input/runtime path rather than authored scene geometry alone.
+- Added temporary, explicit diagnostics to the production canvas click handler in `index.html`. If input is blocked, the status area now identifies whether `sceneTransitionLocked` or `patineteInputLocked` is active. If gameplay scene data is not ready, it says so. If the click is accepted but pathfinding returns no route, it reports Juan's current coordinates, clicked coordinates and whether the start point is walkable.
+- Added regression coverage for all three diagnostic branches.
+- Runtime commit: `fbb7bbaef09b7338e72a30e9a65efc6e46f21f8a`; test commit: `180ae10e50082dd8081c04e80991ed475e71fbc3`.
+- Next verification: open the live game, click an empty floor location once, and capture the exact MOVEMENT DIAGNOSTIC status. That identifies the failing production branch without further speculative movement changes.
