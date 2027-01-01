@@ -4451,3 +4451,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Scene Lab publish log now emits exact NPC placement digests (stable NPC ID, X, Y, facing and hidden state) after Cloudflare draft read-back and after live gameplay snapshot read-back.
 - Draft and live verification compare normalized NPC placement records separately from hotspot/foreground checks. A mismatch now fails with a specific `NPC DRAFT SAVE MISMATCH` or `LIVE NPC PLACEMENT MISMATCH` message and includes both editor and Cloudflare values. The final live confirmation reports the number of NPC placements.
 - Added regression test in `tests/npc-placer.test.mjs`. Code commit `65d23b6d`; test commit `711aa71e`. Syntax check passed; automated validation and Pages deployment pending.
+
+
+## NPC Placer drag hit-area correction — 1 Jan 2027
+
+- Sergio and Reyes were not draggable because the placer relied on `RuntimeSceneActors.hitTest()`. That runtime hit test depends on the loaded idle image's natural dimensions and runtime clipping. This can reject valid visible NPC placement clicks when the sprite is still loading or when its interaction clip excludes the clicked area.
+- Replaced the placer-only hit test with a direct selection-aware rectangle derived from the selected NPC's authored scale, current scene depth scale, foot anchor, and loaded image aspect ratio (falling back to 0.8 width/height before image dimensions are available). It still only drags the NPC selected in the dropdown and respects hidden state.
+- Added regression test. Scene Lab commit `2f3f1ffc`; test commit `71e76fa4`. Syntax check passed; Pages deployment pending.
