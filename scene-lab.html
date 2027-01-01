@@ -713,7 +713,7 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  const sceneDef=currentSceneDefinition();
  if(sceneDef&&sceneDef.scooter&&sceneDef.scooter.present&&parkedPatinete.complete&&parkedPatinete.naturalWidth>0){
   const scooter=sceneDef.scooter,footY=scooter.position.y,sh=220*characterScale(footY),sw=sh*(parkedPatinete.naturalWidth/parkedPatinete.naturalHeight);
-  actors.push({footY,draw(){ctx.drawImage(parkedPatinete,scooter.position.x-sw/2,footY-sh,sw,sh);}});
+  actors.push({footY,layer:sceneDef.layering?.propLayer||"world",draw(){ctx.drawImage(parkedPatinete,scooter.position.x-sw/2,footY-sh,sw,sh);}});
   if(sceneId==='cerveceria-101-exterior'){ctx.save();ctx.strokeStyle='rgba(255,218,120,.95)';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(scooter.position.x-sw/2-3,footY-sh-3,sw+6,sh+6);ctx.restore();}
  }
  maricarmenWalkTest.disabled=sceneIds[scene]!=='juans-garden'||!!maricarmen.walkPreview;
@@ -724,18 +724,18 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   const mariFrame=maricarmen.previewGlamourIdle?maricarmenGlamourIdle:previewFrames[maricarmen.walkFrame%Math.max(1,previewFrames.length)];
   if(mariFrame?.complete&&mariFrame.naturalWidth>0){
    const mariY=MARICARMEN_FOOT_Y,mariHeight=MARICARMEN_RENDER_HEIGHT,dh=mariHeight*characterScale(mariY)*sceneScale('npc'),dw=dh*(mariFrame.naturalWidth/mariFrame.naturalHeight),mx=maricarmen.walkX;
-   actors.push({footY:mariY,draw(){ctx.drawImage(mariFrame,mx-dw/2,mariY-dh,dw,dh);}});
+   actors.push({footY:mariY,layer:sceneDef.layering?.defaultActorLayer||"world",draw(){ctx.drawImage(mariFrame,mx-dw/2,mariY-dh,dw,dh);}});
   }
  }
 
  for(const actor of runtimeSceneActors.load(sceneId).filter(actor=>!actor.hidden)){
-  actors.push({footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
+  actors.push({footY:actor.y,layer:actor.def.renderLayer||sceneDef.layering?.defaultActorLayer||"world",draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
  }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
  const juanSprite=walking&&readyWalkFrames.length?readyWalkFrames[walkIndex]:idle;
  if(juanSprite.complete&&juanSprite.naturalWidth>0){
-  actors.push({footY:y,draw(){
+  actors.push({footY:y,layer:sceneDef.layering?.playerLayer||"world",draw(){
    const scale=characterScale(y)*sceneScale('juan'),dh=460*scale*0.81,dw=dh*(juanSprite.naturalWidth/juanSprite.naturalHeight);
    ctx.save();
    if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-dh,dw,dh);}
@@ -743,9 +743,23 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
    ctx.restore();
   }});
  }
+ const layering=sceneDef.layering;
+ if(layering&&Array.isArray(layering.passes)){
+  fctx.clearRect(0,0,960,540);
+  layering.passes.forEach(pass=>{
+   if(pass.type==='foreground'){sceneVisuals.drawForeground(fctx,sceneId);return;}
+   if(pass.type==='actors'){
+    const target=pass.id==='behind-counter'?ctx:fctx;
+    actors.filter(actor=>actor.layer===pass.id).sort((a,b)=>a.footY-b.footY).forEach(actor=>{
+     const prior=actor.draw;actor.draw=()=>{const saved=ctx;prior();};actor.draw();
+    });
+   }
+  });
+ }else{
   actors.sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
- fctx.clearRect(0,0,960,540);
-sceneVisuals.drawForeground(fctx,sceneIds[scene]);
+  fctx.clearRect(0,0,960,540);
+  sceneVisuals.drawForeground(fctx,sceneId);
+ }
 requestAnimationFrame(draw)
 }
 function hotspotContains(o,mx,my){const regions=o.regions||[{x:o.x,y:o.y,w:o.w,h:o.h}];return regions.some(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h)}
