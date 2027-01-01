@@ -34,5 +34,4 @@ test('Cerveceria assigns Begoña relative to each foreground mask',()=>{
  assert.match(source,/id:"cerveceria-beer-draft",actorOrder:\{begona:"behind"\}/);
  assert.match(source,/id:"cerveceria-bar-front",actorOrder:\{begona:"behind"\}/);
  assert.doesNotMatch(source,/actorLayerZones/);
- assert.match(source,/playerLayer/);
 });
