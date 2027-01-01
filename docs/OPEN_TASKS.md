@@ -1156,3 +1156,12 @@ Last reconciled: 2026-12-27
 - [ ] Produce/integrate a dedicated transparent Begoña speaker portrait and show it in the established lower-left speaker panel during LOOK/TALK and dialogue. Verify the portrait asset and speaker-panel behaviour; do not substitute the full-body master or a generic placeholder.
 - [ ] Leave exact dialogue, menu, order/payment mechanics and puzzle dependencies for explicit design; do not invent them.
 - [ ] Test interior idle placement, door traversal, terrace walk path, order-taking position, return to bar, scene re-entry and save/load.
+
+## Scene Lab mask and occlusion editor
+
+- [ ] Build a visual mask/occlusion editor directly into Scene Lab, using the active scene background as the canvas. Allow users to create, select, rename, duplicate, reorder, edit and delete polygon masks; add, move and remove vertices; and adjust edges precisely with zoom/pan and optional grid/pixel snapping.
+- [ ] Support named render-layer/occlusion targets and explicit draw order, including multiple foreground fixtures in one scene (for example Cervecería 101's beer-draft tower, bar front and coffee machine). Show the actor/prop layer relationship in the editor.
+- [ ] Add live previews with Juan and NPC sprites at selectable positions/depth anchors, so masks can be tuned against real character silhouettes rather than guessed coordinates. Provide clear toggles for mask outlines, filled occlusion preview and actor layer passes.
+- [ ] Make mask editing scene-authored and compatible with the shared Production/Scene Lab renderer. Save through the existing central PUBLISH ALL SCENE CHANGES workflow; no separate divergent mask store or editor-only gameplay behaviour.
+- [ ] Add validation for polygon geometry, invalid/self-intersecting shapes, missing layer references and pass ordering; add regression tests proving published masks render identically in Scene Lab and Production.
+- [ ] Use the Cervecería 101 Interior as the first acceptance scene: Begoña must render behind the beer-draft tower, in front of the coffee machine, and behind the bar front; she must be able to leave the counter zone and become fully visible. Verify Ferri Interior is unaffected.
