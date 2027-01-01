@@ -4589,3 +4589,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - NPC Bible updated with the asset path and separate production states.
 - Pending: user imports/applies the ZIP in Production Upload Manager; then verify the asset URL and test the Garden LOOK interaction in the live game. Source deployment and binary asset import are separate checkpoints.
 - Latest automated validation has historically failed on existing Scene Lab tests; do not describe the overall test suite as passing without a fresh successful run.
+
+
+## Clara at Cervecería 101 — seated idle implementation — 1 Jan 2027
+
+- Current GitHub scene data confirms `cerveceria-101-interior`; the older Scene Bible documentation had omitted the two Cervecería 101 catalog entries. Updated `docs/SCENE_BIBLE.md` to match `data/scenes/scene-bible.json`.
+- Added Clara as a non-roaming seated actor at the left stool, spawn `{x:485,y:535}`, height 340, no scene NPC scale. Her idle alternates `assets/characters/clara/101/clara-101-seated-01.png` and `...02.png` at 850 ms, and a LOOK/TALK hotspot is added. Commit `af86f0fc8c03442ca742c1a6603e803df57c5be1`.
+- Corrected ZIP v02: one file per frame, both 1024×1536 RGBA with alpha; paths `assets/characters/clara/101/clara-101-seated-01.png` and `clara-101-seated-02.png`. The earlier v01 second frame had an opaque checkerboard and should not be used. User needs to import corrected v02 before runtime asset verification.
+- GitHub Pages deployment is queued. After deployment and asset import, verify actual browser rendering, scale, left-stool alignment, foot-dangle cadence, transparency, hit target, and second-stool clearance. Do not mark visually complete before QA.
