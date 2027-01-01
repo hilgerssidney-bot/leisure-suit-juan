@@ -4851,3 +4851,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression coverage asserting a single exterior entryPoints declaration, the revised arrival anchor, and the wider safe-entry recovery search.
 - Scene data commit: `1ab42a843273265c1752805cef5fbf276cb0fe12`; runtime commit: `c4ab6a7bd3feeb2e74bef6a4c149354e238ab134`; test commit: `2f0b3bf7537fb8989f9ea6e81be13be2e50009a6`.
 - Must verify production deployment and actual Begoña transition. If still refused, inspect published exterior obstacles because production overlays `published.obstacles` onto canonical scene geometry.
+
+
+## Follow-up: Cervecería exterior arrival still rejected — 1 Jan 2027
+
+- User confirmed the exact refusal persists after the first entry-point correction: `from-interior entry point is not walkable`.
+- Moved the exterior arrival anchor further into the open terrace floor, from `(485,495)` to `(600,500)`, away from the doorway/wall boundary and left-side planter. The transition still uses the shared safe-entry recovery search, now with a 120px search radius.
+- Updated the regression expectation accordingly. The remaining possible cause is a published Scene Lab obstacle snapshot overlaying the canonical exterior obstacles; if the new anchor is still rejected, inspect the published obstacle snapshot rather than continuing to move the entry point blindly.
+- Runtime scene data commit: `f3b7155cfdd88a538150d1012b7c5790e386d413`; test commit: `668e074a8ccd50ea52c996c8b235440e9866f8ff`.
