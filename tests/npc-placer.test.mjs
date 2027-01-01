@@ -145,3 +145,9 @@ test('NPC placement save fires directly with captured scene ID on pointer-up',()
  assert.doesNotMatch(lab,/c\.addEventListener\('pointerup',scheduleSceneDraftAutosave\)/);
  assert.doesNotMatch(lab,/c\.addEventListener\('pointercancel',scheduleSceneDraftAutosave\)/);
 });
+
+test('Production refreshes cached NPC actors after asynchronous published scene placements load',()=>{
+ const game=read('index.html');
+ assert.match(game,/if\(Array\.isArray\(published\.characters\)\)/);
+ assert.match(game,/runtimeSceneActors\.reset\(id\);console\.info\('Published gameplay scene data loaded and NPC actor caches refreshed:'/);
+});
