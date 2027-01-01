@@ -112,3 +112,12 @@ test('NPC drag autosaves against the scene being dragged and reports saved coord
  assert.match(lab,/NPC placement NOT SAVED · enter the Upload Manager password/);
  assert.match(lab,/savedPlacement\.spawn\.x/);
 });
+
+test('Scene Lab logs and verifies exact NPC coordinates in saved draft and live gameplay',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/const npcPlacementDigest=list=>\(list\|\|\[\]\)\.map\(item=>\(\{id:item\.id,x:item\.spawn\?\.x,y:item\.spawn\?\.y,facing:item\.spawn\?\.facing,hidden:!!item\.hidden\}\)\)/);
+ assert.match(lab,/SAVED NPC DRAFT VERIFIED/);
+ assert.match(lab,/LIVE NPC PLACEMENTS VERIFIED/);
+ assert.match(lab,/LIVE NPC PLACEMENT MISMATCH/);
+ assert.match(lab,/expectedNpcPlacements/);
+});
