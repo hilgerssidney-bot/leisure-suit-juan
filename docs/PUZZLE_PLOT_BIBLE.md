@@ -612,3 +612,11 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Temporary TALK test: Juan tells Begoña, “My friend outside wants to order a drink.” Begoña then walks through the interior doorway and across the exterior terrace to the meeting-table approach.
 - This is a presentation/movement test only. It creates no plot thread, persistent flag, inventory change, order, payment, menu, customer dialogue or puzzle dependency.
 - The route is implemented in both Production and Scene Lab. Automated one-way actor-walk coverage was added; browser verification and scene re-entry/save-load behaviour remain outstanding.
+
+
+## Dreamquest procedure — 1 Jan 2027
+
+- Added `docs/DREAMQUEST_PRODUCTION_AND_GAMEPLAY_PROCEDURE.md` as the canonical combined procedure for Dreamquest visual/asset production and in-game sequence design, implementation and QA.
+- The procedure intentionally records the Dreamquest-specific premise, trigger, scenes, characters, dialogue, interactions, state effects and outcomes as TBD. No dream story or gameplay mechanics were invented.
+- Existing asset and animation standards remain authoritative and are referenced by the new procedure.
+- Documentation only: this does not mean Dreamquest has been designed, implemented, deployed or tested.
