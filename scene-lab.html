@@ -613,14 +613,18 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   log.append(line);
   log.scrollTop=log.scrollHeight;
  };
- let sceneDraftTimer=null,sceneDraftBusy=false,sceneDraftQueued=false,sceneCloudAuthPassword='';
+ let sceneDraftTimer=null,sceneDraftQueues=new Map(),sceneCloudAuthPassword='';
  function rememberSceneCloudPassword(value){const normalized=String(value||'').trim();if(normalized)sceneCloudAuthPassword=normalized;return sceneCloudAuthPassword}
  async function autosaveSceneDrafts(sceneId=sceneIds[scene]){
+  const previous=sceneDraftQueues.get(sceneId)||Promise.resolve();
+  const task=previous.catch(()=>{}).then(()=>saveSceneDraftNow(sceneId));
+  sceneDraftQueues.set(sceneId,task);
+  try{return await task;}finally{if(sceneDraftQueues.get(sceneId)===task)sceneDraftQueues.delete(sceneId);}
+ }
+ async function saveSceneDraftNow(sceneId){
   const password=rememberSceneCloudPassword(scenePublishPassword?.value||scaleCloudPasswordInput?.value||scaleCloudPassword||document.querySelector('#upload-password')?.value||document.querySelector('#asset-admin-password')?.value||sceneCloudAuthPassword);
   const def=sceneRegistry.get(sceneId);if(!def)return;if(!password){scenePublishStatus('NPC placement NOT SAVED · enter the Upload Manager password to save '+def.name+'.');npcPlacerStatus.textContent='Not saved · Upload Manager password required.';return}
-  if(sceneDraftBusy){sceneDraftQueued=true;return}
-  sceneDraftBusy=true;
-  try{
+    try{
    const headers={'x-asset-admin-password':password,'content-type':'application/json'};
    const jobs=[
     fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify({exits:JSON.parse(JSON.stringify(exitEditor.scene?.exits||[])),obstacles:JSON.parse(JSON.stringify(avoidEditor.items())),hotspots:JSON.parse(JSON.stringify(def.hotspots||[])),worldLocation:def.worldLocation??null,scooter:def.scooter??null,foregroundOcclusion:def.foregroundOcclusion??[],...(def.layering?{layering:def.layering}:{}),characters:npcPlacementsForScene(def)})}),
@@ -631,9 +635,8 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    let verified={};try{verified=await verifyResponse.json()}catch{}
    if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
    if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[])||JSON.stringify(verified.draft?.foregroundOcclusion||[])!==JSON.stringify(def.foregroundOcclusion||[])||JSON.stringify(verified.draft?.layering||null)!==JSON.stringify(def.layering||null)||JSON.stringify(verified.draft?.characters||[])!==JSON.stringify(npcPlacementsForScene(def))||(def.scooter?.present&&JSON.stringify(verified.draft?.scooter)!==JSON.stringify(def.scooter)))throw new Error('Cloudflare accepted the save but scene geometry read-back does not match. Draft not verified.');
-   const savedPlacement=(verified.draft?.characters||[]).find(item=>item.id===npcSelect.value);scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots'+(savedPlacement?.spawn?' · '+savedPlacement.id+' at '+Math.round(savedPlacement.spawn.x)+', '+Math.round(savedPlacement.spawn.y):'')+'.');if(savedPlacement?.spawn)npcPlacerStatus.textContent=(savedPlacement.id)+' · saved at '+Math.round(savedPlacement.spawn.x)+', '+Math.round(savedPlacement.spawn.y);
+   const savedPlacement=(verified.draft?.characters||[]).find(item=>item.id===npcSelect.value);const expectedPlacements=npcPlacementsForScene(def),verifiedPlacements=verified.draft?.characters||[];const expectedSelected=expectedPlacements.find(item=>item.id===npcSelect.value),verifiedSelected=verifiedPlacements.find(item=>item.id===npcSelect.value);if(expectedSelected&&JSON.stringify(expectedSelected)!==JSON.stringify(verifiedSelected))throw new Error('NPC '+expectedSelected.id+' coordinates were not persisted. Editor '+JSON.stringify(expectedSelected.spawn)+' · Cloudflare '+JSON.stringify(verifiedSelected?.spawn||null));scenePublishStatus('NPC PLACEMENT SAVED & READ BACK · '+def.name+' · '+JSON.stringify(expectedPlacements.map(item=>({id:item.id,x:item.spawn.x,y:item.spawn.y,facing:item.spawn.facing}))));if(verifiedSelected?.spawn)npcPlacerStatus.textContent=(verifiedSelected.id)+' · Cloudflare verified '+Math.round(verifiedSelected.spawn.x)+', '+Math.round(verifiedSelected.spawn.y);
   }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
-  finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
  }
  function scheduleSceneDraftAutosave(sceneId=sceneIds[scene]){clearTimeout(sceneDraftTimer);sceneDraftTimer=setTimeout(()=>autosaveSceneDrafts(sceneId),900);}
  window.addEventListener('lsj-hotspot-change',scheduleSceneDraftAutosave);
