@@ -124,11 +124,12 @@
     ctx.save();const activeClip=actor.scriptedSequence?(actor.def.scriptedClip||actor.def.clip):actor.def.clip;if(activeClip){const clip=activeClip;ctx.beginPath();ctx.rect(clip.x,clip.y,clip.width,clip.height);ctx.clip();}if(actor.facing==='left'){ctx.translate(actor.x,actor.y);ctx.scale(-1,1);this.drawActorImage(ctx,actor,image,-width/2,-height,width,height);}else this.drawActorImage(ctx,actor,image,actor.x-width/2,actor.y-height,width,height);ctx.restore();
    });
   }
-  drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp){
+  drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp,options={}){
    const scene=this.registry.get(sceneId);if(!scene)return;
-   const items=this.load(sceneId).filter(actor=>!actor.hidden).map(actor=>({kind:'npc',footY:actor.y,actor}));
-   if(player&&typeof drawPlayer==='function')items.push({kind:'player',footY:player.footY});
-   if(scene.scooter&&scene.scooter.present&&scene.scooter.asset&&typeof drawProp==='function')items.push({kind:'prop',footY:scene.scooter.position.y});
+   const layerId=options.layerId||null,layering=scene.layering||{},actorLayer=actor=>actor.def.renderLayer||layering.defaultActorLayer||"world";
+   const items=this.load(sceneId).filter(actor=>!actor.hidden&&(!layerId||actorLayer(actor)===layerId)).map(actor=>({kind:'npc',footY:actor.y,actor}));
+   if(player&&typeof drawPlayer==='function'&&(!layerId||(layering.playerLayer||"world")===layerId))items.push({kind:'player',footY:player.footY});
+   if(scene.scooter&&scene.scooter.present&&scene.scooter.asset&&typeof drawProp==='function'&&(!layerId||(layering.propLayer||"world")===layerId))items.push({kind:'prop',footY:scene.scooter.position.y});
    items.sort((a,b)=>a.footY-b.footY);
    items.forEach(item=>{
     if(item.kind==='player'){drawPlayer();return;}
