@@ -4569,3 +4569,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 
 - Sergio became draggable after the previous hitbox change, but Reyes remained unselectable. The prior zone still derived its vertical extent from authored sprite height and could miss differently framed/tall source artwork. Replaced that with a generous foot-anchor zone: at least 150px wide, 360px tall above the foot anchor, plus 35px padding; the zone scales up for larger NPCs. Overlaps are resolved by nearest foot anchor, with selected NPC priority.
 - Applied to all visible NPCs, not just Reyes. Added regression test. Scene Lab commit `b47b98d1`; test commit `fcd07c13`. Syntax check passed; deployment pending. User verification still required.
+
+
+## Begoña dream-look interaction — 1 Jan 2027
+
+- Corrected the image-only production ZIP. Canonical member: `assets/characters/begona/begona-dream-look.png`; source image is 724 × 2172 PNG. The package intentionally contains only this image. The asset production standard and Upload Manager protocol require project-relative `assets/...` paths; they do not require a `reference/` subfolder for this runtime image.
+- Added a dedicated LOOK AT Begoña interaction in `cerveceria-101-interior`. It opens a full-view overlay with a black-to-pink gradient, a 60% black overlay over the image, width-responsive image sizing with intrinsic aspect ratio, and a vertical scroll container.
+- The image loads before scroll measurements are taken. The reveal starts at the bottom (feet), animates smoothly to the top (face) over 10 seconds, holds there for 2 seconds, then enables manual scrolling. Wheel/touch input during the animation interrupts the automatic movement. CLOSE dismisses the overlay.
+- GitHub commits: `7dd8117`, `099e1c8`, `7b65cfc`. Browser QA and production runtime verification remain pending. Do not mark the interaction live-approved until checked in the game.
