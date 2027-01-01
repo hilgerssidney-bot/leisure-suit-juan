@@ -623,12 +623,14 @@ function performAction(hit,isKey){
  const source='cerveceria-101-interior',destination='cerveceria-101-exterior';
  const actor=runtimeSceneActors.load(source).find(item=>item.def.id==='begona');
  if(!actor||actor.hidden||actor.walking||actor.scriptedSequence)return true;
+ const barPosition={x:actor.x,y:actor.y,facing:actor.facing};
  const engine=dialogueEngine,previousOnEnd=engine.onEnd;
  let step=0;
  const beginWalk=()=>{
   const interiorRoute=sceneRegistry.get(source)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-exit');
   const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),interiorRoute?.waypoints||[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{
    runtimeSceneActors.setHidden(source,'begona',true);
+   const restoreBegoña=()=>{runtimeSceneActors.setPosition(source,'begona',barPosition,performance.now());runtimeSceneActors.setHidden(source,'begona',false);};
    const enterTerrace=(attempt=0)=>{
     const entered=transitionToScene(destination,'from-interior',()=>{
     runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());
@@ -650,10 +652,13 @@ function performAction(hit,isKey){
      sayLook('Juan takes the right-hand chair while Begoña comes over to take the order.','JUAN');
     };
     if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);sayLook('Juan follows Begoña to the terrace table…','JUAN');}else sitDown();
+    },()=>{
+     restoreBegoña();
+     say('The terrace could not be loaded. Begoña returns behind the bar. Please try the door again.','SYSTEM');
     });
     if(!entered){
      if(attempt<80){setTimeout(()=>enterTerrace(attempt+1),150);return;}
-     runtimeSceneActors.setHidden(source,'begona',false);
+     restoreBegoña();
      say('The terrace entrance is still unavailable. Begoña returns to her place behind the bar.','SYSTEM');
     }
    };
@@ -742,7 +747,7 @@ function walkCloserToExit(exit,complete){
  interactionSession.schedule(complete);
  sayLook('Juan walks closer to the exit…','JUAN');
 }
-function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{}){
+function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{},onFailure=()=>{}){
  const destination=sceneRegistry.get(destinationSceneId);
  const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
  const nextIndex=sceneIds.indexOf(destinationSceneId);
@@ -765,7 +770,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{})
  ensureSceneAssetsReady(destinationSceneId,(progress)=>showSceneLoadProgress(progress)).then(result=>{
   activate();
   if(result.failed)console.warn('Scene '+destinationSceneId+': '+result.failed+' artwork asset(s) failed to load.');
- }).catch(error=>{console.error('Scene asset loading failed:',error);sayLook('The next scene could not be loaded. Please try again.','SYSTEM');}).finally(()=>{
+ }).catch(error=>{console.error('Scene asset loading failed:',error);onFailure(error);sayLook('The next scene could not be loaded. Please try again.','SYSTEM');}).finally(()=>{
   hideSceneLoadProgress();sceneTransitionLocked=false;patineteInputLocked=false;
  });
  return true;
