@@ -91,3 +91,15 @@ test('Scene Lab selector keeps numeric indexes for scene reset and game launch',
  assert.match(lab,/resetLabScene\(requestedIndex\)/);
  assert.match(lab,/sceneIds\[Number\(labSceneSelect\.value\)\]/);
 });
+
+test('Scene Lab uses scene-aware lazy loading instead of preloading every scene',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/const bg=new Map\(\)/);
+ assert.doesNotMatch(lab,/new Map\(LSJSceneData\.map\(def=>\{const image=new Image\(\);image\.src=assetUrl\(def\.background\.src\)/);
+ assert.doesNotMatch(lab,/Promise\.allSettled\(LSJSceneData\.filter\(def=>def\.maps\?\.walkable\)/);
+ assert.match(lab,/async function ensureLabSceneReady\(sceneId\)/);
+ assert.match(lab,/if\(labSceneReady\.has\(sceneId\)\)return/);
+ assert.match(lab,/navigator\.loadWalkabilityMask\(sceneId,def\.maps\.walkable/);
+ assert.match(lab,/runtimeSceneActors\.preload\(sceneId\)/);
+ assert.match(lab,/ensureLabSceneReady\(activeSceneId\)/);
+});
