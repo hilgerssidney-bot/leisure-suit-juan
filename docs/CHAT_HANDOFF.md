@@ -4550,3 +4550,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Sergio uses animated idle frames, while Reyes uses a single idle master. The NPC Placer's pointer-down hit test previously measured both using only `actor.idle`, which does not necessarily match the currently rendered frame dimensions (and may not have loaded yet). This made visible NPC sprites fail to start a drag.
 - Hit testing now uses the first successfully loaded idle frame, falling back to the idle master, and adds a small 12px / 12%-of-height forgiving margin around the rendered sprite bounds. The optional authored clip is still respected. Dragging continues to use the NPC foot anchor.
 - Applied to the shared Scene Lab placer, so Sergio and Reyes and other NPCs use the same robust hit test. Added regression test. Scene Lab commit `956d6f59`; test commit `601aa43f`. Syntax check passed; deployment pending.
+
+
+## NPC drag hitbox follow-up — 1 Jan 2027
+
+- User confirmed the previous drag fix did not work live. Removed the fragile dependency on successfully loaded idle-image dimensions and `selected.clip` bounds from NPC pointer-down hit testing. The drag target now uses the authored NPC scale/scene scale and a generous padded box centred on the NPC foot anchor, so sprite loading state and decorative/render clipping cannot prevent selecting Sergio or Reyes.
+- Pointer capture and movement still use the same actor ID and foot-anchor coordinate system. Added regression test. Scene Lab commit `145fc497`; test commit `1b0cc467`. Syntax check passed; deployment pending. Do not mark as live-fixed until user verifies.
