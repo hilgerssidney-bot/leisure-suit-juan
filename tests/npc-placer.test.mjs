@@ -185,3 +185,9 @@ test('Begoña reaches the interior doorway and starts the exterior walk beside t
  const exterior="runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());";
  for(const host of [game,lab]){assert.ok(host.includes(interior));assert.ok(host.includes(exterior));}
 });
+
+test('Scene Lab always prefers published NPC coordinates because those are the values Production renders',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/savedNpcSource='live gameplay';savedNpcPlacements=publishedResult\.published\.characters/);
+ assert.doesNotMatch(lab,/publishedAt>savedNpcTimestamp/);
+});
