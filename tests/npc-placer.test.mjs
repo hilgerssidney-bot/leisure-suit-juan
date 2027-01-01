@@ -191,3 +191,9 @@ test('Scene Lab always prefers published NPC coordinates because those are the v
  assert.match(lab,/savedNpcSource='live gameplay';savedNpcPlacements=publishedResult\.published\.characters/);
  assert.doesNotMatch(lab,/publishedAt>savedNpcTimestamp/);
 });
+
+test('Scene Lab applies asynchronously loaded published NPC placements to the requested scene, not whichever scene is currently selected',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/const def=sceneRegistry\.get\(sceneId\);if\(!def\)return/);
+ assert.match(lab,/if\(currentSceneDefinition\(\)\?\.id===sceneId\)\{refreshNpcPlacer/);
+});
