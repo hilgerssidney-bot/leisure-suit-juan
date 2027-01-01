@@ -192,6 +192,15 @@ test('NPC draft and live publish verification compare and report height as well 
  assert.equal((lab.match(/height:item\\.scale\\?\\.height\\?\\?100/g)||[]).length,3);
 });
 
+test('Terrace seating uses the Scene Lab-authored Juan chair spawn instead of hardcoded coordinates',()=>{
+ const game=read('index.html');
+ const start=game.indexOf("if(sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table'");
+ const end=game.indexOf("if(sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'",start);
+ const handler=game.slice(start,end);
+ assert.match(handler,/const target=\{x:seated\.def\.spawn\.x,y:seated\.def\.spawn\.y\}/);
+ assert.match(handler,/facing=seated\.def\.spawn\.facing\|\|'left'/);
+ assert.doesNotMatch(handler,/x:395,y:465/);
+});
 test('Scene Lab allows the selected hidden NPC to be revealed and dragged on the canvas',()=>{
  const lab=read('scene-lab.html');
  assert.match(lab,/filter\(item=>!item\.hidden\|\|item\.def\.id===selectedId\)/);
