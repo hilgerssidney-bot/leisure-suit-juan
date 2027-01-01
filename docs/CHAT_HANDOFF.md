@@ -4597,3 +4597,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added Clara as a non-roaming seated actor at the left stool, spawn `{x:485,y:535}`, height 340, no scene NPC scale. Her idle alternates `assets/characters/clara/101/clara-101-seated-01.png` and `...02.png` at 850 ms, and a LOOK/TALK hotspot is added. Commit `af86f0fc8c03442ca742c1a6603e803df57c5be1`.
 - Corrected ZIP v02: one file per frame, both 1024×1536 RGBA with alpha; paths `assets/characters/clara/101/clara-101-seated-01.png` and `clara-101-seated-02.png`. The earlier v01 second frame had an opaque checkerboard and should not be used. User needs to import corrected v02 before runtime asset verification.
 - GitHub Pages deployment is queued. After deployment and asset import, verify actual browser rendering, scale, left-stool alignment, foot-dangle cadence, transparency, hit target, and second-stool clearance. Do not mark visually complete before QA.
+
+
+## Juan seated at Cervecería 101 right stool — 1 Jan 2027
+
+- Confirmed the uploaded image package contains the image-only asset at `assets/characters/juan/cerveceria-101/juan-101-seated-right-stool-v01.png`.
+- Added `juan-right-stool` as an enabled, hidden-by-default scene actor in `cerveceria-101-interior`. Because it is a canonical scene actor with a spawn foot anchor and scale, it appears in the existing Scene Lab NPC Placer and can be positioned with the same X/Y/facing/visibility controls as NPCs.
+- Added USE to the bar-stools hotspot. Using the stools walks Juan to the right-stool approach point, hides the normal player rendering, and shows the seated actor at its authored spawn. Using the stools again stands Juan up.
+- Source commits: scene actor `5174e7c9b599a9bf478713811a5ce161f4e53f00`; gameplay sit/stand `1a4508039f45617a567e3bce43b9f09af790b582`; stool USE hotspot `5f696efbc1eb343aac50868e50c1ea84c43acc21`.
+- Pending: verify uploaded asset URL resolves in Production, run syntax/CI validation, deploy directly to production, then browser-test USE → walk → sit, stand-up, and Scene Lab NPC Placer draft/publish/reload. The seated actor placement default is a first pass and needs visual alignment against the right stool.
