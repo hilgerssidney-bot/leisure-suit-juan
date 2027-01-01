@@ -440,3 +440,12 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Clara is placed at the left of the two red bar stools in `cerveceria-101-interior`. The right stool remains available. She faces mostly toward the camera, legs crossed, and is a static seated actor rather than a roaming NPC.
 - Her idle alternates `clara-101-seated-01.png` and `clara-101-seated-02.png` at 850 ms per frame for a subtle right-foot dangle.
 - The corrected transparent asset package must be imported through Production Upload Manager. Browser QA must confirm the stool seat alignment, scale, layering in front of the counter, click target, and that the second stool remains unobstructed.
+
+
+## Cervecería 101 exterior scripted-route waypoint editing — 1 Jan 2027
+
+- User reported the exterior scripted-route waypoint handles were not grabbable.
+- Scene Lab pointer handling had multiple canvas tools listening for pointer input. Scripted route dragging was registered on the canvas itself, allowing earlier capture-phase handlers from other editors to intercept the press.
+- Route waypoint drag now claims pointer input at window capture phase when the event begins on the scene canvas and is within the waypoint hit radius. It stops competing handlers for the duration of that drag, then releases normally. Other canvas tools remain available away from route handles.
+- This is an editor-only interaction fix; authored route coordinates and gameplay route behaviour are unchanged.
+- Browser QA is still required on Cervecería 101 exterior, especially both Begoña route handles.
