@@ -739,3 +739,12 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 
 - When Juan uses a walking exit, he should first move closer to the actual exit before the scene transition. The final approach target must be a walkable point just outside the exit bounds, with collision radius respected; do not place Juan inside a door, wall or gate polygon.
 - Resolve a nearby walkable point around the exit and choose a reachable approach from Juan's current position. Only transition after the approach movement completes. If Juan is already close enough, transition without an unnecessary extra step.
+
+## Scene-authored render layers and selective occlusion — 1 Jan 2027
+
+- Scenes may define a `layering` object with an ordered `passes` array. Actor passes are depth-sorted by each actor's foot anchor; foreground passes redraw the authored background only inside their configured occlusion polygons.
+- Actors may opt into a named `renderLayer`; otherwise they use the scene's `defaultActorLayer`. Juan and scene props use the scene's `playerLayer` and `propLayer`. All passes share the same logical 960×540 scene coordinate space.
+- A foreground occlusion pass must be authored at the actual visible edge/shape of the foreground object. Do not add a separate actor clip to imitate the same edge: the background redraw itself must create the natural overlap and hide the lower body.
+- Characters behind counters, desks, windowsills or other foreground structures belong in an earlier actor pass. Characters and the player on the camera side belong in a later actor pass. Actors within each pass remain sorted by footY.
+- Scene Lab and Production must consume the same scene-layer definitions and shared actor runtime. Do not add scene-specific hardcoded draw-order branches in either host.
+- Scenes without a `layering.passes` definition retain the existing default render path. New layered scenes require regression coverage for actor filtering, player placement, foreground order and Scene Lab/Production parity.
