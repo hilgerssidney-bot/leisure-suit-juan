@@ -4543,3 +4543,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The screenshot showed the NPC Placer still displaying the canonical default `(735,395)`. Investigation found two `loadSceneHotspotDraft(sceneId)` definitions in `scene-lab.html`. The later definition shadowed the earlier corrected function and did not load or apply published NPC coordinates at all. This is why prior fixes to the first definition had no effect.
 - Copied the corrected published-snapshot hydration into the later active definition as well. Both definitions now resolve the requested scene by ID, prefer `published.characters`, apply spawn/facing/hidden values, reset that scene's actor cache, and refresh the NPC Placer only if the scene remains selected.
 - Added regression coverage that inspects every loader definition. Scene Lab commit `68d58587`; test commit `da541aaa`. Syntax check passed. Deployment pending.
+
+
+## NPC Placer drag hitbox correction — 1 Jan 2027
+
+- Sergio uses animated idle frames, while Reyes uses a single idle master. The NPC Placer's pointer-down hit test previously measured both using only `actor.idle`, which does not necessarily match the currently rendered frame dimensions (and may not have loaded yet). This made visible NPC sprites fail to start a drag.
+- Hit testing now uses the first successfully loaded idle frame, falling back to the idle master, and adds a small 12px / 12%-of-height forgiving margin around the rendered sprite bounds. The optional authored clip is still respected. Dragging continues to use the NPC foot anchor.
+- Applied to the shared Scene Lab placer, so Sergio and Reyes and other NPCs use the same robust hit test. Added regression test. Scene Lab commit `956d6f59`; test commit `601aa43f`. Syntax check passed; deployment pending.
