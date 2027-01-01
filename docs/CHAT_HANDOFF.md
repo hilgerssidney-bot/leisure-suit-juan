@@ -4267,3 +4267,22 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Added this exact path to `cerveceria-101-interior` Begoña `sprite.portrait` in `data/scenes/scenes.js` (commit 8e90ad38). The existing character interaction runtime already forwards `sprite.portrait` for LOOK and TALK, and the shared speaker panel loads it via `assetUrl`; no special-case UI changes were needed.
 - Added a regression assertion in `tests/scene-layering.test.mjs` (commit eaf75a98).
 - Upload Manager reports the asset processed. GitHub contents lookup for the path returns 404 because uploaded assets are supplied by the separate asset pipeline, so do not claim a GitHub-tracked binary. User should refresh the game to load the updated scene data and portrait.
+
+
+
+## Handoff — Begoña animation production ready to begin — 1 Jan 2027
+
+Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE.md, OPEN_TASKS.md, PRODUCTION_RULEBOOK.md, PUZZLE_PLOT_BIBLE.md and NPC_ANIMATION_PRODUCTION_PIPELINE.md.
+
+- User asked to begin animating Begoña and explicitly required all documentation to be updated first so work can continue safely across chats. These documents were updated before any animation asset/code production.
+- Begoña is NPC-013, bartender at Cervecería 101 Interior. Preserve her approved identity/master and stylesheet. No redesign.
+- Approved standalone master is intended as a mirrored idle source using runtime mirroring. It is one master pose, not a completed multi-frame idle cycle. Walking animation has not yet been produced.
+- Speaker portrait is separately uploaded and wired: assets/characters/begona/portraits/begona-speaker-portrait.png. Do not mix it into body animation production.
+- Agreed source-detail target: approximately 180% of average rendered on-screen character height. This is not a fixed canvas size. Audit the actual Begoña source and renderer, then register canvas and foot baseline per animation class.
+- Follow docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md. Verify uploaded source files/paths/dimensions/alpha and live asset URLs; inspect current GitHub renderer; confirm animation type/specification; create one source-locked proof frame; obtain explicit user approval; only then batch-produce frames. Package image-only ZIP with exact assets paths and verify each delivery/integration gate separately.
+- The user has not yet specified which animation to produce first, its action, frame count, timing or choreography. Do not invent these. Ask one focused question before frame production.
+- Keep Cervecería foreground masks, polygon geometry and per-mask actorOrder unchanged. Begoña remains behind the beer-draft and bar-front masks as currently authored. Scene Lab and Production must stay gameplay-identical.
+- Do not invent Begoña dialogue, customers, menu, order/payment mechanics, service timing or puzzle dependencies.
+- Docs updated in this documentation-first pass: PRODUCTION_RULEBOOK.md commit 012e0b48; OPEN_TASKS.md c173db5d; NPC_BIBLE.md a8e40a97; SCENE_BIBLE.md 8ce3738d; PUZZLE_PLOT_BIBLE.md 966e328a; NPC_ANIMATION_PRODUCTION_PIPELINE.md 9093fae1; CHAT_HANDOFF.md update follows this entry.
+- Repository audit still shows docs/MASTER_PROJECT.md and docs/CHARACTER_BIBLE.md absent (404). Do not pretend they were updated or create replacements without checking project history/intent.
+- No animation frames or runtime code were changed in this pass. This is the documented production baseline only.
