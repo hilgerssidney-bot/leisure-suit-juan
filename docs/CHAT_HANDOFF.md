@@ -4378,3 +4378,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Next: refresh both Production and Scene Lab with cache cleared, load the same published scene snapshot, compare Begoña's foot anchor and scale at the bar counter. If they still differ, inspect the exact live `characters` snapshot versus canonical `scenes.js` spawn and the `depth.npcScaleMultiplier`/`scaleByFootY` values. Do not compensate by moving Begoña in only one host.
 
 - Follow-up parity fix: the first shared-renderer patch had a bad local variable reference; corrected in commit `211f5f9`. Validation run #1253 confirms the new direct-render vs depth-sorted-render parity test passes. The overall workflow still fails on unrelated pre-existing regression cases (including patinete, startup gating, authored scale override, scene-layer filtering and world-index assertions); inspect those separately.
+
+
+## NPC Placer scene-scoping correction — 1 Jan 2027
+
+- Fixed Scene Lab NPC Placer to rebuild its list from `sceneRegistry.get(activeSceneId).characters` only, with an explicit scene ID passed through scene transitions. It no longer relies on whichever scene index happened to be current when a UI event fired.
+- Removed obsolete calls to the deleted `placeBobiForScene()` / `placeNigelForScene()` helpers during scene transitions. These were stale pre-shared-runtime references and could interrupt a transition before the editor state refreshed.
+- Scene changes through the scene selector still refresh after `resetLabScene` updates the active scene; doorway transitions now refresh the NPC list too. Added regression coverage asserting scene-scoped choices and absence of the stale global helper calls.
+- Bóbi and Nigel remain authored in the bedroom, living room and garden where the scene definitions explicitly include them. They should not appear in the NPC Placer for scenes whose `characters` arrays do not include them. No canonical scene NPC roster was altered.
+- Code commit `a3a90061`; regression test commit `2576fa11`. Syntax check passed; validation and Pages deployment pending.
