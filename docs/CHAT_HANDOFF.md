@@ -4430,3 +4430,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added a temporary `placementEditing` state during NPC Placer pointer capture. Runtime actor updates now skip floor correction and roaming while this state is active. Pointer-up clears the state before saving; pointer-cancel clears it and restores the original position.
 - This deliberately allows authored NPC foot anchors to be placed behind counters/foreground scenery even when those coordinates are outside Juan's walkable navigation plane. Normal runtime floor correction resumes after drag.
 - Added regression test in `tests/runtime-scene-actors.test.mjs`. Commits: runtime `293bb161`, Scene Lab `454a2c9e`, test `aea8f775`. Syntax and runtime test execution pending.
+
+
+## NPC Placer snap-back root cause corrected — 1 Jan 2027
+
+- Previous fix only suppressed floor correction during the pointer drag. On pointer-up, normal runtime updates resumed and immediately snapped stationary Begoña back to the walkable polygon. The regression test inadvertently encoded that incorrect post-release snap.
+- Corrected the underlying runtime rule: automatic floor correction now applies only to NPCs with roaming enabled. Non-roaming NPCs retain their authored spawn/placement coordinates, including positions behind counters and other scenery outside Juan's walkable navigation plane. Scripted sequences remain exempt as before.
+- Updated regression test to assert the stationary NPC remains at its authored off-floor coordinate after placement editing ends. Runtime commit `011ff367`; test commit `be08cc0d`. Deployment and validation pending.
