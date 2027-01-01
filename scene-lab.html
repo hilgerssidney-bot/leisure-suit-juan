@@ -747,12 +747,9 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
  if(layering&&Array.isArray(layering.passes)){
   fctx.clearRect(0,0,960,540);
   layering.passes.forEach(pass=>{
-   if(pass.type==='foreground'){sceneVisuals.drawForeground(fctx,sceneId);return;}
+   if(pass.type==='foreground'){sceneVisuals.drawForeground(ctx,sceneId);return;}
    if(pass.type==='actors'){
-    const target=pass.id==='behind-counter'?ctx:fctx;
-    actors.filter(actor=>actor.layer===pass.id).sort((a,b)=>a.footY-b.footY).forEach(actor=>{
-     const prior=actor.draw;actor.draw=()=>{const saved=ctx;prior();};actor.draw();
-    });
+    actors.filter(actor=>actor.layer===pass.id).sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
    }
   });
  }else{
