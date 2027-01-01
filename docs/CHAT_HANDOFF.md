@@ -4240,3 +4240,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Regression tests in `tests/scene-mask-editor.test.mjs` cover editor wiring, polygon editing controls, Worker persistence and Production consumption. Added to Validate Scene Lab CI.
 - Important: CI run #1185 on an earlier implementation commit failed with nine pre-existing/unrelated failures, including dialogue publishing and scene travel/Scene Lab consumer expectations. The new mask editor test cases themselves passed in that run. Recheck newest run after current commits; do not describe the whole suite as green until all failures are resolved.
 - Browser QA remains open: desktop/mobile pointer hit testing, zoom/pan, autosave, publish/read-back, visual Begoña mask tuning and Ferri unaffected check. This is implemented but not yet browser-verified.
+
+
+## NPC layer assignment controls and Scene Lab preview parity — 1 Jan 2027
+
+- Updated the Mask & Occlusion Editor actor-zone controls from free-text IDs to scene-aware dropdowns. The NPC list comes from the current scene's `characters` definitions; the render-order list comes from actor-type entries in `layering.passes`.
+- Render-order options are labelled relative to the foreground pass as **BEHIND FOREGROUND** or **IN FRONT OF FOREGROUND**, followed by the actual pass ID. The stored schema remains unchanged: actor zones still store `actorId`, `layerId` and polygon points.
+- Scene Lab's local actor preview now resolves `layering.actorLayerZones` using each NPC's current foot position, matching the Production actor-layer resolver. This closes the previous preview mismatch where the editor changed zone data but Scene Lab continued using only the NPC's fixed renderLayer/default layer.
+- Regression assertions added for dropdown population, relative layer labels and Scene Lab actor-zone preview. Browser interaction and visual acceptance remain unverified; do not claim final visual QA complete.
+- Cervecería 101 Interior already has Begoña's zone and the `behind-counter` / `customer-side` actor passes. The editor now exposes these as readable options without requiring the user to type IDs. To assign: select **Actor layer zone**, choose Begoña, choose the desired pass, then edit the zone polygon around the floor area where that assignment should apply.
