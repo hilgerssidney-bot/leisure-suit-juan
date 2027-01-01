@@ -66,9 +66,22 @@
  }
 };
  const mariCarmen={speaker:'MARICARMEN',portrait:'assets/characters/maricarmen/portraits/maricarmen-talk.png',start:'ring',nodes:{ring:{text:'MariCarmen looks at the ring in her hand, then back at Juan. “You remembered what I said. This is not just a pretty trinket, is it?”',choices:[{label:'I want you to know I am serious about us.',text:'I want you to know I am serious about us.',next:'commitment'},{label:'You deserve something special.',text:'You deserve something special.',next:'special'}]},commitment:{text:'“That is what I wanted to hear, Juan. No more half-hearted promises.”',choices:[{label:'Then let me make it up to you.',text:'Then let me make it up to you.',next:'glamour'}]},special:{text:'“Then perhaps you are finally beginning to understand me.”',choices:[{label:'I am listening.',text:'I am listening.',next:'glamour'}]},glamour:{text:'MariCarmen smiles, sets down her gardening things and gives Juan a confident, playful look. “Come on then. Let us see if you can keep up.”',choices:[]}}};
+ const begonaTerraceOrder={
+  speaker:'BEGOÑA',
+  start:'takeOrder',
+  nodes:{
+   takeOrder:{text:'What would you like?',choices:[
+    {label:'A horchata. In a champagne glass. With one of those tiny umbrellas.',next:'payment'}
+   ]},
+   payment:{text:'Very funny. That will be €4.50. I take payment before serving.',choices:[
+    {label:'There is just one small problem. I do not have any money.',next:'noMoney'}
+   ]},
+   noMoney:{text:'Then you have successfully ordered yourself absolutely nothing.',choices:[]}
+  }
+ };
  const ambient={
   nigel:{look:['Nigel gives Juan a long, unimpressed look.','Nigel seems to be guarding his nap.','Nigel looks as though he has seen this all before.'],talk:['Must we really go through all this?','I had a perfectly good nap planned.','Bóbi, please. Try to behave like a civilised dog.']},
   bobi:{look:['Bóbi tilts his head and wags his tail.','Bóbi sniffs around, curious about everything.','Bóbi looks ready for whatever happens next.'],talk:['Woof! What is happening?','I found something! I think. Maybe.','Juan! Juan! Look what I can do!']}
  };
- root.LSJDialogueData={sergio,mariCarmen,ambient};
+ root.LSJDialogueData={sergio,mariCarmen,begonaTerraceOrder,ambient};
 })(typeof window!=='undefined'?window:globalThis);
