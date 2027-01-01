@@ -205,6 +205,17 @@ test('Juan standing up at the terrace sends Begoña back inside to her bar spawn
  assert.match(handler,/runtimeSceneActors\.setPosition\(interiorId,'begona',\{x:interiorBegona\.def\.spawn\.x,y:interiorBegona\.def\.spawn\.y/);
  assert.match(handler,/runtimeSceneActors\.setHidden\(interiorId,'begona',false\)/);
 });
+test('Leaving Juan terrace seat sends Begoña back to the interior bar using the authored return route',()=>{
+ const game=read('index.html');
+ assert.match(game,/const returnBegonaToBar=\(\)=>/);
+ assert.match(game,/find\(item=>item\.id==='begona-terrace-return'\)/);
+ assert.match(game,/runtimeSceneActors\.walkTo\(exteriorId,'begona',[\s\S]*?finish\)/);
+ assert.match(game,/if\(wasTerrace\)\{juanSeatedAtTerrace=false;runtimeSceneActors\.setHidden\(sceneId,'juan-terrace-seat',true\);returnBegonaToBar\(\);\}/);
+});
+test('LOOK at Begoña opens her dream-look animation in both Cervecería 101 scenes',()=>{
+ const game=read('index.html');
+ assert.match(game,/\['cerveceria-101-interior','cerveceria-101-exterior'\]\.includes\(sceneIds\[scene\]\)&&hit\?\.id==='begona'\)\{showBegonaDreamLook\(\);return\}/);
+});
 test('Scripted Routes editor draws ordered paths and supports direct waypoint dragging and route management',()=>{
  const lab=read('scene-lab.html'),game=read('index.html');
  assert.match(lab,/scriptRouteDrag=\{pointerId:event\.pointerId,routeId:route\.id,index:nearest\}/);
