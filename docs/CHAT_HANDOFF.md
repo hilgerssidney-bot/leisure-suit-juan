@@ -4350,3 +4350,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test proving the direct Scene Lab renderer, Production depth-sorted renderer and hit-test bounds use the same authored scale when a scene multiplier is present.
 - Begoña remains at canonical `(735,395)` with authored height `260` and `useSceneNpcScale:false`. No further positional compensation was made.
 - Runtime fix commit `75fdc471`; regression test commit `2b27d156`. Browser visual QA and deployment confirmation remain required.
+
+
+## Scene Lab NPC Placer — 1 Jan 2027
+
+- Added a dedicated NPC PLACER panel to Scene Lab. It lists enabled NPCs in the selected scene, supports exact X/Y foot-anchor editing, facing selection, preview visibility and optional direct canvas dragging. Drag mode is opt-in so ordinary Scene Lab gameplay clicks remain unchanged when disabled.
+- Canvas dragging uses the shared runtime actor hit-test and moves the selected NPC by its feet anchor. Numeric edits and drags update the canonical scene definition and schedule cloud draft autosave.
+- Scene draft format now supports validated `characters` placements (stable NPC ID + spawn x/y/facing); publish snapshots include these placements. Production applies published NPC spawns by matching stable IDs to canonical scene characters. Sprite, interaction, scale, roaming and other authored data are never overwritten by the placer.
+- Worker code updated but production Worker deployment is a separate explicitly gated operation. GitHub Pages deployment alone will not make draft save/publish accept NPC placements until the Worker is deployed. Request explicit approval before deploying Worker.
+- GitHub commits: Worker `929e3800`, Scene Lab UI `92101a04` and `739caf70`, Production published-placement consumer `6871f589`. Scene Lab browser QA, Worker tests and end-to-end draft/publish verification remain outstanding.
