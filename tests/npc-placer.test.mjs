@@ -151,3 +151,11 @@ test('Production refreshes cached NPC actors after asynchronous published scene 
  assert.match(game,/if\(Array\.isArray\(published\.characters\)\)/);
  assert.match(game,/runtimeSceneActors\.reset\(id\);console\.info\('Published gameplay scene data loaded and NPC actor caches refreshed:'/);
 });
+
+test('Scene Lab refresh hydrates NPC placement from the newest draft or published snapshot',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/let savedNpcSource='draft';let savedNpcPlacements=Array\.isArray\(result\.draft\?\.characters\)/);
+ assert.match(lab,/publishedAt>savedNpcTimestamp/);
+ assert.match(lab,/savedNpcPlacements=publishedResult\.published\.characters/);
+ assert.match(lab,/Loaded '\+savedNpcSource\+' NPC placements/);
+});
