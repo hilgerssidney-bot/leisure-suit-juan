@@ -302,7 +302,7 @@
       ],
       entryPoints:[
         {id:"patinete-arrival",x:120,y:485,facing:"right"},
-        {id:"from-interior",x:485,y:495,facing:"down"}
+        {id:"from-interior",x:600,y:500,facing:"down"}
       ],
       objects:[
         {id:"cerveceria-entrance",name:"Cervecería 101 entrance",anchor:{x:560,y:300},interactionPoints:[{x:470,y:455},{x:620,y:455}],layer:"background",verbs:["LOOK","USE"]},
