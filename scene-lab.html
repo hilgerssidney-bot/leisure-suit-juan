@@ -256,6 +256,7 @@ async function loadSceneHotspotDraft(sceneId){
    scenePublishStatus('No saved hotspot draft exists for '+currentSceneDefinition().name+'.');
   }
  }catch(error){scenePublishStatus('Could not load hotspot draft · '+error.message);}
+ finally{if(sceneIds[scene]===sceneId)refreshNpcPlacer(null,sceneId);}
 }
 async function loadPublishedSceneScale(sceneId){
  try{
@@ -646,7 +647,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  }
  scenePublishPassword.addEventListener('input',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('input',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
- const loadHotspotDraftForCurrentScene=()=>{const def=currentSceneDefinition();if(def)loadSceneHotspotDraft(def.id)};
+ const loadHotspotDraftForCurrentScene=async()=>{const sceneId=sceneIds[scene];if(!sceneId)return;refreshNpcPlacer(null,sceneId);await loadSceneHotspotDraft(sceneId);if(sceneIds[scene]===sceneId)refreshNpcPlacer(null,sceneId);};
  scenePublishPassword.addEventListener('change',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('change',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
  labSceneSelect.addEventListener('change',loadHotspotDraftForCurrentScene);
