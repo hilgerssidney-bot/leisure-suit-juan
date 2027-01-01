@@ -424,3 +424,9 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The exterior Begoña actor is authored hidden until the handoff. The source interior actor is hidden as she crosses the scene boundary; the destination instance is positioned beside the exterior doorway and walks to the table.
 - The route uses the existing 960×540 scene floor coordinates and Begoña's six-frame walk cycle. No walkable polygons, obstacles, hotspots, entry points or occlusion masks were changed.
 - This is a movement test only. Return-to-bar choreography, customer service mechanics and persistence are not added. Browser QA is still required.
+
+
+## Scene Lab background selection and Begoña placement — 1 Jan 2027
+
+- Scene Lab background images are cached by canonical scene ID, not by selector array index. This prevents a filtered/reordered Scene Bible scene list from pointing the canvas at another scene's background or an undefined image.
+- Begoña's interior bar foot anchor is now at y=405, 10 pixels higher than the previous y=415 position. Existing foreground bar occlusion remains unchanged.
