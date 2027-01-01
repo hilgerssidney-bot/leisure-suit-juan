@@ -4676,3 +4676,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Updated the canonical `juan-right-stool` scene actor to reference v03 and retained its in-game render height at 260px. The prior 130px edit was a misunderstanding: the user intended the source image dimensions to be halved, not the in-game actor scale.
 - Source commit: `ebee02d760cc86e89b68e3ff04564eef8b4087dd`.
 - Pending: verify the uploaded asset is served at the canonical path in Production, deploy the source change directly to Production, then visually test the seated sprite's scale, alpha edges and stool alignment in Cervecería 101.
+
+
+## Juan seated-state exclusivity across scenes — 1 Jan 2027
+
+- Fixed a scene-transition state leak in `index.html`: `transitionToScene()` now calls `standJuanFromBar()` before activating the destination scene.
+- This resets the interior bar-stool seated flag and hides the `juan-right-stool` actor in its source scene before Juan appears in another scene. Juan therefore cannot remain represented by the seated bar-stool actor while also appearing in a destination scene or taking the terrace meeting-table seat.
+- The bar-stool actor remains hidden by default and can only be shown by the explicit sit-down interaction in the interior.
+- Commit: `39e3acbba9c9a745e056701eb30a464c5077c97f`.
+- Production deployment and in-browser regression verification are pending.
