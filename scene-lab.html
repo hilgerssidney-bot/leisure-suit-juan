@@ -1016,35 +1016,25 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   }
  }
 
- const actorLayerAt=(actor)=>{const layering=sceneDef.layering||{},inside=(p,poly)=>{if(!Array.isArray(poly?.points)||poly.points.length<3)return false;let hit=false;for(let i=0,j=poly.points.length-1;i<poly.points.length;j=i++){const a=poly.points[i],b=poly.points[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))hit=!hit;}return hit;};for(const zone of layering.actorLayerZones||[])if(zone.actorId===actor.def.id&&inside({x:actor.x,y:actor.y},zone))return zone.layerId;return actor.def.renderLayer||layering.defaultActorLayer||"world";};
  for(const actor of runtimeSceneActors.load(sceneId).filter(actor=>!actor.hidden)){
-  actors.push({footY:actor.y,layer:actorLayerAt(actor),draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
+  actors.push({id:actor.def.id,footY:actor.y,draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
  }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
  const juanSprite=walking&&readyWalkFrames.length?readyWalkFrames[walkIndex]:idle;
  if(juanSprite.complete&&juanSprite.naturalWidth>0){
-  actors.push({footY:y,layer:sceneDef.layering?.playerLayer||"world",draw(){
+  actors.push({id:'juan',footY:y,draw(){
    const scale=characterScale(y)*sceneScale('juan'),dh=460*scale*0.81,dw=dh*(juanSprite.naturalWidth/juanSprite.naturalHeight);
-   ctx.save();
-   if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-dh,dw,dh);}
-   else ctx.drawImage(juanSprite,x-dw/2,y-dh,dw,dh);
-   ctx.restore();
+   ctx.save();if(facing==='left'){ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(juanSprite,-dw/2,-dh,dw,dh);}else ctx.drawImage(juanSprite,x-dw/2,y-dh,dw,dh);ctx.restore();
   }});
  }
- const layering=sceneDef.layering;
- if(layering&&Array.isArray(layering.passes)){
-  fctx.clearRect(0,0,960,540);
-  layering.passes.forEach(pass=>{
-   if(pass.type==='foreground'){sceneVisuals.drawForeground(ctx,sceneId);return;}
-   if(pass.type==='actors'){
-    actors.filter(actor=>actor.layer===pass.id).sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
-   }
-  });
+ const masks=sceneDef.foregroundOcclusion||[];
+ if(masks.length){
+  sceneVisuals.drawMaskOrderedActors(ctx,sceneId,actorId=>actors.find(actor=>actor.id===actorId)?.draw());
+  actors.filter(actor=>actor.id==='juan'||!sceneDef.characters?.some(def=>def.id===actor.id)).sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
  }else{
   actors.sort((a,b)=>a.footY-b.footY).forEach(actor=>actor.draw());
-  fctx.clearRect(0,0,960,540);
-  sceneVisuals.drawForeground(fctx,sceneId);
+  fctx.clearRect(0,0,960,540);sceneVisuals.drawForeground(fctx,sceneId);
  }
 sceneMaskEditor.draw(ctx);
 requestAnimationFrame(draw)
