@@ -283,3 +283,13 @@ test('production depth sorting and Scene Lab actor rendering share identical NPC
  assert.deepEqual(Array.from(game.calls[0].slice(1)),Array.from(lab.calls[0].slice(1)));
  assert.equal(game.calls[0][0].src,lab.calls[0][0].src);
 });
+
+test('runtime actor does not snap back to walkable floor while Scene Lab placement drag is active',()=>{
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>p,ImageCtor:FakeImage});
+ const actor=actors.load('room')[0];actor.x=420;actor.y=180;actor.placementEditing=true;
+ const nav={isWalkable:(s,p)=>p.y>=300,findNearestWalkable:()=>({x:420,y:320})};
+ actors.update('room',1000,nav);
+ assert.equal(actor.x,420);assert.equal(actor.y,180);
+ actor.placementEditing=false;actors.update('room',1016,nav);
+ assert.equal(actor.y,320);
+});
