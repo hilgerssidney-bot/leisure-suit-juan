@@ -126,7 +126,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
   if(!value||typeof value!=="object"||Array.isArray(value))return "Expected a scene draft object.";
-  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&!Array.isArray(value.hotspots)&&value.worldLocation===undefined&&value.scooter===undefined)return "Expected exits, collision obstacles or travel metadata.";
+  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&!Array.isArray(value.hotspots)&&value.worldLocation===undefined&&value.scooter===undefined&&value.foregroundOcclusion===undefined&&value.layering===undefined)return "Expected scene geometry, visual masks or travel metadata.";
   if(value.exits!==undefined){
     if(!Array.isArray(value.exits))return "Expected an exits array.";
     if(value.exits.length>100)return "Maximum 100 exits per scene.";
@@ -167,6 +167,9 @@ async function validSceneDraft(sceneId,value,sceneIds){
       for(const point of obstacle.points)if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>960||point.y<0||point.y>540)return "Collision points must stay inside the 960×540 scene.";
     }
   }
+  const validatePolygons=(polygons,label)=>{if(!Array.isArray(polygons)||polygons.length>100)return "Expected at most 100 "+label+" polygons.";const ids=new Set();for(const polygon of polygons){if(!polygon||typeof polygon!=="object"||typeof polygon.id!=="string"||!/^[a-z0-9-]{1,64}$/.test(polygon.id)||ids.has(polygon.id))return label+" polygons need unique valid IDs.";ids.add(polygon.id);if(!Array.isArray(polygon.points)||polygon.points.length<3||polygon.points.length>64)return label+" polygons need 3 to 64 vertices.";for(const point of polygon.points)if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>960||point.y<0||point.y>540)return label+" vertices must stay inside the 960×540 scene.";if(JSON.stringify(polygon).length>12000)return label+" polygon is too large."; }return null;};
+  if(value.foregroundOcclusion!==undefined){const problem=validatePolygons(value.foregroundOcclusion,"Foreground occlusion");if(problem)return problem;}
+  if(value.layering!==undefined){const layering=value.layering;if(!layering||typeof layering!=="object"||Array.isArray(layering))return "Invalid scene layering definition.";if(layering.actorLayerZones!==undefined){const problem=validatePolygons(layering.actorLayerZones,"Actor layer zone");if(problem)return problem;for(const zone of layering.actorLayerZones)if(typeof zone.actorId!=="string"||typeof zone.layerId!=="string"||!/^[a-z0-9-]{1,64}$/.test(zone.actorId)||!/^[a-z0-9-]{1,64}$/.test(zone.layerId))return "Actor layer zones need valid actor and layer IDs.";}if(layering.passes!==undefined&&(!Array.isArray(layering.passes)||layering.passes.length>30||!layering.passes.every(pass=>pass&&typeof pass.id==="string"&&["actors","foreground"].includes(pass.type))))return "Invalid render pass order.";}
   return validSceneTravelMetadata(value);
 }
 async function sceneDraft(request,env,url,sceneId){
@@ -189,6 +192,8 @@ async function sceneDraft(request,env,url,sceneId){
       if(body.hotspots!==undefined)merged.hotspots=body.hotspots;
       if(body.worldLocation!==undefined)merged.worldLocation=body.worldLocation;
       if(body.scooter!==undefined)merged.scooter=body.scooter;
+      if(body.foregroundOcclusion!==undefined)merged.foregroundOcclusion=body.foregroundOcclusion;
+      if(body.layering!==undefined)merged.layering=body.layering;
       merged.updatedAt=new Date().toISOString();merged.format="lsj-scene-draft-v2";
       const serialized=JSON.stringify(merged);
       if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
@@ -232,12 +237,14 @@ async function publishSceneGameplay(request,env,url,sceneId){
  // over a separate KV read so Save to Gameplay cannot publish a stale obstacle draft.
  if(payload.obstacles!==undefined){const problem=await validSceneDraft(sceneId,{obstacles:payload.obstacles},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.obstacles=payload.obstacles;}
  if(payload.exits!==undefined){const problem=await validSceneDraft(sceneId,{exits:payload.exits},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.exits=payload.exits;}
+ if(payload.foregroundOcclusion!==undefined){const problem=await validSceneDraft(sceneId,{foregroundOcclusion:payload.foregroundOcclusion},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.foregroundOcclusion=payload.foregroundOcclusion;}
+ if(payload.layering!==undefined){const problem=await validSceneDraft(sceneId,{layering:payload.layering},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.layering=payload.layering;}
  if(payload.depth!==undefined){const depth=payload.depth;if(!depth||typeof depth!=="object"||Array.isArray(depth)||!Number.isFinite(depth.actorScaleMultiplier)||!Number.isFinite(depth.npcScaleMultiplier)||depth.actorScaleMultiplier<0.5||depth.actorScaleMultiplier>1.8||depth.npcScaleMultiplier<0.5||depth.npcScaleMultiplier>1.8)return sceneResponse({error:"Both character scale multipliers must be between 0.5 and 1.8."},400,request);scale.depth={actorScaleMultiplier:depth.actorScaleMultiplier,npcScaleMultiplier:depth.npcScaleMultiplier};}
- const published={format:"lsj-gameplay-scene-v1",sceneId,exits:payload.exits??draft.exits??null,obstacles:payload.obstacles??draft.obstacles??null,depth:payload.depth??scale.depth??null,worldLocation:payload.worldLocation??draft.worldLocation??null,scooter:payload.scooter??draft.scooter??null,hotspots:payload.hotspots??draft.hotspots??null,publishedAt:new Date().toISOString()};
+ const published={format:"lsj-gameplay-scene-v1",sceneId,exits:payload.exits??draft.exits??null,obstacles:payload.obstacles??draft.obstacles??null,depth:payload.depth??scale.depth??null,worldLocation:payload.worldLocation??draft.worldLocation??null,scooter:payload.scooter??draft.scooter??null,hotspots:payload.hotspots??draft.hotspots??null,foregroundOcclusion:payload.foregroundOcclusion??draft.foregroundOcclusion??null,layering:payload.layering??draft.layering??null,publishedAt:new Date().toISOString()};
  const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
  try{
   // Persist the same validated snapshot as the latest cloud drafts before exposing it to runtime.
-  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,hotspots:published.hotspots??undefined,updatedAt:published.publishedAt};
+  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,hotspots:published.hotspots??undefined,foregroundOcclusion:published.foregroundOcclusion??undefined,layering:published.layering??undefined,updatedAt:published.publishedAt};
   const scaleDraft={sceneId,depth:published.depth??undefined,updatedAt:published.publishedAt,format:"lsj-scene-scale-draft-v1"};
   await env.ASSET_STORE.put("scene-exit-draft:v1:"+sceneId,JSON.stringify(exitDraft));
   if(published.depth)await env.ASSET_STORE.put("scene-scale-draft:v1:"+sceneId,JSON.stringify(scaleDraft));
