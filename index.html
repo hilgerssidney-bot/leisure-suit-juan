@@ -161,7 +161,7 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   if(Array.isArray(published.hotspots))live.hotspots=published.hotspots.map(hotspot=>{const scooterHotspot=live.id==='cerveceria-101-exterior'&&live.scooter?.present&&(hotspot.id==='cerveceria-patinete'||hotspot.id===published.scooter?.id||/patinete/i.test(hotspot.name||''));return scooterHotspot?{...hotspot,id:canonicalScooterId||live.scooter.id}:hotspot;});
   if(Array.isArray(published.foregroundOcclusion))live.foregroundOcclusion=published.foregroundOcclusion;
   if(published.layering&&typeof published.layering==='object')live.layering=published.layering;
-  if(Array.isArray(published.characters)){const placements=new Map(published.characters.map(item=>[item.id,item]));live.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};});}
+  if(Array.isArray(published.characters)){const placements=new Map(published.characters.map(item=>[item.id,item]));live.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};if(placement?.hidden!==undefined)actor.hidden=placement.hidden;});}
   return def.id;
  }catch(error){console.warn('Published scene data fallback for '+def.id+':',error?.message||error);return null;}
 })).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
