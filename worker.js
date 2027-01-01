@@ -233,6 +233,7 @@ async function publishSceneGameplay(request,env,url,sceneId){
  const sceneIds=await getSceneBible(env,url);
  if(!sceneIds||!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return sceneResponse({error:"Scene is not available for publishing."},404,request);
  let payload;try{payload=await request.json()}catch{return sceneResponse({error:"Invalid publish request."},400,request)}
+ if(payload.scriptedRoutes!==undefined){const problem=await validSceneDraft(sceneId,{scriptedRoutes:payload.scriptedRoutes},sceneIds);if(problem)return sceneResponse({error:problem},400,request)}
  const draftRaw=await env.ASSET_STORE.get("scene-exit-draft:v1:"+sceneId);
  const scaleRaw=await env.ASSET_STORE.get("scene-scale-draft:v1:"+sceneId);
  let draft={},scale={};try{draft=draftRaw?JSON.parse(draftRaw):{};scale=scaleRaw?JSON.parse(scaleRaw):{}}catch{return sceneResponse({error:"A saved scene draft is invalid."},503,request)}
