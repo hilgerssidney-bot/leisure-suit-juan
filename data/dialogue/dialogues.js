@@ -71,7 +71,18 @@
   start:'takeOrder',
   nodes:{
    takeOrder:{text:'What would you like?',choices:[
-    {label:'A horchata. In a champagne glass. With one of those tiny umbrellas.',next:'payment'}
+    {label:'A horchata. In a champagne glass. With one of those tiny umbrellas.',next:'horchata'},
+    {label:'A gazpacho martini. Extra olives. Make it look expensive.',next:'gazpacho'},
+    {label:'A café con leche in a coconut. I want to feel tropical.',next:'coffee'}
+   ]},
+   horchata:{text:'A horchata in a champagne glass. Naturally. Very sophisticated.',choices:[
+    {label:'I do like to keep things classy.',next:'payment'}
+   ]},
+   gazpacho:{text:'Gazpacho. In a martini glass. With olives. I see we are testing the limits of hospitality.',choices:[
+    {label:'I prefer my vegetables with a little ceremony.',next:'payment'}
+   ]},
+   coffee:{text:'A café con leche in a coconut. You do realise this is a bar, not a beach resort?',choices:[
+    {label:'A man can dream, Begoña.',next:'payment'}
    ]},
    payment:{text:'Very funny. That will be €4.50. I take payment before serving.',choices:[
     {label:'There is just one small problem. I do not have any money.',next:'noMoney'}
