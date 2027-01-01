@@ -249,7 +249,7 @@ async function loadSceneHotspotDraft(sceneId){
    if(result.draft?.worldLocation&&def.worldLocation)def.worldLocation=JSON.parse(JSON.stringify(result.draft.worldLocation));
    if(Array.isArray(result.draft?.foregroundOcclusion))def.foregroundOcclusion=JSON.parse(JSON.stringify(result.draft.foregroundOcclusion));
    if(result.draft?.layering)def.layering=JSON.parse(JSON.stringify(result.draft.layering));
-   if(Array.isArray(result.draft?.characters)){const placements=new Map(result.draft.characters.map(item=>[item.id,item]));def.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};});runtimeSceneActors.reset(sceneId);refreshNpcPlacer();}
+   if(Array.isArray(result.draft?.characters)){const placements=new Map(result.draft.characters.map(item=>[item.id,item]));def.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};if(placement?.hidden!==undefined)actor.hidden=placement.hidden;});runtimeSceneActors.reset(sceneId);refreshNpcPlacer();}
    sceneMaskEditor.refresh();
    scenePublishStatus('Loaded saved scene draft from Cloudflare · '+def.name+(def.scooter?.present?' · scooter position '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):''));
   }else{
@@ -602,7 +602,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  [npcX,npcY,npcFacing].forEach(input=>input.addEventListener('change',applyNpcPlacement));
  npcEnabled.addEventListener('change',()=>{npcPlacerStatus.textContent=npcEnabled.checked?'Drag the selected NPC directly on the scene.':'Canvas placement disabled.';});
  npcVisible.addEventListener('change',()=>{const def=currentSceneDefinition(),actor=currentNpcActor();if(!def||!actor)return;actor.hidden=!npcVisible.checked;const runtime=runtimeSceneActors.load(def.id).find(item=>item.def.id===actor.id);if(runtime)runtime.hidden=!npcVisible.checked;scheduleSceneDraftAutosave();});
- function npcPlacementsForScene(def){return (def?.characters||[]).filter(actor=>actor.enabled!==false&&actor.spawn).map(actor=>({id:actor.id,spawn:{x:actor.spawn.x,y:actor.spawn.y,facing:actor.spawn.facing||'right'}}));}
+ function npcPlacementsForScene(def){return (def?.characters||[]).filter(actor=>actor.enabled!==false&&actor.spawn).map(actor=>{const runtime=runtimeSceneActors.load(def.id).find(item=>item.def.id===actor.id);return {id:actor.id,spawn:{x:actor.spawn.x,y:actor.spawn.y,facing:actor.spawn.facing||'right'},hidden:!!(runtime?.hidden??actor.hidden)};});}
  const scenePublishStatus=message=>{
   const log=scenePublishPanel.querySelector('#scene-publish-status');
   const line=document.createElement('div');
