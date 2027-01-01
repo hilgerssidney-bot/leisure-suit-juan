@@ -4640,3 +4640,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added an explicit default visual/image-generation contract: polished hand-painted late-1990s illustrated adventure art; no pixel-art or photorealistic default; background, character, prop and portrait handling; approved-master identity lock; exact consumer dimensions/transparency; and post-generation QA. A request such as “make the Dreamquest image of …” now invokes these defaults without asking the user to repeat them.
 - Dreamquest-specific story and implementation facts remain TBD. No premise, trigger, scene order, characters, dialogue, puzzle, flags, outcomes or runtime behaviour were invented.
 - This was a documentation-only change. Dreamquest implementation, deployment and in-game QA are not claimed.
+
+## Scene Lab mask-editor missing-global cache fix — 1 Jan 2027
+
+- User reported a black Scene Lab screen with `Uncaught ReferenceError: LSJSceneMaskEditor is not defined`.
+- Confirmed the mask editor source exists and exports `window.LSJSceneMaskEditor`; the active Scene Lab script reference used a stale cache-busting query.
+- Updated the active script URL in `scene-lab.html` to `js/scene/scene-mask-editor.js?v=20270101-mask-editor-fix1` so production browsers fetch the current editor module.
+- Commit: `24a1240b03719dadee57f39e63aae583e7cc71e1`.
+- GitHub Pages production deployment #3019 completed successfully.
+- Validation workflow #1356 failed on 15 existing test failures; one surfaced example is `tests/world-registry.test.mjs` test 314 (deepStrictEqual mismatch despite identical displayed array values). The mask editor test itself was not the reported failure. Do not mark the full suite green.
+- User should hard-refresh Scene Lab to load the cache-busted module. Live browser verification of the user's screen remains outstanding.
