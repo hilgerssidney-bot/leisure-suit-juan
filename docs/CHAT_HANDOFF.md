@@ -4522,3 +4522,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Begoña now completes an additional interior approach leg after the horizontal bar walk and downward turn: she walks from (305,415) to (170,455), closer to the terrace doorway, before the scene transition.
 - On the exterior, her transferred actor position is now (510,455), moved from (535,455) to start immediately beside the entrance rather than farther across the terrace. She then continues toward the table at (395,465).
 - Applied identically in Production and Scene Lab. Both host scripts passed syntax checks. Added parity regression test. Commits: Production `2122b03e`, Scene Lab `2d78ff8b`, test `623494a3`. Deployment pending.
+
+
+## Scene Lab must mirror Production NPC coordinates — 1 Jan 2027
+
+- Root cause of the remaining mismatch: Scene Lab chose between draft and published NPC coordinates by timestamp and only selected published data when `publishedAt > draft.updatedAt`. The worker now synchronizes these timestamps during publish, so equal timestamps caused Scene Lab to select the draft even though Production always uses the published snapshot. This made the editor display old coordinates while the game displayed the correct live values.
+- Scene Lab now always prefers `published.characters` whenever the published gameplay snapshot exists, exactly matching Production's source of truth. Draft characters remain a fallback only for scenes without a published character snapshot. On hydration it applies the placements to canonical actor definitions, resets the runtime actor cache and refreshes the NPC Placer.
+- Added regression test. Scene Lab commit `6019eb02`; test commit `50460636`. Syntax check passed; Pages deployment pending.
