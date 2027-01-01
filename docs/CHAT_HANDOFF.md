@@ -4637,5 +4637,6 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 
 - Created `docs/DREAMQUEST_PRODUCTION_AND_GAMEPLAY_PROCEDURE.md`, covering both the visual/asset production workflow and the in-game Dreamquest sequence workflow.
 - Cross-referenced the procedure from `docs/PUZZLE_PLOT_BIBLE.md`.
+- Added an explicit default visual/image-generation contract: polished hand-painted late-1990s illustrated adventure art; no pixel-art or photorealistic default; background, character, prop and portrait handling; approved-master identity lock; exact consumer dimensions/transparency; and post-generation QA. A request such as “make the Dreamquest image of …” now invokes these defaults without asking the user to repeat them.
 - Dreamquest-specific story and implementation facts remain TBD. No premise, trigger, scene order, characters, dialogue, puzzle, flags, outcomes or runtime behaviour were invented.
 - This was a documentation-only change. Dreamquest implementation, deployment and in-game QA are not claimed.
