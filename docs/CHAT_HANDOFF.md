@@ -4536,3 +4536,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Scene Lab fetched the draft first, captured `currentSceneDefinition()`, then awaited a second request for the published gameplay snapshot. If the selected scene changed during that second request, the continuation could apply published NPC coordinates to the newly selected scene rather than the scene ID whose data was fetched. This is a real async scene-selection race.
 - Hydration now always resolves the target definition with `sceneRegistry.get(sceneId)`, resets that scene's actor cache, and only refreshes the visible NPC Placer/status when that same scene is still selected. Thus a delayed response cannot overwrite another scene's NPC positions or display stale data in the current scene.
 - Added regression test. Scene Lab commit `8c8d6200`; test commit `27e1ac2a`. Syntax check passed. Prior validation #1318 failed 15 existing assertions, including unrelated hotspot, scooter, dialogue and scene tests; this correction is not yet validated. Deployment pending.
+
+
+## Scene Lab shadowed NPC hydration loader correction — 1 Jan 2027
+
+- The screenshot showed the NPC Placer still displaying the canonical default `(735,395)`. Investigation found two `loadSceneHotspotDraft(sceneId)` definitions in `scene-lab.html`. The later definition shadowed the earlier corrected function and did not load or apply published NPC coordinates at all. This is why prior fixes to the first definition had no effect.
+- Copied the corrected published-snapshot hydration into the later active definition as well. Both definitions now resolve the requested scene by ID, prefer `published.characters`, apply spawn/facing/hidden values, reset that scene's actor cache, and refresh the NPC Placer only if the scene remains selected.
+- Added regression coverage that inspects every loader definition. Scene Lab commit `68d58587`; test commit `da541aaa`. Syntax check passed. Deployment pending.
