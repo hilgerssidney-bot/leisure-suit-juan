@@ -4606,3 +4606,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added USE to the bar-stools hotspot. Using the stools walks Juan to the right-stool approach point, hides the normal player rendering, and shows the seated actor at its authored spawn. Using the stools again stands Juan up.
 - Source commits: scene actor `5174e7c9b599a9bf478713811a5ce161f4e53f00`; gameplay sit/stand `1a4508039f45617a567e3bce43b9f09af790b582`; stool USE hotspot `5f696efbc1eb343aac50868e50c1ea84c43acc21`.
 - Pending: verify uploaded asset URL resolves in Production, run syntax/CI validation, deploy directly to production, then browser-test USE → walk → sit, stand-up, and Scene Lab NPC Placer draft/publish/reload. The seated actor placement default is a first pass and needs visual alignment against the right stool.
+
+
+## Foldable masking editor — 1 Jan 2027
+
+- Made the Mask & Occlusion Editor in Scene Lab collapsible using a compact header. It starts folded to keep the authoring workspace clear and expands to reveal all existing polygon, vertex, actor-order and zoom controls. Folding does not disable editing or change mask data; the existing enable-editing control remains authoritative.
+- Updated the Scene Lab script cache version so browsers load the new editor module.
+- Commits: `a319a7f0` (collapsible editor), `61be06eb` (asset cache refresh).
+- QA still required in the production Scene Lab: confirm the panel opens/closes and that polygon selection, vertex dragging and autosave remain unchanged.
