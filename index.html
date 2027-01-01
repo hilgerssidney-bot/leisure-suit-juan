@@ -387,7 +387,9 @@ function showBegonaDreamLook(){
  if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);
  begonaDreamOverlay.hidden=false;
  begonaDreamScroll.style.overflowY='hidden';
+ let scrollStarted=false;
  const startScroll=()=>{
+  if(scrollStarted)return;scrollStarted=true;
   requestAnimationFrame(()=>{
    const maxScroll=Math.max(0,begonaDreamScroll.scrollHeight-begonaDreamScroll.clientHeight);
    begonaDreamScroll.scrollTop=maxScroll;
