@@ -35,3 +35,11 @@ test('Cerveceria assigns Begoña relative to each foreground mask',()=>{
  assert.match(source,/id:"cerveceria-bar-front",actorOrder:\{begona:"behind"\}/);
  assert.doesNotMatch(source,/actorLayerZones/);
 });
+
+test('Begoña scene definition uses the uploaded dedicated speaker portrait',()=>{
+ const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const start=scenes.indexOf('id:"cerveceria-101-interior"');
+ const end=scenes.indexOf('id:"cerveceria-101-exterior"',start);
+ const source=scenes.slice(start,end);
+ assert.match(source,/portrait:"assets\/characters\/begona\/portraits\/begona-speaker-portrait\.png"/);
+});
