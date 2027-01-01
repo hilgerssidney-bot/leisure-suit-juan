@@ -73,7 +73,8 @@ test('Scene Lab selector uses stable scene IDs as option values and reset keeps 
  const lab=read('scene-lab.html');
  assert.match(lab,/option\.value=id;option\.dataset\.sceneId=id/);
  assert.match(lab,/labSceneSelect\.value=sceneIds\[scene\]/);
- assert.match(lab,/const requestedSceneId=labSceneSelect\.value;const requestedIndex=sceneIds\.indexOf\(requestedSceneId\);if\(requestedIndex<0\)/);\n assert.match(lab,/resetLabScene\(requestedIndex\);sceneMaskEditor\.refresh\(\)/);
+ assert.match(lab,/const requestedSceneId=labSceneSelect\.value;const requestedIndex=sceneIds\.indexOf\(requestedSceneId\);if\(requestedIndex<0\)/);
+ assert.match(lab,/resetLabScene\(requestedIndex\);sceneMaskEditor\.refresh\(\)/);
 });
 
 test('NPC Placer reads the active registered scene and refreshes from the selected stable scene ID',()=>{
