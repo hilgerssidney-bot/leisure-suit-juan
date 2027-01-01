@@ -4746,3 +4746,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test for the return route, runtime walk callback and restoration at the interior spawn.
 - Commits: route data `1f29e3e5`; runtime `d70fd1f1`; test `1960dda9`.
 - Validation, production deployment and live browser verification pending.
+
+
+## Scripted Routes editor completion pass — 1 Jan 2027
+
+- Expanded the Scene Lab route editor from coordinate-only editing to a canvas-first waypoint editor: selected route is drawn over the scene as a dashed gold polyline; numbered waypoint handles show travel order and can be dragged directly. Dragging updates X/Y fields and autosaves the scene draft.
+- Added create/delete route controls with actor ID, route ID and trigger metadata; per-scene route selection means connected scenes can author their own legs of a cross-scene choreography. Existing add/delete waypoint and click-to-add controls remain.
+- Scene Lab refreshes the route editor when switching scenes and after draft hydration. Draft and published route arrays are compared/read back as part of save/publish. Production now hydrates published.scriptedRoutes into the canonical runtime scene registry before gameplay uses the route definitions.
+- Regression coverage added for draggable route points, route overlay, route management and Production hydration.
+- Commits: Scene Lab `05496059`, scene-switch refresh `ce415531`, Production published-route hydration `37a061ce`, regression tests `10623071`, draft/published hydration `f24bf58d`.
+- Automated Scene Lab validation run #1404 is queued; production deployment run #3079 is waiting. Do not mark complete/live until validation passes and production deployment succeeds. Browser QA still needs confirmation for pointer dragging, autosave, publish and an actual Begoña route playback.
