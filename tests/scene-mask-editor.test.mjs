@@ -24,6 +24,11 @@ test('mask editor supports foreground masks and actor layer zones',()=>{
  assert.match(editor,/Actor layer zone/);
  assert.match(editor,/Click an edge to insert a vertex/);
  assert.match(editor,/Click a vertex to remove it/);
+ assert.match(editor,/NPC<select id=\\"mask-actor\\"/);
+ assert.match(editor,/RENDER ORDER<select id=\\"mask-layer\\"/);
+ assert.match(editor,/BEHIND FOREGROUND/);
+ assert.match(editor,/IN FRONT OF FOREGROUND/);
+ assert.match(editor,/refreshAssignmentOptions/);
 });
 
 test('mask and layer data are saved, loaded and verified through the central scene publish path',()=>{
