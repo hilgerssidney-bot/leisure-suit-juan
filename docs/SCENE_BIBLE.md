@@ -35,6 +35,8 @@ Full authored scene geometry, hotspots, objects, states, entry points and render
 | `outside-juans-garden` | Outside Juan’s Garden · Villena | active | Villena | outdoor |
 | `ferri-exterior` | Ferri · Exterior | active | Villena | outdoor |
 | `ferri-interior` | Ferri · Interior | active | Villena | indoor |
+| `cerveceria-101-exterior` | Cervecería 101 · Exterior | active | Villena | outdoor |
+| `cerveceria-101-interior` | Cervecería 101 · Interior | active | Villena | indoor |
 
 
 ## Ferri — promoted to active scenes — 27 Dec 2026
@@ -430,3 +432,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 
 - Scene Lab background images are cached by canonical scene ID, not by selector array index. This prevents a filtered/reordered Scene Bible scene list from pointing the canvas at another scene's background or an undefined image.
 - Begoña's interior bar foot anchor is now at y=405, 10 pixels higher than the previous y=415 position. Existing foreground bar occlusion remains unchanged.
+
+
+## Cervecería 101 — Clara seated at the bar — 1 January 2027
+
+- Scene IDs: `cerveceria-101-exterior` and `cerveceria-101-interior` (both active in `data/scenes/scene-bible.json`).
+- Clara is placed at the left of the two red bar stools in `cerveceria-101-interior`. The right stool remains available. She faces mostly toward the camera, legs crossed, and is a static seated actor rather than a roaming NPC.
+- Her idle alternates `clara-101-seated-01.png` and `clara-101-seated-02.png` at 850 ms per frame for a subtle right-foot dangle.
+- The corrected transparent asset package must be imported through Production Upload Manager. Browser QA must confirm the stool seat alignment, scale, layering in front of the counter, click target, and that the second stool remains unobstructed.
