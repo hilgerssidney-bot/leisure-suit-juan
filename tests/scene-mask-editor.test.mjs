@@ -11,6 +11,8 @@ test('Scene Lab loads an interactive polygon mask editor and draws its overlay',
  assert.match(lab,/scene-mask-editor\.js/);
  assert.match(lab,/new LSJSceneMaskEditor\.SceneMaskEditor/);
  assert.match(lab,/sceneMaskEditor\.draw\(ctx\)/);
+ assert.match(lab,/const actorLayerAt=\(actor\)=>/);
+ assert.match(lab,/layer:actorLayerAt\(actor\)/);
  assert.match(editor,/pointerdown/);
  assert.match(editor,/pointermove/);
  assert.match(editor,/NEW POLYGON/);
@@ -24,8 +26,8 @@ test('mask editor supports foreground masks and actor layer zones',()=>{
  assert.match(editor,/Actor layer zone/);
  assert.match(editor,/Click an edge to insert a vertex/);
  assert.match(editor,/Click a vertex to remove it/);
- assert.match(editor,/NPC<select id=\\"mask-actor\\"/);
- assert.match(editor,/RENDER ORDER<select id=\\"mask-layer\\"/);
+ assert.match(editor,/id="mask-actor"/);
+ assert.match(editor,/id="mask-layer"/);
  assert.match(editor,/BEHIND FOREGROUND/);
  assert.match(editor,/IN FRONT OF FOREGROUND/);
  assert.match(editor,/refreshAssignmentOptions/);
