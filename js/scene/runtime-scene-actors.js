@@ -103,7 +103,7 @@
   }
   reset(sceneId,actorId=null){
    const actors=this.load(sceneId).filter(actor=>!actorId||actor.def.id===actorId);
-   for(const actor of actors){actor.x=actor.def.spawn.x;actor.y=actor.def.spawn.y;actor.facing=actor.def.spawn.facing||'right';actor.path=[];actor.walking=false;actor.nextAt=0;actor.lastFrameAt=0;actor.frame=0;actor.talkUntil=0;actor.nextIdleFrameAt=0;actor.hidden=false;actor.paused=false;actor.walkingOff=false;actor.glamourWalk=null;actor.scriptedSequence=null;actor.nextFacingAt=0;actor.idle=this.image(actor.def.sprite.idle);actor.idleFrames=(actor.def.sprite.idleFrames||[]).map(path=>this.image(path));actor.walk=(actor.def.sprite.walkFrames||[]).map(path=>this.image(path));actor.talk=(actor.def.sprite.talkFrames||[]).map(path=>this.image(path));}
+   for(const actor of actors){actor.x=actor.def.spawn.x;actor.y=actor.def.spawn.y;actor.facing=actor.def.spawn.facing||'right';actor.path=[];actor.walking=false;actor.nextAt=0;actor.lastFrameAt=0;actor.frame=0;actor.talkUntil=0;actor.nextIdleFrameAt=0;actor.hidden=!!actor.def.hidden;actor.paused=false;actor.walkingOff=false;actor.glamourWalk=null;actor.scriptedSequence=null;actor.nextFacingAt=0;actor.idle=this.image(actor.def.sprite.idle);actor.idleFrames=(actor.def.sprite.idleFrames||[]).map(path=>this.image(path));actor.walk=(actor.def.sprite.walkFrames||[]).map(path=>this.image(path));actor.talk=(actor.def.sprite.talkFrames||[]).map(path=>this.image(path));}
    return actors.length;
   }
   drawActor(ctx,sceneId,actorId,scaleAt=()=>1,now=0){
