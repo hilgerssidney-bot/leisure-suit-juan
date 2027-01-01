@@ -4208,3 +4208,11 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Production and Scene Lab now read the same scene pass definitions. Scenes without authored passes retain their existing render path.
 - Added `tests/scene-layering.test.mjs` and wired it into `.github/workflows/validate-scene-lab.yml`.
 - Commits in this layering slice: actor layer filtering `b79e4928`; scene definition `76d70325`; Production passes `7d5ce22e`; Scene Lab passes `1716eb91` and surface correction `50be3df9`; regression test `b8b6e6ac`; CI wiring `3492320e`. Runtime/browser QA and workflow results still need confirmation.
+
+## Begoña movement and speaker presentation correction — 1 Jan 2027
+
+- Begoña must not remain permanently assigned to the behind-counter layer. Runtime actor-layer selection now supports scene-authored position zones (`layering.actorLayerZones`); Cervecería 101 Interior assigns Begoña to `behind-counter` only while her actor position is inside the bar zone. Outside that zone she falls back to `customer-side`, so her legs/body are fully visible when she leaves the counter.
+- The behind-counter foreground redraw remains responsible for counter occlusion. Dynamic zone membership controls which side of that foreground pass Begoña is drawn on.
+- This is the rendering foundation only. Begoña's actual walk route around the counter, through the café door and onto the terrace, continuous cross-scene actor state/animation and return route remain open implementation tasks. Do not claim she can already perform the route.
+- Speaker portrait is explicitly required: a dedicated transparent Begoña portrait in the existing lower-left speaker panel for LOOK/TALK/dialogue. Verify or produce the actual portrait asset; do not use her full-body master as a substitute.
+- Commits: dynamic actor zone resolver `be04f80e`; Cervecería zone authoring `9a4da771`; regression expectation `a6d9f8d6`; Begoña movement/portrait tasks `cb6ac467`.
