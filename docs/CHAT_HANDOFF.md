@@ -4466,3 +4466,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Split the actual PUT/read-back operation into `saveSceneDraftNow(sceneId)` and a per-scene queue wrapper. The selected NPC's expected placement is compared directly with its Cloudflare read-back record before the UI reports success.
 - Success now says `NPC PLACEMENT SAVED & READ BACK` and prints all NPC IDs and X/Y/facing values returned by Cloudflare. A mismatch explicitly throws `coordinates were not persisted` with editor and Cloudflare values. The NPC Placer status only says Cloudflare verified after this comparison.
 - Added regression test. Scene Lab commit `3df01e26`; test commit `69e830a1`. Syntax check passed; deployment pending.
+
+
+## NPC drag save trigger correction — 1 Jan 2027
+
+- Further inspection found the generic canvas `pointerup` and `pointercancel` listeners passed the PointerEvent object directly to `scheduleSceneDraftAutosave`, whose argument is a scene ID. These listeners were redundant for NPC dragging and could schedule invalid scene lookups. The NPC drag completion handler already captures the correct `drag.sceneId`.
+- Removed the generic canvas pointer listeners and now call `autosaveSceneDrafts(drag.sceneId)` directly on successful NPC drag completion, avoiding debounce and ensuring the save starts immediately against the captured scene. Pointer-cancel does not save.
+- Added regression test. Scene Lab commit `f5c9190d`; test commit `b366c1a2`. Syntax check passed; deployment pending.
