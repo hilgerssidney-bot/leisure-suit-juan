@@ -204,6 +204,16 @@ test('Juan standing up at the terrace sends Begoña back inside to her bar spawn
  assert.match(handler,/runtimeSceneActors\.setPosition\(interiorId,'begona',\{x:interiorBegona\.def\.spawn\.x,y:interiorBegona\.def\.spawn\.y/);
  assert.match(handler,/runtimeSceneActors\.setHidden\(interiorId,'begona',false\)/);
 });
+test('Scripted Routes editor draws ordered paths and supports direct waypoint dragging and route management',()=>{
+ const lab=read('scene-lab.html'),game=read('index.html');
+ assert.match(lab,/scriptRouteDrag=\{pointerId:event\.pointerId,routeId:route\.id,index:nearest\}/);
+ assert.match(lab,/activeRoute\.waypoints\.forEach/);
+ assert.match(lab,/ctx\.lineTo\(point\.x,point\.y\)/);
+ assert.match(lab,/script-route-new/);
+ assert.match(lab,/script-route-remove/);
+ assert.match(lab,/refreshScriptRouteEditor\(\);\}\);/);
+ assert.match(game,/if\(Array\.isArray\(published\.scriptedRoutes\)\)live\.scriptedRoutes=published\.scriptedRoutes/);
+});
 test('Begoña terrace choreography consumes canonical editable scripted routes',()=>{
  const game=read('index.html'),scenes=read('data/scenes/scenes.js'),lab=read('scene-lab.html'),worker=read('worker.js');
  assert.match(scenes,/id:"begona-terrace-exit",actorId:"begona",trigger:"talk",waypoints:/);
