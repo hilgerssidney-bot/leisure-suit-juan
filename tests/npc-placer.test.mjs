@@ -192,6 +192,11 @@ test('NPC draft and live publish verification compare and report height as well 
  assert.equal((lab.match(/height:item\\.scale\\?\\.height\\?\\?100/g)||[]).length,3);
 });
 
+test('Scene Lab allows the selected hidden NPC to be revealed and dragged on the canvas',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/filter\(item=>!item\.hidden\|\|item\.def\.id===selectedId\)/);
+ assert.match(lab,/if\(target\.hidden\)\{target\.hidden=false;target\.def\.hidden=false;npcVisible\.checked=true;\}/);
+});
 test('Cerveceria 101 exterior registers Juan terrace seat as a canonical Scene Lab actor',()=>{
  const scenes=read('data/scenes/scenes.js');
  const start=scenes.indexOf('id:"cerveceria-101-exterior"');
