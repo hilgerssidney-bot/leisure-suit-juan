@@ -344,7 +344,7 @@
         rect("cerveceria-interior-exit","Terrace entrance",0,70,220,360,"The open wooden doors lead straight back to the terrace.",["LOOK","USE"],{approach:[{x:150,y:455}]}),
         rect("cerveceria-bar-counter","Spanish bar counter",350,205,535,190,"A proper Spanish bar counter, with beer taps, bottles, glasses and a well-used coffee machine.",["LOOK","USE"],{approach:[{x:425,y:430},{x:620,y:430},{x:760,y:430}]}),
         rect("begona","Begoña",655,105,165,285,"Begoña is working behind the bar counter by the coffee machine.",["LOOK","TALK"],{approach:[{x:650,y:430},{x:820,y:430}]}),rect("clara-101","Clara",370,175,230,355,"Clara is seated on the left bar stool, legs crossed, gently dangling one foot.",["LOOK","TALK"],{approach:[{x:425,y:455},{x:550,y:455}]}),
-        rect("cerveceria-bar-stools","Two bar stools",445,325,190,115,"Two red-topped stools sit at the counter. Just enough room for a couple of customers.",["LOOK"],{approach:[{x:425,y:430},{x:620,y:430}]}),
+        rect("cerveceria-bar-stools","Two bar stools",445,325,190,115,"Two red-topped stools sit at the counter. Just enough room for a couple of customers.",["LOOK","USE"],{approach:[{x:425,y:430},{x:585,y:455}]}),
         rect("cerveceria-left-barrel","Barrel table and lantern",0,415,170,125,"A small barrel table with a checkered cloth, olives and a lantern. A cosy corner, well away from the main route.",["LOOK"],{approach:[{x:190,y:485}]}),
         rect("cerveceria-right-side-table","Ceramic jug and flowers",790,430,170,110,"A little side table with a ceramic jug, lemons and bright flowers.",["LOOK"],{approach:[{x:775,y:485}]})
       ],
