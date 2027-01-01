@@ -4714,3 +4714,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression test asserting the terrace USE handler consumes the Scene Lab actor spawn and contains no hardcoded terrace coordinate.
 - Commits: `04347a068dda91b12ab321ee40c7ac7b5685be4c`; test `5bb7fcc940734969ec7e191c1175e294ed69e3ac`.
 - Validation/deployment pending.
+
+
+## Begoña terrace service: Juan follows and sits — 1 Jan 2027
+
+- On the existing interior TALK Begoña service sequence, after her dialogue she walks the established interior route to the doorway and transitions to the exterior.
+- Fixed destination handoff to explicitly reveal the exterior Begoña runtime actor before movement; she now walks to the left-side order position `(300,465)` and signals that she is ready to take the terrace order.
+- Juan follows from the exterior entry point to the right-hand terrace chair using the live `juan-terrace-seat` actor's Scene Lab-authored `spawn.x/y/facing`, then hides the walking player representation and reveals the seated actor. No hardcoded seat coordinate was introduced.
+- Added regression coverage for Begoña visibility and route, Juan's authored chair destination, scheduled sit-down and seated actor reveal.
+- Runtime commit: `f93d653cbb888c1762a3b6521295b663214ae766`; test commit: `7fa0da6a674c3241c44348f2249405ad60087999`.
+- Validate and deploy to production; browser test required to confirm continuous movement, timing, layering and final seating.
