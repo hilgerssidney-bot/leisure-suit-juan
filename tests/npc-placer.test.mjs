@@ -138,3 +138,10 @@ test('NPC draft saves are serialized per scene and success reports Cloudflare-re
  assert.match(lab,/coordinates were not persisted/);
  assert.doesNotMatch(lab,/sceneDraftBusy|sceneDraftQueued/);
 });
+
+test('NPC placement save fires directly with captured scene ID on pointer-up',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/autosaveSceneDrafts\(drag\.sceneId\)/);
+ assert.doesNotMatch(lab,/c\.addEventListener\('pointerup',scheduleSceneDraftAutosave\)/);
+ assert.doesNotMatch(lab,/c\.addEventListener\('pointercancel',scheduleSceneDraftAutosave\)/);
+});
