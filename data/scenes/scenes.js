@@ -330,9 +330,9 @@
         poly("cerveceria-right-side-table-decor",[{x:790,y:455},{x:960,y:455},{x:960,y:540},{x:790,y:540}])
       ],
       entryPoints:[{id:"from-exterior",x:200,y:455,facing:"right"}],
-      characters:[{id:"begona",name:"Begoña",enabled:true,spawn:{x:735,y:415,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/begona/reference/begona-idle-master-v01.png",idleFacingIntervalMs:3000},scale:{height:260},renderLayer:"behind-counter",interaction:{verbs:["LOOK","TALK"],look:"Begoña, the Cervecería 101 bartender, stands behind the counter, ready to serve the bar’s customers.",talk:"Begoña is busy behind the bar."}}],
+      characters:[{id:"begona",name:"Begoña",enabled:true,spawn:{x:735,y:415,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/begona/reference/begona-idle-master-v01.png",idleFacingIntervalMs:3000},scale:{height:260},interaction:{verbs:["LOOK","TALK"],look:"Begoña, the Cervecería 101 bartender, stands behind the counter, ready to serve the bar’s customers.",talk:"Begoña is busy behind the bar."}}],
       foregroundOcclusion:[{points:[{x:350,y:250},{x:875,y:250},{x:875,y:540},{x:350,y:540}]}],
-      layering:{defaultActorLayer:"customer-side",playerLayer:"customer-side",propLayer:"customer-side",passes:[{id:"behind-counter",type:"actors"},{id:"counter-foreground",type:"foreground"},{id:"customer-side",type:"actors"}]},
+      layering:{defaultActorLayer:"customer-side",actorLayerZones:[{actorId:"begona",layerId:"behind-counter",points:[{x:350,y:250},{x:875,y:250},{x:875,y:430},{x:350,y:430}]}],playerLayer:"customer-side",propLayer:"customer-side",passes:[{id:"behind-counter",type:"actors"},{id:"counter-foreground",type:"foreground"},{id:"customer-side",type:"actors"}]},
       objects:[
         {id:"cerveceria-bar-counter",name:"Spanish bar counter",anchor:{x:620,y:320},interactionPoints:[{x:425,y:430},{x:620,y:430},{x:760,y:430}],layer:"background",verbs:["LOOK","USE"]},
         {id:"cerveceria-bar-stools",name:"Two bar stools",anchor:{x:520,y:370},interactionPoints:[{x:450,y:430},{x:585,y:430}],layer:"background",verbs:["LOOK"]},
