@@ -4458,3 +4458,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Sergio and Reyes were not draggable because the placer relied on `RuntimeSceneActors.hitTest()`. That runtime hit test depends on the loaded idle image's natural dimensions and runtime clipping. This can reject valid visible NPC placement clicks when the sprite is still loading or when its interaction clip excludes the clicked area.
 - Replaced the placer-only hit test with a direct selection-aware rectangle derived from the selected NPC's authored scale, current scene depth scale, foot anchor, and loaded image aspect ratio (falling back to 0.8 width/height before image dimensions are available). It still only drags the NPC selected in the dropdown and respects hidden state.
 - Added regression test. Scene Lab commit `2f3f1ffc`; test commit `71e76fa4`. Syntax check passed; Pages deployment pending.
+
+
+## NPC save confirmation and queue correction — 1 Jan 2027
+
+- Replaced the single global busy/queued autosave state with independent serialized save queues keyed by scene ID. A pending save for one scene can no longer cause a later NPC drag save to be silently re-targeted to whichever scene happens to be active.
+- Split the actual PUT/read-back operation into `saveSceneDraftNow(sceneId)` and a per-scene queue wrapper. The selected NPC's expected placement is compared directly with its Cloudflare read-back record before the UI reports success.
+- Success now says `NPC PLACEMENT SAVED & READ BACK` and prints all NPC IDs and X/Y/facing values returned by Cloudflare. A mismatch explicitly throws `coordinates were not persisted` with editor and Cloudflare values. The NPC Placer status only says Cloudflare verified after this comparison.
+- Added regression test. Scene Lab commit `3df01e26`; test commit `69e830a1`. Syntax check passed; deployment pending.
