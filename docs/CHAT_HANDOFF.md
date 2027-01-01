@@ -4529,3 +4529,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause of the remaining mismatch: Scene Lab chose between draft and published NPC coordinates by timestamp and only selected published data when `publishedAt > draft.updatedAt`. The worker now synchronizes these timestamps during publish, so equal timestamps caused Scene Lab to select the draft even though Production always uses the published snapshot. This made the editor display old coordinates while the game displayed the correct live values.
 - Scene Lab now always prefers `published.characters` whenever the published gameplay snapshot exists, exactly matching Production's source of truth. Draft characters remain a fallback only for scenes without a published character snapshot. On hydration it applies the placements to canonical actor definitions, resets the runtime actor cache and refreshes the NPC Placer.
 - Added regression test. Scene Lab commit `6019eb02`; test commit `50460636`. Syntax check passed; Pages deployment pending.
+
+
+## Scene Lab async NPC hydration race correction — 1 Jan 2027
+
+- Scene Lab fetched the draft first, captured `currentSceneDefinition()`, then awaited a second request for the published gameplay snapshot. If the selected scene changed during that second request, the continuation could apply published NPC coordinates to the newly selected scene rather than the scene ID whose data was fetched. This is a real async scene-selection race.
+- Hydration now always resolves the target definition with `sceneRegistry.get(sceneId)`, resets that scene's actor cache, and only refreshes the visible NPC Placer/status when that same scene is still selected. Thus a delayed response cannot overwrite another scene's NPC positions or display stale data in the current scene.
+- Added regression test. Scene Lab commit `8c8d6200`; test commit `27e1ac2a`. Syntax check passed. Prior validation #1318 failed 15 existing assertions, including unrelated hotspot, scooter, dialogue and scene tests; this correction is not yet validated. Deployment pending.
