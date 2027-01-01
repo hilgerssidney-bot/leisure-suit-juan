@@ -126,7 +126,7 @@
   }
   drawDepthSorted(ctx,sceneId,scaleAt,now,player,drawPlayer,drawProp,options={}){
    const scene=this.registry.get(sceneId);if(!scene)return;
-   const layerId=options.layerId||null,layering=scene.layering||{},actorLayer=actor=>actor.def.renderLayer||layering.defaultActorLayer||"world";
+   const layerId=options.layerId||null,layering=scene.layering||{},inside=(p,poly)=>{if(!poly||!Array.isArray(poly.points))return false;let hit=false;for(let i=0,j=poly.points.length-1;i<poly.points.length;j=i++){const a=poly.points[i],b=poly.points[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))hit=!hit;}return hit;},actorLayer=actor=>{const zones=layering.actorLayerZones||[];for(const zone of zones)if(zone.actorId===actor.def.id&&inside({x:actor.x,y:actor.y},zone))return zone.layerId;return actor.def.renderLayer||layering.defaultActorLayer||"world";};
    const items=this.load(sceneId).filter(actor=>!actor.hidden&&(!layerId||actorLayer(actor)===layerId)).map(actor=>({kind:'npc',footY:actor.y,actor}));
    if(player&&typeof drawPlayer==='function'&&(!layerId||(layering.playerLayer||"world")===layerId))items.push({kind:'player',footY:player.footY});
    if(scene.scooter&&scene.scooter.present&&scene.scooter.asset&&typeof drawProp==='function'&&(!layerId||(layering.propLayer||"world")===layerId))items.push({kind:'prop',footY:scene.scooter.position.y});
