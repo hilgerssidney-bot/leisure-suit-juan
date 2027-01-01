@@ -4328,3 +4328,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Fixed Scene Lab background lookup to use canonical scene IDs rather than assuming the filtered Scene Bible selector index matches the original `LSJSceneData` array index. Background cache is now a Map keyed by scene ID, and the canvas draws the image for the selected scene ID. This addresses scene changes showing the wrong/missing background when the selectable scene list is filtered/reordered.
 - Updated both background-cache declarations present in Scene Lab so the two editor script contexts remain consistent.
 - Commits: scene data `a4c48b45`; Scene Lab `d25d694b`. Browser verification of switching several scenes and Begoña's visual bar placement remains required.
+
+
+## Begoña counter position adjustment — 1 Jan 2027
+
+- Adjusted the interior Begoña spawn foot anchor from Y=405 to Y=395, a further 10 scene pixels upward. X remains 735 and facing remains left. This is the current authored position behind the counter.
+- Commit: `1c8a8b0f`.
