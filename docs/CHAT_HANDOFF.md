@@ -4359,3 +4359,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Scene draft format now supports validated `characters` placements (stable NPC ID + spawn x/y/facing); publish snapshots include these placements. Production applies published NPC spawns by matching stable IDs to canonical scene characters. Sprite, interaction, scale, roaming and other authored data are never overwritten by the placer.
 - Worker code updated but production Worker deployment is a separate explicitly gated operation. GitHub Pages deployment alone will not make draft save/publish accept NPC placements until the Worker is deployed. Request explicit approval before deploying Worker.
 - GitHub commits: Worker `929e3800`, Scene Lab UI `92101a04` and `739caf70`, Production published-placement consumer `6871f589`. Scene Lab browser QA, Worker tests and end-to-end draft/publish verification remain outstanding.
+
+
+## NPC Placer deployment status — 1 Jan 2027
+
+- Scene Lab GitHub Pages deployment #2863 succeeded for commit `752ed3785d6edd4470fa669fe7b42f7d95358482`.
+- Added `tests/npc-placer.test.mjs` and included it in `validate-scene-lab.yml`. All four NPC Placer regression tests passed in validation run #1249: foot-anchor controls/drag/facing/visibility, draft save/read-back/publish wiring, Worker placement validation, and Production consumption by stable NPC ID.
+- The full validation workflow still fails on pre-existing unrelated cases (published-scene startup timing, patinete runtime/travel, canonical hotspot and scene assertions, José dialogue content, bar mask footprint, world index). Do not report the full suite as green.
+- Cloudflare Worker source now validates/stores NPC placements and includes them in published snapshots. Production Worker deployment remains gated by the workflow's explicit `deploy_production` boolean and has not been run. Until the Worker is deployed, the live Scene Lab UI is present but cloud save/publish of NPC placements will be rejected by the currently deployed Worker. Obtain explicit user approval before production Worker deployment.
