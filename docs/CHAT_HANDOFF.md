@@ -4736,3 +4736,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Commits: canonical scene data `f4e6079b` and `d251d6ed`; Worker `4e773641` and `0bd74ee1`; Scene Lab `01ded1b2`; Production `540ad3d4`; tests `57cf3b5e`.
 - Current editor is the first functional foundation: waypoint coordinate editing and canvas-click insertion are available. Direct drag handles, multi-scene route grouping/transition authoring and an in-canvas route overlay remain follow-up work. Do not describe those features as implemented yet.
 - Automated validation, direct production deployment and live browser QA remain pending.
+
+
+## Begoña returns inside when Juan stands up — 1 Jan 2027
+
+- Added editable exterior scripted route `begona-terrace-return` with trigger `juan-stands-up`; initial waypoint returns her to the terrace entrance.
+- When Juan uses the terrace meeting table to stand, the game hides his seated-chair actor, starts Begoña's return walk using that authored route, then hides her exterior actor and restores her interior actor at the canonical bar spawn/facing. Juan remains outside.
+- If Begoña is not currently visible outside, the interior bar actor is restored directly. This avoids leaving her absent or duplicated.
+- Added regression test for the return route, runtime walk callback and restoration at the interior spawn.
+- Commits: route data `1f29e3e5`; runtime `d70fd1f1`; test `1960dda9`.
+- Validation, production deployment and live browser verification pending.
