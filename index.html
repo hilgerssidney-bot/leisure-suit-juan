@@ -646,7 +646,17 @@ function performAction(hit,isKey){
  if(!actor||actor.hidden||actor.walking||actor.scriptedSequence)return true;
  const barPosition={x:actor.x,y:actor.y,facing:actor.facing};
  const engine=dialogueEngine,previousOnEnd=engine.onEnd;
- let step=0;
+ let step=0,begonaAtTable=false,juanAtTable=false,orderStarted=false;
+ const startOrderIfReady=()=>{
+  if(orderStarted||!begonaAtTable||!juanAtTable)return;
+  orderStarted=true;
+  const previousOrderEnd=engine.onEnd;
+  engine.onEnd=()=>{
+   engine.onEnd=previousOrderEnd;
+   returnBegonaToBar();
+  };
+  engine.start(LSJDialogueData.begonaTerraceOrder,{flags});
+ };
  const beginWalk=()=>{
   const interiorRoute=sceneRegistry.get(source)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-exit');
   // Prepare the terrace while Begoña is walking, keeping the progress bar
@@ -665,7 +675,8 @@ function performAction(hit,isKey){
     // Begoña takes the left-side order position; Juan follows to the authored right-hand chair.
     const exteriorRoute=sceneRegistry.get(destination)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-service');
     runtimeSceneActors.walkTo(destination,'begona',performance.now(),exteriorRoute?.waypoints||[{x:300,y:465}],()=>{
-     sayLook('Begoña is ready to take the terrace order.','BEGOÑA');
+     begonaAtTable=true;
+     startOrderIfReady();
     });
     const seat=runtimeSceneActors.load(destination).find(item=>item.def.id==='juan-terrace-seat');
     if(!seat){sayLook('Juan cannot find the terrace chair.','SYSTEM');return;}
@@ -676,7 +687,8 @@ function performAction(hit,isKey){
      x=target.x;y=target.y;targetX=x;targetY=y;facing=seat.def.spawn.facing||'left';path=[];walking=false;interactionSession.cancel();juanSeatedAtTerrace=true;
      runtimeSceneActors.setPosition(destination,'juan-terrace-seat',{x:target.x,y:target.y,facing},performance.now());
      runtimeSceneActors.setHidden(destination,'juan-terrace-seat',false);
-     sayLook('Juan takes the right-hand chair while Begoña comes over to take the order.','JUAN');
+     juanAtTable=true;
+     startOrderIfReady();
     };
     if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);sayLook('Juan follows Begoña to the terrace table…','JUAN');}else sitDown();
     },()=>{
