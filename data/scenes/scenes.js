@@ -330,7 +330,7 @@
         poly("cerveceria-right-side-table-decor",[{x:790,y:455},{x:960,y:455},{x:960,y:540},{x:790,y:540}])
       ],
       entryPoints:[{id:"from-exterior",x:200,y:455,facing:"right"}],
-      characters:[{id:"begona",name:"Begoña",enabled:true,spawn:{x:615,y:405,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/begona/reference/begona-idle-master-v01.png",idleFacingIntervalMs:3000},scale:{height:260},interaction:{verbs:["LOOK","TALK"],look:"Begoña, the Cervecería 101 bartender, stands behind the counter, ready to serve the bar’s customers.",talk:"Begoña is busy behind the bar."}}],
+      characters:[{id:"begona",name:"Begoña",enabled:true,spawn:{x:735,y:405,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/begona/reference/begona-idle-master-v01.png",idleFacingIntervalMs:3000},scale:{height:260},interaction:{verbs:["LOOK","TALK"],look:"Begoña, the Cervecería 101 bartender, stands behind the counter, ready to serve the bar’s customers.",talk:"Begoña is busy behind the bar."}}],
       foregroundOcclusion:[{points:[{x:350,y:250},{x:875,y:250},{x:875,y:540},{x:350,y:540}]}],
       objects:[
         {id:"cerveceria-bar-counter",name:"Spanish bar counter",anchor:{x:620,y:320},interactionPoints:[{x:425,y:430},{x:620,y:430},{x:760,y:430}],layer:"background",verbs:["LOOK","USE"]},
@@ -341,7 +341,7 @@
       hotspots:[
         rect("cerveceria-interior-exit","Terrace entrance",0,70,220,360,"The open wooden doors lead straight back to the terrace.",["LOOK","USE"],{approach:[{x:150,y:455}]}),
         rect("cerveceria-bar-counter","Spanish bar counter",350,205,535,190,"A proper Spanish bar counter, with beer taps, bottles, glasses and a well-used coffee machine.",["LOOK","USE"],{approach:[{x:425,y:430},{x:620,y:430},{x:760,y:430}]}),
-        rect("begona","Begoña",535,105,165,285,"Begoña is working behind the bar counter.",["LOOK","TALK"],{approach:[{x:525,y:430},{x:700,y:430}]}),
+        rect("begona","Begoña",655,105,165,285,"Begoña is working behind the bar counter by the coffee machine.",["LOOK","TALK"],{approach:[{x:650,y:430},{x:820,y:430}]}),
         rect("cerveceria-bar-stools","Two bar stools",445,325,190,115,"Two red-topped stools sit at the counter. Just enough room for a couple of customers.",["LOOK"],{approach:[{x:425,y:430},{x:620,y:430}]}),
         rect("cerveceria-left-barrel","Barrel table and lantern",0,415,170,125,"A small barrel table with a checkered cloth, olives and a lantern. A cosy corner, well away from the main route.",["LOOK"],{approach:[{x:190,y:485}]}),
         rect("cerveceria-right-side-table","Ceramic jug and flowers",790,430,170,110,"A little side table with a ceramic jug, lemons and bright flowers.",["LOOK"],{approach:[{x:775,y:485}]})
