@@ -27,6 +27,8 @@
    this.canvas.addEventListener('pointermove',e=>this.pointerMove(e),true);
    this.canvas.addEventListener('pointerup',e=>this.pointerUp(e),true);
    this.canvas.addEventListener('pointercancel',e=>this.pointerUp(e),true);
+   // While editing polygons, canvas clicks belong exclusively to the mask editor, never Juan's walk handler.
+   this.canvas.addEventListener('click',e=>{if(!this.enabled)return;e.preventDefault();e.stopImmediatePropagation();},true);
    this.refresh();
   }
   setZoom(value){this.zoom=value;this.view.style.overflow=value>1?'auto':'hidden';this.canvas.style.transformOrigin='top left';this.canvas.style.transform=value>1?'scale('+value+')':'';this.feedback('Canvas zoom '+Math.round(value*100)+'%. Use the Scene Lab scrollbars to pan.');}
