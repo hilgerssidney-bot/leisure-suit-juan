@@ -181,6 +181,7 @@ test('Publishing NPC placements also persists the same characters into the Scene
 });
 
 test('Player movement supports exact click targets within the same navigation grid cell',()=>{
+ const game=read('index.html');
  const makePath=game.match(/function makePath\(tx,ty\)\{[\s\S]*?\n\}/);
  assert.ok(makePath,'player path helper exists');
  assert.match(makePath[0],/A\* returns an empty route when start and destination occupy the same grid/);
@@ -188,6 +189,7 @@ test('Player movement supports exact click targets within the same navigation gr
  assert.match(makePath[0],/clearSegment\(safeStart,destination\)\?\[safeStart,destination\]:\[\]/);
 });
 test('Scene activation always releases Juan input locks, including already-prepared scenes',()=>{
+ const game=read('index.html');
  const activate=game.match(/const activate=\(\)=>\{[\s\S]*?onReady\(\);\n \};/);
  assert.ok(activate,'scene activation callback exists');
  assert.match(activate[0],/sceneTransitionLocked=false;patineteInputLocked=false;/);
