@@ -1,14 +1,3 @@
-## MariCarmen garden bikini dream-look — 1 Jan 2027
-
-- Created native photorealistic full-length MariCarmen Outfit A image from the user's NPC-004 stylesheet: 724 × 2172 PNG, RGB, black-to-plum-to-pink gradient background.
-- Canonical asset path in the image-only package: `assets/characters/maricarmen/maricarmen-dream-look.png`.
-- Package: `MariCarmen_Dream_Look_Bikini_v01.zip`; verified ZIP contains only the one PNG image (plus directory entries), with the exact canonical project-relative path.
-- Dropbox upload completed: `/Leisure Suit Juan/Deliverables/MariCarmen_Dream_Look_Bikini_v01.zip`.
-- Runtime source commit: `1a986d7cc37142b3e77bbeec35cfc2f0af4b4c91`. LOOK AT MariCarmen in `juans-garden` now opens the same reveal overlay behaviour as Begoña: 80% dim, fade-in, feet-first, scroll begins 0.7s after fade-in, 8.5s upward reveal, 2s final hold, manual wheel/touch and CLOSE.
-- NPC Bible updated with the asset path and separate production states.
-- Pending: user imports/applies the ZIP in Production Upload Manager; then verify the asset URL and test the Garden LOOK interaction in the live game. Source deployment and binary asset import are separate checkpoints.
-- Latest automated validation has historically failed on existing Scene Lab tests; do not describe the overall test suite as passing without a fresh successful run.
-
 ## Scene-aware loading and progress UI — 30 Dec 2026
 
 - Replaced the all-game startup preload with scene-aware loading. Startup now warms Juan's core movement sprites, essential interface/portrait/key art, and only the opening scene's background, state layers, bump map, scooter (if present), and enabled NPC sprite sets.
@@ -4588,3 +4577,15 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added a dedicated LOOK AT Begoña interaction in `cerveceria-101-interior`. It opens a full-view overlay with a black-to-pink gradient, a 60% black overlay over the image, width-responsive image sizing with intrinsic aspect ratio, and a vertical scroll container.
 - The image loads before scroll measurements are taken. The reveal starts at the bottom (feet), animates smoothly to the top (face) over 10 seconds, holds there for 2 seconds, then enables manual scrolling. Wheel/touch input during the animation interrupts the automatic movement. CLOSE dismisses the overlay.
 - GitHub commits: `7dd8117`, `099e1c8`, `7b65cfc`. Browser QA and production runtime verification remain pending. Do not mark the interaction live-approved until checked in the game.
+
+
+## MariCarmen garden bikini dream-look — 1 Jan 2027
+
+- Created native photorealistic full-length MariCarmen Outfit A image from the user's NPC-004 stylesheet: 724 × 2172 PNG, RGB, black-to-plum-to-pink gradient background.
+- Canonical asset path in the image-only package: `assets/characters/maricarmen/maricarmen-dream-look.png`.
+- Package: `MariCarmen_Dream_Look_Bikini_v01.zip`; verified ZIP contains only the one PNG image (plus directory entries), with the exact canonical project-relative path.
+- Dropbox upload completed: `/Leisure Suit Juan/Deliverables/MariCarmen_Dream_Look_Bikini_v01.zip`.
+- Runtime source commit: `1a986d7cc37142b3e77bbeec35cfc2f0af4b4c91`. LOOK AT MariCarmen in `juans-garden` now opens the same reveal overlay behaviour as Begoña: 80% dim, fade-in, feet-first, scroll begins 0.7s after fade-in, 8.5s upward reveal, 2s final hold, manual wheel/touch and CLOSE.
+- NPC Bible updated with the asset path and separate production states.
+- Pending: user imports/applies the ZIP in Production Upload Manager; then verify the asset URL and test the Garden LOOK interaction in the live game. Source deployment and binary asset import are separate checkpoints.
+- Latest automated validation has historically failed on existing Scene Lab tests; do not describe the overall test suite as passing without a fresh successful run.
