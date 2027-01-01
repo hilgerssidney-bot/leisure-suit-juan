@@ -67,6 +67,36 @@ Use the existing project standards as mandatory references:
 
 **Gate A:** The user-approved visual brief and verified source masters are recorded. No full production based on an ambiguous brief.
 
+
+### Stage A2 — Default visual language and image-generation contract
+
+A request such as **“make the Dreamquest image of [subject]”** invokes this procedure automatically. Do not ask the user to restate the project's established visual defaults. First identify the requested asset type from the subject and context, then apply the corresponding defaults below.
+
+**The default is the established Leisure Suit Juan visual identity, not a new Dreamquest art style:**
+
+- **Rendering style:** polished, hand-painted, richly illustrated late-1990s point-and-click adventure artwork, consistent with the project's approved *Leisure Suit Larry 7: Love for Sail*-inspired direction.
+- **Pixel art:** do not render in pixel-art style, low-resolution chunky pixels, 8-bit/16-bit style or deliberately pixelated form unless the user explicitly requests that as an exception.
+- **Backgrounds:** create complete, richly detailed illustrated scene backgrounds with coherent perspective, deliberate brushwork, saturated but controlled colour and warm cinematic lighting. They must read as painted game environments, not photographs, 3D renders or generic AI concept-art collages.
+- **Photorealism:** do not use photorealism, photographic compositing or realistic photo textures as the default. The project standard is illustrated game art, explicitly not photorealism.
+- **Characters:** preserve the exact identity and design of the approved character master. Use the actual master as the visual reference whenever one exists. Do not redesign a character from a text description, change their face/body/outfit or invent a new version.
+- **Sprites and props:** create separate game-ready PNG assets. Character sprites require genuine RGBA transparency and clean alpha. Do not bake a scene background, checkerboard, presentation board, labels or contact-sheet layout into a sprite.
+- **Scene backgrounds:** use the exact native dimensions, camera framing, perspective and scene composition required by the current scene renderer. Do not guess dimensions or resize an arbitrary image to fit. Reserve the walk plane and interaction space required by the scene standard.
+- **Colour and lighting:** match the approved game palette and the target scene's lighting. Maintain continuity between background, character, prop, foreground and effect assets.
+- **Interface:** retain the established purple-velvet and antique-gold UI identity where interface artwork is part of the request. Do not redesign the interface as part of an unrelated Dreamquest image.
+- **Dream-specific treatment:** dreamlike lighting, atmosphere, surreal motifs, altered environments or character appearance are allowed only to the extent described or approved for that particular Dreamquest asset. A dream subject alone is not permission to switch to pixel art, photorealism or a different overall game style.
+
+**Automatic asset-type handling:**
+
+1. If the request names a **character**, locate and inspect that character's approved master and relevant Bible entry. Produce the requested character artwork in the approved design, with the correct game-ready transparency and dimensions when it is a sprite.
+2. If the request names a **background or scene**, inspect the current scene record, renderer and scene asset workflow. Produce a complete environment plate in the established illustrated style, at the exact required native dimensions, with the walk plane and composition respected.
+3. If the request names a **prop or object**, create a purpose-made illustrated asset matching the game's rendering and lighting, using a transparent PNG when it is a separately composited game object.
+4. If the request names a **portrait, close-up or presentation image**, use the approved character/scene design and the requested framing. Do not mistake a presentation image for a game-ready sprite or background.
+5. If the requested output type cannot be inferred safely from the wording or context, ask one concise question about the output type only. Do not ask the user to repeat the established art direction.
+
+**Before generating:** inspect the relevant approved source master and current consumer requirements. For a character, use the actual approved master as the image reference. For a background, verify scene dimensions, perspective and scene requirements. Never invent source dimensions, filenames or asset paths.
+
+**After generating:** inspect the result for style compliance, identity, composition, dimensions, transparency where required, edge quality and suitability for the actual game consumer. A successful image-generation result is artwork, not proof of integration. Keep proof images separate from final assets; obtain approval at the existing gates before producing dependent batches or integrating game assets.
+
 ### Stage B — Scene and character proof assets
 
 1. Produce review artwork for the first representative dream environment and any new character look.
