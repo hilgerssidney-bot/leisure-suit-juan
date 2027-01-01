@@ -4770,3 +4770,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Increased waypoint grab radius from 14px to 34px in scene coordinates, and made the visible waypoint target a 20px halo around a 13px numbered handle with a contrasting outline. This makes the drag target much easier to acquire without changing authored waypoint coordinates or route geometry.
 - Added pointer-cancel and lost-pointer-capture cleanup so interrupted drags do not leave the editor stuck in dragging mode. Touch action is disabled only during an active drag.
 - Added regression coverage for hit radius, target size and pointer cleanup. Commits: `91cfa9f8` (Scene Lab), `bc5dfa4a` (test). Awaiting automated validation and production deployment.
+
+
+## Cervecería 101 missing exterior entry point — 1 Jan 2027
+
+- Investigated the screenshot error `Begoña cannot get through the entrance right now.` The transition failed because `transitionToScene('cerveceria-101-exterior','from-interior')` requires a destination entry point, but the exterior scene definition had no `from-interior` entryPoint at all. The failure was not caused by Begoña's waypoint path.
+- Added canonical exterior entry point `from-interior` at (510,455), facing left. This matches Begoña's authored exterior arrival anchor and is inside the exterior walk plane.
+- Added regression test confirming the entry point exists in the exterior scene definition. Commits: scene data `12f42bcb`; test `2603a774`.
+- Production deployment and live transition QA pending. Check CI/deploy before reporting fixed.
