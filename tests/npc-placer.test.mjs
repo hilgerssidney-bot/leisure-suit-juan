@@ -180,6 +180,13 @@ test('Publishing NPC placements also persists the same characters into the Scene
  assert.match(worker,/const exitDraft=\{sceneId,\.\.\.draft,[\s\S]*?characters:published\.characters\?\?undefined,updatedAt:published\.publishedAt\}/);
 });
 
+test('Begoña waits for an active scene load instead of returning behind the bar',()=>{
+ const game=read('index.html');
+ assert.match(game,/if\(sceneTransitionLocked\)\{setTimeout\(enterTerrace,150\);return\}/);
+ assert.match(game,/const enterTerrace=\(\)=>/);
+ assert.doesNotMatch(game,/attempt<80/);
+});
+
 test('Begoña reaches the interior doorway and starts the exterior walk beside the door in both hosts',()=>{
  const game=read('index.html'),lab=read('scene-lab.html');
  const interior="[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}]";
