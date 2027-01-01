@@ -4305,3 +4305,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - This is a movement test, not a finished order/service feature. No new persistent flags, menu, payment, inventory or puzzle logic. No return-to-bar behaviour yet.
 - Next: run the full Node test suite/CI, then hard-refresh and browser-test the exact sequence in Production and Scene Lab. Verify door handoff is visually continuous, feet stay grounded, walk frames loop, Begoña stops at the table, and scene re-entry/save-load does not duplicate or strand her.
 - Commits: runtime `4dc19dba`, scene data `e658e551`, Production/Scene Lab handlers `ed4ee135` / `42cd06cd`, follow-up parity/dialogue scope `39e9f347` / `f3c01013`, runtime hidden-reset fix `56e90c25`, test `1f02b89f`.
+
+
+## Begoña TALK handler correction — 1 Jan 2027
+
+- Post-deployment review found stale duplicated code left behind in both TALK handlers after an earlier targeted edit. This produced invalid JavaScript syntax and explains the opening loader remaining at 0%.
+- Removed the duplicate block, restored the existing José/Sergio/MariCarmen TALK conditionals, and syntax-compiled all JavaScript script blocks in `index.html` and `scene-lab.html` plus `runtime-scene-actors.js` and `scenes.js` using the JavaScript parser. All actual JavaScript blocks passed; Scene Lab's HTML-template script was excluded from JS parsing as expected.
+- Fix commits: Production `163e5edb`, Scene Lab `e10954fa`. A fresh validation and Pages deployment are running for `e10954fa` at time of handoff.
+- The earlier validation failures were caused by this malformed TALK handler. Do not treat the original movement-test commit as verified. Once the new validation/deployment completes, hard-refresh and confirm the loader advances beyond 0%, then test Begoña's route.
