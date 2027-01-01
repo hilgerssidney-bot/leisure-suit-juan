@@ -848,13 +848,13 @@ c.addEventListener('contextmenu',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!contextMenu.hidden&&!contextMenu.contains(e.target))closeContextMenu()});
 c.addEventListener('click',e=>{
-if(sceneTransitionLocked||patineteInputLocked)return;
-if(!gameplaySceneReady){sayLook('Scene data is still loading. Please wait.','SYSTEM');return}
+if(sceneTransitionLocked||patineteInputLocked){sayLook('MOVEMENT DIAGNOSTIC · input blocked: '+(sceneTransitionLocked?'scene transition lock ':'')+(patineteInputLocked?'patinete lock':''),'SYSTEM');return;}
+if(!gameplaySceneReady){sayLook('MOVEMENT DIAGNOSTIC · gameplay scene data is not ready yet.','SYSTEM');return}
 const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*960/r.width,my=(e.clientY-r.top)*540/r.height;
 const keyPickup=playerScenePickup('bedroom','brass-key'),keyHit=!!(sceneIds[scene]==='bedroom'&&isSceneObjectOpen('bedroom','drawer')&&!flags.keyTaken&&keyPickup&&mx>=keyPickup.position.x&&mx<=keyPickup.position.x+keyPickup.size.width&&my>=keyPickup.position.y&&my<=keyPickup.position.y+keyPickup.size.height);
 const hit=hitAt(mx,my);
-if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
-if(verb==='WALK'&&!selectedItem){standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('Juan cannot find a clear route there.');return}
+if(!hit&&!keyHit){if(verb!=='WALK'||selectedItem)setVerb('WALK',false);standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('MOVEMENT DIAGNOSTIC · no route from ('+Math.round(x)+','+Math.round(y)+') to ('+Math.round(mx)+','+Math.round(my)+'); start walkable: '+navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),{x,y},12)+'.','SYSTEM');return}
+if(verb==='WALK'&&!selectedItem){standJuanFromBar();interactionSession.cancel();path=makePath(mx,my);walking=path.length>0;if(!walking)sayLook('MOVEMENT DIAGNOSTIC · no route from ('+Math.round(x)+','+Math.round(y)+') to ('+Math.round(mx)+','+Math.round(my)+'); start walkable: '+navigator.isWalkable(sceneRegistry.get(sceneIds[scene]),{x,y},12)+'.','SYSTEM');return}
 beginInteraction(hit,keyHit);
 });
 function loop(){updateHud();draw()}
