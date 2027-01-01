@@ -290,7 +290,6 @@
       id:"cerveceria-101-exterior",name:"Cervecería 101 · Exterior",size:{width:960,height:540},
       worldLocation:{id:"cerveceria-101",name:"Cervecería 101",environment:"outdoor",scooterAccess:true,connections:[{to:"outside-juans-garden",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false},{to:"ferri",entryPointId:"patinete-arrival",travelMode:"scooter",requiresDiscovery:false}]},
       scooter:{id:"rental-patinete",present:true,asset:"assets/patinette/juan-patinette-parked.png",position:{x:835,y:465},approach:{x:790,y:470}},
-      entryPoints:[{id:"from-interior",x:510,y:455,facing:"left"}],
       scriptedRoutes:[{id:"begona-terrace-service",actorId:"begona",trigger:"talk",waypoints:[{x:300,y:465}],purpose:"Begoña service position, held clear of Juan’s chair."},{id:"begona-terrace-return",actorId:"begona",trigger:"juan-stands-up",waypoints:[{x:510,y:455}],purpose:"Begoña returns from the terrace to the entrance after Juan stands up."}],
       characters:[{id:"begona",name:"Begoña",enabled:true,hidden:true,spawn:{x:535,y:455,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/begona/reference/begona-idle-master-v01.png",walkFrames:["assets/characters/begona/walk/begona-walk-01.png","assets/characters/begona/walk/begona-walk-02.png","assets/characters/begona/walk/begona-walk-03.png","assets/characters/begona/walk/begona-walk-04.png","assets/characters/begona/walk/begona-walk-05.png","assets/characters/begona/walk/begona-walk-06.png"],frameMs:170,portrait:"assets/characters/begona/portraits/begona-speaker-portrait.png",idleFacingIntervalMs:3000},scale:{height:260},interaction:{verbs:["LOOK","TALK"],look:"Begoña is serving a customer at the terrace table.",talk:"Begoña is busy serving the terrace."}},{id:"juan-terrace-seat",name:"Juan (seated at terrace table)",enabled:true,hidden:true,spawn:{x:395,y:465,facing:"left"},roaming:{enabled:false},sprite:{idle:"assets/characters/juan/cerveceria-101/juan-101-seated-right-stool-v03.png"},scale:{height:230},interaction:{verbs:["LOOK"],look:"Juan has taken the right-hand chair at the terrace table."}}],
 
@@ -303,7 +302,7 @@
       ],
       entryPoints:[
         {id:"patinete-arrival",x:120,y:485,facing:"right"},
-        {id:"from-interior",x:485,y:455,facing:"down"}
+        {id:"from-interior",x:485,y:495,facing:"down"}
       ],
       objects:[
         {id:"cerveceria-entrance",name:"Cervecería 101 entrance",anchor:{x:560,y:300},interactionPoints:[{x:470,y:455},{x:620,y:455}],layer:"background",verbs:["LOOK","USE"]},
