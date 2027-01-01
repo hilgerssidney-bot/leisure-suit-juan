@@ -1,3 +1,12 @@
+## Begoña conversation approach distance — 1 Jan 2027
+
+- User asked for Juan to stand a little closer to Begoña during conversation, while preserving the established side-on positioning rule.
+- Current runtime actor hit testing supplied fixed left/right interaction points 90 px from every NPC. The Begoña interior definition had no per-character override.
+- Added canonical Begoña interaction points at (665,410) and (805,410) around her (735,395) spawn. These are 70 px horizontally offset and remain on the walkable floor below the bar counter.
+- Extended the shared runtime actor hit test to prefer authored character.interactionPoints; all other NPCs retain the existing 90 px fallback. This keeps Scene Lab and playable runtime on the same actor renderer.
+- Added a regression test for authored side-position overrides and retained the default-distance test.
+- Source changes are committed on main; automated test execution and browser visual QA remain pending. Do not claim the live game has changed until the GitHub Pages deployment and browser check are confirmed.
+
 ## Scene-aware loading and progress UI — 30 Dec 2026
 
 - Replaced the all-game startup preload with scene-aware loading. Startup now warms Juan's core movement sprites, essential interface/portrait/key art, and only the opening scene's background, state layers, bump map, scooter (if present), and enabled NPC sprite sets.
