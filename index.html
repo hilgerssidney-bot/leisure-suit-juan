@@ -29,11 +29,11 @@ button.active .verb-mark{color:#382536}
 #view{position:relative;background:#09070d;border:3px solid #6c4a2d;box-shadow:inset 0 0 0 2px #d5b16a,0 4px 12px #0009;overflow:hidden}
 #scene-load-panel{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,78%);padding:10px 14px;border:2px ridge #d8b46b;background:linear-gradient(145deg,#321344f2,#170d25f7);box-shadow:0 6px 24px #000b,inset 0 0 0 1px #fff2;color:#f5dfa2;font:12px Georgia,serif;text-align:center;letter-spacing:.5px}
 #scene-load-panel[hidden]{display:none}
-#begona-dream-overlay{position:absolute;inset:0;z-index:40;display:flex;align-items:stretch;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#050307 0%,#180711 42%,#9b286f 100%)}
+#begona-dream-overlay{position:absolute;inset:0;z-index:40;display:flex;align-items:stretch;justify-content:center;overflow:hidden;background:transparent}
 #begona-dream-overlay[hidden]{display:none}
-#begona-dream-scroll{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8b46b #160b16;touch-action:pan-y}
-#begona-dream-image{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-#begona-dream-overlay:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(0,0,0,.6)}
+#begona-dream-overlay:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.6)}
+#begona-dream-scroll{position:relative;z-index:1;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8b46b #160b16;touch-action:pan-y}
+#begona-dream-image{display:block;width:100%;height:auto;max-width:none;filter:none;opacity:1;user-select:none;-webkit-user-drag:none}
 #begona-dream-close{position:absolute;z-index:2;top:12px;right:12px;padding:8px 13px;background:linear-gradient(180deg,#6a3b65,#2a1731);border:1px solid #e8c879;color:#ffe9bf;font:12px Georgia,serif;letter-spacing:1px}
 #scene-load-track{height:12px;margin:8px 0 5px;padding:2px;border:1px solid #d8b46b;background:#100b18}
 #scene-load-fill{height:100%;width:0;background:linear-gradient(90deg,#d8b46b,#f5dfa2);transition:width .12s linear}
