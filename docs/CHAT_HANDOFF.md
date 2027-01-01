@@ -4414,3 +4414,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause of the scene selector becoming unusable: selector options still stored numeric indexes while the change handler/reset path had been changed to expect stable scene IDs. Reset also wrote the numeric index back into the selector, leaving the selected value and active scene ID out of sync.
 - Changed Scene Bible option values to stable scene IDs, changed the selector handler to pass that ID directly, and made reset synchronize the control to `sceneIds[scene]`. Added a regression test for stable option values and synchronization.
 - Commit `17238e39`. Browser validation and deployment pending.
+
+
+## Scene Lab scene-aware loading parity — 1 Jan 2027
+
+- Scene Lab previously instantiated every scene background image at startup and launched walkability-mask loads for every scene concurrently. This diverged from Production's `collectSceneArtwork()` / `ensureSceneAssetsReady()` strategy.
+- Replaced eager background creation with a lazy per-scene background cache. Added `ensureLabSceneReady(sceneId)` with in-flight request deduplication and a ready cache; it prepares only the selected scene background, its walkability mask, enabled NPC sprite assets and scene-specific bump/scooter/state visual layers. Scene changes and initial selection call the same preparation path. Revisits reuse cached assets.
+- The active Scene Lab reset implementation now invokes scene preparation. Existing static authored polygon navigation remains the fallback if a scene has no mask or mask loading fails, matching Production behaviour.
+- Regression test added in `tests/npc-placer.test.mjs`. Commits: `d8e0f26d` and `3d9c99af`; latest Scene Lab script syntax check passed. Pages deployment and browser cold-cache performance verification pending.
