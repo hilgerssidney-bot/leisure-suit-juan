@@ -4341,3 +4341,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Canonical interior spawn remains `x:735, y:395, facing:left`. The game and Scene Lab both use the same actor runtime and depth scaling for this NPC.
 - The production game loaded `data/scenes/scenes.js` without a cache-busting version, while Scene Lab retained an old `20261220` query string. Bumped both hosts to `20270101-begona-placement-sync` so stale cached scene data cannot leave Begoña at an older spawn position.
 - No extra coordinate compensation was applied; avoid shifting Begoña again until the refreshed production and Scene Lab renderings are compared.
+
+
+## Production / Scene Lab NPC scale parity correction — 1 Jan 2027
+
+- Root cause found in `js/scene/runtime-scene-actors.js`: Scene Lab calls `drawActor()`, which honored `scale.useSceneNpcScale === false`; Production calls `drawDepthSorted()`, which ignored that override and always multiplied by `scene.depth.npcScaleMultiplier`. This meant an authored NPC scale override could render differently between the two hosts even with identical canonical scene coordinates and sprite assets.
+- Fixed `drawDepthSorted()` and `hitTest()` to use the same override rule as `drawActor()`. This aligns visible actor size and clickable bounds across both render paths. Shared foreground mask ordering remains handled by `drawMaskOrderedActors()` in both hosts.
+- Added regression test proving the direct Scene Lab renderer, Production depth-sorted renderer and hit-test bounds use the same authored scale when a scene multiplier is present.
+- Begoña remains at canonical `(735,395)` with authored height `260` and `useSceneNpcScale:false`. No further positional compensation was made.
+- Runtime fix commit `75fdc471`; regression test commit `2b27d156`. Browser visual QA and deployment confirmation remain required.
