@@ -4696,3 +4696,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression coverage for draft-vs-published timestamp precedence.
 - Commits: `1316a1bce76a007ed74d5d81a5ce3a4f184811aa` and `91ae2a41d82289106c5ad2547b9fed8db3df0470`.
 - Deployment and automated validation pending; do not report as fixed until tests and production reload confirm it.
+
+
+## Scene Lab: drag initially hidden NPCs — 1 Jan 2027
+
+- Root cause: NPC canvas drag candidates were filtered with `!item.hidden`, so actors authored hidden (including Juan's terrace-seat actor) could not be selected or dragged until made visible via the separate visibility checkbox.
+- Scene Lab now includes the currently selected actor in drag hit-testing even when hidden. Clicking/dragging its authored hit region reveals it in the editor and enables normal drag/save behaviour; runtime and scene definition visibility are both updated.
+- Regression test added in `tests/npc-placer.test.mjs`.
+- Commits: `66be3e7a725a006bef2f65d7f24a7c693fdda548`, test `0672b4f0f9815892995dddb98b9849368e167851`.
+- Validation/deployment pending at time of handoff.
