@@ -164,7 +164,7 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   if(Array.isArray(published.characters)){const placements=new Map(published.characters.map(item=>[item.id,item]));live.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};if(placement?.hidden!==undefined)actor.hidden=placement.hidden;});}
   return def.id;
  }catch(error){console.warn('Published scene data fallback for '+def.id+':',error?.message||error);return null;}
-})).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length)console.info('Published gameplay scene data loaded:',loaded.join(', '));return loaded;});
+})).then(ids=>{const loaded=ids.filter(Boolean);if(loaded.length){for(const id of loaded)runtimeSceneActors.reset(id);console.info('Published gameplay scene data loaded and NPC actor caches refreshed:',loaded.join(', '));}return loaded;});
 
 const navigator=new LSJNavigation.SceneNavigator({cellSize:12,actorRadius:12});
 
