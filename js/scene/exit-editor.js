@@ -87,6 +87,7 @@
     }
     persistLocalOnly(){try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));return true}catch{return false}}
     queueCloudSave(){if(!this.cloudReady)return;clearTimeout(this.cloudTimer);this.cloudStatus('Saving '+this.scene.name+' to cloud…');const sceneId=this.scene.id;this.cloudTimer=setTimeout(async()=>{if(!this.scene||this.scene.id!==sceneId)return;try{const result=await this.cloudRequest('PUT');if(!result.ok)throw new Error(result.error);this.cloudStatus('Cloud saved · '+sceneId);}catch(error){this.cloudStatus('Cloud save failed · '+error.message);}},500);}
+    setOverlayVisible(visible){this.overlay.style.display=visible?'block':'none';}
     setScene(id){
       this.scene=this.scenes.find(s=>s.id===id)||this.scenes[0];
       if(!Array.isArray(this.scene.exits))this.scene.exits=[];
