@@ -4199,3 +4199,12 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - User reported Juan rendering behind the Cervecería bar. Scoped render-order change in `index.html`: on `cerveceria-101-interior`, redraw the bar foreground before depth-sorted actors/player, so Juan is rendered on the top layer; other scenes retain their existing foreground order. To preserve Begoña behind the bar, added an actor clip ending at y=250 to her scene definition, so only her upper body renders above the bar foreground. Commits `9ab90f39` and `a0932fdb`. Needs visual QA with Juan walking across the scene and Begoña visible behind the counter.
 
 - Latest Cervecería screenshot shows Juan correctly on top but Begoña also appearing in front of the bar. Corrected render pipeline in `index.html`: render depth-sorted actors/player first, redraw the bar foreground over them, then redraw Juan alone on top for this scene. This gives Begoña the bar occlusion while preserving Juan as top layer. Other scenes retain their existing render order. Commit `835806ed`; visual QA pending.
+
+## Shared scene layering system — 1 Jan 2027
+
+- Replaced Cervecería's special-case Juan redraw with scene-authored ordered render passes. `js/scene/runtime-scene-actors.js` now filters depth-sorted actors/player/props by an optional layer ID while preserving footY sorting.
+- Cervecería 101 Interior declares three passes: `behind-counter` actors, `counter-foreground` background occlusion redraw, then `customer-side` actors. Begoña is assigned to `behind-counter`; Juan and future stool customers default to `customer-side`.
+- Removed Begoña's individual clip. Her full sprite is rendered behind the foreground counter mask, so the actual background bar pixels determine the visible top edge and hide her lower body. This should eliminate the artificial crop/gap caused by matching a character clip to an approximate counter coordinate.
+- Production and Scene Lab now read the same scene pass definitions. Scenes without authored passes retain their existing render path.
+- Added `tests/scene-layering.test.mjs` and wired it into `.github/workflows/validate-scene-lab.yml`.
+- Commits in this layering slice: actor layer filtering `b79e4928`; scene definition `76d70325`; Production passes `7d5ce22e`; Scene Lab passes `1716eb91` and surface correction `50be3df9`; regression test `b8b6e6ac`; CI wiring `3492320e`. Runtime/browser QA and workflow results still need confirmation.
