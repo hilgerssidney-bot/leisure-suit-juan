@@ -12,8 +12,7 @@ test('Scene Lab loads an interactive polygon mask editor and draws its overlay',
  assert.match(lab,/scene-mask-editor\.js/);
  assert.match(lab,/new LSJSceneMaskEditor\.SceneMaskEditor/);
  assert.match(lab,/sceneMaskEditor\.draw\(ctx\)/);
- assert.match(lab,/const actorLayerAt=\(actor\)=>/);
- assert.match(lab,/layer:actorLayerAt\(actor\)/);
+ assert.match(lab,/drawMaskOrderedActors/);
  assert.match(editor,/pointerdown/);
  assert.match(editor,/pointermove/);
  assert.match(editor,/canvas\.addEventListener\('click',[\s\S]*?if\(!this\.enabled\)return/);
@@ -23,17 +22,15 @@ test('Scene Lab loads an interactive polygon mask editor and draws its overlay',
  assert.match(editor,/MOVE DOWN/);
 });
 
-test('mask editor supports foreground masks and actor layer zones',()=>{
+test('mask editor assigns each NPC in front of or behind each foreground mask',()=>{
  assert.match(editor,/foregroundOcclusion/);
- assert.match(editor,/actorLayerZones/);
- assert.match(editor,/Actor layer zone/);
+ assert.match(editor,/NPC ORDER FOR THIS MASK/);
+ assert.match(editor,/actorOrder/);
+ assert.match(editor,/IN FRONT/);
+ assert.match(editor,/BEHIND/);
+ assert.doesNotMatch(editor,/Actor layer zone/);
  assert.match(editor,/Click an edge to insert a vertex/);
  assert.match(editor,/Click a vertex to remove it/);
- assert.match(editor,/id="mask-actor"/);
- assert.match(editor,/id="mask-layer"/);
- assert.match(editor,/BEHIND FOREGROUND/);
- assert.match(editor,/IN FRONT OF FOREGROUND/);
- assert.match(editor,/refreshAssignmentOptions/);
 });
 
 test('mask and layer data are saved, loaded and verified through the central scene publish path',()=>{
@@ -46,7 +43,7 @@ test('mask and layer data are saved, loaded and verified through the central sce
  assert.match(worker,/foregroundOcclusion:payload\.foregroundOcclusion/);
  assert.match(worker,/layering:payload\.layering/);
  assert.match(game,/live\.foregroundOcclusion=published\.foregroundOcclusion/);
- assert.match(game,/live\.layering=published\.layering/);
+ assert.match(game,/drawMaskOrderedActors/);
 });
 
 test('Cerveceria bar foreground mask stays on the counter footprint',()=>{
