@@ -121,3 +121,10 @@ test('Scene Lab logs and verifies exact NPC coordinates in saved draft and live 
  assert.match(lab,/LIVE NPC PLACEMENT MISMATCH/);
  assert.match(lab,/expectedNpcPlacements/);
 });
+
+test('NPC Placer drag hit area does not depend on runtime actor hitTest or loaded image dimensions',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/const sceneScale=characterScale\(actor\.y\),height=\(selected\.scale\?\.height\|\|100\)/);
+ assert.match(lab,/image\?\.naturalWidth&&image\?\.naturalHeight/);
+ assert.doesNotMatch(lab,/const p=sceneCanvasPoint\(e\),hit=runtimeSceneActors\.hitTest/);
+});
