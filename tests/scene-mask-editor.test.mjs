@@ -9,8 +9,10 @@ const game=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
 
 test('Scene Lab loads an interactive polygon mask editor and draws its overlay',()=>{
- assert.match(lab,/scene-mask-editor\.js/);
- assert.match(lab,/new LSJSceneMaskEditor\.SceneMaskEditor/);
+ assert.match(lab,/class SceneMaskEditor/);
+ assert.match(lab,/root\.LSJSceneMaskEditor=\{SceneMaskEditor\}/);
+ assert.match(lab,/new window\.LSJSceneMaskEditor\.SceneMaskEditor/);
+ assert.doesNotMatch(lab,/<script src="js\/scene\/scene-mask-editor\.js/);
  assert.match(lab,/sceneMaskEditor\.draw\(ctx\)/);
  assert.match(lab,/drawMaskOrderedActors/);
  assert.match(editor,/pointerdown/);
