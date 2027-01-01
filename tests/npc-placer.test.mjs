@@ -54,3 +54,10 @@ test('NPC Placer refreshes after asynchronous scene draft hydration',()=>{
  assert.match(lab,/const loadHotspotDraftForCurrentScene=async\(\)=>\{const sceneId=sceneIds\[scene\]/);
  assert.match(lab,/await loadSceneHotspotDraft\(sceneId\);if\(sceneIds\[scene\]===sceneId\)refreshNpcPlacer\(null,sceneId\)/);
 });
+
+test('Scene selector resets active scene before starting NPC draft hydration',()=>{
+ const lab=read('scene-lab.html');
+ assert.doesNotMatch(lab,/labSceneSelect\.addEventListener\('change',loadHotspotDraftForCurrentScene\)/);
+ assert.match(lab,/labSceneSelect\.addEventListener\('change',\(\)=>\{const requestedScene=Number\(labSceneSelect\.value\);resetLabScene\(requestedScene\);sceneMaskEditor\.refresh\(\);\}\)/);
+ assert.match(lab,/finally\{if\(sceneIds\[scene\]===sceneId\)refreshNpcPlacer\(null,sceneId\);\}/);
+});
