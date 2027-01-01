@@ -393,14 +393,17 @@ function showBegonaDreamLook(){
  const startScroll=()=>{
   if(scrollStarted)return;scrollStarted=true;
   requestAnimationFrame(()=>{
+   begonaDreamScroll.style.overflowY='auto';
    const maxScroll=Math.max(0,begonaDreamScroll.scrollHeight-begonaDreamScroll.clientHeight);
-   begonaDreamScroll.scrollTop=0;
+   begonaDreamScroll.scrollTop=maxScroll;
+   void begonaDreamScroll.scrollTop;
+   begonaDreamScroll.style.overflowY='hidden';
    const start=performance.now(),duration=10000;
    const animate=now=>{
     if(begonaDreamOverlay.hidden)return;
     const progress=Math.min(1,(now-start)/duration);
     const eased=progress<.5?4*progress*progress*progress:1-Math.pow(-2*progress+2,3)/2;
-    begonaDreamScroll.scrollTop=maxScroll*eased;
+    begonaDreamScroll.scrollTop=maxScroll*(1-eased);
     if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
     begonaDreamFrame=0;
     begonaDreamCloseTimer=window.setTimeout(closeBegonaDreamLook,2000);
