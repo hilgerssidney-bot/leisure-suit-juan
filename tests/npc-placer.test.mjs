@@ -208,3 +208,10 @@ test('Every Scene Lab draft loader copy hydrates the published NPC snapshot and 
   assert.match(loader,/refreshNpcPlacer\(null,sceneId\)/);
  }
 });
+
+test('NPC canvas dragging uses the actual rendered idle frame bounds with a small forgiving hit margin',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/image=\[\.\.\.\(actor\.idleFrames\|\|\[\]\),actor\.idle\]\.find\(frame=>frame\?\.complete&&frame\.naturalWidth>0&&frame\.naturalHeight>0\)/);
+ assert.match(lab,/hitPadding=Math\.max\(12,height\*\.12\)/);
+ assert.match(lab,/hitLeft=left-hitPadding,hitRight=left\+width\+hitPadding/);
+});
