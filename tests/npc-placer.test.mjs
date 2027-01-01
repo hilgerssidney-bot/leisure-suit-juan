@@ -186,6 +186,13 @@ test('Begoña reaches the interior doorway and starts the exterior walk beside t
  for(const host of [game,lab]){assert.ok(host.includes(interior));assert.ok(host.includes(exterior));}
 });
 
+test('NPC draft and live publish verification compare and report height as well as foot position',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/height:item\\.scale\\?\\.height\\?\\?100/);
+ assert.match(lab,/height:item\\.scale\\?\\.height\\|\\|100/);
+ assert.match(lab,/height:verifiedSelected\\.scale/);
+});
+
 test('Scene Lab reloads the newest NPC snapshot so a newer draft height is not overwritten by stale published data',()=>{
  const lab=read('scene-lab.html');
  assert.match(lab,/draftNpcTime=Date\\.parse\\(result\\.draft\\?\\.updatedAt\\|\\|''\\)\\|\\|0/);
