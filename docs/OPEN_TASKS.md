@@ -1177,3 +1177,17 @@ Last reconciled: 2026-12-27
 - Production and Scene Lab use the shared drawMaskOrderedActors renderer, which topologically orders NPCs and foreground masks from their per-mask assignments. Juan remains drawn after the mask stack in scenes using foreground masks.
 - Cervecería 101 Interior Begoña is assigned behind both existing masks (beer-draft and bar-front). Their geometry is unchanged. The obsolete Cervecería actorLayerZones entry and render-pass configuration were removed.
 - Regression tests updated for per-mask assignments. Browser QA and CI/deployment are still required; do not call this live or visually verified until both complete.
+
+
+## Begoña NPC-013 animation production — 1 Jan 2027
+
+- [x] Approved Begoña master image saved and documented as the mirrored idle source; runtime mirror is the intended left/right idle handling. This is one master pose, not a completed multi-frame idle cycle.
+- [x] Dedicated speaker portrait uploaded and wired to Begoña's sprite.portrait path; portrait integration is separate from animation production.
+- [ ] Audit the actual uploaded Begoña idle master, stylesheet and available animation assets, including exact dimensions, alpha, asset URLs and renderer canvas/foot-anchor requirements. Do not infer the upload asset exists in GitHub just because Upload Manager processed it.
+- [ ] Record Begoña's per-animation registered canvas and foot baseline using the NPC asset production standard and approx. 180% on-screen-height source-detail target.
+- [ ] Establish which animation to produce first and its intended action/direction/timing/frame count with the user. Do not invent a walk route, service animation or cycle timing.
+- [ ] Produce one source-locked proof frame using the approved master as direct visual reference; preserve face, proportions, outfit, stockings, heels, apron, colours and painterly rendering. Obtain explicit user approval before producing the remaining frames.
+- [ ] After proof approval, produce individual transparent RGBA PNG frames on one common canvas, with consistent foot baseline, scale, lighting and clean alpha edges. Test against light and dark backgrounds.
+- [ ] Package approved frames in an image-only ZIP using exact canonical assets/characters/begona/... paths; inspect archive contents, dimensions and alpha before delivery.
+- [ ] Verify Upload Manager import, live asset URL, runtime mapping and in-game animation independently. Test idle mirroring, frame timing, floor contact, bar occlusion and Scene Lab/Production parity.
+- [ ] Keep existing per-mask assignments and polygon geometry unchanged throughout animation work. Do not alter scene mask settings as part of character animation.
