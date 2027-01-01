@@ -213,6 +213,7 @@ test('Every Scene Lab draft loader copy hydrates the published NPC snapshot and 
  for(const loader of loaders){
   assert.match(loader,/savedNpcSource='live gameplay';savedNpcPlacements=publishedResult\.published\.characters/);
   assert.match(loader,/runtimeSceneActors\.reset\(sceneId\)/);
+  assert.match(loader,/if\(placement\?\.scale\)actor\.scale=\{\.\.\.\(actor\.scale\|\|\{\}\),\.\.\.placement\.scale\}/);
   assert.match(loader,/refreshNpcPlacer\(null,sceneId\)/);
  }
 });
