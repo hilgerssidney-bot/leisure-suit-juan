@@ -89,6 +89,22 @@ test('NPC interaction points keep a comfortable conversation distance',()=>{
  scene.characters[0].roaming.enabled=true;
 });
 
+test('NPCs can override default conversation approach points with authored side positions',()=>{
+ const begonaScene={id:'begona-test',size:{width:960,height:540},depth:{npcScaleMultiplier:1},characters:[{id:'begona',enabled:true,spawn:{x:735,y:395,facing:'left'},interactionPoints:[{x:665,y:410},{x:805,y:410}],roaming:{enabled:false},sprite:{idle:'begona.png'},scale:{height:260}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='begona-test'?begonaScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const hit=actors.hitTest('begona-test',735,300,()=>1);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.x),[665,805]);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.y),[410,410]);
+ assert.ok(hit.interactionPoints.every(point=>Math.abs(point.x-735)<90),'authored approach points bring Juan closer while keeping him to either side');
+});
+ scene.characters[0].roaming.enabled=false;
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:registry,assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const hit=actors.hitTest('room',50,40,()=>1);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.x),[-40,140]);
+ assert.deepEqual(Array.from(hit.interactionPoints,p=>p.y),[50,50]);
+ scene.characters[0].roaming.enabled=true;
+});
+
 
 test('MariCarmen can switch to her prepared glamour walk cycle',()=>{
  const glamourScene={id:'garden',size:{width:960,height:540},depth:{npcScaleMultiplier:1},walkable:[{points:[{x:0,y:0},{x:960,y:0},{x:960,y:540},{x:0,y:540}]}],characters:[{id:'maricarmen',enabled:true,spawn:{x:430,y:390,facing:'right'},roaming:{enabled:false},sprite:{idle:'garden-idle.png',idleFrames:['garden-01.png'],glamourIdle:'glamour-idle.png',glamourWalkFrames:{right:['glamour-r1.png','glamour-r2.png'],left:['glamour-l1.png','glamour-l2.png']}},scale:{height:246}}]};
