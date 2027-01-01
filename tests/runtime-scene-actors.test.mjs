@@ -271,3 +271,15 @@ test('authored NPC scale override is identical in direct preview, depth-sorted g
  assert.equal(preview.calls[0][4],260*.82,'explicit NPC scale override must bypass the scene multiplier');
  assert.equal(actors.hitTest('scale-sync',200,200-100,()=>.82)?.id,'begona','hit target must use the same rendered scale');
 });
+
+test('production depth sorting and Scene Lab actor rendering share identical NPC placement and scale math',()=>{
+ const parityScene={id:'parity',size:{width:960,height:540},depth:{npcScaleMultiplier:1.15,scaleByFootY:[{y:0,scale:.8},{y:540,scale:1.1}]},characters:[{id:'begona',enabled:true,spawn:{x:420,y:410,facing:'left'},roaming:{enabled:false},sprite:{idle:'begona-idle.png'},scale:{height:260,multiplier:1.05}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='parity'?parityScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const makeContext=()=>{const calls=[];return {calls,ctx:{save(){},restore(){},translate(){},scale(){},drawImage:(...args)=>calls.push(args)}}};
+ const lab=makeContext(),game=makeContext();
+ actors.drawActor(lab.ctx,'parity','begona',footY=>.9,1000);
+ actors.drawDepthSorted(game.ctx,'parity',footY=>.9,1000,null,null,null);
+ assert.equal(lab.calls.length,game.calls.length);
+ assert.deepEqual(Array.from(game.calls[0].slice(1)),Array.from(lab.calls[0].slice(1)));
+ assert.equal(game.calls[0][0].src,lab.calls[0][0].src);
+});
