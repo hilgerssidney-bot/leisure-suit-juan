@@ -159,3 +159,10 @@ test('Scene Lab refresh hydrates NPC placement from the newest draft or publishe
  assert.match(lab,/savedNpcPlacements=publishedResult\.published\.characters/);
  assert.match(lab,/Loaded '\+savedNpcSource\+' NPC placements/);
 });
+
+test('Begoña walks horizontally behind the bar before turning down to the terrace exit in both hosts',()=>{
+ const game=read('index.html'),lab=read('scene-lab.html');
+ const route="runtimeSceneActors.walkTo(source,'begona',performance.now(),[{x:205,y:actor.y},{x:205,y:415}],()=>{";
+ assert.ok(game.includes(route));
+ assert.ok(lab.includes(route));
+});
