@@ -165,7 +165,17 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/ferri-shop-ledger.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/avoid-editor.js?v=20261227-collision-editor"></script>
-<script src="js/scene/scene-mask-editor.js?v=20270101-mask-editor-fix2"></script>
+<script src="js/scene/scene-mask-editor.js?v=20270101-mask-editor-fix3"></script>
+<script>
+/* Fail-safe: a missing optional mask editor must never take down the entire Scene Lab. */
+if(!window.LSJSceneMaskEditor?.SceneMaskEditor){
+ console.error('Scene Mask Editor failed to load; continuing with mask editing disabled.');
+ window.LSJSceneMaskEditor={SceneMaskEditor:class{
+  constructor(){this.panel=document.createElement('section');this.panel.id='scene-mask-editor-fallback';this.panel.style.cssText='margin-top:8px;padding:10px;border:1px solid #a66;background:#24182f;color:#f3e4c4;font:12px Georgia';this.panel.textContent='MASK & OCCLUSION EDITOR UNAVAILABLE · The editor script did not load. Scene Lab remains available; refresh to retry.';document.querySelector('#lab-tools')?.insertAdjacentElement('afterend',this.panel);}
+  refresh(){} setVisible(){} draw(){}
+ }};
+}
+</script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
@@ -443,7 +453,17 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/ferri-shop-ledger.js"></script>
 <script src="js/scene/exit-editor.js"></script>
 <script src="js/scene/avoid-editor.js?v=20261227-collision-editor"></script>
-<script src="js/scene/scene-mask-editor.js?v=20270101-mask-editor-fix2"></script>
+<script src="js/scene/scene-mask-editor.js?v=20270101-mask-editor-fix3"></script>
+<script>
+/* Fail-safe: a missing optional mask editor must never take down the entire Scene Lab. */
+if(!window.LSJSceneMaskEditor?.SceneMaskEditor){
+ console.error('Scene Mask Editor failed to load; continuing with mask editing disabled.');
+ window.LSJSceneMaskEditor={SceneMaskEditor:class{
+  constructor(){this.panel=document.createElement('section');this.panel.id='scene-mask-editor-fallback';this.panel.style.cssText='margin-top:8px;padding:10px;border:1px solid #a66;background:#24182f;color:#f3e4c4;font:12px Georgia';this.panel.textContent='MASK & OCCLUSION EDITOR UNAVAILABLE · The editor script did not load. Scene Lab remains available; refresh to retry.';document.querySelector('#lab-tools')?.insertAdjacentElement('afterend',this.panel);}
+  refresh(){} setVisible(){} draw(){}
+ }};
+}
+</script>
 <script src="js/scene/scene-travel-editor.js"></script>
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
