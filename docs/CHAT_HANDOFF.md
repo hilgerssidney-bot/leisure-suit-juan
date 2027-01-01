@@ -4668,3 +4668,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Correct path for this asset in future/rebuilt ZIPs: `assets/characters/rosa/dreamquest/NPC-009_Rosa_Dreamquest_v6.png`.
 - Rebuild ZIPs with the full project-relative path, then reopen and inspect every archive member before delivery. Keep the image-only rule: one PNG, no manifest/readme/metadata.
 - Do not repeat root-level PNG packaging for Dreamquest or other NPC assets. Follow §6 and §10 of `docs/NPC_ASSET_PRODUCTION_STANDARD.md`.
+
+
+## Seated Juan transparent half-resolution asset — 1 Jan 2027
+
+- User uploaded the corrected asset package containing `assets/characters/juan/cerveceria-101/juan-101-seated-right-stool-v03.png` (512×768 RGBA, transparent).
+- Updated the canonical `juan-right-stool` scene actor to reference v03 and retained its in-game render height at 260px. The prior 130px edit was a misunderstanding: the user intended the source image dimensions to be halved, not the in-game actor scale.
+- Source commit: `ebee02d760cc86e89b68e3ff04564eef8b4087dd`.
+- Pending: verify the uploaded asset is served at the canonical path in Production, deploy the source change directly to Production, then visually test the seated sprite's scale, alpha edges and stool alignment in Cervecería 101.
