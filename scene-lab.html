@@ -324,7 +324,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
    let verified={};try{verified=await verifyResponse.json()}catch{}
    if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
-   if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[])||(def.scooter?.present&&JSON.stringify(verified.draft?.scooter)!==JSON.stringify(def.scooter)))throw new Error('Cloudflare accepted the save but scene geometry read-back does not match. Draft not verified.');
+   if(!verified.exists||JSON.stringify(verified.draft?.hotspots||[])!==JSON.stringify(def.hotspots||[])||JSON.stringify(verified.draft?.foregroundOcclusion||[])!==JSON.stringify(def.foregroundOcclusion||[])||JSON.stringify(verified.draft?.layering||null)!==JSON.stringify(def.layering||null)||(def.scooter?.present&&JSON.stringify(verified.draft?.scooter)!==JSON.stringify(def.scooter)))throw new Error('Cloudflare accepted the save but scene geometry read-back does not match. Draft not verified.');
    scenePublishStatus('Verified in Cloudflare · '+def.name+' · '+(verified.draft.hotspots||[]).length+' hotspots'+(def.scooter?.present?' · scooter '+Math.round(def.scooter.position.x)+', '+Math.round(def.scooter.position.y):'')+'.');
   }catch(error){scenePublishStatus('Cloud autosave failed · '+error.message);}
   finally{sceneDraftBusy=false;if(sceneDraftQueued){sceneDraftQueued=false;scheduleSceneDraftAutosave();}}
