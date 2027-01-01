@@ -4320,3 +4320,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The Begoña interaction now uses the existing dialogue overlay in both Production and Scene Lab. First Juan's line appears with Continue: “My friend outside wants to order a drink.” After Continue, Begoña replies: “All right. I'll go and take his order.” Her walk does not begin until the player clicks Continue on her reply.
 - The previous automatic timeout has been removed. The same interior doorway → exterior terrace table movement remains unchanged after the second Continue.
 - JavaScript syntax validation passed for all Production script blocks. Scene Lab contains a non-JavaScript/template script block; its executable JavaScript blocks other than that template were previously syntax checked, and the dialogue branch has matching structure. Deployment verification is pending.
+
+
+## Begoña position and Scene Lab background selection — 1 Jan 2027
+
+- Moved Begoña's interior bar spawn from `(735,415)` to `(735,405)`, exactly 10 scene pixels higher. No bar mask or geometry changed.
+- Fixed Scene Lab background lookup to use canonical scene IDs rather than assuming the filtered Scene Bible selector index matches the original `LSJSceneData` array index. Background cache is now a Map keyed by scene ID, and the canvas draws the image for the selected scene ID. This addresses scene changes showing the wrong/missing background when the selectable scene list is filtered/reordered.
+- Updated both background-cache declarations present in Scene Lab so the two editor script contexts remain consistent.
+- Commits: scene data `a4c48b45`; Scene Lab `d25d694b`. Browser verification of switching several scenes and Begoña's visual bar placement remains required.
