@@ -4387,3 +4387,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Scene changes through the scene selector still refresh after `resetLabScene` updates the active scene; doorway transitions now refresh the NPC list too. Added regression coverage asserting scene-scoped choices and absence of the stale global helper calls.
 - Bóbi and Nigel remain authored in the bedroom, living room and garden where the scene definitions explicitly include them. They should not appear in the NPC Placer for scenes whose `characters` arrays do not include them. No canonical scene NPC roster was altered.
 - Code commit `a3a90061`; regression test commit `2576fa11`. Syntax check passed; validation and Pages deployment pending.
+
+
+## NPC Placer empty-list fix — 1 Jan 2027
+
+- Root cause: the placer was resolving its active scene through the SceneRegistry and filtering out any character without a truthy sprite object. The first implementation also did not run an initial refresh during page startup, so the list could remain empty until a scene reset.
+- Fixed lookup to use the canonical `LSJSceneData` record for the active scene ID, list all enabled characters with a spawn (sprite availability is not a criterion for placement), and run an initial refresh on startup. Scene changes continue to refresh via `resetLabScene`.
+- Added regression assertions for initial population and direct canonical scene lookup. Scene Lab inline JavaScript syntax check passed; automated test and Pages deployment pending.
