@@ -192,6 +192,18 @@ test('NPC draft and live publish verification compare and report height as well 
  assert.equal((lab.match(/height:item\\.scale\\?\\.height\\?\\?100/g)||[]).length,3);
 });
 
+test('Juan standing up at the terrace sends Begoña back inside to her bar spawn',()=>{
+ const game=read('index.html'),scenes=read('data/scenes/scenes.js');
+ const start=game.indexOf("if(sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table'");
+ const end=game.indexOf("if(sceneIds[scene]==='cerveceria-101-interior'&&hit?.id==='cerveceria-bar-stools'",start);
+ const handler=game.slice(start,end);
+ assert.match(scenes,/id:"begona-terrace-return",actorId:"begona",trigger:"juan-stands-up",waypoints:/);
+ assert.match(handler,/route=>route\.id==='begona-terrace-return'/);
+ assert.match(handler,/runtimeSceneActors\.walkTo\(exteriorId,'begona',[\s\S]*?finishReturn\)/);
+ assert.match(handler,/runtimeSceneActors\.setHidden\(exteriorId,'begona',true\)/);
+ assert.match(handler,/runtimeSceneActors\.setPosition\(interiorId,'begona',\{x:interiorBegona\.def\.spawn\.x,y:interiorBegona\.def\.spawn\.y/);
+ assert.match(handler,/runtimeSceneActors\.setHidden\(interiorId,'begona',false\)/);
+});
 test('Begoña terrace choreography consumes canonical editable scripted routes',()=>{
  const game=read('index.html'),scenes=read('data/scenes/scenes.js'),lab=read('scene-lab.html'),worker=read('worker.js');
  assert.match(scenes,/id:"begona-terrace-exit",actorId:"begona",trigger:"talk",waypoints:/);
