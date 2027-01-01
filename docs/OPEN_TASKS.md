@@ -1193,3 +1193,5 @@ Last reconciled: 2026-12-27
 - [ ] Keep existing per-mask assignments and polygon geometry unchanged throughout animation work. Do not alter scene mask settings as part of character animation.
 
 - [ ] Browser-test Begoña's bar-to-terrace movement in both Production and Scene Lab, including foot/depth anchoring, walk-cycle playback, table arrival, scene re-entry and save/load. Confirm the actor does not pop, duplicate or remain stranded.
+
+- [ ] Browser QA: switch repeatedly between scenes in Scene Lab and confirm each selected scene's own background artwork loads, including scenes later in the filtered Scene Bible list. Confirm Begoña's interior spawn is 10 px higher behind the bar.
