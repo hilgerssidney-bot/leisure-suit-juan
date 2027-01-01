@@ -244,3 +244,15 @@ test('NPC placer selection zone accommodates tall or differently framed NPC artw
  assert.match(lab,/hitWidth=Math\.max\(width,150\),hitLeft=actor\.x-hitWidth\/2-35,hitRight=actor\.x\+hitWidth\/2\+35,hitTop=actor\.y-Math\.max\(height,360\)-35,hitBottom=actor\.y\+35/);
  assert.match(lab,/\.sort\(\(a,b\)=>\(a\.actor\.def\.id===selectedId\?-100000:0\)\+a\.distance-/);
 });
+
+
+test('Juan can sit at and stand from the right-hand Cerveceria 101 exterior terrace chair',()=>{
+ const game=read('index.html'),scenes=read('data/scenes/scenes.js');
+ assert.match(scenes,/id:"juan-terrace-seat",name:"Juan \(seated at terrace table\)",enabled:true,hidden:true,spawn:\{x:395,y:465,facing:"left"\}/);
+ assert.match(scenes,/assets\/characters\/juan\/cerveceria-101\/juan-101-seated-right-stool-v03\.png/);
+ assert.match(game,/sceneIds\[scene\]==='cerveceria-101-exterior'&&hit\?\.id==='cerveceria-meeting-table'&&verb==='USE'/);
+ assert.match(game,/juanSeatedAtTerrace=true/);
+ assert.match(game,/setHidden\(sceneIds\[scene\],'juan-terrace-seat',false\)/);
+ assert.match(game,/if\(juanSeatedAtBar\|\|juanSeatedAtTerrace\)return/);
+ assert.match(game,/juanSeatedAtTerrace=false/);
+});
