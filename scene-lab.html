@@ -1014,8 +1014,9 @@ if(walking&&path.length){let p=path[0],dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(
   }
  }
 
+ const actorLayerAt=(actor)=>{const layering=sceneDef.layering||{},inside=(p,poly)=>{if(!Array.isArray(poly?.points)||poly.points.length<3)return false;let hit=false;for(let i=0,j=poly.points.length-1;i<poly.points.length;j=i++){const a=poly.points[i],b=poly.points[j];if(((a.y>p.y)!==(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))hit=!hit;}return hit;};for(const zone of layering.actorLayerZones||[])if(zone.actorId===actor.def.id&&inside({x:actor.x,y:actor.y},zone))return zone.layerId;return actor.def.renderLayer||layering.defaultActorLayer||"world";};
  for(const actor of runtimeSceneActors.load(sceneId).filter(actor=>!actor.hidden)){
-  actors.push({footY:actor.y,layer:actor.def.renderLayer||sceneDef.layering?.defaultActorLayer||"world",draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
+  actors.push({footY:actor.y,layer:actorLayerAt(actor),draw(){runtimeSceneActors.drawActor(ctx,sceneId,actor.def.id,characterScale,now);}});
  }
  const readyWalkFrames=walkFrames.filter(image=>image.complete&&image.naturalWidth>0&&image.naturalHeight>0);
  const walkIndex=readyWalkFrames.length?Math.floor(now/WALK_FRAME_MS)%readyWalkFrames.length:0;
