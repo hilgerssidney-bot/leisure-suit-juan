@@ -4422,3 +4422,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Replaced eager background creation with a lazy per-scene background cache. Added `ensureLabSceneReady(sceneId)` with in-flight request deduplication and a ready cache; it prepares only the selected scene background, its walkability mask, enabled NPC sprite assets and scene-specific bump/scooter/state visual layers. Scene changes and initial selection call the same preparation path. Revisits reuse cached assets.
 - The active Scene Lab reset implementation now invokes scene preparation. Existing static authored polygon navigation remains the fallback if a scene has no mask or mask loading fails, matching Production behaviour.
 - Regression test added in `tests/npc-placer.test.mjs`. Commits: `d8e0f26d` and `3d9c99af`; latest Scene Lab script syntax check passed. Pages deployment and browser cold-cache performance verification pending.
+
+
+## NPC Placer vertical movement correction — 1 Jan 2027
+
+- Root cause: while dragging Begoña upward behind the counter, `RuntimeSceneActors.update()` immediately ran its normal walkable-floor correction and snapped her back down to the nearest walkable point. Horizontal and downward moves stayed within the walkable polygon, which made the fault appear direction-specific.
+- Added a temporary `placementEditing` state during NPC Placer pointer capture. Runtime actor updates now skip floor correction and roaming while this state is active. Pointer-up clears the state before saving; pointer-cancel clears it and restores the original position.
+- This deliberately allows authored NPC foot anchors to be placed behind counters/foreground scenery even when those coordinates are outside Juan's walkable navigation plane. Normal runtime floor correction resumes after drag.
+- Added regression test in `tests/runtime-scene-actors.test.mjs`. Commits: runtime `293bb161`, Scene Lab `454a2c9e`, test `aea8f775`. Syntax and runtime test execution pending.
