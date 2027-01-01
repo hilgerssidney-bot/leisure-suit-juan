@@ -4500,3 +4500,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - User clarified the requested 10px X adjustment was to Begoña's NPC placement, not her walking route. Reverted the unintended walk waypoint change from x=195 to the original x=205 in both Production and Scene Lab.
 - Shifted the authored interior Begoña spawn 10px left from x=735 to x=725, preserving y=395 and facing left. Note: the currently persisted Cloudflare draft/published record may override this source default; the last confirmed live record in chat was x=748.1147540983607, y=374.8907103825137. That persisted record has not been mutated in this code-only change and must be adjusted/published through Scene Lab if it remains authoritative.
 - Added regression test to distinguish NPC placement from walk route. Scene data commit `a7956df0`; Production route revert `5c7cd0eb`; Scene Lab route revert `c3989cf5`; test commit `82a77a5a`. Deployment pending.
+
+
+## Begoña turn point clarified — 1 Jan 2027
+
+- User clarified the request: move the downward turn in Begoña's interior walk 100px earlier toward the exit, not change her NPC spawn position.
+- Restored Begoña's authored interior spawn to x=735,y=395. Changed the two walk waypoints in both Production and Scene Lab from x=205 to x=105, preserving her current Y on the horizontal leg and turning down at y=415. This is exactly 100px earlier along her leftward walk.
+- Regression test updated to assert x=105 route parity and the restored x=735 NPC spawn. Commits: scene data `850ceb06`, Production `e5f70d83`, Scene Lab `c25fbdc3`, test `fa62d8e5`. Deployment pending.
