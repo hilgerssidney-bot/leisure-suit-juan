@@ -4631,3 +4631,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
   - Regression tests: `d5d6ad11cb3a0ff3632f0dcf307ed88fc753c025`
   - Workflow test registration: `75225929202e9b67abe236233fc66c2e1673a3aa`
 - Deployment status: GitHub's configured Cloudflare Worker workflow is manual and defaults to validation-only; its production deployment input must be explicitly enabled. No workflow dispatch/deploy action is available in this session, and no production deployment has been confirmed. Do not treat this as live until the Worker deployment run succeeds and draft/publish round-trip is verified against production.
+
+
+## Dreamquest procedure documented — 1 Jan 2027
+
+- Created `docs/DREAMQUEST_PRODUCTION_AND_GAMEPLAY_PROCEDURE.md`, covering both the visual/asset production workflow and the in-game Dreamquest sequence workflow.
+- Cross-referenced the procedure from `docs/PUZZLE_PLOT_BIBLE.md`.
+- Dreamquest-specific story and implementation facts remain TBD. No premise, trigger, scene order, characters, dialogue, puzzle, flags, outcomes or runtime behaviour were invented.
+- This was a documentation-only change. Dreamquest implementation, deployment and in-game QA are not claimed.
