@@ -200,6 +200,12 @@ test('Scene activation always releases Juan input locks, including already-prepa
  assert.ok(activate,'scene activation callback exists');
  assert.match(activate[0],/sceneTransitionLocked=false;patineteInputLocked=false;/);
 });
+test('Scene exits retry active transition locks and search safe arrivals with smaller actor footprints',()=>{
+ const game=read('index.html');
+ assert.match(game,/\[12,10,8,6\]\.map\(actorRadius=>navigator\.findNearestWalkable\(destination,\{x:entry\.x,y:entry\.y\},\{actorRadius,maxRadius:180\}\)\)\.find\(Boolean\)/);
+ assert.match(game,/if\(sceneTransitionLocked\)\{setTimeout\(completeExit,150\);return\}/);
+ assert.match(game,/Exit transition refused/);
+});
 test('Cervecería 101 exterior has one clear interior entry point on the terrace floor',()=>{
  const scenes=read('data/scenes/scenes.js');
  const game=read('index.html');
