@@ -4887,3 +4887,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added a Scene Lab/gameplay consumer regression assertion for the guard.
 - Commits: `9313559c` (runtime guard), `26e76b1f` (regression assertion).
 - Verification still required: run focused tests and check the new GitHub Actions validation + Pages deployment. Previous validation had 40 failures (367 total, 327 passing); the previous Pages run failed while retrieving the uploaded artifact. Do not claim this fix is live until both workflows succeed. Then inspect the live published Cervecería obstacle snapshot and verify interior ↔ terrace transitions in production gameplay.
+
+## Universal dream reveal duration — 1 Jan 2027
+
+- All character dream-look reveals now use the shared `DREAM_REVEAL_DURATION_MS` setting in `index.html`, set to `7000` milliseconds.
+- Applied to Begoña, MariCarmen and Clara. Their existing fade-in, initial delay, easing, close delay and overlay behavior remain unchanged.
+- Runtime commit: `14f326871612586d34167ce03d34470dc543771a`.
+- GitHub Actions runs were not yet returned when this handoff was updated; verify validation and Pages deployment before claiming the change is live.
