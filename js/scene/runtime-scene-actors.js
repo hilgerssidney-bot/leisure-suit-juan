@@ -137,7 +137,7 @@
    items.forEach(item=>{
     if(item.kind==='player'){drawPlayer();return;}
     if(item.kind==='prop'){drawProp();return;}
-    this.drawActor(ctx,sceneId,actor.def.id,scaleAt,now);
+    this.drawActor(ctx,sceneId,item.actor.def.id,scaleAt,now);
    });
   }
   hitTest(sceneId,mx,my,scaleAt=()=>1){
