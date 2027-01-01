@@ -155,7 +155,7 @@ test('Production refreshes cached NPC actors after asynchronous published scene 
 test('Scene Lab refresh hydrates NPC placement from the newest draft or published snapshot',()=>{
  const lab=read('scene-lab.html');
  assert.match(lab,/let savedNpcSource='draft';let savedNpcPlacements=Array\.isArray\(result\.draft\?\.characters\)/);
- assert.match(lab,/publishedAt>savedNpcTimestamp/);
+ assert.match(lab,/publishedNpcTime>=draftNpcTime/);
  assert.match(lab,/savedNpcPlacements=publishedResult\.published\.characters/);
  assert.match(lab,/Loaded '\+savedNpcSource\+' NPC placements/);
 });
@@ -188,7 +188,7 @@ test('Begoña reaches the interior doorway and starts the exterior walk beside t
 
 test('Scene Lab reloads the newest NPC snapshot so a newer draft height is not overwritten by stale published data',()=>{
  const lab=read('scene-lab.html');
- assert.match(lab,/draftNpcTime=Date\\.parse\\(result\\.draft\\?\\.updatedAt\\|\\|'?'?\\)\\|\\|0/);
+ assert.match(lab,/draftNpcTime=Date\\.parse\\(result\\.draft\\?\\.updatedAt\\|\\|''\\)\\|\\|0/);
  assert.match(lab,/publishedNpcTime>=draftNpcTime/);
  assert.match(lab,/savedNpcPlacements=publishedResult\\.published\\.characters/);
  assert.match(lab,/scale:\\{height:actor\\.scale\\?\\.height\\|\\|100/);
