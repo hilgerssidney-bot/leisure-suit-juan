@@ -26,15 +26,13 @@ test('scene-authored render layers filter actors and player without breaking foo
  assert.deepEqual(calls,['player','front-near']);
 });
 
-test('Cerveceria dynamically layers Begoña behind the counter only while she is in the bar zone',()=>{
+test('Cerveceria assigns Begoña relative to each foreground mask',()=>{
  const scenes=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
  const start=scenes.indexOf('id:"cerveceria-101-interior"');
- const end=scenes.indexOf('\n    }',start);
+ const end=scenes.indexOf('id:"cerveceria-101-exterior"',start);
  const source=scenes.slice(start,end);
- assert.match(source,/actorLayerZones:\[\{actorId:"begona",layerId:"behind-counter"/);
- assert.match(source,/cerveceria-beer-draft",points:\[\{x:105,y:65\},\{x:205,y:65\}/);
- assert.match(source,/playerLayer:"customer-side"/);
- assert.match(source,/cerveceria-bar-front",points:\[\{x:350,y:250\},\{x:875,y:250\}/);
- assert.match(source,/passes:\[\{id:"behind-counter",type:"actors"\},\{id:"counter-foreground",type:"foreground"\},\{id:"customer-side",type:"actors"\}\]/);
- assert.doesNotMatch(source,/clip:\{/);
+ assert.match(source,/id:"cerveceria-beer-draft",actorOrder:\{begona:"behind"\}/);
+ assert.match(source,/id:"cerveceria-bar-front",actorOrder:\{begona:"behind"\}/);
+ assert.doesNotMatch(source,/actorLayerZones/);
+ assert.match(source,/playerLayer/);
 });
