@@ -4778,3 +4778,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added canonical exterior entry point `from-interior` at (510,455), facing left. This matches Begoña's authored exterior arrival anchor and is inside the exterior walk plane.
 - Added regression test confirming the entry point exists in the exterior scene definition. Commits: scene data `12f42bcb`; test `2603a774`.
 - Production deployment and live transition QA pending. Check CI/deploy before reporting fixed.
+
+
+## Scene overlay selector includes exits — 1 Jan 2027
+
+- Added `EXITS` to the Scene Lab SCENE OVERLAY selector.
+- Selecting EXITS displays the current scene's authored exit rectangles; selecting NONE or another overlay hides them. Exit Editor authoring, selection, editing and persistence remain unchanged.
+- Added regression coverage for the selector option, visibility wiring and status label.
+- Source/test commits are recorded in GitHub history. Production deployment and browser QA remain to be confirmed; do not describe the change as live until Pages deployment succeeds and the selector is checked in Scene Lab.
