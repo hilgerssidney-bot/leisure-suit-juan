@@ -4841,3 +4841,13 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression coverage for lock retry and refusal-reason reporting.
 - Runtime commit: `8a2d1a1aa78600967cd99b0bcf62830d9924ae1f`; test commit: `62c456d980853a247ef6972cbf15a5e419b3ba73`.
 - Verify the new on-screen reason before changing entry geometry or pathfinding. The previous generic error is not enough to justify another speculative fix.
+
+
+## Cervecería 101 exterior entry point is not walkable — 1 Jan 2027
+
+- User provided the exact diagnostic: `Terrace transition refused: from-interior entry point is not walkable.`
+- Inspected the canonical exterior scene. It declared `entryPoints` twice in the same object. JavaScript silently discarded the first declaration, leaving the later list as the effective one. The effective `from-interior` point was `{x:485,y:455,facing:"down"}`.
+- Moved the interior arrival point deeper onto the terrace floor to `{x:485,y:495,facing:"down"}`, removed the duplicate declaration, and expanded `transitionToScene`'s nearest-walkable recovery search from 48px to 120px. This also accommodates published obstacle overlays that may make the authored doorway coordinate unavailable.
+- Added regression coverage asserting a single exterior entryPoints declaration, the revised arrival anchor, and the wider safe-entry recovery search.
+- Scene data commit: `1ab42a843273265c1752805cef5fbf276cb0fe12`; runtime commit: `c4ab6a7bd3feeb2e74bef6a4c149354e238ab134`; test commit: `2f0b3bf7537fb8989f9ea6e81be13be2e50009a6`.
+- Must verify production deployment and actual Begoña transition. If still refused, inspect published exterior obstacles because production overlays `published.obstacles` onto canonical scene geometry.
