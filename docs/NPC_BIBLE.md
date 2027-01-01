@@ -803,3 +803,15 @@ Copy this section for each new NPC.
 - Wired the uploaded dedicated portrait `assets/characters/begona/portraits/begona-speaker-portrait.png` into NPC-013 Begoña's `sprite.portrait` field in the Cervecería 101 Interior scene definition.
 - Existing LOOK/TALK interaction runtime already passes `sprite.portrait` into the shared speaker panel, so no separate portrait renderer or dialogue special case is required.
 - Asset was confirmed processed by Upload Manager (43,342 bytes). GitHub repository contents does not contain this uploaded asset path; it is supplied by the game's asset upload pipeline. Refresh the game to load the updated scene definition and portrait.
+
+
+## Begoña (NPC-013) — animation production handoff — 1 Jan 2027
+
+- Approved standalone master is the identity/source reference and is intended to be used as a mirrored idle source. Runtime mirroring supplies opposite facing; do not create a separately redrawn opposite-facing master by default.
+- This is a single master pose, not a completed multi-frame idle animation. Walking animation and other movement cycles are not yet produced or approved.
+- Dedicated speaker portrait is uploaded and wired at assets/characters/begona/portraits/begona-speaker-portrait.png. Keep it separate from body animation assets.
+- Preserve her established visual identity, approved face and proportions, white blouse, black skirt, white apron with red trim, red flower, gold earrings and purple heels as shown by the approved master; preserve nylon stockings and pronounced/full bust from the established character brief. No redesign or invented outfit states.
+- Animation must follow docs/NPC_ASSET_PRODUCTION_STANDARD.md and docs/NPC_ANIMATION_PRODUCTION_PIPELINE.md, including one-frame proof approval before batch production.
+- User's agreed source-detail target is approximately 180% of average rendered on-screen character height; choose canvas per animation class after measuring source and runtime, not by copying another NPC's canvas.
+- First animation type, exact action, frame count, timing and route are not yet specified. Ask before committing to those details; do not invent terrace service choreography.
+- Do not modify Cervecería masks, polygon points or per-mask actorOrder while producing character frames.
