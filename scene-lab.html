@@ -170,7 +170,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
 <script src="js/scene/navigation.js"></script>
-<script src="data/scenes/scenes.js?v=20270101-begona-scale-sync"></script>
+<script src="data/scenes/scenes.js?v=20270101-npc-placer-v1"></script>
 <script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/npc-dialogue-runtime.js"></script>
 <script src="js/scene/progression-transactions.js"></script>
@@ -1219,4 +1219,7 @@ walkFrames.forEach((image,index)=>{image.onerror=()=>say('ASSET ERROR: Juan walk
 /* Start the renderer immediately. Never wait for every image before showing the interface. */
 renderInventory();updateHud();labSceneSelect.value='0';requestAnimationFrame(loop);
 })();
-</script></body></html>
+</script>
+
+<!-- NPC Placer: canvas foot-anchor dragging, numeric X/Y, facing and visibility controls. Draft + published gameplay sync uses validated scene.characters placements. -->
+</body></html>
