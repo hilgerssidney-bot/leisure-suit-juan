@@ -4400,3 +4400,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 
 - Added a second, scene-ID-guarded NPC Placer refresh after the asynchronous Cloudflare scene-draft GET completes. The scene selector handler now awaits draft hydration and refreshes again only if that scene remains active. Draft hydration also refreshes in `finally`, including when no draft exists or the request fails.
 - This prevents the dropdown retaining the previous scene's NPC list while scene-specific placements are being hydrated. Added regression coverage for post-hydration refresh. Commit `bdefb0f6` plus test commit above. Deployment pending.
+
+
+## NPC Placer stale-scene selection race — 1 Jan 2027
+
+- Root cause confirmed: two `change` listeners were registered on the scene selector. The first started draft hydration using the old `scene` index; the later listener called `resetLabScene()` and only then changed the active index. The earlier async request could therefore repopulate the dropdown from the previously selected scene.
+- Removed the premature listener. The single scene selector handler now calls `resetLabScene(requestedScene)` first. `resetLabScene` updates the active scene index, starts the matching scene draft load, and the draft loader's `finally` refreshes the NPC list only if that scene remains active.
+- Added regression test asserting the ordering and absence of the stale listener. Code commit `dc31d65e`; test commit `5d64b565`. Deployment pending.
