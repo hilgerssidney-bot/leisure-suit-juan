@@ -180,6 +180,15 @@ test('Publishing NPC placements also persists the same characters into the Scene
  assert.match(worker,/const exitDraft=\{sceneId,\.\.\.draft,[\s\S]*?characters:published\.characters\?\?undefined,updatedAt:published\.publishedAt\}/);
 });
 
+test('Begoña terrace assets preload and show progress while she walks to the exit',()=>{
+ const game=read('index.html');
+ const preload=game.indexOf('const terraceAssetsReady=ensureSceneAssetsReady(destination,progress=>showSceneLoadProgress(progress));');
+ const walk=game.indexOf("runtimeSceneActors.walkTo(source,'begona'",preload);
+ const wait=game.indexOf('terraceAssetsReady.then(()=>enterTerrace())',walk);
+ assert.ok(preload>=0&&walk>preload&&wait>walk);
+ assert.match(game,/if\(entered\)hideSceneLoadProgress\(\)/);
+});
+
 test('Begoña waits for an active scene load instead of returning behind the bar',()=>{
  const game=read('index.html');
  assert.match(game,/if\(sceneTransitionLocked\)\{setTimeout\(enterTerrace,150\);return\}/);
