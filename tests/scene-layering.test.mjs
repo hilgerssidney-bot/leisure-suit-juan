@@ -33,6 +33,7 @@ test('Cerveceria dynamically layers Begoña behind the counter only while she is
  const source=scenes.slice(start,end);
  assert.match(source,/actorLayerZones:\[\{actorId:"begona",layerId:"behind-counter"/);
  assert.match(source,/playerLayer:"customer-side"/);
+ assert.match(source,/cerveceria-bar-front",points:\[\{x:350,y:238\},\{x:875,y:238\}/);
  assert.match(source,/passes:\[\{id:"behind-counter",type:"actors"\},\{id:"counter-foreground",type:"foreground"\},\{id:"customer-side",type:"actors"\}\]/);
  assert.doesNotMatch(source,/clip:\{/);
 });
