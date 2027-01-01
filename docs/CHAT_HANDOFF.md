@@ -4230,3 +4230,13 @@ Correction to the previous note: Juan needs **salt** for the potion, not seawate
 - Central PUBLISH ALL SCENE CHANGES workflow must publish masks as part of the same canonical scene snapshot. Do not create a separate divergent mask data path.
 - First acceptance scene is Cervecería 101 Interior: Begoña behind beer-draft tower, in front of coffee machine, behind bar front, then fully visible when she leaves the counter zone. Ferri Interior must remain unchanged.
 - This is recorded as an open task only; the editor has not yet been implemented.
+
+## Scene Lab mask editor implementation — 1 Jan 2027
+
+- Implemented `js/scene/scene-mask-editor.js` and integrated it into `scene-lab.html`. The editor inserts a MASK & OCCLUSION EDITOR panel below the scene toolbar.
+- Features: switch between foreground occlusion and actor layer zones; select/create/rename/duplicate/delete/reorder polygons; drag vertices; add a vertex by clicking an edge; remove a vertex by clicking its handle; snap to 1/2/5/10 scene pixels; zoom in/out/reset with viewport scrollbars for pan; visible translucent polygon/vertex overlays while edit mode is enabled.
+- Editor changes update canonical in-memory scene definitions and schedule the existing Cloudflare scene draft autosave. The central PUBLISH ALL SCENE CHANGES payload now includes foregroundOcclusion and layering, verifies both in the saved draft and published gameplay record, and Worker validates polygon geometry and actor zone metadata.
+- Production runtime now merges published foregroundOcclusion and layering from the same gameplay snapshot. Scene Lab preview and Production therefore use the same scene data fields and renderer.
+- Regression tests in `tests/scene-mask-editor.test.mjs` cover editor wiring, polygon editing controls, Worker persistence and Production consumption. Added to Validate Scene Lab CI.
+- Important: CI run #1185 on an earlier implementation commit failed with nine pre-existing/unrelated failures, including dialogue publishing and scene travel/Scene Lab consumer expectations. The new mask editor test cases themselves passed in that run. Recheck newest run after current commits; do not describe the whole suite as green until all failures are resolved.
+- Browser QA remains open: desktop/mobile pointer hit testing, zoom/pan, autosave, publish/read-back, visual Begoña mask tuning and Ferri unaffected check. This is implemented but not yet browser-verified.
