@@ -784,7 +784,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{},
  const entry=destination?.entryPoints?.find(point=>point.id===targetEntryPointId);
  const nextIndex=sceneIds.indexOf(destinationSceneId);
  if(!destination||!entry||nextIndex<0)return false;
- const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12});
+ const safeEntry=navigator.findNearestWalkable(destination,{x:entry.x,y:entry.y},{actorRadius:12,maxRadius:120});
  if(!safeEntry)return false;
  // A seated Juan is a scene-local actor. Always stand him up and hide that
  // stool actor in the source scene before changing scenes, so it can never
