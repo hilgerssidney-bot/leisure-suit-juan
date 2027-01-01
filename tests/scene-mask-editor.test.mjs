@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const lab=fs.readFileSync(new URL('../scene-lab.html',import.meta.url),'utf8');
+const editor=fs.readFileSync(new URL('../js/scene/scene-mask-editor.js',import.meta.url),'utf8');
+const worker=fs.readFileSync(new URL('../worker.js',import.meta.url),'utf8');
+
+test('Scene Lab loads an interactive polygon mask editor and draws its overlay',()=>{
+ assert.match(lab,/scene-mask-editor\.js/);
+ assert.match(lab,/new LSJSceneMaskEditor\.SceneMaskEditor/);
+ assert.match(lab,/sceneMaskEditor\.draw\(ctx\)/);
+ assert.match(editor,/pointerdown/);
+ assert.match(editor,/pointermove/);
+ assert.match(editor,/NEW POLYGON/);
+ assert.match(editor,/MOVE UP/);
+ assert.match(editor,/MOVE DOWN/);
+});
+
+test('mask editor supports foreground masks and actor layer zones',()=>{
+ assert.match(editor,/foregroundOcclusion/);
+ assert.match(editor,/actorLayerZones/);
+ assert.match(editor,/Actor layer zone/);
+ assert.match(editor,/Click an edge to insert a vertex/);
+ assert.match(editor,/Click a vertex to remove it/);
+});
+
+test('mask and layer data are saved, loaded and verified through the central scene publish path',()=>{
+ assert.match(lab,/foregroundOcclusion:def\.foregroundOcclusion/);
+ assert.match(lab,/payload\.foregroundOcclusion/);
+ assert.match(lab,/payload\.layering/);
+ assert.match(lab,/liveResult\.published\.foregroundOcclusion/);
+ assert.match(worker,/merged\.foregroundOcclusion=body\.foregroundOcclusion/);
+ assert.match(worker,/merged\.layering=body\.layering/);
+ assert.match(worker,/foregroundOcclusion:payload\.foregroundOcclusion/);
+ assert.match(worker,/layering:payload\.layering/);
+});
