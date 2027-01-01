@@ -208,7 +208,7 @@ test('Cervecería 101 exterior has one clear interior entry point on the terrace
  const exterior=scenes.slice(start,end);
  const entries=[...exterior.matchAll(/entryPoints:\[/g)];
  assert.equal(entries.length,1,'exterior entry points must be declared once');
- assert.match(exterior,/\{id:"from-interior",x:485,y:495,facing:"down"\}/);
+ assert.match(exterior,/\\{id:"from-interior",x:600,y:500,facing:"down"\\}/);
  assert.match(game,/findNearestWalkable\(destination,\{x:entry\.x,y:entry\.y\},\{actorRadius:12,maxRadius:120\}\)/);
 });
 test('Begoña terrace transition retries a newly acquired lock and reports precise refusal reasons',()=>{
