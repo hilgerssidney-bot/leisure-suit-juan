@@ -1159,9 +1159,9 @@ Last reconciled: 2026-12-27
 
 ## Scene Lab mask and occlusion editor
 
-- [ ] Build a visual mask/occlusion editor directly into Scene Lab, using the active scene background as the canvas. Allow users to create, select, rename, duplicate, reorder, edit and delete polygon masks; add, move and remove vertices; and adjust edges precisely with zoom/pan and optional grid/pixel snapping.
-- [ ] Support named render-layer/occlusion targets and explicit draw order, including multiple foreground fixtures in one scene (for example Cervecería 101's beer-draft tower, bar front and coffee machine). Show the actor/prop layer relationship in the editor.
-- [ ] Add live previews with Juan and NPC sprites at selectable positions/depth anchors, so masks can be tuned against real character silhouettes rather than guessed coordinates. Provide clear toggles for mask outlines, filled occlusion preview and actor layer passes.
-- [ ] Make mask editing scene-authored and compatible with the shared Production/Scene Lab renderer. Save through the existing central PUBLISH ALL SCENE CHANGES workflow; no separate divergent mask store or editor-only gameplay behaviour.
-- [ ] Add validation for polygon geometry, invalid/self-intersecting shapes, missing layer references and pass ordering; add regression tests proving published masks render identically in Scene Lab and Production.
-- [ ] Use the Cervecería 101 Interior as the first acceptance scene: Begoña must render behind the beer-draft tower, in front of the coffee machine, and behind the bar front; she must be able to leave the counter zone and become fully visible. Verify Ferri Interior is unaffected.
+- [x] Add an interactive Scene Lab polygon editor for foreground occlusion masks and actor-layer zones, including vertex drag, add/remove vertex, rename, duplicate, delete, reorder, pixel snapping and zoom/pan controls. Initial implementation commit: `985ab4ee`; follow-up interaction/zoom commits: `58a1274f`, `d3cb858b`, `300f423a`.
+- [x] Integrate mask and layer data into the central PUBLISH ALL SCENE CHANGES workflow, with Worker validation, draft persistence, live publication and read-back verification. Worker commits: `065afce1`, `8db2c9d4`, `4959c0df`.
+- [x] Make Production consume published foregroundOcclusion and layering fields from the same gameplay snapshot. Commit: `8a73d0dd`.
+- [x] Add regression tests and CI coverage for the editor and shared publish/consume path. Commits: `a633ac1d`, `ec94f370`, `5bb61489`.
+- [ ] Browser-test editing at desktop and mobile canvas sizes, zoom/pan and vertex hit targets; verify autosave and central publish/read-back in Cloudflare.
+- [ ] Use Cervecería 101 Interior as the acceptance scene: tune Begoña behind the beer-draft tower, in front of the coffee machine and behind the bar front; verify her layer zone changes when she leaves the counter. Verify Ferri Interior is unaffected.
