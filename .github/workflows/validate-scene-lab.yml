@@ -54,6 +54,7 @@ on:
       - "js/scene/runtime-scene-state-layers.js"
       - "js/scene/runtime-scene-visuals.js"
       - "js/scene/runtime-scene-actors.js"
+      - "js/scene/scene-mask-editor.js"
       - "tests/runtime-scene-visuals.test.mjs"
       - "tests/runtime-scene-actors.test.mjs"
       - "tests/scene-layering.test.mjs"
