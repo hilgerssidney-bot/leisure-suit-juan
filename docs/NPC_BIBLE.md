@@ -105,6 +105,16 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ### NPC-004 — MariCarmen
 
+**Garden bikini dream-look reveal — 1 January 2027**
+
+- Approved new native photorealistic full-length image based on the user's NPC-004 stylesheet, Outfit A (Garden / Bikini).
+- Canonical runtime asset path: `assets/characters/maricarmen/maricarmen-dream-look.png`.
+- Image dimensions: 724 × 2172 px; PNG, RGB; black-to-plum-to-vivid-pink vertical gradient background. This is a deliberate photorealistic reveal-image exception, not a replacement for MariCarmen's illustrated gameplay sprites.
+- LOOK AT MariCarmen in `juans-garden` opens the same cinematic reveal treatment as Begoña: 80% black dimming, fade-in, feet-first scroll, 0.7-second post-fade delay, 8.5-second upward scroll, then 2-second hold before closing. Manual wheel/touch scroll and CLOSE remain available.
+- Image package: `MariCarmen_Dream_Look_Bikini_v01.zip`, image-only, preserving the canonical `assets/...` path. Package created and delivered to Dropbox Deliverables; user must import and apply it through Production Upload Manager before the runtime asset URL can resolve.
+- Runtime source wiring is committed, but asset import and in-game browser QA are still pending. Do not claim the image is live until import and URL verification are confirmed.
+
+
 **Garden interaction and commitment beat — 27 December 2026**
 
 - Before receiving the Ring, MariCarmen declines casual conversation and tells Juan she wants a meaningful commitment, not another casual promise.
