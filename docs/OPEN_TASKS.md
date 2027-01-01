@@ -1151,8 +1151,8 @@ Last reconciled: 2026-12-27
 
 - [ ] Verify Begoña's existing stylesheet and available production sprite/animation assets; preserve her established identity.
 - [ ] Produce/integrate the approved bartender appearance: high heels, nylon stockings and pronounced/full bust, with consistent transparent sprite proportions and foot anchor.
-- [ ] Place her standing behind the Cervecería 101 Interior bar counter; verify counter occlusion and depth sorting.
-- [ ] Implement her walk from the interior through the doorway and across the exterior terrace to take orders. Preserve her actor identity and animation continuously across scene changes; no teleport/pop-in.
-- [ ] Add LOOK/TALK presentation and speaker portrait once verified assets are available.
+- [ ] Keep Begoña behind the bar only while her feet are inside the authored behind-counter zone; switch her dynamically to customer-side depth sorting as she walks out from behind the counter. Never permanently pin her to the behind-counter layer.
+- [ ] Implement her continuous walk from behind the bar, around the counter end, through the interior and doorway, and across the exterior terrace to take orders. Her legs must be fully visible outside counter occlusion; preserve actor identity, foot anchoring, walk animation and position across the scene transition, with no teleport/pop-in. Return her to the behind-counter zone when she walks back to work.
+- [ ] Produce/integrate a dedicated transparent Begoña speaker portrait and show it in the established lower-left speaker panel during LOOK/TALK and dialogue. Verify the portrait asset and speaker-panel behaviour; do not substitute the full-body master or a generic placeholder.
 - [ ] Leave exact dialogue, menu, order/payment mechanics and puzzle dependencies for explicit design; do not invent them.
 - [ ] Test interior idle placement, door traversal, terrace walk path, order-taking position, return to bar, scene re-entry and save/load.
