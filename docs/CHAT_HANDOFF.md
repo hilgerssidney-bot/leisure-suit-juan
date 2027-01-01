@@ -4407,3 +4407,10 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Root cause confirmed: two `change` listeners were registered on the scene selector. The first started draft hydration using the old `scene` index; the later listener called `resetLabScene()` and only then changed the active index. The earlier async request could therefore repopulate the dropdown from the previously selected scene.
 - Removed the premature listener. The single scene selector handler now calls `resetLabScene(requestedScene)` first. `resetLabScene` updates the active scene index, starts the matching scene draft load, and the draft loader's `finally` refreshes the NPC list only if that scene remains active.
 - Added regression test asserting the ordering and absence of the stale listener. Code commit `dc31d65e`; test commit `5d64b565`. Deployment pending.
+
+
+## Scene selector recovery — 1 Jan 2027
+
+- Root cause of the scene selector becoming unusable: selector options still stored numeric indexes while the change handler/reset path had been changed to expect stable scene IDs. Reset also wrote the numeric index back into the selector, leaving the selected value and active scene ID out of sync.
+- Changed Scene Bible option values to stable scene IDs, changed the selector handler to pass that ID directly, and made reset synchronize the control to `sceneIds[scene]`. Added a regression test for stable option values and synchronization.
+- Commit `17238e39`. Browser validation and deployment pending.
