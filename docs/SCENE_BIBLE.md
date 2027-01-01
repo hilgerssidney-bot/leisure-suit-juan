@@ -416,3 +416,11 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - Her approved master is the mirrored idle source; this does not imply a multi-frame idle cycle or a completed walk cycle. The uploaded speaker portrait is separately wired for LOOK/TALK.
 - Any later walk/movement integration must preserve foot anchoring, scene depth, the per-mask occlusion behaviour and continuous actor identity across the interior/exterior door. Do not implement or invent a terrace route or customer-service choreography until specified.
 - Scene Lab and Production must render the same approved frames and use the same timing and actor data. Animation changes must not introduce gameplay differences between the two environments.
+
+
+## Begoña continuous terrace movement test — 1 Jan 2027
+
+- Production and Scene Lab now share the same temporary TALK-triggered Begoña movement: interior bar position → interior doorway → exterior terrace handoff → meeting-table approach.
+- The exterior Begoña actor is authored hidden until the handoff. The source interior actor is hidden as she crosses the scene boundary; the destination instance is positioned beside the exterior doorway and walks to the table.
+- The route uses the existing 960×540 scene floor coordinates and Begoña's six-frame walk cycle. No walkable polygons, obstacles, hotspots, entry points or occlusion masks were changed.
+- This is a movement test only. Return-to-bar choreography, customer service mechanics and persistence are not added. Browser QA is still required.
