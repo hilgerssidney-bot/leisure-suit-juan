@@ -4685,3 +4685,14 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The bar-stool actor remains hidden by default and can only be shown by the explicit sit-down interaction in the interior.
 - Commit: `39e3acbba9c9a745e056701eb30a464c5077c97f`.
 - Production deployment and in-browser regression verification are pending.
+
+
+## NPC Placer height persistence — root cause and correction — 1 Jan 2027
+
+- The previous change to the height input event did not address the actual persistence defect.
+- Root cause: Scene Lab reload hydration unconditionally preferred the published NPC snapshot whenever one existed, even when the editable Cloudflare draft had a newer `updatedAt`. A saved per-NPC `scale.height` was therefore written to the draft correctly, then overwritten in the editor on reload by stale published character data. This made a valid save appear not to persist.
+- Corrected both copies of `loadSceneHotspotDraft()` to compare draft `updatedAt` with published `publishedAt`: the newest NPC snapshot wins. A newer draft remains visible in Scene Lab; a later publish becomes authoritative.
+- Height is committed on the numeric field's `change` event (not intermediate keystrokes). Save read-back status includes the verified height in pixels.
+- Added regression coverage for draft-vs-published timestamp precedence.
+- Commits: `1316a1bce76a007ed74d5d81a5ce3a4f184811aa` and `91ae2a41d82289106c5ad2547b9fed8db3df0470`.
+- Deployment and automated validation pending; do not report as fixed until tests and production reload confirm it.
