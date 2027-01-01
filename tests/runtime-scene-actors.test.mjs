@@ -259,3 +259,15 @@ test('one-way scripted walks stop at destination and preserve authored hidden ac
  assert.equal(completed,true);assert.equal(npc.x,60);assert.equal(npc.walking,false);assert.equal(npc.scriptedSequence,null);
  actors.reset('exterior','begona');assert.equal(npc.hidden,true);
 });
+
+test('authored NPC scale override is identical in direct preview, depth-sorted gameplay and hit testing',()=>{
+ const scaleScene={id:'scale-sync',size:{width:960,height:540},depth:{npcScaleMultiplier:.55},characters:[{id:'begona',enabled:true,spawn:{x:200,y:200,facing:'left'},roaming:{enabled:false},sprite:{idle:'begona.png'},scale:{height:260,useSceneNpcScale:false}}]};
+ const actors=new window.LSJRuntimeSceneActors.RuntimeSceneActors({sceneRegistry:{get:id=>id==='scale-sync'?scaleScene:null},assetUrl:p=>'/'+p,ImageCtor:FakeImage});
+ const ctxFactory=()=>{const calls=[];return {calls,ctx:{save(){},restore(){},translate(){},scale(){},beginPath(){},rect(){},clip(){},drawImage:(...args)=>calls.push(args)}}};
+ const preview=ctxFactory();actors.drawActor(preview.ctx,'scale-sync','begona',()=>.82,0);
+ const gameplay=ctxFactory();actors.drawDepthSorted(gameplay.ctx,'scale-sync',()=>.82,0,null,null,null);
+ assert.equal(preview.calls.length,1);assert.equal(gameplay.calls.length,1);
+ assert.equal(preview.calls[0][4],gameplay.calls[0][4],'Scene Lab and Production must render the same actor height');
+ assert.equal(preview.calls[0][4],260*.82,'explicit NPC scale override must bypass the scene multiplier');
+ assert.equal(actors.hitTest('scale-sync',200,200-100,()=>.82)?.id,'begona','hit target must use the same rendered scale');
+});
