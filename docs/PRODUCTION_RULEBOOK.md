@@ -758,3 +758,14 @@ All new and replacement NPC assets must follow `docs/NPC_ASSET_PRODUCTION_STANDA
 - Keep the same scene definition and shared renderer in Scene Lab and Production. Do not introduce a separate editor-only mask data path.
 - Polygon geometry is limited to 3–64 vertices within the 960×540 scene. IDs must be unique; actor layer zones require actorId and layerId. Keep at least three vertices when editing.
 - Browser QA is still required for pointer editing at responsive canvas sizes, zoom/pan, save/read-back, and Scene Lab/Production parity before treating the editor as fully production-verified.
+
+
+## Begoña NPC-013 animation production — 1 Jan 2027
+
+- Begoña's approved standalone idle master is the source of truth for her identity, proportions, clothing, colour and rendering. The user approved using this master as a mirrored idle source; runtime mirroring is preferred over separately redrawing left/right idle masters.
+- Her uploaded dedicated speaker portrait is wired separately at assets/characters/begona/portraits/begona-speaker-portrait.png. It is not an animation frame and must not be used as a body/idle substitute.
+- Preserve the approved stylesheet and master identity. Do not redesign her face, body proportions, outfit or styling while producing animation. Preserve her high heels, nylon stockings, pronounced/full bust and apron/outfit details from the approved art.
+- Apply the NPC asset standard and mandatory NPC animation production pipeline: verify exact source assets and paths; audit renderer/canvas and foot anchor; produce one proof frame; obtain user approval; only then batch the cycle; validate common canvas, planted feet, real RGBA alpha, clean edges, consistent lighting/scale; package image-only ZIP with exact assets paths; verify Upload Manager import, live asset URL and in-game result as separate gates.
+- The agreed character source-detail target is approximately 180% of average rendered on-screen character height. This is a detail target, not a universal canvas size. Determine the registered canvas for each animation class from actual Begoña source and renderer measurements; do not blindly copy José or Juan dimensions.
+- Do not invent animation timing, frame count, movement route or service beats. The next animation type and movement specifics must be established from the user's direction before batch production. The previously approved master remains a mirrored idle source until a multi-frame idle cycle is explicitly designed and approved.
+- Keep Begoña's bar-front and beer-draft per-mask NPC ordering intact. Animation work must not alter any foreground mask geometry or actorOrder assignments. Scene Lab and Production must remain gameplay-identical.
