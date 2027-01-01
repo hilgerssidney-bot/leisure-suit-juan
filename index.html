@@ -429,7 +429,7 @@ function showBegonaDreamLook(){
     begonaDreamImage.style.opacity='1';
     begonaDreamCloseTimer=window.setTimeout(()=>{
      if(begonaDreamOverlay.hidden)return;
-     const start=performance.now(),duration=8500;
+     const start=performance.now(),duration=7000;
      const animate=now=>{
       if(begonaDreamOverlay.hidden)return;
       const progress=Math.min(1,(now-start)/duration);
