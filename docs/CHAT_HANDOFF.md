@@ -4563,3 +4563,9 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Sergio was draggable but Reyes still was not. The previous pointer handler only ever tested the NPC currently selected in the dropdown. If the user clicked another visible NPC without first changing the dropdown, the handler ignored that sprite entirely. This was especially confusing because drag selection was not automatic.
 - Pointer-down now hit-tests all visible actors in the current scene using the robust padded foot-anchor hitbox, prioritizes the currently selected actor if hitboxes overlap, and otherwise selects the NPC under the pointer in the dropdown before starting the drag. This makes the canvas itself select the actor being dragged.
 - Added regression test. Scene Lab commit `2caac39d`; test commit `2d9e3642`. Syntax check passed; deployment pending. User verification required.
+
+
+## Reyes NPC Placer selection zone follow-up — 1 Jan 2027
+
+- Sergio became draggable after the previous hitbox change, but Reyes remained unselectable. The prior zone still derived its vertical extent from authored sprite height and could miss differently framed/tall source artwork. Replaced that with a generous foot-anchor zone: at least 150px wide, 360px tall above the foot anchor, plus 35px padding; the zone scales up for larger NPCs. Overlaps are resolved by nearest foot anchor, with selected NPC priority.
+- Applied to all visible NPCs, not just Reyes. Added regression test. Scene Lab commit `b47b98d1`; test commit `fcd07c13`. Syntax check passed; deployment pending. User verification still required.
