@@ -631,7 +631,10 @@ function performAction(hit,isKey){
   const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),interiorRoute?.waypoints||[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{
    runtimeSceneActors.setHidden(source,'begona',true);
    const restoreBegoña=()=>{runtimeSceneActors.setPosition(source,'begona',barPosition,performance.now());runtimeSceneActors.setHidden(source,'begona',false);};
-   const enterTerrace=(attempt=0)=>{
+   const enterTerrace=()=>{
+    // Another scene may still be preparing its assets. Wait for that transition
+    // to release the lock instead of abandoning Begoña at the doorway.
+    if(sceneTransitionLocked){setTimeout(enterTerrace,150);return;}
     const entered=transitionToScene(destination,'from-interior',()=>{
     runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());
     runtimeSceneActors.setHidden(destination,'begona',false);
@@ -657,9 +660,8 @@ function performAction(hit,isKey){
      say('The terrace could not be loaded. Begoña returns behind the bar. Please try the door again.','SYSTEM');
     });
     if(!entered){
-     if(attempt<80){setTimeout(()=>enterTerrace(attempt+1),150);return;}
      restoreBegoña();
-     say('The terrace entrance is still unavailable. Begoña returns to her place behind the bar.','SYSTEM');
+     say('The terrace entrance is unavailable. Begoña returns to her place behind the bar. Please try again.','SYSTEM');
     }
    };
    enterTerrace();
