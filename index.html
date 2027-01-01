@@ -130,7 +130,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="data/dialogue/dialogues.js"></script>
 <script>
 (()=>{
-const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');const begonaDreamOverlay=document.querySelector('#begona-dream-overlay'),begonaDreamScroll=document.querySelector('#begona-dream-scroll'),begonaDreamImage=document.querySelector('#begona-dream-image'),begonaDreamClose=document.querySelector('#begona-dream-close');let begonaDreamFrame=0;
+const c=document.querySelector('#screen'),ctx=c&&c.getContext('2d'),hoverName=document.querySelector('#hover-name');const status=document.querySelector('#status'),portrait=document.querySelector('#speaker-portrait'),speakerName=document.querySelector('#speaker-name'),verbs=document.querySelector('#verbs'),inventory=document.querySelector('#inventory'),scoreValue=document.querySelector('#score-value'),currentAction=document.querySelector('#current-action'),sceneName=document.querySelector('#scene-name'),view=document.querySelector('#view');const begonaDreamOverlay=document.querySelector('#begona-dream-overlay'),begonaDreamScroll=document.querySelector('#begona-dream-scroll'),begonaDreamImage=document.querySelector('#begona-dream-image'),begonaDreamClose=document.querySelector('#begona-dream-close');let begonaDreamFrame=0,begonaDreamCloseTimer=0;
 if(!c||!ctx||!status||!verbs||!inventory){document.body.insertAdjacentHTML('beforeend','<pre style="color:white;background:#600;padding:12px">Startup error: required game element is missing.</pre>');return}
 ctx.imageSmoothingEnabled=true;
 ctx.imageSmoothingQuality='high';
@@ -380,14 +380,15 @@ function setSpeaker(name='JUAN',portraitPath=null){
 // Spoken lines always use the upper floating dialogue overlay; LOOK descriptions use the lower status strip.
 function say(s,speaker='JUAN',portraitPath=null){const label=String(speaker||'JUAN').toUpperCase()==='SYSTEM'?'GAME SYSTEM':String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent='';if(typeof dialogueEngine!=='undefined'){dialogueEngine.showLine(label,s,{portrait:portraitPath});return;}}
 function sayLook(s,speaker='JUAN',portraitPath=null){if(dialogueEngine?.active)dialogueEngine.end();const label=String(speaker||'JUAN');setSpeaker(label,portraitPath);status.textContent=String(s||'');}
-function closeBegonaDreamLook(){if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;if(begonaDreamOverlay)begonaDreamOverlay.hidden=true;if(begonaDreamScroll)begonaDreamScroll.style.overflowY='auto';}
+function closeBegonaDreamLook(){if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);if(begonaDreamCloseTimer)clearTimeout(begonaDreamCloseTimer);begonaDreamFrame=0;begonaDreamCloseTimer=0;if(begonaDreamOverlay)begonaDreamOverlay.hidden=true;if(begonaDreamScroll)begonaDreamScroll.style.overflowY='auto';}
 function showBegonaDreamLook(){
  if(!begonaDreamOverlay||!begonaDreamScroll||!begonaDreamImage)return;
  if(dialogueEngine?.active)dialogueEngine.end();
- if(begonaDreamFrame)cancelAnimationFrame(begonaDreamFrame);
+ closeBegonaDreamLook();
  begonaDreamOverlay.hidden=false;
  begonaDreamScroll.style.overflowY='hidden';
  let scrollStarted=false;
+ const allowManualControl=()=>{if(begonaDreamCloseTimer){clearTimeout(begonaDreamCloseTimer);begonaDreamCloseTimer=0;}if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}begonaDreamScroll.style.overflowY='auto';};
  const startScroll=()=>{
   if(scrollStarted)return;scrollStarted=true;
   requestAnimationFrame(()=>{
@@ -401,19 +402,19 @@ function showBegonaDreamLook(){
     begonaDreamScroll.scrollTop=maxScroll*(1-eased);
     if(progress<1){begonaDreamFrame=requestAnimationFrame(animate);return;}
     begonaDreamFrame=0;
-    window.setTimeout(()=>{if(!begonaDreamOverlay.hidden)begonaDreamScroll.style.overflowY='auto';},2000);
+    begonaDreamCloseTimer=window.setTimeout(closeBegonaDreamLook,2000);
    };
    begonaDreamFrame=requestAnimationFrame(animate);
   });
  };
  begonaDreamImage.onload=startScroll;
- begonaDreamImage.onerror=()=>{begonaDreamScroll.style.overflowY='auto';sayLook('Begoña’s dream-look image could not be loaded.','SYSTEM');};
+ begonaDreamImage.onerror=()=>{closeBegonaDreamLook();sayLook('Begoña’s dream-look image could not be loaded.','SYSTEM');};
  begonaDreamImage.src=assetUrl('assets/characters/begona/begona-dream-look.png')+'&dream=20270101';
  if(begonaDreamImage.complete&&begonaDreamImage.naturalWidth)startScroll();
 }
 begonaDreamClose?.addEventListener('click',closeBegonaDreamLook);
-begonaDreamScroll?.addEventListener('wheel',()=>{if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}},{passive:true});
-begonaDreamScroll?.addEventListener('touchstart',()=>{if(begonaDreamFrame){cancelAnimationFrame(begonaDreamFrame);begonaDreamFrame=0;}},{passive:true});
+begonaDreamScroll?.addEventListener('wheel',allowManualControl,{passive:true});
+begonaDreamScroll?.addEventListener('touchstart',allowManualControl,{passive:true});
 
 const dialogueLineCounters=new Map();
 const dialogueEngine=new LSJDialogueEngine.DialogueEngine({host:view,document,onSpeaker:(name,path)=>setSpeaker(name,path),portraitForSpeaker:name=>{const actor=sceneRegistry.get(sceneIds[scene])?.characters?.find(def=>String(def.id).toUpperCase()===String(name).toUpperCase())||sceneRegistry.get('ferri-interior')?.characters?.find(def=>String(def.id).toUpperCase()===String(name).toUpperCase());const speaker=String(name).toUpperCase();const path=actor?.sprite?.portrait||(speaker==='JUAN'?'assets/characters/juan-v2/juan-idle-front.png':speaker==='JOSE'?'assets/characters/jose/jose-speaker-portrait.png':null);return path?assetUrl(path):null;}});
