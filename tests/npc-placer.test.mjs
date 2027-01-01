@@ -68,3 +68,10 @@ test('Scene Lab scene selection resolves a stable scene ID before refreshing NPC
  assert.match(lab,/requestedId=typeof nextScene==='string'&&!\/\^\\d\+\$\//);
  assert.match(lab,/requestedScene=selectedOption\?\.dataset\?\.sceneId\|\|labSceneSelect\.value/);
 });
+
+test('Scene Lab selector uses stable scene IDs as option values and reset keeps it synchronized',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/option\.value=id;option\.dataset\.sceneId=id/);
+ assert.match(lab,/labSceneSelect\.value=sceneIds\[scene\]/);
+ assert.match(lab,/const requestedScene=labSceneSelect\.value;resetLabScene\(requestedScene\)/);
+});
