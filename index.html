@@ -772,7 +772,7 @@ function transitionToScene(destinationSceneId,targetEntryPointId,onReady=()=>{},
  standJuanFromBar();
  const activate=()=>{
   const previousSceneId=sceneIds[scene];
-  scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;interactionSession.cancel();
+  scene=nextIndex;x=safeEntry.x;y=safeEntry.y;facing=entry.facing||'right';targetX=x;targetY=y;path=[];walking=false;interactionSession.cancel();sceneTransitionLocked=false;patineteInputLocked=false;
   if(destinationSceneId==='ferri-exterior'&&previousSceneId==='ferri-interior'&&!flags.reyesAppeared){flags.reyesAppeared=true;runtimeSceneActors.setHidden('ferri-exterior','reyes',false);}
   selectedItem=null;renderInventory();updateHud();onReady();
  };
