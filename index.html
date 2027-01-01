@@ -629,7 +629,8 @@ function performAction(hit,isKey){
   const interiorRoute=sceneRegistry.get(source)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-exit');
   const started=runtimeSceneActors.walkTo(source,'begona',performance.now(),interiorRoute?.waypoints||[{x:305,y:actor.y},{x:305,y:415},{x:170,y:455}],()=>{
    runtimeSceneActors.setHidden(source,'begona',true);
-   const entered=transitionToScene(destination,'from-interior',()=>{
+   const enterTerrace=(attempt=0)=>{
+    const entered=transitionToScene(destination,'from-interior',()=>{
     runtimeSceneActors.setPosition(destination,'begona',{x:510,y:455,facing:'left'},performance.now());
     runtimeSceneActors.setHidden(destination,'begona',false);
     // Begoña takes the left-side order position; Juan follows to the authored right-hand chair.
@@ -649,8 +650,14 @@ function performAction(hit,isKey){
      sayLook('Juan takes the right-hand chair while Begoña comes over to take the order.','JUAN');
     };
     if(route.length){path=route;walking=true;interactionSession.schedule(sitDown);sayLook('Juan follows Begoña to the terrace table…','JUAN');}else sitDown();
-   });
-   if(!entered){runtimeSceneActors.setHidden(source,'begona',false);say('Begoña cannot get through the entrance right now.','SYSTEM');}
+    });
+    if(!entered){
+     if(attempt<80){setTimeout(()=>enterTerrace(attempt+1),150);return;}
+     runtimeSceneActors.setHidden(source,'begona',false);
+     say('The terrace entrance is still unavailable. Begoña returns to her place behind the bar.','SYSTEM');
+    }
+   };
+   enterTerrace();
   });
   if(!started)say('Begoña cannot leave the bar right now.','SYSTEM');
  };
