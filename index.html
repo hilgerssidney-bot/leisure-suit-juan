@@ -576,7 +576,25 @@ function performAction(hit,isKey){
  setSpeaker();
  if(sceneIds[scene]==='cerveceria-101-exterior'&&hit?.id==='cerveceria-meeting-table'&&verb==='USE'){
   const seated=runtimeSceneActors.load(sceneIds[scene]).find(actor=>actor.def.id==='juan-terrace-seat');
-  if(juanSeatedAtTerrace){juanSeatedAtTerrace=false;if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',true);sayLook('Juan gets up from the terrace chair.','JUAN');return;}
+  if(juanSeatedAtTerrace){
+   juanSeatedAtTerrace=false;
+   if(seated)runtimeSceneActors.setHidden(sceneIds[scene],'juan-terrace-seat',true);
+   const exteriorId=sceneIds[scene],interiorId='cerveceria-101-interior';
+   const begona=runtimeSceneActors.load(exteriorId).find(actor=>actor.def.id==='begona');
+   const interiorBegona=runtimeSceneActors.load(interiorId).find(actor=>actor.def.id==='begona');
+   const returnRoute=sceneRegistry.get(exteriorId)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-return');
+   sayLook('Juan gets up. Begoña heads back inside to the bar.','JUAN');
+   if(begona&&!begona.hidden&&interiorBegona){
+    const finishReturn=()=>{
+     runtimeSceneActors.setHidden(exteriorId,'begona',true);
+     runtimeSceneActors.setPosition(interiorId,'begona',{x:interiorBegona.def.spawn.x,y:interiorBegona.def.spawn.y,facing:interiorBegona.def.spawn.facing||'left'},performance.now());
+     runtimeSceneActors.setHidden(interiorId,'begona',false);
+    };
+    const waypoints=returnRoute?.waypoints||[{x:510,y:455}];
+    if(!runtimeSceneActors.walkTo(exteriorId,'begona',performance.now(),waypoints,finishReturn))finishReturn();
+   }else if(interiorBegona)runtimeSceneActors.setHidden(interiorId,'begona',false);
+   return;
+  }
   standJuanFromBar();
   if(!seated){sayLook('Juan cannot find the terrace chair.','SYSTEM');return;}
   // The Scene Lab actor spawn is the single source of truth for the chair's foot anchor.
