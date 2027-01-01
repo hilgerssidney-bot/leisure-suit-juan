@@ -268,3 +268,34 @@ Record the separate statuses `PACKAGE_CREATED`, `DROPBOX_DELIVERED`, `UPLOAD_MAN
 - `IN_GAME_QA_PASSED`: pending visual browser test.
 
 Do not mark the animation `INTEGRATED` or `IN_GAME_APPROVED` until the latest CI, live asset readback and in-game checks pass.
+
+
+## 12. Current case: Begoña (NPC-013)
+
+### Source and identity baseline — 1 Jan 2027
+
+- The approved Begoña standalone master is the source-locked identity reference and is intended as the mirrored idle source. Runtime mirroring is the default for opposite facing. Do not treat this one image as a completed multi-frame idle cycle.
+- Dedicated speaker portrait: assets/characters/begona/portraits/begona-speaker-portrait.png. It is already wired in the Cervecería 101 Interior scene definition and is not part of the animation frame set.
+- Preserve the approved character identity and appearance. Use the actual master and stylesheet as references; do not redraw or reinterpret face, proportions, outfit, colour palette, stockings, heels or apron details.
+- Apply the agreed approx. 180% of average rendered on-screen character height source-detail target intelligently per animation class. This is not a fixed canvas rule. Measure Begoña and register a stable canvas and foot baseline for each class before generating frames.
+
+### Required gates
+
+1. Verify the actual uploaded master and stylesheet, canonical asset paths, dimensions, RGBA alpha and live asset URL. Upload Manager completion is not by itself proof of runtime URL availability.
+2. Inspect the current actor renderer and scene data in GitHub main. Confirm the current mirrored idle behaviour, frame loading/timing mechanism, foot anchor, depth and per-mask ordering. Do not alter Cervecería foreground mask geometry or assignments.
+3. Confirm with the user which animation to produce first and its action/direction/timing/frame count. Do not invent a walk route or service choreography.
+4. Produce one source-locked proof frame and inspect it against the approved master. Stop for explicit user approval; do not batch-produce a cycle before approval.
+5. After approval, create individual transparent RGBA PNG frames on one registered canvas, with stable foot baseline, scale, lighting and clean alpha edges. Validate each frame and compare light/dark backgrounds.
+6. Build an image-only ZIP with exact assets/characters/begona/... paths. Reopen it and verify member list, image count, dimensions and alpha.
+7. Verify Upload Manager import, asset URL, runtime mapping, Scene Lab/Production parity and in-game behaviour as separate statuses. Do not claim integrated or in-game approved until those checks pass.
+
+### Current gate status
+
+- Approved master source: user-approved and saved; mirrored idle source intended.
+- Dedicated speaker portrait: Upload Manager processed and wired in scene data.
+- Multi-frame idle cycle: not produced/approved.
+- Walk cycle: not produced/approved.
+- First animation type and cycle specification: awaiting user direction.
+- Source/canvas/foot-anchor audit: pending.
+- Proof frame approval: pending.
+- Runtime animation integration and in-game QA: pending.
