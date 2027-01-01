@@ -215,3 +215,10 @@ test('NPC canvas dragging uses the actual rendered idle frame bounds with a smal
  assert.match(lab,/hitPadding=Math\.max\(12,height\*\.12\)/);
  assert.match(lab,/hitLeft=left-hitPadding,hitRight=left\+width\+hitPadding/);
 });
+
+test('NPC dragging does not depend on image loading or authored render clip bounds',()=>{
+ const lab=read('scene-lab.html');
+ assert.match(lab,/hitWidth=Math\.max\(width,height\*\.8\),hitPadding=Math\.max\(24,height\*\.2\)/);
+ assert.match(lab,/hitTop=actor\.y-height-hitPadding,hitBottom=actor\.y\+hitPadding/);
+ assert.doesNotMatch(lab,/clip=selected\.clip;if\(p\.x<hitLeft/);
+});
