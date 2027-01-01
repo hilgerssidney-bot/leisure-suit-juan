@@ -4724,3 +4724,15 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added regression coverage for Begoña visibility and route, Juan's authored chair destination, scheduled sit-down and seated actor reveal.
 - Runtime commit: `f93d653cbb888c1762a3b6521295b663214ae766`; test commit: `7fa0da6a674c3241c44348f2249405ad60087999`.
 - Validate and deploy to production; browser test required to confirm continuous movement, timing, layering and final seating.
+
+
+## Scripted Routes editor foundation — 1 Jan 2027
+
+- Added canonical `scriptedRoutes` scene data for Begoña's two-scene terrace service choreography: `begona-terrace-exit` in the interior and `begona-terrace-service` in the exterior.
+- Production TALK-to-Begoña now reads the authored route waypoint arrays from the scene definitions. The existing dialogue, scene transition, actor identity and Juan chair logic remain separate and unchanged.
+- Added a Scene Lab SCRIPTED ROUTES panel. It selects a route and waypoint, edits X/Y foot-anchor coordinates, adds/deletes waypoints, and supports adding a waypoint by clicking the scene canvas. Changes autosave through the existing scene draft API and are included in PUBLISH ALL SCENE CHANGES.
+- Cloudflare Worker now validates route IDs, actor IDs, trigger, waypoint count and 960×540 coordinates; routes are persisted in scene drafts and published gameplay snapshots.
+- Regression test added for canonical route data, Scene Lab editing/save path, Worker persistence and Production runtime consumption.
+- Commits: canonical scene data `f4e6079b` and `d251d6ed`; Worker `4e773641` and `0bd74ee1`; Scene Lab `01ded1b2`; Production `540ad3d4`; tests `57cf3b5e`.
+- Current editor is the first functional foundation: waypoint coordinate editing and canvas-click insertion are available. Direct drag handles, multi-scene route grouping/transition authoring and an in-canvas route overlay remain follow-up work. Do not describe those features as implemented yet.
+- Automated validation, direct production deployment and live browser QA remain pending.
