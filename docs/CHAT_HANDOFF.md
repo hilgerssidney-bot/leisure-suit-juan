@@ -1,3 +1,10 @@
+## Future Cervecería 101 nighttime scene documented — 2 Jan 2027
+
+- Recorded the planned nighttime Cervecería 101 as a distinct future scene at the same physical venue and same existing Cervecería 101 scooter-map location. It must not become a second map pin/destination.
+- Story context: after the daytime no-money terrace sequence, Leo mentions the party tonight; his repeat TALK response remains “See you tonight, amigo!”
+- Documentation only. No scene ID, assets, map behavior, time switching, unlock logic or runtime implementation was added.
+- Commits: `9603d4e` (`SCENE_BIBLE.md`), `a62e99f` (`WORLD_TRAVEL_SYSTEM.md`).
+
 ## Visible sprite trace merged into existing Scene Lab load messages — 2 Jan 2027
 
 - User tested build `20270102d`; log still showed the legacy-looking NPC and saved-draft messages, with no standalone `SPRITE LOADER ENTERED` / `SPRITE DRAFT RESPONSE` / `SPRITE LOAD DIAGNOSTIC` lines.
