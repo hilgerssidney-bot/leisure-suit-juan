@@ -1,3 +1,9 @@
+## Exact placed-sprite interaction field diagnostics — 2 Jan 2027
+
+- Follow-up inspection confirms current Worker source has a top-level placed-prop unknown-field diagnostic and a separate interaction-object unknown-field rejection. The latter still used a generic message, which could explain why the user's save log remained uninformative after the previous top-level diagnostic.
+- Updated `worker.js` to report exact unsupported keys inside `prop.interaction` and list supported interaction fields. Commit `5396cfc`.
+- Next: deploy Worker and retry save. The response should now distinguish top-level `prop` keys from nested `interaction` keys. Preserve the existing sprite; don't recreate it.
+
 ## Correct resetLabScene IIFE scope — 2 Jan 2027
 
 - User still received `ReferenceError: resetLabScene is not defined`. Previous scope fix had mistakenly placed the handler in the first gameplay IIFE (script ending near line 83780), while Scene Lab selector and callbacks are in the later inline IIFE (starting near line 96657). JavaScript closures make the function inaccessible across these scripts.
