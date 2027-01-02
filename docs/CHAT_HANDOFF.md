@@ -4959,3 +4959,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Resize still preserves aspect ratio; dragging inside the expanded body region moves the sprite.
 - Runtime commit: `739cc009f6985488243de659e9a1b1351d5609ac`.
 - Deployment and browser QA remain to be checked. Test with a small placed prop and verify handle selection versus body dragging.
+
+
+## Scene Lab sprite autosave feedback — 2 Jan 2027
+
+- The previous autosave path required an Upload Manager password but showed the missing-password warning only in the general publish log and NPC status, leaving the Sprite Placer saying “saving…” with no clear outcome.
+- Autosave now reports missing credentials and failures directly in the Sprite Placer status, and reports a successful Cloudflare draft read-back with the placed-sprite count.
+- Runtime commit: `59829509c33559bc002c3aad2898b23d81ce8877`.
+- This improves feedback; it does not bypass the Upload Manager password requirement. Confirm autosave with a valid password and refresh/reload read-back before considering the save path verified.
