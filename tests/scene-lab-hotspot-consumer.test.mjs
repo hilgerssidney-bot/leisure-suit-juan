@@ -216,7 +216,7 @@ test('Gameplay rejects published obstacle snapshots that block authored scene en
 
 test('Scene Lab restores placed sprites from the saved draft before refreshing Sprite Placer',()=>{
   const loader=html.slice(html.indexOf('async function loadSceneHotspotDraft'),html.indexOf('async function loadPublishedSceneScale'));
-  assert.match(loader,/if\(Array\.isArray\(result\.draft\?\.props\)\)def\.props=JSON\.parse\(JSON\.stringify\(result\.draft\.props\)\)/);
+  assert.match(loader,/if\(Array\.isArray\(result\.draft\?\.props\)&&result\.draft\.props\.length>0\)def\.props=JSON\.parse\(JSON\.stringify\(result\.draft\.props\)\)/);
   assert.match(loader,/Loaded draft placed sprites/);
   assert.match(loader,/refreshSpritePlacer\(\)/);
   assert.match(loader,/cache:'no-store'/);
@@ -228,4 +228,15 @@ test('Scene Lab has one authoritative scene draft loader with placed sprite hydr
   assert.equal((html.match(/async function loadSceneHotspotDraft/g)||[]).length,1);
   assert.match(html,/SPRITE LOAD RESPONSE/);
   assert.match(html,/if\(Array\.isArray\(result\.draft\?\.props\)\)def\.props=JSON\.parse\(JSON\.stringify\(result\.draft\.props\)\)/);
+});
+
+test('Juan Living Room retains canonical Polaroid when Cloudflare draft props is empty',()=>{
+ const source=fs.readFileSync(new URL('../data/scenes/scenes.js',import.meta.url),'utf8');
+ const living=source.slice(source.indexOf('id:"living-room"'),source.indexOf('id:"cerveceria-101-exterior"'));
+ assert.match(living,/id:"placed-polaroid-camera"/);
+ assert.match(living,/asset:"assets\/scene-sprites\/polaroid-camera\.png"/);
+ assert.match(living,/position:\{x:480,y:270\}/);
+ assert.match(living,/inventoryAsset:"assets\/inventory\/polaroid-camera\.png"/);
+ assert.match(living,/removeOnPickup:true/);
+ assert.match(html,/result\.draft\?\.props&&result\.draft\.props\.length>0/);
 });
