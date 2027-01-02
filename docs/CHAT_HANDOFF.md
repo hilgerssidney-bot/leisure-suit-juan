@@ -1,3 +1,11 @@
+## Duplicate Scene Lab loader override fixed — 2 Jan 2027
+
+- Root cause of missing sprite diagnostics despite the correct HTML being served: the Scene Lab HTML contained two global `async function loadSceneHotspotDraft(sceneId)` declarations. The later legacy declaration overrides the earlier updated declaration at script evaluation time. It contained no sprite diagnostics or sprite restoration logic.
+- Created `scene-lab-live-20270102c.html` with the duplicate loader removed, leaving exactly one declaration containing the sprite draft/published reconciliation and diagnostic logging.
+- Worker now serves the new versioned asset and the diagnostic endpoint reports `duplicateLoaderCount` using a simple string count.
+- Commits: `e215eda` (single-loader HTML), `d9d7cd2` (Worker route), and follow-up diagnostic count update recorded separately.
+- Required: deploy Worker production, call `/__diagnostics/scene-lab-build`, confirm `assetPath` ends in `20270102c.html` and `duplicateLoaderCount` is `1`, then test Scene Lab reload. This is the first fix addressing why the correct HTML was loaded but the old loader function still ran.
+
 ## Leo remains seated when Juan stands — 2 Jan 2027
 
 - Fixed the terrace departure callback: finishing Begoña's service beat after Juan stands no longer marks Leo as having left or hides the Leo terrace actor.
