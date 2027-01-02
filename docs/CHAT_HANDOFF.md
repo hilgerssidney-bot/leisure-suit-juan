@@ -1,3 +1,10 @@
+## Fix false placed-sprite draft read-back mismatch — 2 Jan 2027
+
+- User log confirms Cloudflare accepted the draft and LIVE SPRITES VERIFIED returned the placed Polaroid, but Scene Lab then reported `scene geometry read-back does not match`.
+- Root cause: save payload uses `placedSpritesForSave(def)` to normalize/canonicalize placed props, while autosave read-back compared the Worker-normalized `verified.draft.props` against raw `def.props`. Those representations can differ even when the saved sprite is correct. The publish preflight had the same risk by comparing against `payload.props` in one path and raw editor state in another.
+- Updated autosave read-back to compare against `placedSpritesForSave(def)`, the exact canonical payload sent to Cloudflare. Publish verification compares against its canonical `payload.props`. Commit `f8205d7`.
+- Expected: autosave should now report draft verified when the canonical saved sprite matches. This does not alter sprite data or Worker schema. Deploy and validate before user retries.
+
 ## Inventory image path validation and field UX — 2 Jan 2027
 
 - User now receives the specific HTTP 400 response `Placed sprite inventory image must be a safe project asset path`, confirming the Worker is reached and rejecting the current `interaction.inventoryAsset` value.
