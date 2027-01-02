@@ -953,23 +953,27 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    scenePublishStatus('Publish accepted by Cloudflare. Reading the live gameplay record back…');
    const savedDraftResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
    let savedDraftResult={};try{savedDraftResult=await savedDraftResponse.json()}catch{}
-   if(!savedDraftResponse.ok||!savedDraftResult.exists||JSON.stringify(savedDraftResult.draft?.hotspots||[])!==JSON.stringify(payload.hotspots)||JSON.stringify(savedDraftResult.draft?.characters||[])!==JSON.stringify(payload.characters)||JSON.stringify(savedDraftResult.draft?.scriptedRoutes||[])!==JSON.stringify(payload.scriptedRoutes))throw new Error('Published record may be current, but the saved Scene Lab draft does not match the edited hotspots or NPC placements. Refresh would restore old data. '+(savedDraftResult.error||'Draft read-back mismatch.'));
+   if(!savedDraftResponse.ok||!savedDraftResult.exists||JSON.stringify(savedDraftResult.draft?.hotspots||[])!==JSON.stringify(payload.hotspots)||JSON.stringify(savedDraftResult.draft?.characters||[])!==JSON.stringify(payload.characters)||JSON.stringify(savedDraftResult.draft?.scriptedRoutes||[])!==JSON.stringify(payload.scriptedRoutes)||JSON.stringify(savedDraftResult.draft?.props||[])!==JSON.stringify(payload.props))throw new Error('Published record may be current, but the saved Scene Lab draft does not match the edited hotspots or NPC placements. Refresh would restore old data. '+(savedDraftResult.error||'Draft read-back mismatch.'));
    const hotspotDigest=list=>(list||[]).map(h=>({id:h.id,name:h.name,x:h.bounds?.x,y:h.bounds?.y,width:h.bounds?.width,height:h.bounds?.height}));
    const npcPlacementDigest=list=>(list||[]).map(item=>({id:item.id,x:item.spawn?.x,y:item.spawn?.y,height:item.scale?.height??100,facing:item.spawn?.facing,hidden:!!item.hidden}));
+   const placedSpriteDigest=list=>(list||[]).map(item=>({id:item.id,asset:item.asset,x:item.position?.x,y:item.position?.y,width:item.width,height:item.height,rotation:item.rotation||0,flipX:!!item.flipX,visible:item.visible!==false,layer:item.layer||'world'}));
    const expectedNpcPlacements=JSON.stringify(npcPlacementDigest(payload.characters));
    const savedNpcPlacements=JSON.stringify(npcPlacementDigest(savedDraftResult.draft?.characters));
    if(savedNpcPlacements!==expectedNpcPlacements)throw new Error('NPC DRAFT SAVE MISMATCH · editor '+expectedNpcPlacements+' · Cloudflare '+savedNpcPlacements);
    scenePublishStatus('SAVED NPC DRAFT VERIFIED · '+def.name+' · '+JSON.stringify(npcPlacementDigest(savedDraftResult.draft.characters)));
+   scenePublishStatus('SAVED SPRITE DRAFT VERIFIED · '+def.name+' · '+JSON.stringify(placedSpriteDigest(savedDraftResult.draft.props)));
+   scenePublishStatus('EDITOR SPRITE JSON · '+JSON.stringify(payload.props));
    scenePublishStatus('Saved Scene Lab draft verified after publish · '+(savedDraftResult.draft.hotspots||[]).length+' hotspots · '+JSON.stringify(hotspotDigest(savedDraftResult.draft.hotspots)));
    scenePublishStatus('Editor publish payload · '+JSON.stringify(hotspotDigest(payload.hotspots)));
    const liveResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id)+'/publish',{method:'GET',cache:'no-store'});
    let liveResult={};try{liveResult=await liveResponse.json()}catch{}
    if(!liveResponse.ok||!liveResult.exists||!Array.isArray(liveResult.published?.hotspots))throw new Error('Publish was accepted, but the live gameplay record could not be read back. '+(liveResult.error||('HTTP '+liveResponse.status)));
    const expectedHotspots=JSON.stringify(payload.hotspots),actualHotspots=JSON.stringify(liveResult.published.hotspots);
-   if(expectedHotspots!==actualHotspots||JSON.stringify(liveResult.published.foregroundOcclusion||[])!==JSON.stringify(payload.foregroundOcclusion)||JSON.stringify(liveResult.published.props||[])!==JSON.stringify(payload.props)||JSON.stringify(liveResult.published.layering||null)!==JSON.stringify(payload.layering||null))throw new Error('LIVE SCENE DATA MISMATCH · hotspot or foreground data differs from the editor payload.');
+   if(expectedHotspots!==actualHotspots||JSON.stringify(liveResult.published.foregroundOcclusion||[])!==JSON.stringify(payload.foregroundOcclusion)||JSON.stringify(liveResult.published.props||[])!==JSON.stringify(payload.props)||JSON.stringify(liveResult.published.layering||null)!==JSON.stringify(payload.layering||null))throw new Error('LIVE SCENE DATA MISMATCH · hotspot, foreground or placed-sprite data differs from the editor payload.');
    const liveNpcPlacements=JSON.stringify(npcPlacementDigest(liveResult.published.characters));
    if(liveNpcPlacements!==expectedNpcPlacements)throw new Error('LIVE NPC PLACEMENT MISMATCH · editor '+expectedNpcPlacements+' · published '+liveNpcPlacements);
    scenePublishStatus('LIVE NPC PLACEMENTS VERIFIED · '+def.name+' · '+JSON.stringify(npcPlacementDigest(liveResult.published.characters)));
+   scenePublishStatus('LIVE SPRITES VERIFIED · '+def.name+' · '+JSON.stringify(placedSpriteDigest(liveResult.published.props)));
    scenePublishStatus('LIVE GAMEPLAY VERIFIED · '+def.name+' · '+liveResult.published.hotspots.length+' hotspots · '+(liveResult.published.characters||[]).length+' NPC placements · '+new Date(liveResult.published.publishedAt).toLocaleString());
    scenePublishPanel.querySelector('#scene-publish-version').textContent='LIVE VERSION · '+new Date(liveResult.published.publishedAt).toLocaleTimeString();
   }catch(error){scenePublishStatus('Publish failed. Nothing was confirmed live. '+error.message);}
