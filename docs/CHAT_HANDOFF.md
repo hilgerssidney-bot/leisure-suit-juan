@@ -1,3 +1,11 @@
+## Placed sprites missing in gameplay despite Scene Lab save — 2 Jan 2027
+
+- User reports placed sprite now saves and reloads in Scene Lab but does not appear in the game.
+- Traced full data path: Scene Lab writes `props` to scene draft and includes `props` in publish payload; Worker validates/persists `props`; `runtime-scene-visuals.js` already implements `drawPlacedSprites`; `index.html` already calls it in the main game draw loop.
+- Root cause: `index.html` published gameplay hydration copied exits, obstacles, depth, world location, scooter, hotspots, foreground occlusion, layering, scripted routes and character placements, but omitted `published.props`. Thus gameplay registry retained canonical `props` (usually empty), despite a successful publish. The game preloader also did not warm placed-sprite images.
+- Fixed `index.html`: copy `published.props` into the live scene registry with a deep clone, and include visible placed-prop assets in `collectSceneArtwork()` so they are loaded before rendering. Commit `7c9ed90`.
+- Next: validate/deploy Pages automatically, then publish the scene again if the existing published record predates this fix only if necessary. Since the published record already contains props, the new game loader should pick them up on reload without republishing. Verify in the actual game after Pages deploy.
+
 ## Restore canonical Scene Lab entry point — 2 Jan 2027
 
 - User correctly requested to keep using `scene-lab.html` as the normal entry point.
