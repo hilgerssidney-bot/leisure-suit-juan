@@ -233,7 +233,7 @@ let patineteInputLocked=false;
   };
   engine.start(LSJDialogueData.leoTerraceAftermath,{flags});
  };
- const returnBegonaToBar=()=>{const exteriorId='cerveceria-101-exterior',interiorId='cerveceria-101-interior';const begona=runtimeSceneActors.load(exteriorId).find(actor=>actor.def.id==='begona'),interiorBegona=runtimeSceneActors.load(interiorId).find(actor=>actor.def.id==='begona');if(!interiorBegona){finishLeoTerraceVisit();return;}if(!begona||begona.hidden){runtimeSceneActors.setHidden(interiorId,'begona',false);finishLeoTerraceVisit();return;}const route=sceneRegistry.get(exteriorId)?.scriptedRoutes?.find(item=>item.id==='begona-terrace-return');const finish=()=>{runtimeSceneActors.setHidden(exteriorId,'begona',true);runtimeSceneActors.setPosition(interiorId,'begona',{x:interiorBegona.def.spawn.x,y:interiorBegona.def.spawn.y,facing:interiorBegona.def.spawn.facing||'left'},performance.now());runtimeSceneActors.setHidden(interiorId,'begona',false);finishLeoTerraceVisit();};if(!runtimeSceneActors.walkTo(exteriorId,'begona',performance.now(),route?.waypoints||[{x:510,y:455}],finish))finish();};
+ const returnBegonaToBar=(afterReturn=null)=>{const exteriorId='cerveceria-101-exterior',interiorId='cerveceria-101-interior';const begona=runtimeSceneActors.load(exteriorId).find(actor=>actor.def.id==='begona'),interiorBegona=runtimeSceneActors.load(interiorId).find(actor=>actor.def.id==='begona');const finish=()=>{if(begona&&!begona.hidden)runtimeSceneActors.setHidden(exteriorId,'begona',true);if(interiorBegona){runtimeSceneActors.setPosition(interiorId,'begona',{x:interiorBegona.def.spawn.x,y:interiorBegona.def.spawn.y,facing:interiorBegona.def.spawn.facing||'left'},performance.now());runtimeSceneActors.setHidden(interiorId,'begona',false);}afterReturn?.();};if(!interiorBegona||!begona||begona.hidden){finish();return;}const route=sceneRegistry.get(exteriorId)?.scriptedRoutes?.find(item=>item.id==='begona-terrace-return');if(!runtimeSceneActors.walkTo(exteriorId,'begona',performance.now(),route?.waypoints||[{x:510,y:455}],finish))finish();};
  const standJuanFromBar=()=>{if(!juanSeatedAtBar&&!juanSeatedAtTerrace)return false;const sceneId=sceneIds[scene],wasTerrace=juanSeatedAtTerrace;if(juanSeatedAtBar){juanSeatedAtBar=false;runtimeSceneActors.setHidden(sceneId,'juan-right-stool',true);}if(wasTerrace){juanSeatedAtTerrace=false;runtimeSceneActors.setHidden(sceneId,'juan-terrace-seat',true);returnBegonaToBar();}return true;};
 let runtimeSceneActors=null;
 const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
@@ -679,7 +679,9 @@ function performAction(hit,isKey){
   const previousOrderEnd=engine.onEnd;
   engine.onEnd=()=>{
    engine.onEnd=previousOrderEnd;
-   returnBegonaToBar();
+   const isLeoOrder=!!flags.leoTerraceOrderRequested;
+   // Leo's reaction belongs only to Begoña's departure after the unpaid Leo order.
+   returnBegonaToBar(isLeoOrder?finishLeoTerraceVisit:null);
   };
   engine.start(flags.leoTerraceOrderRequested?LSJDialogueData.begonaLeoTerraceOrder:LSJDialogueData.begonaTerraceOrder,{flags});
  };
