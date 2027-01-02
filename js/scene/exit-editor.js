@@ -29,7 +29,7 @@
       this.canvas=canvas;this.view=view;this.scenes=scenes;this.onStatus=onStatus||(()=>{});
       // Touch browsers otherwise interpret a drag on the scene as page scrolling.
       this.canvas.style.touchAction='none';this.canvas.style.webkitUserSelect='none';this.canvas.style.userSelect='none';
-      this.scene=null;this.selectedId=null;this.drawing=false;this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.dragStart=null;this.dragEnd=null;this.suppressNextClick=false;this.enabled=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
+      this.scene=null;this.selectedId=null;this.drawing=false;this.editing=false;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.dragStart=null;this.dragEnd=null;this.suppressNextClick=false;this.enabled=false;this.overlayVisible=false;this.drafts=readDrafts();this.cloudPassword='';this.cloudTimer=null;this.cloudReady=false;
       this.overlay=document.createElement('canvas');this.overlay.width=960;this.overlay.height=540;
       this.overlay.style.cssText='position:absolute;inset:0;width:100%;height:auto;pointer-events:none;z-index:3;';
       view.append(this.overlay);this.octx=this.overlay.getContext('2d');
@@ -87,7 +87,7 @@
     }
     persistLocalOnly(){try{root.localStorage.setItem(DRAFT_KEY,JSON.stringify(this.drafts));return true}catch{return false}}
     queueCloudSave(){if(!this.cloudReady)return;clearTimeout(this.cloudTimer);this.cloudStatus('Saving '+this.scene.name+' to cloud…');const sceneId=this.scene.id;this.cloudTimer=setTimeout(async()=>{if(!this.scene||this.scene.id!==sceneId)return;try{const result=await this.cloudRequest('PUT');if(!result.ok)throw new Error(result.error);this.cloudStatus('Cloud saved · '+sceneId);}catch(error){this.cloudStatus('Cloud save failed · '+error.message);}},500);}
-    setOverlayVisible(visible){this.overlay.style.display=visible?'block':'none';}
+    setOverlayVisible(visible){this.overlayVisible=!!visible;this.overlay.style.display=this.overlayVisible?'block':'none';if(!this.overlayVisible){this.enabled=false;this.drawing=false;this.editing=false;this.dragStart=this.dragEnd=null;this.editMode=null;this.editOrigin=null;this.editOriginalBounds=null;this.$('exit-draw').classList.remove('active');this.$('exit-draw').textContent='＋ DRAW EXIT';this.canvas.style.cursor='default';}}
     setScene(id){
       this.scene=this.scenes.find(s=>s.id===id)||this.scenes[0];
       if(!Array.isArray(this.scene.exits))this.scene.exits=[];
@@ -116,8 +116,10 @@
       this.paint();
     }
     pointerMove(e){
-      if(this.editing){e.preventDefault();e.stopImmediatePropagation();this.updateEdit(this.point(e));return;}
-      if(!this.drawing){if(!this.enabled){const hit=this.hitExit(this.point(e));this.canvas.style.cursor=hit?(hit.handle?'nwse-resize':'move'):'default';}return;}
+      if(!this.overlayVisible)return;
+       if(this.editing){e.preventDefault();e.stopImmediatePropagation();this.updateEdit(this.point(e));return;}
+      if(!this.overlayVisible)return;
+       if(!this.drawing){if(!this.enabled){const hit=this.hitExit(this.point(e));this.canvas.style.cursor=hit?(hit.handle?'nwse-resize':'move'):'default';}return;}
       e.preventDefault();e.stopImmediatePropagation();this.dragEnd=this.point(e);this.paint()
     }
     pointerUp(e){
