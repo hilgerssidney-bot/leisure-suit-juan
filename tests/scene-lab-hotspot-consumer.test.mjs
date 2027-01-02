@@ -254,3 +254,9 @@ test('sprite hydration supplies every interaction control value before editing',
  assert.match(html,/spriteName\.value=prop\.interaction\?\.sceneName\|\|''/);
  assert.match(html,/spriteInventoryAsset\.value=prop\.interaction\?\.inventoryAsset\|\|''/);
 });
+
+test('scene draft load selects restored sprite and hydrates controls immediately',()=>{
+ assert.match(html,/const selectedSprite=restoredProps\.find\(item=>item\.id===spriteSelect\.value\)\|\|restoredProps\[0\]\|\|null/);
+ assert.match(html,/spriteSelect\.value=selectedSprite\.id;refreshSpritePlacer\(selectedSprite\.id\)/);
+ assert.match(html,/SPRITE CONTROLS HYDRATED/);
+});
