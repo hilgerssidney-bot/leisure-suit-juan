@@ -1,3 +1,11 @@
+## Scene Lab placeable sprite library — 2 Jan 2027
+
+- Changed the Sprite Placer library from the five hard-coded character portrait/movement PNGs to a dedicated placeable-scene-sprite catalogue.
+- The library now exposes only `assets/scene-sprites/polaroid-camera.png`. Inventory artwork remains under `assets/inventory/` and is not offered as a scene placement; character animation and speaker portraits are likewise excluded.
+- Renamed the selector to “PLACEABLE SCENE SPRITES” and clarified the folder separation in its help text. The existing drag-to-place, placement editing, autosave, publish and shared gameplay renderer are unchanged.
+- The camera path matches the v04 asset ZIP. The ZIP still needs to be imported through Production Upload Manager before the PNG can load at runtime. The current GitHub tree does not contain binary assets from that ZIP, so this code change does not itself upload the image.
+- Automated validation, Pages deployment and browser QA remain to be checked.
+
 ## Sprite Library dropdown and drag-to-place — 2 Jan 2027
 
 - Replaced the manual asset-path entry with a Sprite Library dropdown and a draggable source tile. Drag the selected sprite tile onto the scene to create a placed sprite at the drop point; placed sprites remain draggable and resizable on the canvas.
