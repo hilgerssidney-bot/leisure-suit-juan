@@ -417,6 +417,19 @@ export default {
       headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
+    if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
+      const assetUrl = new URL("/scene-lab-live-20270102.html", url.origin);
+      const response = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
+      const html = await response.text();
+      return new Response(JSON.stringify({
+        assetPath: assetUrl.pathname,
+        assetStatus: response.status,
+        bytes: new TextEncoder().encode(html).length,
+        hasSpriteLoadDiagnostics: html.includes("SPRITE LOAD DIAGNOSTIC"),
+        hasEmptyDraftRecovery: html.includes("!draftHasSprites&&hasPublishedSprites"),
+        hasBuildMarker: html.includes("LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d")
+      }), { status: response.ok ? 200 : 502, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store, max-age=0" } });
+    }
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
     }
