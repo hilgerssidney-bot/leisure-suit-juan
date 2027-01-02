@@ -1,3 +1,10 @@
+## Scene Lab sprite reload precedence fix — 2 Jan 2027
+
+- User reports sprite saves successfully but disappears from Scene Lab after browser refresh.
+- Traced `loadSceneHotspotDraft()`: it correctly hydrates `result.draft.props`, then fetches published gameplay data. Existing precedence condition allowed published sprites to overwrite draft sprites whenever `publishedAt >= draft.updatedAt`, even when the draft explicitly contained a `props` array. A newer gameplay publish with stale/empty props could therefore erase the newer editor draft on reload.
+- Changed precedence: if the draft response contains a `props` array (including an intentionally empty array), the draft is authoritative for Scene Lab. Published props are used only when the draft has no `props` field at all. Commit `87e2726`.
+- Next: deploy, then refresh Scene Lab. Verify log reports `Loaded draft placed sprites` and Polaroid remains in selector/canvas. Gameplay still uses published props, not the editor draft, until publish.
+
 ## Read-back mismatch diagnostics — 2 Jan 2027
 
 - User reports save verification still fails after canonical props comparison. Review confirms autosave composite check also compares hotspots, foreground occlusion, layering, NPC placements, scripted routes and scooter. The generic message did not identify which field differed.
