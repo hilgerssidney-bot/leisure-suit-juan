@@ -324,10 +324,10 @@ async function loadSceneHotspotDraft(sceneId){
  try{
   // Scene draft GET is intentionally public/read-only. Do not gate reload hydration on
   // the publish password: after a browser refresh the password field is empty.
-  const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId),{method:'GET',cache:'no-store'});
+  scenePublishStatus('SPRITE LOAD START · requested='+sceneId+' · active='+(currentSceneDefinition()?.id||'none'));const response=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(sceneId),{method:'GET',cache:'no-store'});
   let result={};try{result=await response.json()}catch{}
-  if(!response.ok)throw new Error(result.error||('HTTP '+response.status));
-  if(currentSceneDefinition()?.id!==sceneId)return;
+  if(!response.ok)throw new Error((result.error||'Draft request failed')+' · HTTP '+response.status+' · scene='+sceneId);scenePublishStatus('SPRITE LOAD RESPONSE · scene='+sceneId+' · exists='+Boolean(result.exists)+' · props='+JSON.stringify((Array.isArray(result.draft?.props)?result.draft.props:[]).map(item=>({id:item.id,asset:item.asset}))));
+  if(currentSceneDefinition()?.id!==sceneId){scenePublishStatus('SPRITE LOAD ABORTED · requested='+sceneId+' · active='+(currentSceneDefinition()?.id||'none'));return;}
   if(result.exists){
    const def=sceneRegistry.get(sceneId);if(!def)return;
    if(Array.isArray(result.draft?.hotspots)){def.hotspots=JSON.parse(JSON.stringify(result.draft.hotspots));syncSceneLabHotspotRuntime(sceneId);window.lsjHotspotEditor?.refresh();}
