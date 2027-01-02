@@ -4967,3 +4967,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Autosave now reports missing credentials and failures directly in the Sprite Placer status, and reports a successful Cloudflare draft read-back with the placed-sprite count.
 - Runtime commit: `59829509c33559bc002c3aad2898b23d81ce8877`.
 - This improves feedback; it does not bypass the Upload Manager password requirement. Confirm autosave with a valid password and refresh/reload read-back before considering the save path verified.
+
+
+## Scene Lab hidden geometry interaction guard — 2 Jan 2027
+
+- Exit editor previously continued hit-testing and allowing drag edits while its overlay was hidden. It now ignores pointer input unless the Exits overlay is active; hiding it cancels any in-progress exit draw/edit.
+- Avoid/collision editor likewise previously selected and moved existing polygons even with its overlay hidden. It now ignores pointer input while hidden and cancels/restores in-progress edits when hidden.
+- This prevents invisible exit and collision geometry from intercepting ordinary scene interactions or being moved accidentally. Visible overlay behavior and publish data structures are unchanged.
+- Commits: exit editor `cf4a4ddd0402a64f77f05536de96ad4edbbcfcfe`; avoid editor `5b982c075390284dcfcd6d90aac08d19e31eb816`.
+- Verify both GitHub Actions validation and deployment, then browser-test hidden and visible overlays: hidden must not capture pointer input; visible must still allow intentional selection and movement.
