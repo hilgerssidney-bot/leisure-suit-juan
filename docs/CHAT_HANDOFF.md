@@ -1,3 +1,11 @@
+## Unconditional sprite loader execution diagnostics — 2 Jan 2027
+
+- After user tested the single-loader build, their publish log still showed NPC placements followed by saved-draft completion, with no sprite diagnostic lines.
+- Inspected deployed `scene-lab-live-20270102c.html`: the single active loader does contain draft/published sprite reconciliation and diagnostic calls before the NPC log. The user log therefore contradicts the expected execution order.
+- Added unconditional `SPRITE LOADER ENTERED` at the function entry and `SPRITE DRAFT RESPONSE` immediately after the draft GET, including HTTP status, exists flag, props type and count. Added these markers to the diagnostic endpoint.
+- New versioned asset `scene-lab-live-20270102d.html`; Worker route updated to it. Commits: `9791da1` (HTML), `929f48e` (Worker).
+- Next: deploy Worker production, confirm endpoint reports both marker booleans true and duplicateLoaderCount 1, then reload scene. If entry marker absent despite endpoint true, the app is not invoking this asset/function; if entry marker appears but response absent, inspect network/API failure; if propsCount=0, compare live publish API data.
+
 ## Leo TALK requires Juan to be seated — 2 Jan 2027
 
 - Updated the Leo TALK handler in `index.html` to check `juanSeatedAtTerrace` before starting Leo's conversation.
