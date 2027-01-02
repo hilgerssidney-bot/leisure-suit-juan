@@ -1,3 +1,10 @@
+## Restore canonical Scene Lab entry point — 2 Jan 2027
+
+- User correctly requested to keep using `scene-lab.html` as the normal entry point.
+- Worker previously intercepted `/scene-lab.html` and internally served a separate `scene-lab-live-20270102j.html` asset, with additional extensionless route handling. This versioned indirection contributed to the redirect/black-screen confusion and made the actual served file differ from the canonical filename.
+- Worker now serves the request for `/scene-lab.html` directly from `env.ASSETS.fetch(request)`, with no redirect, URL rewrite, or versioned asset substitution. Response has `cache-control: no-store` and `x-lsj-scene-lab-route: canonical-scene-lab-html` for verification.
+- Commit `11b1967`. Next: deploy Worker, then verify the exact `/scene-lab.html` URL returns the canonical asset and renders. Do not direct user to versioned filenames or extensionless routes.
+
 ## Scene Lab redirect loop removed — 2 Jan 2027
 
 - User shared Chrome `ERR_TOO_MANY_REDIRECTS` after Worker commit `91aa901` introduced 302 redirects to the versioned `.html` asset.
