@@ -400,13 +400,13 @@ export default {
     // Explicitly redirect to the versioned Scene Lab asset. This makes the
     // resolved production document URL observable and avoids ambiguity about
     // which static asset the Worker returned for the stable legacy path.
-    if (url.pathname === "/scene-lab.html" || url.pathname === "/scene-lab" || url.pathname === "/scene-lab/") {
+    if (url.pathname === "/scene-lab.html" || url.pathname === "/scene-lab" || url.pathname === "/scene-lab/" || url.pathname === "/scene-lab-live-20270102i" || url.pathname === "/scene-lab-live-20270102j") {
       return new Response(null, {
         status: 302,
         headers: {
           "location": new URL("/scene-lab-live-20270102j.html?build=bdba72d", url.origin).toString(),
           "cache-control": "no-store, max-age=0",
-          "x-lsj-scene-lab-route": "versioned-bdba72d-fix10"
+          "x-lsj-scene-lab-route": "canonical-extension-html-fix10"
         }
       });
     }
@@ -414,7 +414,7 @@ export default {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);
       headers.set("cache-control", "no-store, max-age=0");
-      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix10");
+      headers.set("x-lsj-scene-lab-asset", "canonical-extension-html-fix10");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
