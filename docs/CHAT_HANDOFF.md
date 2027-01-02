@@ -5037,3 +5037,14 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Added basic LOOK/TALK interaction text for Leo. No quest flags, story triggers, furniture, background art or performance-night behavior changed.
 - Commit: `f4194956ac3b8f4cce903ba59505de99d2d4fdaf`.
 - Deployment, refreshed browser visual QA, exact seating alignment and animation timing verification remain pending. Do not mark live/in-game approved until checked.
+
+
+## Leo's Cervecería 101 daytime terrace sequence — 2 Jan 2027
+
+- Added canonical Leo dialogue: he asks Juan to get Begoña to come out and take his order, but has not decided what he wants yet.
+- Connected TALK on `leo-terrace-seat` in Production and Scene Lab to the same authored dialogue data.
+- Reused the existing Begoña interior request and terrace-service flow. After the unpaid-order exchange ends and Begoña returns inside, the new Leo aftermath dialogue plays: he says he is not thirsty anyway, says he will return for the party tonight, and leaves.
+- Leo's daytime terrace actor is hidden after the farewell. Flags: `leoTerraceOrderRequested` and `leoLeftCerveceria`.
+- Updated dialogue graph tests and NPC/scene/plot documentation. The cause of Leo and Begoña's bad blood and the party/night appearance remain un-authored.
+- Commits: dialogue `d07f6cae`; Production runtime `70dc83da`; Scene Lab `cd34ac29`; dialogue tests `92cee8ad`; documentation updates `ab919d8b`, `ac03c100`, `4f9a966b`.
+- Validation and browser QA have not yet been run. Verify the complete sequence in both Production and Scene Lab, including Begoña's return, Leo's final dialogue, and Leo's departure. Confirm the daytime actor stays absent on revisit and that the flags survive the intended game save/load path.
