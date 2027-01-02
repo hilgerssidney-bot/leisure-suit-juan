@@ -462,3 +462,10 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - The unpaid-order exchange is authored in `data/dialogue/dialogues.js`. Once the final line is closed, Begoña returns to the bar using the exterior scene's editable `begona-terrace-return` scripted route.
 - This is a narrative beat only. It does not create an inventory item, charge currency, alter progression flags or add a new puzzle dependency.
 - Production and Scene Lab should use the same runtime interaction. Verify both after deployment.
+
+## Cervecería 101 — future nighttime scene — 2 Jan 2027
+
+- Story trigger: after Begoña leaves the daytime terrace service sequence because Juan cannot pay, Leo tells Juan that he is no longer thirsty and that there is a party at Cervecería 101 tonight where they can drink plenty. His subsequent repeat line is “See you tonight, amigo!”
+- Future scene intent: a nighttime version of Cervecería 101 will occupy the **same physical location and the same single Cervecería 101 position on the scooter world map** as the daytime venue. It is a distinct scene/scene state with its own nighttime presentation, not a second venue or a second map destination.
+- This is a future design note only. Do not create the nighttime scene, scene ID, assets, exit, map marker, unlock flag, time transition, party cast or gameplay yet. Those details remain unimplemented and require later design/approval.
+- The daytime exterior/interior and current scooter-map entry remain unchanged until that future implementation is explicitly commissioned.
