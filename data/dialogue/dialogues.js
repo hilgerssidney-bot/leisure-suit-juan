@@ -90,9 +90,22 @@
    noMoney:{text:'Then you have successfully ordered yourself absolutely nothing.',choices:[]}
   }
  };
+ const leoTerraceRequest={speaker:'LEO',start:'opening',nodes:{
+  opening:{text:'Juan! Come here a minute.',choices:[{label:'What’s up?',next:'drink'}]},
+  drink:{text:'I could do with a drink, but there’s one little problem.',choices:[{label:'Begoña?',next:'begona'}]},
+  begona:{text:'Exactly. I don’t want to deal with her. Could you ask her to come over and take my order?',choices:[{label:'You want me to get her?',next:'notDecided'}]},
+  notDecided:{text:'That’s right. Get her to come over first. I haven’t decided what I want yet!',choices:[{label:'All right. I’ll ask her.',next:'go',setFlags:{leoTerraceOrderRequested:true}}]},
+  go:{text:'Thanks, amigo. Just get her to take the order. We’ll work out the drink afterwards.',choices:[]}
+ }};
+ const leoTerraceAftermath={speaker:'LEO',start:'opening',nodes:{
+  opening:{text:'Well, that went brilliantly.',choices:[{label:'Sorry, mate. I told you I had no money.',next:'sorry'}]},
+  sorry:{text:'Never mind. I’m not thirsty anyway.',choices:[{label:'You just said you wanted a drink!',next:'changed'}]},
+  changed:{text:'Changed my mind. I’ll come back tonight. I hear there’s a party here.',choices:[{label:'Sounds like a plan.',next:'leave'}]},
+  leave:{text:'See you tonight, amigo!',choices:[]}
+ }};
  const ambient={
   nigel:{look:['Nigel gives Juan a long, unimpressed look.','Nigel seems to be guarding his nap.','Nigel looks as though he has seen this all before.'],talk:['Must we really go through all this?','I had a perfectly good nap planned.','Bóbi, please. Try to behave like a civilised dog.']},
   bobi:{look:['Bóbi tilts his head and wags his tail.','Bóbi sniffs around, curious about everything.','Bóbi looks ready for whatever happens next.'],talk:['Woof! What is happening?','I found something! I think. Maybe.','Juan! Juan! Look what I can do!']}
  };
- root.LSJDialogueData={sergio,mariCarmen,begonaTerraceOrder,ambient};
+ root.LSJDialogueData={sergio,mariCarmen,begonaTerraceOrder,leoTerraceRequest,leoTerraceAftermath,ambient};
 })(typeof window!=='undefined'?window:globalThis);
