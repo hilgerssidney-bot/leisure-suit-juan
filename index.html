@@ -178,6 +178,7 @@ const gameplaySceneDataLoad=Promise.all(LSJSceneData.map(async def=>{
   if(Array.isArray(published.foregroundOcclusion))live.foregroundOcclusion=published.foregroundOcclusion;
   if(published.layering&&typeof published.layering==='object')live.layering=published.layering;
   if(Array.isArray(published.scriptedRoutes))live.scriptedRoutes=published.scriptedRoutes;
+  if(Array.isArray(published.props))live.props=JSON.parse(JSON.stringify(published.props));
   if(Array.isArray(published.characters)){const placements=new Map(published.characters.map(item=>[item.id,item]));live.characters?.forEach(actor=>{const placement=placements.get(actor.id);if(placement?.spawn)actor.spawn={...actor.spawn,...placement.spawn};if(placement?.hidden!==undefined)actor.hidden=placement.hidden;if(placement?.scale)actor.scale={...(actor.scale||{}),...placement.scale};});}
   return def.id;
  }catch(error){console.warn('Published scene data fallback for '+def.id+':',error?.message||error);return null;}
@@ -319,6 +320,7 @@ function collectSceneArtwork(sceneId){
  const background=sceneBackgroundImage(sceneIds.indexOf(sceneId));if(background)images.add(background);
  if(def.maps?.bump){const image=runtimeSceneVisuals.image(def.maps.bump);if(image)images.add(image);}
  if(def.scooter?.present&&def.scooter.asset){const image=runtimeSceneVisuals.image(def.scooter.asset);if(image)images.add(image);}
+ (def.props||[]).filter(prop=>prop.visible!==false&&prop.asset).forEach(prop=>{const image=runtimeSceneVisuals.image(prop.asset);if(image)images.add(image);});
  Object.values(def.states||{}).forEach(state=>[state.openAsset,state.closedAsset].filter(Boolean).forEach(path=>{const image=runtimeSceneVisuals.image(path);if(image)images.add(image)}));
  runtimeSceneActors.load(sceneId).forEach(actor=>{
   [actor.idle,...actor.idleFrames,...actor.walk,...actor.talk,actor.headOverlayImage].filter(Boolean).forEach(image=>images.add(image));
