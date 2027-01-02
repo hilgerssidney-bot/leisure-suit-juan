@@ -404,21 +404,21 @@ export default {
       return new Response(null, {
         status: 302,
         headers: {
-          "location": new URL("/scene-lab-live-20270102h.html?build=bdba72d", url.origin).toString(),
+          "location": new URL("/scene-lab-live-20270102i.html?build=bdba72d", url.origin).toString(),
           "cache-control": "no-store, max-age=0",
-          "x-lsj-scene-lab-route": "versioned-bdba72d-fix8"
+          "x-lsj-scene-lab-route": "versioned-bdba72d-fix9"
         }
       });
     }
-    if (url.pathname === "/scene-lab-live-20270102h.html") {
+    if (url.pathname === "/scene-lab-live-20270102i.html") {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);
       headers.set("cache-control", "no-store, max-age=0");
-      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix8");
+      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix9");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
-      const assetUrl = new URL("/scene-lab-live-20270102h.html", url.origin);
+      const assetUrl = new URL("/scene-lab-live-20270102i.html", url.origin);
       const response = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
       const html = await response.text();
       return new Response(JSON.stringify({
@@ -429,7 +429,7 @@ export default {
         hasActiveBuildLogMarker: html.includes("SCENE LAB BUILD ACTIVE · 20270102f"),
         hasSceneSelectorFallback: html.includes("SCENE BIBLE FALLBACK"),
         hasSceneChangeErrorLogging: html.includes("SCENE CHANGE FAILED"),
-        resetLabSceneDefinitionCount: (html.match(/function resetLabScene\\(nextScene=scene,arrival=null\\)/g)||[]).length,
+        resetLabSceneDefinitionCount: (html.match(/window\\.LSJResetLabScene=function/g)||[]).length,
         assetStatus: response.status,
         bytes: new TextEncoder().encode(html).length,
         hasSpriteLoadDiagnostics: html.includes("SPRITE LOAD DIAGNOSTIC"),
