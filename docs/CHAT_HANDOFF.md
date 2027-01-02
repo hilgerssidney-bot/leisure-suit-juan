@@ -1,3 +1,12 @@
+## Sprite interaction fields missing after hydration — 2 Jan 2027
+
+- User confirmed scene sprite returned after cache-bust/canonical fallback, but only position and size restored in Sprite Placer controls.
+- Root cause: when a non-empty Cloudflare draft `props` array was loaded, it replaced canonical `def.props` wholesale. Saved placement geometry could be present while canonical `interaction` configuration was absent/partial, so name, verbs, responses and inventory settings fell back to blank UI values.
+- Fixed hydration to merge each saved sprite with its canonical scene definition by ID, preserving saved geometry/visibility/rotation while filling/retaining canonical interaction defaults. Saved interaction fields override canonical values when present.
+- Added regression assertion in `tests/scene-lab-hotspot-consumer.test.mjs`.
+- Code commit `74c52f0d7709b7a7bf5784bf3dcc724f7fd2cfce`; test commit `9b56af17ab730812daabf0ba540e0dadf584ba5c`.
+- Verify fresh Scene Lab hydration shows scene name, verbs, LOOK/USE text, inventory item/image and remove-on-pickup for the Polaroid. Do not claim complete until verified.
+
 ## Recover Polaroid camera in canonical Living Room scene — 2 Jan 2027
 
 - User confirmed the 15:18 publish for `living-room` had `EDITOR SPRITE JSON · []`, `SAVED SPRITE DRAFT VERIFIED · []`, and `LIVE SPRITES VERIFIED · []`. The sprite was already absent from editor memory before save/publish.
