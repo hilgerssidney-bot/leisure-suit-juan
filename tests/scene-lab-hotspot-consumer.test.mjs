@@ -245,3 +245,12 @@ test('sprite hydration merges canonical interaction settings into saved placemen
  assert.match(html,/canonicalById\.get\(saved\.id\)/);
  assert.match(html,/interaction:\{\.\.\.\(canonical\.interaction\|\|\{\}\),\.\.\.\(saved\.interaction\|\|\{\}\)\}/);
 });
+
+test('sprite hydration supplies every interaction control value before editing',()=>{
+ assert.match(html,/sceneName:savedInteraction\.sceneName\?\?baseInteraction\.sceneName\?\?''/);
+ assert.match(html,/verbs:Array\.isArray\(savedInteraction\.verbs\)\?savedInteraction\.verbs/);
+ assert.match(html,/responses:\{\.\.\.\(baseInteraction\.responses\|\|\{\}\),\.\.\.\(savedInteraction\.responses\|\|\{\}\)\}/);
+ assert.match(html,/inventoryAsset:savedInteraction\.inventoryAsset\?\?baseInteraction\.inventoryAsset\?\?''/);
+ assert.match(html,/spriteName\.value=prop\.interaction\?\.sceneName\|\|''/);
+ assert.match(html,/spriteInventoryAsset\.value=prop\.interaction\?\.inventoryAsset\|\|''/);
+});
