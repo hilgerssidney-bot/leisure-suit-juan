@@ -843,6 +843,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  function npcPlacementsForScene(def){return (def?.characters||[]).filter(actor=>actor.enabled!==false&&actor.spawn).map(actor=>{const runtime=runtimeSceneActors.load(def.id).find(item=>item.def.id===actor.id);return {id:actor.id,spawn:{x:actor.spawn.x,y:actor.spawn.y,facing:actor.spawn.facing||'right'},hidden:!!(runtime?.hidden??actor.hidden),scale:{height:actor.scale?.height||100,multiplier:actor.scale?.multiplier||1,useSceneNpcScale:actor.scale?.useSceneNpcScale!==false}};});}
  const scenePublishStatus=message=>{
   const log=scenePublishPanel.querySelector('#scene-publish-status');
+  if(!log){console.warn('[Scene Lab Publish Log unavailable]',message);return;}
   const line=document.createElement('div');
   const stamp=new Date().toLocaleTimeString();
   line.textContent='['+stamp+'] '+String(message);
@@ -907,7 +908,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
   const target=event.target?.closest?.('#scene-publish-now');
   if(!target)return;
   const status=scenePublishPanel.querySelector('#scene-publish-status');
-  if(status)status.textContent='Publish click received by Scene Lab · starting publish…';
+  if(status){const line=document.createElement('div');line.textContent='['+new Date().toLocaleTimeString()+'] Publish click received by Scene Lab · starting publish…';line.style.cssText='padding:3px 0;border-bottom:1px solid rgba(216,180,107,.18);overflow-wrap:anywhere';status.append(line);status.scrollTop=status.scrollHeight;}
  },true);
  const scenePublishButton=scenePublishPanel.querySelector('#scene-publish-now');
  scenePublishButton.addEventListener('click',()=>scenePublishStatus('Publish button clicked. Preparing '+(currentSceneDefinition()?.name||'selected scene')+'…'));
