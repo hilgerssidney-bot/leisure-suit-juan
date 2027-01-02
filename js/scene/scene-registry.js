@@ -48,6 +48,20 @@
       (s.obstacles||[]).forEach((o,i)=>{if(!Array.isArray(o.points)||o.points.length<3)e.push('obstacles['+i+'] needs at least 3 points')});
       (s.objects||[]).forEach((o,i)=>{if(!o.id||!o.name)e.push('objects['+i+'] needs id and name');if(!o.anchor)e.push('objects['+i+'] needs an anchor');});
       const pickupIds=new Set();(s.pickups||[]).forEach((pickup,i)=>{const at='pickups['+i+']';if(!pickup.id||!pickup.name)e.push(at+' needs id and name');if(pickup.id&&pickupIds.has(pickup.id))e.push(at+' duplicates pickup id '+pickup.id);if(pickup.id)pickupIds.add(pickup.id);if(!validRect(pickup.position&&{x:pickup.position.x,y:pickup.position.y,width:pickup.size?.width,height:pickup.size?.height}))e.push(at+' needs positive position and size');if(!pickup.actionId||!Object.prototype.hasOwnProperty.call(s.actions||{},pickup.actionId))e.push(at+' references undeclared action '+(pickup.actionId||''));if(pickup.requiresStateKey&&!Object.prototype.hasOwnProperty.call(s.states||{},pickup.requiresStateKey))e.push(at+' references unknown state '+pickup.requiresStateKey);});
+      const propIds=new Set();
+      (s.props||[]).forEach((prop,i)=>{
+        const at='props['+i+']';
+        if(!prop||typeof prop!=='object'){e.push(at+' must be an object');return;}
+        if(!prop.id||typeof prop.id!=='string')e.push(at+' needs an id');
+        if(prop.id&&propIds.has(prop.id))e.push(at+' duplicates prop id '+prop.id);
+        if(prop.id)propIds.add(prop.id);
+        if(typeof prop.asset!=='string'||!/^assets\/[a-z0-9_./-]+\.(png|webp)$/i.test(prop.asset)||prop.asset.split('/').includes('..'))e.push(at+' needs a safe project asset path');
+        if(!prop.position||!validRect({x:prop.position.x,y:prop.position.y,width:prop.width,height:prop.height}))e.push(at+' needs positive position and size');
+        else if(s.size&&(prop.position.x<0||prop.position.y<0||prop.position.x+prop.width>s.size.width||prop.position.y+prop.height>s.size.height))e.push(at+' must stay inside the scene');
+        if(prop.visible!==undefined&&typeof prop.visible!=='boolean')e.push(at+' visible must be boolean');
+        if(prop.flipX!==undefined&&typeof prop.flipX!=='boolean')e.push(at+' flipX must be boolean');
+        if(prop.rotation!==undefined&&!Number.isFinite(prop.rotation))e.push(at+' rotation must be finite');
+      });
       const hotspotIds=new Set();
       const allowedVerbs=new Set(['LOOK','TALK','USE','OPEN','CLOSE','PICK UP','PUSH','PULL','GIVE']);
       (s.hotspots||[]).forEach((h,i)=>{
