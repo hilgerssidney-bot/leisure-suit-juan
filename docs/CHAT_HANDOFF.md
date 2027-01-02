@@ -4950,3 +4950,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Resize completion uses the existing scene-draft autosave path; no gameplay renderer or scene prop data format was changed.
 - Runtime commit: `49df088877a1fad45e7092009709a6365cf5f33f`.
 - GitHub Actions workflow runs were not returned for this commit at handoff time. Verify validation/deployment and browser-test all four handles before treating mouse resizing as live.
+
+
+## Scene Lab Sprite Placer larger mouse targets — 2 Jan 2027
+
+- Enlarged the four visible corner handles from 12px to 16px and their mouse hit radius from 12 to 32 scene pixels.
+- Expanded the sprite body hit area by 28 scene pixels on every side, so small placed props can be grabbed without landing precisely on the image.
+- Resize still preserves aspect ratio; dragging inside the expanded body region moves the sprite.
+- Runtime commit: `739cc009f6985488243de659e9a1b1351d5609ac`.
+- Deployment and browser QA remain to be checked. Test with a small placed prop and verify handle selection versus body dragging.
