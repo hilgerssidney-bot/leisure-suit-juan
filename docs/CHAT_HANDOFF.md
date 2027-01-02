@@ -1,3 +1,10 @@
+## Scene Lab restores latest published sprite placements — 2 Jan 2027
+
+- User confirmed the publish log contained the Polaroid in LIVE SPRITES VERIFIED, but the placement did not appear saved when returning to the editor.
+- Root cause in Scene Lab hydration: `loadSceneHotspotDraft()` restored `props` from the draft, but unlike scripted routes and NPC placements it never reconciled placed sprites against the latest published gameplay record. A stale/empty draft snapshot could therefore hide a sprite that was already present in the live record.
+- Scene Lab now compares the published timestamp with the draft timestamp and restores `published.props` when the live snapshot is at least as new. If no draft exists, it also attempts to restore props from the published record. The load log prints the source and exact placed-sprite geometry for verification.
+- Commit: `99defdd`. Validate and deploy Pages, then hard-refresh Scene Lab on `living-room` and confirm `Loaded live gameplay placed sprites` reports the Polaroid and the canvas shows it. Also confirm a subsequent edit/save and refresh preserves it.
+
 ## Sprite publish JSON logging and draft persistence — 2 Jan 2027
 
 - Scene Publish now emits an explicit EDITOR SPRITE JSON status line containing the placed scene.props payload, plus readable sprite digests after draft read-back and live gameplay read-back.
