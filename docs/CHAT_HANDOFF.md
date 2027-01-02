@@ -5215,3 +5215,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The Leo-specific order completion path passes `finishLeoTerraceVisit` only when `flags.leoTerraceOrderRequested` is set. Therefore, after Begoña delivers the unpaid-order punchline and walks away from the terrace, Leo's aftermath starts when her return route completes. Juan standing up independently does not trigger it.
 - Runtime commit: `9ca5ddaaa16ef675389a8d48238dfd807a431199`.
 - Validation, deployment and browser QA remain pending. Test the exact sequence: complete Leo's request, ask Begoña to come out, reach the no-money punchline, close it, watch Begoña walk away, then confirm Leo delivers the aftermath. Also test that standing up without this unpaid Leo-order departure does not trigger the party dialogue. Check Production and Scene Lab parity.
+
+
+## Scooter journey preserves the full visible NPC cast — 2 Jan 2027
+
+- User reported that Leo disappears when Juan mounts the scooter. Root cause in `js/scene/patinete-game-runtime.js`: the full-screen scooter animation preserved only Reyes as a special-case NPC, so all other scene actors were omitted while the ride layer covered the game scene.
+- Replaced the Reyes-only handling with a general visible-NPC snapshot for the source scene and destination scene. Every enabled actor with an idle sprite is considered; actors currently hidden/departed are excluded, and visible actors retain their live position and facing while the scooter overlay is active. The same renderer now draws the full preserved cast during boarding, mounted selection, departure and destination arrival.
+- Runtime source commit: `3d1b0c6feaa0281dfc32d966991f72f8d82b1093`.
+- Static source checks confirmed the all-actor source snapshot, hidden-actor exclusion, all-actor destination preload and multi-NPC render loop, with no remaining Reyes-only/single-NPC fields.
+- Still required: deploy the updated game runtime and browser-test scooter mounting in Cervecería 101 with Leo, plus other scenes with multiple NPCs. Confirm NPCs that have legitimately departed or are hidden remain absent, and confirm destination NPCs appear correctly during arrival. Production browser QA is not yet complete.
