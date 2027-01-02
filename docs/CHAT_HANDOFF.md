@@ -1,3 +1,8 @@
+## Force immediate restored sprite selection and control hydration — 2 Jan 2027
+
+- User reports saved geometry/size intermittently appears reset and interaction controls stay blank until scrolling or dragging the sprite. Pointer/wheel handlers call `refreshSpritePlacer(prop.id)`, which repopulates all controls, while the loader's final refresh previously called `refreshSpritePlacer()` without explicitly selecting a restored sprite.
+- Updated loader `finally`: select the currently selected restored prop or first restored prop explicitly, call `refreshSpritePlacer(selectedSprite.id)`, and log `SPRITE CONTROLS HYDRATED` with the complete in-memory geometry and interaction object. This makes initial load use the same explicit selected-item path as wheel/drag.
+- Added regression test. Code commit `20d1909`; test commit `a0587524514d2c14a5647cdea46da75933f231c3`.
 ## Normalize sprite interaction fields on load — 2 Jan 2027
 
 - User reports position and size restore, but interaction fields only populate after making a change to the sprite.
