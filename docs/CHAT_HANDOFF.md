@@ -1,3 +1,15 @@
+## Leo's Cervecería 101 daytime terrace sequence — 2 Jan 2027
+
+- Added canonical dialogue data for Leo's request, Begoña's Leo-specific terrace order exchange, and Leo's farewell.
+- Game Runtime and Scene Lab both use the same dialogue source and the existing Begoña interior-to-terrace walk, Juan seating, and return route. When Begoña returns inside, Leo says he is no longer thirsty, says he will return for the party that night, and leaves the daytime terrace.
+- Runtime flags: `leoTerraceOrderRequested` gates the service/farewell branch; `leoLeftCerveceria` records his departure. Leo's daytime actor is hidden after the farewell. The night party and later appearance are not implemented.
+- Updated `NPC_BIBLE.md`, `SCENE_BIBLE.md`, and `PUZZLE_PLOT_BIBLE.md`.
+- Commits include runtime/dialogue wiring and documentation; latest source commit checked: `f333cebc70d166139f05ee3848c9b4af60de6040`.
+- Validation: the canonical dialogue graph test passed. The broader Validate Scene Lab workflow still reports 42 failures across existing Scene Lab/navigation/NPC/patinete tests, so the overall suite is not green and those failures have not been attributed to this dialogue change. The Deploy Leisure Suit Juan workflow completed successfully for the latest source commit.
+- Still required: browser QA in both Production and Scene Lab, including the full Leo → Begoña → terrace order → Begoña return → Leo departure path, plus refresh/save-state verification. Do not call the feature fully QA-approved until those checks pass.
+
+---
+
 ## Leo speaker portrait wired — 2 Jan 2027
 
 - The uploaded transparent portrait is now the canonical speaker image for Leo: `assets/characters/leo/leo-speaker-portrait.png`.
