@@ -1197,3 +1197,14 @@ Last reconciled: 2026-12-27
 - [ ] Browser-test Begoña's bar-to-terrace movement in both Production and Scene Lab, including foot/depth anchoring, walk-cycle playback, table arrival, scene re-entry and save/load. Confirm the actor does not pop, duplicate or remain stranded.
 
 - [ ] Browser QA: switch repeatedly between scenes in Scene Lab and confirm each selected scene's own background artwork loads, including scenes later in the filtered Scene Bible list. Confirm Begoña's interior spawn is 10 px higher behind the bar.
+
+
+## Leo — Cervecería 101 daytime terrace sequence
+- [x] Add Leo's request dialogue without choosing a drink.
+- [x] Connect Leo's TALK interaction to the existing Begoña service sequence in Production and Scene Lab.
+- [x] Add Leo's post-service lines and hide his daytime terrace actor after his farewell.
+- [x] Document the new flags and keep the party/night appearance out of scope.
+- [ ] Run dialogue-data tests and scene validation after the latest commits.
+- [ ] Browser-test the full Leo → Begoña → unpaid order → Begoña returns → Leo farewell/departure sequence in Production and Scene Lab.
+- [ ] Verify save/load persistence for `leoTerraceOrderRequested` and `leoLeftCerveceria`; verify Leo does not reappear during the daytime after leaving.
+- [ ] Implement Leo's later party appearance only when the night-party scene/state is authored.
