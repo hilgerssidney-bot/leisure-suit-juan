@@ -1,3 +1,9 @@
+## Correct resetLabScene IIFE scope — 2 Jan 2027
+
+- User still received `ReferenceError: resetLabScene is not defined`. Previous scope fix had mistakenly placed the handler in the first gameplay IIFE (script ending near line 83780), while Scene Lab selector and callbacks are in the later inline IIFE (starting near line 96657). JavaScript closures make the function inaccessible across these scripts.
+- Moved the complete `resetLabScene()` handler into the same inline Scene Lab IIFE as `labSceneSelect.addEventListener('change', ...)`. Verified by comparing nearest `<script>` boundaries in source. Gameplay reset remains separate.
+- Added regression test asserting the reset handler and scene selector are in the same inline script scope.
+- Code commit `a71417522674fd7c5583cff7594ebde016ce18c4`; test commit `9a46f1c96c522f57c319efcffce6bad4ec2efe1f`.
 ## Restore resetLabScene in the correct script scope — 2 Jan 2027
 
 - User reported `ENGINE ERROR: Uncaught ReferenceError: resetLabScene is not defined` after the duplicate reset cleanup.
