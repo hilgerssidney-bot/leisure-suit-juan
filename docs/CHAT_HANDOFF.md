@@ -1,3 +1,11 @@
+## Explicit Scene Lab route and production asset diagnostic endpoint — 2 Jan 2027
+
+- Continued investigation after versioned asset route deployment still did not produce visible diagnostics.
+- Worker now responds to `/scene-lab.html` with a no-store 302 redirect to `/scene-lab-live-20270102.html?build=bdba72d`, making the resolved document URL visible in the browser. The versioned asset response is also marked `cache-control: no-store` and `x-lsj-scene-lab-asset: versioned-bdba72d`.
+- Added public read-only endpoint `/__diagnostics/scene-lab-build`. It fetches the exact versioned asset through `env.ASSETS` and reports HTTP status, byte count, and booleans for the sprite diagnostics, empty-draft recovery logic, and build marker. This separates static asset delivery from browser/UI execution.
+- Commits: `580a0d2` (redirect + no-store asset response), `bccc461` (diagnostic endpoint).
+- Required next step: run the Worker production workflow on current `main`. First visit `/__diagnostics/scene-lab-build`; expected all three booleans true and HTTP 200. Then visit `/scene-lab.html`, which should visibly redirect to the versioned URL and show the new load diagnostics when selecting a scene. Do not claim completion until the endpoint confirms the content.
+
 ## Leo's Cervecería 101 daytime terrace sequence — 2 Jan 2027
 
 - Added canonical dialogue data for Leo's request, Begoña's Leo-specific terrace order exchange, and Leo's farewell.
