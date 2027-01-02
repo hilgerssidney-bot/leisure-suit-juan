@@ -244,7 +244,7 @@ const patineteGameRuntime=new LSJPatineteGameRuntime.PatineteGameRuntime({
  getSafeDismountPosition:(destinationScene,preferred)=>navigator.findNearestWalkable(destinationScene,preferred,{actorRadius:12,maxRadius:72}),
  getWalkPath:(sourceScene,from,to)=>{const start=navigator.isWalkable(sourceScene,from,12)?from:navigator.findNearestWalkable(sourceScene,from,{actorRadius:12,maxRadius:96});const target=navigator.findNearestWalkable(sourceScene,to,{actorRadius:12,maxRadius:96});if(!start||!target)return [];const route=navigator.findPath(sourceScene,start,target,{actorRadius:12});return route.length?route:(Math.hypot(target.x-start.x,target.y-start.y)<=12?[target]:[]);},
  getPlayer:()=>({x,y}),
- getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,walkingOff:actor.walkingOff,hidden:actor.hidden,renderOffsetY:actor.walkingOff?20:0}:null;},
+ getSceneActorPosition:(sceneId,actorId)=>{const actor=runtimeSceneActors?.load(sceneId).find(item=>item.def.id===actorId);return actor?{x:actor.x,y:actor.y,facing:actor.facing,walkingOff:actor.walkingOff,hidden:actor.hidden,renderOffsetY:actor.walkingOff?20:0}:null;},
  setPlayer:position=>{x=position.x;y=position.y;targetX=x;targetY=y;facing=position.facing||'right';path=[];walking=false;interactionSession.cancel();},
  onLock:()=>{patineteInputLocked=true;walking=false;path=[];interactionSession.cancel();document.querySelector('#controls').style.pointerEvents='none';},
  onUnlock:()=>{patineteInputLocked=false;document.querySelector('#controls').style.pointerEvents='';},
