@@ -127,7 +127,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
   if(!value||typeof value!=="object"||Array.isArray(value))return "Expected a scene draft object.";
-  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&!Array.isArray(value.hotspots)&&!Array.isArray(value.characters)&&value.worldLocation===undefined&&value.scooter===undefined&&value.foregroundOcclusion===undefined&&value.layering===undefined&&value.scriptedRoutes===undefined)return "Expected scene geometry, NPC placements, visual masks, scripted routes or travel metadata.";
+  if(!Array.isArray(value.exits)&&!Array.isArray(value.obstacles)&&!Array.isArray(value.hotspots)&&!Array.isArray(value.characters)&&value.worldLocation===undefined&&value.scooter===undefined&&value.foregroundOcclusion===undefined&&value.layering===undefined&&value.scriptedRoutes===undefined&&value.props===undefined)return "Expected scene geometry, NPC placements, visual masks, scripted routes or travel metadata.";
   if(value.exits!==undefined){
     if(!Array.isArray(value.exits))return "Expected an exits array.";
     if(value.exits.length>100)return "Maximum 100 exits per scene.";
