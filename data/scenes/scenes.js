@@ -95,6 +95,26 @@
         {id:"bookcase",name:"Bookcase",anchor:{x:520,y:320},interactionPoints:[{x:650,y:380},{x:660,y:390}],layer:"background",verbs:["LOOK"]},
         {id:"bookcase-cabinet",name:"Bookcase cupboard",anchor:{x:520,y:345},interactionPoints:[{x:650,y:380},{x:660,y:390}],layer:"background",verbs:["LOOK"]}
       ],
+      props:[{
+        id:"placed-polaroid-camera",
+        asset:"assets/scene-sprites/polaroid-camera.png",
+        position:{x:480,y:270},
+        width:120,
+        height:120,
+        rotation:0,
+        flipX:false,
+        visible:true,
+        layer:"world",
+        interaction:{
+          sceneName:"Polaroid camera",
+          verbs:["LOOK","USE","PICK UP"],
+          look:"A Polaroid camera. The last photograph is still inside.",
+          use:"Juan checks the camera and makes sure it is ready to use.",
+          inventoryItem:"Polaroid camera",
+          inventoryAsset:"assets/inventory/polaroid-camera.png",
+          removeOnPickup:true
+        }
+      }],
       hotspots:[
         rect("bedroom-door","Bedroom door",185,90,120,245,"The wooden door leads back to Juan's bedroom.",["LOOK","USE"],{approach:[{x:350,y:380},{x:365,y:380}]}),
         rect("garden-doors","Garden doors",600,90,225,260,"The open French doors lead straight out to Juan's sunny garden.",["LOOK","USE"],{approach:[{x:780,y:365},{x:790,y:385}]}),
