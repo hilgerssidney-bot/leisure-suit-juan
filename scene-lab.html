@@ -1375,7 +1375,7 @@ function performAction(hit,isKey){
      const returned=runtimeSceneActors.walkTo(destination,'begona',performance.now(),returnRoute?.waypoints||[{x:510,y:455}],finishLeo);
      if(!returned)finishLeo();
     };
-    engine.start(LSJDialogueData.begonaTerraceOrder,{flags});
+    engine.start(flags.leoTerraceOrderRequested?LSJDialogueData.begonaLeoTerraceOrder:LSJDialogueData.begonaTerraceOrder,{flags});
    });
    });
    if(!entered){runtimeSceneActors.setHidden(source,'begona',false);say('Begoña cannot get through the entrance right now.','SYSTEM');}
