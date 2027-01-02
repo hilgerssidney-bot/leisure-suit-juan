@@ -400,7 +400,7 @@ export default {
     // Explicitly redirect to the versioned Scene Lab asset. This makes the
     // resolved production document URL observable and avoids ambiguity about
     // which static asset the Worker returned for the stable legacy path.
-    if (url.pathname === "/scene-lab.html") {
+    if (url.pathname === "/scene-lab.html" || url.pathname === "/scene-lab" || url.pathname === "/scene-lab/") {
       return new Response(null, {
         status: 302,
         headers: {
