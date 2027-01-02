@@ -5136,3 +5136,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Updated dialogue graph tests and NPC/scene/plot documentation. The cause of Leo and Begoña's bad blood and the party/night appearance remain un-authored.
 - Commits: dialogue `d07f6cae`; Production runtime `70dc83da`; Scene Lab `cd34ac29`; dialogue tests `92cee8ad`; documentation updates `ab919d8b`, `ac03c100`, `4f9a966b`.
 - Validation and browser QA have not yet been run. Verify the complete sequence in both Production and Scene Lab, including Begoña's return, Leo's final dialogue, and Leo's departure. Confirm the daytime actor stays absent on revisit and that the flags survive the intended game save/load path.
+
+
+## Begoña terrace request gated by Leo's conversation — 2 Jan 2027
+
+- Juan can no longer TALK to Begoña inside Cervecería 101 to trigger the terrace order/service sequence before first completing Leo's request on the exterior terrace.
+- The Begoña TALK handler now checks `flags.leoTerraceOrderRequested` before starting her walk outside. If the flag is not set, Juan receives a short in-character response and Begoña stays behind the bar.
+- The flag is set by the final choice in Leo's request dialogue, so the existing order flow remains available after that conversation. The generic Begoña terrace-order path is therefore no longer reachable prematurely.
+- Runtime commit: `8baca3d4a8063e97b3e49d501d9566dc10169bd2`.
+- Validation, deployment and browser QA remain pending. Test both cases: TALK to Begoña before speaking to Leo must not move her or change scenes; after completing Leo's request, TALK to Begoña must retain the existing terrace-service sequence. Check Production and Scene Lab parity.
