@@ -1,3 +1,11 @@
+## Extensionless versioned Scene Lab URL corrected — 2 Jan 2027
+
+- User identified the actual URL being opened: `/scene-lab-live-20270102i?build=bdba72d`, which omits `.html`.
+- Worker previously redirected stable `/scene-lab` to the `.html` asset but did not canonicalize the extensionless versioned URL. The exact browser URL therefore bypassed the explicit versioned asset route. This is the concrete URL mismatch behind the persistent old-page behavior.
+- Created `scene-lab-live-20270102j.html` with the exact legacy `window.resetLabScene` compatibility alias in both app scopes; all active calls use `window.resetLabScene`.
+- Worker commit `91aa9015b491477211a3f4484d14b3472f524dae` now redirects `/scene-lab`, `/scene-lab/`, `/scene-lab.html`, `/scene-lab-live-20270102i`, and `/scene-lab-live-20270102j` to `/scene-lab-live-20270102j.html?build=bdba72d`. Explicit `.html` route serves the same asset with no-store headers.
+- Next: wait for Worker production deployment; verify the extensionless i URL redirects to j.html, and stable `/scene-lab` also lands on j.html. Then test scene switching.
+
 ## Explicit global scene reset API — 2 Jan 2027
 
 - User reported the `resetLabScene is not defined` engine error persists after build h deployed.
