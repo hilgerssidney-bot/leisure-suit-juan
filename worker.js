@@ -265,7 +265,7 @@ async function publishSceneGameplay(request,env,url,sceneId){
  const serialized=JSON.stringify(published);if(serialized.length>65536)return sceneResponse({error:"Gameplay scene data is too large."},413,request);
  try{
   // Persist the same validated snapshot as the latest cloud drafts before exposing it to runtime.
-  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,hotspots:published.hotspots??undefined,foregroundOcclusion:published.foregroundOcclusion??undefined,layering:published.layering??undefined,characters:published.characters??undefined,scriptedRoutes:published.scriptedRoutes??undefined,updatedAt:published.publishedAt};
+  const exitDraft={sceneId,...draft,exits:published.exits??undefined,obstacles:published.obstacles??undefined,worldLocation:published.worldLocation??undefined,scooter:published.scooter??undefined,hotspots:published.hotspots??undefined,foregroundOcclusion:published.foregroundOcclusion??undefined,layering:published.layering??undefined,characters:published.characters??undefined,scriptedRoutes:published.scriptedRoutes??undefined,props:published.props??undefined,updatedAt:published.publishedAt};
   const scaleDraft={sceneId,depth:published.depth??undefined,updatedAt:published.publishedAt,format:"lsj-scene-scale-draft-v1"};
   await env.ASSET_STORE.put("scene-exit-draft:v1:"+sceneId,JSON.stringify(exitDraft));
   if(published.depth)await env.ASSET_STORE.put("scene-scale-draft:v1:"+sceneId,JSON.stringify(scaleDraft));
