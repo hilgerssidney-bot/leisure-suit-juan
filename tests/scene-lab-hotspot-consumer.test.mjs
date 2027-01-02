@@ -281,3 +281,13 @@ test('Scene Lab defines exactly one authoritative resetLabScene implementation',
  assert.match(reset,/loadSceneHotspotDraft\(activeSceneId\)\.then\(/);
  assert.match(reset,/requestAnimationFrame\(hydrateSelected\)/);
 });
+
+test('Scene Lab reset handler is declared inside the Scene Lab script scope',()=>{
+ const scriptStart=html.lastIndexOf('<script>',html.indexOf('function resetLabScene'));
+ const scriptEnd=html.indexOf('</script>',scriptStart);
+ assert.ok(scriptStart>=0&&scriptEnd>scriptStart);
+ const block=html.slice(scriptStart,scriptEnd);
+ assert.match(block,/function resetLabScene\(/);
+ assert.match(block,/loadSceneHotspotDraft\(activeSceneId\)\.then\(/);
+ assert.match(block,/requestAnimationFrame\(hydrateSelected\)/);
+});
