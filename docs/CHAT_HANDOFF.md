@@ -1,3 +1,9 @@
+## Worker-side placed sprite normalization — 2 Jan 2027
+
+- User still reports `SAVE FAILED · Placed sprite contains an unsupported field` after the Scene Lab payload normalizer shipped.
+- Current Worker source showed strict allowlist rejection still occurred before storage. Added `sanitizePlacedSprites()` at the Worker API boundary and invoke it for both scene-draft PUT bodies and publish payloads before validation. It projects each sprite and its interaction object onto the supported schema, preserving ID, asset, geometry, visibility, flip, rotation, layer, Scene Name, verbs, responses, inventory item/image and pickup setting while dropping legacy/unknown keys. Supported values remain validated by `validSceneDraft`; invalid asset paths/geometry/types still fail.
+- Commit `4ebeabf`. Next: deploy Worker and test draft save, readback and publish. Verify the saved props retain all supported interaction fields. Do not claim resolution before an actual round-trip.
+
 ## Normalize placed-sprite save/publish payloads — 2 Jan 2027
 
 - User continues to see generic `Placed sprite contains an unsupported field` on draft autosave and publish, despite Worker schema update and diagnostic field-name deployment.
