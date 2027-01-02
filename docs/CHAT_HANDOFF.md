@@ -1,3 +1,10 @@
+## Per-sprite names, verbs and pickup logic — 2 Jan 2027
+
+- Scene Lab Sprite Placer now exposes per-instance Scene Name (independent of filename), clickable verb checkboxes (LOOK, USE, PICK UP, OPEN, CLOSE, PUSH, PULL, GIVE), custom LOOK/USE responses, optional inventory item name and inventory image asset path, and remove-on-pickup toggle. Defaults are LOOK and USE only; pickup is never enabled implicitly.
+- New instances persist an `interaction` object on each `scene.props[]` record. Editing any field updates the draft autosave. The placed-sprite selector displays Scene Name rather than the PNG basename.
+- Gameplay hit testing now uses the configured Scene Name and verbs. LOOK and the supported action verbs route through per-sprite configuration. PICK UP is only available when explicitly enabled and an inventory item name is configured. On pickup, the item is added to inventory and a `scenePropTaken_<id>` gameplay flag is saved; remove-on-pickup hides the scene instance and the flag prevents it reappearing after reload. When remove-on-pickup is disabled, the object remains visible.
+- Commits: Scene Lab `a542ae2`; gameplay `a6ba697`. Inventory image path is now stored/configurable but its display mapping in the inventory UI is not yet wired. OPEN/CLOSE/PUSH/PULL/GIVE currently use the configured per-verb text response, not a programmable action graph. Further work is required before claiming arbitrary custom logic or separate inventory image rendering is complete.
+
 ## Placed scene sprites receive automatic gameplay hotspots — 2 Jan 2027
 
 - User requested that placed sprites have hotspots in gameplay.
