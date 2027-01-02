@@ -1,3 +1,12 @@
+## Scene Lab log logic audit and self-identifying build — 2 Jan 2027
+
+- Audited `scene-lab-live-20270102e.html` against the user's latest log. `SPRITE LOADER ENTERED` is the first statement in the sole `loadSceneHotspotDraft(sceneId)` function, before the `try`; `SPRITE DRAFT RESPONSE` is emitted immediately after the draft GET response is parsed. Neither is gated by draft existence. If that function executes from this file, both messages must be logged.
+- The user's reported strings `Loaded live gameplay NPC placements` and `Loaded saved scene draft from Cloudflare` do not occur anywhere in the e asset. This indicates the page producing the log is not executing the e asset's loader, despite the separate diagnostic endpoint confirming the asset exists.
+- Found duplicate `resetLabScene()` declarations in e, both calling `loadSceneHotspotDraft()`. Removed the earlier duplicate, leaving exactly one declaration.
+- Added unconditional `SCENE LAB BUILD ACTIVE · 20270102f` message from the `scenePublishStatus` function after it is defined, including `location.pathname` and `location.search`. Added diagnostic endpoint boolean `hasActiveBuildLogMarker`.
+- New asset `scene-lab-live-20270102f.html`; Worker route updated. Commits: `8d952fd` (HTML), `a088d76` (Worker).
+- Next: deploy Worker production, verify diagnostic endpoint reports 20270102f and `hasActiveBuildLogMarker:true`; when opening Scene Lab, the first log message must be `SCENE LAB BUILD ACTIVE · 20270102f`. If absent, the user's browser is not loading the Worker route. If present, then test loader entry and API response. Do not treat asset endpoint alone as proof the page navigated to the correct asset.
+
 ## Future Cervecería 101 nighttime scene documented — 2 Jan 2027
 
 - Recorded the planned nighttime Cervecería 101 as a distinct future scene at the same physical venue and same existing Cervecería 101 scooter-map location. It must not become a second map pin/destination.
