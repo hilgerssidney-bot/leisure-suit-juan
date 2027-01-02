@@ -267,3 +267,10 @@ test('every Scene Lab scene switch reloads its Cloudflare draft before final spr
  assert.match(reset,/refreshSpritePlacer\(selected\.id\)/);
  assert.match(reset,/SCENE SWITCH SPRITE CONTROLS READY/);
 });
+
+test('scene switch rehydrates selected sprite controls after the render frame',()=>{
+ const reset=html.slice(html.indexOf('function resetLabScene'),html.indexOf('// Scene Lab consumes canonical hotspot definitions'));
+ assert.match(reset,/requestAnimationFrame\(hydrateSelected\)/);
+ assert.match(reset,/setTimeout\(hydrateSelected,0\)/);
+ assert.match(reset,/refreshSpritePlacer\(selectedId\)/);
+});
