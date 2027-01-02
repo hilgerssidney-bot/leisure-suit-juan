@@ -450,6 +450,13 @@ The exterior return entry from Ferri Interior is positioned on the pavement dire
 - This is an editor-only interaction fix; authored route coordinates and gameplay route behaviour are unchanged.
 - Browser QA is still required on Cervecería 101 exterior, especially both Begoña route handles.
 
+## Leo's daytime terrace visit — 2 Jan 2027
+- Leo is seated at the exterior terrace meeting table and can be talked to.
+- His dialogue asks Juan to get Begoña to come out and take his order; Leo has not chosen a drink yet.
+- The player then uses the existing interior Begoña request and terrace-service sequence. Do not duplicate or replace that movement/payment flow.
+- When the existing unpaid-order dialogue ends and Begoña returns inside, Leo says he is not thirsty after all, announces he will return for the party that night, and leaves the terrace.
+- The party/night scene transition and Leo's later appearance are not implemented by this daytime departure beat.
+
 ## Begoña terrace order interaction — 1 Jan 2027
 - The temporary terrace movement test is now a service interaction: after Juan is seated and Begoña reaches the table, the order dialogue starts automatically.
 - The unpaid-order exchange is authored in `data/dialogue/dialogues.js`. Once the final line is closed, Begoña returns to the bar using the exterior scene's editable `begona-terrace-return` scripted route.
