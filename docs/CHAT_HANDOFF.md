@@ -1,3 +1,10 @@
+## Versioned Scene Lab asset route for Worker production — 2 Jan 2027
+
+- Repeated Worker deployments succeeded but Wrangler only uploaded `worker.js.map`, not the modified `scene-lab.html`. The production URL therefore continued serving stale Scene Lab HTML.
+- Added a byte-for-byte versioned copy `scene-lab-live-20270102.html` containing the sprite diagnostics and empty-draft recovery logic. Updated Worker routing so requests to the stable `/scene-lab.html` URL are served from that new versioned asset path.
+- Commits: `2eff160` (new versioned HTML asset), `9899251` (Worker route). This avoids relying on Cloudflare detecting a modification to the existing static asset path.
+- Required verification: Worker deployment must list `scene-lab-live-20270102.html` as a new/modified uploaded static asset. Then request `/scene-lab.html` and confirm returned HTML contains `SPRITE LOAD DIAGNOSTIC` and the asset refresh marker. Only after both checks should user be asked to reload and test.
+
 ## Force-refresh Scene Lab static asset in Worker deployment — 2 Jan 2027
 
 - User confirmed sprite load diagnostics were still absent after Worker production deployment.
