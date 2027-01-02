@@ -1,3 +1,11 @@
+## Remove duplicate scene draft loader overriding sprite hydration — 2 Jan 2027
+
+- User supplied logs showing `SPRITE HYDRATION COMPLETE · living-room · []` after the saved Living Room draft loaded.
+- Direct source inspection found **two declarations** of `async function loadSceneHotspotDraft(sceneId)` in `scene-lab.html`. JavaScript's later function declaration overrides the earlier one. The later duplicate lacked the placed-sprite hydration and diagnostic logic, so all previous changes to the first loader were effectively dead code.
+- Removed the later duplicate, leaving the authoritative loader that restores `result.draft.props`, applies published-vs-draft precedence, and emits sprite load diagnostics. Commit `0126a8b`.
+- Added regression test asserting exactly one loader declaration and that it includes the sprite hydration assignment and response diagnostic. Test commit `2678084`.
+- Next: deploy latest Scene Lab, check validation and verify `SPRITE LOAD RESPONSE · scene=living-room` returns `placed-polaroid-camera`, followed by `Loaded draft placed sprites` and `SPRITE HYDRATION COMPLETE · living-room · [...]`.
+
 ## Trace scene draft hydration early exits — 2 Jan 2027
 
 - User reports sprite still not loading after scene-switch refresh change.
