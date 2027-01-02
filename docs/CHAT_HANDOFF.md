@@ -1,3 +1,10 @@
+## Leo terrace farewell remains his repeat response — 2 Jan 2027
+
+- After Begoña's no-money service sequence completes, Leo's aftermath dialogue now sets `leoTerraceFarewellDone` while keeping Leo visible at the table.
+- Subsequent TALK interactions with Leo return only: “See you tonight, amigo!” They no longer restart his initial drink request or the Begoña service sequence.
+- Commit: `375ce25`.
+- Source change committed; deployment and browser QA remain outstanding.
+
 ## Unconditional sprite loader execution diagnostics — 2 Jan 2027
 
 - After user tested the single-loader build, their publish log still showed NPC placements followed by saved-draft completion, with no sprite diagnostic lines.
