@@ -1,4 +1,6 @@
 
+- [ ] Browser QA Sprite Placer & Scaler in Scene Lab: add PNG, drag, numeric resize, rotation/flip/visibility, refresh persistence, publish readback, and verify identical in-game render. Latest source commits: `7d5b99d` and preceding Sprite Placer commits listed in CHAT_HANDOFF.md.
+
 ## Loading screen and scene asset readiness — 30 Dec 2026
 
 - [x] Add “Juan moment, please…” startup loader with a real image-completion progress bar and purple/gold styling. Commit: `a994528a`.
