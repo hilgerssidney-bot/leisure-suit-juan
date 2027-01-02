@@ -1,3 +1,11 @@
+## Sprite Placer wheel scaling — 2 Jan 2027
+
+- Removed the four large corner resize hit-targets that could intercept pointer selection and make a placed sprite difficult to grab.
+- Placed sprites now move by clicking and dragging anywhere inside the visible sprite bounds.
+- Hover over a placed sprite and roll the mouse wheel to scale it proportionally in 8% steps. Scaling keeps the sprite centre fixed (clamped to the 960 × 540 scene), updates the numeric width/height fields and autosaves the scene draft.
+- Updated the Sprite Placer help text to explain the new controls.
+- Commit: `caad7fc`. Automated validation and production page verification remain pending.
+
 ## Sprite draft save isolation — 2 Jan 2027
 
 - Fixed a save-order flaw in `saveSceneDraftNow()`: Scene Lab now PUTs the scene draft (including `props`) and verifies its Cloudflare read-back before attempting the separate scale-draft PUT.
