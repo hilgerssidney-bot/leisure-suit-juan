@@ -1,3 +1,11 @@
+## Critical Scene Lab reset scope fix — 2 Jan 2027
+
+- User reported `ENGINE ERROR: Uncaught ReferenceError: resetLabScene is not defined` after the scene-selector fallback build.
+- Root cause: the versioned HTML contains two separate inline application IIFEs. The only `resetLabScene()` declaration was in the first IIFE, while the active scene selector and navigation callbacks run in the second IIFE. A function declaration inside the first IIFE is not visible in the second IIFE, so every scene change failed with a ReferenceError.
+- Added the same reset implementation inside the second/active IIFE, where the selector, connection tester, and scene draft loader live. There are now two declarations total, one per IIFE scope, rather than duplicate declarations in one scope.
+- New asset `scene-lab-live-20270102h.html` (commit `6574c2b`); Worker route updated to it (commit `368e787`).
+- Required: deploy Worker production, verify `/__diagnostics/scene-lab-build` reports `20270102h`, then test switching scenes. This directly fixes the reported ReferenceError. If an engine error remains, capture the exact new message.
+
 ## Scene picker resilience and change diagnostics — 2 Jan 2027
 
 - User reported that scene switching stopped working after the extensionless `/scene-lab` route was deployed.
