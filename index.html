@@ -677,7 +677,7 @@ function performAction(hit,isKey){
    engine.onEnd=previousOrderEnd;
    returnBegonaToBar();
   };
-  engine.start(LSJDialogueData.begonaTerraceOrder,{flags});
+  engine.start(flags.leoTerraceOrderRequested?LSJDialogueData.begonaLeoTerraceOrder:LSJDialogueData.begonaTerraceOrder,{flags});
  };
  const beginWalk=()=>{
   const interiorRoute=sceneRegistry.get(source)?.scriptedRoutes?.find(route=>route.id==='begona-terrace-exit');
