@@ -336,7 +336,7 @@ async function loadSceneHotspotDraft(sceneId){
    if(Array.isArray(result.draft?.foregroundOcclusion))def.foregroundOcclusion=JSON.parse(JSON.stringify(result.draft.foregroundOcclusion));
    if(Array.isArray(result.draft?.scriptedRoutes))def.scriptedRoutes=JSON.parse(JSON.stringify(result.draft.scriptedRoutes));
    if(result.draft?.layering)def.layering=JSON.parse(JSON.stringify(result.draft.layering));
-   if(Array.isArray(result.draft?.props))def.props=JSON.parse(JSON.stringify(result.draft.props));
+   if(Array.isArray(result.draft?.props)&&result.draft.props.length>0)def.props=JSON.parse(JSON.stringify(result.draft.props));
    let savedSpriteSource='draft';
    let savedNpcSource='draft';let savedNpcPlacements=Array.isArray(result.draft?.characters)?result.draft.characters:null;
    const draftProps=Array.isArray(result.draft?.props)?result.draft.props:[];
