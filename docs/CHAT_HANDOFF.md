@@ -5387,3 +5387,11 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - Runtime source commit: `3d1b0c6feaa0281dfc32d966991f72f8d82b1093`.
 - Static source checks confirmed the all-actor source snapshot, hidden-actor exclusion, all-actor destination preload and multi-NPC render loop, with no remaining Reyes-only/single-NPC fields.
 - Still required: deploy the updated game runtime and browser-test scooter mounting in Cervecería 101 with Leo, plus other scenes with multiple NPCs. Confirm NPCs that have legitimately departed or are hidden remain absent, and confirm destination NPCs appear correctly during arrival. Production browser QA is not yet complete.
+
+
+## Polaroid camera inventory icon scaled to match other items — 2 Jan 2027
+
+- User compared the Polaroid camera inventory icon with the orange and reported the camera rendered much smaller despite occupying the same inventory slot.
+- Root cause: the camera artwork has substantial internal whitespace, so the shared `object-fit:contain` rule made its visible object appear undersized. Added a camera-only visual scale of `1.65` to the inventory image. Slot geometry, other inventory icons and source artwork remain unchanged.
+- Runtime UI commit: `e6a19017303cb2b0ba1f7d3533b7a3e393a4c378`.
+- Deployment and browser visual QA pending. Check the camera against the orange at normal inventory size and ensure the camera remains fully visible without clipping.
