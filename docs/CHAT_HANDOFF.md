@@ -1,3 +1,10 @@
+## Normalize placed-sprite save/publish payloads — 2 Jan 2027
+
+- User continues to see generic `Placed sprite contains an unsupported field` on draft autosave and publish, despite Worker schema update and diagnostic field-name deployment.
+- Root cause addressed at the client boundary: Sprite Placer was serializing `def.props` verbatim. Existing/legacy runtime objects could retain extra top-level or nested `interaction` keys because editor updates spread the old interaction object. Strict Worker allowlisting then rejected the entire save.
+- Added `placedSpritesForSave(def)` in `scene-lab.html`. Both autosave and publish now serialize a canonical allowlisted object shape and canonical interaction schema, filtering supported verbs/responses and bounding authored strings. This preserves Scene Name, verbs, responses, inventory item/image path and pickup settings while stripping stale/transient unsupported keys. The live editor objects are not mutated by serialization.
+- Commit `afa47ee`. Next: deploy Pages, then save and publish the existing placed sprite. If still rejected, use the Worker diagnostic response from commit `394e0da` to identify a remaining server-side branch.
+
 ## Placed sprite validation diagnostics — 2 Jan 2027
 
 - User still sees `Placed sprite contains an unsupported field` after Worker schema deployment `a096a09` succeeded.
