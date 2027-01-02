@@ -647,3 +647,9 @@ A regression assertion covers the transit render phase and callback. Pages deplo
 - Outside Juan's Garden retained a same-location scooter connection for its original test-loop behaviour. `WorldRegistry.getAvailableDestinations()` previously returned that self-link as a destination, so City Rides listed the place Juan was already standing.
 - Available scooter destinations now reject any connection whose target ID equals the source location ID, while preserving all links to other locations and the designated return-location rule.
 - Added regression test with a self-link plus a real destination, asserting only the other location is returned.
+
+## Future Cervecería 101 nighttime scene — same map location — 2 Jan 2027
+
+- Following Leo's daytime terrace line about the party tonight, the story will later make a nighttime Cervecería 101 scene available.
+- The nighttime scene is a different scene at the **same physical venue/location**, represented by the existing Cervecería 101 location on the scooter map. Do not add a second pin or treat it as another destination.
+- This is documentation/planning only. No nighttime scene, time-of-day switching, map behavior, destination unlock, scene assets or runtime logic is to be implemented now. The exact scene ID and transition rules are intentionally undecided.
