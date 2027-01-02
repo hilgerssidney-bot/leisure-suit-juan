@@ -1,3 +1,12 @@
+
+## Scene Lab Sprite Placer & Scaler — 2 Jan 2027
+
+- Added a reusable placed-sprite data contract (`scene.props`) with safe asset-path and 960×540 geometry validation in the shared Scene Registry and Cloudflare Worker scene-draft/publish pipeline.
+- Added `RuntimeSceneVisuals.drawPlacedSprites()` and wired it into both Scene Lab and the playable game, so authored decorative sprites use the same scene data and renderer.
+- Added Scene Lab Sprite Placer & Scaler controls: add an asset by project path, select/remove placements, drag on canvas, edit X/Y/width/height/rotation, flip horizontally, toggle visibility, autosave, publish and read back.
+- Commits: `e6b45f8` (Worker draft contract), `a4da4e5` (shared sprite renderer), `cd4c48a` (game runtime), `9fc0332` (Scene Lab controls), `9b5c443` (draft persistence), `8c7bf34` (canvas dragging), `5dd0935` (Worker publish), `4440c23` (registry validation), `08c7d19` (publish/readback), `7d5b99d` (sprite-only draft acceptance).
+- Not yet browser-tested or deployed. Workflow runs and live Scene Lab/game parity must be checked before calling this complete. No existing scene prop placements were added or changed.
+
 ## Begoña conversation approach distance — 1 Jan 2027
 
 - User asked for Juan to stand a little closer to Begoña during conversation, while preserving the established side-on positioning rule.
