@@ -1,3 +1,9 @@
+## Sprite Library selection fix — 2 Jan 2027
+
+- Fixed a selection-reset bug in the Sprite Library change handler. Rebuilding the dropdown now preserves the selected asset instead of resetting it to the blank option.
+- “PLACEABLE SCENE SPRITES” is the asset catalogue (currently the Polaroid camera path). “PLACED SPRITE” is the list of instances already added to the currently selected scene; it is empty until a sprite is dragged onto the canvas or added with the button.
+- Commit: `f294f0e`. Deployment and validation are pending.
+
 ## Scene Lab placeable sprite library — 2 Jan 2027
 
 - Changed the Sprite Placer library from the five hard-coded character portrait/movement PNGs to a dedicated placeable-scene-sprite catalogue.
