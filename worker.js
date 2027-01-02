@@ -397,9 +397,25 @@ async function dialogueApi(request,env,url){
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Serve Scene Lab from a versioned static asset path while preserving its public URL.
+    // Explicitly redirect to the versioned Scene Lab asset. This makes the
+    // resolved production document URL observable and avoids ambiguity about
+    // which static asset the Worker returned for the stable legacy path.
     if (url.pathname === "/scene-lab.html") {
-      return env.ASSETS.fetch(new Request(new URL("/scene-lab-live-20270102.html", url.origin), request));
+      return new Response(null, {
+        status: 302,
+        headers: {
+          "location": new URL("/scene-lab-live-20270102.html?build=bdba72d", url.origin).toString(),
+          "cache-control": "no-store, max-age=0",
+          "x-lsj-scene-lab-route": "versioned-bdba72d"
+        }
+      });
+    }
+    if (url.pathname === "/scene-lab-live-20270102.html") {
+      const response = await env.ASSETS.fetch(request);
+      const headers = new Headers(response.headers);
+      headers.set("cache-control", "no-store, max-age=0");
+      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
