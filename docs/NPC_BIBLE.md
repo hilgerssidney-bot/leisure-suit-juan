@@ -312,6 +312,16 @@ The following NPCs are confirmed members of the project cast. Their detailed rec
 
 ---
 
+### NPC-010 — Leo at Cervecería 101 — 2 January 2027
+
+- Leo is present at the Cervecería 101 exterior terrace during the daytime.
+- Leo and Begoña have bad blood. Leo does not want to order directly from her and asks Juan to get Begoña to come over and take his order. He has not decided what he wants to drink yet.
+- Juan uses the existing Begoña terrace-service interaction. When the unpaid-order exchange ends and Begoña returns inside, Leo says he is not thirsty after all, says he will return that night for the party, and leaves the terrace.
+- The cause of Leo and Begoña's bad blood, the party's detailed events, and Leo's later party appearance remain to be authored. Do not invent the history or party sequence.
+- Runtime flags: `leoTerraceOrderRequested` gates the post-service beat; `leoLeftCerveceria` records his departure. The current implementation hides the daytime terrace actor after his farewell. This does not itself implement the night party or a time-of-day transition.
+
+---
+
 ### NPC-011 — Nico
 
 **Core identity**
