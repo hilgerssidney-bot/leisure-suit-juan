@@ -225,9 +225,9 @@ let patineteInputLocked=false;
   engine.onEnd=()=>{
    engine.onEnd=previousOnEnd;
    flags.leoTerraceOrderRequested=false;
-   flags.leoLeftCerveceria=true;
    runtimeGameplayState.state.set('flags',{...flags});
-   runtimeSceneActors.setHidden('cerveceria-101-exterior','leo-terrace-seat',true);
+   // Juan standing up ends Begoña's service beat, not Leo's presence at the table.
+   // Keep Leo seated and available for another interaction.
    previousOnEnd?.();
   };
   engine.start(LSJDialogueData.leoTerraceAftermath,{flags});
