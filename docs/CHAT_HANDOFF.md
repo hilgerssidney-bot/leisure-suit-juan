@@ -1,3 +1,10 @@
+## Sprite draft save isolation — 2 Jan 2027
+
+- Fixed a save-order flaw in `saveSceneDraftNow()`: Scene Lab now PUTs the scene draft (including `props`) and verifies its Cloudflare read-back before attempting the separate scale-draft PUT.
+- Previously, both requests ran in `Promise.all` and any unrelated scale endpoint failure aborted the function before it read back the scene draft. That could report the sprite save as failed even when the scene draft PUT had succeeded, leaving the actual sprite persistence unverified.
+- A scale save failure is now reported separately and cannot invalidate a verified sprite/scene draft save. A failed scene PUT or mismatched `props` read-back still reports `SAVE FAILED`.
+- Commit: `858b2d2`. GitHub Pages deployment and browser refresh round-trip remain to be checked. Cloudflare Worker production deployment is separate and has not been run as part of this change.
+
 ## Sprite Library selection fix — 2 Jan 2027
 
 - Fixed a selection-reset bug in the Sprite Library change handler. Rebuilding the dropdown now preserves the selected asset instead of resetting it to the blank option.
