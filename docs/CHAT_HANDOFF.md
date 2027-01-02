@@ -1,3 +1,10 @@
+## Sprite publish JSON logging and draft persistence — 2 Jan 2027
+
+- Scene Publish now emits an explicit EDITOR SPRITE JSON status line containing the placed scene.props payload, plus readable sprite digests after draft read-back and live gameplay read-back.
+- Post-publish draft verification now compares props as well as hotspots, NPC placements and scripted routes. Live mismatch feedback explicitly identifies placed-sprite data.
+- Fixed the Worker publish path to copy the published props array back into the saved scene draft. Previously the gameplay record retained sprites, but the publish-time draft snapshot omitted them.
+- Production deployment, automated validation and browser log inspection are required before treating the change as live.
+
 ## Sprite Placer wheel scaling — 2 Jan 2027
 
 - Removed the four large corner resize hit-targets that could intercept pointer selection and make a placed sprite difficult to grab.
