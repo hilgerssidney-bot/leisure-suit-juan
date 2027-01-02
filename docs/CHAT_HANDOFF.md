@@ -4941,3 +4941,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The existing arrival synchronization and Begoña return-to-bar choreography are unchanged. No drink, currency, inventory or progression state is changed.
 - Dialogue commit: `0eb50a7a`.
 - Deployment and browser QA are pending; verify all three choices reach the same payment/no-money ending and Begoña returns behind the bar.
+
+
+## Scene Lab Sprite Placer mouse resizing — 2 Jan 2027
+
+- Added a visible selection outline and four corner handles to the currently selected visible placed sprite.
+- Dragging a corner resizes the sprite proportionally while keeping the opposite corner anchored. Dragging inside the sprite continues to move it. Numeric X/Y/width/height controls remain available.
+- Resize completion uses the existing scene-draft autosave path; no gameplay renderer or scene prop data format was changed.
+- Runtime commit: `49df088877a1fad45e7092009709a6365cf5f33f`.
+- GitHub Actions workflow runs were not returned for this commit at handoff time. Verify validation/deployment and browser-test all four handles before treating mouse resizing as live.
