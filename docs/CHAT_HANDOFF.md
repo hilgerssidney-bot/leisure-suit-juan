@@ -1,3 +1,10 @@
+## Sprite reload diagnostics and empty-draft recovery — 2 Jan 2027
+
+- User confirmed Juan's Living Room Scene Lab reload showed no placed sprite and no sprite-specific load log, although publish verification had confirmed `placed-polaroid-camera` in the live gameplay record.
+- Root cause in current Scene Lab selection logic: a present but empty `draft.props` array was treated as authoritative whenever the draft timestamp was newer than the published timestamp. An empty array could therefore mask non-empty published props.
+- Scene Lab now logs draft props and timestamps before reconciliation, logs the published props/timestamp and selected source, and prefers a non-empty published sprite list when the draft sprite list is empty. A deliberately removed sprite remains removed when both draft and published arrays are empty.
+- Code commit: `bdba72d`. Pages validation/deployment and browser reload verification remain required. After deployment, inspect both `SPRITE LOAD DIAGNOSTIC` lines and `Loaded live gameplay placed sprites`.
+
 ## Scene Lab restores latest published sprite placements — 2 Jan 2027
 
 - User confirmed the publish log contained the Polaroid in LIVE SPRITES VERIFIED, but the placement did not appear saved when returning to the editor.
