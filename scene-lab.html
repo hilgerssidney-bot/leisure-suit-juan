@@ -374,36 +374,6 @@ async function loadPublishedSceneScale(sceneId){
  }catch(error){scenePublishStatus('Could not reload published scale · '+error.message);}
 }
 function resetGameplayScene(nextScene=scene,arrival=null){const requestedId=typeof nextScene==='string'&&!/^\d+$/.test(nextScene)?nextScene:null;const requestedIndex=requestedId?sceneIds.indexOf(requestedId):Number(nextScene);scene=Math.max(0,Math.min(sceneIds.length-1,Number.isFinite(requestedIndex)&&requestedIndex>=0?requestedIndex:0));exitEditor.setScene(sceneIds[scene]);avoidEditor.setScene(sceneIds[scene]);travelEditor.setScene(sceneIds[scene]);maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};path=[];walking=false;interactionSession.cancel();frame=0;facing='right';runtimeSceneActors.reset(sceneIds[scene]);const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||sceneIds[scene])+'. Test the room from its initial state.');labSceneSelect.value=String(scene);renderScaleEditor();refreshNpcPlacer(null,sceneIds[scene]);refreshSpritePlacer();const activeSceneId=sceneIds[scene];ensureLabSceneReady(activeSceneId).then(()=>{if(sceneIds[scene]===activeSceneId)updateHud();}).catch(error=>scenePublishStatus('Could not prepare scene · '+error.message));loadPublishedSceneScale(activeSceneId);loadSceneHotspotDraft(activeSceneId).then(()=>{if(sceneIds[scene]!==activeSceneId)return;const props=currentSceneDefinition()?.props||[];const selected=props.find(prop=>prop.id===spriteSelect.value)||props[0]||null;if(selected){const selectedId=selected.id;spriteSelect.value=selectedId;refreshSpritePlacer(selectedId);const hydrateSelected=()=>{if(sceneIds[scene]!==activeSceneId)return;const liveProp=(currentSceneDefinition()?.props||[]).find(prop=>prop.id===selectedId);if(!liveProp)return;spriteSelect.value=selectedId;refreshSpritePlacer(selectedId);scenePublishStatus('SCENE SWITCH SPRITE CONTROLS READY · '+activeSceneId+' · '+JSON.stringify({id:liveProp.id,position:liveProp.position,width:liveProp.width,height:liveProp.height,rotation:liveProp.rotation,flipX:liveProp.flipX,visible:liveProp.visible,interaction:liveProp.interaction||{}}));};requestAnimationFrame(hydrateSelected);setTimeout(hydrateSelected,0);}else refreshSpritePlacer();sceneMaskEditor.refresh();refreshScriptRouteEditor();updateHud();}).catch(error=>scenePublishStatus('Scene draft load failed · '+activeSceneId+' · '+error.message));updateHud();}
-function resetLabScene(nextScene=scene,arrival=null){
- const requestedId=typeof nextScene==='string'&&!/^\\d+$/.test(nextScene)?nextScene:null;
- const requestedIndex=requestedId?sceneIds.indexOf(requestedId):Number(nextScene);
- scene=Math.max(0,Math.min(sceneIds.length-1,Number.isFinite(requestedIndex)&&requestedIndex>=0?requestedIndex:0));
- const activeSceneId=sceneIds[scene];
- exitEditor.setScene(activeSceneId);avoidEditor.setScene(activeSceneId);travelEditor.setScene(activeSceneId);
- maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;
- items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
- path=[];walking=false;interactionSession.cancel();frame=0;facing='right';runtimeSceneActors.reset(activeSceneId);
- const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};
- x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;
- renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||activeSceneId)+'. Test the room from its initial state.');
- labSceneSelect.value=String(scene);renderScaleEditor();refreshNpcPlacer(null,activeSceneId);refreshSpritePlacer();
- ensureLabSceneReady(activeSceneId).then(()=>{if(sceneIds[scene]===activeSceneId)updateHud();}).catch(error=>scenePublishStatus('Could not prepare scene · '+error.message));
- loadPublishedSceneScale(activeSceneId);
- loadSceneHotspotDraft(activeSceneId).then(()=>{
-  if(sceneIds[scene]!==activeSceneId)return;
-  refreshNpcPlacer(null,activeSceneId);
-  const props=currentSceneDefinition()?.props||[];
-  const selected=props.find(prop=>prop.id===spriteSelect.value)||props[0]||null;
-  if(selected){
-   const selectedId=selected.id;spriteSelect.value=selectedId;
-   const hydrateSelected=()=>{if(sceneIds[scene]!==activeSceneId)return;const liveProp=(currentSceneDefinition()?.props||[]).find(prop=>prop.id===selectedId);if(!liveProp)return;spriteSelect.value=selectedId;refreshSpritePlacer(selectedId);scenePublishStatus('SCENE SWITCH SPRITE CONTROLS READY · '+activeSceneId+' · '+JSON.stringify({id:liveProp.id,position:liveProp.position,width:liveProp.width,height:liveProp.height,rotation:liveProp.rotation,flipX:liveProp.flipX,visible:liveProp.visible,interaction:liveProp.interaction||{}}));};
-   refreshSpritePlacer(selectedId);requestAnimationFrame(hydrateSelected);setTimeout(hydrateSelected,0);
-  }else refreshSpritePlacer();
-  sceneMaskEditor.refresh();refreshScriptRouteEditor();updateHud();
- }).catch(error=>scenePublishStatus('Scene draft load failed · '+activeSceneId+' · '+error.message));
- updateHud();
-}
-
 // Scene Lab consumes canonical hotspot definitions from data/scenes/scenes.js.
 // Convert the shared 960x540 schema into the renderer's existing rectangle shape;
 // gameplay-specific callbacks remain adapters here, not duplicate geometry/content.
@@ -928,6 +898,35 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
  const loadHotspotDraftForCurrentScene=async()=>{const sceneId=sceneIds[scene];if(!sceneId)return;refreshNpcPlacer(null,sceneId);await loadSceneHotspotDraft(sceneId);if(sceneIds[scene]===sceneId){refreshNpcPlacer(null,sceneId);refreshSpritePlacer();scenePublishStatus('SPRITE HYDRATION COMPLETE · '+sceneId+' · '+JSON.stringify((currentSceneDefinition()?.props||[]).map(prop=>({id:prop.id,asset:prop.asset,sceneName:prop.interaction?.sceneName||''}))));}};
  scenePublishPassword.addEventListener('change',()=>syncSceneCloudPassword(scenePublishPassword));
  scaleCloudPasswordInput.addEventListener('change',()=>syncSceneCloudPassword(scaleCloudPasswordInput));
+function resetLabScene(nextScene=scene,arrival=null){
+ const requestedId=typeof nextScene==='string'&&!/^\\d+$/.test(nextScene)?nextScene:null;
+ const requestedIndex=requestedId?sceneIds.indexOf(requestedId):Number(nextScene);
+ scene=Math.max(0,Math.min(sceneIds.length-1,Number.isFinite(requestedIndex)&&requestedIndex>=0?requestedIndex:0));
+ const activeSceneId=sceneIds[scene];
+ exitEditor.setScene(activeSceneId);avoidEditor.setScene(activeSceneId);travelEditor.setScene(activeSceneId);
+ maricarmen.paused=false;maricarmen.interaction=false;maricarmen.walkPreview=null;maricarmen.previewGlamourIdle=false;maricarmen.walkX=MARICARMEN_X;maricarmen.resumeAt=0;
+ items=[];selectedItem=null;score=0;flags={drawer:false,dresserOpen:false,wardrobeOpen:false,windowOpen:true,shuttersOpen:true,bedroomDoorOpen:false,bookcaseCabinetOpen:false,roomkey:false,keyTaken:false};
+ path=[];walking=false;interactionSession.cancel();frame=0;facing='right';runtimeSceneActors.reset(activeSceneId);
+ const startPoint=arrival&&Number.isFinite(arrival.x)&&Number.isFinite(arrival.y)?arrival:(currentSceneDefinition()?.entryPoints||[]).find(point=>point.id===arrival)||currentSceneDefinition()?.entryPoints?.[0]||{x:500,y:500,facing:'right'};
+ x=startPoint.x;y=startPoint.y;facing=startPoint.facing||'right';targetX=x;targetY=y;
+ renderInventory();setVerb('WALK');closeContextMenu();say('Scene reset: '+(currentSceneDefinition()?.name||activeSceneId)+'. Test the room from its initial state.');
+ labSceneSelect.value=String(scene);renderScaleEditor();refreshNpcPlacer(null,activeSceneId);refreshSpritePlacer();
+ ensureLabSceneReady(activeSceneId).then(()=>{if(sceneIds[scene]===activeSceneId)updateHud();}).catch(error=>scenePublishStatus('Could not prepare scene · '+error.message));
+ loadPublishedSceneScale(activeSceneId);
+ loadSceneHotspotDraft(activeSceneId).then(()=>{
+  if(sceneIds[scene]!==activeSceneId)return;
+  refreshNpcPlacer(null,activeSceneId);
+  const props=currentSceneDefinition()?.props||[];
+  const selected=props.find(prop=>prop.id===spriteSelect.value)||props[0]||null;
+  if(selected){
+   const selectedId=selected.id;spriteSelect.value=selectedId;
+   const hydrateSelected=()=>{if(sceneIds[scene]!==activeSceneId)return;const liveProp=(currentSceneDefinition()?.props||[]).find(prop=>prop.id===selectedId);if(!liveProp)return;spriteSelect.value=selectedId;refreshSpritePlacer(selectedId);scenePublishStatus('SCENE SWITCH SPRITE CONTROLS READY · '+activeSceneId+' · '+JSON.stringify({id:liveProp.id,position:liveProp.position,width:liveProp.width,height:liveProp.height,rotation:liveProp.rotation,flipX:liveProp.flipX,visible:liveProp.visible,interaction:liveProp.interaction||{}}));};
+   refreshSpritePlacer(selectedId);requestAnimationFrame(hydrateSelected);setTimeout(hydrateSelected,0);
+  }else refreshSpritePlacer();
+  sceneMaskEditor.refresh();refreshScriptRouteEditor();updateHud();
+ }).catch(error=>scenePublishStatus('Scene draft load failed · '+activeSceneId+' · '+error.message));
+ updateHud();
+}
  // The single scene-change handler below calls resetLabScene first; that function
  // loads the new scene draft and refreshes the NPC placer after hydration.
  loadHotspotDraftForCurrentScene();
