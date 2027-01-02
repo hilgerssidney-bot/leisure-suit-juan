@@ -1,3 +1,9 @@
+## Placed sprite validation diagnostics — 2 Jan 2027
+
+- User still sees `Placed sprite contains an unsupported field` after Worker schema deployment `a096a09` succeeded.
+- Screenshot also shows `sidneyhilgers@gmail.com` entered into Inventory Image Path. This is not a valid asset path; leave blank or enter a project path such as `assets/inventory/polaroid-camera.png`. However, this value should trigger the dedicated unsafe inventory path validation, not the generic unsupported top-level prop field error.
+- Updated Worker validator to report exact unknown top-level placed-sprite field names and list supported fields. Commit `394e0da`. Next: deploy, retry save with inventory image path blank, capture the specific unsupported field list if it persists. Do not infer the unknown field before seeing it.
+
 ## Worker schema updated for per-sprite interaction settings — 2 Jan 2027
 
 - User reported Scene Lab draft save and publish rejected placed sprites with `Placed sprite contains an unsupported field` after interaction settings were added.
