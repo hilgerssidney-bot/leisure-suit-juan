@@ -666,6 +666,7 @@ function performAction(hit,isKey){
  dialogueEngine.start(LSJDialogueData.leoTerraceRequest,{flags});
  return true;
  }if(sceneIds[scene]==='cerveceria-101-interior'&&target.id==='begona'){
+ if(!flags.leoTerraceOrderRequested){sayLook('Juan has no reason to ask Begoña to come out to the terrace yet.','JUAN');return true;}
  const source='cerveceria-101-interior',destination='cerveceria-101-exterior';
  const actor=runtimeSceneActors.load(source).find(item=>item.def.id==='begona');
  if(!actor||actor.hidden||actor.walking||actor.scriptedSequence)return true;
