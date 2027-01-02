@@ -1,3 +1,10 @@
+## Extensionless Scene Lab URL routing fix — 2 Jan 2027
+
+- User supplied the exact browser URL: `https://leisure-suit-juan.hilgerssidney.workers.dev/scene-lab` (no `.html`).
+- Current Worker only redirected exact `/scene-lab.html` to `scene-lab-live-20270102f.html`; `/scene-lab` and `/scene-lab/` bypassed that route. This explains why the diagnostic endpoint verified the new asset while the user's editor continued showing old logs. This is a route mismatch, not an authorisation issue.
+- Updated the Worker route condition so `/scene-lab`, `/scene-lab/`, and `/scene-lab.html` all redirect to the same versioned editor asset. Commit `5fcf230`.
+- Required: deploy Worker production, then open the user's existing `/scene-lab` URL. Confirm it redirects to `/scene-lab-live-20270102f.html?build=bdba72d` and the first publish-log line is `SCENE LAB BUILD ACTIVE · 20270102f`. Draft loading remains public/read-only; password is required only for writes/publish.
+
 ## Scene Lab log logic audit and self-identifying build — 2 Jan 2027
 
 - Audited `scene-lab-live-20270102e.html` against the user's latest log. `SPRITE LOADER ENTERED` is the first statement in the sole `loadSceneHotspotDraft(sceneId)` function, before the `try`; `SPRITE DRAFT RESPONSE` is emitted immediately after the draft GET response is parsed. Neither is gated by draft existence. If that function executes from this file, both messages must be logged.
