@@ -1,3 +1,10 @@
+## Restore resetLabScene in the correct script scope — 2 Jan 2027
+
+- User reported `ENGINE ERROR: Uncaught ReferenceError: resetLabScene is not defined` after the duplicate reset cleanup.
+- Root cause: `scene-lab.html` has separate IIFEs. The earlier `resetLabScene` declaration was inside the gameplay IIFE, not visible to the later Scene Lab IIFE. The duplicate removal deleted the Scene Lab-scoped declaration that the selector and navigation callbacks actually call.
+- Fixed by renaming the gameplay-scoped function to `resetGameplayScene` and restoring a single `resetLabScene` declaration inside the Scene Lab IIFE. The restored Scene Lab handler resolves stable scene IDs, loads the draft, and selects/hydrates sprite controls after load/render.
+- Added regression test checking declaration and draft/hydration path in the same inline script scope.
+- Code commit `12b2c728baa253dc77471fb3a64b464c614d506d`; test commit `4a963730131d5764f9cac3fad5fdf72457e5a76a`.
 ## Remove overriding duplicate resetLabScene — 2 Jan 2027
 
 - Current source inspection confirmed two `function resetLabScene()` declarations remained in `scene-lab.html`. JavaScript's later declaration overrode the first implementation. The first contained the explicit post-draft selected-sprite hydration (`requestAnimationFrame` + next-task refresh); the later implementation did not.
