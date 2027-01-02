@@ -397,19 +397,14 @@ async function dialogueApi(request,env,url){
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Explicitly redirect to the versioned Scene Lab asset. This makes the
-    // resolved production document URL observable and avoids ambiguity about
-    // which static asset the Worker returned for the stable legacy path.
-    if (url.pathname === "/scene-lab.html" || url.pathname === "/scene-lab" || url.pathname === "/scene-lab/" || url.pathname === "/scene-lab-live-20270102i" || url.pathname === "/scene-lab-live-20270102j" || url.pathname === "/scene-lab-live-20270102j.html") {
-      const assetUrl = new URL("/scene-lab-live-20270102j.html", url.origin);
-      assetUrl.search = url.search;
-      assetUrl.searchParams.set("build", "bdba72d");
-      const assetRequest = new Request(assetUrl.toString(), { method: "GET", headers: request.headers });
-      const assetResponse = await env.ASSETS.fetch(assetRequest);
-      const headers = new Headers(assetResponse.headers);
+    // Keep the established Scene Lab entry point. Serve the canonical
+    // scene-lab.html asset directly, without version redirects or URL rewriting.
+    if (url.pathname === "/scene-lab.html") {
+      const response = await env.ASSETS.fetch(request);
+      const headers = new Headers(response.headers);
       headers.set("cache-control", "no-store, max-age=0");
-      headers.set("x-lsj-scene-lab-route", "internal-asset-serve-fix11");
-      return new Response(assetResponse.body, { status: assetResponse.status, statusText: assetResponse.statusText, headers });
+      headers.set("x-lsj-scene-lab-route", "canonical-scene-lab-html");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
       const assetUrl = new URL("/scene-lab-live-20270102j.html", url.origin);
