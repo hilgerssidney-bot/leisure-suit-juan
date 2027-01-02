@@ -223,3 +223,9 @@ test('Scene Lab restores placed sprites from the saved draft before refreshing S
   assert.match(html,/const usePublishedSprites=publishedResult\.exists&&Array\.isArray\(publishedProps\)&&!Array\.isArray\(result\.draft\?\.props\)/);
   assert.doesNotMatch(html,/loadSceneHotspotDraft\(activeSceneId\)/);
 });
+
+test('Scene Lab has one authoritative scene draft loader with placed sprite hydration diagnostics',()=>{
+  assert.equal((html.match(/async function loadSceneHotspotDraft/g)||[]).length,1);
+  assert.match(html,/SPRITE LOAD RESPONSE/);
+  assert.match(html,/if\(Array\.isArray\(result\.draft\?\.props\)\)def\.props=JSON\.parse\(JSON\.stringify\(result\.draft\.props\)\)/);
+});
