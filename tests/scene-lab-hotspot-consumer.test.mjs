@@ -240,3 +240,8 @@ test('Juan Living Room retains canonical Polaroid when Cloudflare draft props is
  assert.match(living,/removeOnPickup:true/);
  assert.match(html,/result\.draft\?\.props&&result\.draft\.props\.length>0/);
 });
+
+test('sprite hydration merges canonical interaction settings into saved placement geometry',()=>{
+ assert.match(html,/canonicalById\.get\(saved\.id\)/);
+ assert.match(html,/interaction:\{\.\.\.\(canonical\.interaction\|\|\{\}\),\.\.\.\(saved\.interaction\|\|\{\}\)\}/);
+});
