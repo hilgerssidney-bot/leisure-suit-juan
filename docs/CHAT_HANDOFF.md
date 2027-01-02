@@ -1,3 +1,9 @@
+## Normalize sprite interaction fields on load — 2 Jan 2027
+
+- User reports position and size restore, but interaction fields only populate after making a change to the sprite.
+- Strengthened draft hydration merge: canonical and saved interaction data now resolve each control field explicitly (`sceneName`, `verbs`, `look`, `use`, response map, inventory item, inventory asset, remove-on-pickup). Missing/undefined saved values fall back to canonical values/defaults; explicit saved empty strings and false values remain respected where intentional.
+- Sprite Placer refresh already runs in the loader `finally`; this change ensures its source object contains complete values before controls are populated. Added regression assertions for control hydration.
+- Code commit `9859a8ea42cb82750f7586489adadd66cc4ba42d`; test commit `7296059dd3ea5836d759a540713bcab595fe17c8`.
 ## Sprite interaction fields missing after hydration — 2 Jan 2027
 
 - User confirmed scene sprite returned after cache-bust/canonical fallback, but only position and size restored in Sprite Placer controls.
