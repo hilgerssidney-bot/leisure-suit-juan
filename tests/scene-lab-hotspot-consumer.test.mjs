@@ -213,3 +213,13 @@ test('Gameplay rejects published obstacle snapshots that block authored scene en
  assert.match(game,/entries\.every\(entry=>navigator\.isWalkable\(publishedCollision,\{x:entry\.x,y:entry\.y\},12\)\)/);
  assert.match(game,/Published obstacle draft rejected for '\+def\.id\+': it blocks an authored scene entry point/);
 });
+
+test('Scene Lab restores placed sprites from the saved draft before refreshing Sprite Placer',()=>{
+  const loader=html.slice(html.indexOf('async function loadSceneHotspotDraft'),html.indexOf('async function loadPublishedSceneScale'));
+  assert.match(loader,/if\(Array\.isArray\(result\.draft\?\.props\)\)def\.props=JSON\.parse\(JSON\.stringify\(result\.draft\.props\)\)/);
+  assert.match(loader,/Loaded draft placed sprites/);
+  assert.match(loader,/refreshSpritePlacer\(\)/);
+  assert.match(loader,/cache:'no-store'/);
+  assert.match(html,/const usePublishedSprites=publishedResult\.exists&&Array\.isArray\(publishedProps\)&&!Array\.isArray\(result\.draft\?\.props\)/);
+  assert.doesNotMatch(html,/loadSceneHotspotDraft\(activeSceneId\)/);
+});
