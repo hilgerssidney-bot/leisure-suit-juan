@@ -1,3 +1,10 @@
+## Placed scene sprites receive automatic gameplay hotspots — 2 Jan 2027
+
+- User requested that placed sprites have hotspots in gameplay.
+- `index.html` now hit-tests visible `scene.props` in reverse draw order after NPC/key pickup checks and before authored scene hotspots. Hit testing accounts for each sprite's rotation by transforming the pointer into the sprite's local rectangle.
+- Each placed sprite exposes a hotspot using the same stable prop ID, asset-derived display name, LOOK and USE verbs, and a default approach point below the sprite. The hotspot follows the sprite's exact current position, dimensions and rotation without a separately maintained rectangle.
+- Commit `7e18f9c`. Existing renderer, sprite storage and Scene Lab save/publish formats are unchanged. Verify with a published placed sprite in-game after Pages deployment.
+
 ## Placed sprites missing in gameplay despite Scene Lab save — 2 Jan 2027
 
 - User reports placed sprite now saves and reloads in Scene Lab but does not appear in the game.
