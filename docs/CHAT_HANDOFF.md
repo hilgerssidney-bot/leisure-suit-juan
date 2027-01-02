@@ -1,3 +1,10 @@
+## Restore Scene Lab publish log persistence — 2 Jan 2027
+
+- Root cause: a document-level capture-phase click listener on `#scene-publish-now` assigned `status.textContent = ...`, which cleared all previously appended publish log entries and replaced the log contents with a single click message. This made diagnostics appear to disappear when publishing.
+- Changed the click listener to append a timestamped log row instead of replacing `textContent`. Added a null guard in `scenePublishStatus()` with `console.warn` fallback if the log element is unexpectedly absent.
+- Commit `69fc1b5c188da6b5d6b56476d238fb533f9bcfdd`.
+- Next: verify validation and deployment, then check that load diagnostics remain visible after clicking Publish.
+
 ## Recover published sprites when draft props is empty — 2 Jan 2027
 
 - User reports Sprite Placer still empty after refresh. Their earlier publish log confirmed `LIVE SPRITES VERIFIED` for `placed-polaroid-camera` in Juan's Living Room.
