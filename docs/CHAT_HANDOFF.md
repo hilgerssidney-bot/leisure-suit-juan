@@ -1,3 +1,10 @@
+## Trace scene draft hydration early exits — 2 Jan 2027
+
+- User reports sprite still not loading after scene-switch refresh change.
+- Current `scene-lab.html` has duplicate `resetLabScene()` declarations (one earlier helper and one later active declaration). The active later declaration does call `loadSceneHotspotDraft()` and refreshes the Sprite Placer after promise completion.
+- Added explicit diagnostics to the shared draft loader: `SPRITE LOAD START` (requested vs active scene), `SPRITE LOAD ABORTED` (guard mismatch), and `SPRITE LOAD RESPONSE` (exists + returned sprite IDs/assets). This distinguishes a request/scene mismatch from an empty Cloudflare draft or failed UI hydration. Commit `508babf`.
+- Next: deploy and inspect these exact lines when switching to Juan's Living Room. Then fix the proven branch rather than infer.
+
 ## Fix Sprite Placer refresh on scene switching — 2 Jan 2027
 
 - User's refresh log showed initial `bedroom` hydration completed with `[]`, then `Juan's Living Room` draft loaded, but no matching `SPRITE HYDRATION COMPLETE` followed.
