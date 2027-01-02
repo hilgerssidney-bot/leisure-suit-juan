@@ -1,3 +1,10 @@
+## Remove overriding duplicate resetLabScene — 2 Jan 2027
+
+- Current source inspection confirmed two `function resetLabScene()` declarations remained in `scene-lab.html`. JavaScript's later declaration overrode the first implementation. The first contained the explicit post-draft selected-sprite hydration (`requestAnimationFrame` + next-task refresh); the later implementation did not.
+- Removed the later 1,921-character duplicate, leaving the intended single implementation that handles string scene IDs, loads the scene draft, then selects and rehydrates the sprite controls after the render frame.
+- Added regression test requiring exactly one resetLabScene definition and checking the authoritative scene-draft/post-render hydration path.
+- Code commit `f93b78916ebdeced449c58cc87f9c3c59548d1ca`; test commit `efa27d38f5f9f05625dcfe59f26633681c64070b`.
+- This confirms the persistent scene-switch bug was caused by a duplicate declaration overriding the intended fix, not by a missing timer or another refresh delay.
 ## Post-render Sprite Placer hydration — 2 Jan 2027
 
 - Following the scene-switch draft-load fix, added a second explicit selected-sprite control hydration after the browser render frame and a zero-delay task. Both callbacks verify the same scene is still active and re-fetch the selected prop from the live scene definition before refreshing controls. This addresses controls that remain stale until pointer/wheel interaction forces a refresh.
