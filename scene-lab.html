@@ -256,7 +256,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
 <script src="js/scene/navigation.js"></script>
-<script src="data/scenes/scenes.js?v=20270101-cerveceria-entrypoint-refresh-v2"></script>
+<script src="data/scenes/scenes.js?v=20270102-polaroid-canonical-v1"></script>
 <script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/npc-dialogue-runtime.js"></script>
 <script src="js/scene/progression-transactions.js"></script>
@@ -340,6 +340,8 @@ async function loadSceneHotspotDraft(sceneId){
    let savedSpriteSource='draft';
    let savedNpcSource='draft';let savedNpcPlacements=Array.isArray(result.draft?.characters)?result.draft.characters:null;
    const draftProps=Array.isArray(result.draft?.props)?result.draft.props:[];
+   const canonicalProps=LSJSceneData.find(item=>item.id===sceneId)?.props;
+   if(draftProps.length===0&&Array.isArray(canonicalProps)&&canonicalProps.length>0){def.props=JSON.parse(JSON.stringify(canonicalProps));savedSpriteSource='canonical scene data';scenePublishStatus('RESTORED CANONICAL SPRITES · '+def.name+' · '+JSON.stringify(def.props.map(item=>({id:item.id,asset:item.asset}))));}
    scenePublishStatus('SPRITE LOAD DIAGNOSTIC · draftUpdatedAt='+String(result.draft?.updatedAt||'missing')+' · draftProps='+JSON.stringify(draftProps.map(item=>({id:item.id,asset:item.asset,x:item.position?.x,y:item.position?.y,width:item.width,height:item.height}))));
    // Use whichever NPC snapshot is newer: an unsaved-to-gameplay draft must survive
    // Scene Lab reloads, while a later publish becomes the authoritative live snapshot.
@@ -618,7 +620,7 @@ button.active,.item-btn.selected{color:#24172a;background:linear-gradient(180deg
 <script src="js/scene/scene-connection-tester.js"></script>
 <script src="js/scene/hotspot-editor.js?v=20261230-hotspot-editor"></script>
 <script src="js/scene/navigation.js"></script>
-<script src="data/scenes/scenes.js?v=20270101-npc-placer-v1"></script>
+<script src="data/scenes/scenes.js?v=20270102-polaroid-canonical-v1"></script>
 <script src="js/scene/dialogue-engine.js"></script>
 <script src="js/scene/npc-dialogue-runtime.js"></script>
 <script src="js/scene/progression-transactions.js"></script>
