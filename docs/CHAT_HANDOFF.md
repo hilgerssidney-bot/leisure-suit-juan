@@ -1,3 +1,10 @@
+## Sprite Library dropdown and drag-to-place — 2 Jan 2027
+
+- Replaced the manual asset-path entry with a Sprite Library dropdown and a draggable source tile. Drag the selected sprite tile onto the scene to create a placed sprite at the drop point; placed sprites remain draggable and resizable on the canvas.
+- The initial dropdown is limited to the five character sprite PNG paths currently visible in the repository's recursive Git tree. The repo currently has no dedicated props/sprite asset folder or complete scene-art asset manifest, so the list is not yet a full catalogue of Cloudflare-hosted art. Expand it from the canonical Upload Manager asset catalogue before treating it as complete.
+- Commits: `0eafdb4` (dropdown and drag-to-place), `5ed3c56` (limit initial library to character sprite assets).
+- Browser QA/deployment still pending.
+
 
 ## Scene Lab Sprite Placer & Scaler — 2 Jan 2027
 
