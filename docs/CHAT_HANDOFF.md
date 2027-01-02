@@ -1,3 +1,10 @@
+## Fix Sprite Placer refresh on scene switching — 2 Jan 2027
+
+- User's refresh log showed initial `bedroom` hydration completed with `[]`, then `Juan's Living Room` draft loaded, but no matching `SPRITE HYDRATION COMPLETE` followed.
+- Root cause confirmed: `resetLabScene()` (the scene selector path) called `loadSceneHotspotDraft(activeSceneId)` without awaiting it or refreshing Sprite Placer afterward. The explicit refresh existed only in the initial page-load wrapper, not in scene switching.
+- Updated scene-switch path to await draft hydration and, if the selected scene is still current, refresh NPC and Sprite Placers and log restored sprite IDs/assets/Scene Names. Commit `1788799`.
+- Next: deploy and test switching directly to Juan's Living Room. Expected hydration-complete line should list `placed-polaroid-camera` and its scene sprite path.
+
 ## Regression test for placed-sprite draft hydration — 2 Jan 2027
 
 - Added a focused regression test to `tests/scene-lab-hotspot-consumer.test.mjs` asserting Scene Lab hydrates `result.draft.props` into the active scene definition, refreshes the Sprite Placer, uses no-store draft GET, and never lets published props override an explicit draft props array. Also asserts the duplicate initial load call remains absent.
