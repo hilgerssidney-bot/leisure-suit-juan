@@ -5019,3 +5019,14 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - This prevents invisible exit and collision geometry from intercepting ordinary scene interactions or being moved accidentally. Visible overlay behavior and publish data structures are unchanged.
 - Commits: exit editor `cf4a4ddd0402a64f77f05536de96ad4edbbcfcfe`; avoid editor `5b982c075390284dcfcd6d90aac08d19e31eb816`.
 - Verify both GitHub Actions validation and deployment, then browser-test hidden and visible overlays: hidden must not capture pointer input; visible must still allow intentional selection and movement.
+
+## Leo seated at Cervecería 101 exterior — 2 Jan 2027
+
+- Added Leo (`leo-terrace-seat`) to the canonical `cerveceria-101-exterior` scene beside Juan at the meeting table. Juan remains at the right-hand seat (x=395); Leo is authored at the left-hand seat (x=300), both on the same foot baseline and target height (230).
+- Leo uses the two Production Upload Manager-confirmed assets:
+  - `assets/characters/leo/idle/seated/leo-seated-idle-01.png`
+  - `assets/characters/leo/idle/seated/leo-seated-idle-02.png`
+- The seated idle alternates at 1500 ms (1.5 seconds) using the existing `idleFrames` scene character contract. Leo is visible by default; Juan's existing seated actor remains hidden until its existing gameplay flow enables it.
+- Added basic LOOK/TALK interaction text for Leo. No quest flags, story triggers, furniture, background art or performance-night behavior changed.
+- Commit: `f4194956ac3b8f4cce903ba59505de99d2d4fdaf`.
+- Deployment, refreshed browser visual QA, exact seating alignment and animation timing verification remain pending. Do not mark live/in-game approved until checked.
