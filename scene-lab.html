@@ -358,7 +358,7 @@ async function loadSceneHotspotDraft(sceneId){
    scenePublishStatus('No saved scene draft exists for '+currentSceneDefinition().name+'.');
   }
  }catch(error){scenePublishStatus('Could not load hotspot draft · '+error.message);}
- finally{if(sceneIds[scene]===sceneId){refreshNpcPlacer(null,sceneId);refreshSpritePlacer();}}
+ finally{if(sceneIds[scene]===sceneId){refreshNpcPlacer(null,sceneId);const restoredProps=currentSceneDefinition()?.props||[];const selectedSprite=restoredProps.find(item=>item.id===spriteSelect.value)||restoredProps[0]||null;if(selectedSprite){spriteSelect.value=selectedSprite.id;refreshSpritePlacer(selectedSprite.id);scenePublishStatus('SPRITE CONTROLS HYDRATED · '+selectedSprite.id+' · '+JSON.stringify({position:selectedSprite.position,width:selectedSprite.width,height:selectedSprite.height,rotation:selectedSprite.rotation,flipX:selectedSprite.flipX,visible:selectedSprite.visible,interaction:selectedSprite.interaction||{}}));}else refreshSpritePlacer();}}
 }
 async function loadPublishedSceneScale(sceneId){
  try{
