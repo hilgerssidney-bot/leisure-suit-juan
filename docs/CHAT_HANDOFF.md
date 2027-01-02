@@ -1,3 +1,10 @@
+## Force-refresh Scene Lab static asset in Worker deployment — 2 Jan 2027
+
+- User confirmed sprite load diagnostics were still absent after Worker production deployment.
+- Inspected Cloudflare Wrangler deployment logs for run `53274542516`: Wrangler reported 2264 assets and only one new/modified static asset, `/.wrangler/tmp/deploy-.../worker.js.map`. It did not report `scene-lab.html` being uploaded, despite source containing the new diagnostic code.
+- Added a harmless HTML comment marker to `scene-lab.html` (`LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d`) to force a new static asset hash. Commit: `0c86667`.
+- Next Worker deployment must be inspected to confirm Wrangler uploads the changed `scene-lab.html` asset. Do not claim the diagnostics are live until the deploy log lists that asset and the live page shows the diagnostic lines.
+
 ## Sprite reload diagnostics and empty-draft recovery — 2 Jan 2027
 
 - User confirmed Juan's Living Room Scene Lab reload showed no placed sprite and no sprite-specific load log, although publish verification had confirmed `placed-polaroid-camera` in the live gameplay record.
