@@ -1,3 +1,10 @@
+## Leo remains seated when Juan stands — 2 Jan 2027
+
+- Fixed the terrace departure callback: finishing Begoña's service beat after Juan stands no longer marks Leo as having left or hides the Leo terrace actor.
+- Leo remains visible and available at the table after Juan gets up. His seated two-frame idle and speaker portrait are unchanged.
+- Commit: `bdf3f55`.
+- Source verification completed. Deployment and browser QA remain outstanding.
+
 ## Explicit Scene Lab route and production asset diagnostic endpoint — 2 Jan 2027
 
 - Continued investigation after versioned asset route deployment still did not produce visible diagnostics.
