@@ -1,3 +1,10 @@
+## Explicit global scene reset API — 2 Jan 2027
+
+- User reported the `resetLabScene is not defined` engine error persists after build h deployed.
+- Build h contains two full inline application IIFEs (one template/source block and one active app). The prior fix placed a second lexical function declaration in the active app, but runtime still reported the unqualified identifier unavailable. To eliminate reliance on lexical name resolution for callbacks, changed the active app's reset function to `window.LSJResetLabScene = function(...) { ... }` and changed every active-app call site (connection tester navigation, Scene Bible hydration, Reset button, and scene selector) to call `window.LSJResetLabScene(...)` explicitly.
+- New asset `scene-lab-live-20270102i.html` (commit `9970637`); Worker routes to it (commit `6fa53d4`). Static source check: one explicit global definition, zero unqualified `resetLabScene(...)` calls, four qualified invocations.
+- Required: deploy Worker production, verify diagnostic endpoint reports asset i and reset definition count 1, then reload `/scene-lab` and test scene switch. This change targets the still-reported ReferenceError directly.
+
 ## Critical Scene Lab reset scope fix — 2 Jan 2027
 
 - User reported `ENGINE ERROR: Uncaught ReferenceError: resetLabScene is not defined` after the scene-selector fallback build.
