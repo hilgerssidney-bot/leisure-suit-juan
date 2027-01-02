@@ -237,7 +237,7 @@ async function sceneDraft(request,env,url,sceneId){
       const serialized=JSON.stringify(merged);
       if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
       await env.ASSET_STORE.put(key,serialized);
-      return sceneResponse({ok:true,sceneId,updatedAt:merged.updatedAt,format:merged.format},200,request);
+      return sceneResponse({ok:true,sceneId,updatedAt:merged.updatedAt,format:merged.format,workerBuild:"sprite-save-diagnostic-20270102-01"},200,request);
     }catch{return sceneResponse({error:"Could not save scene draft."},503,request)}
   }
   try{const saved=await env.ASSET_STORE.get(key);return sceneResponse({sceneId,exists:Boolean(saved),draft:saved?JSON.parse(saved):null},200,request)}catch{return sceneResponse({error:"Could not load scene draft."},503,request)}
