@@ -1,3 +1,10 @@
+## Sprite interaction system completion pass — 2 Jan 2027
+
+- Follow-up to per-sprite interaction settings: added separate response text fields for each additional enabled verb (OPEN, CLOSE, PUSH, PULL, GIVE) in Scene Lab, stored under `interaction.responses` and read by gameplay. USE retains its dedicated response field; LOOK retains its description field.
+- Gameplay inventory rendering now resolves a placed object's configured `interaction.inventoryAsset` for its `interaction.inventoryItem`, with safe `assets/...png|webp` path validation and fallback to the established built-in icon catalogue.
+- Pickup is now one-shot even when the sprite is configured to remain visible: a persistent `scenePropTaken_<id>` flag is always written, and PICK UP is removed from its available verbs after collection. `removeOnPickup` only controls visual disappearance.
+- Commits: Scene Lab `a364e82`; gameplay `57cb90a`. This completes custom per-verb text and separate inventory-image rendering. It does not yet provide a general-purpose action graph for arbitrary flag mutations, scene transitions, conditional visibility or chained events; those remain explicit follow-up scope rather than being represented as done.
+
 ## Per-sprite names, verbs and pickup logic — 2 Jan 2027
 
 - Scene Lab Sprite Placer now exposes per-instance Scene Name (independent of filename), clickable verb checkboxes (LOOK, USE, PICK UP, OPEN, CLOSE, PUSH, PULL, GIVE), custom LOOK/USE responses, optional inventory item name and inventory image asset path, and remove-on-pickup toggle. Defaults are LOOK and USE only; pickup is never enabled implicitly.
