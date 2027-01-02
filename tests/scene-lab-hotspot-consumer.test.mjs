@@ -274,3 +274,10 @@ test('scene switch rehydrates selected sprite controls after the render frame',(
  assert.match(reset,/setTimeout\(hydrateSelected,0\)/);
  assert.match(reset,/refreshSpritePlacer\(selectedId\)/);
 });
+
+test('Scene Lab defines exactly one authoritative resetLabScene implementation',()=>{
+ assert.equal((html.match(/function resetLabScene\(/g)||[]).length,1);
+ const reset=html.slice(html.indexOf('function resetLabScene'),html.indexOf('// Scene Lab consumes canonical hotspot definitions'));
+ assert.match(reset,/loadSceneHotspotDraft\(activeSceneId\)\.then\(/);
+ assert.match(reset,/requestAnimationFrame\(hydrateSelected\)/);
+});
