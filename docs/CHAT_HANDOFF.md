@@ -1,3 +1,10 @@
+## Scene Lab redirect loop removed — 2 Jan 2027
+
+- User shared Chrome `ERR_TOO_MANY_REDIRECTS` after Worker commit `91aa901` introduced 302 redirects to the versioned `.html` asset.
+- Deployment `53280508252` succeeded, confirming the loop is in production routing rather than an incomplete deployment.
+- Replaced all Scene Lab entry routing with an internal `env.ASSETS.fetch()` of `scene-lab-live-20270102j.html`, returning the asset response directly. No browser-facing redirect remains for `/scene-lab`, `/scene-lab/`, `/scene-lab.html`, or the extensionless versioned i/j URLs. Commit `1f8bea8da07ed33a26488a3e36812d18582b6c93`.
+- Required: deploy Worker production, then open the stable `/scene-lab` URL. Confirm no redirect error and the build marker is visible. Do not ask user to clear cookies; the route itself caused the loop.
+
 ## Extensionless versioned Scene Lab URL corrected — 2 Jan 2027
 
 - User identified the actual URL being opened: `/scene-lab-live-20270102i?build=bdba72d`, which omits `.html`.
