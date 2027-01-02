@@ -1,3 +1,10 @@
+## Remove duplicate draft hydration and verify sprite restore — 2 Jan 2027
+
+- User reports saved sprite still absent after refresh despite draft-first precedence fix.
+- Found two concurrent calls to `loadSceneHotspotDraft()` during initial page setup: `resetLabScene()` launched one, and `loadHotspotDraftForCurrentScene()` launched another. Both raced to hydrate the same scene definition and refresh UI.
+- Removed the redundant call from `resetLabScene()`. The initial loader now performs one hydration and explicitly refreshes both NPC and Sprite Placer after completion, with a `SPRITE HYDRATION COMPLETE` log showing restored IDs, assets and Scene Names.
+- Commit `75c3e5b`. Deployment and validation required. If the sprite is still absent, the new logs distinguish missing API draft props from a UI/render refresh problem.
+
 ## Scene Lab sprite reload precedence fix — 2 Jan 2027
 
 - User reports sprite saves successfully but disappears from Scene Lab after browser refresh.
