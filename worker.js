@@ -123,6 +123,26 @@ function validSceneTravelMetadata(value){
   if(value.worldLocation?.scooterAccess===true&&(value.worldLocation.environment!=="outdoor"||value.scooter?.present!==true))return "Scooter access requires an outdoor scene with a physically present scooter.";
   return null;
 }
+function sanitizePlacedSprites(props){
+ if(!Array.isArray(props))return props;
+ const verbs=["LOOK","USE","PICK UP","OPEN","CLOSE","PUSH","PULL","GIVE"];
+ return props.map(prop=>{
+  if(!prop||typeof prop!=="object"||Array.isArray(prop))return prop;
+  const raw=prop.interaction&&typeof prop.interaction==="object"&&!Array.isArray(prop.interaction)?prop.interaction:{};
+  const responses=raw.responses&&typeof raw.responses==="object"&&!Array.isArray(raw.responses)?raw.responses:{};
+  const interaction={
+   sceneName:typeof raw.sceneName==="string"?raw.sceneName.slice(0,80):"Scene object",
+   verbs:Array.isArray(raw.verbs)?raw.verbs.filter((v,i,a)=>verbs.includes(v)&&a.indexOf(v)===i):["LOOK","USE"],
+   look:typeof raw.look==="string"?raw.look.slice(0,1000):"",
+   use:typeof raw.use==="string"?raw.use.slice(0,1000):"",
+   responses:Object.fromEntries(["OPEN","CLOSE","PUSH","PULL","GIVE"].filter(k=>typeof responses[k]==="string").map(k=>[k,responses[k].slice(0,1000)])),
+   inventoryItem:typeof raw.inventoryItem==="string"?raw.inventoryItem.slice(0,80):"",
+   inventoryAsset:typeof raw.inventoryAsset==="string"?raw.inventoryAsset:"",
+   removeOnPickup:raw.removeOnPickup!==false
+  };
+  return {id:prop.id,asset:prop.asset,position:prop.position,width:prop.width,height:prop.height,visible:prop.visible,flipX:prop.flipX,rotation:prop.rotation,layer:prop.layer,interaction};
+ });
+}
 async function validSceneDraft(sceneId,value,sceneIds){
   if(!sceneIds)return "Scene catalog unavailable.";
   if(!sceneIds.has(sceneId)||!["draft","active"].includes(sceneIds.get(sceneId)))return "Scene is not available for authoring.";
@@ -197,6 +217,7 @@ async function sceneDraft(request,env,url,sceneId){
     if(!sceneLabWrite(request))return sceneResponse({error:"Cross-origin request blocked."},403,request);
     const length=Number(request.headers.get("content-length")||0);if(length>65536)return sceneResponse({error:"Draft is too large."},413,request);
     let body;try{const raw=await request.text();if(raw.length>65536)return sceneResponse({error:"Draft is too large."},413,request);body=JSON.parse(raw)}catch{return sceneResponse({error:"Invalid JSON."},400,request)}
+    if(body.props!==undefined)body.props=sanitizePlacedSprites(body.props);
     const problem=await validSceneDraft(sceneId,body,sceneIds);if(problem)return sceneResponse({error:problem},400,request);
     try{
       const previousRaw=await env.ASSET_STORE.get(key);
@@ -257,7 +278,7 @@ async function publishSceneGameplay(request,env,url,sceneId){
  if(payload.obstacles!==undefined){const problem=await validSceneDraft(sceneId,{obstacles:payload.obstacles},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.obstacles=payload.obstacles;}
  if(payload.exits!==undefined){const problem=await validSceneDraft(sceneId,{exits:payload.exits},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.exits=payload.exits;}
  if(payload.foregroundOcclusion!==undefined){const problem=await validSceneDraft(sceneId,{foregroundOcclusion:payload.foregroundOcclusion},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.foregroundOcclusion=payload.foregroundOcclusion;}
- if(payload.props!==undefined){const problem=await validSceneDraft(sceneId,{props:payload.props},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.props=payload.props;}
+ if(payload.props!==undefined){payload.props=sanitizePlacedSprites(payload.props);const problem=await validSceneDraft(sceneId,{props:payload.props},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.props=payload.props;}
  if(payload.layering!==undefined){const problem=await validSceneDraft(sceneId,{layering:payload.layering},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.layering=payload.layering;}
  if(payload.characters!==undefined){const problem=await validSceneDraft(sceneId,{characters:payload.characters},sceneIds);if(problem)return sceneResponse({error:problem},400,request);draft.characters=payload.characters;}
  if(payload.depth!==undefined){const depth=payload.depth;if(!depth||typeof depth!=="object"||Array.isArray(depth)||!Number.isFinite(depth.actorScaleMultiplier)||!Number.isFinite(depth.npcScaleMultiplier)||depth.actorScaleMultiplier<0.5||depth.actorScaleMultiplier>1.8||depth.npcScaleMultiplier<0.5||depth.npcScaleMultiplier>1.8)return sceneResponse({error:"Both character scale multipliers must be between 0.5 and 1.8."},400,request);scale.depth={actorScaleMultiplier:depth.actorScaleMultiplier,npcScaleMultiplier:depth.npcScaleMultiplier};}
