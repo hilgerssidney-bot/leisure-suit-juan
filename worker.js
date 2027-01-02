@@ -404,27 +404,28 @@ export default {
       return new Response(null, {
         status: 302,
         headers: {
-          "location": new URL("/scene-lab-live-20270102d.html?build=bdba72d", url.origin).toString(),
+          "location": new URL("/scene-lab-live-20270102e.html?build=bdba72d", url.origin).toString(),
           "cache-control": "no-store, max-age=0",
-          "x-lsj-scene-lab-route": "versioned-bdba72d-fix4"
+          "x-lsj-scene-lab-route": "versioned-bdba72d-fix5"
         }
       });
     }
-    if (url.pathname === "/scene-lab-live-20270102d.html") {
+    if (url.pathname === "/scene-lab-live-20270102e.html") {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);
       headers.set("cache-control", "no-store, max-age=0");
-      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix4");
+      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix5");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
-      const assetUrl = new URL("/scene-lab-live-20270102d.html", url.origin);
+      const assetUrl = new URL("/scene-lab-live-20270102e.html", url.origin);
       const response = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
       const html = await response.text();
       return new Response(JSON.stringify({
         assetPath: assetUrl.pathname,
         hasSpriteLoaderEntryMarker: html.includes("SPRITE LOADER ENTERED"),
         hasSpriteDraftResponseMarker: html.includes("SPRITE DRAFT RESPONSE"),
+        hasSpriteTraceMarker: html.includes("SPRITE TRACE · loader build 20270102d"),
         assetStatus: response.status,
         bytes: new TextEncoder().encode(html).length,
         hasSpriteLoadDiagnostics: html.includes("SPRITE LOAD DIAGNOSTIC"),
