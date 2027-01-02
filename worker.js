@@ -404,21 +404,21 @@ export default {
       return new Response(null, {
         status: 302,
         headers: {
-          "location": new URL("/scene-lab-live-20270102.html?build=bdba72d", url.origin).toString(),
+          "location": new URL("/scene-lab-live-20270102b.html?build=bdba72d", url.origin).toString(),
           "cache-control": "no-store, max-age=0",
-          "x-lsj-scene-lab-route": "versioned-bdba72d"
+          "x-lsj-scene-lab-route": "versioned-bdba72d-fix2"
         }
       });
     }
-    if (url.pathname === "/scene-lab-live-20270102.html") {
+    if (url.pathname === "/scene-lab-live-20270102b.html") {
       const response = await env.ASSETS.fetch(request);
       const headers = new Headers(response.headers);
       headers.set("cache-control", "no-store, max-age=0");
-      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d");
+      headers.set("x-lsj-scene-lab-asset", "versioned-bdba72d-fix2");
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     }
     if (url.pathname === "/__diagnostics/scene-lab-build" && request.method === "GET") {
-      const assetUrl = new URL("/scene-lab-live-20270102.html", url.origin);
+      const assetUrl = new URL("/scene-lab-live-20270102b.html", url.origin);
       const response = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
       const html = await response.text();
       return new Response(JSON.stringify({
@@ -427,7 +427,7 @@ export default {
         bytes: new TextEncoder().encode(html).length,
         hasSpriteLoadDiagnostics: html.includes("SPRITE LOAD DIAGNOSTIC"),
         hasEmptyDraftRecovery: html.includes("!draftHasSprites&&hasPublishedSprites"),
-        hasBuildMarker: html.includes("LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d")
+        hasBuildMarker: html.includes("LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d"), duplicateLoaderCount: (html.match(/async function loadSceneHotspotDraft\\(sceneId\\)/g)||[]).length
       }), { status: response.ok ? 200 : 502, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store, max-age=0" } });
     }
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
