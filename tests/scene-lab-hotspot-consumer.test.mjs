@@ -220,7 +220,7 @@ test('Scene Lab restores placed sprites from the saved draft before refreshing S
   assert.match(loader,/Loaded draft placed sprites/);
   assert.match(loader,/refreshSpritePlacer\(\)/);
   assert.match(loader,/cache:'no-store'/);
-  assert.match(html,/const usePublishedSprites=publishedResult\.exists&&Array\.isArray\(publishedProps\)&&!Array\.isArray\(result\.draft\?\.props\)/);
+  assert.match(html,/const usePublishedSprites=publishedResult\.exists&&Array\.isArray\(publishedProps\)&&publishedProps\.length>0&&draftProps\.length===0/);
   assert.doesNotMatch(html,/loadSceneHotspotDraft\(activeSceneId\)/);
 });
 
