@@ -1,3 +1,12 @@
+## Scene picker resilience and change diagnostics — 2 Jan 2027
+
+- User reported that scene switching stopped working after the extensionless `/scene-lab` route was deployed.
+- Audited build `20270102f`: the `#lab-scene` select is initially empty and was populated only after `data/scenes/scene-bible.json` resolved. If that request failed, the catch only updated the game status, leaving no options in the picker.
+- Updated selector to populate immediately from canonical `LSJSceneData`, then apply Scene Bible active/draft filtering when available. If the Bible request fails or has no matching entries, it falls back to all canonical scenes. Selector disabled state now reflects whether any scenes exist.
+- Wrapped scene-change handler in try/catch and added `SCENE SELECTOR READY`, `SCENE CHANGE REQUESTED`, `SCENE CHANGE COMPLETE`, and `SCENE CHANGE FAILED` messages, including stack/error details.
+- New asset `scene-lab-live-20270102g.html` (commit `78f32bf`); Worker routes `/scene-lab`, `/scene-lab/`, and `/scene-lab.html` to it (commit `00a7d7e`). Diagnostic endpoint includes booleans for fallback and change-error logging.
+- Required: deploy Worker production, verify asset path ends in `20270102g.html`, then test switching scenes. If failure persists, capture `SCENE CHANGE FAILED` or `SCENE BIBLE FALLBACK` log line to isolate next fault.
+
 ## Extensionless Scene Lab URL routing fix — 2 Jan 2027
 
 - User supplied the exact browser URL: `https://leisure-suit-juan.hilgerssidney.workers.dev/scene-lab` (no `.html`).
