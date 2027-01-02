@@ -1,3 +1,11 @@
+## Leo speaker portrait wired — 2 Jan 2027
+
+- The uploaded transparent portrait is now the canonical speaker image for Leo: `assets/characters/leo/leo-speaker-portrait.png`.
+- Updated the Cervecería 101 exterior seated actor to use the speaker portrait and to identify the dialogue speaker as `LEO` rather than the longer display label. The seated two-frame idle and 1500 ms interval are unchanged.
+- Updated the dialogue engine's speaker portrait fallback so `LEO` resolves to the uploaded asset path.
+- Commits: `4d77f1a` (scene actor) and `9870579` (dialogue portrait resolver).
+- Source wiring is committed. Refresh/deployment and browser QA are still required to confirm the uploaded image resolves, transparency displays correctly, and the portrait appears during LOOK/TALK without affecting other speakers.
+
 ## Versioned Scene Lab asset route for Worker production — 2 Jan 2027
 
 - Repeated Worker deployments succeeded but Wrangler only uploaded `worker.js.map`, not the modified `scene-lab.html`. The production URL therefore continued serving stale Scene Lab HTML.
