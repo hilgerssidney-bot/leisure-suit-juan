@@ -1,3 +1,9 @@
+## Recover published sprites when draft props is empty — 2 Jan 2027
+
+- User reports Sprite Placer still empty after refresh. Their earlier publish log confirmed `LIVE SPRITES VERIFIED` for `placed-polaroid-camera` in Juan's Living Room.
+- Current loader was treating any draft `props` array, including `[]`, as authoritative. This blocked fallback to the known non-empty published gameplay props, leaving the editor empty despite a live published sprite.
+- Changed precedence: non-empty draft props remain authoritative; if draft props are empty and published gameplay contains one or more sprites, restore the published sprites into Scene Lab. Commit `fc226ad`.
+- This is a recovery path for existing live sprites; it does not overwrite a non-empty editor draft.
 ## Remove duplicate scene draft loader overriding sprite hydration — 2 Jan 2027
 
 - User supplied logs showing `SPRITE HYDRATION COMPLETE · living-room · []` after the saved Living Room draft loaded.
