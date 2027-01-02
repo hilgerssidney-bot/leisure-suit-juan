@@ -600,6 +600,13 @@ The four literal clue texts, ingredient identities and their world locations hav
 - Scene data implementation commit: `4dd030144d9a4a9db08851b1d54a76a5d6364bcc`. Automated and in-game visual QA remain pending.
 
 
+## Cervecería 101 — Leo's daytime visit — 2 January 2027
+- Leo is seated on the exterior terrace. He and Begoña have bad blood, so he asks Juan to get Begoña to come out and take his order. He has not decided what drink he wants.
+- Juan uses the already-authored Begoña terrace-service sequence. The existing unpaid-order exchange ends because Juan has no money; Begoña returns inside.
+- After Begoña's return, Leo says he is not thirsty anyway, says he will come back that night for the party, and leaves.
+- The reason for the bad blood and the party's detailed sequence are deliberately unspecified. Do not invent either.
+- This is a character/story beat, not a new inventory or currency puzzle. The night party appearance remains a future scene/story implementation.
+
 ## Begoña animation continuity boundary — 1 Jan 2027
 
 - Begoña's bartender role and terrace-service movement intent are established, but no order, payment, menu, customer or puzzle sequence is defined by the animation brief.
