@@ -1,3 +1,9 @@
+## Read-back mismatch diagnostics — 2 Jan 2027
+
+- User reports save verification still fails after canonical props comparison. Review confirms autosave composite check also compares hotspots, foreground occlusion, layering, NPC placements, scripted routes and scooter. The generic message did not identify which field differed.
+- Replaced opaque composite check with per-field read-back checks. Failure now reports exact mismatching field names (hotspots, foregroundOcclusion, layering, characters, scriptedRoutes, props, scooter) and whether the draft is missing. Sprite props remain compared against `placedSpritesForSave(def)` canonical payload. Commit `7d2dd7b`.
+- Next: deploy and inspect exact diagnostic. Do not change unrelated geometry until the field is identified.
+
 ## Fix false placed-sprite draft read-back mismatch — 2 Jan 2027
 
 - User log confirms Cloudflare accepted the draft and LIVE SPRITES VERIFIED returned the placed Polaroid, but Scene Lab then reported `scene geometry read-back does not match`.
