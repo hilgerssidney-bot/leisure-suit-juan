@@ -23,16 +23,17 @@
    try{
     this.backgrounds=[this.load(scene.background.src),...LSJPatineteTravel.TRANSIT_STAGES.map(s=>this.load(s.background))];
     this.parked=this.load(scooter.asset);
-    this.preservedNpc=null;this.destinationNpc=null;
-    const reyesDef=scene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false);
-    if(reyesDef?.sprite?.idle)this.preservedNpc={def:reyesDef,image:this.load(reyesDef.sprite.idle)};
+    this.preservedNpcs=[];this.destinationNpcs=[];
+    const sourceActors=(scene.characters||[]).filter(character=>character.enabled!==false&&character.sprite?.idle);
+    this.preservedNpcs=sourceActors.map(def=>({def,image:this.load(def.sprite.idle)}));
     this.walkFrames=LSJPlayerVisuals.walkFrames.map(path=>this.load(path));
     const rideScale=this.sceneRideScale;
     this.ride=new LSJPatineteRideAnimation.RideAnimation({frames:LSJPatineteRideAnimation.CANONICAL_FRAME_PATHS.map(path=>this.assetUrl(path)),scale:rideScale});
     this.ride.setScale(rideScale);
-    await Promise.all([...this.backgrounds,this.parked,...(this.preservedNpc?[this.preservedNpc.image]:[]),...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
-    // Capture after asset loading: Reyes may still roam while the overlay assets are loading.
-    if(this.preservedNpc){const livePosition=this.getSceneActorPosition(sceneId,'reyes');this.preservedNpc.x=Number.isFinite(livePosition?.x)?livePosition.x:reyesDef.spawn.x;this.preservedNpc.y=Number.isFinite(livePosition?.y)?livePosition.y:reyesDef.spawn.y;this.preservedNpc.renderOffsetY=Number.isFinite(livePosition?.renderOffsetY)?livePosition.renderOffsetY:(livePosition?.walkingOff?20:0);}
+    await Promise.all([...this.backgrounds,this.parked,...this.preservedNpcs.map(actor=>actor.image),...this.walkFrames,...this.ride.images].map(image=>this.waitForImage(image)));
+    // Snapshot every currently visible authored NPC after loading, so roaming actors
+    // retain their live positions and hidden/departed actors stay absent during the ride.
+    this.preservedNpcs=this.preservedNpcs.flatMap(actor=>{const live=this.getSceneActorPosition(sceneId,actor.def.id);if(live?.hidden)return [];actor.x=Number.isFinite(live?.x)?live.x:actor.def.spawn.x;actor.y=Number.isFinite(live?.y)?live.y:actor.def.spawn.y;actor.renderOffsetY=Number.isFinite(live?.renderOffsetY)?live.renderOffsetY:(live?.walkingOff?20:0);return [actor];});
    }catch(error){this.starting=false;this.onError(error);this.onStatus(error.message||String(error));throw error;}
    this.starting=false;this.active=true;this.onLock();
    this.host.querySelectorAll?.('.patinete-game-layer').forEach(layer=>layer.remove());
@@ -96,11 +97,9 @@
    this.destinationPreloadId=destination.id;
    this.destinationPreload=(async()=>{
     const background=this.load(destinationScene.background.src);
-    const reyes=destinationScene.characters?.find(character=>character.id==='reyes'&&character.enabled!==false&&character.sprite?.idle);
-    const reyesState=reyes?this.getSceneActorPosition(destinationScene.id,'reyes'):null;
-    const npc=reyes&&!reyesState?.hidden?{def:reyes,image:this.load(reyes.sprite.idle),...(reyesState||{})}:null;
-    await Promise.all([this.waitForImage(background),...(npc?[this.waitForImage(npc.image)]:[])]);
-    return {scene:destinationScene,background,npc,rideScale:this.readSceneRideScale(destinationScene)};
+    const npcs=(destinationScene.characters||[]).filter(def=>def.enabled!==false&&def.sprite?.idle).flatMap(def=>{const state=this.getSceneActorPosition(destinationScene.id,def.id);return state?.hidden?[]:[{def,image:this.load(def.sprite.idle),...(state||{}),x:Number.isFinite(state?.x)?state.x:def.spawn.x,y:Number.isFinite(state?.y)?state.y:def.spawn.y}];});
+    await Promise.all([this.waitForImage(background),...npcs.map(npc=>this.waitForImage(npc.image))]);
+    return {scene:destinationScene,background,npcs,rideScale:this.readSceneRideScale(destinationScene)};
    })();
    return this.destinationPreload;
   }
@@ -117,7 +116,7 @@
     const preloaded=await this.preloadDestination(p.destination);
     if(!this.active)return;
     this.destinationScene=preloaded.scene;this.destinationRideScale=preloaded.rideScale;
-    this.destinationNpc=preloaded.npc;
+    this.destinationNpcs=preloaded.npcs;
     this.backgrounds.push(preloaded.background);
     this.backgroundIndex=this.backgrounds.length-1;
     this.draw();
@@ -136,7 +135,7 @@
    if(this.phase==='approach'||this.phase==='dismounted'){
     if(this.parked?.complete&&this.parked.naturalWidth){const h=220*.98,w=h*this.parked.naturalWidth/this.parked.naturalHeight;c.drawImage(this.parked,this.scooter.position.x-w/2,this.scooter.position.y-h,w,h);}
    }
-   const visibleNpc=['scene-transition','arrival'].includes(this.phase)?(this.destinationNpc?{...this.destinationNpc,scene:this.destinationScene}:null):(this.preservedNpc&&['approach','mounted','departure'].includes(this.phase)?{...this.preservedNpc,scene:this.scene}:null);if(visibleNpc){const npc=visibleNpc,anchorY=npc.y??npc.def.spawn.y,spawn={...npc.def.spawn,x:npc.x??npc.def.spawn.x,y:anchorY+(npc.renderOffsetY??0)},points=npc.scene.depth?.scaleByFootY||[];let depthScale=.85;if(points.length){if(anchorY<=points[0].y)depthScale=points[0].scale;else{depthScale=points[points.length-1].scale;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(anchorY<=b.y){const t=(anchorY-a.y)/(b.y-a.y);depthScale=a.scale+(b.scale-a.scale)*t;break;}}}}const authoredHeight=npc.def.scale?.height||100,sceneNpcScale=npc.scene.depth?.npcScaleMultiplier||1,h=authoredHeight*(npc.def.scale?.multiplier||1)*depthScale*sceneNpcScale,w=h*npc.image.naturalWidth/npc.image.naturalHeight;c.save();if(spawn.facing==='left'){c.translate(spawn.x,spawn.y);c.scale(-1,1);c.drawImage(npc.image,-w/2,-h,w,h);}else c.drawImage(npc.image,spawn.x-w/2,spawn.y-h,w,h);c.restore();}
+   const visibleNpcs=['scene-transition','arrival'].includes(this.phase)?(this.destinationNpcs||[]).map(npc=>({...npc,scene:this.destinationScene})):(this.preservedNpcs||[]).filter(npc=>['approach','mounted','departure'].includes(this.phase)).map(npc=>({...npc,scene:this.scene}));for(const npc of visibleNpcs){const anchorY=npc.y??npc.def.spawn.y,spawn={...npc.def.spawn,x:npc.x??npc.def.spawn.x,y:anchorY+(npc.renderOffsetY??0)},points=npc.scene.depth?.scaleByFootY||[];let depthScale=.85;if(points.length){if(anchorY<=points[0].y)depthScale=points[0].scale;else{depthScale=points[points.length-1].scale;for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];if(anchorY<=b.y){const t=(anchorY-a.y)/(b.y-a.y);depthScale=a.scale+(b.scale-a.scale)*t;break;}}}}const authoredHeight=npc.def.scale?.height||100,sceneNpcScale=npc.scene.depth?.npcScaleMultiplier||1,h=authoredHeight*(npc.def.scale?.multiplier||1)*depthScale*sceneNpcScale,w=h*npc.image.naturalWidth/npc.image.naturalHeight;c.save();if(spawn.facing==='left'){c.translate(spawn.x,spawn.y);c.scale(-1,1);c.drawImage(npc.image,-w/2,-h,w,h);}else c.drawImage(npc.image,spawn.x-w/2,spawn.y-h,w,h);c.restore();}
    if(this.phase==='approach'||this.phase==='dismounted'){
     const sprite=this.walkFrames.length?this.walkFrames[Math.floor((root.performance?.now?.()||0)/140)%this.walkFrames.length]:null;
     if(sprite?.complete&&sprite.naturalWidth){const h=300*this.ride.getScale(),w=h*sprite.naturalWidth/sprite.naturalHeight;c.drawImage(sprite,this.x-w/2,this.y-h,w,h);}
@@ -150,7 +149,7 @@
    if(!this.active)return;const cancelled=this.bridge?.cancel();if(cancelled){this.x=this.savedPlayer.x;this.y=this.savedPlayer.y;this.finish();this.onStatus('Ride cancelled. No credit used.');}
   }
   finish(){
-   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.navigation=null;this.layer?.remove();this.layer=null;this.ctx=null;this.ride=null;this.parked=null;this.preservedNpc=null;this.destinationNpc=null;this.walkFrames=[];this.backgrounds=[];this.bridge=null;this.active=false;this.starting=false;this.phase='idle';this.stage=null;this.destinationScene=null;this.raf=0;this.last=0;this.onUnlock();
+   if(!this.active)return;root.cancelAnimationFrame(this.raf);root.clearTimeout(this.timer);this.timer=0;this.navigation?.close();this.navigation=null;this.layer?.remove();this.layer=null;this.ctx=null;this.ride=null;this.parked=null;this.preservedNpcs=[];this.destinationNpcs=[];this.walkFrames=[];this.backgrounds=[];this.bridge=null;this.active=false;this.starting=false;this.phase='idle';this.stage=null;this.destinationScene=null;this.raf=0;this.last=0;this.onUnlock();
   }
   fail(error){this.finish();this.onError(error);this.onStatus(error.message||String(error));}
  }
