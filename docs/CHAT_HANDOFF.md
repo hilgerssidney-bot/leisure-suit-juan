@@ -1,3 +1,9 @@
+## Fix scene-switch path not loading scene draft — 2 Jan 2027
+
+- Root cause found in current `scene-lab.html`: `resetLabScene()` changed the active scene, refreshed Sprite Placer against canonical defaults, and never called `loadSceneHotspotDraft(activeSceneId)`. Draft loading only happened in the one-time initial-page path. Thus switching scenes left controls at canonical/default geometry until pointer/wheel interaction caused a refresh; it also ignored saved per-scene sprite state.
+- Added explicit Cloudflare draft load to every `resetLabScene()` scene switch. After the async load completes and only if that scene remains active, the code selects the restored sprite, refreshes all Sprite Placer controls, refreshes scene mask/scripted route editors and HUD. Added failure log and `SCENE SWITCH SPRITE CONTROLS READY` confirmation.
+- Added regression test that inspects the actual resetLabScene body for draft load + final selected sprite control hydration.
+- Code commit `c9672eacf2af3d6c987bcf733a3d8a26ae78b9af`; test commit `82f26bb7ec4d7da3b4b23139d3ca24ba337796fa`.
 ## Force immediate restored sprite selection and control hydration — 2 Jan 2027
 
 - User reports saved geometry/size intermittently appears reset and interaction controls stay blank until scrolling or dragging the sprite. Pointer/wheel handlers call `refreshSpritePlacer(prop.id)`, which repopulates all controls, while the loader's final refresh previously called `refreshSpritePlacer()` without explicitly selecting a restored sprite.
