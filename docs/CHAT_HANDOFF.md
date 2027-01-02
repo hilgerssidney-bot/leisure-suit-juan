@@ -1,3 +1,10 @@
+## Visible sprite trace merged into existing Scene Lab load messages — 2 Jan 2027
+
+- User tested build `20270102d`; log still showed the legacy-looking NPC and saved-draft messages, with no standalone `SPRITE LOADER ENTERED` / `SPRITE DRAFT RESPONSE` / `SPRITE LOAD DIAGNOSTIC` lines.
+- To make the next test unambiguous even if standalone diagnostic lines are obscured or the user is looking at a different load sequence, the existing NPC hydration and final draft hydration log messages now include a `SPRITE TRACE` prefix, scene ID, build marker, draft props count, selected sprite source and final sprite count.
+- New versioned asset `scene-lab-live-20270102e.html`; Worker route and diagnostic endpoint updated. Commits: `5879a17` (HTML), `921ea89` (Worker).
+- Next: deploy Worker production, verify `/__diagnostics/scene-lab-build` reports `assetPath` ending `20270102e.html` and `hasSpriteTraceMarker: true`, then test again. The combined trace should be visible in the same lines where NPC placements and draft completion are currently shown.
+
 ## Leo terrace farewell remains his repeat response — 2 Jan 2027
 
 - After Begoña's no-money service sequence completes, Leo's aftermath dialogue now sets `leoTerraceFarewellDone` while keeping Leo visible at the table.
