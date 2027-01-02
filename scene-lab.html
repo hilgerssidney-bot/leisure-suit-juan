@@ -896,7 +896,7 @@ const connectionTester=new LSJSceneConnectionTester.SceneConnectionTester({scene
    // an unrelated scale-draft failure must never make a successful sprite save look lost.
    const sceneResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'PUT',headers,body:JSON.stringify(scenePayload)});
    let sceneResult={};try{sceneResult=await sceneResponse.json()}catch{}
-   if(!sceneResponse.ok)throw new Error(sceneResult.error||('Scene draft HTTP '+sceneResponse.status));
+   if(!sceneResponse.ok)throw new Error((sceneResult.error||'Scene draft rejected')+' · HTTP '+sceneResponse.status+' · '+JSON.stringify(sceneResult));if(sceneResult.workerBuild)console.info('[Scene Lab draft API]',sceneResult.workerBuild,sceneResult.sceneId);
    const verifyResponse=await fetch(ASSET_BASE+'/__updates/api/scenes/'+encodeURIComponent(def.id),{method:'GET',headers:{'x-asset-admin-password':password},cache:'no-store'});
    let verified={};try{verified=await verifyResponse.json()}catch{}
    if(!verifyResponse.ok)throw new Error('Save request succeeded, but read-back failed: '+(verified.error||('HTTP '+verifyResponse.status)));
