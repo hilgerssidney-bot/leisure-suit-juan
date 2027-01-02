@@ -170,7 +170,7 @@ async function validSceneDraft(sceneId,value,sceneIds){
     }
   }
   const validatePolygons=(polygons,label)=>{if(!Array.isArray(polygons)||polygons.length>100)return "Expected at most 100 "+label+" polygons.";const ids=new Set();for(const polygon of polygons){const polygonId=polygon?.id||(label==="Actor layer zone"?String(polygon?.actorId||"")+"-"+String(polygon?.layerId||""):polygon?.actorId);if(!polygon||typeof polygon!=="object"||typeof polygonId!=="string"||!/^[a-z0-9-]{1,64}$/.test(polygonId)||ids.has(polygonId))return label+" polygons need unique valid IDs.";ids.add(polygonId);if(!Array.isArray(polygon.points)||polygon.points.length<3||polygon.points.length>64)return label+" polygons need 3 to 64 vertices.";for(const point of polygon.points)if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>960||point.y<0||point.y>540)return label+" vertices must stay inside the 960×540 scene.";if(JSON.stringify(polygon).length>12000)return label+" polygon is too large."; }return null;};
-  if(value.scriptedRoutes!==undefined){
+  if(value.props!==undefined){if(!Array.isArray(value.props)||value.props.length>100)return "Expected at most 100 placed sprites.";const ids=new Set();for(const prop of value.props){if(!prop||typeof prop!=="object"||typeof prop.id!=="string"||!/^[a-z0-9-]{1,64}$/.test(prop.id)||ids.has(prop.id))return "Placed sprites need unique valid IDs.";ids.add(prop.id);if(typeof prop.asset!=="string"||!/^assets\/[a-z0-9_./-]+\.(png|webp)$/i.test(prop.asset)||prop.asset.split("/").includes(".."))return "Placed sprite asset must be a safe project asset path.";if(!prop.position||![prop.position.x,prop.position.y,prop.width,prop.height].every(Number.isFinite)||prop.position.x<0||prop.position.x>960||prop.position.y<0||prop.position.y>540||prop.width<1||prop.width>960||prop.height<1||prop.height>540)return "Placed sprite geometry must fit the 960×540 scene.";if(prop.visible!==undefined&&typeof prop.visible!=="boolean")return "Placed sprite visibility must be boolean.";if(prop.flipX!==undefined&&typeof prop.flipX!=="boolean")return "Placed sprite flipX must be boolean.";if(prop.rotation!==undefined&&(!Number.isFinite(prop.rotation)||Math.abs(prop.rotation)>360))return "Placed sprite rotation must be between -360 and 360 degrees.";if(Object.keys(prop).some(key=>!["id","asset","position","width","height","visible","flipX","rotation","layer"].includes(key)))return "Placed sprite contains an unsupported field.";}}if(value.scriptedRoutes!==undefined){
     if(!Array.isArray(value.scriptedRoutes)||value.scriptedRoutes.length>100)return "Expected at most 100 scripted routes.";
     const routeIds=new Set();
     for(const route of value.scriptedRoutes){
@@ -211,6 +211,7 @@ async function sceneDraft(request,env,url,sceneId){
       if(body.layering!==undefined)merged.layering=body.layering;
       if(body.characters!==undefined)merged.characters=body.characters;
       if(body.scriptedRoutes!==undefined)merged.scriptedRoutes=body.scriptedRoutes;
+      if(body.props!==undefined)merged.props=body.props;
       merged.updatedAt=new Date().toISOString();merged.format="lsj-scene-draft-v2";
       const serialized=JSON.stringify(merged);
       if(serialized.length>65536)return sceneResponse({error:"Draft is too large."},413,request);
