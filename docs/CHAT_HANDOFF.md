@@ -1,3 +1,10 @@
+## Inventory image path validation and field UX — 2 Jan 2027
+
+- User now receives the specific HTTP 400 response `Placed sprite inventory image must be a safe project asset path`, confirming the Worker is reached and rejecting the current `interaction.inventoryAsset` value.
+- The Scene Lab field was a plain untyped input without autocomplete suppression, which allowed browser autofill to put an email address into an asset-path field (as seen in the earlier screenshot). Updated it to a named text field with `type=text`, `autocomplete=off`, and explanatory helper text.
+- Users may now enter either a filename (e.g. `polaroid-camera.png`) or a full `assets/inventory/...` path. Bare filenames normalize to `assets/inventory/<filename>` when editing and serializing. The image must already exist in the project asset store; this setting stores the reference alongside the sprite interaction data.
+- Commit `0381443`. Next: validate/deploy Scene Lab, then user can replace the autofilled email with the uploaded inventory image filename and save/publish.
+
 ## Fix repeated unsupported sprite save error and broken validation — 2 Jan 2027
 
 - Root cause found in `worker.js`: the inventory image path validator contained an over-escaped regular expression (`/^assets\\\\/...`) that made the Worker module fail to parse. The production deployment workflow had succeeded, but the Worker syntax error prevented the intended request handler from running; this explains why the old generic save error continued to appear.
