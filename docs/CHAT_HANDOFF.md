@@ -1,3 +1,8 @@
+## Regression test for placed-sprite draft hydration — 2 Jan 2027
+
+- Added a focused regression test to `tests/scene-lab-hotspot-consumer.test.mjs` asserting Scene Lab hydrates `result.draft.props` into the active scene definition, refreshes the Sprite Placer, uses no-store draft GET, and never lets published props override an explicit draft props array. Also asserts the duplicate initial load call remains absent.
+- Test commit `6a49fb0`. This is source-level regression coverage; it does not by itself prove a live Cloudflare draft GET returns the saved props. The new `SPRITE LOAD DIAGNOSTIC` and `Loaded draft placed sprites` log messages remain the runtime proof points.
+
 ## Remove duplicate draft hydration and verify sprite restore — 2 Jan 2027
 
 - User reports saved sprite still absent after refresh despite draft-first precedence fix.
