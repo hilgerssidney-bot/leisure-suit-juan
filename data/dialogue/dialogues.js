@@ -90,6 +90,12 @@
    noMoney:{text:'Then you have successfully ordered yourself absolutely nothing.',choices:[]}
   }
  };
+ const begonaLeoTerraceOrder={speaker:'BEGOÑA',start:'takeOrder',nodes:{
+  takeOrder:{speaker:'BEGOÑA',text:'All right, Leo. What can I get you?',choices:[{label:'I haven’t decided yet.',next:'notDecided'}]},
+  notDecided:{speaker:'LEO',text:'I haven’t decided yet. I’m still considering my options.',choices:[{label:'Continue',next:'begonaReply'}]},
+  begonaReply:{speaker:'BEGOÑA',text:'You made me come all the way out here and you haven’t decided?',choices:[{label:'There’s just one small problem. I don’t have any money.',next:'noMoney'}]},
+  noMoney:{speaker:'BEGOÑA',text:'Then you have successfully ordered yourself absolutely nothing.',choices:[]}
+ }};
  const leoTerraceRequest={speaker:'LEO',start:'opening',nodes:{
   opening:{text:'Juan! Come here a minute.',choices:[{label:'What’s up?',next:'drink'}]},
   drink:{text:'I could do with a drink, but there’s one little problem.',choices:[{label:'Begoña?',next:'begona'}]},
@@ -107,5 +113,5 @@
   nigel:{look:['Nigel gives Juan a long, unimpressed look.','Nigel seems to be guarding his nap.','Nigel looks as though he has seen this all before.'],talk:['Must we really go through all this?','I had a perfectly good nap planned.','Bóbi, please. Try to behave like a civilised dog.']},
   bobi:{look:['Bóbi tilts his head and wags his tail.','Bóbi sniffs around, curious about everything.','Bóbi looks ready for whatever happens next.'],talk:['Woof! What is happening?','I found something! I think. Maybe.','Juan! Juan! Look what I can do!']}
  };
- root.LSJDialogueData={sergio,mariCarmen,begonaTerraceOrder,leoTerraceRequest,leoTerraceAftermath,ambient};
+ root.LSJDialogueData={sergio,mariCarmen,begonaTerraceOrder,begonaLeoTerraceOrder,leoTerraceRequest,leoTerraceAftermath,ambient};
 })(typeof window!=='undefined'?window:globalThis);
