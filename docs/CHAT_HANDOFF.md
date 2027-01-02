@@ -5145,3 +5145,12 @@ Read this section together with the Begoña entries in NPC_BIBLE.md, SCENE_BIBLE
 - The flag is set by the final choice in Leo's request dialogue, so the existing order flow remains available after that conversation. The generic Begoña terrace-order path is therefore no longer reachable prematurely.
 - Runtime commit: `8baca3d4a8063e97b3e49d501d9566dc10169bd2`.
 - Validation, deployment and browser QA remain pending. Test both cases: TALK to Begoña before speaking to Leo must not move her or change scenes; after completing Leo's request, TALK to Begoña must retain the existing terrace-service sequence. Check Production and Scene Lab parity.
+
+
+## Leo aftermath is tied specifically to Begoña leaving after the unpaid Leo order — 2 Jan 2027
+
+- Leo's party/tonight aftermath must not be triggered merely because Juan stands up from the terrace table or Begoña returns to the bar for another reason.
+- The shared `returnBegonaToBar()` helper now accepts an optional completion callback and no longer starts Leo's aftermath itself.
+- The Leo-specific order completion path passes `finishLeoTerraceVisit` only when `flags.leoTerraceOrderRequested` is set. Therefore, after Begoña delivers the unpaid-order punchline and walks away from the terrace, Leo's aftermath starts when her return route completes. Juan standing up independently does not trigger it.
+- Runtime commit: `9ca5ddaaa16ef675389a8d48238dfd807a431199`.
+- Validation, deployment and browser QA remain pending. Test the exact sequence: complete Leo's request, ask Begoña to come out, reach the no-money punchline, close it, watch Begoña walk away, then confirm Leo delivers the aftermath. Also test that standing up without this unpaid Leo-order departure does not trigger the party dialogue. Check Production and Scene Lab parity.
