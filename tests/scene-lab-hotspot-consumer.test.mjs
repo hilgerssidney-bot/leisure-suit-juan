@@ -260,3 +260,10 @@ test('scene draft load selects restored sprite and hydrates controls immediately
  assert.match(html,/spriteSelect\.value=selectedSprite\.id;refreshSpritePlacer\(selectedSprite\.id\)/);
  assert.match(html,/SPRITE CONTROLS HYDRATED/);
 });
+
+test('every Scene Lab scene switch reloads its Cloudflare draft before final sprite control hydration',()=>{
+ const reset=html.slice(html.indexOf('function resetLabScene'),html.indexOf('// Scene Lab consumes canonical hotspot definitions'));
+ assert.match(reset,/loadSceneHotspotDraft\(activeSceneId\)\.then\(/);
+ assert.match(reset,/refreshSpritePlacer\(selected\.id\)/);
+ assert.match(reset,/SCENE SWITCH SPRITE CONTROLS READY/);
+});
