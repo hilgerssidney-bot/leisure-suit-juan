@@ -291,3 +291,13 @@ test('Scene Lab reset handler is declared inside the Scene Lab script scope',()=
  assert.match(block,/loadSceneHotspotDraft\(activeSceneId\)\.then\(/);
  assert.match(block,/requestAnimationFrame\(hydrateSelected\)/);
 });
+
+test('resetLabScene is declared in the same inline IIFE as the Scene Lab selector',()=>{
+ const resetAt=html.indexOf('function resetLabScene(');
+ const selectorAt=html.indexOf("labSceneSelect.addEventListener('change'");
+ assert.ok(resetAt>=0&&selectorAt>resetAt);
+ const resetScript=html.lastIndexOf('<script>',resetAt);
+ const selectorScript=html.lastIndexOf('<script>',selectorAt);
+ assert.equal(resetScript,selectorScript);
+ assert.ok(resetScript>html.lastIndexOf('</script>',resetAt));
+});
