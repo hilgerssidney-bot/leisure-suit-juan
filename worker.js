@@ -427,7 +427,7 @@ export default {
         bytes: new TextEncoder().encode(html).length,
         hasSpriteLoadDiagnostics: html.includes("SPRITE LOAD DIAGNOSTIC"),
         hasEmptyDraftRecovery: html.includes("!draftHasSprites&&hasPublishedSprites"),
-        hasBuildMarker: html.includes("LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d"), duplicateLoaderCount: (html.match(/async function loadSceneHotspotDraft\\(sceneId\\)/g)||[]).length
+        hasBuildMarker: html.includes("LSJ Scene Lab asset refresh: sprite-load-diagnostics bdba72d"), duplicateLoaderCount: html.split("async function loadSceneHotspotDraft(sceneId)").length-1
       }), { status: response.ok ? 200 : 502, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store, max-age=0" } });
     }
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
