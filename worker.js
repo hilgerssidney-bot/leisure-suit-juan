@@ -397,6 +397,10 @@ async function dialogueApi(request,env,url){
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Serve Scene Lab from a versioned static asset path while preserving its public URL.
+    if (url.pathname === "/scene-lab.html") {
+      return env.ASSETS.fetch(new Request(new URL("/scene-lab-live-20270102.html", url.origin), request));
+    }
     if (url.pathname === "/__updates" || url.pathname === "/__updates/") {
       return env.ASSETS.fetch(new Request(new URL("/update-manager.html", url.origin), request));
     }
