@@ -1,3 +1,10 @@
+## Leo TALK requires Juan to be seated — 2 Jan 2027
+
+- Updated the Leo TALK handler in `index.html` to check `juanSeatedAtTerrace` before starting Leo's conversation.
+- If Juan is standing, TALK is blocked with a short in-game prompt telling him to take a seat first. LOOK remains available while standing.
+- Commit: `34eabbb`.
+- Source change committed; deployment and browser QA remain outstanding.
+
 ## Duplicate Scene Lab loader override fixed — 2 Jan 2027
 
 - Root cause of missing sprite diagnostics despite the correct HTML being served: the Scene Lab HTML contained two global `async function loadSceneHotspotDraft(sceneId)` declarations. The later legacy declaration overrides the earlier updated declaration at script evaluation time. It contained no sprite diagnostics or sprite restoration logic.
