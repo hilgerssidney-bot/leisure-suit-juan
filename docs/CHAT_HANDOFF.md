@@ -1,3 +1,12 @@
+## Recover Polaroid camera in canonical Living Room scene — 2 Jan 2027
+
+- User confirmed the 15:18 publish for `living-room` had `EDITOR SPRITE JSON · []`, `SAVED SPRITE DRAFT VERIFIED · []`, and `LIVE SPRITES VERIFIED · []`. The sprite was already absent from editor memory before save/publish.
+- Recovered last confirmed placement from the user's 09:25 LIVE SPRITES VERIFIED log: `placed-polaroid-camera`, `assets/scene-sprites/polaroid-camera.png`, position x=480 y=270 (later user log), 120×120, rotation 0, flipX false, visible true, layer world.
+- Restored as canonical `props` on `data/scenes/scenes.js` Living Room definition, with `interaction.sceneName='Polaroid camera'`, LOOK/USE/PICK UP verbs, inventory item `Polaroid camera`, inventory image `assets/inventory/polaroid-camera.png`, and `removeOnPickup=true`. LOOK/USE response text is provisional because the earlier full custom response strings were not recoverable from logs.
+- Fixed draft hydration so an explicit empty `props: []` does not erase canonical scene sprites. Non-empty saved draft props still take priority. Non-empty published props can still recover when draft is empty.
+- Code commits: `421c71a` (canonical sprite seed), `5f757fb` (empty-draft preservation), `ec15607` and `14a7200` (regression test updates).
+- Next: verify workflow validation/deployment. Then test fresh Scene Lab load of Living Room and verify sprite is visible/selectable. Do not publish until load is confirmed.
+
 ## Restore Scene Lab publish log persistence — 2 Jan 2027
 
 - Root cause: a document-level capture-phase click listener on `#scene-publish-now` assigned `status.textContent = ...`, which cleared all previously appended publish log entries and replaced the log contents with a single click message. This made diagnostics appear to disappear when publishing.
