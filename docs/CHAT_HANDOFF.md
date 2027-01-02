@@ -1,3 +1,7 @@
+## Post-render Sprite Placer hydration — 2 Jan 2027
+
+- Following the scene-switch draft-load fix, added a second explicit selected-sprite control hydration after the browser render frame and a zero-delay task. Both callbacks verify the same scene is still active and re-fetch the selected prop from the live scene definition before refreshing controls. This addresses controls that remain stale until pointer/wheel interaction forces a refresh.
+- Added regression test for post-render refresh path. Code commit `cf2d981243edc6d591c4850cb5fd27a60ec88e81`; test commit `5c5a2ee3e8cec6a65d9dbaa21e9f9345cbc18d69`.
 ## Fix scene-switch path not loading scene draft — 2 Jan 2027
 
 - Root cause found in current `scene-lab.html`: `resetLabScene()` changed the active scene, refreshed Sprite Placer against canonical defaults, and never called `loadSceneHotspotDraft(activeSceneId)`. Draft loading only happened in the one-time initial-page path. Thus switching scenes left controls at canonical/default geometry until pointer/wheel interaction caused a refresh; it also ignored saved per-scene sprite state.
