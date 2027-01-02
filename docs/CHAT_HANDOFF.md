@@ -1,3 +1,10 @@
+## Worker schema updated for per-sprite interaction settings — 2 Jan 2027
+
+- User reported Scene Lab draft save and publish rejected placed sprites with `Placed sprite contains an unsupported field` after interaction settings were added.
+- Root cause: Worker `validSceneDraft()` strict placed-prop allowlist still accepted only geometry fields and rejected the new `interaction` object.
+- Updated `worker.js` to allow and validate `interaction` fields: `sceneName`, `verbs`, `look`, `use`, `responses` (OPEN/CLOSE/PUSH/PULL/GIVE), `inventoryItem`, `inventoryAsset`, and `removeOnPickup`. Validation enforces supported unique verbs, string length limits, boolean pickup removal, response keys, safe inventory asset paths, and an interaction size limit. Existing geometry validation and unknown-field rejection remain intact.
+- Commit `a096a09`. Required: deploy Worker and test draft save/readback plus publish with the Polaroid camera configuration. Do not claim publish success until live gameplay record is confirmed.
+
 ## Sprite interaction system completion pass — 2 Jan 2027
 
 - Follow-up to per-sprite interaction settings: added separate response text fields for each additional enabled verb (OPEN, CLOSE, PUSH, PULL, GIVE) in Scene Lab, stored under `interaction.responses` and read by gameplay. USE retains its dedicated response field; LOOK retains its description field.
